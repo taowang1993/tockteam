@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "roots": [
+    {
+      "root": "saved-menu-worker-progress-cycle-01-red.noindex",
+      "originalApiReturns": [
+        [
+          "freeze-exec-result.json",
+          {
+            "chunk_id": "fa7b75",
+            "wall_time_seconds": 0.122938083,
+            "exit_code": 0,
+            "original_token_count": 69,
+            "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex\",\"sourceFiles\":5,\"frozenBytes\":5925,\"frozenSha256\":\"e81d831542f057604776edfe401b34a96a87f7c2d8854bfdc450d3f5db201d20\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+          }
+        ],
+        [
+          "external-preflight-exec-result.json",
+          {
+            "chunk_id": "2ce498",
+            "wall_time_seconds": 0.000006208,
+            "exit_code": 0,
+            "original_token_count": 55,
+            "output": "freeze-saved-menu-worker-progress-proof.mjs: OK\nfrozen.json: OK\nsaved-menu-snapshot-custody-prepare.mjs: OK\nsaved-menu-snapshot-progress.mjs: OK\nsaved-menu-worker-progress.mjs: OK\nsaved-menu-worker-progress.test.mjs: OK\n"
+          }
+        ],
+        [
+          "exec-result.json",
+          {
+            "chunk_id": "ab0f48",
+            "wall_time_seconds": 0.000006167,
+            "exit_code": 1,
+            "original_token_count": 276,
+            "output": "✖ worker progress is persisted before its request is acknowledged (0.741083ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 38.365125\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs:7:1\n✖ worker progress is persisted before its request is acknowledged (0.741083ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 1\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs:69:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+          }
+        ]
+      ]
+    },
+    {
+      "root": "saved-menu-worker-progress-cycle-01-green.noindex",
+      "originalApiReturns": [
+        [
+          "freeze-exec-result.json",
+          {
+            "chunk_id": "44672b",
+            "wall_time_seconds": 0.115382792,
+            "exit_code": 0,
+            "original_token_count": 69,
+            "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-green.noindex\",\"sourceFiles\":5,\"frozenBytes\":5929,\"frozenSha256\":\"2fe5441ebd1d8e3cced909d8e5fb8d345ce9ceab9b3ee8e595f796db830aad8e\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+          }
+        ],
+        [
+          "external-preflight-exec-result.json",
+          {
+            "chunk_id": "127965",
+            "wall_time_seconds": 0.000006667,
+            "exit_code": 0,
+            "original_token_count": 55,
+            "output": "freeze-saved-menu-worker-progress-proof.mjs: OK\nfrozen.json: OK\nsaved-menu-snapshot-custody-prepare.mjs: OK\nsaved-menu-snapshot-progress.mjs: OK\nsaved-menu-worker-progress.mjs: OK\nsaved-menu-worker-progress.test.mjs: OK\n"
+          }
+        ],
+        [
+          "exec-result.json",
+          {
+            "chunk_id": "4f2659",
+            "wall_time_seconds": 0.000005959,
+            "exit_code": 0,
+            "original_token_count": 49,
+            "output": "✔ worker progress is persisted before its request is acknowledged (0.930708ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 36.970292\n"
+          }
+        ]
+      ]
+    },
+    {
+      "root": "saved-menu-worker-progress-cycle-02-red.noindex",
+      "originalApiReturns": [
+        [
+          "freeze-exec-result.json",
+          {
+            "chunk_id": "57f708",
+            "wall_time_seconds": 0.128595,
+            "exit_code": 0,
+            "original_token_count": 69,
+            "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex\",\"sourceFiles\":5,\"frozenBytes\":5928,\"frozenSha256\":\"41d957cac507af32a20a259e181e460d0e2fc0033f62c99808b95d826fd6e758\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+          }
+        ],
+        [
+          "external-preflight-exec-result.json",
+          {
+            "chunk_id": "132521",
+            "wall_time_seconds": 0.0000065,
+            "exit_code": 0,
+            "original_token_count": 55,
+            "output": "freeze-saved-menu-worker-progress-proof.mjs: OK\nfrozen.json: OK\nsaved-menu-snapshot-custody-prepare.mjs: OK\nsaved-menu-snapshot-progress.mjs: OK\nsaved-menu-worker-progress.mjs: OK\nsaved-menu-worker-progress.test.mjs: OK\n"
+          }
+        ],
+        [
+          "exec-result.json",
+          {
+            "chunk_id": "6a9086",
+            "wall_time_seconds": 0.000006208,
+            "exit_code": 1,
+            "original_token_count": 4519,
+            "output": "✔ worker progress is persisted before its request is acknowledged (1.103625ms)\n✖ invalid envelope fields never reach the persistence port (0.471375ms)\n✖ every channel identity field must match its captured value (0.109459ms)\n✖ request sequence is contiguous and cannot be replayed (0.083833ms)\n✖ canonical field ordering binds the same request digest (0.284708ms)\n✖ metadata is bounded scalar own data with reserved provenance fields (0.251ms)\n✖ message and metadata hooks cannot execute during rejection (0.071333ms)\n✖ safe null-prototype records and maximum stage length are accepted (0.115125ms)\n✖ only a correctly bound synchronous writer receipt can be acknowledged (0.118458ms)\n✖ global checkpoint receipt sequence may skip but cannot repeat (0.131ms)\n✖ the 128 request bound refuses before a 129th persistence call (1.472208ms)\n✖ a falsey writer failure remains sticky without another write (0.088875ms)\n✖ a rejected request poisons the channel before another write (1.492875ms)\n✖ reentrant requests cannot produce an outer acknowledgement (0.113917ms)\n✖ server configuration is captured and validates data without foreign hooks (0.092834ms)\nℹ tests 15\nℹ suites 0\nℹ pass 1\nℹ fail 14\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46.424458\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:113:1\n✖ invalid envelope fields never reach the persistence port (0.471375ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError): wrong type\n      at refusesBeforeWrite (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:110:10)\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:122:6)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:124:1\n✖ every channel identity field must match its captured value (0.109459ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError): phase\n      at refusesBeforeWrite (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:110:10)\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:128:5)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:131:1\n✖ request sequence is contiguous and cannot be replayed (0.083833ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError): first request must be zero\n      at refusesBeforeWrite (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:110:10)\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:132:3)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:138:1\n✖ canonical field ordering binds the same request digest (0.284708ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + '841b6b70cdfe4766b68cd4df52db8a2ac13f56c5b3b4e2ecabca92769378ef65'\n  - '219f2116b3ac373d58905bcc98973e3ac2efefc7778706db18bd6b1427797a94'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:143:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '841b6b70cdfe4766b68cd4df52db8a2ac13f56c5b3b4e2ecabca92769378ef65',\n    expected: '219f2116b3ac373d58905bcc98973e3ac2efefc7778706db18bd6b1427797a94',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:146:1\n✖ metadata is bounded scalar own data with reserved provenance fields (0.251ms)\n  AssertionError [ERR_ASSERTION]: nested object\n  \n  1 !== 0\n  \n      at refusesBeforeWrite (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:111:10)\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:158:43)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:160:1\n✖ message and metadata hooks cannot execute during rejection (0.071333ms)\n  AssertionError [ERR_ASSERTION]: packet-proxy\n      at refusesBeforeWrite (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:110:10)\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:170:5)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: Error: Foreign hook ran\n        at Object.trap (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:164:41)\n        at JSON.stringify (<anonymous>)\n        at Object.receive (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.mjs:8:38)\n        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:110:32\n        at getActual (node:assert:611:5)\n        at strict.throws (node:assert:759:24)\n        at refusesBeforeWrite (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:110:10)\n        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:170:5)\n        at Test.runInAsyncScope (node:async_hooks:227:14)\n        at Test.run (node:internal/test_runner/test:1397:25),\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:174:1\n✖ safe null-prototype records and maximum stage length are accepted (0.115125ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).\n      at refusesBeforeWrite (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:110:10)\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:181:89)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:183:1\n✖ only a correctly bound synchronous writer receipt can be acknowledged (0.118458ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError): foreign path\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:193:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:197:1\n✖ global checkpoint receipt sequence may skip but cannot repeat (0.131ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:200:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:203:1\n✖ the 128 request bound refuses before a 129th persistence call (1.472208ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  129 !== 128\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:210:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 129,\n    expected: 128,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:212:1\n✖ a falsey writer failure remains sticky without another write (0.088875ms)\n  AssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:216:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:219:1\n✖ a rejected request poisons the channel before another write (1.492875ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(original instanceof TypeError)\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:223:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:227:1\n✖ reentrant requests cannot produce an outer acknowledgement (0.113917ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:233:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:237:1\n✖ server configuration is captured and validates data without foreign hooks (0.092834ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  999 !== 101\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs:242:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 999,\n    expected: 101,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+          }
+        ]
+      ]
+    },
+    {
+      "root": "saved-menu-worker-progress-cycle-02-green.noindex",
+      "originalApiReturns": [
+        [
+          "freeze-exec-result.json",
+          {
+            "chunk_id": "53b12a",
+            "wall_time_seconds": 0.118920875,
+            "exit_code": 0,
+            "original_token_count": 69,
+            "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-green.noindex\",\"sourceFiles\":5,\"frozenBytes\":5935,\"frozenSha256\":\"383df4c09d83e77bba7f45910a0d7c2f44c535aa0284df9b1e5c2164d606f8c9\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+          }
+        ],
+        [
+          "external-preflight-exec-result.json",
+          {
+            "chunk_id": "664420",
+            "wall_time_seconds": 0.000005041,
+            "exit_code": 0,
+            "original_token_count": 55,
+            "output": "freeze-saved-menu-worker-progress-proof.mjs: OK\nfrozen.json: OK\nsaved-menu-snapshot-custody-prepare.mjs: OK\nsaved-menu-snapshot-progress.mjs: OK\nsaved-menu-worker-progress.mjs: OK\nsaved-menu-worker-progress.test.mjs: OK\n"
+          }
+        ],
+        [
+          "exec-result.json",
+          {
+            "chunk_id": "bfe394",
+            "wall_time_seconds": 0.000006667,
+            "exit_code": 0,
+            "original_token_count": 324,
+            "output": "✔ worker progress is persisted before its request is acknowledged (1.734ms)\n✔ invalid envelope fields never reach the persistence port (0.338666ms)\n✔ every channel identity field must match its captured value (0.177209ms)\n✔ request sequence is contiguous and cannot be replayed (0.232583ms)\n✔ canonical field ordering binds the same request digest (0.17575ms)\n✔ metadata is bounded scalar own data with reserved provenance fields (1.4785ms)\n✔ message and metadata hooks cannot execute during rejection (0.120834ms)\n✔ safe null-prototype records and maximum stage length are accepted (0.178834ms)\n✔ only a correctly bound synchronous writer receipt can be acknowledged (0.362833ms)\n✔ global checkpoint receipt sequence may skip but cannot repeat (0.138542ms)\n✔ the 128 request bound refuses before a 129th persistence call (3.503875ms)\n✔ a falsey writer failure remains sticky without another write (0.121292ms)\n✔ a rejected request poisons the channel before another write (0.111833ms)\n✔ reentrant requests cannot produce an outer acknowledgement (0.073333ms)\n✔ server configuration is captured and validates data without foreign hooks (0.217875ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46.306917\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

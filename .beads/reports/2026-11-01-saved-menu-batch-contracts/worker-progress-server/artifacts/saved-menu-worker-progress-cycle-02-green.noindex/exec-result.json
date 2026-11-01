@@ -1,0 +1,7 @@
+{
+  "chunk_id": "bfe394",
+  "wall_time_seconds": 0.000006667,
+  "exit_code": 0,
+  "original_token_count": 324,
+  "output": "✔ worker progress is persisted before its request is acknowledged (1.734ms)\n✔ invalid envelope fields never reach the persistence port (0.338666ms)\n✔ every channel identity field must match its captured value (0.177209ms)\n✔ request sequence is contiguous and cannot be replayed (0.232583ms)\n✔ canonical field ordering binds the same request digest (0.17575ms)\n✔ metadata is bounded scalar own data with reserved provenance fields (1.4785ms)\n✔ message and metadata hooks cannot execute during rejection (0.120834ms)\n✔ safe null-prototype records and maximum stage length are accepted (0.178834ms)\n✔ only a correctly bound synchronous writer receipt can be acknowledged (0.362833ms)\n✔ global checkpoint receipt sequence may skip but cannot repeat (0.138542ms)\n✔ the 128 request bound refuses before a 129th persistence call (3.503875ms)\n✔ a falsey writer failure remains sticky without another write (0.121292ms)\n✔ a rejected request poisons the channel before another write (0.111833ms)\n✔ reentrant requests cannot produce an outer acknowledgement (0.073333ms)\n✔ server configuration is captured and validates data without foreign hooks (0.217875ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46.306917\n"
+}

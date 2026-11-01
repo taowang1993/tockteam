@@ -1,0 +1,7 @@
+{
+  "chunk_id": "132521",
+  "wall_time_seconds": 0.0000065,
+  "exit_code": 0,
+  "original_token_count": 55,
+  "output": "freeze-saved-menu-worker-progress-proof.mjs: OK\nfrozen.json: OK\nsaved-menu-snapshot-custody-prepare.mjs: OK\nsaved-menu-snapshot-progress.mjs: OK\nsaved-menu-worker-progress.mjs: OK\nsaved-menu-worker-progress.test.mjs: OK\n"
+}

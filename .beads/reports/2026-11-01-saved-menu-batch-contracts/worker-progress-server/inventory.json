@@ -1,0 +1,728 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Pure server TDD",
+  "fileCount": 41,
+  "sourceFileCount": 21,
+  "sourceBytes": 133490,
+  "inventoryBytes": 184205,
+  "fullGoalComplete": false,
+  "requiresExternalExecutionOriginAuthentication": true,
+  "roots": [
+    {
+      "name": "saved-menu-worker-progress-cycle-01-red.noindex",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex",
+      "rootDirectoryIdentity": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex",
+        "dev": 16777234,
+        "ino": 521569285,
+        "uid": 501,
+        "mode": 16832
+      },
+      "entryNames": [
+        "SHA256SUMS",
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "freeze-saved-menu-worker-progress-proof.mjs",
+        "frozen.json",
+        "saved-menu-snapshot-custody-prepare.mjs",
+        "saved-menu-snapshot-progress.mjs",
+        "saved-menu-worker-progress.mjs",
+        "saved-menu-worker-progress.test.mjs"
+      ],
+      "entryCount": 10,
+      "frozenSha256": "e81d831542f057604776edfe401b34a96a87f7c2d8854bfdc450d3f5db201d20",
+      "recordedExecution": {
+        "chunkId": "ab0f48",
+        "exitCode": 1,
+        "testCounts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1
+        },
+        "executionOriginAuthenticated": false
+      }
+    },
+    {
+      "name": "saved-menu-worker-progress-cycle-01-green.noindex",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-green.noindex",
+      "rootDirectoryIdentity": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-green.noindex",
+        "dev": 16777234,
+        "ino": 521569327,
+        "uid": 501,
+        "mode": 16832
+      },
+      "entryNames": [
+        "SHA256SUMS",
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "freeze-saved-menu-worker-progress-proof.mjs",
+        "frozen.json",
+        "saved-menu-snapshot-custody-prepare.mjs",
+        "saved-menu-snapshot-progress.mjs",
+        "saved-menu-worker-progress.mjs",
+        "saved-menu-worker-progress.test.mjs"
+      ],
+      "entryCount": 10,
+      "frozenSha256": "2fe5441ebd1d8e3cced909d8e5fb8d345ce9ceab9b3ee8e595f796db830aad8e",
+      "recordedExecution": {
+        "chunkId": "4f2659",
+        "exitCode": 0,
+        "testCounts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0
+        },
+        "executionOriginAuthenticated": false
+      }
+    },
+    {
+      "name": "saved-menu-worker-progress-cycle-02-red.noindex",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex",
+      "rootDirectoryIdentity": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-red.noindex",
+        "dev": 16777234,
+        "ino": 521569456,
+        "uid": 501,
+        "mode": 16832
+      },
+      "entryNames": [
+        "SHA256SUMS",
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "freeze-saved-menu-worker-progress-proof.mjs",
+        "frozen.json",
+        "saved-menu-snapshot-custody-prepare.mjs",
+        "saved-menu-snapshot-progress.mjs",
+        "saved-menu-worker-progress.mjs",
+        "saved-menu-worker-progress.test.mjs"
+      ],
+      "entryCount": 10,
+      "frozenSha256": "41d957cac507af32a20a259e181e460d0e2fc0033f62c99808b95d826fd6e758",
+      "recordedExecution": {
+        "chunkId": "6a9086",
+        "exitCode": 1,
+        "testCounts": {
+          "tests": 15,
+          "pass": 1,
+          "fail": 14
+        },
+        "executionOriginAuthenticated": false
+      }
+    },
+    {
+      "name": "saved-menu-worker-progress-cycle-02-green.noindex",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-green.noindex",
+      "rootDirectoryIdentity": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-02-green.noindex",
+        "dev": 16777234,
+        "ino": 521569536,
+        "uid": 501,
+        "mode": 16832
+      },
+      "entryNames": [
+        "SHA256SUMS",
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "freeze-saved-menu-worker-progress-proof.mjs",
+        "frozen.json",
+        "saved-menu-snapshot-custody-prepare.mjs",
+        "saved-menu-snapshot-progress.mjs",
+        "saved-menu-worker-progress.mjs",
+        "saved-menu-worker-progress.test.mjs"
+      ],
+      "entryCount": 10,
+      "frozenSha256": "383df4c09d83e77bba7f45910a0d7c2f44c535aa0284df9b1e5c2164d606f8c9",
+      "recordedExecution": {
+        "chunkId": "bfe394",
+        "exitCode": 0,
+        "testCounts": {
+          "tests": 15,
+          "pass": 15,
+          "fail": 0
+        },
+        "executionOriginAuthenticated": false
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/exec-result.json",
+      "bytes": 331,
+      "sha256": "859e35006313612153947dcb0863e9be2f8e76d8c3b96ff0c240fbe3ceaa318e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569350",
+        "uid": "501",
+        "mode": "33152",
+        "size": "331",
+        "mtimeNs": "1793512620923354780",
+        "ctimeNs": "1793512620923354780"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 353,
+      "sha256": "c4fa4e217e1b95410def44968a5c3fa4763dc8bda1a7dedb6e4ec518fa76ea5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569349",
+        "uid": "501",
+        "mode": "33152",
+        "size": "353",
+        "mtimeNs": "1793512620919830446",
+        "ctimeNs": "1793512620919830446"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 420,
+      "sha256": "fa420462c3b826aaff91cf4ab51b07d0161f6ef9047241bad6f7f8967c39fb32",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569348",
+        "uid": "501",
+        "mode": "33152",
+        "size": "420",
+        "mtimeNs": "1793512620914609859",
+        "ctimeNs": "1793512620914609859"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569332",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7978",
+        "mtimeNs": "1793512612039660131",
+        "ctimeNs": "1793512612039660131"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/frozen.json",
+      "bytes": 5929,
+      "sha256": "2fe5441ebd1d8e3cced909d8e5fb8d345ce9ceab9b3ee8e595f796db830aad8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569333",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5929",
+        "mtimeNs": "1793512612042838390",
+        "ctimeNs": "1793512612042838390"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569331",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793512612035797805",
+        "ctimeNs": "1793512612035797805"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569330",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793512612032786000",
+        "ctimeNs": "1793512612032786000"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 976,
+      "sha256": "209e898b5833d698774fb1097b7c0b5507dade7213ea71cb1e796370a77b87f0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569328",
+        "uid": "501",
+        "mode": "33152",
+        "size": "976",
+        "mtimeNs": "1793512612023933331",
+        "ctimeNs": "1793512612023933331"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 2448,
+      "sha256": "b756d60319d4e8d3c870dcb9dff5f44bbb767e77e465964ae842d11cfca6b4ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569329",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2448",
+        "mtimeNs": "1793512612029207833",
+        "ctimeNs": "1793512612029207833"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "dce21103cf3b17bb4ce71d8ccb4ad8fd954212fd5395cbf615edb914f5f08372",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569334",
+        "uid": "501",
+        "mode": "33152",
+        "size": "592",
+        "mtimeNs": "1793512612045745073",
+        "ctimeNs": "1793512612045745073"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1262,
+      "sha256": "27d5ed8083c4d05eb83856959db9118f038cca33baeca5989e4c43c545956615",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569307",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1262",
+        "mtimeNs": "1793512599946432831",
+        "ctimeNs": "1793512599946432831"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 353,
+      "sha256": "4fe9716ea97fd6bc50a3536133a37736b55120e201ca3217a2bb2d3648cc9ea0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569306",
+        "uid": "501",
+        "mode": "33152",
+        "size": "353",
+        "mtimeNs": "1793512599942553380",
+        "ctimeNs": "1793512599942553380"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 418,
+      "sha256": "962460e4c82d3bf2bf2a38659e06b3f23bedb7dd72e245c8a409a7d27046d341",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569305",
+        "uid": "501",
+        "mode": "33152",
+        "size": "418",
+        "mtimeNs": "1793512599938501641",
+        "ctimeNs": "1793512599938501641"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569290",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7978",
+        "mtimeNs": "1793512585487637750",
+        "ctimeNs": "1793512585487637750"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/frozen.json",
+      "bytes": 5925,
+      "sha256": "e81d831542f057604776edfe401b34a96a87f7c2d8854bfdc450d3f5db201d20",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569291",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5925",
+        "mtimeNs": "1793512585490521683",
+        "ctimeNs": "1793512585490521683"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569289",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793512585483457056",
+        "ctimeNs": "1793512585483457056"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569288",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793512585480559998",
+        "ctimeNs": "1793512585480559998"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 271,
+      "sha256": "a7d14f6726eef0b004df47ea47030bba51cf56088fe05f277b63471d510bbe69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569286",
+        "uid": "501",
+        "mode": "33152",
+        "size": "271",
+        "mtimeNs": "1793512585471707871",
+        "ctimeNs": "1793512585471707871"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 2448,
+      "sha256": "b756d60319d4e8d3c870dcb9dff5f44bbb767e77e465964ae842d11cfca6b4ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569287",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2448",
+        "mtimeNs": "1793512585476836543",
+        "ctimeNs": "1793512585476836543"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "48f74a605c6bd35e3c9229cf4dc87e12ce966c394a489032156fa4e9ee8fb5fb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569292",
+        "uid": "501",
+        "mode": "33152",
+        "size": "592",
+        "mtimeNs": "1793512585493409657",
+        "ctimeNs": "1793512585493409657"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/exec-result.json",
+      "bytes": 1446,
+      "sha256": "1aeb288da1ae4fab10572043d31b9777df2ab209cad35783617b56f4593b7f4b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569566",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1446",
+        "mtimeNs": "1793512853215630352",
+        "ctimeNs": "1793512853215630352"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "bytes": 353,
+      "sha256": "dd1c392297c78a372b69aa5c9249f3c4806a2b0e42de6b3540d6e6105aa03c43",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569565",
+        "uid": "501",
+        "mode": "33152",
+        "size": "353",
+        "mtimeNs": "1793512853212035186",
+        "ctimeNs": "1793512853212035186"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 420,
+      "sha256": "0a8754b078f973bbab1a06b843e551e12033f3cf200c7323985a2233bf7845da",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569564",
+        "uid": "501",
+        "mode": "33152",
+        "size": "420",
+        "mtimeNs": "1793512853206768892",
+        "ctimeNs": "1793512853206768892"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569541",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7978",
+        "mtimeNs": "1793512816319744430",
+        "ctimeNs": "1793512816319744430"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/frozen.json",
+      "bytes": 5935,
+      "sha256": "383df4c09d83e77bba7f45910a0d7c2f44c535aa0284df9b1e5c2164d606f8c9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569542",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5935",
+        "mtimeNs": "1793512816322820608",
+        "ctimeNs": "1793512816322820608"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569540",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793512816316765708",
+        "ctimeNs": "1793512816316765708"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569539",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793512816312934047",
+        "ctimeNs": "1793512816312934047"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 8311,
+      "sha256": "9fcdec225ad6fca80fb6d9fb6618900d53b972def9a1d1750638e2819aac8cf6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569537",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8311",
+        "mtimeNs": "1793512816304884318",
+        "ctimeNs": "1793512816304884318"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 12326,
+      "sha256": "18da6e4e2a31ff1bbf859e0d9d0305d0566d580bbb000fee6310ce9159aef4a6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569538",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12326",
+        "mtimeNs": "1793512816309034221",
+        "ctimeNs": "1793512816309034221"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-green.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "80241527c2a51f36287ed263afc84e3f1612e2dbe83bab0d89ad15d88fe615e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569543",
+        "uid": "501",
+        "mode": "33152",
+        "size": "592",
+        "mtimeNs": "1793512816325841371",
+        "ctimeNs": "1793512816325841371"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/exec-result.json",
+      "bytes": 18508,
+      "sha256": "fbd29f1efd13a0e566e8e4a2a3e2e4353e1dc407aa8737ef5da28c25b8798414",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569484",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18508",
+        "mtimeNs": "1793512737338469967",
+        "ctimeNs": "1793512737338469967"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/external-preflight-exec-result.json",
+      "bytes": 351,
+      "sha256": "72c9747beed498d79bc50904b653f7cfee01066b17ff9b2244a319a558ef3e06",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569483",
+        "uid": "501",
+        "mode": "33152",
+        "size": "351",
+        "mtimeNs": "1793512737334621140",
+        "ctimeNs": "1793512737334621140"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/freeze-exec-result.json",
+      "bytes": 415,
+      "sha256": "443509a966686c0a4c3dcac32dfa8a127ec697f0096fdb4b1837e1a5b8161081",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569482",
+        "uid": "501",
+        "mode": "33152",
+        "size": "415",
+        "mtimeNs": "1793512737328569239",
+        "ctimeNs": "1793512737328569239"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569461",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7978",
+        "mtimeNs": "1793512723872316430",
+        "ctimeNs": "1793512723872316430"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/frozen.json",
+      "bytes": 5928,
+      "sha256": "41d957cac507af32a20a259e181e460d0e2fc0033f62c99808b95d826fd6e758",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569462",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5928",
+        "mtimeNs": "1793512723875389151",
+        "ctimeNs": "1793512723875389151"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569460",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793512723868409646",
+        "ctimeNs": "1793512723868409646"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569459",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793512723864532361",
+        "ctimeNs": "1793512723864532361"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 976,
+      "sha256": "209e898b5833d698774fb1097b7c0b5507dade7213ea71cb1e796370a77b87f0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569457",
+        "uid": "501",
+        "mode": "33152",
+        "size": "976",
+        "mtimeNs": "1793512723855507903",
+        "ctimeNs": "1793512723855507903"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 12326,
+      "sha256": "18da6e4e2a31ff1bbf859e0d9d0305d0566d580bbb000fee6310ce9159aef4a6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569458",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12326",
+        "mtimeNs": "1793512723860672783",
+        "ctimeNs": "1793512723860672783"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-cycle-02-red.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "bf43f2c37ac7c15a1463b5491edd3aceed4d00d4b3873ffa5513baa1cfec82d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569463",
+        "uid": "501",
+        "mode": "33152",
+        "size": "592",
+        "mtimeNs": "1793512723878325916",
+        "ctimeNs": "1793512723878325916"
+      }
+    },
+    {
+      "path": "saved-menu-worker-progress-draft-01.test.mjs",
+      "bytes": 2452,
+      "sha256": "d9b49c0e6028f342332918245edd565abd4d0e9c3cde8fca0fdc936d165585a2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569272",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2452",
+        "mtimeNs": "1793512577253434254",
+        "ctimeNs": "1793512577253434254"
+      }
+    }
+  ]
+}

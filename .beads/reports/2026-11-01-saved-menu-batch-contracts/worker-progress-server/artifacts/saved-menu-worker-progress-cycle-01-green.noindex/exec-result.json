@@ -1,0 +1,7 @@
+{
+  "chunk_id": "4f2659",
+  "wall_time_seconds": 0.000005959,
+  "exit_code": 0,
+  "original_token_count": 49,
+  "output": "✔ worker progress is persisted before its request is acknowledged (0.930708ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 36.970292\n"
+}

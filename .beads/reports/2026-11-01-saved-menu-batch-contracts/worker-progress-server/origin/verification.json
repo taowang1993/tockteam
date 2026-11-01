@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "a357b1fc66ac39893e5e4ea5a634edbd6fe43fa3",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "inventorySha256": "a92e1ddcf8ecc2c6f706fa653bf2ecb9f821c0b906d14c5608bee96b257f25e6",
+  "inventoriedFiles": 41,
+  "inventoriedBytes": 184205,
+  "sourceCodeFiles": 21,
+  "sourceCodeBytes": 133490,
+  "sourcePinsSha256": "bd384e3477cdfaf45c1a3ff2323fbc7220c7374841d8137d922267bb9fbda0c7",
+  "originalApiDocumentSha256": "0e4ec05d8565e39286b25738c7bfca3fe8b305c08935cc0ba2358fc70746d556",
+  "originalApiReturnsJoined": 12,
+  "verifier": {
+    "path": "work/verify-saved-menu-worker-progress-server-inventory.mjs",
+    "bytes": 12569,
+    "sha256": "f17015fd953a664748eaaad1c7bef547cf1672bda451ba9ebd14521e2b37558e"
+  },
+  "actualReadOnlyVerifierReturn": {
+    "chunk_id": "6bbab1",
+    "wall_time_seconds": 0.025427,
+    "exit_code": 0,
+    "original_token_count": 108,
+    "output": "{\"inventorySha256\":\"a92e1ddcf8ecc2c6f706fa653bf2ecb9f821c0b906d14c5608bee96b257f25e6\",\"files\":41,\"sourceBytes\":184205,\"sourcePinsSha256\":\"bd384e3477cdfaf45c1a3ff2323fbc7220c7374841d8137d922267bb9fbda0c7\",\"originalApiReturnsJoined\":12,\"historicalTests\":32,\"historicalPass\":17,\"historicalFail\":15,\"finalTests\":15,\"finalPass\":15,\"purePortsOnly\":true,\"actualWriterExercised\":false,\"clientImplemented\":false,\"fullGoalComplete\":false}\n"
+  },
+  "serverReviewSha256": "36fe746e385a3d09de1d14da90e54d81b3821c5095127549a9d8e8cb9ce14d32",
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "purePortsOnly": true,
+  "actualWriterExercised": false,
+  "clientImplemented": false,
+  "workerProcessCreated": false,
+  "fixtureCreated": false,
+  "fullBuilderInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "performanceMeasured": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

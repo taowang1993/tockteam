@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Pure worker progress primary TDD; no filesystem fixture or worker process",
+  "sourceHead": "a357b1fc66ac39893e5e4ea5a634edbd6fe43fa3",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "proofRoot": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex",
+    "dev": 16777234,
+    "ino": 521569285,
+    "uid": 501,
+    "mode": 16832
+  },
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "ledger": {
+    "sha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521218378",
+      "uid": "501",
+      "mode": "33152",
+      "size": "880735",
+      "mtimeNs": "1793472386557062111",
+      "ctimeNs": "1793472386557062111"
+    }
+  },
+  "sources": [
+    {
+      "name": "saved-menu-worker-progress.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress.mjs",
+      "bytes": 271,
+      "sha256": "a7d14f6726eef0b004df47ea47030bba51cf56088fe05f277b63471d510bbe69",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521569218",
+        "uid": "501",
+        "mode": "33152",
+        "size": "271",
+        "mtimeNs": "1793512501899961570",
+        "ctimeNs": "1793512501899961570"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521569286",
+        "uid": "501",
+        "mode": "33152",
+        "size": "271",
+        "mtimeNs": "1793512585471707871",
+        "ctimeNs": "1793512585471707871"
+      }
+    },
+    {
+      "name": "saved-menu-worker-progress.test.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress.test.mjs",
+      "bytes": 2448,
+      "sha256": "b756d60319d4e8d3c870dcb9dff5f44bbb767e77e465964ae842d11cfca6b4ad",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521569252",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2448",
+        "mtimeNs": "1793512577253537043",
+        "ctimeNs": "1793512577253537043"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521569287",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2448",
+        "mtimeNs": "1793512585476836543",
+        "ctimeNs": "1793512585476836543"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521250886",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2285",
+        "mtimeNs": "1793479252763155047",
+        "ctimeNs": "1793479252763155047"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521569288",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793512585480559998",
+        "ctimeNs": "1793512585480559998"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521569289",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793512585483457056",
+        "ctimeNs": "1793512585483457056"
+      }
+    },
+    {
+      "name": "freeze-saved-menu-worker-progress-proof.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521569251",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7978",
+        "mtimeNs": "1793512544279794378",
+        "ctimeNs": "1793512544279794378"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521569290",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7978",
+        "mtimeNs": "1793512585487637750",
+        "ctimeNs": "1793512585487637750"
+      }
+    }
+  ],
+  "invocation": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "executionStateAtFreeze": "Not yet invoked",
+  "workerProcessCreated": false,
+  "fixtureCreated": false,
+  "actualNativeAddonLoaded": false,
+  "hostResourcesRead": false,
+  "benchmarkClockRead": false,
+  "performanceMeasured": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

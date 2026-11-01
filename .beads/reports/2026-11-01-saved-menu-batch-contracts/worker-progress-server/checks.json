@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pure first-party worker progress server only",
+  "sourceHead": "a357b1fc66ac39893e5e4ea5a634edbd6fe43fa3",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "inventorySha256": "a92e1ddcf8ecc2c6f706fa653bf2ecb9f821c0b906d14c5608bee96b257f25e6",
+  "sourcePinsSha256": "bd384e3477cdfaf45c1a3ff2323fbc7220c7374841d8137d922267bb9fbda0c7",
+  "inventoriedFiles": 41,
+  "inventoriedBytes": 184205,
+  "sourceCodeFiles": 21,
+  "sourceCodeBytes": 133490,
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/exec-result.json",
+      "bytes": 331,
+      "sha256": "859e35006313612153947dcb0863e9be2f8e76d8c3b96ff0c240fbe3ceaa318e",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 353,
+      "sha256": "c4fa4e217e1b95410def44968a5c3fa4763dc8bda1a7dedb6e4ec518fa76ea5a",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 420,
+      "sha256": "fa420462c3b826aaff91cf4ab51b07d0161f6ef9047241bad6f7f8967c39fb32",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/freeze-saved-menu-worker-progress-proof.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/frozen.json",
+      "bytes": 5929,
+      "sha256": "2fe5441ebd1d8e3cced909d8e5fb8d345ce9ceab9b3ee8e595f796db830aad8e",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 976,
+      "sha256": "209e898b5833d698774fb1097b7c0b5507dade7213ea71cb1e796370a77b87f0",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-worker-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 2448,
+      "sha256": "b756d60319d4e8d3c870dcb9dff5f44bbb767e77e465964ae842d11cfca6b4ad",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/saved-menu-worker-progress.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "dce21103cf3b17bb4ce71d8ccb4ad8fd954212fd5395cbf615edb914f5f08372",
+      "source": "saved-menu-worker-progress-cycle-01-green.noindex/SHA256SUMS"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1262,
+      "sha256": "27d5ed8083c4d05eb83856959db9118f038cca33baeca5989e4c43c545956615",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 353,
+      "sha256": "4fe9716ea97fd6bc50a3536133a37736b55120e201ca3217a2bb2d3648cc9ea0",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 418,
+      "sha256": "962460e4c82d3bf2bf2a38659e06b3f23bedb7dd72e245c8a409a7d27046d341",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/freeze-saved-menu-worker-progress-proof.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/frozen.json",
+      "bytes": 5925,
+      "sha256": "e81d831542f057604776edfe401b34a96a87f7c2d8854bfdc450d3f5db201d20",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 271,
+      "sha256": "a7d14f6726eef0b004df47ea47030bba51cf56088fe05f277b63471d510bbe69",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 2448,
+      "sha256": "b756d60319d4e8d3c870dcb9dff5f44bbb767e77e465964ae842d11cfca6b4ad",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "48f74a605c6bd35e3c9229cf4dc87e12ce966c394a489032156fa4e9ee8fb5fb",
+      "source": "saved-menu-worker-progress-cycle-01-red.noindex/SHA256SUMS"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/exec-result.json",
+      "bytes": 1446,
+      "sha256": "1aeb288da1ae4fab10572043d31b9777df2ab209cad35783617b56f4593b7f4b",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "bytes": 353,
+      "sha256": "dd1c392297c78a372b69aa5c9249f3c4806a2b0e42de6b3540d6e6105aa03c43",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 420,
+      "sha256": "0a8754b078f973bbab1a06b843e551e12033f3cf200c7323985a2233bf7845da",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/freeze-saved-menu-worker-progress-proof.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/frozen.json",
+      "bytes": 5935,
+      "sha256": "383df4c09d83e77bba7f45910a0d7c2f44c535aa0284df9b1e5c2164d606f8c9",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-snapshot-custody-prepare.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-snapshot-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 8311,
+      "sha256": "9fcdec225ad6fca80fb6d9fb6618900d53b972def9a1d1750638e2819aac8cf6",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-worker-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 12326,
+      "sha256": "18da6e4e2a31ff1bbf859e0d9d0305d0566d580bbb000fee6310ce9159aef4a6",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/saved-menu-worker-progress.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-green.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "80241527c2a51f36287ed263afc84e3f1612e2dbe83bab0d89ad15d88fe615e1",
+      "source": "saved-menu-worker-progress-cycle-02-green.noindex/SHA256SUMS"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/exec-result.json",
+      "bytes": 18508,
+      "sha256": "fbd29f1efd13a0e566e8e4a2a3e2e4353e1dc407aa8737ef5da28c25b8798414",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/external-preflight-exec-result.json",
+      "bytes": 351,
+      "sha256": "72c9747beed498d79bc50904b653f7cfee01066b17ff9b2244a319a558ef3e06",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/freeze-exec-result.json",
+      "bytes": 415,
+      "sha256": "443509a966686c0a4c3dcac32dfa8a127ec697f0096fdb4b1837e1a5b8161081",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/freeze-saved-menu-worker-progress-proof.mjs",
+      "bytes": 7978,
+      "sha256": "e5bbd12f21c96d5e2b0b5f3b6a53e444c65e54a04698bffb25738b987d19336e",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/freeze-saved-menu-worker-progress-proof.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/frozen.json",
+      "bytes": 5928,
+      "sha256": "41d957cac507af32a20a259e181e460d0e2fc0033f62c99808b95d826fd6e758",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-snapshot-custody-prepare.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-snapshot-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 976,
+      "sha256": "209e898b5833d698774fb1097b7c0b5507dade7213ea71cb1e796370a77b87f0",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs",
+      "bytes": 12326,
+      "sha256": "18da6e4e2a31ff1bbf859e0d9d0305d0566d580bbb000fee6310ce9159aef4a6",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/saved-menu-worker-progress.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-cycle-02-red.noindex/SHA256SUMS",
+      "bytes": 592,
+      "sha256": "bf43f2c37ac7c15a1463b5491edd3aceed4d00d4b3873ffa5513baa1cfec82d2",
+      "source": "saved-menu-worker-progress-cycle-02-red.noindex/SHA256SUMS"
+    },
+    {
+      "path": "artifacts/saved-menu-worker-progress-draft-01.test.mjs",
+      "bytes": 2452,
+      "sha256": "d9b49c0e6028f342332918245edd565abd4d0e9c3cde8fca0fdc936d165585a2",
+      "source": "saved-menu-worker-progress-draft-01.test.mjs"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 23545,
+      "sha256": "a92e1ddcf8ecc2c6f706fa653bf2ecb9f821c0b906d14c5608bee96b257f25e6",
+      "source": "saved-menu-worker-progress-server-inventory-01.json"
+    },
+    {
+      "path": "report.md",
+      "bytes": 4238,
+      "sha256": "90caecc1138fb837c7fd770838be86c59d4c8fa694368c6ef50641194bef34ff",
+      "source": "saved-menu-worker-progress-server-report.md"
+    },
+    {
+      "path": "reviews/server-review.md",
+      "bytes": 3944,
+      "sha256": "36fe746e385a3d09de1d14da90e54d81b3821c5095127549a9d8e8cb9ce14d32",
+      "source": "saved-menu-worker-progress-server-review.md"
+    },
+    {
+      "path": "origin/original-api.json",
+      "bytes": 26692,
+      "sha256": "0e4ec05d8565e39286b25738c7bfca3fe8b305c08935cc0ba2358fc70746d556",
+      "source": "saved-menu-worker-progress-server-original-api.json"
+    },
+    {
+      "path": "origin/verification.json",
+      "bytes": 1915,
+      "sha256": "844e0995e6fdf8600bd38eceec26bfabeea8ee733054ff6b909ae499a5c1984b",
+      "source": "saved-menu-worker-progress-server-origin-verification.json"
+    },
+    {
+      "path": "tools/verify-original-inventory.mjs",
+      "bytes": 12569,
+      "sha256": "f17015fd953a664748eaaad1c7bef547cf1672bda451ba9ebd14521e2b37558e",
+      "source": "verify-saved-menu-worker-progress-server-inventory.mjs"
+    },
+    {
+      "path": "tools/archive-worker-progress-server.mjs",
+      "bytes": 13152,
+      "sha256": "6f634bbd71f97772092fd49278e64e686ae0ab39221888ec62c959f2e59cd67b",
+      "source": "archive-saved-menu-worker-progress-server.mjs"
+    },
+    {
+      "path": "tools/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-snapshot-custody-prepare.mjs"
+    }
+  ],
+  "actualReadOnlyOriginVerification": {
+    "chunk_id": "6bbab1",
+    "wall_time_seconds": 0.025427,
+    "exit_code": 0,
+    "original_token_count": 108,
+    "output": "{\"inventorySha256\":\"a92e1ddcf8ecc2c6f706fa653bf2ecb9f821c0b906d14c5608bee96b257f25e6\",\"files\":41,\"sourceBytes\":184205,\"sourcePinsSha256\":\"bd384e3477cdfaf45c1a3ff2323fbc7220c7374841d8137d922267bb9fbda0c7\",\"originalApiReturnsJoined\":12,\"historicalTests\":32,\"historicalPass\":17,\"historicalFail\":15,\"finalTests\":15,\"finalPass\":15,\"purePortsOnly\":true,\"actualWriterExercised\":false,\"clientImplemented\":false,\"fullGoalComplete\":false}\n"
+  },
+  "finalFocusedRun": {
+    "chunk": "bfe394",
+    "exitCode": 0,
+    "tests": 15,
+    "pass": 15,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "historicalTests": 32,
+  "historicalPass": 17,
+  "historicalFail": 15,
+  "testDraftPortSignatureCorrectedBeforeExecution": true,
+  "currentFindings": 0,
+  "productFindings": 0,
+  "trustedSynchronousWriterRequired": true,
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "actualWriterExercised": false,
+  "clientImplemented": false,
+  "workerProcessCreated": false,
+  "fixtureCreated": false,
+  "collectorIntegrated": false,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "actualHostResourcesRead": false,
+  "benchmarkClockRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "launchAuthorized": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

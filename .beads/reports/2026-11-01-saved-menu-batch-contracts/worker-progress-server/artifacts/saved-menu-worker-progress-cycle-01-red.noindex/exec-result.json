@@ -1,0 +1,7 @@
+{
+  "chunk_id": "ab0f48",
+  "wall_time_seconds": 0.000006167,
+  "exit_code": 1,
+  "original_token_count": 276,
+  "output": "✖ worker progress is persisted before its request is acknowledged (0.741083ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 38.365125\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs:7:1\n✖ worker progress is persisted before its request is acknowledged (0.741083ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 1\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-cycle-01-red.noindex/saved-menu-worker-progress.test.mjs:69:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}
