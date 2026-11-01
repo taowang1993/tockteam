@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-ipc-source-audit",
+  "actualSourceAudit": {
+    "chunk_id": "1aa7c1",
+    "wall_time_seconds": 0.029372709,
+    "exit_code": 0,
+    "original_token_count": 215,
+    "output": "{\"proofFilesRechecked\":92,\"originalApiReturnsJoined\":16,\"tests\":4,\"pass\":2,\"fail\":2,\"fixtureSetupFailures\":0,\"genuineBehaviourRedCycles\":2,\"actualNewChildrenClosed\":2,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":21,\"fixtureAbsences\":2,\"temporaryAbsences\":2,\"removedFixtureBytes\":12253,\"currentOriginalSourcesRechecked\":24,\"currentSourceIdentitiesMatched\":true,\"syntheticRowsOnly\":true,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false,\"results\":[{\"key\":\"ReleaseCycle01Red\",\"kind\":\"controlled\",\"files\":15,\"chunkId\":\"152b08\",\"pass\":0,\"fail\":1},{\"key\":\"ReleaseCycle01Green\",\"kind\":\"controlled\",\"files\":15,\"chunkId\":\"0a28a4\",\"pass\":1,\"fail\":0},{\"key\":\"Cycle01Red\",\"kind\":\"actual-ipc\",\"files\":31,\"chunkId\":\"30c052\",\"pass\":0,\"fail\":1},{\"key\":\"Cycle01Green\",\"kind\":\"actual-ipc\",\"files\":31,\"chunkId\":\"5238d3\",\"pass\":1,\"fail\":0}]}\n"
+  },
+  "actualResultReviewRead": {
+    "chunk_id": "99d910",
+    "wall_time_seconds": 0.000009125,
+    "exit_code": 0,
+    "original_token_count": 1102,
+    "output": "# Saved Menu Comparison IPC Result Review\n\n## Result and Scope\n\n**Current findings: 0. Product findings: 0.** The bounded adapted-child test passed once: actual execution chunk `5238d3`, exit 0, one test passed with no failures, skips, cancellations, todos, or warnings. The read-only source postflight (`0e3658`, exit 0) confirmed the 24 pinned source originals and copies, runtime, external helper, ledger, and clean repository state, and confirmed the test fixture and private TMP were absent. This review used the saved execution and postflight records; it did not rerun code or query any process.\n\nThe actual child used the adapted source and invoked the reviewed comparison-worker adapter over IPC. The parent used the real checkpoint writer, captured each full file identity and receipt before acknowledging it, and collected the transcript only after child retirement. The test verified 19 requests and acknowledgements, retired callbacks, fulfilled parent drain, real child close with no forced signal, owned-listener removal, and receipt-based fixture and empty-TMP cleanup. The strict collector returned nine rows in the required rotation, matched the original pre-ACK receipts and identities, reported all assessment controls false, and left the fixture mutation count unchanged. The run is a successful tiny IPC composition check with synthetic observations.\n\n## Reviewed Pins\n\nThe current bytes still match the reviewed launch decision:\n\n- Child `work/saved-menu-comparison-ipc-child.mjs`: `7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d`.\n- Parent test `work/saved-menu-comparison-ipc.test.mjs`: `88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0`.\n- Actor fixture `work/saved-menu-comparison-ipc-fixture.mjs`: `4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6`.\n- Worker adapter `work/saved-menu-comparison-worker.mjs`: `450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a`.\n- Collector `work/saved-menu-comparison-collector.mjs`: `af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f`.\n- Contract `work/saved-menu-comparison-ipc-contract.md`: `c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447`.\n- Green freezer `work/freeze-saved-menu-comparison-ipc-green-proof.mjs`: `64d4db79ffbe1c4c301ed047bec81a0c492895e466771156983398dc695a93f8`.\n- Prior launch review `work/saved-menu-comparison-ipc-launch-review-03.md`: `1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356`.\n\nAll three review perspectives were applied: code simplification, security and hardening, and performance optimization.\n\n## Historical Finding — Fixed\n\n1. **[P2, private IPC fixture] A remembered setup fault could previously be followed by release.** The controlled injected-port regression reproduced release after a readiness fault (`152b08`, exit 1); adding the pre-release `faulted` check made the same regression pass (`0a28a4`, exit 0). The current fixture checks that state before parent creation and release. This was fixed before the actual adapted-child run and is not a product finding.\n\nThe separate generic-child baseline (`30c052`, exit 1) failed only the expected two-versus-nineteen request-count assertion. Its actor closed normally and the original callbacks, listeners, TMP, and known checkpoint fixture were cleaned up. That baseline was not replayed; its intentional RED is not a current defect.\n\n## Limits and Next Gates\n\nThe nine rows use a no-op parity port and fixed synthetic values, including `1`-millisecond fields and native-call counts. The test does not run the actual comparison harness or parity logic, inspect host resources or clock readings, load a native addon, or measure performance. It also runs only the `saved` mode; the owner-changed mode and its failure path remain unverified. The seven assessment controls stay false, so the collector does not evaluate a gain. These are explicit scope limits, not failures of this small IPC proof.\n\nThis result supports only the exact synthetic IPC, writer, acknowledgement, checkpoint, collection, and cleanup path exercised by this one test. Actual harness/controller lifecycle, real parity and resource sampling, independently proven assessment controls, native integration, performance measurements, larger fixtures, and the broader `.3.7` and full-goal work remain open. No broader launch or completion claim follows from this pass.\n"
+  },
+  "actualResultReviewPinCheck": {
+    "chunk_id": "4589a8",
+    "wall_time_seconds": 0.000004625,
+    "exit_code": 0,
+    "original_token_count": 29,
+    "output": "5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e  work/saved-menu-comparison-ipc-result-review.md\n"
+  },
+  "resultReviewSha256": "5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e",
+  "trustedOperationOriginRequired": true,
+  "producerCodeEvaluatedByAudit": false,
+  "portableCurrentCustodyEstablished": false,
+  "portableCleanupAuthorityEstablished": false,
+  "fullGoalComplete": false,
+  "sourceAuditProgram": {
+    "path": "audit-program.txt",
+    "bytes": 29607,
+    "sha256": "838a838a397b4525314ae8161d7ead43958c65cdbcbb53d8f6269f6bad4fc37e"
+  }
+}

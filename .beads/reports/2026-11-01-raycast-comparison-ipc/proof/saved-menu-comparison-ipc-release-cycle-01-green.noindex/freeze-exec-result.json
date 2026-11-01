@@ -1,0 +1,7 @@
+{
+  "chunk_id": "46e81e",
+  "wall_time_seconds": 0.1407605,
+  "exit_code": 0,
+  "original_token_count": 71,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-green.noindex\",\"sourceFiles\":8,\"frozenBytes\":8902,\"frozenSha256\":\"52fc731087dc35dd9cd5c3d26f30ed4cf1f76c1a996b7a9f7abc1d87044fd808\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

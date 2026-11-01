@@ -1,0 +1,7 @@
+{
+  "chunk_id": "fe9494",
+  "wall_time_seconds": 0.018263958,
+  "exit_code": 0,
+  "original_token_count": 87,
+  "output": "{\"sourceFilesRechecked\":8,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"controlledBehaviourGreen\":true,\"passedTests\":1,\"failedTests\":0,\"fixtureSetupFailures\":0,\"nativeComparisonChildLaunched\":false,\"actualIpcExercised\":false,\"actualFilesystemFixtureCreated\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

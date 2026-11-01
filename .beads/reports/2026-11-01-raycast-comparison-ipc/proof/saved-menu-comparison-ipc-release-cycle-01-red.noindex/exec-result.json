@@ -1,0 +1,7 @@
+{
+  "chunk_id": "152b08",
+  "wall_time_seconds": 0.000006709,
+  "exit_code": 1,
+  "original_token_count": 269,
+  "output": "✖ a remembered startup fault refuses actor release and checkpoint writes (3.43875ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 37.804708\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-release-guard.test.mjs:31:1\n✖ a remembered startup fault refuses actor release and checkpoint writes (3.43875ms)\n  AssertionError [ERR_ASSERTION]: A remembered actor fault must prevent the captured release\n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-release-guard.test.mjs:103:10)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

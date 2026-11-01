@@ -1,0 +1,7 @@
+{
+  "chunk_id": "2b6a5a",
+  "wall_time_seconds": 0.022806375,
+  "exit_code": 0,
+  "original_token_count": 126,
+  "output": "{\"sourceFilesRechecked\":24,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"genuineIpcBaselineBehaviourRed\":true,\"failedTests\":1,\"fixtureSetupFailures\":0,\"actualIpcExercised\":true,\"actualNewChildClosed\":true,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":2,\"ownedListenersRemoved\":true,\"fixtureAbsences\":1,\"temporaryAbsences\":1,\"removedFixtureBytes\":1207,\"comparisonWorkerAdapterInvoked\":false,\"nineRowsCollected\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "0a28a4",
+  "wall_time_seconds": 0.00000625,
+  "exit_code": 0,
+  "original_token_count": 51,
+  "output": "✔ a remembered startup fault refuses actor release and checkpoint writes (2.856125ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 38.671959\n"
+}

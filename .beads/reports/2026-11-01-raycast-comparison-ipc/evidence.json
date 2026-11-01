@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-ipc-evidence",
+  "sourceHead": "129b25c653194e49764945a3d9bd04fe7e35a0b2",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "artifactIdentityPolicy": "Content digests; original identities remain in frozen proof records",
+  "artifacts": [
+    {
+      "path": "actor-extraction-reference.txt",
+      "bytes": 19547,
+      "sha256": "65cf820c6ee0888a8e2f5dc74633a24f616ef24fc71ed088e149af96ac1beccb"
+    },
+    {
+      "path": "audit-program.txt",
+      "bytes": 29607,
+      "sha256": "838a838a397b4525314ae8161d7ead43958c65cdbcbb53d8f6269f6bad4fc37e"
+    },
+    {
+      "path": "contract-draft-01.md",
+      "bytes": 5440,
+      "sha256": "53b6eeb86c7d228b8493ce6dbf4df143fdbdad040d077539880fa171d05df40a"
+    },
+    {
+      "path": "contract-draft-02.md",
+      "bytes": 6247,
+      "sha256": "664b2436d47295aa3c2272f4b24ed635f3e678a84f8d9f078da491d3d3a71f00"
+    },
+    {
+      "path": "contract.md",
+      "bytes": 6650,
+      "sha256": "c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447"
+    },
+    {
+      "path": "integration-inventory.md",
+      "bytes": 12739,
+      "sha256": "d827bd1f5cb43477546ac2f0eb389287d58bae859c7d662b4b4cff81d14bbd91"
+    },
+    {
+      "path": "launch-review-02.md",
+      "bytes": 4913,
+      "sha256": "f4a379e6072f44ffe98d3fe15741242b973bd363fc2c10ac7757eadbedd702d5"
+    },
+    {
+      "path": "launch-review-03.md",
+      "bytes": 6075,
+      "sha256": "1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356"
+    },
+    {
+      "path": "no-go-review.md",
+      "bytes": 4371,
+      "sha256": "ee25a9e9281c03fa5b5ba8da288a4dc23822d3dabec470937dbb3a8bad7bf944"
+    },
+    {
+      "path": "operations.json",
+      "bytes": 6573,
+      "sha256": "eea43dfcb043058b0ca6110eae441742539671796186c7380a4e31e157e42a4f"
+    },
+    {
+      "path": "proof-inventory.md",
+      "bytes": 8963,
+      "sha256": "4967a52c7d6b6ef58000a0d00e0e7ff65feda2de591d805386e988ebd2f8c572"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 2581,
+      "sha256": "4768c208a8cb8686e7b95fc73f682077cf02a990b3699a4e540e91a6830730ee"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/exec-result.json",
+      "bytes": 2511,
+      "sha256": "35a066345fb3c0a4562d6e07b56d1f5577191b8d3a9d2a48cb5e8663f6bc0f64"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 1266,
+      "sha256": "5cd43c047c59c651e0b39d5fc4dd39ad2932c3ca343e3ed9352f924b198632fe"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 421,
+      "sha256": "174c99832402d45765a66f13cd1b1e21483bcf07a09d06e36f567c019c048be4"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/freeze-saved-menu-comparison-ipc-green-proof.mjs",
+      "bytes": 10812,
+      "sha256": "64d4db79ffbe1c4c301ed047bec81a0c492895e466771156983398dc695a93f8"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/frozen.json",
+      "bytes": 21183,
+      "sha256": "ff264a924c0a780d7e0968932801e7b0738c303fcceb44df9ebaaa6f1ec3f4b3"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-child.mjs",
+      "bytes": 7658,
+      "sha256": "7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-contract.md",
+      "bytes": 6650,
+      "sha256": "c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-launch-review-03.md",
+      "bytes": 6075,
+      "sha256": "1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc.test.mjs",
+      "bytes": 4778,
+      "sha256": "88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42188,
+      "sha256": "8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress-ipc-fixture.mjs",
+      "bytes": 8231,
+      "sha256": "80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-green.noindex/source-postflight-exec-result.json",
+      "bytes": 687,
+      "sha256": "eab3e42fb75fd427d0ca015e2057c51b923bffc1a12bbe483b623f044f153ad0"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 2575,
+      "sha256": "2a9c79ded99fbe0d9616cfa541f7c0c07a73808c933a19796a6a70e1b27b1c32"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/exec-result.json",
+      "bytes": 3487,
+      "sha256": "4f9ca41efdd29f243a576befe06f108313a6e6902fa0f31a32ec9a12a50dd147"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 1260,
+      "sha256": "1e97b7b6c88d662ad1b25100c6aa3410c7c4205e71f5892387103b4c7ccc8cf7"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 419,
+      "sha256": "3b4d04c2c85fe153ef616af5ca3ae038f5480bfd58b8cdacccd56b3982f9f75e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/freeze-saved-menu-comparison-ipc-proof.mjs",
+      "bytes": 10814,
+      "sha256": "1210803bae14f672f488280a5b1a56fc12aefa2ae25c50b3d6389a7c15bd3c3a"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/frozen.json",
+      "bytes": 21167,
+      "sha256": "fbe2ae6834ab8c1c6f86043ff28da17b32643e630cf4aa55ba3f18371f7b4ea3"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-child.mjs",
+      "bytes": 7103,
+      "sha256": "b8a5f1782bb11be44f6f4186edbf2d3557a15888743ee2c1ff1b1c44c67efa53"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-contract.md",
+      "bytes": 6247,
+      "sha256": "664b2436d47295aa3c2272f4b24ed635f3e678a84f8d9f078da491d3d3a71f00"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-launch-review-02.md",
+      "bytes": 4913,
+      "sha256": "f4a379e6072f44ffe98d3fe15741242b973bd363fc2c10ac7757eadbedd702d5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc.test.mjs",
+      "bytes": 4778,
+      "sha256": "88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42188,
+      "sha256": "8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress-ipc-fixture.mjs",
+      "bytes": 8231,
+      "sha256": "80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-cycle-01-red.noindex/source-postflight-exec-result.json",
+      "bytes": 668,
+      "sha256": "d8b9d42b1becfb5228a97779cfe0f8983475f15c068ad64c57534586bc8cebf6"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 940,
+      "sha256": "37d7df4b1c2cf5a91ddc3aa17bbd4257ac6a5355d90aec366740d6894f0c955e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/exec-result.json",
+      "bytes": 337,
+      "sha256": "687412e6cea0989b334b597c8a5c302791c6fab4044c553194f748cb2792d0cf"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 601,
+      "sha256": "07ede6d5db54b37d89f0061b2c1c9acd6aee34887a829df6be0f0d5c4e7d3487"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 425,
+      "sha256": "c4dd2f39d93bebdf7922eee9ed9e493794acf2906dabdc9cd73f06c1a6274f53"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/freeze-saved-menu-comparison-ipc-release-guard-proof.mjs",
+      "bytes": 9111,
+      "sha256": "8c700aadbf52bc0d4cbcdd987c68220cf45f4e401e771f1943f4e3bb03addc76"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/frozen.json",
+      "bytes": 8902,
+      "sha256": "52fc731087dc35dd9cd5c3d26f30ed4cf1f76c1a996b7a9f7abc1d87044fd808"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-launch-review.md",
+      "bytes": 4371,
+      "sha256": "ee25a9e9281c03fa5b5ba8da288a4dc23822d3dabec470937dbb3a8bad7bf944"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-release-guard.test.mjs",
+      "bytes": 5927,
+      "sha256": "f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/source-postflight-exec-result.json",
+      "bytes": 497,
+      "sha256": "80ff955b007ac2724257fec63f5c72e31bc72929b65df62733a254a675e87b6e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 940,
+      "sha256": "6ea17f2981496e319ed4d7f6ccb8895874af69dc995f4e79aa3d997a885e534d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1229,
+      "sha256": "857760299f162cc22a35763910461c33d9015732ac907fcf857951d963c7a648"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 601,
+      "sha256": "c5706f356b04915f93d97d532748a0b551ea27b218745f5aba1f7552fd2bf623"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 425,
+      "sha256": "2cd670a6f0ca309a29afcc4b263137f6b911f83696cba99cac99800851910ccb"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/freeze-saved-menu-comparison-ipc-release-guard-proof.mjs",
+      "bytes": 9111,
+      "sha256": "8c700aadbf52bc0d4cbcdd987c68220cf45f4e401e771f1943f4e3bb03addc76"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/frozen.json",
+      "bytes": 8898,
+      "sha256": "a6ede451837901bd0c7151e91534bf2a23a344d4857da59cb456e84a8e913088"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14966,
+      "sha256": "6368d6b5b9113086dbdfd6c3de03aedf8961d1e1e251398c4431f5d183c91f6b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-launch-review.md",
+      "bytes": 4371,
+      "sha256": "ee25a9e9281c03fa5b5ba8da288a4dc23822d3dabec470937dbb3a8bad7bf944"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-release-guard.test.mjs",
+      "bytes": 5927,
+      "sha256": "f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/source-postflight-exec-result.json",
+      "bytes": 484,
+      "sha256": "e065f0f112d991fe67e9be788d416791ace3154e2177c82c5ab15d9a474dcbd8"
+    },
+    {
+      "path": "report.md",
+      "bytes": 5481,
+      "sha256": "52b59e6354d8387bd29a0355726b6a76d856fe8177d1d50d3769a9787331e188"
+    },
+    {
+      "path": "review.md",
+      "bytes": 4407,
+      "sha256": "5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e"
+    }
+  ],
+  "fullGoalComplete": false
+}

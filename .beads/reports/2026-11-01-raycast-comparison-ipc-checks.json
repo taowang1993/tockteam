@@ -1,0 +1,1564 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-ipc-publication-checks",
+  "sourceHead": "129b25c653194e49764945a3d9bd04fe7e35a0b2",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "files": [
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/SHA256SUMS",
+      "bytes": 15577,
+      "sha256": "f81c9d40eb5f0ef9991252aaf623dd2e76213fcf8da46e0c47cbfbed83762126",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588633",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15577",
+        "mtimeNs": "1793529031998700857",
+        "ctimeNs": "1793529031998700857"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/actor-extraction-reference.txt",
+      "bytes": 19547,
+      "sha256": "65cf820c6ee0888a8e2f5dc74633a24f616ef24fc71ed088e149af96ac1beccb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588628",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19547",
+        "mtimeNs": "1793529031982383349",
+        "ctimeNs": "1793529031982383349"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/audit-program.txt",
+      "bytes": 29607,
+      "sha256": "838a838a397b4525314ae8161d7ead43958c65cdbcbb53d8f6269f6bad4fc37e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588629",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29607",
+        "mtimeNs": "1793529031985576349",
+        "ctimeNs": "1793529031985576349"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/contract-draft-01.md",
+      "bytes": 5440,
+      "sha256": "53b6eeb86c7d228b8493ce6dbf4df143fdbdad040d077539880fa171d05df40a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588626",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5440",
+        "mtimeNs": "1793529031976449444",
+        "ctimeNs": "1793529031976449444"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/contract-draft-02.md",
+      "bytes": 6247,
+      "sha256": "664b2436d47295aa3c2272f4b24ed635f3e678a84f8d9f078da491d3d3a71f00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588627",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6247",
+        "mtimeNs": "1793529031979488565",
+        "ctimeNs": "1793529031979488565"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/contract.md",
+      "bytes": 6650,
+      "sha256": "c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588620",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6650",
+        "mtimeNs": "1793529031958456642",
+        "ctimeNs": "1793529031958456642"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/evidence.json",
+      "bytes": 23080,
+      "sha256": "8412eb37492a9d61b1edd205691145495b724b40993dec73c694a276d5f1eae8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588632",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23080",
+        "mtimeNs": "1793529031994828464",
+        "ctimeNs": "1793529031994828464"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/integration-inventory.md",
+      "bytes": 12739,
+      "sha256": "d827bd1f5cb43477546ac2f0eb389287d58bae859c7d662b4b4cff81d14bbd91",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588625",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12739",
+        "mtimeNs": "1793529031973358864",
+        "ctimeNs": "1793529031973358864"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/launch-review-02.md",
+      "bytes": 4913,
+      "sha256": "f4a379e6072f44ffe98d3fe15741242b973bd363fc2c10ac7757eadbedd702d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588622",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4913",
+        "mtimeNs": "1793529031964509092",
+        "ctimeNs": "1793529031964509092"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/launch-review-03.md",
+      "bytes": 6075,
+      "sha256": "1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588623",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6075",
+        "mtimeNs": "1793529031967502836",
+        "ctimeNs": "1793529031967502836"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/no-go-review.md",
+      "bytes": 4371,
+      "sha256": "ee25a9e9281c03fa5b5ba8da288a4dc23822d3dabec470937dbb3a8bad7bf944",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588621",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4371",
+        "mtimeNs": "1793529031961464304",
+        "ctimeNs": "1793529031961464304"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/operations.json",
+      "bytes": 6573,
+      "sha256": "eea43dfcb043058b0ca6110eae441742539671796186c7380a4e31e157e42a4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588631",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6573",
+        "mtimeNs": "1793529031991483044",
+        "ctimeNs": "1793529031991483044"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof-inventory.md",
+      "bytes": 8963,
+      "sha256": "4967a52c7d6b6ef58000a0d00e0e7ff65feda2de591d805386e988ebd2f8c572",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588624",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8963",
+        "mtimeNs": "1793529031970438538",
+        "ctimeNs": "1793529031970438538"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588614",
+        "uid": "501",
+        "mode": "33152",
+        "size": "143",
+        "mtimeNs": "1793529031940609094",
+        "ctimeNs": "1793529031940609094"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 2581,
+      "sha256": "4768c208a8cb8686e7b95fc73f682077cf02a990b3699a4e540e91a6830730ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588613",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2581",
+        "mtimeNs": "1793529031937579432",
+        "ctimeNs": "1793529031937579432"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/exec-result.json",
+      "bytes": 2511,
+      "sha256": "35a066345fb3c0a4562d6e07b56d1f5577191b8d3a9d2a48cb5e8663f6bc0f64",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588617",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2511",
+        "mtimeNs": "1793529031949686997",
+        "ctimeNs": "1793529031949686997"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 1266,
+      "sha256": "5cd43c047c59c651e0b39d5fc4dd39ad2932c3ca343e3ed9352f924b198632fe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588616",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1266",
+        "mtimeNs": "1793529031946453746",
+        "ctimeNs": "1793529031946453746"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 421,
+      "sha256": "174c99832402d45765a66f13cd1b1e21483bcf07a09d06e36f567c019c048be4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588615",
+        "uid": "501",
+        "mode": "33152",
+        "size": "421",
+        "mtimeNs": "1793529031943490169",
+        "ctimeNs": "1793529031943490169"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/freeze-saved-menu-comparison-ipc-green-proof.mjs",
+      "bytes": 10812,
+      "sha256": "64d4db79ffbe1c4c301ed047bec81a0c492895e466771156983398dc695a93f8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588611",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10812",
+        "mtimeNs": "1793529031931461064",
+        "ctimeNs": "1793529031931461064"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/frozen.json",
+      "bytes": 21183,
+      "sha256": "ff264a924c0a780d7e0968932801e7b0738c303fcceb44df9ebaaa6f1ec3f4b3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588612",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21183",
+        "mtimeNs": "1793529031934423225",
+        "ctimeNs": "1793529031934423225"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588602",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793529031903365749",
+        "ctimeNs": "1793529031903365749"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588601",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10539",
+        "mtimeNs": "1793529031900503258",
+        "ctimeNs": "1793529031900503258"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588599",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7899",
+        "mtimeNs": "1793529031894454142",
+        "ctimeNs": "1793529031894454142"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588603",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793529031906443371",
+        "ctimeNs": "1793529031906443371"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-child.mjs",
+      "bytes": 7658,
+      "sha256": "7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588604",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7658",
+        "mtimeNs": "1793529031909560077",
+        "ctimeNs": "1793529031909560077"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-contract.md",
+      "bytes": 6650,
+      "sha256": "c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588609",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6650",
+        "mtimeNs": "1793529031925422949",
+        "ctimeNs": "1793529031925422949"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588606",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14995",
+        "mtimeNs": "1793529031915446064",
+        "ctimeNs": "1793529031915446064"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-launch-review-03.md",
+      "bytes": 6075,
+      "sha256": "1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588610",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6075",
+        "mtimeNs": "1793529031928545238",
+        "ctimeNs": "1793529031928545238"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc.test.mjs",
+      "bytes": 4778,
+      "sha256": "88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588605",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4778",
+        "mtimeNs": "1793529031912574656",
+        "ctimeNs": "1793529031912574656"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588600",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2556",
+        "mtimeNs": "1793529031897627350",
+        "ctimeNs": "1793529031897627350"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588597",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6168",
+        "mtimeNs": "1793529031888552072",
+        "ctimeNs": "1793529031888552072"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588596",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6072",
+        "mtimeNs": "1793529031885571369",
+        "ctimeNs": "1793529031885571369"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42188,
+      "sha256": "8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588595",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42188",
+        "mtimeNs": "1793529031882602333",
+        "ctimeNs": "1793529031882602333"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588592",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6852",
+        "mtimeNs": "1793529031873442011",
+        "ctimeNs": "1793529031873442011"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588591",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16446",
+        "mtimeNs": "1793529031870446392",
+        "ctimeNs": "1793529031870446392"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588594",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793529031879514336",
+        "ctimeNs": "1793529031879514336"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588598",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1444",
+        "mtimeNs": "1793529031891419646",
+        "ctimeNs": "1793529031891419646"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588589",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4018",
+        "mtimeNs": "1793529031864588281",
+        "ctimeNs": "1793529031864588281"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588590",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793529031867406354",
+        "ctimeNs": "1793529031867406354"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588593",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4479",
+        "mtimeNs": "1793529031876391380",
+        "ctimeNs": "1793529031876391380"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress-ipc-fixture.mjs",
+      "bytes": 8231,
+      "sha256": "80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588608",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8231",
+        "mtimeNs": "1793529031921835688",
+        "ctimeNs": "1793529031921835688"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588607",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5752",
+        "mtimeNs": "1793529031918503935",
+        "ctimeNs": "1793529031918503935"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588588",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793529031861441991",
+        "ctimeNs": "1793529031861441991"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-green.noindex/source-postflight-exec-result.json",
+      "bytes": 687,
+      "sha256": "eab3e42fb75fd427d0ca015e2057c51b923bffc1a12bbe483b623f044f153ad0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588618",
+        "uid": "501",
+        "mode": "33152",
+        "size": "687",
+        "mtimeNs": "1793529031952589573",
+        "ctimeNs": "1793529031952589573"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588583",
+        "uid": "501",
+        "mode": "33152",
+        "size": "143",
+        "mtimeNs": "1793529031844413422",
+        "ctimeNs": "1793529031844413422"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 2575,
+      "sha256": "2a9c79ded99fbe0d9616cfa541f7c0c07a73808c933a19796a6a70e1b27b1c32",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588582",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2575",
+        "mtimeNs": "1793529031841442761",
+        "ctimeNs": "1793529031841442761"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/exec-result.json",
+      "bytes": 3487,
+      "sha256": "4f9ca41efdd29f243a576befe06f108313a6e6902fa0f31a32ec9a12a50dd147",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588586",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3487",
+        "mtimeNs": "1793529031855517336",
+        "ctimeNs": "1793529031855517336"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 1260,
+      "sha256": "1e97b7b6c88d662ad1b25100c6aa3410c7c4205e71f5892387103b4c7ccc8cf7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588585",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1260",
+        "mtimeNs": "1793529031851768489",
+        "ctimeNs": "1793529031851768489"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 419,
+      "sha256": "3b4d04c2c85fe153ef616af5ca3ae038f5480bfd58b8cdacccd56b3982f9f75e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588584",
+        "uid": "501",
+        "mode": "33152",
+        "size": "419",
+        "mtimeNs": "1793529031847441126",
+        "ctimeNs": "1793529031847441126"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/freeze-saved-menu-comparison-ipc-proof.mjs",
+      "bytes": 10814,
+      "sha256": "1210803bae14f672f488280a5b1a56fc12aefa2ae25c50b3d6389a7c15bd3c3a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588580",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10814",
+        "mtimeNs": "1793529031835572984",
+        "ctimeNs": "1793529031835572984"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/frozen.json",
+      "bytes": 21167,
+      "sha256": "fbe2ae6834ab8c1c6f86043ff28da17b32643e630cf4aa55ba3f18371f7b4ea3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588581",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21167",
+        "mtimeNs": "1793529031838576937",
+        "ctimeNs": "1793529031838576937"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588571",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793529031808523029",
+        "ctimeNs": "1793529031808523029"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588570",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10539",
+        "mtimeNs": "1793529031805501534",
+        "ctimeNs": "1793529031805501534"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588568",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7899",
+        "mtimeNs": "1793529031799526795",
+        "ctimeNs": "1793529031799526795"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588572",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793529031811403354",
+        "ctimeNs": "1793529031811403354"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-child.mjs",
+      "bytes": 7103,
+      "sha256": "b8a5f1782bb11be44f6f4186edbf2d3557a15888743ee2c1ff1b1c44c67efa53",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588573",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7103",
+        "mtimeNs": "1793529031814518393",
+        "ctimeNs": "1793529031814518393"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-contract.md",
+      "bytes": 6247,
+      "sha256": "664b2436d47295aa3c2272f4b24ed635f3e678a84f8d9f078da491d3d3a71f00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588578",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6247",
+        "mtimeNs": "1793529031829468491",
+        "ctimeNs": "1793529031829468491"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588575",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14995",
+        "mtimeNs": "1793529031820556801",
+        "ctimeNs": "1793529031820556801"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-launch-review-02.md",
+      "bytes": 4913,
+      "sha256": "f4a379e6072f44ffe98d3fe15741242b973bd363fc2c10ac7757eadbedd702d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588579",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4913",
+        "mtimeNs": "1793529031832539154",
+        "ctimeNs": "1793529031832539154"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc.test.mjs",
+      "bytes": 4778,
+      "sha256": "88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588574",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4778",
+        "mtimeNs": "1793529031817443136",
+        "ctimeNs": "1793529031817443136"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588569",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2556",
+        "mtimeNs": "1793529031802515123",
+        "ctimeNs": "1793529031802515123"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588566",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6168",
+        "mtimeNs": "1793529031793482220",
+        "ctimeNs": "1793529031793482220"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588565",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6072",
+        "mtimeNs": "1793529031790550019",
+        "ctimeNs": "1793529031790550019"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42188,
+      "sha256": "8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588564",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42188",
+        "mtimeNs": "1793529031787636027",
+        "ctimeNs": "1793529031787636027"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588561",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6852",
+        "mtimeNs": "1793529031777720852",
+        "ctimeNs": "1793529031777720852"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588560",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16446",
+        "mtimeNs": "1793529031774434349",
+        "ctimeNs": "1793529031774434349"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588563",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793529031784472194",
+        "ctimeNs": "1793529031784472194"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588567",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1444",
+        "mtimeNs": "1793529031796546009",
+        "ctimeNs": "1793529031796546009"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588558",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4018",
+        "mtimeNs": "1793529031768468069",
+        "ctimeNs": "1793529031768468069"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588559",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793529031771616984",
+        "ctimeNs": "1793529031771616984"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588562",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4479",
+        "mtimeNs": "1793529031781582202",
+        "ctimeNs": "1793529031781582202"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress-ipc-fixture.mjs",
+      "bytes": 8231,
+      "sha256": "80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588577",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8231",
+        "mtimeNs": "1793529031826448829",
+        "ctimeNs": "1793529031826448829"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588576",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5752",
+        "mtimeNs": "1793529031823391458",
+        "ctimeNs": "1793529031823391458"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588557",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793529031765546910",
+        "ctimeNs": "1793529031765546910"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-cycle-01-red.noindex/source-postflight-exec-result.json",
+      "bytes": 668,
+      "sha256": "d8b9d42b1becfb5228a97779cfe0f8983475f15c068ad64c57534586bc8cebf6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588587",
+        "uid": "501",
+        "mode": "33152",
+        "size": "668",
+        "mtimeNs": "1793529031858452996",
+        "ctimeNs": "1793529031858452996"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588552",
+        "uid": "501",
+        "mode": "33152",
+        "size": "143",
+        "mtimeNs": "1793529031750516352",
+        "ctimeNs": "1793529031750516352"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 940,
+      "sha256": "37d7df4b1c2cf5a91ddc3aa17bbd4257ac6a5355d90aec366740d6894f0c955e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588551",
+        "uid": "501",
+        "mode": "33152",
+        "size": "940",
+        "mtimeNs": "1793529031747505898",
+        "ctimeNs": "1793529031747505898"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/exec-result.json",
+      "bytes": 337,
+      "sha256": "687412e6cea0989b334b597c8a5c302791c6fab4044c553194f748cb2792d0cf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "337",
+        "mtimeNs": "1793529031759584754",
+        "ctimeNs": "1793529031759584754"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 601,
+      "sha256": "07ede6d5db54b37d89f0061b2c1c9acd6aee34887a829df6be0f0d5c4e7d3487",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588554",
+        "uid": "501",
+        "mode": "33152",
+        "size": "601",
+        "mtimeNs": "1793529031756552009",
+        "ctimeNs": "1793529031756552009"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 425,
+      "sha256": "c4dd2f39d93bebdf7922eee9ed9e493794acf2906dabdc9cd73f06c1a6274f53",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588553",
+        "uid": "501",
+        "mode": "33152",
+        "size": "425",
+        "mtimeNs": "1793529031753349592",
+        "ctimeNs": "1793529031753349592"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/freeze-saved-menu-comparison-ipc-release-guard-proof.mjs",
+      "bytes": 9111,
+      "sha256": "8c700aadbf52bc0d4cbcdd987c68220cf45f4e401e771f1943f4e3bb03addc76",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588549",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9111",
+        "mtimeNs": "1793529031741621037",
+        "ctimeNs": "1793529031741621037"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/frozen.json",
+      "bytes": 8902,
+      "sha256": "52fc731087dc35dd9cd5c3d26f30ed4cf1f76c1a996b7a9f7abc1d87044fd808",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588550",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8902",
+        "mtimeNs": "1793529031744541321",
+        "ctimeNs": "1793529031744541321"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588542",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14995",
+        "mtimeNs": "1793529031719647589",
+        "ctimeNs": "1793529031719647589"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-launch-review.md",
+      "bytes": 4371,
+      "sha256": "ee25a9e9281c03fa5b5ba8da288a4dc23822d3dabec470937dbb3a8bad7bf944",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588548",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4371",
+        "mtimeNs": "1793529031738644751",
+        "ctimeNs": "1793529031738644751"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-release-guard.test.mjs",
+      "bytes": 5927,
+      "sha256": "f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588543",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5927",
+        "mtimeNs": "1793529031722628334",
+        "ctimeNs": "1793529031722628334"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588547",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793529031735652506",
+        "ctimeNs": "1793529031735652506"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588546",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793529031732471757",
+        "ctimeNs": "1793529031732471757"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588544",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5752",
+        "mtimeNs": "1793529031725771749",
+        "ctimeNs": "1793529031725771749"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588545",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793529031729644391",
+        "ctimeNs": "1793529031729644391"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/source-postflight-exec-result.json",
+      "bytes": 497,
+      "sha256": "80ff955b007ac2724257fec63f5c72e31bc72929b65df62733a254a675e87b6e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588556",
+        "uid": "501",
+        "mode": "33152",
+        "size": "497",
+        "mtimeNs": "1793529031762376036",
+        "ctimeNs": "1793529031762376036"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588537",
+        "uid": "501",
+        "mode": "33152",
+        "size": "143",
+        "mtimeNs": "1793529031704437193",
+        "ctimeNs": "1793529031704437193"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 940,
+      "sha256": "6ea17f2981496e319ed4d7f6ccb8895874af69dc995f4e79aa3d997a885e534d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588536",
+        "uid": "501",
+        "mode": "33152",
+        "size": "940",
+        "mtimeNs": "1793529031701652454",
+        "ctimeNs": "1793529031701652454"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1229,
+      "sha256": "857760299f162cc22a35763910461c33d9015732ac907fcf857951d963c7a648",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588540",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1229",
+        "mtimeNs": "1793529031713578640",
+        "ctimeNs": "1793529031713578640"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 601,
+      "sha256": "c5706f356b04915f93d97d532748a0b551ea27b218745f5aba1f7552fd2bf623",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588539",
+        "uid": "501",
+        "mode": "33152",
+        "size": "601",
+        "mtimeNs": "1793529031710630188",
+        "ctimeNs": "1793529031710630188"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 425,
+      "sha256": "2cd670a6f0ca309a29afcc4b263137f6b911f83696cba99cac99800851910ccb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588538",
+        "uid": "501",
+        "mode": "33152",
+        "size": "425",
+        "mtimeNs": "1793529031707486273",
+        "ctimeNs": "1793529031707486273"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/freeze-saved-menu-comparison-ipc-release-guard-proof.mjs",
+      "bytes": 9111,
+      "sha256": "8c700aadbf52bc0d4cbcdd987c68220cf45f4e401e771f1943f4e3bb03addc76",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588534",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9111",
+        "mtimeNs": "1793529031695499294",
+        "ctimeNs": "1793529031695499294"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/frozen.json",
+      "bytes": 8898,
+      "sha256": "a6ede451837901bd0c7151e91534bf2a23a344d4857da59cb456e84a8e913088",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588535",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8898",
+        "mtimeNs": "1793529031698564332",
+        "ctimeNs": "1793529031698564332"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14966,
+      "sha256": "6368d6b5b9113086dbdfd6c3de03aedf8961d1e1e251398c4431f5d183c91f6b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588527",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14966",
+        "mtimeNs": "1793529031669704622",
+        "ctimeNs": "1793529031669704622"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-launch-review.md",
+      "bytes": 4371,
+      "sha256": "ee25a9e9281c03fa5b5ba8da288a4dc23822d3dabec470937dbb3a8bad7bf944",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588533",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4371",
+        "mtimeNs": "1793529031692608427",
+        "ctimeNs": "1793529031692608427"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-release-guard.test.mjs",
+      "bytes": 5927,
+      "sha256": "f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588528",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5927",
+        "mtimeNs": "1793529031673703643",
+        "ctimeNs": "1793529031673703643"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588532",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793529031689485429",
+        "ctimeNs": "1793529031689485429"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588531",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793529031685712539",
+        "ctimeNs": "1793529031685712539"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588529",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5752",
+        "mtimeNs": "1793529031677653454",
+        "ctimeNs": "1793529031677653454"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588530",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793529031681964941",
+        "ctimeNs": "1793529031681964941"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/proof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/source-postflight-exec-result.json",
+      "bytes": 484,
+      "sha256": "e065f0f112d991fe67e9be788d416791ace3154e2177c82c5ab15d9a474dcbd8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588541",
+        "uid": "501",
+        "mode": "33152",
+        "size": "484",
+        "mtimeNs": "1793529031716578843",
+        "ctimeNs": "1793529031716578843"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/report.md",
+      "bytes": 5481,
+      "sha256": "52b59e6354d8387bd29a0355726b6a76d856fe8177d1d50d3769a9787331e188",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588630",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5481",
+        "mtimeNs": "1793529031988591052",
+        "ctimeNs": "1793529031988591052"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc/review.md",
+      "bytes": 4407,
+      "sha256": "5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521588619",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4407",
+        "mtimeNs": "1793529031955478940",
+        "ctimeNs": "1793529031955478940"
+      }
+    }
+  ],
+  "actualSourceAudit": {
+    "chunk_id": "1aa7c1",
+    "wall_time_seconds": 0.029372709,
+    "exit_code": 0,
+    "original_token_count": 215,
+    "output": "{\"proofFilesRechecked\":92,\"originalApiReturnsJoined\":16,\"tests\":4,\"pass\":2,\"fail\":2,\"fixtureSetupFailures\":0,\"genuineBehaviourRedCycles\":2,\"actualNewChildrenClosed\":2,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":21,\"fixtureAbsences\":2,\"temporaryAbsences\":2,\"removedFixtureBytes\":12253,\"currentOriginalSourcesRechecked\":24,\"currentSourceIdentitiesMatched\":true,\"syntheticRowsOnly\":true,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false,\"results\":[{\"key\":\"ReleaseCycle01Red\",\"kind\":\"controlled\",\"files\":15,\"chunkId\":\"152b08\",\"pass\":0,\"fail\":1},{\"key\":\"ReleaseCycle01Green\",\"kind\":\"controlled\",\"files\":15,\"chunkId\":\"0a28a4\",\"pass\":1,\"fail\":0},{\"key\":\"Cycle01Red\",\"kind\":\"actual-ipc\",\"files\":31,\"chunkId\":\"30c052\",\"pass\":0,\"fail\":1},{\"key\":\"Cycle01Green\",\"kind\":\"actual-ipc\",\"files\":31,\"chunkId\":\"5238d3\",\"pass\":1,\"fail\":0}]}\n"
+  },
+  "actualPublication": {
+    "chunk_id": "c28f42",
+    "wall_time_seconds": 0.691983542,
+    "exit_code": 0,
+    "original_token_count": 100,
+    "output": "{\"root\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-comparison-ipc\",\"files\":107,\"proofFiles\":92,\"artifacts\":105,\"evidence\":{\"bytes\":23080,\"sha256\":\"8412eb37492a9d61b1edd205691145495b724b40993dec73c694a276d5f1eae8\"},\"checksums\":{\"bytes\":15577,\"sha256\":\"f81c9d40eb5f0ef9991252aaf623dd2e76213fcf8da46e0c47cbfbed83762126\"},\"producerCodeEvaluated\":false,\"fullGoalComplete\":false}\n"
+  },
+  "actualExternalChecks": {
+    "chunk_id": "ae40a5",
+    "wall_time_seconds": 0.000006417,
+    "exit_code": 0,
+    "original_token_count": 2252,
+    "output": "actor-extraction-reference.txt: OK\naudit-program.txt: OK\ncontract-draft-01.md: OK\ncontract-draft-02.md: OK\ncontract.md: OK\nevidence.json: OK\nintegration-inventory.md: OK\nlaunch-review-02.md: OK\nlaunch-review-03.md: OK\nno-go-review.md: OK\noperations.json: OK\nproof-inventory.md: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/EXTERNAL-SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/exec-result.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/freeze-saved-menu-comparison-ipc-green-proof.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/frozen.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-collector.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-child.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-contract.md: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc-launch-review-03.md: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-ipc.test.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-fixture-mutation-witness.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-assessment.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-collect.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-progress-writer.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-snapshot-resources.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress-parent-port.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-green.noindex/source-postflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/EXTERNAL-SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/exec-result.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/freeze-saved-menu-comparison-ipc-proof.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/frozen.json: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-collector.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-child.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-contract.md: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc-launch-review-02.md: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc.test.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-assessment.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-collect.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress-parent-port.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-ipc-cycle-01-red.noindex/source-postflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/EXTERNAL-SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/freeze-saved-menu-comparison-ipc-release-guard-proof.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/frozen.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-launch-review.md: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-comparison-ipc-release-guard.test.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-worker-progress-parent-port.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-green.noindex/source-postflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/EXTERNAL-SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/freeze-saved-menu-comparison-ipc-release-guard-proof.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/frozen.json: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-launch-review.md: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-release-guard.test.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-worker-progress-parent-port.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-ipc-release-cycle-01-red.noindex/source-postflight-exec-result.json: OK\nreport.md: OK\nreview.md: OK\n"
+  },
+  "actualResultReviewRead": {
+    "chunk_id": "99d910",
+    "wall_time_seconds": 0.000009125,
+    "exit_code": 0,
+    "original_token_count": 1102,
+    "output": "# Saved Menu Comparison IPC Result Review\n\n## Result and Scope\n\n**Current findings: 0. Product findings: 0.** The bounded adapted-child test passed once: actual execution chunk `5238d3`, exit 0, one test passed with no failures, skips, cancellations, todos, or warnings. The read-only source postflight (`0e3658`, exit 0) confirmed the 24 pinned source originals and copies, runtime, external helper, ledger, and clean repository state, and confirmed the test fixture and private TMP were absent. This review used the saved execution and postflight records; it did not rerun code or query any process.\n\nThe actual child used the adapted source and invoked the reviewed comparison-worker adapter over IPC. The parent used the real checkpoint writer, captured each full file identity and receipt before acknowledging it, and collected the transcript only after child retirement. The test verified 19 requests and acknowledgements, retired callbacks, fulfilled parent drain, real child close with no forced signal, owned-listener removal, and receipt-based fixture and empty-TMP cleanup. The strict collector returned nine rows in the required rotation, matched the original pre-ACK receipts and identities, reported all assessment controls false, and left the fixture mutation count unchanged. The run is a successful tiny IPC composition check with synthetic observations.\n\n## Reviewed Pins\n\nThe current bytes still match the reviewed launch decision:\n\n- Child `work/saved-menu-comparison-ipc-child.mjs`: `7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d`.\n- Parent test `work/saved-menu-comparison-ipc.test.mjs`: `88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0`.\n- Actor fixture `work/saved-menu-comparison-ipc-fixture.mjs`: `4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6`.\n- Worker adapter `work/saved-menu-comparison-worker.mjs`: `450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a`.\n- Collector `work/saved-menu-comparison-collector.mjs`: `af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f`.\n- Contract `work/saved-menu-comparison-ipc-contract.md`: `c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447`.\n- Green freezer `work/freeze-saved-menu-comparison-ipc-green-proof.mjs`: `64d4db79ffbe1c4c301ed047bec81a0c492895e466771156983398dc695a93f8`.\n- Prior launch review `work/saved-menu-comparison-ipc-launch-review-03.md`: `1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356`.\n\nAll three review perspectives were applied: code simplification, security and hardening, and performance optimization.\n\n## Historical Finding — Fixed\n\n1. **[P2, private IPC fixture] A remembered setup fault could previously be followed by release.** The controlled injected-port regression reproduced release after a readiness fault (`152b08`, exit 1); adding the pre-release `faulted` check made the same regression pass (`0a28a4`, exit 0). The current fixture checks that state before parent creation and release. This was fixed before the actual adapted-child run and is not a product finding.\n\nThe separate generic-child baseline (`30c052`, exit 1) failed only the expected two-versus-nineteen request-count assertion. Its actor closed normally and the original callbacks, listeners, TMP, and known checkpoint fixture were cleaned up. That baseline was not replayed; its intentional RED is not a current defect.\n\n## Limits and Next Gates\n\nThe nine rows use a no-op parity port and fixed synthetic values, including `1`-millisecond fields and native-call counts. The test does not run the actual comparison harness or parity logic, inspect host resources or clock readings, load a native addon, or measure performance. It also runs only the `saved` mode; the owner-changed mode and its failure path remain unverified. The seven assessment controls stay false, so the collector does not evaluate a gain. These are explicit scope limits, not failures of this small IPC proof.\n\nThis result supports only the exact synthetic IPC, writer, acknowledgement, checkpoint, collection, and cleanup path exercised by this one test. Actual harness/controller lifecycle, real parity and resource sampling, independently proven assessment controls, native integration, performance measurements, larger fixtures, and the broader `.3.7` and full-goal work remain open. No broader launch or completion claim follows from this pass.\n"
+  },
+  "actualResultReviewPinCheck": {
+    "chunk_id": "4589a8",
+    "wall_time_seconds": 0.000004625,
+    "exit_code": 0,
+    "original_token_count": 29,
+    "output": "5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e  work/saved-menu-comparison-ipc-result-review.md\n"
+  },
+  "actualPublisherSyntaxCheck": {
+    "chunk_id": "c45186",
+    "wall_time_seconds": 0.000005708,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "actualPublisherPinCheck": {
+    "chunk_id": "c3763a",
+    "wall_time_seconds": 0.000006542,
+    "exit_code": 0,
+    "original_token_count": 30,
+    "output": "14b62081c6ea5c4c1d69411344848c8c571cd72b611c8b2d04489c4582277cbc  work/publish-saved-menu-comparison-ipc-evidence.mjs\n"
+  },
+  "usedPublisherProgram": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nimport { mkdirSync } from 'node:fs'\nconst config = {\"roots\":[{\"name\":\"saved-menu-comparison-ipc-release-cycle-01-red.noindex\",\"kind\":\"controlled\",\"moduleName\":\"saved-menu-comparison-ipc-fixture.mjs\",\"moduleSha\":\"6368d6b5b9113086dbdfd6c3de03aedf8961d1e1e251398c4431f5d183c91f6b\",\"testName\":\"saved-menu-comparison-ipc-release-guard.test.mjs\",\"testSha\":\"f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"counts\":{\"tests\":1,\"pass\":0,\"fail\":1},\"expectedExit\":1,\"sourceHead\":\"129b25c653194e49764945a3d9bd04fe7e35a0b2\",\"fileCount\":15,\"records\":[{\"name\":\"freeze-exec-result.json\",\"bytes\":425,\"sha256\":\"2cd670a6f0ca309a29afcc4b263137f6b911f83696cba99cac99800851910ccb\",\"chunkId\":\"0ce46f\",\"exitCode\":0},{\"name\":\"external-preflight-exec-result.json\",\"bytes\":601,\"sha256\":\"c5706f356b04915f93d97d532748a0b551ea27b218745f5aba1f7552fd2bf623\",\"chunkId\":\"bd60e8\",\"exitCode\":0},{\"name\":\"exec-result.json\",\"bytes\":1229,\"sha256\":\"857760299f162cc22a35763910461c33d9015732ac907fcf857951d963c7a648\",\"chunkId\":\"152b08\",\"exitCode\":1},{\"name\":\"source-postflight-exec-result.json\",\"bytes\":484,\"sha256\":\"e065f0f112d991fe67e9be788d416791ace3154e2177c82c5ab15d9a474dcbd8\",\"chunkId\":\"a54d66\",\"exitCode\":0}]},{\"name\":\"saved-menu-comparison-ipc-release-cycle-01-green.noindex\",\"kind\":\"controlled\",\"moduleName\":\"saved-menu-comparison-ipc-fixture.mjs\",\"moduleSha\":\"4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6\",\"testName\":\"saved-menu-comparison-ipc-release-guard.test.mjs\",\"testSha\":\"f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"counts\":{\"tests\":1,\"pass\":1,\"fail\":0},\"expectedExit\":0,\"sourceHead\":\"129b25c653194e49764945a3d9bd04fe7e35a0b2\",\"fileCount\":15,\"records\":[{\"name\":\"freeze-exec-result.json\",\"bytes\":425,\"sha256\":\"c4dd2f39d93bebdf7922eee9ed9e493794acf2906dabdc9cd73f06c1a6274f53\",\"chunkId\":\"46e81e\",\"exitCode\":0},{\"name\":\"external-preflight-exec-result.json\",\"bytes\":601,\"sha256\":\"07ede6d5db54b37d89f0061b2c1c9acd6aee34887a829df6be0f0d5c4e7d3487\",\"chunkId\":\"3e3c22\",\"exitCode\":0},{\"name\":\"exec-result.json\",\"bytes\":337,\"sha256\":\"687412e6cea0989b334b597c8a5c302791c6fab4044c553194f748cb2792d0cf\",\"chunkId\":\"0a28a4\",\"exitCode\":0},{\"name\":\"source-postflight-exec-result.json\",\"bytes\":497,\"sha256\":\"80ff955b007ac2724257fec63f5c72e31bc72929b65df62733a254a675e87b6e\",\"chunkId\":\"fe9494\",\"exitCode\":0}]},{\"name\":\"saved-menu-comparison-ipc-cycle-01-red.noindex\",\"kind\":\"actual-ipc\",\"moduleName\":\"saved-menu-comparison-ipc-child.mjs\",\"moduleSha\":\"b8a5f1782bb11be44f6f4186edbf2d3557a15888743ee2c1ff1b1c44c67efa53\",\"testName\":\"saved-menu-comparison-ipc.test.mjs\",\"testSha\":\"88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"counts\":{\"tests\":1,\"pass\":0,\"fail\":1},\"expectedExit\":1,\"sourceHead\":\"129b25c653194e49764945a3d9bd04fe7e35a0b2\",\"fileCount\":31,\"records\":[{\"name\":\"freeze-exec-result.json\",\"bytes\":419,\"sha256\":\"3b4d04c2c85fe153ef616af5ca3ae038f5480bfd58b8cdacccd56b3982f9f75e\",\"chunkId\":\"1d04c2\",\"exitCode\":0},{\"name\":\"external-preflight-exec-result.json\",\"bytes\":1260,\"sha256\":\"1e97b7b6c88d662ad1b25100c6aa3410c7c4205e71f5892387103b4c7ccc8cf7\",\"chunkId\":\"078bec\",\"exitCode\":0},{\"name\":\"exec-result.json\",\"bytes\":3487,\"sha256\":\"4f9ca41efdd29f243a576befe06f108313a6e6902fa0f31a32ec9a12a50dd147\",\"chunkId\":\"30c052\",\"exitCode\":1},{\"name\":\"source-postflight-exec-result.json\",\"bytes\":668,\"sha256\":\"d8b9d42b1becfb5228a97779cfe0f8983475f15c068ad64c57534586bc8cebf6\",\"chunkId\":\"2b6a5a\",\"exitCode\":0}]},{\"name\":\"saved-menu-comparison-ipc-cycle-01-green.noindex\",\"kind\":\"actual-ipc\",\"moduleName\":\"saved-menu-comparison-ipc-child.mjs\",\"moduleSha\":\"7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d\",\"testName\":\"saved-menu-comparison-ipc.test.mjs\",\"testSha\":\"88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"counts\":{\"tests\":1,\"pass\":1,\"fail\":0},\"expectedExit\":0,\"sourceHead\":\"129b25c653194e49764945a3d9bd04fe7e35a0b2\",\"fileCount\":31,\"records\":[{\"name\":\"freeze-exec-result.json\",\"bytes\":421,\"sha256\":\"174c99832402d45765a66f13cd1b1e21483bcf07a09d06e36f567c019c048be4\",\"chunkId\":\"178da6\",\"exitCode\":0},{\"name\":\"external-preflight-exec-result.json\",\"bytes\":1266,\"sha256\":\"5cd43c047c59c651e0b39d5fc4dd39ad2932c3ca343e3ed9352f924b198632fe\",\"chunkId\":\"d47583\",\"exitCode\":0},{\"name\":\"exec-result.json\",\"bytes\":2511,\"sha256\":\"35a066345fb3c0a4562d6e07b56d1f5577191b8d3a9d2a48cb5e8663f6bc0f64\",\"chunkId\":\"5238d3\",\"exitCode\":0},{\"name\":\"source-postflight-exec-result.json\",\"bytes\":687,\"sha256\":\"eab3e42fb75fd427d0ca015e2057c51b923bffc1a12bbe483b623f044f153ad0\",\"chunkId\":\"0e3658\",\"exitCode\":0}]}],\"report\":\"# Saved-Menu Comparison Worker IPC\\n\\nThe comparison worker now runs a complete nine-case synthetic transcript over actual first-party Node IPC. The parent writes each checkpoint, reads its bytes and full file identity before acknowledging it, waits for actual child and callback retirement, and then validates the saved transcript through the existing collector.\\n\\nThe unchanged primary test passed once: 19 checkpoints and acknowledgements, nine canonical rows, a normal child close, retired native callbacks and parent drain, removed owned listeners, and receipt-based checkpoint-fixture and empty-TMP cleanup. The rows use constants and a no-op parity port. Their timing, native-call, restored-button, and controller-count fields are format-test data.\\n\\n| Execution | Scope | Passed | Failed | Meaning |\\n| --- | --- | ---: | ---: | --- |\\n| Release Guard Red | Controlled injected ports | 0 | 1 | A remembered readiness fault still permitted release |\\n| Release Guard Green | Controlled injected ports | 1 | 0 | The same check passed after the pre-release guard |\\n| IPC Baseline Red | Actual first-party IPC | 0 | 1 | The generic child emitted two checkpoints; the test required nineteen |\\n| Comparison IPC Green | Actual first-party IPC | 1 | 0 | The unchanged test passed with the reviewed worker adapter |\\n\\nThe initial [launch review](no-go-review.md) found one private-harness P2 before any actual IPC run: a fault received after the first readiness message could be remembered while release still proceeded. A focused check ran the actual helper body with injected in-memory actor, filesystem, and process ports. It reproduced release after the fault; adding one remembered-fault guard before parent construction and release made the same test pass. This controlled proof launched no actual child or IPC channel. The original [extraction reference](actor-extraction-reference.txt) is saved as inert text.\\n\\nAfter the corrected fixture received [baseline-only approval](launch-review-02.md), the generic child ran once and closed normally. Its only test failure was two versus nineteen checkpoints. After that result and cleanup were saved, the child was adapted to invoke the existing worker and received a separate [adapted-child approval](launch-review-03.md). It then passed the same primary test. Neither completed actual run was replayed.\\n\\nThe [result review](review.md) applies simplification, security, and performance review with zero current findings and zero product findings. It records the one fixed historical private P2. Current child SHA-256 is 7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d; the unchanged primary test is 88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0. The [contract](contract.md), [source inventory](integration-inventory.md), and [proof inventory](proof-inventory.md) retain the interface and evidence limits.\\n\\nThe archive preserves four executions, 92 proof leaves, and 16 original API returns: four historical test results, two passes and two expected behavior failures, with no fixture setup failures. The source audit checked every saved leaf, joined the original returns to their saved bytes, and checked all 24 current source identities. In the two actual runs, both children closed without forced signals, 21 parent acknowledgement callbacks retired, and both checkpoint fixtures and private temporary directories were absent afterward. The checkpoint removals totaled 12,253 bytes.\\n\\nThe [operation record](operations.json) preserves that actual audit and the [exact audit program](audit-program.txt) as data. The compact [manifest](evidence.json) and [checksum table](SHA256SUMS) bind the archive contents; original source and copy identities remain in each frozen proof record. Running shasum -a 256 -c SHA256SUMS from this report directory checks saved bytes without evaluating producer code. Saved data does not authenticate tool-return origin, establish present filesystem custody, or grant cleanup authority. Do not rerun historical producer scripts merely to refresh observations.\\n\\nThe actual child invokes the existing worker adapter, dispatcher, progress client/server, parent callback port, writer, and collector. The parent captures the original full seven-field file identity inside its synchronous writer callback before the server can construct an ACK. The collector later verifies those original identities, actual canonical bytes, request provenance, fixed row order, and receipts. It receives all seven assessment controls as false and returns an unevaluated assessment. Collection changes no fixture state.\\n\\nThe adapted child's owner-changed failure mode has not been exercised. The actual comparison harness, real parity and controller lifecycle, host resources and benchmark clocks, native addon, full-size fixture, independently authenticated assessment controls, and performance measurement remain open. A synthetic controller count is not controller cleanup evidence. The actual actor cleanup established here concerns only the newly owned IPC child and parent callbacks.\\n\\nThis is a finite protocol-composition checkpoint under tockteam-qwzg.8.13.8.1.9.2.3.7, which remains in progress. Product source remains e78fb59dd37f3c8fab007af59a57cff6dcfd633f; ledger SHA-256 remains 09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257. The 735.324-ms saved-menu pause and full 37-group, 131-clause goal with exactly three exclusions and approved extras remain incomplete.\\n\",\"auditProgram\":\"import assert from 'node:assert/strict'\\nimport { createHash } from 'node:crypto'\\nimport { execFileSync } from 'node:child_process'\\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\\nimport { basename, dirname, join } from 'node:path'\\nimport { pathToFileURL } from 'node:url'\\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\\nassert.equal(process.argv.length, 1)\\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\\nconst helperPath = join(work, helperName)\\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\\nconst folderIdentity = () => {\\n  assert.equal(realpathSync(work), work)\\n  const stat = lstatSync(work, { bigint: true })\\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\\n}\\nconst bootstrapFolder = folderIdentity()\\nfunction bootstrapHelper() {\\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\\n  assert.equal(realpathSync(helperPath), helperPath)\\n  const before = lstatSync(helperPath, { bigint: true })\\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\\n  assert.equal(before.size, 12476n)\\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\\n  const errors = []\\n  try {\\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\\n    const buffer = Buffer.alloc(12477)\\n    let total = 0\\n    while (total < buffer.length) {\\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\\n      if (count === 0) break\\n      total += count\\n    }\\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\\n  } catch (error) { errors.push(error) }\\n  try { closeSync(fd) } catch (error) { errors.push(error) }\\n  if (errors.length === 1) throw errors[0]\\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\\n  return identity\\n}\\nconst helperIdentity = bootstrapHelper()\\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\\nassert.deepEqual(bootstrapHelper(), helperIdentity)\\n\\n\\n\\nconst definitions=[{\\\"key\\\":\\\"ReleaseCycle01Red\\\",\\\"kind\\\":\\\"controlled\\\",\\\"sources\\\":8,\\\"files\\\":15,\\\"test\\\":\\\"saved-menu-comparison-ipc-release-guard.test.mjs\\\",\\\"testSha\\\":\\\"f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88\\\",\\\"helperSha\\\":\\\"6368d6b5b9113086dbdfd6c3de03aedf8961d1e1e251398c4431f5d183c91f6b\\\",\\\"pass\\\":0,\\\"fail\\\":1,\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-red.noindex\\\",\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"0ce46f\\\",\\\"wall_time_seconds\\\":0.143910041,\\\"exit_code\\\":0,\\\"original_token_count\\\":71,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-red.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":8,\\\\\\\"frozenBytes\\\\\\\":8898,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"a6ede451837901bd0c7151e91534bf2a23a344d4857da59cb456e84a8e913088\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"bd60e8\\\",\\\"wall_time_seconds\\\":0.000005583,\\\"exit_code\\\":0,\\\"original_token_count\\\":116,\\\"output\\\":\\\"freeze-saved-menu-comparison-ipc-release-guard-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-ipc-fixture.mjs: OK\\\\nsaved-menu-comparison-ipc-launch-review.md: OK\\\\nsaved-menu-comparison-ipc-release-guard.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress-parent-port.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"152b08\\\",\\\"wall_time_seconds\\\":0.000006709,\\\"exit_code\\\":1,\\\"original_token_count\\\":269,\\\"output\\\":\\\"✖ a remembered startup fault refuses actor release and checkpoint writes (3.43875ms)\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 0\\\\nℹ fail 1\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 37.804708\\\\n\\\\n✖ failing tests:\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-release-guard.test.mjs:31:1\\\\n✖ a remembered startup fault refuses actor release and checkpoint writes (3.43875ms)\\\\n  AssertionError [ERR_ASSERTION]: A remembered actor fault must prevent the captured release\\\\n  \\\\n  1 !== 0\\\\n  \\\\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-red.noindex/saved-menu-comparison-ipc-release-guard.test.mjs:103:10)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\\\\n    generatedMessage: false,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: 1,\\\\n    expected: 0,\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\"}],[\\\"source-postflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"a54d66\\\",\\\"wall_time_seconds\\\":0.015634583,\\\"exit_code\\\":0,\\\"original_token_count\\\":84,\\\"output\\\":\\\"{\\\\\\\"sourceFilesRechecked\\\\\\\":8,\\\\\\\"sourceCopyAndOriginalIdentitiesMatched\\\\\\\":true,\\\\\\\"genuineControlledBehaviourRed\\\\\\\":true,\\\\\\\"failedTests\\\\\\\":1,\\\\\\\"fixtureSetupFailures\\\\\\\":0,\\\\\\\"nativeComparisonChildLaunched\\\\\\\":false,\\\\\\\"actualIpcExercised\\\\\\\":false,\\\\\\\"actualFilesystemFixtureCreated\\\\\\\":false,\\\\\\\"hostResourcesRead\\\\\\\":false,\\\\\\\"performanceMeasured\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}]]},{\\\"key\\\":\\\"ReleaseCycle01Green\\\",\\\"kind\\\":\\\"controlled\\\",\\\"sources\\\":8,\\\"files\\\":15,\\\"test\\\":\\\"saved-menu-comparison-ipc-release-guard.test.mjs\\\",\\\"testSha\\\":\\\"f32b8b984bd7423378997f1d78e24450bec31f7ad332dfbb1ddfd2c28766bc88\\\",\\\"helperSha\\\":\\\"4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6\\\",\\\"pass\\\":1,\\\"fail\\\":0,\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-green.noindex\\\",\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"46e81e\\\",\\\"wall_time_seconds\\\":0.1407605,\\\"exit_code\\\":0,\\\"original_token_count\\\":71,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-release-cycle-01-green.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":8,\\\\\\\"frozenBytes\\\\\\\":8902,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"52fc731087dc35dd9cd5c3d26f30ed4cf1f76c1a996b7a9f7abc1d87044fd808\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"3e3c22\\\",\\\"wall_time_seconds\\\":0.000006666,\\\"exit_code\\\":0,\\\"original_token_count\\\":116,\\\"output\\\":\\\"freeze-saved-menu-comparison-ipc-release-guard-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-ipc-fixture.mjs: OK\\\\nsaved-menu-comparison-ipc-launch-review.md: OK\\\\nsaved-menu-comparison-ipc-release-guard.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress-parent-port.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"0a28a4\\\",\\\"wall_time_seconds\\\":0.00000625,\\\"exit_code\\\":0,\\\"original_token_count\\\":51,\\\"output\\\":\\\"✔ a remembered startup fault refuses actor release and checkpoint writes (2.856125ms)\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 1\\\\nℹ fail 0\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 38.671959\\\\n\\\"}],[\\\"source-postflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"fe9494\\\",\\\"wall_time_seconds\\\":0.018263958,\\\"exit_code\\\":0,\\\"original_token_count\\\":87,\\\"output\\\":\\\"{\\\\\\\"sourceFilesRechecked\\\\\\\":8,\\\\\\\"sourceCopyAndOriginalIdentitiesMatched\\\\\\\":true,\\\\\\\"controlledBehaviourGreen\\\\\\\":true,\\\\\\\"passedTests\\\\\\\":1,\\\\\\\"failedTests\\\\\\\":0,\\\\\\\"fixtureSetupFailures\\\\\\\":0,\\\\\\\"nativeComparisonChildLaunched\\\\\\\":false,\\\\\\\"actualIpcExercised\\\\\\\":false,\\\\\\\"actualFilesystemFixtureCreated\\\\\\\":false,\\\\\\\"hostResourcesRead\\\\\\\":false,\\\\\\\"performanceMeasured\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}]]},{\\\"key\\\":\\\"Cycle01Red\\\",\\\"kind\\\":\\\"actual-ipc\\\",\\\"sources\\\":24,\\\"files\\\":31,\\\"test\\\":\\\"saved-menu-comparison-ipc.test.mjs\\\",\\\"testSha\\\":\\\"88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0\\\",\\\"helperSha\\\":\\\"4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6\\\",\\\"childSha\\\":\\\"b8a5f1782bb11be44f6f4186edbf2d3557a15888743ee2c1ff1b1c44c67efa53\\\",\\\"pass\\\":0,\\\"fail\\\":1,\\\"acks\\\":2,\\\"removed\\\":1207,\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex\\\",\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"1d04c2\\\",\\\"wall_time_seconds\\\":0.183366167,\\\"exit_code\\\":0,\\\"original_token_count\\\":69,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":24,\\\\\\\"frozenBytes\\\\\\\":21167,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"fbe2ae6834ab8c1c6f86043ff28da17b32643e630cf4aa55ba3f18371f7b4ea3\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"078bec\\\",\\\"wall_time_seconds\\\":0.000006417,\\\"exit_code\\\":0,\\\"original_token_count\\\":277,\\\"output\\\":\\\"freeze-saved-menu-comparison-ipc-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-collector.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-ipc-child.mjs: OK\\\\nsaved-menu-comparison-ipc-contract.md: OK\\\\nsaved-menu-comparison-ipc-fixture.mjs: OK\\\\nsaved-menu-comparison-ipc-launch-review-02.md: OK\\\\nsaved-menu-comparison-ipc.test.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-fixture-file-handle-hooks.mjs: OK\\\\nsaved-menu-fixture-fs-hooks.mjs: OK\\\\nsaved-menu-fixture-mutation-witness.mjs: OK\\\\nsaved-menu-snapshot-custody-assessment.mjs: OK\\\\nsaved-menu-snapshot-custody-collect.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-port-promises.mjs: OK\\\\nsaved-menu-snapshot-progress-writer.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-snapshot-resources.mjs: OK\\\\nsaved-menu-worker-progress-ipc-fixture.mjs: OK\\\\nsaved-menu-worker-progress-parent-port.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"30c052\\\",\\\"wall_time_seconds\\\":0.000005167,\\\"exit_code\\\":1,\\\"original_token_count\\\":804,\\\"output\\\":\\\"✖ actual comparison IPC saves nineteen pre-ACK read identities and collects nine synthetic rows after actor retirement (48.696333ms)\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-planned\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"comparison-ipc-saved\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/tockteam-user-raycast-roster-b82c3cb1-b2b9-40c2-a584-0d95ac15b5cd.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-created\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"comparison-ipc-saved\\\\\\\",\\\\\\\"identity\\\\\\\":{\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/tockteam-user-raycast-roster-b82c3cb1-b2b9-40c2-a584-0d95ac15b5cd.noindex\\\\\\\",\\\\\\\"dev\\\\\\\":16777234,\\\\\\\"ino\\\\\\\":521587825,\\\\\\\"uid\\\\\\\":501,\\\\\\\"mode\\\\\\\":16832}}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-temporary-planned\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"saved\\\\\\\",\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/progress-ipc-tmp-ddf5fbd2-2439-4e0b-a040-119f5f0bbe03.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-actor-cleanup\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"saved\\\\\\\",\\\\\\\"pid\\\\\\\":81979,\\\\\\\"parentPid\\\\\\\":81978,\\\\\\\"closed\\\\\\\":true,\\\\\\\"terminal\\\\\\\":{\\\\\\\"code\\\\\\\":0,\\\\\\\"signal\\\\\\\":null},\\\\\\\"forcedStop\\\\\\\":false,\\\\\\\"temporary\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/progress-ipc-tmp-ddf5fbd2-2439-4e0b-a040-119f5f0bbe03.noindex\\\\\\\",\\\\\\\"temporaryRemoved\\\\\\\":true,\\\\\\\"releaseCallbackRetired\\\\\\\":true,\\\\\\\"acknowledgementSends\\\\\\\":2,\\\\\\\"acknowledgementCallbacks\\\\\\\":2,\\\\\\\"listenersRemoved\\\\\\\":true,\\\\\\\"stopControlSent\\\\\\\":false,\\\\\\\"stopCallbackRetired\\\\\\\":true,\\\\\\\"parentDrainStatus\\\\\\\":\\\\\\\"fulfilled\\\\\\\",\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-cleanup\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"comparison-ipc-saved\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/tockteam-user-raycast-roster-b82c3cb1-b2b9-40c2-a584-0d95ac15b5cd.noindex\\\\\\\",\\\\\\\"removed\\\\\\\":true,\\\\\\\"bytes\\\\\\\":1207}\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 0\\\\nℹ fail 1\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 87.628209\\\\n\\\\n✖ failing tests:\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc.test.mjs:12:1\\\\n✖ actual comparison IPC saves nineteen pre-ACK read identities and collects nine synthetic rows after actor retirement (48.696333ms)\\\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\\\n  \\\\n  2 !== 19\\\\n  \\\\n      at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc.test.mjs:31:12\\\\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\\\n      at async withIpcParentFixture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-worker-progress-ipc-fixture.mjs:68:5)\\\\n      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-red.noindex/saved-menu-comparison-ipc.test.mjs:13:3)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\\\\n    generatedMessage: true,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: 2,\\\\n    expected: 19,\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\"}],[\\\"source-postflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"2b6a5a\\\",\\\"wall_time_seconds\\\":0.022806375,\\\"exit_code\\\":0,\\\"original_token_count\\\":126,\\\"output\\\":\\\"{\\\\\\\"sourceFilesRechecked\\\\\\\":24,\\\\\\\"sourceCopyAndOriginalIdentitiesMatched\\\\\\\":true,\\\\\\\"genuineIpcBaselineBehaviourRed\\\\\\\":true,\\\\\\\"failedTests\\\\\\\":1,\\\\\\\"fixtureSetupFailures\\\\\\\":0,\\\\\\\"actualIpcExercised\\\\\\\":true,\\\\\\\"actualNewChildClosed\\\\\\\":true,\\\\\\\"forcedSignals\\\\\\\":0,\\\\\\\"acknowledgementCallbacksRetired\\\\\\\":2,\\\\\\\"ownedListenersRemoved\\\\\\\":true,\\\\\\\"fixtureAbsences\\\\\\\":1,\\\\\\\"temporaryAbsences\\\\\\\":1,\\\\\\\"removedFixtureBytes\\\\\\\":1207,\\\\\\\"comparisonWorkerAdapterInvoked\\\\\\\":false,\\\\\\\"nineRowsCollected\\\\\\\":false,\\\\\\\"hostResourcesRead\\\\\\\":false,\\\\\\\"performanceMeasured\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}]]},{\\\"key\\\":\\\"Cycle01Green\\\",\\\"kind\\\":\\\"actual-ipc\\\",\\\"sources\\\":24,\\\"files\\\":31,\\\"test\\\":\\\"saved-menu-comparison-ipc.test.mjs\\\",\\\"testSha\\\":\\\"88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0\\\",\\\"helperSha\\\":\\\"4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6\\\",\\\"childSha\\\":\\\"7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d\\\",\\\"pass\\\":1,\\\"fail\\\":0,\\\"acks\\\":19,\\\"removed\\\":11046,\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-green.noindex\\\",\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"178da6\\\",\\\"wall_time_seconds\\\":0.221702166,\\\"exit_code\\\":0,\\\"original_token_count\\\":70,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-green.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":24,\\\\\\\"frozenBytes\\\\\\\":21183,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"ff264a924c0a780d7e0968932801e7b0738c303fcceb44df9ebaaa6f1ec3f4b3\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"d47583\\\",\\\"wall_time_seconds\\\":0.000006417,\\\"exit_code\\\":0,\\\"original_token_count\\\":278,\\\"output\\\":\\\"freeze-saved-menu-comparison-ipc-green-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-collector.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-ipc-child.mjs: OK\\\\nsaved-menu-comparison-ipc-contract.md: OK\\\\nsaved-menu-comparison-ipc-fixture.mjs: OK\\\\nsaved-menu-comparison-ipc-launch-review-03.md: OK\\\\nsaved-menu-comparison-ipc.test.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-fixture-file-handle-hooks.mjs: OK\\\\nsaved-menu-fixture-fs-hooks.mjs: OK\\\\nsaved-menu-fixture-mutation-witness.mjs: OK\\\\nsaved-menu-snapshot-custody-assessment.mjs: OK\\\\nsaved-menu-snapshot-custody-collect.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-port-promises.mjs: OK\\\\nsaved-menu-snapshot-progress-writer.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-snapshot-resources.mjs: OK\\\\nsaved-menu-worker-progress-ipc-fixture.mjs: OK\\\\nsaved-menu-worker-progress-parent-port.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"5238d3\\\",\\\"wall_time_seconds\\\":0.087129709,\\\"exit_code\\\":0,\\\"original_token_count\\\":558,\\\"output\\\":\\\"✔ actual comparison IPC saves nineteen pre-ACK read identities and collects nine synthetic rows after actor retirement (156.437416ms)\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-planned\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"comparison-ipc-saved\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-green.noindex/tockteam-user-raycast-roster-7e2023ee-7e5e-42e5-a7dc-6247a0841d07.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-created\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"comparison-ipc-saved\\\\\\\",\\\\\\\"identity\\\\\\\":{\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-green.noindex/tockteam-user-raycast-roster-7e2023ee-7e5e-42e5-a7dc-6247a0841d07.noindex\\\\\\\",\\\\\\\"dev\\\\\\\":16777234,\\\\\\\"ino\\\\\\\":521588108,\\\\\\\"uid\\\\\\\":501,\\\\\\\"mode\\\\\\\":16832}}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-temporary-planned\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"saved\\\\\\\",\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-green.noindex/progress-ipc-tmp-9e998be8-0a8a-4cdf-977b-53eb9486f075.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-actor-cleanup\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"saved\\\\\\\",\\\\\\\"pid\\\\\\\":82284,\\\\\\\"parentPid\\\\\\\":82283,\\\\\\\"closed\\\\\\\":true,\\\\\\\"terminal\\\\\\\":{\\\\\\\"code\\\\\\\":0,\\\\\\\"signal\\\\\\\":null},\\\\\\\"forcedStop\\\\\\\":false,\\\\\\\"temporary\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-green.noindex/progress-ipc-tmp-9e998be8-0a8a-4cdf-977b-53eb9486f075.noindex\\\\\\\",\\\\\\\"temporaryRemoved\\\\\\\":true,\\\\\\\"releaseCallbackRetired\\\\\\\":true,\\\\\\\"acknowledgementSends\\\\\\\":19,\\\\\\\"acknowledgementCallbacks\\\\\\\":19,\\\\\\\"listenersRemoved\\\\\\\":true,\\\\\\\"stopControlSent\\\\\\\":false,\\\\\\\"stopCallbackRetired\\\\\\\":true,\\\\\\\"parentDrainStatus\\\\\\\":\\\\\\\"fulfilled\\\\\\\",\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-contract\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"comparison-ipc-saved\\\\\\\",\\\\\\\"files\\\\\\\":20,\\\\\\\"bytes\\\\\\\":11046,\\\\\\\"guardChecks\\\\\\\":81,\\\\\\\"mutationEvents\\\\\\\":59,\\\\\\\"openDescriptors\\\\\\\":0,\\\\\\\"pendingOperations\\\\\\\":0,\\\\\\\"actualWriterExercised\\\\\\\":true,\\\\\\\"actualTransportExercised\\\\\\\":true,\\\\\\\"workerProcessCreated\\\\\\\":true,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-cleanup\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"comparison-ipc-saved\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-cycle-01-green.noindex/tockteam-user-raycast-roster-7e2023ee-7e5e-42e5-a7dc-6247a0841d07.noindex\\\\\\\",\\\\\\\"removed\\\\\\\":true,\\\\\\\"bytes\\\\\\\":11046}\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 1\\\\nℹ fail 0\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 201.464042\\\\n\\\"}],[\\\"source-postflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"0e3658\\\",\\\"wall_time_seconds\\\":0.026679041,\\\"exit_code\\\":0,\\\"original_token_count\\\":130,\\\"output\\\":\\\"{\\\\\\\"sourceFilesRechecked\\\\\\\":24,\\\\\\\"sourceCopyAndOriginalIdentitiesMatched\\\\\\\":true,\\\\\\\"tinyComparisonIpcBehaviourGreen\\\\\\\":true,\\\\\\\"passedTests\\\\\\\":1,\\\\\\\"failedTests\\\\\\\":0,\\\\\\\"fixtureSetupFailures\\\\\\\":0,\\\\\\\"actualIpcExercised\\\\\\\":true,\\\\\\\"actualNewChildClosed\\\\\\\":true,\\\\\\\"forcedSignals\\\\\\\":0,\\\\\\\"acknowledgementCallbacksRetired\\\\\\\":19,\\\\\\\"ownedListenersRemoved\\\\\\\":true,\\\\\\\"fixtureAbsences\\\\\\\":1,\\\\\\\"temporaryAbsences\\\\\\\":1,\\\\\\\"removedFixtureBytes\\\\\\\":11046,\\\\\\\"comparisonWorkerAdapterInvoked\\\\\\\":true,\\\\\\\"nineRowsCollected\\\\\\\":true,\\\\\\\"hostResourcesRead\\\\\\\":false,\\\\\\\"performanceMeasured\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}]]}]\\nlet proofFiles=0,joins=0,tests=0,pass=0,fail=0,actualChildrenClosed=0,ackCallbacks=0,removedBytes=0\\nconst observedRoots=new Set(),results=[]\\nlet latestFrozen\\nfor(const definition of definitions){\\n const root=definition.root,selected=checkedFile(join(root,'frozen.json'),65536),frozen=JSON.parse(selected.content)\\n assert.equal(frozen.sourceHead,'129b25c653194e49764945a3d9bd04fe7e35a0b2');assert.equal(frozen.fullGoalComplete,false)\\n assert.equal(frozen.sources.length,definition.sources);assert.deepEqual(directoryPin(root,true),frozen.proofRoot)\\n const names=frozen.sources.map(row=>row.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS',...definition.records.map(row=>row[0]))\\n assert.equal(names.length,definition.files);assert.equal(new Set(names).size,names.length);assert.deepEqual(readdirSync(root).sort(),[...names].sort())\\n for(const source of frozen.sources){\\n  const copy=checkedFile(join(root,source.name),65536);assert.equal(copy.bytes,source.bytes);assert.equal(copy.sha256,source.sha256);assert.deepEqual(copy.identity,source.copyIdentity)\\n  if(definition.key==='Cycle01Green'){const original=checkedFile(source.originalPath,65536);assert.equal(original.sha256,source.sha256);assert.deepEqual(original.identity,source.originalIdentity)}\\n }\\n assert.equal(frozen.sources.find(row=>row.name===definition.test).sha256,definition.testSha)\\n assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-ipc-fixture.mjs').sha256,definition.helperSha)\\n if(definition.childSha)assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-ipc-child.mjs').sha256,definition.childSha)\\n assert.deepEqual(frozen.invocation.args,['--test','--test-concurrency=4',join(root,definition.test)]);assert.equal(frozen.invocation.cwd,repo)\\n const sums=[...frozen.sources.map(row=>({path:row.name,sha256:row.sha256})),{path:'frozen.json',sha256:selected.sha256}].sort((a,b)=>a.path<b.path?-1:1)\\n assert.equal(checkedFile(join(root,'SHA256SUMS'),65536).content.toString('utf8'),sums.map(row=>row.sha256+'  '+row.path).join('\\\\n')+'\\\\n')\\n assert.equal(frozen.externalInputs.length,1)\\n const external=frozen.externalInputs[0],nowExternal=checkedFile(external.path,65536)\\n assert.equal(external.path,join(repo,'scripts/user-raycast-roster-saved-state.mjs'));assert.equal(external.sha256,'0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0')\\n assert.equal(nowExternal.sha256,external.sha256);assert.deepEqual(nowExternal.identity,external.identity)\\n assert.equal(checkedFile(join(root,'EXTERNAL-SHA256SUMS'),65536).content.toString('utf8'),external.sha256+'  '+external.path+'\\\\n')\\n for(const[name,original]of definition.records){\\n  assert.equal(Object.hasOwn(original,'session_id'),false);assert.ok(Number.isSafeInteger(original.exit_code))\\n  const copy=checkedFile(join(root,name),65536);assert.equal(Number(copy.identity.mode)&0o777,0o600)\\n  assert.ok(copy.content.equals(Buffer.from(JSON.stringify(original,null,2)+'\\\\n')));joins++\\n }\\n const freezeReturn=definition.records[0][1];assert.equal(freezeReturn.exit_code,0);const freeze=JSON.parse(freezeReturn.output)\\n assert.equal(freeze.root,root);assert.equal(freeze.frozenSha256,selected.sha256);assert.equal(freeze.frozenBytes,selected.bytes)\\n const externalReturn=definition.records[1][1];assert.equal(externalReturn.exit_code,0)\\n assert.equal(externalReturn.output,sums.map(row=>row.path+': OK').concat(external.path+': OK').join('\\\\n')+'\\\\n')\\n const actual=definition.records[2][1];assert.equal(actual.exit_code,definition.fail?1:0)\\n for(const[key,value]of Object.entries({tests:1,pass:definition.pass,fail:definition.fail,cancelled:0,skipped:0,todo:0}))assert.match(actual.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))\\n assert.equal(/Warning:|unhandledRejection|asynchronous activity/iu.test(actual.output),false)\\n assert.equal(actual.output.split(/^test at /mu).length-1,definition.fail)\\n const events=actual.output.split('\\\\n').filter(line=>line.startsWith('ℹ {')).map(line=>JSON.parse(line.slice(2)))\\n if(definition.kind==='controlled'){\\n  assert.equal(events.length,0)\\n  if(definition.fail)assert.match(actual.output,/A remembered actor fault must prevent the captured release/u)\\n }else{\\n  const eventNames=['progress-ipc-fixture-planned','progress-ipc-fixture-created','progress-ipc-temporary-planned','progress-ipc-actor-cleanup']\\n  if(definition.pass)eventNames.push('progress-ipc-fixture-contract')\\n  eventNames.push('progress-ipc-fixture-cleanup');assert.deepEqual(events.map(row=>row.event),eventNames)\\n  const planned=events[0],created=events[1],temporary=events[2],actor=events[3],cleanup=events.at(-1)\\n  assert.equal(planned.label,'comparison-ipc-saved');assert.equal(dirname(planned.root),root);assert.equal(created.identity.path,planned.root)\\n  assert.match(basename(planned.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\\\\.noindex$/u)\\n  assert.equal(created.identity.dev,frozen.proofRoot.dev);assert.equal(created.identity.uid,frozen.proofRoot.uid);assert.equal(created.identity.mode,0o40700)\\n  assert.equal(dirname(temporary.path),root);assert.equal(actor.temporary,temporary.path);assert.match(basename(temporary.path),/^progress-ipc-tmp-[a-f0-9-]+\\\\.noindex$/u)\\n  for(const path of[planned.root,temporary.path]){assert.equal(observedRoots.has(path),false);observedRoots.add(path);assert.throws(()=>lstatSync(path),{code:'ENOENT'})}\\n  assert.equal(actor.mode,'saved');assert.deepEqual(actor.terminal,{code:0,signal:null})\\n  assert.ok(Number.isSafeInteger(actor.pid)&&actor.pid>1);assert.ok(Number.isSafeInteger(actor.parentPid)&&actor.parentPid>1);assert.notEqual(actor.pid,actor.parentPid)\\n  for(const key of['closed','temporaryRemoved','releaseCallbackRetired','listenersRemoved','stopCallbackRetired'])assert.equal(actor[key],true)\\n  for(const key of['forcedStop','stopControlSent','fullGoalComplete'])assert.equal(actor[key],false)\\n  assert.equal(actor.acknowledgementSends,definition.acks);assert.equal(actor.acknowledgementCallbacks,definition.acks);assert.equal(actor.parentDrainStatus,'fulfilled')\\n  assert.equal(cleanup.root,planned.root);assert.equal(cleanup.label,planned.label);assert.equal(cleanup.removed,true);assert.equal(cleanup.bytes,definition.removed)\\n  if(definition.pass){\\n   const contract=events[4];assert.equal(contract.files,20);assert.equal(contract.bytes,11046);assert.equal(contract.openDescriptors,0);assert.equal(contract.pendingOperations,0)\\n   for(const key of['actualWriterExercised','actualTransportExercised','workerProcessCreated'])assert.equal(contract[key],true)\\n   assert.equal(contract.fullGoalComplete,false)\\n  }else{assert.match(actual.output,/2 !== 19/u);assert.match(actual.output,/saved-menu-comparison-ipc\\\\.test\\\\.mjs:31:12/u)}\\n  actualChildrenClosed++;ackCallbacks+=definition.acks;removedBytes+=definition.removed\\n }\\n const post=definition.records[3][1];assert.equal(post.exit_code,0);const assessment=JSON.parse(post.output)\\n assert.equal(assessment.sourceFilesRechecked,definition.sources);assert.equal(assessment.sourceCopyAndOriginalIdentitiesMatched,true);assert.equal(assessment.fixtureSetupFailures,0)\\n assert.equal(assessment.actualIpcExercised,definition.kind==='actual-ipc');assert.equal(assessment.fullGoalComplete,false);assert.equal(assessment.performanceMeasured,false)\\n proofFiles+=names.length;tests++;pass+=definition.pass;fail+=definition.fail\\n if(definition.key==='Cycle01Green')latestFrozen=frozen\\n results.push({key:definition.key,kind:definition.kind,files:names.length,chunkId:actual.chunk_id,pass:definition.pass,fail:definition.fail})\\n}\\nassert.equal(proofFiles,92);assert.equal(joins,16);assert.equal(tests,4);assert.equal(pass,2);assert.equal(fail,2)\\nassert.equal(actualChildrenClosed,2);assert.equal(ackCallbacks,21);assert.equal(removedBytes,12253);assert.equal(observedRoots.size,4)\\nconst runtime=checkedFile(process.execPath,121911744,false);assert.equal(runtime.sha256,latestFrozen.runtime.sha256);assert.deepEqual(runtime.identity,latestFrozen.runtime.identity)\\nconst ledger=checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false)\\nassert.equal(ledger.sha256,latestFrozen.ledger.sha256);assert.deepEqual(ledger.identity,latestFrozen.ledger.identity)\\nconst git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})\\nassert.equal(git(['rev-parse','HEAD']).trim(),latestFrozen.sourceHead);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')\\nconsole.log(JSON.stringify({proofFilesRechecked:proofFiles,originalApiReturnsJoined:joins,tests,pass,fail,fixtureSetupFailures:0,genuineBehaviourRedCycles:2,\\n actualNewChildrenClosed:actualChildrenClosed,forcedSignals:0,acknowledgementCallbacksRetired:ackCallbacks,fixtureAbsences:2,temporaryAbsences:2,removedFixtureBytes:removedBytes,\\n currentOriginalSourcesRechecked:24,currentSourceIdentitiesMatched:true,syntheticRowsOnly:true,hostResourcesRead:false,performanceMeasured:false,fullGoalComplete:false,results}))\\n\",\"operations\":{\"schemaVersion\":1,\"kind\":\"saved-menu-comparison-ipc-source-audit\",\"actualSourceAudit\":{\"chunk_id\":\"1aa7c1\",\"wall_time_seconds\":0.029372709,\"exit_code\":0,\"original_token_count\":215,\"output\":\"{\\\"proofFilesRechecked\\\":92,\\\"originalApiReturnsJoined\\\":16,\\\"tests\\\":4,\\\"pass\\\":2,\\\"fail\\\":2,\\\"fixtureSetupFailures\\\":0,\\\"genuineBehaviourRedCycles\\\":2,\\\"actualNewChildrenClosed\\\":2,\\\"forcedSignals\\\":0,\\\"acknowledgementCallbacksRetired\\\":21,\\\"fixtureAbsences\\\":2,\\\"temporaryAbsences\\\":2,\\\"removedFixtureBytes\\\":12253,\\\"currentOriginalSourcesRechecked\\\":24,\\\"currentSourceIdentitiesMatched\\\":true,\\\"syntheticRowsOnly\\\":true,\\\"hostResourcesRead\\\":false,\\\"performanceMeasured\\\":false,\\\"fullGoalComplete\\\":false,\\\"results\\\":[{\\\"key\\\":\\\"ReleaseCycle01Red\\\",\\\"kind\\\":\\\"controlled\\\",\\\"files\\\":15,\\\"chunkId\\\":\\\"152b08\\\",\\\"pass\\\":0,\\\"fail\\\":1},{\\\"key\\\":\\\"ReleaseCycle01Green\\\",\\\"kind\\\":\\\"controlled\\\",\\\"files\\\":15,\\\"chunkId\\\":\\\"0a28a4\\\",\\\"pass\\\":1,\\\"fail\\\":0},{\\\"key\\\":\\\"Cycle01Red\\\",\\\"kind\\\":\\\"actual-ipc\\\",\\\"files\\\":31,\\\"chunkId\\\":\\\"30c052\\\",\\\"pass\\\":0,\\\"fail\\\":1},{\\\"key\\\":\\\"Cycle01Green\\\",\\\"kind\\\":\\\"actual-ipc\\\",\\\"files\\\":31,\\\"chunkId\\\":\\\"5238d3\\\",\\\"pass\\\":1,\\\"fail\\\":0}]}\\n\"},\"actualResultReviewRead\":{\"chunk_id\":\"99d910\",\"wall_time_seconds\":0.000009125,\"exit_code\":0,\"original_token_count\":1102,\"output\":\"# Saved Menu Comparison IPC Result Review\\n\\n## Result and Scope\\n\\n**Current findings: 0. Product findings: 0.** The bounded adapted-child test passed once: actual execution chunk `5238d3`, exit 0, one test passed with no failures, skips, cancellations, todos, or warnings. The read-only source postflight (`0e3658`, exit 0) confirmed the 24 pinned source originals and copies, runtime, external helper, ledger, and clean repository state, and confirmed the test fixture and private TMP were absent. This review used the saved execution and postflight records; it did not rerun code or query any process.\\n\\nThe actual child used the adapted source and invoked the reviewed comparison-worker adapter over IPC. The parent used the real checkpoint writer, captured each full file identity and receipt before acknowledging it, and collected the transcript only after child retirement. The test verified 19 requests and acknowledgements, retired callbacks, fulfilled parent drain, real child close with no forced signal, owned-listener removal, and receipt-based fixture and empty-TMP cleanup. The strict collector returned nine rows in the required rotation, matched the original pre-ACK receipts and identities, reported all assessment controls false, and left the fixture mutation count unchanged. The run is a successful tiny IPC composition check with synthetic observations.\\n\\n## Reviewed Pins\\n\\nThe current bytes still match the reviewed launch decision:\\n\\n- Child `work/saved-menu-comparison-ipc-child.mjs`: `7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d`.\\n- Parent test `work/saved-menu-comparison-ipc.test.mjs`: `88846eaef174f09251ca5f7f0a4dbfd9c09b263b3d56c6ba8eb3b267c12d92a0`.\\n- Actor fixture `work/saved-menu-comparison-ipc-fixture.mjs`: `4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6`.\\n- Worker adapter `work/saved-menu-comparison-worker.mjs`: `450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a`.\\n- Collector `work/saved-menu-comparison-collector.mjs`: `af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f`.\\n- Contract `work/saved-menu-comparison-ipc-contract.md`: `c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447`.\\n- Green freezer `work/freeze-saved-menu-comparison-ipc-green-proof.mjs`: `64d4db79ffbe1c4c301ed047bec81a0c492895e466771156983398dc695a93f8`.\\n- Prior launch review `work/saved-menu-comparison-ipc-launch-review-03.md`: `1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356`.\\n\\nAll three review perspectives were applied: code simplification, security and hardening, and performance optimization.\\n\\n## Historical Finding — Fixed\\n\\n1. **[P2, private IPC fixture] A remembered setup fault could previously be followed by release.** The controlled injected-port regression reproduced release after a readiness fault (`152b08`, exit 1); adding the pre-release `faulted` check made the same regression pass (`0a28a4`, exit 0). The current fixture checks that state before parent creation and release. This was fixed before the actual adapted-child run and is not a product finding.\\n\\nThe separate generic-child baseline (`30c052`, exit 1) failed only the expected two-versus-nineteen request-count assertion. Its actor closed normally and the original callbacks, listeners, TMP, and known checkpoint fixture were cleaned up. That baseline was not replayed; its intentional RED is not a current defect.\\n\\n## Limits and Next Gates\\n\\nThe nine rows use a no-op parity port and fixed synthetic values, including `1`-millisecond fields and native-call counts. The test does not run the actual comparison harness or parity logic, inspect host resources or clock readings, load a native addon, or measure performance. It also runs only the `saved` mode; the owner-changed mode and its failure path remain unverified. The seven assessment controls stay false, so the collector does not evaluate a gain. These are explicit scope limits, not failures of this small IPC proof.\\n\\nThis result supports only the exact synthetic IPC, writer, acknowledgement, checkpoint, collection, and cleanup path exercised by this one test. Actual harness/controller lifecycle, real parity and resource sampling, independently proven assessment controls, native integration, performance measurements, larger fixtures, and the broader `.3.7` and full-goal work remain open. No broader launch or completion claim follows from this pass.\\n\"},\"actualResultReviewPinCheck\":{\"chunk_id\":\"4589a8\",\"wall_time_seconds\":0.000004625,\"exit_code\":0,\"original_token_count\":29,\"output\":\"5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e  work/saved-menu-comparison-ipc-result-review.md\\n\"},\"resultReviewSha256\":\"5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e\",\"trustedOperationOriginRequired\":true,\"producerCodeEvaluatedByAudit\":false,\"portableCurrentCustodyEstablished\":false,\"portableCleanupAuthorityEstablished\":false,\"fullGoalComplete\":false}}\nconst sourceHead = '129b25c653194e49764945a3d9bd04fe7e35a0b2'\nconst productSourceCommit = 'e78fb59dd37f3c8fab007af59a57cff6dcfd633f'\nconst ledgerSha256 = '09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257'\nconst destination = join(repo, '.beads/reports/2026-11-01-raycast-comparison-ipc')\nconst git = args => execFileSync('/usr/bin/git', args, { cwd: repo, encoding: 'utf8', timeout: 5000, maxBuffer: 1048576,\n  env: { HOME: process.env.HOME, PATH: '/usr/bin:/bin', LANG: 'C', LC_ALL: 'C' } })\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['status', '--porcelain=v1', '-z', '--untracked-files=all']), '')\nconst runtime = checkedFile(process.execPath, 121911744, false)\nassert.equal(runtime.sha256, '9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')\nconst ledgerPath = join(repo, '.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json')\nconst ledger = checkedFile(ledgerPath, 1048576, false); assert.equal(ledger.sha256, ledgerSha256)\nconst inputs = [], sourceRoots = []\nfor (const definition of config.roots) {\n  const root = join(work, definition.name), frozenFile = checkedFile(join(root, 'frozen.json'), 65536)\n  const frozen = JSON.parse(frozenFile.content)\n  assert.equal(frozen.sourceHead, definition.sourceHead); assert.equal(frozen.fullGoalComplete, false)\n  assert.deepEqual(directoryPin(root, true), frozen.proofRoot)\n  const names = frozen.sources.map(row => row.name).concat('frozen.json', 'SHA256SUMS', 'EXTERNAL-SHA256SUMS', 'freeze-exec-result.json', 'external-preflight-exec-result.json', 'exec-result.json', 'source-postflight-exec-result.json')\n  assert.equal(names.length, definition.fileCount)\n  assert.deepEqual(readdirSync(root).sort(), [...names].sort())\n  const local = names.map(name => {\n    const file = checkedFile(join(root, name), 65536)\n    if (frozen.sources.some(source => source.name === name)) {\n      const source = frozen.sources.find(source => source.name === name)\n      assert.equal(file.sha256, source.sha256); assert.equal(file.bytes, source.bytes)\n      assert.deepEqual(file.identity, source.copyIdentity)\n    }\n    const originalReturn = definition.records.find(record => record.name === name)\n    if (originalReturn) {\n      assert.equal(file.bytes, originalReturn.bytes); assert.equal(file.sha256, originalReturn.sha256)\n      const parsed = JSON.parse(file.content); assert.equal(parsed.chunk_id, originalReturn.chunkId); assert.equal(parsed.exit_code, originalReturn.exitCode)\n    }\n    return { path: 'proof/' + definition.name + '/' + name, originalPath: join(root, name), ...file }\n  })\n  const freeze = JSON.parse(JSON.parse(local.find(row => row.path.endsWith('/freeze-exec-result.json')).content).output)\n  assert.equal(freeze.root, root); assert.equal(freeze.frozenSha256, frozenFile.sha256); assert.equal(freeze.frozenBytes, frozenFile.bytes)\n  const actual = JSON.parse(local.find(row => row.path.endsWith('/exec-result.json')).content)\n  assert.equal(actual.exit_code, definition.expectedExit); assert.equal(Object.hasOwn(actual, 'session_id'), false)\n  const expected = { ...definition.counts, cancelled: 0, skipped: 0, todo: 0 }\n  for (const [key, value] of Object.entries(expected)) assert.match(actual.output, new RegExp('^ℹ ' + key + ' ' + value + '$', 'mu'))\n  assert.equal(frozen.sources.find(row => row.name === definition.moduleName).sha256, definition.moduleSha)\n  assert.equal(frozen.sources.find(row => row.name === definition.testName).sha256, definition.testSha)\n  if (definition.kind === 'actual-ipc') assert.equal(frozen.sources.find(row => row.name === 'saved-menu-comparison-checkpoints.mjs').sha256, definition.codecSha)\n  assert.equal(frozen.externalInputs.length, 1)\n  const external = frozen.externalInputs[0], externalCurrent = checkedFile(external.path, 65536)\n  assert.equal(externalCurrent.sha256, '0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0')\n  assert.equal(externalCurrent.sha256, external.sha256); assert.deepEqual(externalCurrent.identity, external.identity)\n  if (definition.name === 'saved-menu-comparison-ipc-cycle-01-green.noindex') {\n    for (const source of frozen.sources) {\n      const current = checkedFile(source.originalPath, 65536)\n      assert.equal(current.sha256, source.sha256); assert.deepEqual(current.identity, source.originalIdentity)\n    }\n  }\n  inputs.push(...local); sourceRoots.push({ root, pin: frozen.proofRoot })\n}\nassert.equal(inputs.length, 92)\nfor (const [name, fileName, expected] of [[\"review.md\",\"saved-menu-comparison-ipc-result-review.md\",\"5addc2a872a17f7f42b5353bab03bc1a3c58e96714ac1d202fb794e0b894151e\"],[\"contract.md\",\"saved-menu-comparison-ipc-contract.md\",\"c457e196d25af8a8f75c49f5cead013977480ebc0cf8635fdaf66fcadc7c0447\"],[\"no-go-review.md\",\"saved-menu-comparison-ipc-launch-review.md\",\"ee25a9e9281c03fa5b5ba8da288a4dc23822d3dabec470937dbb3a8bad7bf944\"],[\"launch-review-02.md\",\"saved-menu-comparison-ipc-launch-review-02.md\",\"f4a379e6072f44ffe98d3fe15741242b973bd363fc2c10ac7757eadbedd702d5\"],[\"launch-review-03.md\",\"saved-menu-comparison-ipc-launch-review-03.md\",\"1fe604e007d5d9ceb3caa560cad72327c776f4fb2d3c45a1f0a451996ec48356\"],[\"proof-inventory.md\",\"saved-menu-comparison-ipc-proof-inventory.md\",\"4967a52c7d6b6ef58000a0d00e0e7ff65feda2de591d805386e988ebd2f8c572\"],[\"integration-inventory.md\",\"saved-menu-comparison-integration-inventory.md\",\"d827bd1f5cb43477546ac2f0eb389287d58bae859c7d662b4b4cff81d14bbd91\"],[\"contract-draft-01.md\",\"saved-menu-comparison-ipc-contract-draft-01.md\",\"53b6eeb86c7d228b8493ce6dbf4df143fdbdad040d077539880fa171d05df40a\"],[\"contract-draft-02.md\",\"saved-menu-comparison-ipc-contract-draft-02.md\",\"664b2436d47295aa3c2272f4b24ed635f3e678a84f8d9f078da491d3d3a71f00\"],[\"actor-extraction-reference.txt\",\"saved-menu-worker-progress-ipc.test.mjs\",\"65cf820c6ee0888a8e2f5dc74633a24f616ef24fc71ed088e149af96ac1beccb\"]]) {\n  const path = join(work, fileName), file = checkedFile(path, 65536); assert.equal(file.sha256, expected)\n  inputs.push({ path: name, originalPath: path, ...file })\n}\nassert.equal(inputs.length, 102)\nassert.equal(config.operations.actualSourceAudit.exit_code, 0)\nconst observedAudit = JSON.parse(config.operations.actualSourceAudit.output)\nassert.equal(observedAudit.proofFilesRechecked, 92); assert.equal(observedAudit.originalApiReturnsJoined, 16)\nassert.equal(observedAudit.fixtureAbsences, 2); assert.equal(observedAudit.fixtureSetupFailures, 0)\nassert.equal(observedAudit.tests, 4); assert.equal(observedAudit.pass, 2); assert.equal(observedAudit.fail, 2)\nassert.equal(observedAudit.actualNewChildrenClosed, 2); assert.equal(observedAudit.acknowledgementCallbacksRetired, 21); assert.equal(observedAudit.removedFixtureBytes, 12253)\nconst auditProgram = Buffer.from(config.auditProgram)\nassert.ok(auditProgram.length <= 65536)\nconst operations = { ...config.operations, sourceAuditProgram: { path: 'audit-program.txt', bytes: auditProgram.length, sha256: hash(auditProgram) } }\nconst inline = [\n  { path: 'audit-program.txt', content: auditProgram },\n  { path: 'report.md', content: Buffer.from(config.report) },\n  { path: 'operations.json', content: Buffer.from(JSON.stringify(operations, null, 2) + '\\n') },\n]\nfor (const item of inline) assert.ok(item.content.length <= 65536)\nconst encodeEvidence = artifacts => Buffer.from(JSON.stringify({ schemaVersion: 1, kind: 'saved-menu-comparison-ipc-evidence',\n  sourceHead, productSourceCommit, ledgerSha256, artifactIdentityPolicy: 'Content digests; original identities remain in frozen proof records', artifacts, fullGoalComplete: false }, null, 2) + '\\n')\nconst plannedArtifacts = [...inputs, ...inline].map(item => ({ path: item.path, bytes: item.content.length, sha256: hash(item.content) }))\n  .sort((a, b) => a.path < b.path ? -1 : 1)\nassert.equal(plannedArtifacts.length, 105); assert.equal(new Set(plannedArtifacts.map(item => item.path)).size, 105)\nconst plannedEvidence = encodeEvidence(plannedArtifacts)\nassert.ok(plannedEvidence.length <= 65536)\nconst parentPin = directoryPin(dirname(destination)); assert.throws(() => lstatSync(destination), { code: 'ENOENT' })\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['status', '--porcelain=v1', '-z', '--untracked-files=all']), '')\nassert.deepEqual(directoryPin(dirname(destination)), parentPin)\nmkdirSync(destination, { mode: 0o700 })\nconst rootPin = directoryPin(destination, true), directories = new Map([[destination, rootPin]])\nfunction makeDirectory(path) {\n  assert.deepEqual(directoryPin(destination, true), rootPin)\n  mkdirSync(path, { mode: 0o700 }); directories.set(path, directoryPin(path, true))\n}\nmakeDirectory(join(destination, 'proof'))\nfor (const definition of config.roots) makeDirectory(join(destination, 'proof', definition.name))\nfunction save(relative, content) {\n  assert.ok(content.length <= 65536)\n  const path = join(destination, relative), parent = dirname(path)\n  assert.deepEqual(directoryPin(destination, true), rootPin); assert.deepEqual(directoryPin(parent, true), directories.get(parent))\n  const fd = openSync(path, 'wx', 0o600), errors = []\n  let identity\n  try { writeFileSync(fd, content); fsyncSync(fd); identity = full(fstatSync(fd, { bigint: true })) } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Checkpoint publication write and close failed', { cause: errors[0] })\n  const selected = checkedFile(path, 65536)\n  assert.ok(selected.content.equals(content)); assert.deepEqual(selected.identity, identity)\n  assert.deepEqual(directoryPin(parent, true), directories.get(parent)); assert.deepEqual(directoryPin(destination, true), rootPin)\n  return selected\n}\nconst artifacts = []\nfor (const input of [...inputs, ...inline]) {\n  const saved = save(input.path, input.content)\n  artifacts.push({ path: input.path, bytes: saved.bytes, sha256: saved.sha256 })\n}\nassert.equal(artifacts.length, 105); artifacts.sort((a, b) => a.path < b.path ? -1 : 1)\nassert.deepEqual(artifacts, plannedArtifacts)\nconst evidence = save('evidence.json', plannedEvidence)\nconst entries = [...artifacts, { path: 'evidence.json', bytes: evidence.bytes, sha256: evidence.sha256 }]\nconst sums = [...entries].sort((a, b) => a.path < b.path ? -1 : 1).map(row => row.sha256 + '  ' + row.path).join('\\n') + '\\n'\nconst checksums = save('SHA256SUMS', Buffer.from(sums))\nfor (const input of inputs) {\n  const current = checkedFile(input.originalPath, 65536)\n  assert.equal(current.sha256, input.sha256); assert.deepEqual(current.identity, input.identity)\n}\nfor (const entry of entries) {\n  const saved = checkedFile(join(destination, entry.path), 65536)\n  assert.equal(saved.sha256, entry.sha256); assert.equal(saved.bytes, entry.bytes)\n}\nfor (const { root, pin } of sourceRoots) assert.deepEqual(directoryPin(root, true), pin)\nfor (const [path, pin] of directories) assert.deepEqual(directoryPin(path, true), pin)\nassert.deepEqual(checkedFile(ledgerPath, 1048576, false), ledger)\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['diff', '--name-only']), ''); assert.equal(git(['diff', '--cached', '--name-only']), '')\nconst prefix = '.beads/reports/2026-11-01-raycast-comparison-ipc/'\nfor (const line of git(['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\\0').filter(Boolean)) {\n  assert.equal(line.slice(0, 3), '?? '); assert.ok(line.slice(3).startsWith(prefix))\n}\nassert.deepEqual(bootstrapHelper(), helperIdentity)\nconsole.log(JSON.stringify({ root: destination, files: 107, proofFiles: 92, artifacts: 105, evidence: { bytes: evidence.bytes, sha256: evidence.sha256 },\n  checksums: { bytes: checksums.bytes, sha256: checksums.sha256 }, producerCodeEvaluated: false, fullGoalComplete: false }))\n",
+  "publisherSha256": "14b62081c6ea5c4c1d69411344848c8c571cd72b611c8b2d04489c4582277cbc",
+  "producerCodeEvaluated": false,
+  "originAuthenticationEstablishedByPortableData": false,
+  "currentCustodyEstablishedByPortableData": false,
+  "cleanupAuthorityEstablishedByPortableData": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}
