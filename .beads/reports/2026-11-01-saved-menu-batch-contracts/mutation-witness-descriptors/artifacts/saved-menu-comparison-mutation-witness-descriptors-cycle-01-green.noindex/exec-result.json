@@ -1,0 +1,7 @@
+{
+  "chunk_id": "074b48",
+  "wall_time_seconds": 0.000007083,
+  "exit_code": 0,
+  "original_token_count": 252,
+  "output": "✔ mutation witness validates descriptor-backed fixture writes and restoration (14.518334ms)\nℹ {\"event\":\"mutation-witness-descriptor-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/tockteam-user-raycast-roster-010cdefc-576c-4965-928d-38eb7c9fa542.noindex\"}\nℹ {\"event\":\"mutation-witness-descriptor-fixture-created\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/tockteam-user-raycast-roster-010cdefc-576c-4965-928d-38eb7c9fa542.noindex\",\"dev\":16777234,\"ino\":521556228,\"uid\":501,\"mode\":16832},\"bytes\":0}\nℹ {\"event\":\"mutation-witness-descriptor-contract\",\"files\":2,\"guardChecks\":12,\"fixtureBytes\":51}\nℹ {\"event\":\"mutation-witness-descriptor-fixture-cleanup\",\"removed\":true,\"bytes\":51}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 51.710208\n"
+}

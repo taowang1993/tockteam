@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite synchronous creator-owned descriptor and source observer",
+  "sourceHead": "945d835605922a90facb57e4f96c9cbbd5e043ec",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "inventory": {
+    "sha256": "f36ac1304c95b6bfa1927831e66256c35bb7460bf6d80317a9a0a67e041640cb",
+    "bytes": 43127,
+    "sourceTotals": {
+      "rootCount": 3,
+      "rootFileCount": 27,
+      "extraFileCount": 3,
+      "fileCount": 30,
+      "sourceBytes": 243092,
+      "historicalTests": 9,
+      "historicalPass": 8,
+      "historicalFail": 1,
+      "latestTests": 7,
+      "latestPass": 7,
+      "latestFail": 0,
+      "skips": 0,
+      "cancels": 0,
+      "todo": 0,
+      "plannedFixturePaths": 9,
+      "fixturePathsAbsent": 9,
+      "fixtureRootsRemoved": 9,
+      "fixtureBytesRemoved": 175,
+      "finiteSynchronousDescriptorStage": true,
+      "fullMutationWitnessComplete": false,
+      "publicSetupComplete": false,
+      "nativeAddonLoaded": false,
+      "performanceMeasured": false,
+      "fullGoalComplete": false
+    },
+    "pinsSha256": "6c8061c1333be0745d450adb1879c7b8f7d49c6631dfd51fd31a077f44acf810"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/exec-result.json",
+      "bytes": 2482,
+      "sha256": "09e4ad11ae5aaedea5336878aa65c3d97f0cac44d68cb99ec982ad658c4fdc60",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 1385,
+      "sha256": "c6aa30907323af20e7f3349148b21ac4b3623a37a23656d37a418b1aa16df14a",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 779,
+      "sha256": "641a232b16ba596fc956a373765dd86a22a9a36506f255b334bbe27e00436471",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/frozen.json",
+      "bytes": 5110,
+      "sha256": "7881e31267d921beaa9b9efa28e06ccc9621b9a8e617bf05bdbde9d2fda94117",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs",
+      "bytes": 13968,
+      "sha256": "bfd08028efbfeb5e9e190fcfc613e833dbdefa54f382332c3379568a79ee9ec7",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 19549,
+      "sha256": "c94e07f7ef13c3e20454641367fcee27530cb7c252f5426c045189f0418f91a4",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/exec-result.json",
+      "bytes": 1194,
+      "sha256": "7475cc7c1d3499df3fb562a46407e61550bd75d8a644b6279e667cbd895d19f5",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 1395,
+      "sha256": "4125e87d9dede8bf28493fced764a148f9aad91d5700cab2605781f4509e9dc5",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 785,
+      "sha256": "afa192bcb21d00befe4a2342de42c3bbf2a0037a3d12732438eb607e3b28739c",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/frozen.json",
+      "bytes": 5047,
+      "sha256": "70c4ef4d5431f95e757b4fc25c3de674bd383cc5cab88c6318e460f26162120c",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs",
+      "bytes": 13968,
+      "sha256": "bfd08028efbfeb5e9e190fcfc613e833dbdefa54f382332c3379568a79ee9ec7",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 23014,
+      "sha256": "d397238e1e3600e3dfcac7160cac92d203bd78f6cc80f3005190ef5d3d9c44d6",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-fixture-mutation-witness.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/exec-result.json",
+      "bytes": 5299,
+      "sha256": "105b8bc07db5e04424c2112821d64f2279d1e1aac5c115992e9a51d25c434132",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/external-preflight-exec-result.json",
+      "bytes": 1959,
+      "sha256": "ac5a0c1affa0b62f715cf30441918debcd34f1956cc94c809a70e6bc5a54255d",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/freeze-exec-result.json",
+      "bytes": 782,
+      "sha256": "133925985362d57284598536b05b1c3f51f1cd97424c9eeb89645ca6c7f942db",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/frozen.json",
+      "bytes": 6987,
+      "sha256": "936f07c8db9ae3d91618eeeef299860ce44292ee077cd4ed8e22506b5bc5a888",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs",
+      "bytes": 13968,
+      "sha256": "bfd08028efbfeb5e9e190fcfc613e833dbdefa54f382332c3379568a79ee9ec7",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-foreign-descriptor.test.mjs",
+      "bytes": 12186,
+      "sha256": "fa4f9f54708bb416de168e49723a5437ee487f083bc4ea450d80992302968e7a",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-foreign-descriptor.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-source-boundaries.test.mjs",
+      "bytes": 9615,
+      "sha256": "7fb1cd749b507a814313767af7d1ad2fb3c4301dea4eba9ab2926123e70795a5",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-source-boundaries.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-source.test.mjs",
+      "bytes": 10175,
+      "sha256": "51edfbf66261efda141eac78e680c57dde96f988ee68a9dd0a60d5c1752498c4",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-source.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 23014,
+      "sha256": "d397238e1e3600e3dfcac7160cac92d203bd78f6cc80f3005190ef5d3d9c44d6",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-fixture-mutation-witness-descriptors-draft-01.test.mjs",
+      "bytes": 12796,
+      "sha256": "cc755554b82071bb547c2bef4dcac119cdfa41c610aaeb6162eb50485bd0908d",
+      "source": "saved-menu-fixture-mutation-witness-descriptors-draft-01.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-fixture-mutation-witness-descriptors-implementation-draft-01.mjs",
+      "bytes": 23014,
+      "sha256": "d397238e1e3600e3dfcac7160cac92d203bd78f6cc80f3005190ef5d3d9c44d6",
+      "source": "saved-menu-fixture-mutation-witness-descriptors-implementation-draft-01.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-fixture-mutation-witness-foreign-descriptor-draft-01.test.mjs",
+      "bytes": 12073,
+      "sha256": "d5fff0f1bd0ab2715708b849ee3a91b8c778084bf5db072ce52f270acd3263a9",
+      "source": "saved-menu-fixture-mutation-witness-foreign-descriptor-draft-01.test.mjs"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 43127,
+      "sha256": "f36ac1304c95b6bfa1927831e66256c35bb7460bf6d80317a9a0a67e041640cb",
+      "source": "saved-menu-fixture-mutation-witness-descriptors-inventory-01.json"
+    },
+    {
+      "path": "report.md",
+      "bytes": 5118,
+      "sha256": "efc9d3c8d6c84001055cc04108d771be3c20cb0350652d1fcd5fd824c5b0a012",
+      "source": "saved-menu-fixture-mutation-witness-descriptors-report.md"
+    },
+    {
+      "path": "reviews/mutation-witness-descriptors-review.md",
+      "bytes": 6249,
+      "sha256": "788e13d99a5aa2584aeeb082e13823514bd71a836bf40d012af30adb8b74453e",
+      "source": "saved-menu-fixture-mutation-witness-descriptors-review.md"
+    },
+    {
+      "path": "reviews/source-write-map.md",
+      "bytes": 11923,
+      "sha256": "6a322337bc96fa4712ead20a632520e7c9bb8220fe4bac2b6d7eff54e3265d42",
+      "source": "saved-menu-fixture-mutation-argument-inventory.md"
+    },
+    {
+      "path": "origin-verification.json",
+      "bytes": 34981,
+      "sha256": "193d00a6e8fe8147d47cb7223c90448d3a8a1b1cd4568f723f95b8c2a927b536",
+      "source": "saved-menu-fixture-mutation-witness-descriptors-origin-verification.json"
+    },
+    {
+      "path": "tools/archive-mutation-witness-descriptors.mjs",
+      "bytes": 12178,
+      "sha256": "1b0767f7700dcfa9ab9bfd103e5b7d43a3b270211eaebd73ac87b5b05ed26fd9",
+      "source": "archive-saved-menu-fixture-mutation-witness-descriptors.mjs"
+    },
+    {
+      "path": "tools/evidence-io-helper.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-snapshot-custody-prepare.mjs"
+    }
+  ],
+  "finalFocusedRun": {
+    "chunk": "e34f82",
+    "exitCode": 0,
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "descriptorStageCoverage": {
+    "directoryDescriptors": 1,
+    "fileDescriptors": 2,
+    "nativeUndefinedReturns": 10,
+    "descriptorFixtureBytes": 51,
+    "foreignControlFileBytes": 25,
+    "ownerGuardChecks": 12,
+    "restoredSyncBindings": 11,
+    "restoredPromiseBindings": 5
+  },
+  "origin": {
+    "originalApiReturnsJoined": 9,
+    "sourceFiles": 30,
+    "sourceBytes": 243092,
+    "fixtureRootsAbsent": 9,
+    "verifierChunk": "940748"
+  },
+  "historicalFindings": {
+    "privateTestDraftConfirmed": 4,
+    "fixed": 4,
+    "current": 0,
+    "product": 0
+  },
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "sourceStageWitnessImplemented": true,
+  "descriptorStageWitnessImplemented": true,
+  "completeMutationWitnessImplemented": false,
+  "publicSetupExercised": false,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

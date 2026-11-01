@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-fixture-mutation-witness-descriptor-source-regression",
+  "scope": "Synchronous source/descriptor regression only: real source v1/remove/v2, known directory/file metadata and writes/flushes, refusal guard0 and unknownentry, outsideRootdescriptor fchmod refusal with independent presealed control-root receipt. Exact16 selected bindings restored/FD0. No pathchmod/rename/rm/promiseFS/FileHandle/publicsetup/fullbuilder/large/native/resources/benchmark.",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex",
+    "dev": 16777234,
+    "ino": 521556449,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 23014,
+      "sha256": "d397238e1e3600e3dfcac7160cac92d203bd78f6cc80f3005190ef5d3d9c44d6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521550182",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23014",
+        "mtimeNs": "1793506144464179212",
+        "ctimeNs": "1793506144464179212"
+      }
+    },
+    {
+      "name": "saved-menu-fixture-mutation-witness-descriptors.test.mjs",
+      "bytes": 13968,
+      "sha256": "bfd08028efbfeb5e9e190fcfc613e833dbdefa54f382332c3379568a79ee9ec7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521556099",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13968",
+        "mtimeNs": "1793506040814869009",
+        "ctimeNs": "1793506040814869009"
+      }
+    },
+    {
+      "name": "saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521542372",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6072",
+        "mtimeNs": "1793501286875207911",
+        "ctimeNs": "1793501286875207911"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    },
+    {
+      "name": "saved-menu-fixture-mutation-witness-source.test.mjs",
+      "bytes": 10175,
+      "sha256": "51edfbf66261efda141eac78e680c57dde96f988ee68a9dd0a60d5c1752498c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521550775",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10175",
+        "mtimeNs": "1793504019440892969",
+        "ctimeNs": "1793504019440892969"
+      }
+    },
+    {
+      "name": "saved-menu-fixture-mutation-witness-source-boundaries.test.mjs",
+      "bytes": 9615,
+      "sha256": "7fb1cd749b507a814313767af7d1ad2fb3c4301dea4eba9ab2926123e70795a5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521554947",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9615",
+        "mtimeNs": "1793505529655245763",
+        "ctimeNs": "1793505529655245763"
+      }
+    },
+    {
+      "name": "saved-menu-fixture-mutation-witness-foreign-descriptor.test.mjs",
+      "bytes": 12186,
+      "sha256": "fa4f9f54708bb416de168e49723a5437ee487f083bc4ea450d80992302968e7a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521556345",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12186",
+        "mtimeNs": "1793506364302611486",
+        "ctimeNs": "1793506364302611486"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521542372",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6072",
+        "mtimeNs": "1793501286875207911",
+        "ctimeNs": "1793501286875207911"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521546003",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6168",
+        "mtimeNs": "1793502105102853049",
+        "ctimeNs": "1793502105102853049"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-source.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-source-boundaries.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-descriptors-regression-01.noindex/saved-menu-fixture-mutation-witness-foreign-descriptor.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}
