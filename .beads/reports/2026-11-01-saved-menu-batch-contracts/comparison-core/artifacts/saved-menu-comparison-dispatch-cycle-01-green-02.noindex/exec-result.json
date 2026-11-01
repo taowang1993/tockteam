@@ -1,0 +1,7 @@
+{
+  "chunk_id": "749887",
+  "wall_time_seconds": 1.3919119580000001,
+  "exit_code": 0,
+  "original_token_count": 157,
+  "output": "TAP version 13\n# Subtest: dispatch runs three real saved-menu restores in the prescribed rotating order\nok 1 - dispatch runs three real saved-menu restores in the prescribed rotating order\n  ---\n  duration_ms: 1467.215209\n  type: 'test'\n  ...\n# {\"event\":\"small-comparison-dispatch\",\"cases\":9,\"restoredButtons\":81,\"simulatedControllersClosed\":81,\"distinctControllerGenerations\":81,\"nativeAddonLoaded\":false,\"performanceMeasured\":false,\"fixtureBytes\":115668}\n# {\"event\":\"small-fixture-cleanup\",\"removed\":true,\"bytes\":115668}\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1509.069458\n"
+}

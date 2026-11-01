@@ -1,0 +1,7 @@
+{
+  "chunk_id": "5c069c",
+  "wall_time_seconds": 0.000011916,
+  "exit_code": 1,
+  "original_token_count": 279,
+  "output": "✖ an incomplete comparison cannot report an improvement (0.61ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 33.347375\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-assessment-cycle-01-red.noindex/saved-menu-comparison-assessment.test.mjs:5:1\n✖ an incomplete comparison cannot report an improvement (0.61ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-assessment-cycle-01-red.noindex/saved-menu-comparison-assessment.test.mjs:20:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

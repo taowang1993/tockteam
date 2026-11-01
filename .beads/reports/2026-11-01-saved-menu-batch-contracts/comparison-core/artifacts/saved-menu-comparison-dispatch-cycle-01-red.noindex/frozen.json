@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "stage": "small-comparison-dispatch-rotation-red",
+  "scope": "Nine tiny public-API saved installations, three Node-only case variants, no clock/resource/native/timing measurement",
+  "actualTinyFilesystem": true,
+  "actualHostResourcesRead": false,
+  "actualOsProcessQuery": false,
+  "actualOsSignal": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "references": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/fixtures/user-raycast-file-icon.ts",
+      "bytes": 260,
+      "sha256": "ba9a85c1cfd9d65ef8713106f4fd3f63db00e840856b885ca17943256c384a46"
+    }
+  ],
+  "files": [
+    {
+      "name": "saved-menu-comparison-dispatch.mjs",
+      "bytes": 799,
+      "sha256": "95643538330e7f9828460c50d864ff66799a8ef8fb6ee50606660663e4e9ec7e"
+    },
+    {
+      "name": "saved-menu-comparison-dispatch.test.mjs",
+      "bytes": 12341,
+      "sha256": "4dee5f40281996dede40f71aca7e3a92e18fbe4d3c2f800d885be84b0205cff9"
+    },
+    {
+      "name": "saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    }
+  ]
+}

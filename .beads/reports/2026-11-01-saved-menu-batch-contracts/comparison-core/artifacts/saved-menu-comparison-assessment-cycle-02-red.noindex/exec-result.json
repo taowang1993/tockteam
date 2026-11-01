@@ -1,0 +1,7 @@
+{
+  "chunk_id": "b53b2b",
+  "wall_time_seconds": 0.000006916,
+  "exit_code": 1,
+  "original_token_count": 305,
+  "output": "✔ an incomplete comparison cannot report an improvement (0.352875ms)\n✖ every unfinished verification or cleanup keeps a favorable comparison unevaluated (0.64375ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 34.90225\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-controls.test.mjs:5:1\n✖ every unfinished verification or cleanup keeps a favorable comparison unevaluated (0.64375ms)\n  AssertionError [ERR_ASSERTION]: matrixFinished\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-controls.test.mjs:18:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

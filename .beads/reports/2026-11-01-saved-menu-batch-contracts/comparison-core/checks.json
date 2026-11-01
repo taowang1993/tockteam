@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "scope": "Saved comparison core evidence only; no performance or full-goal conclusion",
+  "inventory": {
+    "source": "saved-menu-comparison-core-inventory-01.json",
+    "sha256": "24b12ff4bb5b4a501fc67a3a8240c46e5d528f62ed1676a9b18036fb6a290e40",
+    "bytes": 119563,
+    "roots": 11,
+    "rows": 63,
+    "sourceBytes": 265817
+  },
+  "receipts": {
+    "tests": [
+      {
+        "root": "saved-menu-comparison-assessment-cycle-01-red.noindex",
+        "chunkId": "5c069c",
+        "exitCode": 1,
+        "reporter": {
+          "kind": "node-human",
+          "counts": {
+            "tests": 1,
+            "suites": 0,
+            "pass": 0,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "ℹ tests 1",
+            "ℹ suites 0",
+            "ℹ pass 0",
+            "ℹ fail 1",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0"
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "root": "saved-menu-comparison-assessment-cycle-01-green.noindex",
+        "chunkId": "da468a",
+        "exitCode": 0,
+        "reporter": {
+          "kind": "node-human",
+          "counts": {
+            "tests": 1,
+            "suites": 0,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "ℹ tests 1",
+            "ℹ suites 0",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0"
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "root": "saved-menu-comparison-assessment-cycle-02-red.noindex",
+        "chunkId": "b53b2b",
+        "exitCode": 1,
+        "reporter": {
+          "kind": "node-human",
+          "counts": {
+            "tests": 2,
+            "suites": 0,
+            "pass": 1,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "ℹ tests 2",
+            "ℹ suites 0",
+            "ℹ pass 1",
+            "ℹ fail 1",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0"
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "root": "saved-menu-comparison-assessment-cycle-02-green.noindex",
+        "chunkId": "407ccf",
+        "exitCode": 0,
+        "reporter": {
+          "kind": "node-human",
+          "counts": {
+            "tests": 2,
+            "suites": 0,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "ℹ tests 2",
+            "ℹ suites 0",
+            "ℹ pass 2",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ todo 0"
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "root": "saved-menu-comparison-assessment-cycle-03-red.noindex",
+        "chunkId": "4a530d",
+        "exitCode": 1,
+        "reporter": {
+          "kind": "tap",
+          "counts": {
+            "tests": 15,
+            "suites": 0,
+            "pass": 7,
+            "fail": 8,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "# tests 15",
+            "# suites 0",
+            "# pass 7",
+            "# fail 8",
+            "# cancelled 0",
+            "# skipped 0",
+            "# todo 0"
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "root": "saved-menu-comparison-assessment-cycle-03-green.noindex",
+        "chunkId": "578718",
+        "exitCode": 0,
+        "reporter": {
+          "kind": "tap",
+          "counts": {
+            "tests": 15,
+            "suites": 0,
+            "pass": 15,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "# tests 15",
+            "# suites 0",
+            "# pass 15",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0",
+            "# todo 0"
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-red.noindex",
+        "chunkId": "4772df",
+        "exitCode": 1,
+        "reporter": {
+          "kind": "tap",
+          "counts": {
+            "tests": 1,
+            "suites": 0,
+            "pass": 0,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "# tests 1",
+            "# suites 0",
+            "# pass 0",
+            "# fail 1",
+            "# cancelled 0",
+            "# skipped 0",
+            "# todo 0"
+          ]
+        },
+        "diagnostics": [
+          {
+            "exact": "{\"event\":\"small-fixture-cleanup\",\"removed\":true,\"bytes\":115668}",
+            "value": {
+              "event": "small-fixture-cleanup",
+              "removed": true,
+              "bytes": 115668
+            }
+          }
+        ]
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-green.noindex",
+        "chunkId": "9bfdfd",
+        "exitCode": 1,
+        "reporter": {
+          "kind": "tap",
+          "counts": {
+            "tests": 1,
+            "suites": 0,
+            "pass": 0,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "# tests 1",
+            "# suites 0",
+            "# pass 0",
+            "# fail 1",
+            "# cancelled 0",
+            "# skipped 0",
+            "# todo 0"
+          ]
+        },
+        "diagnostics": [
+          {
+            "exact": "{\"event\":\"small-fixture-cleanup\",\"removed\":true,\"bytes\":115668}",
+            "value": {
+              "event": "small-fixture-cleanup",
+              "removed": true,
+              "bytes": 115668
+            }
+          }
+        ],
+        "recordedClassification": "harness failure; not a new RED",
+        "savedToolOutputTruncated": true,
+        "rawOutputPreservedInArtifact": "artifacts/saved-menu-comparison-dispatch-cycle-01-green.noindex/exec-result.json"
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex",
+        "chunkId": "749887",
+        "exitCode": 0,
+        "reporter": {
+          "kind": "tap",
+          "counts": {
+            "tests": 1,
+            "suites": 0,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "# tests 1",
+            "# suites 0",
+            "# pass 1",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0",
+            "# todo 0"
+          ]
+        },
+        "diagnostics": [
+          {
+            "exact": "{\"event\":\"small-comparison-dispatch\",\"cases\":9,\"restoredButtons\":81,\"simulatedControllersClosed\":81,\"distinctControllerGenerations\":81,\"nativeAddonLoaded\":false,\"performanceMeasured\":false,\"fixtureBytes\":115668}",
+            "value": {
+              "event": "small-comparison-dispatch",
+              "cases": 9,
+              "restoredButtons": 81,
+              "simulatedControllersClosed": 81,
+              "distinctControllerGenerations": 81,
+              "nativeAddonLoaded": false,
+              "performanceMeasured": false,
+              "fixtureBytes": 115668
+            }
+          },
+          {
+            "exact": "{\"event\":\"small-fixture-cleanup\",\"removed\":true,\"bytes\":115668}",
+            "value": {
+              "event": "small-fixture-cleanup",
+              "removed": true,
+              "bytes": 115668
+            }
+          }
+        ]
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex",
+        "chunkId": "56f7a3",
+        "exitCode": 0,
+        "reporter": {
+          "kind": "tap",
+          "counts": {
+            "tests": 1,
+            "suites": 0,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "# tests 1",
+            "# suites 0",
+            "# pass 1",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0",
+            "# todo 0"
+          ]
+        },
+        "diagnostics": [
+          {
+            "exact": "{\"event\":\"small-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/tockteam-user-raycast-roster-36ff208f-b302-489f-b715-145a3cc84098.noindex\"}",
+            "value": {
+              "event": "small-fixture-planned",
+              "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/tockteam-user-raycast-roster-36ff208f-b302-489f-b715-145a3cc84098.noindex"
+            }
+          },
+          {
+            "exact": "{\"event\":\"small-fixture-created\",\"creatorIdentity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/tockteam-user-raycast-roster-36ff208f-b302-489f-b715-145a3cc84098.noindex\",\"dev\":16777234,\"ino\":521518441,\"uid\":501,\"mode\":16832}}",
+            "value": {
+              "event": "small-fixture-created",
+              "creatorIdentity": {
+                "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/tockteam-user-raycast-roster-36ff208f-b302-489f-b715-145a3cc84098.noindex",
+                "dev": 16777234,
+                "ino": 521518441,
+                "uid": 501,
+                "mode": 16832
+              }
+            }
+          },
+          {
+            "exact": "{\"event\":\"small-comparison-dispatch\",\"cases\":9,\"restoredButtons\":81,\"simulatedControllersClosed\":81,\"distinctControllerGenerations\":81,\"nativeAddonLoaded\":false,\"performanceMeasured\":false,\"fixtureBytes\":115668}",
+            "value": {
+              "event": "small-comparison-dispatch",
+              "cases": 9,
+              "restoredButtons": 81,
+              "simulatedControllersClosed": 81,
+              "distinctControllerGenerations": 81,
+              "nativeAddonLoaded": false,
+              "performanceMeasured": false,
+              "fixtureBytes": 115668
+            }
+          },
+          {
+            "exact": "{\"event\":\"small-fixture-cleanup\",\"removed\":true,\"bytes\":115668}",
+            "value": {
+              "event": "small-fixture-cleanup",
+              "removed": true,
+              "bytes": 115668
+            }
+          }
+        ]
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-boundaries-01.noindex",
+        "chunkId": "d3255a",
+        "exitCode": 0,
+        "reporter": {
+          "kind": "tap",
+          "counts": {
+            "tests": 5,
+            "suites": 0,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "exactLines": [
+            "# tests 5",
+            "# suites 0",
+            "# pass 5",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0",
+            "# todo 0"
+          ]
+        },
+        "diagnostics": []
+      }
+    ],
+    "externalHashPreflights": [
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-red.noindex",
+        "chunkId": "38659e",
+        "exitCode": 0,
+        "shaLineCount": 9
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-green.noindex",
+        "chunkId": "254387",
+        "exitCode": 0,
+        "shaLineCount": 9
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex",
+        "chunkId": "86e68c",
+        "exitCode": 0,
+        "shaLineCount": 10
+      },
+      {
+        "root": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex",
+        "chunkId": "f70a37",
+        "exitCode": 0,
+        "shaLineCount": 10
+      }
+    ],
+    "dispatchOrderRed": {
+      "chunkId": "4772df",
+      "classification": "recorded comparator-order RED"
+    },
+    "dispatchHarnessFailure": {
+      "chunkId": "9bfdfd",
+      "classification": "harness failure; not a new RED",
+      "savedToolOutputTruncated": true,
+      "cleanupDiagnosticsRetained": true
+    },
+    "finalDispatchGreen": {
+      "chunkId": "56f7a3",
+      "cases": 9,
+      "restoredButtons": 81,
+      "simulatedControllersClosed": 81,
+      "fixtureRemoved": true
+    },
+    "characterization": {
+      "chunkId": "d3255a",
+      "tests": 5,
+      "passed": 5
+    }
+  },
+  "sourceReferences": {
+    "sourceHead": "860ef1a7f1e23a32bfff3588f5db045ce1455e85",
+    "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+    "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+    "requiresExternalRepositoryPinAuthentication": true,
+    "ledgerUnchanged": true
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-assessment-cycle-01-green.noindex/exec-result.json",
+      "bytes": 319,
+      "sha256": "990d36f3b6593dce6f4a3e0457906b5b1ae5e5b2e8f0a29a76b4ecca4a8ab463"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-assessment-cycle-01-green.noindex/frozen.json",
+      "bytes": 713,
+      "sha256": "4f317ac65efa98de100aa1ae2e898813d50ceb712bbcc292011f0bfe3f55cde2"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 744,
+      "sha256": "9910fcbe5148846dd19ada1e622df91024c38a7511c7d16e2fd71da97fea28e9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-green.noindex/saved-menu-comparison-assessment.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-01-green.noindex/saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-assessment-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1272,
+      "sha256": "a5afde045b3357eb3a963a936bc64887143e139af2bc948ac2b0f018ce393b59"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-assessment-cycle-01-red.noindex/frozen.json",
+      "bytes": 711,
+      "sha256": "af467d763ded3f0233c1e17aa33e4f8d473c7aaa48494740c78cd0d856cb5c2e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 656,
+      "sha256": "85df89b43f320e0add22637f166ccd164d9ba3512d88c83413e46154184ef6b3"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-01-red.noindex/saved-menu-comparison-assessment.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-01-red.noindex/saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-assessment-cycle-02-green.noindex/exec-result.json",
+      "bytes": 420,
+      "sha256": "ae3c6837f364e0c175e54a00e2602546e949616e444f96c94ff8ad15d1d355df"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-assessment-cycle-02-green.noindex/frozen.json",
+      "bytes": 879,
+      "sha256": "06721a34564b60da15a4e5ef1e1b51d386c6c4a788442c4012792c98fb0a624c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-green.noindex/saved-menu-comparison-assessment.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-02-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 1017,
+      "sha256": "6fdbf0130e9e2722fbca223626ddb6fe0f8773a6504cbb8976a09b3a62aafb66"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-green.noindex/saved-menu-comparison-assessment.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-02-green.noindex/saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-green.noindex/saved-menu-comparison-controls.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-02-green.noindex/saved-menu-comparison-controls.test.mjs",
+      "bytes": 1211,
+      "sha256": "e8c6447300ebbb01eaec1266ca13b2e5173f3a07294efe1e6d6c1bd73c24459e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-assessment-cycle-02-red.noindex/exec-result.json",
+      "bytes": 1379,
+      "sha256": "2fca3081ec87a66008e539aaff55f569b7d981286a40c9b110371ca11ef87258"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-assessment-cycle-02-red.noindex/frozen.json",
+      "bytes": 876,
+      "sha256": "29e03489f4d77549ba9a46d9c3f4f78b38f1a5660fe6a132d84d3b72458b4cb7"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-assessment.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 744,
+      "sha256": "9910fcbe5148846dd19ada1e622df91024c38a7511c7d16e2fd71da97fea28e9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-assessment.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-controls.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-02-red.noindex/saved-menu-comparison-controls.test.mjs",
+      "bytes": 1211,
+      "sha256": "e8c6447300ebbb01eaec1266ca13b2e5173f3a07294efe1e6d6c1bd73c24459e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-assessment-cycle-03-green.noindex/exec-result.json",
+      "bytes": 3693,
+      "sha256": "e2f371eea388b89e777fd80847e6ae61ed934cc6bebb34fa9bca46d240165adb"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-assessment-cycle-03-green.noindex/frozen.json",
+      "bytes": 1065,
+      "sha256": "8f2fd02b23606c34fe931bfbbd3f3a30edffa8ec08ed67bcf9e7ea12d7aabdad"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-assessment.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-assessment.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-boundaries.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-boundaries.test.mjs",
+      "bytes": 12146,
+      "sha256": "aba75af592ad41c87e4c73e5d162653093821913b6b0032ea151742b255c923a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-controls.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-green.noindex/saved-menu-comparison-controls.test.mjs",
+      "bytes": 1211,
+      "sha256": "e8c6447300ebbb01eaec1266ca13b2e5173f3a07294efe1e6d6c1bd73c24459e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-assessment-cycle-03-red.noindex/exec-result.json",
+      "bytes": 11619,
+      "sha256": "20d680745397933b24483242962dd8bbfaeec64ce986e172ca778a176e78fcad"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-assessment-cycle-03-red.noindex/frozen.json",
+      "bytes": 1063,
+      "sha256": "b6ee7bba12ce7dfcf5c520ea3181e4611430fca2b1af99836cbba03df3febaf8"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-assessment.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 1017,
+      "sha256": "6fdbf0130e9e2722fbca223626ddb6fe0f8773a6504cbb8976a09b3a62aafb66"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-assessment.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-boundaries.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-boundaries.test.mjs",
+      "bytes": 12146,
+      "sha256": "aba75af592ad41c87e4c73e5d162653093821913b6b0032ea151742b255c923a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-controls.test.mjs",
+      "source": "saved-menu-comparison-assessment-cycle-03-red.noindex/saved-menu-comparison-controls.test.mjs",
+      "bytes": 1211,
+      "sha256": "e8c6447300ebbb01eaec1266ca13b2e5173f3a07294efe1e6d6c1bd73c24459e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-assessment-review.md",
+      "source": "saved-menu-comparison-assessment-review.md",
+      "bytes": 4765,
+      "sha256": "bea41e81747853d3a09451627aa0bd96fd99c1c463939b6318a91614daab712c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-boundaries-draft-01.test.mjs",
+      "source": "saved-menu-comparison-boundaries-draft-01.test.mjs",
+      "bytes": 10452,
+      "sha256": "deba732f5d088f3c2b813e49d654f7ef664eb58a577308e276b8b29c97dc0fde"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-boundaries-01.noindex/exec-result.json",
+      "source": "saved-menu-comparison-dispatch-boundaries-01.noindex/exec-result.json",
+      "bytes": 1356,
+      "sha256": "cef11216eeb5062123f1a4408711ea6e3c87ed9c4ea011995b0de4b7fc8eb008"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-boundaries-01.noindex/frozen.json",
+      "source": "saved-menu-comparison-dispatch-boundaries-01.noindex/frozen.json",
+      "bytes": 663,
+      "sha256": "6558fa2e599a6f46d705689105c28328196748181a39e3c8e21dff9643845043"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-boundaries-01.noindex/saved-menu-comparison-dispatch-boundaries.test.mjs",
+      "source": "saved-menu-comparison-dispatch-boundaries-01.noindex/saved-menu-comparison-dispatch-boundaries.test.mjs",
+      "bytes": 4412,
+      "sha256": "c06f979f8e16b96979a1e1b8fab5345ff7010467b7be38793178fff36ec144e5"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-boundaries-01.noindex/saved-menu-comparison-dispatch.mjs",
+      "source": "saved-menu-comparison-dispatch-boundaries-01.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-02.noindex/exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex/exec-result.json",
+      "bytes": 807,
+      "sha256": "d85d34b67751e7914f3a9678750f4addb33ebb3e2f634d771b1c6decf6877cd9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-02.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex/external-preflight-exec-result.json",
+      "bytes": 1694,
+      "sha256": "99285c3db61d61e7ebfaa9f50ce5cbfada0e35d2c0eea67dc84af069c32258f0"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-02.noindex/frozen.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex/frozen.json",
+      "bytes": 2221,
+      "sha256": "8a5b23216e83ab969e9f518967ef82393803b795b6a2ffd144499237a2928a8d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-02.noindex/saved-menu-batch-variant.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-02.noindex/saved-menu-comparison-dispatch.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-02.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-02.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "bytes": 12936,
+      "sha256": "19b164b7ed898e9c99908ec7e4852c9cb7cb95bbf92a5216da40fb785f23f865"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex/exec-result.json",
+      "bytes": 1358,
+      "sha256": "f43059423063a1f99ec6def2996a06ab67653bf085ef642bde2625fb71f19561"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex/external-preflight-exec-result.json",
+      "bytes": 1697,
+      "sha256": "1cbf09934d98c0541906a9fc02ead1dccfeec81bce9c9e2da796162662ae323a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/frozen.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex/frozen.json",
+      "bytes": 2205,
+      "sha256": "6ce3c6a8cf48a16b4113edefc240061c03484ff95265a97aecc59ef53d1d8891"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/saved-menu-batch-variant.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/saved-menu-comparison-dispatch.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green-03.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green-03.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "bytes": 13728,
+      "sha256": "eeaa36994e5adfd8e811ff3bf8eb5aa17e6c2dbdc69db05878b8cb4a6f16441a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green.noindex/exec-result.json",
+      "bytes": 8477,
+      "sha256": "78703678df6f6360ab2dde1141e60cd6e1063528fdf0f9a63de842f3719e9a6f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 1555,
+      "sha256": "bf4a2a6271b3a0520e2c8b0e71c7364791df353f656d7c977979bfccfc723eb1"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green.noindex/frozen.json",
+      "bytes": 1991,
+      "sha256": "e71fcc7110eac384836d16a4cdb6def038cf74a8ecc49069ba8ad5e91ff7a53d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green.noindex/saved-menu-batch-variant.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green.noindex/saved-menu-comparison-dispatch.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-green.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-green.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "bytes": 12341,
+      "sha256": "4dee5f40281996dede40f71aca7e3a92e18fbe4d3c2f800d885be84b0205cff9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-red.noindex/exec-result.json",
+      "bytes": 3171,
+      "sha256": "99cc5c62e2a0967027a7e0fd2bc4a4de2c06d8f7415acc93c80e25f538afc00c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 1549,
+      "sha256": "1918fffdd1df426fc694c17676f4c3101937712bf9ab5ce55781caf729e67fe6"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-dispatch-cycle-01-red.noindex/frozen.json",
+      "bytes": 1989,
+      "sha256": "e935b562ce882108fa2d158767d1650069c798ca6a5ca0d9118e9e6d4b87bf3b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-red.noindex/saved-menu-batch-variant.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-red.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 799,
+      "sha256": "95643538330e7f9828460c50d864ff66799a8ef8fb6ee50606660663e4e9ec7e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-cycle-01-red.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "source": "saved-menu-comparison-dispatch-cycle-01-red.noindex/saved-menu-comparison-dispatch.test.mjs",
+      "bytes": 12341,
+      "sha256": "4dee5f40281996dede40f71aca7e3a92e18fbe4d3c2f800d885be84b0205cff9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-draft-01.test.mjs",
+      "source": "saved-menu-comparison-dispatch-draft-01.test.mjs",
+      "bytes": 12452,
+      "sha256": "49c8dc4a89c5f8d0937f4c49d0745352fa6284af0643c7470da65c45dcbe5eab"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-draft-02.test.mjs",
+      "source": "saved-menu-comparison-dispatch-draft-02.test.mjs",
+      "bytes": 12341,
+      "sha256": "4dee5f40281996dede40f71aca7e3a92e18fbe4d3c2f800d885be84b0205cff9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-dispatch-review.md",
+      "source": "saved-menu-comparison-dispatch-review.md",
+      "bytes": 5446,
+      "sha256": "b6a41c3b92ff25cd0df20a74009820208b22f41b817b217eee6448ba77004171"
+    },
+    {
+      "path": "inventory.json",
+      "source": "saved-menu-comparison-core-inventory-01.json",
+      "bytes": 119563,
+      "sha256": "24b12ff4bb5b4a501fc67a3a8240c46e5d528f62ed1676a9b18036fb6a290e40"
+    },
+    {
+      "path": "report.md",
+      "source": "saved-menu-comparison-core-report.md",
+      "bytes": 8248,
+      "sha256": "44439ff4b374e55264d06860aa8d6a2a51b5529e0c03c79927c56ed4273fa958"
+    },
+    {
+      "path": "reviews/final-dispatch-review.md",
+      "source": "saved-menu-comparison-dispatch-review-addendum.md",
+      "bytes": 4371,
+      "sha256": "9639d0b038bf43dfdc5c6c99235f9db69b28443ebef739bf706724f8d63cb098"
+    },
+    {
+      "path": "tools/archive-core.mjs",
+      "source": "archive-saved-menu-comparison-core.mjs",
+      "bytes": 27160,
+      "sha256": "dfaa5da9b2581143be5c74ff979fa294c3dd1c9b5e1a8510675f93a9c8382ab0"
+    }
+  ],
+  "counts": {
+    "inventoryRows": 63,
+    "supplements": 4,
+    "artifacts": 67,
+    "filesIncludingChecksAndSums": 69,
+    "totalArtifactBytes": 425159
+  },
+  "flags": {
+    "actualChildLaunched": false,
+    "actualOsProcessQuery": false,
+    "actualOsSignal": false,
+    "actualHostResourcesRead": false,
+    "nativeAddonLoaded": false,
+    "largeFixtureCreated": false,
+    "performanceMeasured": false,
+    "materialGainClaim": false,
+    "launchApproved": false,
+    "fullGoalComplete": false
+  }
+}

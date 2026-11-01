@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "dispatch-existing-failure-path-characterization",
+  "newBehavioralRed": false,
+  "scope": "Pure trusted callback fixtures only, no application imports or actual filesystem work by tested code",
+  "nativeAddonLoaded": false,
+  "performanceMeasured": false,
+  "files": [
+    {
+      "name": "saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "name": "saved-menu-comparison-dispatch-boundaries.test.mjs",
+      "bytes": 4412,
+      "sha256": "c06f979f8e16b96979a1e1b8fab5345ff7010467b7be38793178fff36ec144e5"
+    }
+  ]
+}

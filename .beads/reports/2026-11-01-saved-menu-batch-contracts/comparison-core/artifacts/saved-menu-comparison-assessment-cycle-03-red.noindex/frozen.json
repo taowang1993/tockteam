@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "stage": "comparison-assessment-complete-contract-red",
+  "scope": "Pure synthetic metadata only",
+  "actualHostResourcesRead": false,
+  "actualOsProcessQuery": false,
+  "actualOsSignal": false,
+  "actualChildLaunched": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "files": [
+    {
+      "name": "saved-menu-comparison-assessment.mjs",
+      "bytes": 1017,
+      "sha256": "6fdbf0130e9e2722fbca223626ddb6fe0f8773a6504cbb8976a09b3a62aafb66"
+    },
+    {
+      "name": "saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    },
+    {
+      "name": "saved-menu-comparison-controls.test.mjs",
+      "bytes": 1211,
+      "sha256": "e8c6447300ebbb01eaec1266ca13b2e5173f3a07294efe1e6d6c1bd73c24459e"
+    },
+    {
+      "name": "saved-menu-comparison-boundaries.test.mjs",
+      "bytes": 12146,
+      "sha256": "aba75af592ad41c87e4c73e5d162653093821913b6b0032ea151742b255c923a"
+    }
+  ]
+}

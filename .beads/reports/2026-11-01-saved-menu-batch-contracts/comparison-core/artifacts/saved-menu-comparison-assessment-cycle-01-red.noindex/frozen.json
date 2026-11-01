@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stage": "comparison-assessment-first-missing-row-red",
+  "scope": "Pure synthetic metadata only",
+  "actualHostResourcesRead": false,
+  "actualOsProcessQuery": false,
+  "actualOsSignal": false,
+  "actualChildLaunched": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "files": [
+    {
+      "name": "saved-menu-comparison-assessment.mjs",
+      "bytes": 656,
+      "sha256": "85df89b43f320e0add22637f166ccd164d9ba3512d88c83413e46154184ef6b3"
+    },
+    {
+      "name": "saved-menu-comparison-assessment.test.mjs",
+      "bytes": 1255,
+      "sha256": "2db18b9017cfb5962bf963b98a9b0885ae75ed9b4990c4b31b526090eedf604c"
+    }
+  ]
+}
