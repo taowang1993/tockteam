@@ -1,0 +1,64 @@
+{
+  "reviewDate": "2026-11-02",
+  "scope": "Read-only source follow-up for the selected parent03/child05 setup-probe pair and its pinned recipe, console-interface metadata, protocol, progress, resource, deadline, and failure-summary dependencies. No module import, test, actor, setup, process query, or resource sampling was performed.",
+  "referencesApplied": [
+    { "name": "code-simplification", "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md" },
+    { "name": "security-and-hardening", "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md" },
+    { "name": "performance-optimization", "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md" }
+  ],
+  "reviewedPins": [
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-parent-03.mjs", "bytes": 45255, "sha256": "a93142d122a34aeb39a4f66ae583cf9a2f044392194237898aad089d93df9394" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-child-05.mjs", "bytes": 24126, "sha256": "3c8a9828158a26def344e5807b984c59ffc2a050a5bb8bf73378fda1254f5468" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs", "bytes": 14453, "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-console-interfaces-01.json", "bytes": 509, "sha256": "22e5c0ae2fa7eac6561f6b713f6b41a022d0eda8ad73a55cb2c6a7c87fe0e134" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-parent-port.mjs", "bytes": 5752, "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress.mjs", "bytes": 15105, "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-progress.mjs", "bytes": 2285, "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-resources.mjs", "bytes": 4479, "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs", "bytes": 1444, "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-deadlines.mjs", "bytes": 3392, "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress.mjs", "bytes": 6513, "sha256": "1ffb9d2a5feffdd8957cbd41a1b95239f0b41b1f3d2d73e61cd8ea5831d47ff7" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-failure.mjs", "bytes": 2013, "sha256": "491fd9f27e73c3afee367ab1d60196a1897381892af0cb144b1276a8ac8dc1f2" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness.mjs", "bytes": 9265, "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness.mjs", "bytes": 5400, "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs", "bytes": 15435, "sha256": "855da5c6cd3b55c37763c34df9541910aae405312c5e74fa1421e64bc5ce694e" }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "P2-01-from-parent-review-01",
+      "title": "Recipe seed-progress stdout lines were rejected as invalid worker frames",
+      "resolution": "Resolved in the selected child05/parent03 source pair. Child05 accepts exactly one string argument containing the two-field seed-progress JSON record, enforces the next keyedInstallations value 8, 16, 24, 32, 40, 48, 56, 64, emits an identity-bound full-setup-seed-progress frame, and records a coalesced scalar observation. Parent03 accepts only that framed event and validates the same sequence and count at work-settled and final-result boundaries.",
+      "locations": [
+        { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-child-05.mjs", "lines": "89-99, 101-120, 280-290, 333-348" },
+        { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-parent-03.mjs", "lines": "289-320, 337-355, 599-601" },
+        { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs", "line": 184 }
+      ],
+      "classification": "Fixed source-integration finding from the prior review; it was never executed as a failing producer or product test."
+    }
+  ],
+  "currentFindings": [],
+  "currentFindingCount": 0,
+  "currentProductFindings": [],
+  "currentProductFindingCount": 0,
+  "sourceAssessment": {
+    "sourceReviewAccepted": true,
+    "launchApproved": false,
+    "launchProfileWritten": false,
+    "reasonLaunchIsNotApproved": "The separate creator/launcher/freeze/admission profile is still unwritten. The parent pins the private directory but does not itself hash the child file or its transitive import closure before spawn. A future caller must bind the exact child and dependencies before and after launch; the ownerSha256 protocol field is only a validated/echoed label here, not source-byte authentication."
+  },
+  "reviewNotes": {
+    "consoleBridge": "The child captures and validates the own console.log descriptor and matching node:console.log binding, installs the narrow bridge before dynamic full-harness import/setup, restores the exact descriptor and resynchronizes built-in ESM exports in finally before the work-settled frame and fixture disposal. Restore failures are remembered without skipping disposal. Unexpected or extra console output is rejected rather than passed through unframed.",
+    "lifecycleAndBounds": "Parent/child close, send-callback retirement, progress delivery/drain, listener removal, descriptor closure, bounded output logs and empty known TMP cleanup gates remain intact. The child performs creator-owned fixture disposal before progress/client drains; the parent removes only its known empty temporary directory after quiescence. Control/callback settlement is not inferred from work or disconnect alone.",
+    "referencesAssessment": {
+      "code-simplification": "The fix is a small scoped bridge and reuses existing frame, progress, deadline, resource, and failure-summary modules; it does not loosen parsing to accept arbitrary stdout.",
+      "security-and-hardening": "Exact argument shape, byte bound, own-data JSON fields, fixed sequence, channel identity, descriptor checks, restoration checks, strict parent frame sequencing, source-custody gates, and cleanup ownership were inspected.",
+      "performance-optimization": "The additional work is limited to eight small records and bounded frames/checkpoints; all existing caps remain. No performance claim or measurement was made."
+    },
+    "executionStatus": "Sources and saved console-interface metadata were read as data. No module import, syntax check, test, recipe execution, child launch, setup, filesystem fixture operation, PID query, host resource read, native addon, or timing measurement was performed by this review.",
+    "limits": [
+      "Saved console-interface metadata is not runtime proof of bridge behavior.",
+      "Full fixture setup, public TypeScript imports, host resource reads, recipe logging and cleanup remain unverified at runtime.",
+      "No full comparison, benchmark, native/addon, GUI, account, or full-goal approval is implied."
+    ]
+  }
+}

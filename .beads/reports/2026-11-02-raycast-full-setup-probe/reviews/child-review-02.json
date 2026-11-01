@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "reviewType": "source-and-saved-evidence-review",
+  "scope": "Follow-up source review of the failure-summary helper wired into child03. No workspace module import, child, setup, fixture, IPC, host-resource, clock, native workload, or test execution was performed by this reviewer.",
+  "referencesApplied": [
+    {
+      "name": "code-simplification",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md"
+    },
+    {
+      "name": "security-and-hardening",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md"
+    },
+    {
+      "name": "performance-optimization",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    }
+  ],
+  "reviewedPins": [
+    {
+      "path": "work/saved-menu-full-setup-probe-child-03.mjs",
+      "bytes": 21105,
+      "sha256": "7f66b5b365dd9a1a1f51b81684276362138abcf1830f486f18bdbda24810f580"
+    },
+    {
+      "path": "work/saved-menu-full-setup-probe-child-02.mjs",
+      "bytes": 21395,
+      "sha256": "aa9af9c85bf13ae8c62e48ee865bbad9a0b505f81f493ecab635fb088f597563"
+    },
+    {
+      "path": "work/saved-menu-full-setup-failure.mjs",
+      "bytes": 2013,
+      "sha256": "491fd9f27e73c3afee367ab1d60196a1897381892af0cb144b1276a8ac8dc1f2"
+    },
+    {
+      "path": "work/saved-menu-full-setup-failure.test.mjs",
+      "bytes": 1248,
+      "sha256": "2bedb845e274ffe88da727770167c818cf2b3a43cd31eea4809959741910d0b0"
+    },
+    {
+      "path": "work/saved-menu-full-setup-failure-boundaries-01.noindex/saved-menu-full-setup-failure-boundaries-02.test.mjs",
+      "bytes": 7431,
+      "sha256": "8c267b0d419a37d1423a67e8aa4f1080f7390b935e833c78b2fb061c1feaaaab"
+    },
+    {
+      "path": "work/saved-menu-full-setup-failure-boundaries-01.noindex/frozen.json",
+      "bytes": 4904,
+      "sha256": "2b9c9314d06ecb2563643eacb9867a5499d1ad050d9bf2618cabb6c0e84e29ae"
+    },
+    {
+      "path": "work/saved-menu-full-setup-failure-boundaries-01.noindex/SHA256SUMS",
+      "bytes": 523,
+      "sha256": "6f511adee12487f811867f75a8fe56c7ecdf3849d0aaec2b314f49635f041881"
+    },
+    {
+      "path": "work/saved-menu-full-setup-failure-boundaries-01.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 472,
+      "sha256": "35a5276ec05982102ccf7dd352478faf8c472cb870b6ce85a8f23c7d7e39876d"
+    },
+    {
+      "path": "work/saved-menu-full-setup-failure-history-01.json",
+      "bytes": 22556,
+      "sha256": "3cdc4a22715e5ef8e2d22694ec65d1849b79765329811808931fa60e110f4657"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-harness.mjs",
+      "bytes": 5400,
+      "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15435,
+      "sha256": "855da5c6cd3b55c37763c34df9541910aae405312c5e74fa1421e64bc5ce694e"
+    },
+    {
+      "path": "work/saved-menu-comparison-guarded-harness.mjs",
+      "bytes": 9265,
+      "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df"
+    },
+    {
+      "path": "work/saved-menu-full-setup-progress.mjs",
+      "bytes": 6513,
+      "sha256": "1ffb9d2a5feffdd8957cbd41a1b95239f0b41b1f3d2d73e61cd8ea5831d47ff7"
+    },
+    {
+      "path": "work/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+    },
+    {
+      "path": "work/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "work/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "work/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    }
+  ],
+  "currentFindings": [],
+  "currentProductFindings": [],
+  "resolvedHistoricalFindings": [
+    {
+      "id": "P2-CHILD-FAILURE-SUMMARY-ALLOCATION",
+      "priorSource": "work/saved-menu-full-setup-probe-child-02.mjs",
+      "priorSourceSha256": "aa9af9c85bf13ae8c62e48ee865bbad9a0b505f81f493ecab635fb088f597563",
+      "resolution": "child03 delegates failure reporting to the pure describeFullSetupFailure helper. The helper reads only own data message/code strings on native errors, avoids stack/name/accessor evaluation and coercion, slices at 4097 UTF-16 units, UTF-8 encodes at most 12291 bytes, retains at most 4096 bytes, and hashes only the retained prefix with digestScope explicitly set to retained-prefix.",
+      "verification": "The unchanged primary pure test has a saved controlled RED (chunk 6339ff, exit 1, first assertion only) followed by Green (chunk 4f55bc, exit 0, 1/1). The expanded frozen boundary profile is saved as chunk 5ef0ea, exit 0, 4/4 with no skips/cancellations/todos. The tests cover ASCII and multibyte byte bounds, surrogate boundaries, own-data/accessor behavior, falsy and opaque thrown values, proxies/revoked proxies, no coercion, and frozen scalar output.",
+      "classification": "private tooling issue resolved before any child execution; not a product defect"
+    }
+  ],
+  "evidenceChecks": {
+    "frozenBoundaryProfile": {
+      "root": "work/saved-menu-full-setup-failure-boundaries-01.noindex",
+      "frozenBytes": 4904,
+      "frozenSha256": "2b9c9314d06ecb2563643eacb9867a5499d1ad050d9bf2618cabb6c0e84e29ae",
+      "checksumCommand": "shasum -a 256 -c SHA256SUMS EXTERNAL-SHA256SUMS",
+      "checksumResult": "all local and external manifest entries passed when run from the frozen root",
+      "expectedTests": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "exit": 0
+      },
+      "setupInvoked": false,
+      "fixtureCreated": false,
+      "fullGoalComplete": false
+    },
+    "historyCaveat": "failure-history-01.json preserves original API returns and describes child02IssueStillRequiresWiring=true from before child03. That boolean is stale for child03; the child03 source diff now imports describeFullSetupFailure and aliases it as boundedFailure."
+  },
+  "assessment": {
+    "simplification": "Moving summary formatting into a small pure helper removes the child’s duplicate implementation and gives the byte/accessor boundary a focused test surface.",
+    "securityAndHardening": "The helper classifies proxies before object inspection, uses captured own-property helpers, reads only own data descriptors, avoids stack/name/message/code getters and coercion, and returns a frozen scalar-only record. The native-addon guard and child lifecycle protocol are unchanged from the previously reviewed pins.",
+    "performanceOptimization": "The fixed finding is resolved: newly allocated encoding is bounded to at most 12291 bytes and the SHA-256 input is at most 4096 retained bytes. No speedup or workload-performance claim is made.",
+    "childIntegration": "child03 imports the helper and uses it for the top-level failure report and cleanup-failure summaries. The output schema changed from the child02 bytes/full-message hash fields to prefixBytes/sourceCodeUnits/digestScope and related classification fields; the future parent must consume this current schema.",
+    "limitations": "The helper tests do not execute child03 or prove its IPC, cleanup, setup, host-resource, clock, public-module, recipe, native-addon, or parent/supervisor behavior. Child03 still wires real host-resource readers and performance.now if launched. No parent/supervisor exists in this review. Full probe/integration launch remains unapproved."
+  },
+  "helperSourceReviewAccepted": true,
+  "childSourceReviewAccepted": true,
+  "childLaunchApproved": false,
+  "fullProbeOrIntegrationApproved": false
+}

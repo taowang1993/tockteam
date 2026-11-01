@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Locate saved public/package dependency row registries in the accepted full-source archive",
+  "archiveRoot": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source",
+  "userSuppliedCurrentRepoHead": "e70fc874",
+  "currentRepoHeadWasQueried": false,
+  "rowRegistries": {
+    "public": {
+      "artifact": "public-source-audit.json",
+      "jsonPath": ".files[]",
+      "rows": 131,
+      "schemaVersion": 2,
+      "kind": "comparison-harness-literal-source-audit",
+      "recordedSourceHead": "7e2c1e3ccb6014f7ec0077a9606f316eaf97664d",
+      "rowFieldsInclude": ["path", "bytes", "sha256", "identity"],
+      "additionalRegistryFields": ["runtimeReachablePaths", "runtimePackageEdges", "installedPackageSourceAudit"]
+    },
+    "package": {
+      "artifact": "package-source-audit.json",
+      "rowPaths": {
+        "files": ".files[]",
+        "aliases": ".aliases[]",
+        "packageRoots": ".packageRoots[]",
+        "resolutions": ".resolutions[]"
+      },
+      "rows": {"files": 46, "aliases": 14, "packageRoots": 12, "resolutions": 51},
+      "schemaVersion": 1,
+      "kind": "comparison-harness-installed-package-source-audit",
+      "recordedSourceHead": "c7498be137acd4165ef904db46d8e3daba71e67b",
+      "fileRowFieldsInclude": ["id", "path", "bytes", "sha256", "kind", "identity"],
+      "aliasRowFieldsInclude": ["id", "path", "canonicalRoot", "identity", "isSymbolicLink"],
+      "packageRootRowFieldsInclude": ["name", "version", "root", "pin", "manifestId", "entryId", "selector"]
+    }
+  },
+  "combinedCounts": {"publicFiles": 131, "packageFiles": 46, "dependencyFiles": 177, "aliases": 14, "packageRoots": 12, "resolutions": 51},
+  "revalidation": {
+    "summaryArtifact": "known-dependencies.json",
+    "recordedSourceHead": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c",
+    "counts": {"publicSourceFiles": 131, "packageFiles": 46, "aliases": 14, "packageRoots": 12, "recordedEntryAndLiteralResolutions": 51},
+    "savedClaim": "allRecordedFileHashesAndFullIdentitiesMatch=true; allRecordedAliasAndPackageRootsMatch=true",
+    "sourceRowsAreIn": ["public-source-audit.json", "package-source-audit.json"],
+    "doNotUseSummaryAsRowStore": true
+  },
+  "originalNativeReturn": {
+    "chunkId": "b95e39",
+    "primarySavedLocation": {"artifact": "new-history.json", "jsonPath": ".supportingOriginalApiReturns.knownDependencyRevalidation"},
+    "duplicateSavedLocation": {"artifact": "dependency-audit-return.json", "jsonPath": "$"},
+    "savedExitCode": 0,
+    "replayed": false
+  },
+  "extractionAndCheckNotes": {
+    "program": "dependency-audit-program.txt",
+    "programAnchorsOneBased": {"pinAndSourceInputs": 70, "assertCounts": 73, "recheckFilesAliasesRoots": 74, "publishSummary": 86},
+    "publicationNarrative": {"artifact": "report.md", "section": "Dependency Revalidation and Evidence", "lineOneBased": 47},
+    "archiveManifest": {"artifact": "evidence.json", "sourceHead": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c", "counts": {"newProofLeaves": 178, "newOriginalApiReturns": 36}, "setupInvoked": false, "fixtureCreated": false, "fullGoalComplete": false},
+    "checksumFile": "SHA256SUMS",
+    "savedVerifier": "verify-evidence.mjs",
+    "reportStatesVerifierScope": "Checks 209 current-archive files and 105 prior-archive files; joins saved original API returns; does not replay tests or evaluate archived source modules.",
+    "selectedArtifactChecksumLinesWereFoundInArchiveSHA256SUMS": true,
+    "priorWorkPathsEmbeddedInRecordsWereNotFollowed": true
+  },
+  "historicalContext": {
+    "archiveNarrativeHead": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c",
+    "revalidationSourceHead": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c",
+    "publicAuditSourceHead": "7e2c1e3ccb6014f7ec0077a9606f316eaf97664d",
+    "packageAuditSourceHead": "c7498be137acd4165ef904db46d8e3daba71e67b",
+    "comparisonWithUserSuppliedCurrentHead": "Historical audit heads differ from the user-supplied current repo head; no current-head query or reconciliation was performed.",
+    "limits": "This locates saved row stores and publication checks only. It does not establish current dependency state, source closure, package origin, launch readiness, or authorization."
+  },
+  "artifacts": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/public-source-audit.json",
+      "bytes": 50616,
+      "sha256": "27eb4486968464b3104bda866944d66aa7dbcea7c021993ea6f67009d41a61ea",
+      "full7": {"dev":"16777234","ino":"521626207","uid":"501","mode":"33152","size":"50616","mtimeNs":"1793558380093484031","ctimeNs":"1793558380093484031"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/package-source-audit.json",
+      "bytes": 49748,
+      "sha256": "f07c312ff29eaba619f329cbfb0b5a6bec830e2a517336be936c91f9697caf3a",
+      "full7": {"dev":"16777234","ino":"521626208","uid":"501","mode":"33152","size":"49748","mtimeNs":"1793558380099380936","ctimeNs":"1793558380099380936"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/known-dependencies.json",
+      "bytes": 4123,
+      "sha256": "b10d727ebc409d8cee0f57a2d9b611c7df25ee711d3a198c243767b188deb3e0",
+      "full7": {"dev":"16777234","ino":"521626206","uid":"501","mode":"33152","size":"4123","mtimeNs":"1793558380088281182","ctimeNs":"1793558380088281182"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/dependency-audit-program.txt",
+      "bytes": 10385,
+      "sha256": "cfee5ab14560a390b180b4f26fdcbd2d74ecd399f29169e089e80d272c3107f2",
+      "full7": {"dev":"16777234","ino":"521626215","uid":"501","mode":"33152","size":"10385","mtimeNs":"1793558380134331732","ctimeNs":"1793558380134331732"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/dependency-audit-return.json",
+      "bytes": 859,
+      "sha256": "c4582f527cae80b6648d1a91a9e11b8db2aac8b08984448b2762101f47fd9de2",
+      "full7": {"dev":"16777234","ino":"521626214","uid":"501","mode":"33152","size":"859","mtimeNs":"1793558380128926795","ctimeNs":"1793558380128926795"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/new-history.json",
+      "bytes": 46556,
+      "sha256": "f8b3081d09001aadf39b5fed59fb0fb0d5b144bbce0c5c57e7272505645f680d",
+      "full7": {"dev":"16777234","ino":"521626198","uid":"501","mode":"33152","size":"46556","mtimeNs":"1793558380047114975","ctimeNs":"1793558380047114975"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/SHA256SUMS",
+      "bytes": 26609,
+      "sha256": "868b192425ee2c8f7170092918b1881134cbfb527bd874eec7064a157c364900",
+      "full7": {"dev":"16777234","ino":"521626228","uid":"501","mode":"33152","size":"26609","mtimeNs":"1793558380196802390","ctimeNs":"1793558380196802390"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/verify-evidence.mjs",
+      "bytes": 35121,
+      "sha256": "114cb4cd4bebcec69b595d53d2fd06b79b22e6f1016b078d8ca4bc696946b5b6",
+      "full7": {"dev":"16777234","ino":"521626226","uid":"501","mode":"33152","size":"35121","mtimeNs":"1793558380186574486","ctimeNs":"1793558380186574486"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/evidence.json",
+      "bytes": 34662,
+      "sha256": "e04d9255f23de9eeed112765965aea80a78346f6c80086f0b7d26dacc7ef1285",
+      "full7": {"dev":"16777234","ino":"521626227","uid":"501","mode":"33152","size":"34662","mtimeNs":"1793558380192233302","ctimeNs":"1793558380192233302"}
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/report.md",
+      "bytes": 6181,
+      "sha256": "d417a2a8d5234f22ffd977ff1e598c5a51516bb6148d0da628803881251a3367",
+      "full7": {"dev":"16777234","ino":"521626225","uid":"501","mode":"33152","size":"6181","mtimeNs":"1793558380181481179","ctimeNs":"1793558380181481179"}
+    }
+  ]
+}

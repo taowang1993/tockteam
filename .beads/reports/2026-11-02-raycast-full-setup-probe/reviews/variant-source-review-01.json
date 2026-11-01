@@ -1,0 +1,50 @@
+{
+  "reviewDate": "2026-11-02",
+  "scope": "Read-only review of the full-variant path-scope correction, its pure scope-capture helper/test, and the owner call site. No emitter, recipe, full harness, setup, fixture, test, or product module was imported or executed.",
+  "referencesApplied": [
+    { "name": "code-simplification", "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md" },
+    { "name": "security-and-hardening", "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md" },
+    { "name": "performance-optimization", "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md" }
+  ],
+  "reviewedPins": [
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-variant-scope.mjs", "bytes": 1831, "sha256": "53d454d77a0d5fa37244bfdc70bfefe71a80b95599d251a3523928d9eb91bc98" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-variant-scope.test.mjs", "bytes": 2543, "sha256": "49eadd25a573fc75c2eb7e847179b0af828602ee7171f39fe40b08b6de32b693" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-variant-01.mjs", "bytes": 15522, "sha256": "667607197bcb1bf5821b12d8f08f6f00e2732fa16b453afbfefba2a8295928ac" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs", "bytes": 15508, "sha256": "c3f65f2a5319e9e80548cc1fe53a9bfdc7225f78177112b26e84ba6def8e8264" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-before-full-variant-01.mjs", "bytes": 15435, "sha256": "855da5c6cd3b55c37763c34df9541910aae405312c5e74fa1421e64bc5ce694e" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-variant.mjs", "bytes": 15138, "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs", "bytes": 42312, "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks.mjs", "bytes": 6072, "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356" }
+  ],
+  "resolvedFinding": {
+    "id": "P2-FULL-OWNER-EMITTER-ROOT",
+    "title": "Full owner fixture path was outside the variant emitter's work-only path boundary",
+    "status": "Resolved in the reviewed source",
+    "priorCause": "The owner creates private-src under its new repo/.cache fixture root, while the previous emitter required the output directory to be beneath the review work directory and rejected parent traversal.",
+    "resolution": "The pure helper admits only the exact repo/.cache direct-child UUID fixture name and its exact private-src child, captures an own-data full root identity, and returns a frozen copy. The new emitter checks the root's lstat identity, owner, mode and realpath against that pin, checks the private directory is canonical, private, owned, and empty, then rechecks both root and output directory before and after each of the three exclusive writes and before return. The owner creates private-src through witness.fixtureIO, passes the exact owner root identity, and later captures a fresh complete witness receipt after variant generation before sealing/restoring. Generated source therefore remains inside the fixture's receipt and cleanup boundary.",
+    "classification": "Prior private integration finding fixed by the source delta; it was not an executed emitter/setup/product failure."
+  },
+  "currentFindings": [],
+  "currentFindingCount": 0,
+  "currentProductFindings": [],
+  "currentProductFindingCount": 0,
+  "sourceReviewAccepted": true,
+  "launchApproved": false,
+  "launchReason": "The separate creator/launcher/admission profile remains unwritten. This review covers only the narrowed emitter scope and owner wiring; it does not authenticate a runtime source closure or approve setup execution.",
+  "reviewNotes": {
+    "scopeValidation": "The helper rejects proxies, accessors, unexpected keys, noncanonical paths, non-direct cache roots, names outside the UUID noindex pattern, any directory other than fixtureRoot/private-src, and mismatched root identity shape/mode. The emitter then performs native filesystem checks of the actual root and source directory before writing.",
+    "ownershipAndReceipt": "The owner makes private-src through witness.fixtureIO before calling the emitter. The emitter's fixed three filenames are emitted beneath that same private-src directory; the owner later captures a fresh witness-complete root receipt and seals/restores the witness, so the generated files are not outside the creator's cleanup receipt. Original product-source transformations and their source pins remain unchanged in the emitter diff.",
+    "testReview": "The pure test exercises the path/identity capture contract and rejects escape, alternate roots, bad identity values, accessors and proxies. It does not call the emitter or filesystem. No test result was replayed by this review.",
+    "referencesAssessment": {
+      "code-simplification": "A small pure helper centralizes exact scope capture; the existing transformations and original-source validation remain intact.",
+      "security-and-hardening": "The new caller authority is constrained to one exact private cache-root shape and its private-src child, with own-data checks and repeated native identity checks. It does not become an arbitrary absolute-path permission or a same-user sandbox.",
+      "performance-optimization": "The additional root/directory stat and realpath checks occur around only three output writes. This is bounded overhead; no benchmark or timing claim was made."
+    },
+    "executionStatus": "Source and test text were inspected as data only. No emitter, fixture, full recipe, setup, test, product import, host resource, timing or native operation was run.",
+    "remainingScope": [
+      "No creator/launcher profile was reviewed or approved.",
+      "No full recipe, public TypeScript source, fixture creation, comparison, resource probe or cleanup was executed.",
+      "No full comparison, benchmark, application, GUI, account, host-resource or full-goal approval is implied."
+    ]
+  }
+}

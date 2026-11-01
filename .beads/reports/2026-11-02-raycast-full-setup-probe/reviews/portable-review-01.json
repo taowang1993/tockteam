@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "read-only portable verifier source review",
+  "referencesApplied": [
+    {
+      "name": "code-simplification",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md"
+    },
+    {
+      "name": "security-and-hardening",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md"
+    },
+    {
+      "name": "performance-optimization",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    }
+  ],
+  "scope": "Static review of the standalone archive-only verifier and its pinned input/evidence metadata. No verifier, producer, fixture, project module, test, native module, host sampler, clock workload, or actor was executed or imported.",
+  "reviewedPins": {
+    "verifier": {
+      "path": "work/verify-saved-menu-full-setup-probe-03.mjs",
+      "bytes": 64477,
+      "sha256": "328388b15c4df1b157b6e09ac404a9bde3c406097f1e1363874fb78700549b16",
+      "mode": "0600",
+      "syntaxOnlyResult": "Root-reported syntax check passed; not run by this reviewer."
+    },
+    "supersededUnexecutedVerifier": {
+      "path": "work/verify-saved-menu-full-setup-probe-02.mjs",
+      "bytes": 63527,
+      "sha256": "344b9cda2ffb95216100396ad5fe6c8ca98c0015cea651cf68b67f7635fd5a43",
+      "status": "Preserved unchanged and never executed."
+    },
+    "publicationInputs": {
+      "path": "work/saved-menu-full-setup-probe-publication-inputs-01.json",
+      "bytes": 56931,
+      "sha256": "2c1d3d1b321794aa2bf883860c1e085c71796347e76c8346e2c7964f54b8605d",
+      "sourceHead": "e70fc8741164f568fdafa8623f3b9046bbbcf77c",
+      "baseInputFiles": 131,
+      "baseInputBytes": 1427567,
+      "extraPayloadsBeforePublication": [
+        "verify.mjs",
+        "support/publish-program.txt"
+      ],
+      "maxInputBytes": 65536,
+      "pureProfiles": 5,
+      "pureProofLeaves": 31,
+      "positiveFullSetup": false,
+      "fullGoalComplete": false
+    },
+    "evidence": {
+      "path": "work/saved-menu-full-setup-probe-bundle-evidence-01.json",
+      "bytes": 4801,
+      "sha256": "0d8237742d8fd4cd65d35b49fa90d6b1b27d99ea3b2ce7bde4a9631234c6a711"
+    },
+    "resourceAnalysis": {
+      "path": "work/saved-menu-full-setup-probe-analysis-01.json",
+      "bytes": 10894,
+      "sha256": "c4b2c24aacfd2ac5da30f0fdaff4817637c8e46f674d0ba61ef15c3c8bdb2e43"
+    }
+  },
+  "sourceAssessment": {
+    "portableVerifierSourceAccepted": true,
+    "executionPerformed": false,
+    "currentFindings": [],
+    "productFindings": [],
+    "historicVerifierFindingCount": 1,
+    "historicalFindings": [
+      {
+        "severity": "P2",
+        "source": "verify-saved-menu-full-setup-probe-02.mjs:241",
+        "finding": "The synchronous directory walker used readdirSync, which materialized an entire directory listing before the leaf cap ran. A large malformed same-user archive could therefore allocate far beyond the claimed entry bound.",
+        "resolution": "Verifier03 uses opendirSync with bufferSize 1 and Dir.readSync, enforces a global 2048-entry cap alongside the existing 256-leaf and depth-8 caps, closes each directory independently on success and error, aggregates walk/close failures, and rechecks directory identity after close.",
+        "classification": "Private verifier hardening issue fixed before any verifier or producer execution; verifier02 remains preserved and unexecuted."
+      }
+    ],
+    "evidenceJoinsReviewed": [
+      "Manifest and SHA256SUMS are checked against every archive leaf; paths are relative, canonical, depth-limited, and reject symlinks/special files.",
+      "File reads are no-follow, nonblocking, regular-file only, at most 65536 bytes, compared by full stat identity before/open/after and closed with close errors retained.",
+      "Verifier03 checks known parent-directory identities before and after artifact reads; the walker closes each directory and checks its identity after close and at final verification.",
+      "The evidence and analysis schemas bind the 84 saved resource rows (83 pass, one refusal), progress frames through 32, partial creator receipt, unsuccessful setup status, and no comparison/performance claim.",
+      "Eight checkpoint files are joined to their original parent receipts by sequence, byte count, SHA-256, stage, owner/channel/request identity, and recomputed request digest.",
+      "The probe payload is joined to 26 source copies and their captured identities; the two pure-history groups validate five profiles, 31 proof leaves, original saved API returns, per-profile checksums, and historical test counts.",
+      "Only Node-core modules are imported. No archived MJS source, test, recipe, full harness, package code, or app module is imported or evaluated."
+    ],
+    "bundleScope": {
+      "archiveOnlyReads": true,
+      "writes": false,
+      "networkOrProcessSpawn": false,
+      "externalSourceReads": false,
+      "originalOriginAuthenticationClaimed": false,
+      "liveCustodyClaimed": false,
+      "fullRuntimeClosureClaimed": false,
+      "fullGoalComplete": false
+    }
+  },
+  "threeReviewPerspectives": {
+    "code-simplification": "The verifier is a single read-only pass over the portable bundle. It uses small helpers for bounded reads, schema checks, and per-profile joins; it does not replay any recorded work or execute archived programs.",
+    "security-and-hardening": "Verifier03 uses bounded path depth and file size, an explicit directory-entry cap, canonical relative paths, no-follow file opens, current-user ownership, private-directory checks, full stat identities, content hashes, exact manifest/leaf and checksum joins, and descriptor/directory close handling. These checks validate the saved bundle; they do not establish source origin authenticity or live custody.",
+    "performance-optimization": "The verifier bounds each file to 65536 bytes, artifacts to 256 leaves, traversal depth to 8, and total directory entries to 2048; directory enumeration uses bufferSize 1. At the maximum leaf/file limits, retained payload buffers are bounded at roughly 16 MiB plus small metadata and runtime overhead. No benchmark or workload was run."
+  },
+  "limitations": [
+    "This review accepts verifier03 source only; the archive publisher and standalone verifier have not been executed for this task.",
+    "Archive publication, exact live-source custody, and cross-origin authenticity require separate publication evidence and are not established by reading this verifier source.",
+    "The full recipe attempt remains an unsuccessful resource-floor refusal; no successful recipe completion, comparison, performance result, or full-goal completion is claimed."
+  ],
+  "fullGoalComplete": false
+}

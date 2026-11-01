@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "reviewType": "source-only",
+  "scope": "Review of the proposed full-setup probe child and its pinned first-party interfaces. No module, test, setup, fixture, IPC, host-resource, clock, or native workload was executed.",
+  "referencesApplied": [
+    "simplification",
+    "security/hardening",
+    "performance-optimization"
+  ],
+  "reviewedPins": [
+    {
+      "path": "work/saved-menu-full-setup-probe-child-02.mjs",
+      "bytes": 21395,
+      "sha256": "aa9af9c85bf13ae8c62e48ee865bbad9a0b505f81f493ecab635fb088f597563"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-harness.mjs",
+      "bytes": 5400,
+      "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15435,
+      "sha256": "855da5c6cd3b55c37763c34df9541910aae405312c5e74fa1421e64bc5ce694e"
+    },
+    {
+      "path": "work/saved-menu-comparison-guarded-harness.mjs",
+      "bytes": 9265,
+      "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df"
+    },
+    {
+      "path": "work/saved-menu-full-setup-progress.mjs",
+      "bytes": 6513,
+      "sha256": "1ffb9d2a5feffdd8957cbd41a1b95239f0b41b1f3d2d73e61cd8ea5831d47ff7"
+    },
+    {
+      "path": "work/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+    },
+    {
+      "path": "work/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "work/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "work/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    }
+  ],
+  "currentFindings": [
+    {
+      "id": "P2-CHILD-FAILURE-SUMMARY-ALLOCATION",
+      "priority": "P2",
+      "classification": "private tooling robustness/boundedness; not a product finding",
+      "file": "work/saved-menu-full-setup-probe-child-02.mjs",
+      "lines": [
+        86,
+        91
+      ],
+      "finding": "boundedFailure reads a native error stack or message, converts the entire string to a Buffer, and hashes all of it before retaining only a 4096-byte prefix. The emitted frame is bounded, but temporary memory use and the property read are not bounded.",
+      "impact": "A very large error message or generated assertion diff can allocate far beyond the diagnostic cap during failure reporting, potentially preventing a bounded final report.",
+      "recommendation": "Summarize only a bounded own-data message prefix without reading stack/accessor properties; report source code-unit count and explicitly label the digest as prefix-only. Do not claim the original full-message byte length or hash."
+    }
+  ],
+  "currentProductFindings": [],
+  "historicalFindings": [],
+  "assessment": {
+    "sourceBoundary": "The child’s pre-guard static imports are Node-core modules and reviewed first-party pure helpers. The nonconfigurable process.dlopen refusal is installed and synchronized before the dynamic full-harness import; it is checked again after that import and on the success assertion path. The child does not import the full-recipe module directly; the pinned owner defers that import to setup.",
+    "lifecycle": "The child captures the parent-issued process/root/channel identity before progress use; progress uses the reviewed callback-style boolean IPC client and bounded coalescer. First failure is sticky. Progress/control callbacks are counted only when invoked, and synchronous send failure does not falsely retire a callback. Physical fixture disposal is awaited before coalescer and client drains; cleanup failures preserve the fixture unless the owner’s existing receipt and quiescence checks pass.",
+    "boundedness": "The source caps IPC frame bytes, resource history count/serialized bytes, resource chunk size, failure-prefix retention, and progress requests. The current failure-summary implementation still allocates and hashes the full error string before truncation; see the current finding.",
+    "claims": "The child intentionally wires real host-resource readers and performance.now for a future authorized run. This review did not invoke them. Its source markers do not establish any completed setup, fixture, native-addon, resource, timing, performance, or full-goal result.",
+    "integrationStatus": "No parent/supervisor or launch profile was part of this review. Parent-side actor retirement, fixture/report joins, dependency admission, and any actual child launch require a separate source-and-caller review. Full fixture launch is not approved."
+  },
+  "childSourceReviewAccepted": false,
+  "childLaunchApproved": false
+}

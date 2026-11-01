@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sequence": 0,
+  "stage": "worker-setup-start",
+  "ownerSha256": "32ef69748f6550d534388bdf1c78ef7943dfa7f30d7d0f34b57d1e2129d914fb",
+  "metadata": {
+    "fixtureRoot": null,
+    "setupOnly": true,
+    "workerRequestSequence": 0,
+    "workerRequestSha256": "2aad8aa0eb66fac4cae47de1a6849f209e01aad30de07b39a3d8d068cd00525c",
+    "workerChannelId": "0206d241e4988c0e467c8c72429523be3105a8b0d67c9a7b42c4353eee211f9b",
+    "workerChildPid": 27562
+  }
+}

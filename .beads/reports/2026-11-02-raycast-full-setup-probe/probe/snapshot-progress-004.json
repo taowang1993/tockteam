@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sequence": 4,
+  "stage": "worker-seed-progress",
+  "ownerSha256": "32ef69748f6550d534388bdf1c78ef7943dfa7f30d7d0f34b57d1e2129d914fb",
+  "metadata": {
+    "fixtureRoot": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-c3791efd-6667-42de-b7ff-7b01ace697b1.noindex",
+    "keyedInstallations": 24,
+    "ownerChecks": 6345,
+    "resourceReads": 51,
+    "workerRequestSequence": 4,
+    "workerRequestSha256": "fbf6377ec7e559cfd3ee87b9861af88b48a7902bd33d186e3a20d00faf3e7fcf",
+    "workerChannelId": "0206d241e4988c0e467c8c72429523be3105a8b0d67c9a7b42c4353eee211f9b",
+    "workerChildPid": 27562
+  }
+}

@@ -1,0 +1,245 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+function saveNew(name, content) {
+ assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\n'))
+ const bytes=Buffer.from(content),path=join(work,name)
+ assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]
+ let identity
+ try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}
+ try{closeSync(fd)}catch(error){errors.push(error)}
+ if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})
+ const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)
+ assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)
+ return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}
+}
+
+function pinned(row, retain = true, bound = 65536) {
+  assert.ok(row && typeof row.path === 'string' && Number.isSafeInteger(row.bytes) && row.bytes > 0)
+  const value = checkedFile(row.path, bound, retain)
+  assert.equal(value.bytes, row.bytes, row.path + ': bytes')
+  assert.equal(value.sha256, row.sha256, row.path + ': sha256')
+  assert.deepEqual(value.identity, row.identity, row.path + ': identity')
+  return value
+}
+function repositoryCurrent(config) {
+  assert.equal(execFileSync('/usr/bin/git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), config.sourceHead)
+  publicationRepositoryStatus()
+}
+function dependenciesCurrent(config) {
+  const [publicRow, packageRow] = config.dependencyRegistries
+  const publicAudit = JSON.parse(pinned(publicRow).content), packages = JSON.parse(pinned(packageRow).content)
+  assert.equal(publicAudit.schemaVersion, 2); assert.equal(publicAudit.kind, 'comparison-harness-literal-source-audit')
+  assert.equal(packages.schemaVersion, 1); assert.equal(packages.kind, 'comparison-harness-installed-package-source-audit')
+  assert.equal(publicAudit.files.length, 131); assert.equal(packages.files.length, 46)
+  assert.equal(packages.aliases.length, 14); assert.equal(packages.packageRoots.length, 12); assert.equal(packages.resolutions.length, 51)
+  for (const row of [...publicAudit.files, ...packages.files]) pinned(row, false, 1048576)
+  const ids = new Set(packages.files.map(row => row.id)), aliasIds = new Set(packages.aliases.map(row => row.id))
+  assert.equal(ids.size, 46); assert.equal(aliasIds.size, 14)
+  for (const row of packages.aliases) {
+    const stat = lstatSync(row.path, { bigint: true })
+    assert.deepEqual(full(stat), row.identity); assert.equal(stat.isSymbolicLink(), row.isSymbolicLink)
+    assert.equal(realpathSync(row.path), row.canonicalRoot)
+  }
+  for (const row of packages.packageRoots) {
+    assert.deepEqual(directoryPin(row.root), row.pin)
+    assert.ok(ids.has(row.manifestId) && ids.has(row.entryId))
+  }
+  for (const row of packages.resolutions) {
+    assert.ok(ids.has(row.fromId))
+    assert.ok(ids.has(row.targetId))
+    if (row.aliasId !== null) assert.ok(aliasIds.has(row.aliasId))
+  }
+  for (const path of config.publicFormat.absentCandidates) assert.throws(() => lstatSync(path), { code: 'ENOENT' })
+  const rootPackage = JSON.parse(pinned(config.publicFormat.nearest).content)
+  assert.equal(rootPackage.type, 'module')
+  assert.throws(() => lstatSync(join(repo, '.cache/package.json')), { code: 'ENOENT' })
+  const input = JSON.parse(pinned(config.sourceInputs).content)
+  for (const row of [...input.templates, input.icon, input.emitter, input.savedState, input.recipe]) pinned(row, false, 1048576)
+  assert.equal(/\bimport\s*\(/u.test(pinned(input.savedState).content.toString('utf8')), false)
+  for (const row of config.externalInputs) pinned(row, false, 1048576)
+  pinned(config.runtime, false, 134217728); pinned(config.ledger, false, 1048576)
+  for (const row of config.inputs) pinned(row)
+  repositoryCurrent(config)
+  return Object.freeze({ publicSourceFiles: 131, packageFiles: 46, aliases: 14, packageRoots: 12,
+    retainedEntryAndLiteralResolutionRecords: 51, fileHashesAndFullIdentitiesMatched: true,
+    aliasAndPackageDirectoryIdentitiesMatched: true, moduleFormatMatched: true,
+    completeRuntimeClosureClaimed: false, packageOriginAuthenticationEstablished: false })
+}
+
+function saveMetadata(path,bytes,bound){
+ assert.ok(Buffer.isBuffer(bytes)&&Number.isSafeInteger(bound)&&bytes.length<=bound&&bound<=524288)
+ assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ const parent=directoryPin(dirname(path)),fd=openSync(path,'wx',0o600),errors=[]
+ try{writeFileSync(fd,bytes);fsyncSync(fd)}catch(e){errors.push(e)}
+ try{closeSync(fd)}catch(e){errors.push(e)}
+ if(errors.length)throw new AggregateError(errors,'Exclusive metadata write/close failed')
+ const f=checkedFile(path,bound,false);assert.equal(f.bytes,bytes.length);assert.equal(f.sha256,hash(bytes));assert.deepEqual(directoryPin(dirname(path)),parent)
+ return{path,bytes:f.bytes,sha256:f.sha256,identity:f.identity}
+}
+
+import { mkdirSync, opendirSync } from 'node:fs'
+const config={"plan":{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-publication-inputs-02.json","bytes":58781,"sha256":"6faf9abf9f10f62fd5d0c5375b650e7957f287a59368c60bedb2b660e73f7b9c","identity":{"dev":"16777234","ino":"521667281","uid":"501","mode":"33152","size":"58781","mtimeNs":"1793569292661632696","ctimeNs":"1793569292661632696"}},"verifier":{"name":"verify-saved-menu-full-setup-probe-03.mjs","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-full-setup-probe-03.mjs","bytes":64477,"sha256":"328388b15c4df1b157b6e09ac404a9bde3c406097f1e1363874fb78700549b16","identity":{"dev":"16777234","ino":"521667201","uid":"501","mode":"33152","size":"64477","mtimeNs":"1793569189155651721","ctimeNs":"1793569189155651721"}},"additionalInputs":[{"path":"reviews/portable-review-01.json","source":{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-portable-review-01.json","bytes":6738,"sha256":"09c821215de31e6ab9f339dedc71692c8e6510b086071d8c34d1388ee1bd47bd","identity":{"dev":"16777234","ino":"521667253","uid":"501","mode":"33152","size":"6738","mtimeNs":"1793569275784780827","ctimeNs":"1793569275784780827"}}}]}
+let permittedUntracked=null
+function publicationRepositoryStatus(){
+ const status=execFileSync('/usr/bin/git',['status','--porcelain=v1','-z','--untracked-files=all'],{cwd:repo,encoding:'utf8',timeout:10000,maxBuffer:1048576})
+ if(permittedUntracked===null){assert.equal(status,'');return}
+ const entries=status.split('\0').filter(Boolean),seen=new Set()
+ for(const entry of entries){assert.equal(entry.slice(0,3),'?? ');const path=entry.slice(3);assert.ok(permittedUntracked.has(path),'Unexpected repository change: '+path);assert.equal(seen.has(path),false);seen.add(path)}
+}
+const plan=JSON.parse(pinned(config.plan).content)
+assert.equal(plan.schemaVersion,1);assert.equal(plan.kind,'full-recipe-setup-probe-publication-inputs')
+assert.equal(plan.sourceHead,'e70fc8741164f568fdafa8623f3b9046bbbcf77c')
+assert.equal(plan.baseInputFiles,plan.inputs.length)
+const root=join(repo,'.beads/reports/2026-11-02-raycast-full-setup-probe'),outerPath=root+'-checks.json'
+assert.equal(plan.archive,root);assert.equal(plan.outerChecks,outerPath)
+const selfPath=join(work,'publish-saved-menu-full-setup-probe-01.mjs'),self=checkedFile(selfPath,65536)
+assert.equal(self.sha256,process.env.TOCKTEAM_FULL_SETUP_PUBLISHER_SHA256)
+const selfPin={path:selfPath,bytes:self.bytes,sha256:self.sha256,identity:self.identity}
+assert.deepEqual(config.verifier,plan.plannedVerifier)
+assert.equal(config.additionalInputs.length,1)
+assert.equal(config.additionalInputs[0].path,'reviews/portable-review-01.json')
+const inputs=plan.inputs.concat({path:'verify.mjs',source:config.verifier},{path:'support/publish-program.txt',source:selfPin},...config.additionalInputs).sort((a,b)=>a.path<b.path?-1:1)
+assert.ok(inputs.length<=200);assert.equal(new Set(inputs.map(row=>row.path)).size,inputs.length)
+function input(row){
+ assert.ok(Number.isSafeInteger(row.bytes)&&row.bytes>=0&&row.bytes<=65536)
+ const f=checkedFile(row.path,65536);assert.equal(f.bytes,row.bytes);assert.equal(f.sha256,row.sha256);assert.deepEqual(f.identity,row.identity)
+ return f
+}
+function safeParts(path){assert.ok(typeof path==='string'&&!path.startsWith('/')&&!path.includes('\\'));const parts=path.split('/');assert.ok(parts.length<=8&&parts.every(part=>/^[A-Za-z0-9_.-]+$/u.test(part)&&part!=='.'&&part!=='..'));return parts}
+for(const row of inputs)safeParts(row.path)
+const portableReview=JSON.parse(input(config.additionalInputs[0].source).content)
+assert.equal(portableReview.sourceAssessment.portableVerifierSourceAccepted,true)
+assert.deepEqual(portableReview.sourceAssessment.currentFindings,[]);assert.deepEqual(portableReview.sourceAssessment.productFindings,[])
+assert.equal(portableReview.reviewedPins.verifier.sha256,config.verifier.sha256)
+const data=inputs.map(row=>({row,source:input(row.source)}))
+const bytes=data.reduce((sum,value)=>sum+value.source.bytes,0)
+assert.ok(bytes<=8*1024**2)
+const owner=JSON.parse(input(inputs.find(row=>row.path==='probe/owner.json').source).content)
+const baseline=dependenciesCurrent(owner.config)
+assert.throws(()=>lstatSync(root),{code:'ENOENT'});assert.throws(()=>lstatSync(outerPath),{code:'ENOENT'})
+const reportParent=directoryPin(dirname(root)),workParent=directoryPin(work)
+const relativeRoot=root.slice(repo.length+1)
+permittedUntracked=new Set(inputs.map(row=>relativeRoot+'/'+row.path).concat(relativeRoot+'/manifest.json',relativeRoot+'/SHA256SUMS',outerPath.slice(repo.length+1)))
+mkdirSync(root,{mode:0o700})
+const directories=new Map([[root,directoryPin(root,true)]])
+function guard(){
+ assert.deepEqual(directoryPin(dirname(root)),reportParent);assert.deepEqual(directoryPin(work),workParent)
+ for(const [path,pin]of directories)assert.deepEqual(directoryPin(path,true),pin)
+}
+function ensureDirectory(parts){
+ let current=root
+ for(const part of parts){
+  current=join(current,part)
+  if(!directories.has(current)){guard();assert.throws(()=>lstatSync(current),{code:'ENOENT'});mkdirSync(current,{mode:0o700});directories.set(current,directoryPin(current,true))}
+ }
+ guard()
+ return current
+}
+function put(path,content){
+ guard();assert.ok(Buffer.isBuffer(content)&&content.length<=65536)
+ const parts=safeParts(path),name=parts.pop(),parent=ensureDirectory(parts),absolute=join(parent,name)
+ assert.throws(()=>lstatSync(absolute),{code:'ENOENT'})
+ const fd=openSync(absolute,'wx',0o600),errors=[]
+ try{writeFileSync(fd,content);fsyncSync(fd)}catch(reason){errors.push(reason)}
+ try{closeSync(fd)}catch(reason){errors.push(reason)}
+ if(errors.length)throw new AggregateError(errors,'Publication write and descriptor close failed')
+ const saved=checkedFile(absolute,65536);assert.ok(saved.content.equals(content));assert.equal(Number(saved.identity.mode)&0o777,0o600)
+ guard()
+ return{path:absolute,relative:path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}
+}
+const copied=data.map(({row,source})=>put(row.path,source.content))
+const artifacts=copied.map(row=>({path:row.relative,bytes:row.bytes,sha256:row.sha256}))
+const manifest=put('manifest.json',Buffer.from(JSON.stringify({schemaVersion:1,kind:'full-recipe-setup-probe-bundle',sourceHead:plan.sourceHead,
+ artifacts,probeSucceeded:false,fullGoalComplete:false})+'\n'))
+const checksumRows=artifacts.concat({path:'manifest.json',bytes:manifest.bytes,sha256:manifest.sha256}).sort((a,b)=>a.path<b.path?-1:1)
+const sums=put('SHA256SUMS',Buffer.from(checksumRows.map(row=>row.sha256+'  '+row.path).join('\n')+'\n'))
+const expectedLeaves=artifacts.map(row=>row.path).concat('manifest.json','SHA256SUMS').sort()
+const found=[]
+let walkEntries=0
+function walk(path,prefix='',depth=0){
+ assert.ok(depth<=8)
+ assert.ok(directories.has(path));assert.deepEqual(directoryPin(path,true),directories.get(path))
+ const directory=opendirSync(path,{bufferSize:1}),errors=[]
+ try{
+  for(let entry=directory.readSync();entry!==null;entry=directory.readSync()){
+   assert.ok(++walkEntries<=2048);const name=entry.name;safeParts(name)
+   const absolute=join(path,name),relative=prefix+name,stat=lstatSync(absolute)
+   assert.equal(stat.isSymbolicLink(),false)
+   if(stat.isDirectory())walk(absolute,relative+'/',depth+1)
+   else{assert.ok(stat.isFile());found.push(relative);assert.ok(found.length<=256)}
+  }
+ }catch(reason){errors.push(reason)}
+ try{directory.closeSync()}catch(reason){errors.push(reason)}
+ if(errors.length)throw new AggregateError(errors,'Publication inventory and directory close failed')
+ assert.deepEqual(directoryPin(path,true),directories.get(path))
+}
+walk(root);assert.deepEqual(found.sort(),expectedLeaves)
+for(const row of copied.concat(manifest,sums)){const f=checkedFile(row.path,65536);assert.equal(f.bytes,row.bytes);assert.equal(f.sha256,row.sha256);assert.deepEqual(f.identity,row.identity)}
+for(const row of inputs)input(row.source)
+const after=dependenciesCurrent(owner.config);assert.deepEqual(after,baseline)
+guard()
+const record={schemaVersion:1,kind:'full-recipe-setup-probe-publication-custody',sourceHead:plan.sourceHead,
+ plan:config.plan,publisher:selfPin,verifier:config.verifier,archive:root,archiveIdentity:directories.get(root),
+ directoryIdentities:[...directories.values()],inputs,copied,manifest,sums,
+ payloadFiles:inputs.length,archiveLeaves:expectedLeaves.length,payloadBytes:bytes,
+ knownDependenciesBefore:baseline,knownDependenciesAfter:after,
+ expectedNewGitPaths:[...permittedUntracked].sort(),allInputAndCopyHashesAndFullIdentitiesMatched:true,
+ metadataOnly:true,producerReplayed:false,fixtureInspected:false,probeSucceeded:false,fullGoalComplete:false}
+const checks=saveMetadata(outerPath,Buffer.from(JSON.stringify(record)+'\n'),262144)
+guard();repositoryCurrent(owner.config)
+console.log(JSON.stringify({archive:root,payloadFiles:inputs.length,archiveLeaves:expectedLeaves.length,payloadBytes:bytes,
+ manifest,sums,checks,knownDependenciesBeforeAfterMatched:true,metadataOnly:true,producerReplayed:false,probeSucceeded:false,fullGoalComplete:false}))

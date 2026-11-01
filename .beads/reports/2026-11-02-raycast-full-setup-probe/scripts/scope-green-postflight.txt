@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+function saveNew(name, content) {
+ assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\n'))
+ const bytes=Buffer.from(content),path=join(work,name)
+ assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]
+ let identity
+ try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}
+ try{closeSync(fd)}catch(error){errors.push(error)}
+ if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})
+ const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)
+ assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)
+ return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}
+}
+
+const config={"sourceHead":"e70fc8741164f568fdafa8623f3b9046bbbcf77c","prefix":"saved-menu-full-variant-scope-green-01","freeze":{"chunk_id":"b63d28","wall_time_seconds":0.204808875,"exit_code":0,"original_token_count":107,"output":"{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-variant-scope-green-01.noindex\",\"files\":3,\"leaves\":6,\"frozen\":{\"bytes\":4174,\"sha256\":\"234def7677b0be7f46618b9a1f19926d884e0566d9d44207de41acb6f93a4074\"},\"localChecksumEntries\":4,\"externalChecksumEntries\":3,\"researchArtifact\":true,\"testsInvoked\":false,\"setupInvoked\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"},"external":{"chunk_id":"468cd5","wall_time_seconds":0.131717375,"exit_code":0,"original_token_count":110,"output":"freeze-saved-menu-full-variant-scope-green-01.mjs: OK\nfrozen.json: OK\nsaved-menu-full-variant-scope.mjs: OK\nsaved-menu-full-variant-scope.test.mjs: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n"},"execution":{"chunk_id":"31308b","wall_time_seconds":0.000006291,"exit_code":0,"original_token_count":55,"output":"✔ full variant accepts only its exact pinned cache fixture and private source directory (4.811583ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 38.802583\n"},"expected":{"tests":1,"pass":1,"fail":0,"exit":0},"originals":[{"name":"saved-menu-full-variant-scope.mjs","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-variant-scope.mjs","bytes":1831,"sha256":"53d454d77a0d5fa37244bfdc70bfefe71a80b95599d251a3523928d9eb91bc98","identity":{"dev":"16777234","ino":"521634449","uid":"501","mode":"33152","size":"1831","mtimeNs":"1793567109554403564","ctimeNs":"1793567109554403564"},"previousSha256":"32f63ef9286e476230d43d104d6727964334d3a908356014da0b3de4bd943222","syntaxPassed":true,"testsExecuted":false},{"name":"saved-menu-full-variant-scope.test.mjs","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-variant-scope.test.mjs","bytes":2543,"sha256":"49eadd25a573fc75c2eb7e847179b0af828602ee7171f39fe40b08b6de32b693","identity":{"dev":"16777234","ino":"521634450","uid":"501","mode":"33152","size":"2543","mtimeNs":"1793567063371510675","ctimeNs":"1793567063371510675"}},{"name":"freeze-saved-menu-full-variant-scope-green-01.mjs","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-full-variant-scope-green-01.mjs","bytes":10675,"sha256":"6486ad754ef90acce5c379ad670ae1522185a16c3daa7bfa31e4342cc6d4c129","identity":{"dev":"16777234","ino":"521634518","uid":"501","mode":"33152","size":"10675","mtimeNs":"1793567114017623957","ctimeNs":"1793567114017623957"}}]}
+function pinned(p,bound=65536,retain=true){const f=checkedFile(p.path,bound,retain);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}
+assert.equal(config.freeze.exit_code,0);assert.equal(config.external.exit_code,0);assert.equal(config.execution.exit_code,config.expected.exit)
+for(const r of [config.freeze,config.external,config.execution])assert.equal(Object.hasOwn(r,'session_id'),false)
+const receipt=JSON.parse(config.freeze.output),root=receipt.root,mf=checkedFile(join(root,'frozen.json'),65536);assert.equal(mf.bytes,receipt.frozen.bytes);assert.equal(mf.sha256,receipt.frozen.sha256)
+const meta=JSON.parse(mf.content),names=meta.files.map(p=>p.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS').sort()
+assert.equal(names.length,6);assert.deepEqual(readdirSync(root).sort(),names);assert.deepEqual(directoryPin(root,true),meta.proofRoot)
+const proofs=names.map(name=>{const f=checkedFile(join(root,name),65536);return{name,bytes:f.bytes,sha256:f.sha256,identity:f.identity}})
+for(const p of meta.files){const f=proofs.find(r=>r.name===p.name);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.copyIdentity);const o=config.originals.find(r=>r.path===p.originalPath);assert.ok(o);assert.equal(o.sha256,p.sha256);assert.deepEqual(o.identity,p.originalIdentity);pinned(o)}
+const local=meta.files.map(p=>({name:p.name,sha256:p.sha256})).concat({name:'frozen.json',sha256:mf.sha256}).sort((a,b)=>a.name<b.name?-1:1),external=[meta.runtime,meta.ledger,...meta.externalInputs].sort((a,b)=>a.path<b.path?-1:1)
+assert.equal(checkedFile(join(root,'SHA256SUMS'),65536).content.toString(),local.map(p=>p.sha256+'  '+p.name).join('\n')+'\n')
+assert.equal(checkedFile(join(root,'EXTERNAL-SHA256SUMS'),65536).content.toString(),external.map(p=>p.sha256+'  '+p.path).join('\n')+'\n')
+assert.equal(config.external.output,local.map(p=>p.name+': OK').concat(external.map(p=>p.path+': OK')).join('\n')+'\n')
+for(const [key,value]of Object.entries(config.expected))if(key!=='exit')assert.match(config.execution.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))
+for(const key of ['cancelled','skipped','todo'])assert.match(config.execution.output,new RegExp('^ℹ '+key+' 0$','mu'))
+assert.equal(/Warning:|unhandledRejection|asynchronous activity/iu.test(config.execution.output),false)
+if(config.expected.exit===1)assert.match(config.execution.output,/assert\.ok\(fromWork\.length/u)
+pinned(meta.runtime,134217728,false);pinned(meta.ledger,1048576,false);for(const p of meta.externalInputs)pinned(p)
+assert.equal(execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8',timeout:10000}).trim(),config.sourceHead)
+assert.equal(execFileSync('/usr/bin/git',['status','--porcelain=v1','-z','--untracked-files=all'],{cwd:repo,encoding:'utf8',timeout:10000}),'')
+const originals=saveNew(config.prefix+'-originals.json',JSON.stringify({freeze:config.freeze,external:config.external,execution:config.execution})+'\n')
+const inventory=saveNew(config.prefix+'-inventory.json',JSON.stringify({schemaVersion:1,sourceHead:config.sourceHead,root,proofRoot:meta.proofRoot,proofs,currentOriginals:config.originals,runtime:meta.runtime,ledger:meta.ledger,externalInputs:meta.externalInputs,firstAssertionOnly:config.expected.exit===1,pureOnly:true,setupInvoked:false,fixtureCreated:false,fullBuilderImported:false,hostResourcesRead:false,fullGoalComplete:false})+'\n')
+console.log(JSON.stringify({proofLeaves:6,currentOriginals:3,originals,inventory,firstAssertionOnly:config.expected.exit===1,tests:config.expected.tests,pass:config.expected.pass,fail:config.expected.fail,pureOnly:true,setupInvoked:false,fixtureCreated:false,fullGoalComplete:false}))

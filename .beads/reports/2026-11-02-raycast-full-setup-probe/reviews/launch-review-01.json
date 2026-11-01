@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "bounded full-setup probe launch review",
+  "referencesApplied": [
+    {
+      "name": "code-simplification",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md"
+    },
+    {
+      "name": "security-and-hardening",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md"
+    },
+    {
+      "name": "performance-optimization",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    }
+  ],
+  "reviewedPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-launch-02.mjs",
+      "bytes": 18027,
+      "sha256": "c352f2c5b56ed1a412ae83147ae6b088cd2f5bcfa947234e079986588df612eb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-full-setup-probe-01.mjs",
+      "bytes": 27809,
+      "sha256": "cde652c62f187e548a13a227a79e9a1e77cf25cae17fe2581669ae25e03c1525"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-parent-03.mjs",
+      "bytes": 45255,
+      "sha256": "a93142d122a34aeb39a4f66ae583cf9a2f044392194237898aad089d93df9394"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-child-05.mjs",
+      "bytes": 24126,
+      "sha256": "3c8a9828158a26def344e5807b984c59ffc2a050a5bb8bf73378fda1254f5468"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-01.noindex/owner.json",
+      "bytes": 39681,
+      "sha256": "32ef69748f6550d534388bdf1c78ef7943dfa7f30d7d0f34b57d1e2129d914fb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-work-closure-03.json",
+      "bytes": 34690,
+      "sha256": "531430e71e55953c972406b8143cc31f704a35434d5ca5838f654d542465570b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15508,
+      "sha256": "c3f65f2a5319e9e80548cc1fe53a9bfdc7225f78177112b26e84ba6def8e8264"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-variant-01.mjs",
+      "bytes": 15522,
+      "sha256": "667607197bcb1bf5821b12d8f08f6f00e2732fa16b453afbfefba2a8295928ac"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-variant-scope.mjs",
+      "bytes": 1831,
+      "sha256": "53d454d77a0d5fa37244bfdc70bfefe71a80b95599d251a3523928d9eb91bc98"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json",
+      "bytes": 880735,
+      "sha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257"
+    }
+  ],
+  "profile": {
+    "sourceHead": "e70fc8741164f568fdafa8623f3b9046bbbcf77c",
+    "frozenRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-01.noindex",
+    "frozenRootIdentity": {
+      "dev": 16777234,
+      "ino": 521634778,
+      "uid": 501,
+      "mode": 16832
+    },
+    "frozenSourceDirectoryIdentity": {
+      "dev": 16777234,
+      "ino": 521634779,
+      "uid": 501,
+      "mode": 16832
+    },
+    "copiedSources": 26,
+    "localChecksumEntries": 27,
+    "externalChecksumEntries": 40,
+    "externalChecksumVerification": "67 entries verified before this review; Root must recheck the exact manifest and current pins immediately before launch",
+    "sourceDependencies": {
+      "publicSourceFiles": 131,
+      "packageFiles": 46,
+      "aliases": 14,
+      "packageRoots": 12,
+      "retainedEntryAndLiteralResolutionRecords": 51,
+      "runtimeClosureClaimed": false,
+      "packageOriginAuthenticationClaimed": false
+    },
+    "limits": {
+      "setupMilliseconds": 2700000,
+      "overallMilliseconds": 3600000,
+      "maximumAttempts": 1,
+      "minimumAvailableBytes": 4294967296,
+      "minimumFreeBytes": 536870912,
+      "minimumTotalBytes": 8589934592,
+      "minimumNonzeroConstrainedBytes": 4294967296,
+      "maximumRssBytes": 2147483648,
+      "minimumDiskBytes": 12884901888
+    },
+    "freezeInvokedProbe": false
+  },
+  "assessment": {
+    "launchApproved": true,
+    "launchBoundary": "At most one fresh setup-and-creator-disposal attempt using this exact frozen root and launcher02 after Root rechecks the clean source head, exact frozen/source/runtime/ledger identities, all checksum manifests, and the sanitized invocation. This approval does not authorize another attempt or any later comparison work.",
+    "invocationRequirements": [
+      "Use the pinned Node 24.20.0 executable at the exact path above; provide only --input-type=module so process.execArgv matches, and feed the pinned launcher02 source on stdin so process.argv.length is one.",
+      "Use an env -i style environment with HOME preserved and PATH=/usr/bin:/bin, LANG=C, LC_ALL=C, NODE_DISABLE_COMPILE_CACHE=1, and TOCKTEAM_FULL_SETUP_LAUNCHER_SHA256 set to the complete launcher02 SHA. Do not pass NODE_OPTIONS, NODE_PATH, preloads, or extra Node arguments.",
+      "Recheck all 67 frozen checksum entries and the launcher/current source and environment pins before starting. Stop if any value differs or the existing attempt/terminal receipts are present."
+    ],
+    "allowedEffects": [
+      "One child imports the pinned full comparison harness, public TypeScript modules, and full fixture recipe after the child's native-addon refusal is active.",
+      "The creator may build and then remove its own new private fixture under the pinned repo .cache parent, using the exact reviewed receipt/witness cleanup path.",
+      "The setup path performs actual host memory/disk/RSS admission reads and actual setup deadline-clock reads; the recipe also reads its fixture seed clock, which is not separately instrumented. These are setup observations, not benchmark measurements.",
+      "The full fixture recipe exercises its pinned 64 keyed installations, 65 seeded private-state folders, and 8,125 subtitle records."
+    ],
+    "excludedEffects": [
+      "No parity or comparison cases, no runCase, no digestJobs, no measurement calls, no native addon load, no GUI/app/account access, and no installed-user-state mutation.",
+      "No parent cleanup of the creator-owned fixture; no cleanup/adoption if ownership, quiescence, receipt, or actor close is uncertain.",
+      "No performance result, general runtime-closure or package-origin-authentication claim, full-goal completion, or approval for subsequent work."
+    ],
+    "preflightAndCleanupReview": [
+      "The freezer runs metadata capture only. It pins source head e70fc874..., 26 source copies, Node/runtime/ledger, exact public/package dependency registries, module-format boundaries, source inputs, protected review inputs, the cache parent, and the self-hash; it checks inputs before and after copying and creates the frozen root exclusively with private directories/files.",
+      "The launcher requires the pinned Node build and exact process arguments, verifies the custody helper before import and after bootstrap, checks the frozen owner/source-root and exact copied-source set, revalidates dependency inputs before and after the actor, and writes attempt/parent/terminal receipts with exclusive creation, bounded sizes, fsync, and checked readback.",
+      "The launcher sets actorInvoked immediately before the parent call, distinguishes actorReturned and actual child/result fields, never retries, and has no authority to remove a fixture. Parent/child receipts and callback/close/log/TMP checks remain independent of the launcher’s source/dependency checks."
+    ],
+    "historicalFindingResolvedBeforeThisApproval": {
+      "finding": "Launcher01 represented missing actor/child observations as false for quiescent, actorSuccess, childClosed, setupSucceeded, fixtureRemoved, and forcedStop.",
+      "resolution": "Launcher02 changes exactly those six nullish defaults from false to null; the success predicate still requires observed positive actor, close, quiescence, TMP removal, and log closure. This preserves unknown versus observed-negative state.",
+      "classification": "One pre-launch private-reporting issue, fixed before any launcher invocation; not a product or producer failure. Launcher01 remains unexecuted.",
+      "currentFindingCount": 0
+    },
+    "currentProductFindingCount": 0,
+    "fullFixtureLaunchApproved": false,
+    "fullGoalComplete": false
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "reviewDate": "2026-11-02",
+  "scope": "Read-only source review of the selected full-setup probe parent/child pair and its directly relevant protocol, deadline, resource, failure-summary, and pinned recipe interfaces. No module import, test, child, setup, PID query, or resource sampling was performed.",
+  "referencesApplied": [
+    { "name": "code-simplification", "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md" },
+    { "name": "security-and-hardening", "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md" },
+    { "name": "performance-optimization", "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md" }
+  ],
+  "reviewedPins": [
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-parent-02.mjs", "bytes": 43931, "sha256": "bcc99aca2b2001925c742720736716e0b78cd03a8c2cc69a97f6f265146dedc3" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-child-04.mjs", "bytes": 21660, "sha256": "15516735e44244ad4ff1166130f16e8935951b51f366c8dcb8affd1b5cf0bef4" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-parent-port.mjs", "bytes": 5752, "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress.mjs", "bytes": 15105, "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-progress.mjs", "bytes": 2285, "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-resources.mjs", "bytes": 4479, "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs", "bytes": 1444, "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-deadlines.mjs", "bytes": 3392, "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress.mjs", "bytes": 6513, "sha256": "1ffb9d2a5feffdd8957cbd41a1b95239f0b41b1f3d2d73e61cd8ea5831d47ff7" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-failure.mjs", "bytes": 2013, "sha256": "491fd9f27e73c3afee367ab1d60196a1897381892af0cb144b1276a8ac8dc1f2" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness.mjs", "bytes": 9265, "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness.mjs", "bytes": 5400, "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs", "bytes": 15435, "sha256": "855da5c6cd3b55c37763c34df9541910aae405312c5e74fa1421e64bc5ce694e" },
+    { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs", "bytes": 14453, "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde" }
+  ],
+  "findings": [
+    {
+      "id": "P2-01",
+      "title": "The recipe's seed-progress stdout lines are rejected as invalid worker frames",
+      "classification": "Current private source/protocol integration defect; no product defect established",
+      "locations": [
+        { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs", "line": 184 },
+        { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-parent-02.mjs", "lines": "289-343, 345-363" },
+        { "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-child-04.mjs", "lines": "80-85, 248-291" }
+      ],
+      "evidence": "The pinned full recipe writes JSON lines with event=seed-progress at each 8-installation interval through the 64-installation loop. The child has no scoped console/stdout bridge around setup, so these lines share stdout with its own protocol frames. The parent treats every newline as a frame and parseFrame accepts only its listed protocol events; an unrecognized seed-progress event throws, collectStdout marks parsing failed and requests child stop.",
+      "impact": "The selected pair cannot complete the pinned full setup recipe: it will stop when the first seed-progress line is emitted. This is a static integration finding only; no child or recipe was run.",
+      "requiredBeforeAnyLaunch": "Before a separately reviewed launch, route only the pinned recipe progress records through a bounded, identity-bound protocol frame (or another explicitly reviewed exact-source bridge), restore any temporary console descriptor before disposal on success and failure, and make the parent validate the exact allowed sequence. Continue rejecting arbitrary stdout text and oversized frames."
+    }
+  ],
+  "currentFindingCount": 1,
+  "currentProductFindingCount": 0,
+  "historicalFindingCount": 0,
+  "sourceAssessment": {
+    "parentChildReviewAccepted": false,
+    "launchApproved": false,
+    "launchProfileWritten": false,
+    "reasonLaunchIsNotApproved": "The deterministic seed-progress protocol mismatch is unresolved, and the separate creator/launcher/freeze/admission profile is not written. The parent pins the private directory and requires a separately reviewed caller, but it does not hash the child file or its import closure itself before spawn. That source-integrity check remains a required caller gate, not an inferred property of ownerSha256 echoed in protocol packets."
+  },
+  "reviewNotes": {
+    "lifecycleAndCleanup": "Source inspection found bounded setup/overall deadlines, exact captured-child identity checks before targeted signals, no process-group signaling, actual close plus ACK/control retirement and delivery-drain gates before parent TMP removal, exact-owned listener removal, and refusal to remove unknown temporary contents. Child fixture cleanup remains creator-owned and precedes progress/client drain; uncertain cleanup state is retained.",
+    "portsAndBounds": "The parent-port path uses the reviewed synchronous receipt-writer and callback-style boolean native-send contract. Parent and child keep callback retirement distinct from work/promise settlement. Stdout/stderr, frames, resource rows/chunks, progress sequences, query count, cleanup diagnostics and open descriptors have explicit caps.",
+    "simplification": "The reporter reuses the existing progress client/server, coalescer, resource policy, deadline and bounded failure-summary modules rather than duplicating their validation. No separate performance measurement is claimed.",
+    "scopeLimitations": [
+      "No test, module, child, caller, freezer, setup, OS process query, resource read, native addon, workload, timing measurement or fixture operation was executed.",
+      "Full fixture, public TypeScript setup, native-addon refusal behavior, host resource readings and cleanup behavior remain unverified at runtime.",
+      "Only the proposed setup/disposal probe is under review; no full comparison, benchmark, application, GUI, account, host-resource or full-goal approval is implied."
+    ]
+  }
+}

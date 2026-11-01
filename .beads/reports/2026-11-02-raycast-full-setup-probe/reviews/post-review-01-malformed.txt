@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "post-attempt result review",
+  "referencesApplied": [
+    {
+      "name": "code-simplification",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md"
+    },
+    {
+      "name": "security-and-hardening",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md"
+    },
+    {
+      "name": "performance-optimization",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    }
+  ],
+  "reviewedPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-01.noindex/terminal.json",
+      "bytes": 3642,
+      "sha256": "487938d73b6c74ef6c69ad99ed6446b2715a0cf733e3b8c21684d375b21f66c7"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-01.noindex/parent-result.json",
+      "bytes": 13534,
+      "sha256": "cac2ff9f0475a0777c455c542aab1160cbff864cf34216872ba2138f3c1fe259"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-01.noindex/child-stdout.ndjson",
+      "bytes": 39090,
+      "sha256": "a5abbe26a419a4de029b6e1f5a5fec7fb5735b0e6478de99d2bc41bfe61d2a3a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-01.noindex/child-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-01.noindex/owner.json",
+      "bytes": 39681,
+      "sha256": "32ef69748f6550d534388bdf1c78ef7943dfa7f30d7d0f34b57d1e2129d914fb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-launch-02.mjs",
+      "bytes": 18027,
+      "sha256": "c352f2c5b56ed1a412ae83147ae6b088cd2f5bcfa947234e079986588df612eb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-full-setup-probe-01.mjs",
+      "bytes": 27809,
+      "sha256": "cde652c62f187e548a13a227a79e9a1e77cf25cae17fe2581669ae25e03c1525"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-parent-03.mjs",
+      "bytes": 45255,
+      "sha256": "a93142d122a34aeb39a4f66ae583cf9a2f044392194237898aad089d93df9394"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-child-05.mjs",
+      "bytes": 24126,
+      "sha256": "3c8a9828158a26def344e5807b984c59ffc2a050a5bb8bf73378fda1254f5468"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex/saved-menu-full-fixture.mjs",
+      "bytes": 14453,
+      "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-probe-analysis-01.json",
+      "bytes": 10894,
+      "sha256": "c4b2c24aacfd2ac5da30f0fdaff4817637c8e46f674d0ba61ef15c3c8bdb2e43"
+    }
+  ],
+  "attempt": {
+    "count": 1,
+    "toolReturns": [
+      { "id": "51770e", "role": "initial", "exitCode": null },
+      { "id": "cade38", "role": "poll", "exitCode": null },
+      { "id": "1e4587", "role": "poll", "exitCode": null },
+      { "id": "73ba48", "role": "terminal", "exitCode": 9 }
+    ],
+    "retry": false,
+    "sourceHead": "e70fc8741164f568fdafa8623f3b9046bbbcf77c",
+    "ownerSha256": "32ef69748f6550d534388bdf1c78ef7943dfa7f30d7d0f34b57d1e2129d914fb",
+    "launcherSha256": "c352f2c5b56ed1a412ae83147ae6b088cd2f5bcfa947234e079986588df612eb"
+  },
+  "result": {
+    "classification": "unsuccessful setup probe due to configured resource admission refusal",
+    "launcher": {
+      "success": false,
+      "actorInvoked": true,
+      "actorReturned": true,
+      "actorSuccess": false,
+      "sourceAndDependencyChecksPassedBeforeAndAfter": true,
+      "automaticRetry": false,
+      "comparisonInvoked": false,
+      "digestJobsInvoked": false,
+      "measureInvoked": false,
+      "nativeAddonLoaded": false,
+      "performanceMeasured": false,
+      "fullGoalComplete": false
+    },
+    "child": {
+      "success": false,
+      "setupSucceeded": false,
+      "ready": false,
+      "fixtureCreated": true,
+      "fullBuilderImportAttempted": true,
+      "fullBuilderImported": true,
+      "setupElapsedMilliseconds": 68874.116625,
+      "setupDeadlineMilliseconds": 2700000,
+      "seedProgressFrames": [8, 16, 24, 32],
+      "recipeCompleted64KeyedInstallations": false,
+      "recipeSeeded8125SubtitleRecords": false,
+      "variantEmitterReached": false,
+      "comparisonInstantiatedOrRun": false,
+      "digestCalls": 0,
+      "measureCalls": 0,
+      "nativeAddonAttempts": 0,
+      "childExitCode": 9,
+      "childExitSignal": null,
+      "forcedSignal": false
+    },
+    "resourceAdmission": {
+      "records": 84,
+      "passed": 83,
+      "failed": 1,
+      "stageCounts": {
+        "before-owner": 1,
+        "before-fixture": 1,
+        "setup-current": 82
+      },
+      "firstAndOnlyFailure": {
+        "stage": "setup-current",
+        "availableMemoryBytes": 25270894592,
+        "freeMemoryBytes": 465174528,
+        "freeMemoryMiB": 443.625,
+        "requiredMinimumFreeMemoryBytes": 536870912,
+        "requiredMinimumFreeMemoryMiB": 512,
+        "totalMemoryBytes": 68719476736,
+        "rssBytes": 427507712,
+        "diskFreeBytes": 491114483712,
+        "constrainedMemoryBytes": 0,
+        "constrainedMemoryState": "unknown-zero",
+        "issue": "Free memory below 512 MiB"
+      },
+      "deadlinePassed": true,
+      "deadlineElapsedMilliseconds": 68874.116625,
+      "deadlineMaximumMilliseconds": 2700000,
+      "resourceEvidenceSha256": "e4ad3738f2d82322e36f71c1e8134bc7de9afe56d4e9bef0000e8c8a4a5ae437",
+      "resourceEvidenceBytes": 30391
+    },
+    "childProtocol": {
+      "stdoutFrames": 10,
+      "stdoutBytes": 39090,
+      "stdoutSha256": "a5abbe26a419a4de029b6e1f5a5fec7fb5735b0e6478de99d2bc41bfe61d2a3a",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "releaseCallbackRetired": true,
+      releaseCallbackCount: 1,
+      "acknowledgementsSent": 8,
+      "acknowledgementCallbacks": 8,
+      "deliveries": 8,
+      "deliveryObserversSettled": true,
+      "parentDrainStatus": "rejected",
+      "parentDrainRejection": "Setup worker reported an interrupted attempt",
+      "clientDrainSettled": true,
+      "clientDrainSucceeded": true,
+      "controlPending": 0,
+      "progressPending": 0,
+      "actualChildClose": true,
+      "actorQuiescent": true,
+      "forcedSignal": false,
+      "listenersRemoved": true,
+      "temporaryDirectoryRemoved": true,
+      "logDescriptorsClosed": true,
+      "cleanupFailures": 0
+    },
+    "creatorCleanup": {
+      "creatorReportedRemoved": true,
+      "knownPartialTreeReceipt": {
+        "sha256": "83f524e3cb62db171096114ca948dde21df4a3c04155f4732db56a6093008d4a",
+        "files": 15335,
+        "directories": 163,
+        "bytes": 2012805321,
+        "symlinks": 0
+      },
+      "reportedRemovedBytes": 2012805321,
+      "cleanupFailureReports": [],
+      "witnessFailed": false,
+      "witnessRestored": true,
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0,
+      "openMenus": 0,
+      "creatorOwnedCleanupOnly": true,
+      "independentFixtureStatOrAdoptionPerformedByThisReview": false
+    },
+    "checkpointReceipts": {
+      "count": 8,
+      "sequences": [0, 1, 2, 3, 4, 5, 6, 7],
+      "totalBytes": 4937,
+      "allFilesMatchedRecordedBytesAndSha256": true,
+      "rows": [
+        { "file": "snapshot-progress-000.json", "bytes": 475, "sha256": "5296576835b4782527ccea12cfd70a1ddf3164767230a87d012e8ec03e513368" },
+        { "file": "snapshot-progress-001.json", "bytes": 619, "sha256": "21d7cde1bb176a7ec7f800fa8c55be6f9b23a0f4784a58333ef7f65c69147fb4b" },
+        { "file": "snapshot-progress-002.json", "bytes": 644, "sha256": "e4d35d9b01ccf24d8b4cb60b952a864851c97adb6bae175719d4168b5c8d154f" },
+        { "file": "snapshot-progress-003.json", "bytes": 645, "sha256": "d0bc8bee352dee8e35cc7d78b539061e284e06eac8a29079e03e28b1193d78bf" },
+        { "file": "snapshot-progress-004.json", "bytes": 645, "sha256": "cf4338c4f98ea5b76c828570df73f2c087511be72f385184613875432ff21bc0" },
+        { "file": "snapshot-progress-005.json", "bytes": 617, "sha256": "445ab8efd624231ec7f6edb3291133adef3a9ac37ae09b2e269dcff5d22c6d5c" },
+        { "file": "snapshot-progress-006.json", "bytes": 645, "sha256": "71819123a65d3037e682d9e94b37fc86d3c3e328163dc957227f2b4175cdc155" },
+        { "file": "snapshot-progress-007.json", "bytes": 647, "sha256": "491f3cdd2a1e2fba7a5b33ac2b9dcb2c33997ac867fb4bb3728ab460c550f995" }
+      ]
+    }
+  },
+  "interpretationCorrection": {
+    "currentFinding": "The one observed resource refusal occurred at setup-current due to free memory below the configured minimum.",
+    "correction": "Only seed progress values 8, 16, 24, and 32 were emitted. The pinned recipe logs every eight keyed installations and returns only after all 64 installs and saved-state seeding complete. Since setupSucceeded is false and the recipe call did not return, do not claim 64 installs, 8,125 subtitle records, or variant emission completed.",
+    "classification": "Correction to an earlier informal compressed summary, not a source, fixture, or product defect. No exact count of operations completed after the last 32 progress frame is inferred."
+  },
+  "reviewAssessment": {
+    "currentFindingCount": 0,
+    "currentProductFindingCount": 0,
+    "probeResultAcceptedAsHonestUnsuccessfulAttempt": true,
+    "creatorCleanupAcceptedFromRecordedReceiptAndProtocolEvidence": true,
+    "successfulSetupOrFullRecipeClaimAccepted": false,
+    "comparisonOrPerformanceClaimAccepted": false,
+    "newAttemptApproved": false,
+    "fullGoalComplete": false
+  },
+  "scopeLimits": [
+    "This review read the preserved terminal, parent, child-output, stderr, and eight checkpoint files only. It did not re-run any workload, query a retired process, or inspect or stat the removed fixture path or private temporary directory.",
+    "Creator removal is accepted from the original complete witness receipt, matching removed-byte count, healthy/restored/empty witness state, zero cleanup failures, actual child close, callback retirement, listener/log/TMP evidence. This review did not independently perform fixture absence verification or adopt any filesystem inventory.",
+    "The attempt exercised actual public setup imports and partial recipe work, but did not complete the recipe, reach the generated-variant stage, run parity/comparison/cases, invoke digest or measurement ports, load a native addon, or measure performance. The broader task remains incomplete."
+  ]
+}
