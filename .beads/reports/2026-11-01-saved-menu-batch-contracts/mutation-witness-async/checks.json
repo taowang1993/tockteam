@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "f6aa84125b44dc5c453e5004e12d29632ef949fc",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "scope": "Finite setup mutation observer and exact saved evidence; full comparison worker remains open",
+  "artifacts": [
+    {
+      "path": "report.md",
+      "bytes": 9325,
+      "sha256": "5ab629fccbd0bd09dbd8d10bb70c9fc77af93acf40287e741d7fa5f4a7160fda"
+    },
+    {
+      "path": "review.md",
+      "bytes": 7475,
+      "sha256": "f7578e9f8734315d8510d2555604b5cf7a2c1e475b1042cac8fa92a3f82daf8d"
+    },
+    {
+      "path": "publication-review.md",
+      "bytes": 7971,
+      "sha256": "70af1371f70dc2b7b0cf2afb5d1dea44c92858f2fce5e08e7804750ae92b2970"
+    },
+    {
+      "path": "origin-verification.json",
+      "bytes": 18620,
+      "sha256": "66d10d1d35b0d1c4bf99400d9e3bfc7e0528b689336f4f3188dd1a6a6f246fa1"
+    },
+    {
+      "path": "proof-index.json",
+      "bytes": 36073,
+      "sha256": "f3d606085d1b21503a24115dc45336f9f6e400bcd6e0df8b640497b88cb4ca19"
+    },
+    {
+      "path": "proof.json.gz",
+      "bytes": 621263,
+      "sha256": "41417ad4191e2a20e9101201978739538787e6abc328aa4aa7b6f5cf75c637d7"
+    },
+    {
+      "path": "verify-evidence.mjs",
+      "bytes": 16834,
+      "sha256": "2d5857668539d0c25b0d2d16feca15881de516463e41aea80bcfccd915fd063f"
+    },
+    {
+      "path": "tools/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "tools/archive-evidence.mjs",
+      "bytes": 14434,
+      "sha256": "1d05913c5e3a8e494bb23a184a13d8d97077bfa2fde13cbaf1fc97994dc0b72e"
+    }
+  ],
+  "packedFiles": 168,
+  "rawPackedBytes": 2908650,
+  "rawPackedSha256": "41fe21b1caa43e35787db2e149a0a1bd0d1a53d9ad9788a5ec34da1a4b9e84b5",
+  "actualPackerReturn": {
+    "chunk_id": "7cd645",
+    "wall_time_seconds": 0.000006375,
+    "exit_code": 0,
+    "original_token_count": 121,
+    "output": "{\"outputGzip\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-async-proof-01.json.gz\",\"outputReceipt\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-async-proof-index-01.json\",\"fileCount\":168,\"rawBytes\":2908650,\"gzipBytes\":621263,\"gzipSha256\":\"41417ad4191e2a20e9101201978739538787e6abc328aa4aa7b6f5cf75c637d7\",\"scope\":\"Saved evidence only; no product code, native addon, or application execution\"}\n"
+  },
+  "actualPostPackOriginReturn": {
+    "chunk_id": "d35c2d",
+    "wall_time_seconds": 0.133391291,
+    "exit_code": 0,
+    "original_token_count": 2823,
+    "output": "{\"roots\":9,\"files\":133,\"sourceBytes\":1550929,\"originalApiReturnsJoined\":34,\"sourcePinsSha256\":\"fd017b30d2b594026f5647a4098e10a73e39ba7ba644b12bc68a0f6422993e46\",\"fixtureRootsAbsent\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-rejection-cycle-01-red.noindex/tockteam-user-raycast-roster-a2a4b309-887f-4a2c-9fd6-bfab4eba40d8.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-cycle-01-red.noindex/tockteam-user-raycast-roster-1b23d9cd-20a5-45f2-91d9-0614627e07b7.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-cycle-02-green.noindex/tockteam-user-raycast-roster-15a92c02-0937-426a-882c-9e6b24eca7b3.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-cycle-02-green.noindex/tockteam-user-raycast-roster-a851fc11-6927-4805-919d-633003205861.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-faults-01.noindex/tockteam-user-raycast-roster-43694ab2-df40-4564-a4c6-577ad3e1ba2f.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-faults-01.noindex/tockteam-user-raycast-roster-701975d0-481b-4a69-9239-22f4b024a9e7.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-public-setup-01.noindex/tockteam-user-raycast-roster-b9c9fcda-ff82-4d3a-a3ca-161ab8f63267.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-8121bdb6-f99e-4d2f-a525-fdd4aec83578.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-174ca439-1f0c-43ca-80c8-c590536bbbba.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-19adb4d2-e9c7-423e-a88f-e56d71f9fa28.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-1cd5d4f5-2a3a-4b3d-b5d5-96902f100f67.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-c94ca6dc-b454-47eb-92d6-aa5bac8da805.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-52aa3d3e-320b-4acb-8d53-0bd0581d7b30.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-35fc2bcd-7c32-40de-a149-eaa2db1c780b.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-615e36a9-a6ce-4c76-8a24-7219a2c6cb3b.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-a3ee454f-69f5-42ad-bbaa-190ff1e6161a.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-cecbdbf3-78e9-4074-bf84-5ffc381bc166.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-cad094e9-3fd9-4e49-a69a-bed9d1976ba2.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-0adfb892-af6e-431e-a0cc-dc8cad2f3ce1.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-0bc286db-b613-431f-a2c9-24b6b06a9fed.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-8d56dc6b-ca6c-47ee-85e5-0e83c8c35178.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-5f310532-2e9f-403f-b02c-15bf2f9ff00e.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-01.noindex/tockteam-user-raycast-roster-84f3909f-6bcd-4da2-a9e8-99b5388071e9.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-f4d5b673-71df-49e4-ae26-127d021cd0db.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-0a300449-b58c-4b25-b957-ff004cc0d1a4.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-bf854041-0b59-4277-bcd1-c8216462cacd.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-c8576936-e229-41dc-9573-5e1f4f6ed024.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-fd3813ed-08d6-41fd-808e-9eb5961ba247.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-eabdc355-3048-49c4-a41d-96026de83003.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-8182eaf1-256b-40c5-9b0c-6f9f3c4c4421.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-2e48ca30-7341-469b-90f7-96967befc537.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-a2eefb87-a026-4d25-94ed-4a1b660d267a.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-80e1769f-761b-46e9-a843-db1b5e316c20.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-05a7dc16-4238-4a2a-96e3-582d1a24a38d.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-eb29fa74-2dbf-4fed-9f72-65bf3ae7681b.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-95154b1c-0c1f-4b25-bb41-38739d836217.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-78e6a1e8-f69c-4341-b668-8ada33ad1996.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-b7ad9a77-1769-4e36-a955-96ea7dd89638.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-02.noindex/tockteam-user-raycast-roster-21c5baa0-d7b4-4295-95ad-90a2d26d9173.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-3a1ba457-64e7-4aba-9b17-0e2eec308bef.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-149c02d0-08fa-4b90-855b-2ecb1bf2e8f0.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-d4accf09-aecc-4627-9d40-aa68979fbba8.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-d01018f9-8830-4da6-ab7f-b45f81f7e480.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-7ad001c7-0b14-4494-ba03-f2307e8d402c.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-75b511ee-e74a-4055-b7d9-7f30b5d6820a.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-7b9d24eb-ea20-417f-b5d8-b2b6d7449ae7.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-f6082979-1051-4166-b44d-1d0b6fb65a45.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-e173ea95-5798-49e2-82d7-c8eca67542ec.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-08153272-cd5a-4e7b-a762-cb7c535084d0.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-9d9ded6b-fab2-449e-b62d-80c4e7257500.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-ff293613-cb32-4223-be1d-4194d58e9604.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-4018e60a-f076-4a20-9e96-2bfeb97d5525.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-f5d7df52-efdf-4f8c-b54e-cf2387a0c53a.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-e878714e-664a-4306-a0df-cd33ba074ae1.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-3a7ff5b1-cdce-40d3-add4-f0d67a3045f3.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-async-regression-03.noindex/tockteam-user-raycast-roster-884a85e5-9aca-47d0-9ca0-a403d5c7eb28.noindex\"],\"cleanupBytes\":39017,\"historicalTests\":56,\"historicalPass\":53,\"historicalFail\":3,\"finalTests\":17,\"finalPass\":17,\"publicSourceInputs\":60,\"publicSourceBytes\":518220,\"fullGoalComplete\":false}\n"
+  },
+  "finalFocusedRun": {
+    "chunk": "b0cd37",
+    "exitCode": 0,
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "originalApiReturnsJoined": 34,
+  "inventoriedFiles": 133,
+  "inventoriedBytes": 1550929,
+  "historicalFixtureRootsAbsent": 56,
+  "cleanupBytes": 39017,
+  "historicalWitnessFindings": 8,
+  "currentWitnessFindings": 0,
+  "productFindings": 0,
+  "sourceStageWitnessImplemented": true,
+  "descriptorStageWitnessImplemented": true,
+  "rotationStageWitnessImplemented": true,
+  "directoryReuseImplemented": true,
+  "asyncFilesystemWitnessImplemented": true,
+  "fileHandleWitnessImplemented": true,
+  "finiteSetupObserverVerified": true,
+  "publicSetupExercised": true,
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "nativeHashAddonLoaded": false,
+  "actualHostResourcesRead": false,
+  "benchmarkClockRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "launchAuthorized": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}
