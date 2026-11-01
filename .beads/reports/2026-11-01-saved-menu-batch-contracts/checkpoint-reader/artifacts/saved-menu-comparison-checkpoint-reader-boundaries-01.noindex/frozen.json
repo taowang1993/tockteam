@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-checkpoint-collector-read-boundaries",
+  "scope": "Import-safe actual checkpoint reader: real writer record above64KiB, exact512KiB byte limit, oversize and unsafe-mode refusal. Small pre-sealed owned test files only; no collector main/old runs/process queries/resource sampling/fullbuilder/native/performance.",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex",
+    "dev": 16777234,
+    "ino": 521552729,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521500791",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16446",
+        "mtimeNs": "1793504290776267953",
+        "ctimeNs": "1793504290776267953"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-checkpoint-reader.test.mjs",
+      "bytes": 5293,
+      "sha256": "6c758bf6615956872b4111b8b2210203a088796dd20a7170a530018885c6a599",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521551281",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5293",
+        "mtimeNs": "1793504214219568760",
+        "ctimeNs": "1793504214219568760"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498903",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6852",
+        "mtimeNs": "1793488282682182691",
+        "ctimeNs": "1793488282682182691"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521254055",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4479",
+        "mtimeNs": "1793480991486296246",
+        "ctimeNs": "1793480991486296246"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521251540",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4018",
+        "mtimeNs": "1793479647132311968",
+        "ctimeNs": "1793479647132311968"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521250886",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2285",
+        "mtimeNs": "1793479252763155047",
+        "ctimeNs": "1793479252763155047"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-checkpoint-reader-boundaries.test.mjs",
+      "bytes": 5655,
+      "sha256": "3bb81e6cd51772a4b69631b40ae471f3b610873a361fb3546c2723d6640f82ef",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521552560",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5655",
+        "mtimeNs": "1793504424564919959",
+        "ctimeNs": "1793504424564919959"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader-boundaries.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite import-safe checkpoint reader limit alignment; creator-owned fixture observer and full-goal acceptance remain open.",
+  "sourceHead": "abb0769529bc6ff3b50af308e08e98185cf1a1d4",
+  "archive": {
+    "relative": ".beads/reports/2026-11-01-saved-menu-batch-contracts/checkpoint-reader",
+    "artifacts": 46,
+    "files": 48,
+    "artifactBytes": 329588,
+    "checksSha256": "0eb062d26709e5ec767a512938cc01c133e266348ecfd204d2be30333ca44f14",
+    "sumsSha256": "d57ce32c818bfd6860036d22df08261a3e721937a0785ff40c5c207378fa43b3"
+  },
+  "portableVerifier": {
+    "relative": ".beads/reports/2026-11-01-saved-menu-batch-contracts/checkpoint-reader.verify.mjs",
+    "sha256": "bf9d018b1409ed674ad923e3825e7b40eaf335c7b90848e2daf64c08b9b983ac",
+    "bytes": 13340,
+    "readOnly": true,
+    "executesSavedTests": false
+  },
+  "finalGate": {
+    "chunk": "5c402c",
+    "exitCode": 0,
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "review": {
+    "referencesApplied": [
+      "Code Simplification",
+      "Security and Hardening",
+      "Performance Optimization"
+    ],
+    "independentNoteSha256": "5991279a219942ad5baa869a1a2a1c0571475797ac87b42e73bf82d47b79d53f",
+    "currentFindings": 0,
+    "productFindings": 0,
+    "historicalPrivateToolingFindings": 1,
+    "fixed": 1,
+    "rootArchiveAndPortableVerifierReviewed": true
+  },
+  "actualReceipts": [
+    [
+      "origin-and-report-created",
+      {
+        "chunk_id": "f090d2",
+        "wall_time_seconds": 0.000006458,
+        "exit_code": 0,
+        "original_token_count": 81,
+        "output": "{\"path\":\"work/saved-menu-snapshot-checkpoint-reader-origin-verification.json\",\"bytes\":27900,\"sha256\":\"82500f1a097df25f5929e8681dfc035b7dce62a1d7b00670167b5709672e79ea\"}\n{\"path\":\"work/saved-menu-snapshot-checkpoint-reader-report.md\",\"bytes\":4420,\"sha256\":\"071d16a9f26dd782e849490a99086ba6a47ce3993aebe027d520d641aabb3f70\"}\n"
+      }
+    ],
+    [
+      "archiver-created",
+      {
+        "chunk_id": "d711e4",
+        "wall_time_seconds": 0.000005709,
+        "exit_code": 0,
+        "original_token_count": 39,
+        "output": "{\"path\":\"work/archive-saved-menu-snapshot-checkpoint-reader.mjs\",\"bytes\":11593,\"sha256\":\"1a36061026a9fad42815430c8dce18acf0deb163b4142944684ba21b1ea5f95d\"}\n"
+      }
+    ],
+    [
+      "archiver-syntax",
+      {
+        "chunk_id": "db2928",
+        "wall_time_seconds": 0.000004917,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    ],
+    [
+      "archive-external-preflight",
+      {
+        "chunk_id": "2b724b",
+        "wall_time_seconds": 0.000005625,
+        "exit_code": 0,
+        "original_token_count": 103,
+        "output": "work/archive-saved-menu-snapshot-checkpoint-reader.mjs: OK\nwork/saved-menu-snapshot-checkpoint-reader-inventory-01.json: OK\nwork/saved-menu-snapshot-checkpoint-reader-report.md: OK\nwork/saved-menu-snapshot-checkpoint-reader-origin-verification.json: OK\nwork/saved-menu-snapshot-checkpoint-reader-review.md: OK\nwork/saved-menu-fixture-progress-plane-review.md: OK\nwork/saved-menu-snapshot-custody-prepare.mjs: OK\n"
+      }
+    ],
+    [
+      "archive-execution",
+      {
+        "chunk_id": "61cada",
+        "wall_time_seconds": 0.181901625,
+        "exit_code": 0,
+        "original_token_count": 90,
+        "output": "{\"destination\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-saved-menu-batch-contracts/checkpoint-reader\",\"artifacts\":46,\"files\":48,\"artifactBytes\":329588,\"checksSha256\":\"0eb062d26709e5ec767a512938cc01c133e266348ecfd204d2be30333ca44f14\",\"sumsSha256\":\"d57ce32c818bfd6860036d22df08261a3e721937a0785ff40c5c207378fa43b3\",\"fullGoalComplete\":false}\n"
+      }
+    ],
+    [
+      "archive-checksum",
+      {
+        "chunk_id": "f740f5",
+        "wall_time_seconds": 0.000005792,
+        "exit_code": 0,
+        "original_token_count": 1115,
+        "output": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader-boundaries.test.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-assessment.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-collect.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-port-promises.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-progress-writer.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-progress.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-resources.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-assessment.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-collect.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-progress-writer.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-resources.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-assessment.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-collect.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs: OK\nartifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs: OK\nartifacts/saved-menu-snapshot-checkpoint-reader-draft-01.test.mjs: OK\nartifacts/saved-menu-snapshot-custody-collect-before-checkpoint-reader.mjs: OK\nchecks.json: OK\ninventory.json: OK\norigin-verification.json: OK\nreport.md: OK\nreviews/checkpoint-reader-review.md: OK\nreviews/progress-plane-review.md: OK\ntools/archive-checkpoint-reader.mjs: OK\ntools/evidence-io-helper.mjs: OK\n"
+      }
+    ],
+    [
+      "portable-verifier-created",
+      {
+        "chunk_id": "a86333",
+        "wall_time_seconds": 0.000008333,
+        "exit_code": 0,
+        "original_token_count": 51,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-snapshot-checkpoint-reader.mjs\",\"bytes\":13340,\"sha256\":\"bf9d018b1409ed674ad923e3825e7b40eaf335c7b90848e2daf64c08b9b983ac\"}\n"
+      }
+    ],
+    [
+      "portable-verifier-syntax",
+      {
+        "chunk_id": "de6b01",
+        "wall_time_seconds": 0.000006417,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    ],
+    [
+      "portable-verifier-execution",
+      {
+        "chunk_id": "8f23d9",
+        "wall_time_seconds": 0.000006458,
+        "exit_code": 0,
+        "original_token_count": 83,
+        "output": "{\"verifiedArtifacts\":46,\"verifiedFiles\":48,\"inputFiles\":39,\"inputBytes\":212670,\"checkpointMaximumBytes\":524288,\"writerProducedBytes\":82467,\"collectorMainInvoked\":false,\"originalApiReturnsJoined\":9,\"fixtureRootsAbsent\":6,\"finalBoundaryTests\":5,\"actualNativeAddonLoaded\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+      }
+    ]
+  ],
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "completeMutationWitnessImplemented": false,
+  "collectorMainInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

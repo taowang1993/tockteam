@@ -1,0 +1,7 @@
+{
+  "chunk_id": "51ef89",
+  "wall_time_seconds": 0.000005667,
+  "exit_code": 0,
+  "original_token_count": 152,
+  "output": "✔ collector reads a valid written checkpoint larger than 64 KiB (7.356958ms)\nℹ {\"event\":\"checkpoint-reader-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/tockteam-user-raycast-roster-87ad2513-5d50-4dc8-ad6c-fb49edd99c3a.noindex\"}\nℹ {\"event\":\"checkpoint-reader-fixture-sealed\",\"bytes\":82522,\"checkpointBytes\":82467}\nℹ {\"event\":\"checkpoint-reader-fixture-cleanup\",\"removed\":true,\"bytes\":82522}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 44.563875\n"
+}

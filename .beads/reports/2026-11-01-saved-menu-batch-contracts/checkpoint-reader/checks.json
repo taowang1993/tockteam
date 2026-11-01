@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite import-safe checkpoint reader alignment with writer size limit",
+  "sourceHead": "abb0769529bc6ff3b50af308e08e98185cf1a1d4",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "inventory": {
+    "sha256": "5e3ea33fd61584088032774bde42b70c5bc02eeecabf8411b07036f4e7697e2b",
+    "bytes": 47828,
+    "sourceTotals": {
+      "rootCount": 3,
+      "rootFileCount": 37,
+      "extraFileCount": 2,
+      "fileCount": 39,
+      "sourceBytes": 212670,
+      "historicalTests": 7,
+      "historicalPass": 6,
+      "historicalFail": 1,
+      "latestTests": 5,
+      "latestPass": 5,
+      "latestFail": 0,
+      "skips": 0,
+      "cancels": 0,
+      "todo": 0,
+      "fixturesRemoved": 6,
+      "fixtureRootsRemoved": 6,
+      "fixtureBytesRemoved": 1296172
+    },
+    "pinsSha256": "3382a0c7e7cb8657f255b94039e550646790644e31a212a7a548395e5a211742"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1994,
+      "sha256": "c53d178e82e64a1be430d415927101e3047a72392f4504d8d321fe4308b20370",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 1666,
+      "sha256": "0c569d6770b750980f7324ff3e065fb1944e124bb61013b0ece03ec936231d1f",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 746,
+      "sha256": "0288fb987be107ee7564e638507df029b49cdc3fdb558e52db42fb0f8cc48075",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/frozen.json",
+      "bytes": 5167,
+      "sha256": "8ba7c28591b234a3e77c3809f861dcc4a5b1856e0c5eadd2d82e390990338c10",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs",
+      "bytes": 5293,
+      "sha256": "6c758bf6615956872b4111b8b2210203a088796dd20a7170a530018885c6a599",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-assessment.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 14858,
+      "sha256": "d9d352360518530e85feba03eeb0831442de3bfd9db829c302bab612e9b6cf95",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-collect.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/exec-result.json",
+      "bytes": 771,
+      "sha256": "22df694f1200d576e92f0d5653d23cd37038ae642bea753c6eb8893187293129",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 1684,
+      "sha256": "be4b876a371cfcdff5f1e7ef933b21c2daea37eab250c5829b679db965ca1258",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 752,
+      "sha256": "a476d4f2b9f1c49d86db054a053ed7f45a7ff723869f1c32ea8d2e65f35fd001",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/frozen.json",
+      "bytes": 5173,
+      "sha256": "f25db32fca34d0918627dab4be2b58c1f97bbbdae6b528f982d21d0a24543cc4",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs",
+      "bytes": 5293,
+      "sha256": "6c758bf6615956872b4111b8b2210203a088796dd20a7170a530018885c6a599",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-assessment.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-collect.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-progress-writer.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "source": "saved-menu-comparison-checkpoint-reader-cycle-01-green.noindex/saved-menu-snapshot-resources.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/exec-result.json",
+      "bytes": 2389,
+      "sha256": "1d85cf8a5b8f68d597a45418a598bc56375dc2a6fa4579dccae08b44eec5cd7f",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/external-preflight-exec-result.json",
+      "bytes": 1852,
+      "sha256": "cbb5969cb9ee8a1c686dad287de4bf238e538744f37139233925e6ff88c92aa6",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/freeze-exec-result.json",
+      "bytes": 749,
+      "sha256": "25492791f51a11b723c7209710d9c64273fde209e91103f5a76036e3be5a4e86",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/frozen.json",
+      "bytes": 5798,
+      "sha256": "f9af4340790228e8f3f118932d33cfb2f3cb927e68ebe8d55c539fd1aff5cee2",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader-boundaries.test.mjs",
+      "bytes": 5655,
+      "sha256": "3bb81e6cd51772a4b69631b40ae471f3b610873a361fb3546c2723d6640f82ef",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader-boundaries.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs",
+      "bytes": 5293,
+      "sha256": "6c758bf6615956872b4111b8b2210203a088796dd20a7170a530018885c6a599",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-checkpoint-reader.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-assessment.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-collect.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-custody-prepare.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-progress-writer.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-progress.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "source": "saved-menu-comparison-checkpoint-reader-boundaries-01.noindex/saved-menu-snapshot-resources.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-snapshot-custody-collect-before-checkpoint-reader.mjs",
+      "bytes": 14685,
+      "sha256": "6faafe2cc3854727b23eb90ee31c6357b02e87282deb3238b1cbb0c726c13201",
+      "source": "saved-menu-snapshot-custody-collect-before-checkpoint-reader.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-snapshot-checkpoint-reader-draft-01.test.mjs",
+      "bytes": 5298,
+      "sha256": "18423cb467eaac78976d25b4339631556f970c271c926507d40e62b7f2aaf82a",
+      "source": "saved-menu-snapshot-checkpoint-reader-draft-01.test.mjs"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 47828,
+      "sha256": "5e3ea33fd61584088032774bde42b70c5bc02eeecabf8411b07036f4e7697e2b",
+      "source": "saved-menu-snapshot-checkpoint-reader-inventory-01.json"
+    },
+    {
+      "path": "report.md",
+      "bytes": 4420,
+      "sha256": "071d16a9f26dd782e849490a99086ba6a47ce3993aebe027d520d641aabb3f70",
+      "source": "saved-menu-snapshot-checkpoint-reader-report.md"
+    },
+    {
+      "path": "reviews/checkpoint-reader-review.md",
+      "bytes": 3725,
+      "sha256": "5991279a219942ad5baa869a1a2a1c0571475797ac87b42e73bf82d47b79d53f",
+      "source": "saved-menu-snapshot-checkpoint-reader-review.md"
+    },
+    {
+      "path": "reviews/progress-plane-review.md",
+      "bytes": 8976,
+      "sha256": "74e56b0c0943b984cad9efa2f569ab322f9956c14399c1f898da6c8382d4365e",
+      "source": "saved-menu-fixture-progress-plane-review.md"
+    },
+    {
+      "path": "origin-verification.json",
+      "bytes": 27900,
+      "sha256": "82500f1a097df25f5929e8681dfc035b7dce62a1d7b00670167b5709672e79ea",
+      "source": "saved-menu-snapshot-checkpoint-reader-origin-verification.json"
+    },
+    {
+      "path": "tools/archive-checkpoint-reader.mjs",
+      "bytes": 11593,
+      "sha256": "1a36061026a9fad42815430c8dce18acf0deb163b4142944684ba21b1ea5f95d",
+      "source": "archive-saved-menu-snapshot-checkpoint-reader.mjs"
+    },
+    {
+      "path": "tools/evidence-io-helper.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-snapshot-custody-prepare.mjs"
+    }
+  ],
+  "finalFocusedRun": {
+    "chunk": "5c402c",
+    "exitCode": 0,
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "checkpointReaderCoverage": {
+    "maximumBytes": 524288,
+    "writerProducedBytes": 82467,
+    "generalRetainedLimit": 65536,
+    "collectorMainInvoked": false
+  },
+  "origin": {
+    "originalApiReturnsJoined": 9,
+    "sourceFiles": 39,
+    "sourceBytes": 212670,
+    "fixtureRootsAbsent": 6,
+    "verifierChunk": "bb39e5"
+  },
+  "historicalFindings": {
+    "privateToolingConfirmed": 1,
+    "fixed": 1,
+    "current": 0,
+    "product": 0
+  },
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "completeMutationWitnessImplemented": false,
+  "collectorMainInvoked": false,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}
