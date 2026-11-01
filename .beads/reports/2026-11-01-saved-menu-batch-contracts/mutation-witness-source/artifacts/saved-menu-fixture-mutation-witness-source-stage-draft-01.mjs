@@ -1,0 +1,348 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { createHash } from 'node:crypto'
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { types } from 'node:util'
+import { installFixtureFsHooks } from './saved-menu-fixture-fs-hooks.mjs'
+import { createSnapshotPromiseObserver } from './saved-menu-snapshot-port-promises.mjs'
+import { captureRosterFixture, removeRosterFixture } from '/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs'
+
+const native = Object.freeze(Object.fromEntries([
+  'mkdirSync', 'chmodSync', 'openSync', 'fchmodSync', 'writeFileSync', 'fsyncSync', 'closeSync',
+  'renameSync', 'unlinkSync', 'rmdirSync', 'rmSync', 'lstatSync', 'fstatSync', 'realpathSync', 'readdirSync', 'readSync',
+].map(name => [name, fs[name]])))
+const fields = ['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs']
+const identity = stat => Object.fromEntries(fields.map(key => [key, String(stat[key])]))
+const stableFields = ['dev', 'ino', 'uid', 'mode']
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const maxEntries = 100000, maxFile = 16 * 1024 ** 2, maxEvents = 1000000, maxDescriptors = 128
+const sameStable = (actual, expected) => stableFields.every(key => actual[key] === expected[key])
+const emptyHash = hash(Buffer.alloc(0))
+const noEntry = path => {
+  try { native.lstatSync(path); return false } catch (error) { if (error?.code === 'ENOENT') return true; throw error }
+}
+function dataRecord(value, allowed) {
+  assert.ok(value && typeof value === 'object' && !types.isProxy(value), 'Require ordinary options')
+  assert.ok([Object.prototype, null].includes(Object.getPrototypeOf(value)), 'Require plain options')
+  const out = Object.create(null)
+  for (const key of Reflect.ownKeys(value)) {
+    assert.ok(allowed.includes(key), 'Unsupported option')
+    const descriptor = Object.getOwnPropertyDescriptor(value, key)
+    assert.ok(descriptor && Object.hasOwn(descriptor, 'value'), 'Require data options')
+    out[key] = descriptor.value
+  }
+  return out
+}
+
+/** Source-lifecycle stage only. Other setup mutations fail closed until their actual contracts are proved. */
+export function installFixtureMutationWitness({ root, rootIdentity, ensureCurrent }) {
+  assert.ok(typeof root === 'string' && isAbsolute(root) && resolve(root) === root)
+  assert.match(root, /\/tockteam-user-raycast-roster-[A-Za-z0-9-]+\.noindex$/u)
+  assert.ok(typeof ensureCurrent === 'function' && !types.isProxy(ensureCurrent) &&
+    Object.getPrototypeOf(ensureCurrent) === Function.prototype && !types.isAsyncFunction(ensureCurrent) &&
+    !types.isGeneratorFunction(ensureCurrent), 'Require a synchronous owner guard')
+  const owner = dataRecord(rootIdentity, ['path', 'dev', 'ino', 'uid', 'mode'])
+  assert.equal(owner.path, root)
+  for (const key of ['dev', 'ino', 'uid', 'mode']) assert.ok(Number.isSafeInteger(owner[key]) && owner[key] >= 0)
+  let restored = false, failed = false, guarding = false, hooks
+  let createdFiles = 0, createdDirectories = 0, removedFiles = 0, removedDirectories = 0
+  let liveFiles = 0, liveDirectories = 1, mutationEvents = 0
+  let eventSha256 = hash('fixture-mutation-witness-source-v1')
+  const nodes = new Map(), descriptors = new Map(), receipts = new WeakMap(), writeFrames = []
+  const guardPromise = createSnapshotPromiseObserver()
+  const fail = error => { failed = true; return error }
+  function live() {
+    assert.equal(restored, false, 'Fixture observer is restored')
+    assert.equal(failed, false, 'Fixture is unsealed after an observer failure')
+  }
+  function guard() {
+    live()
+    assert.equal(guarding, false, 'Owner guard must not initiate a nested mutation')
+    guarding = true
+    try {
+      const value = ensureCurrent()
+      if (value !== undefined) {
+        guardPromise.observe(value)
+        throw new TypeError('Owner guard must return undefined synchronously')
+      }
+    } catch (error) { throw fail(error) } finally { guarding = false }
+  }
+  function inspect(path) {
+    const stat = native.lstatSync(path, { bigint: true })
+    assert.ok(!stat.isSymbolicLink() && (stat.isFile() || stat.isDirectory()), 'Refuse an unexpected fixture type')
+    assert.equal(stat.uid, BigInt(process.getuid()), 'Fixture owner changed')
+    assert.equal(native.realpathSync(path), path, 'Fixture path is not canonical')
+    const mode = Number(stat.mode) & 0o777
+    assert.ok(stat.isDirectory() ? mode === 0o700 : mode === 0o600 || mode === 0o700, 'Unexpected fixture mode')
+    assert.ok(stat.isDirectory() || stat.size <= BigInt(maxFile), 'Fixture file exceeds its bound')
+    return { kind: stat.isDirectory() ? 'directory' : 'file', identity: identity(stat) }
+  }
+  const initial = inspect(root)
+  assert.equal(initial.kind, 'directory')
+  for (const key of stableFields) assert.equal(initial.identity[key], String(owner[key]), 'Root creator identity changed')
+  assert.deepEqual(native.readdirSync(root), [], 'Require the caller-created empty root')
+  nodes.set(root, { path: root, ...initial, children: new Set() })
+  function pathWithin(path) {
+    assert.ok(typeof path === 'string' && isAbsolute(path) && resolve(path) === path, 'Require a canonical absolute path')
+    assert.ok(path === root || path.startsWith(root + '/'), 'Mutation is outside the fixture')
+    assert.ok(relative(root, path).split('/').length <= 24, 'Fixture depth exceeds its bound')
+    return path
+  }
+  function checkNode(node) {
+    assert.ok(node, 'Path has no witnessed creator')
+    const actual = inspect(node.path)
+    assert.equal(actual.kind, node.kind)
+    assert.deepEqual(actual.identity, node.identity, 'Witnessed entry changed outside an acknowledged operation')
+    if (node.kind === 'directory') assert.deepEqual(native.readdirSync(node.path).sort(), [...node.children].sort(), 'Directory contains an unwitnessed entry')
+    return node
+  }
+  function ancestors(path) {
+    checkNode(nodes.get(root))
+    let parent = dirname(path)
+    while (parent !== root) { checkNode(nodes.get(parent)); parent = dirname(parent) }
+    return checkNode(nodes.get(dirname(path)))
+  }
+  function acknowledgeParent(path) {
+    const parent = nodes.get(dirname(path))
+    assert.ok(parent?.kind === 'directory')
+    const actual = inspect(parent.path)
+    assert.equal(actual.kind, 'directory')
+    assert.ok(sameStable(actual.identity, parent.identity), 'Parent creator identity changed')
+    assert.deepEqual(native.readdirSync(parent.path).sort(), [...parent.children].sort(), 'Unexpected child during mutation')
+    parent.identity = actual.identity
+  }
+  function event(operation, path, extra = {}) {
+    assert.ok(mutationEvents < maxEvents, 'Mutation event bound exceeded')
+    mutationEvents++
+    eventSha256 = hash(JSON.stringify([eventSha256, mutationEvents, operation, relative(root, path), extra]))
+  }
+  function add(path, entry) {
+    assert.ok(!nodes.has(path) && nodes.size < maxEntries)
+    const parent = nodes.get(dirname(path))
+    assert.ok(parent?.kind === 'directory')
+    const node = { path, ...entry, ...(entry.kind === 'directory' ? { children: new Set() } : {}) }
+    nodes.set(path, node); parent.children.add(relative(parent.path, path))
+    if (node.kind === 'file') { liveFiles++; createdFiles++ } else { liveDirectories++; createdDirectories++ }
+    acknowledgeParent(path)
+    event('create-' + node.kind, path, node.kind === 'file' ? { bytes: node.bytes, sha256: node.sha256 } : {})
+    return node
+  }
+  function cookie(fd, selected) {
+    const stat = native.fstatSync(fd, { bigint: true })
+    assert.ok(['dev', 'ino'].every(key => identity(stat)[key] === selected[key]), 'Descriptor identity changed; refuse to close a different resource')
+  }
+  function closeKnown(fd, receiver, args) {
+    const record = descriptors.get(fd)
+    assert.ok(record, 'Descriptor has no witnessed open')
+    cookie(fd, record.identity)
+    const result = Reflect.apply(native.closeSync, receiver, args)
+    descriptors.delete(fd)
+    return result
+  }
+  function contents(path, expectedBytes, expectedHash) {
+    const selected = inspect(path)
+    assert.equal(selected.kind, 'file')
+    assert.ok(descriptors.size < maxDescriptors, 'Open descriptor bound exceeded')
+    const fd = native.openSync(path, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK)
+    descriptors.set(fd, { path, identity: selected.identity, internal: true })
+    const errors = []; let result
+    try {
+      assert.deepEqual(identity(native.fstatSync(fd, { bigint: true })), selected.identity)
+      const digest = createHash('sha256'), buffer = Buffer.alloc(65536)
+      let total = 0
+      while (true) {
+        const count = native.readSync(fd, buffer, 0, Math.min(buffer.length, maxFile + 1 - total), null)
+        if (!count) break
+        total += count; assert.ok(total <= maxFile)
+        digest.update(buffer.subarray(0, count))
+      }
+      const sha256 = digest.digest('hex')
+      assert.equal(total, Number(selected.identity.size))
+      assert.equal(total, expectedBytes); assert.equal(sha256, expectedHash, 'Created content differs from the witnessed write')
+      assert.deepEqual(identity(native.fstatSync(fd, { bigint: true })), selected.identity)
+      assert.deepEqual(inspect(path), selected)
+      result = { ...selected, bytes: total, sha256 }
+    } catch (error) { errors.push(error) }
+    try { closeKnown(fd, fs, [fd]) } catch (error) { errors.push(error) }
+    if (errors.length === 1) throw errors[0]
+    if (errors.length > 1) throw new AggregateError(errors, 'Fixture inspection and close failed', { cause: errors[0] })
+    return result
+  }
+  function mutation(body) {
+    try { guard(); hooks.verify(); return body() } catch (error) { throw fail(error) }
+  }
+  function mkdir(path, options) {
+    return mutation(() => {
+      pathWithin(path); assert.notEqual(path, root); ancestors(path)
+      const selected = dataRecord(options, ['mode'])
+      assert.equal(selected.mode, 0o700)
+      assert.ok(noEntry(path), 'Require an absent directory target')
+      assert.ok(nodes.size < maxEntries)
+      const result = Reflect.apply(native.mkdirSync, this, [path, options])
+      const entry = inspect(path); assert.equal(entry.kind, 'directory')
+      assert.deepEqual(native.readdirSync(path), [])
+      add(path, entry)
+      return result
+    })
+  }
+  function writeFile(path, data, options) {
+    return mutation(() => {
+      pathWithin(path); assert.notEqual(path, root); ancestors(path)
+      const selected = dataRecord(options, ['flag', 'mode', 'encoding'])
+      assert.equal(selected.flag, 'wx'); assert.ok(selected.mode === 0o600 || selected.mode === 0o700)
+      assert.ok(selected.encoding === undefined || selected.encoding === 'utf8')
+      assert.ok(!types.isProxy(data) && (typeof data === 'string' || Buffer.isBuffer(data)), 'Require a string or Buffer')
+      const bytes = typeof data === 'string' ? Buffer.byteLength(data) : data.byteLength
+      assert.ok(bytes <= maxFile); assert.ok(noEntry(path) && !nodes.has(path)); assert.ok(nodes.size < maxEntries)
+      const expectedHash = hash(data), frame = { path, mode: selected.mode, opened: false }
+      writeFrames.push(frame)
+      let result
+      try { result = Reflect.apply(native.writeFileSync, this, [path, data, options]) } finally {
+        assert.strictEqual(writeFrames.pop(), frame)
+      }
+      const entry = contents(path, bytes, expectedHash)
+      if (frame.opened) {
+        const node = nodes.get(path)
+        assert.ok(node?.kind === 'file' && sameStable(entry.identity, node.identity))
+        Object.assign(node, entry)
+        event('write-file', path, { bytes, sha256: expectedHash })
+      } else add(path, entry)
+      return result
+    })
+  }
+  function open(path, flags, mode) {
+    const frame = writeFrames.at(-1)
+    if (flags === 'wx') {
+      return mutation(() => {
+        pathWithin(path); assert.ok(frame?.path === path && !frame.opened, 'Only the active path write may create a descriptor')
+        assert.equal(mode, frame.mode); ancestors(path); assert.ok(noEntry(path) && !nodes.has(path))
+        assert.ok(descriptors.size + 1 < maxDescriptors && nodes.size < maxEntries)
+        const fd = Reflect.apply(native.openSync, this, [path, flags, mode])
+        const record = { path, identity: null, writable: true }; descriptors.set(fd, record)
+        const stat = identity(native.fstatSync(fd, { bigint: true })); record.identity = stat
+        const entry = contents(path, 0, emptyHash)
+        assert.ok(sameStable(entry.identity, stat)); add(path, entry); frame.opened = true
+        return fd
+      })
+    }
+    try {
+      live()
+      assert.ok(typeof path === 'string' && isAbsolute(path) && resolve(path) === path)
+      const readFlags = fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK | (fs.constants.O_DIRECTORY ?? 0)
+      assert.ok(flags === 'r' || (Number.isSafeInteger(flags) && flags >= 0 && (flags & ~readFlags) === 0), 'Unsupported open flags')
+      if (path === root || path.startsWith(root + '/')) {
+        const node = nodes.get(path)
+        if (node) checkNode(node)
+        else assert.ok(noEntry(path), 'Refuse to open an existing unwitnessed fixture entry')
+      }
+      assert.ok(descriptors.size < maxDescriptors)
+      const fd = Reflect.apply(native.openSync, this, [path, flags, mode])
+      // Register the native descriptor before validation so a later failure cannot hide it.
+      const record = { path, identity: null, writable: false }; descriptors.set(fd, record)
+      record.identity = identity(native.fstatSync(fd, { bigint: true }))
+      return fd
+    } catch (error) {
+      // Missing read-only state is a normal product result and creates no ownership.
+      if (error?.code === 'ENOENT') throw error
+      throw fail(error)
+    }
+  }
+  function close(fd) {
+    try { return closeKnown(fd, this, [fd]) } catch (error) { throw fail(error) }
+  }
+  function unlink(path) {
+    return mutation(() => {
+      pathWithin(path); assert.notEqual(path, root); ancestors(path)
+      const node = checkNode(nodes.get(path)); assert.equal(node.kind, 'file')
+      contents(path, node.bytes, node.sha256)
+      const result = Reflect.apply(native.unlinkSync, this, [path])
+      assert.ok(noEntry(path)); nodes.delete(path); nodes.get(dirname(path)).children.delete(relative(dirname(path), path))
+      liveFiles--; removedFiles++; acknowledgeParent(path); event('remove-file', path)
+      return result
+    })
+  }
+  function rmdir(path) {
+    return mutation(() => {
+      pathWithin(path); assert.notEqual(path, root, 'Root removal belongs to the outer post-restoration receipt owner')
+      ancestors(path); const node = checkNode(nodes.get(path)); assert.equal(node.kind, 'directory'); assert.equal(node.children.size, 0)
+      const result = Reflect.apply(native.rmdirSync, this, [path])
+      assert.ok(noEntry(path)); nodes.delete(path); nodes.get(dirname(path)).children.delete(relative(dirname(path), path))
+      liveDirectories--; removedDirectories++; acknowledgeParent(path); event('remove-directory', path)
+      return result
+    })
+  }
+  function selectedNodes(path) {
+    pathWithin(path)
+    return [...nodes.values()].filter(node => node.path === path || node.path.startsWith(path + '/'))
+  }
+  function compareReceipt(path, receipt) {
+    assert.equal(receipt.root, path); assert.equal(receipt.canonical, path)
+    assert.equal(receipt.owner.path, root); assert.equal(receipt.owner.canonical, root)
+    for (const key of stableFields) assert.equal(String(receipt.owner[key]), String(owner[key]))
+    const selected = selectedNodes(path)
+    assert.equal(receipt.entries.length, selected.length)
+    const selectedByPath = new Map(selected.map(node => [relative(path, node.path), node]))
+    let files = 0, directories = 0, bytes = 0
+    for (const row of receipt.entries) {
+      const node = selectedByPath.get(row.path); assert.ok(node); selectedByPath.delete(row.path)
+      checkNode(node); assert.equal(row.kind, node.kind)
+      for (const key of stableFields) assert.equal(String(row[key]), node.identity[key])
+      assert.equal(row.ctimeNs, node.identity.ctimeNs)
+      if (node.kind === 'file') { assert.equal(row.bytes, node.bytes); assert.equal(row.sha256, node.sha256); files++; bytes += node.bytes } else directories++
+    }
+    assert.equal(selectedByPath.size, 0)
+    assert.deepEqual(receipt.totals, { files, directories, bytes, symlinks: 0 })
+    assert.equal(receipt.sha256, hash(JSON.stringify(receipt.entries)))
+  }
+  function capture(path) {
+    return mutation(() => {
+      assert.equal(descriptors.size, 0, 'Close descriptors before capturing a removal receipt')
+      for (const node of selectedNodes(path)) checkNode(node)
+      const receipt = captureRosterFixture(path)
+      compareReceipt(path, receipt)
+      receipts.set(receipt, { path, epoch: mutationEvents, sha256: receipt.sha256 })
+      return receipt
+    })
+  }
+  function remove(path, receipt) {
+    return mutation(() => {
+      const issued = receipts.get(receipt)
+      assert.ok(issued && issued.path === path && issued.sha256 === receipt.sha256, 'Require an observer-checked original receipt')
+      compareReceipt(path, receipt)
+      return removeRosterFixture(path, receipt)
+    })
+  }
+  function unsupported(name) { return function () { return mutation(() => { throw new Error('Unproved source-stage mutation: ' + name) }) } }
+  guard()
+  hooks = installFixtureFsHooks({
+    syncOverrides: { mkdirSync: mkdir, writeFileSync: writeFile, openSync: open, closeSync: close,
+      unlinkSync: unlink, rmdirSync: rmdir, chmodSync: unsupported('chmodSync'), fchmodSync: unsupported('fchmodSync'),
+      fsyncSync: unsupported('fsyncSync'), renameSync: unsupported('renameSync'), rmSync: unsupported('rmSync') },
+    promiseOverrides: Object.fromEntries(['mkdir', 'open', 'rename', 'chmod', 'rm'].map(name => [name, unsupported(name)])),
+  })
+  const snapshot = () => Object.freeze({ installed: !restored, restored, failed, trackedEntries: nodes.size,
+    liveFiles, liveDirectories, createdFiles, createdDirectories, removedFiles, removedDirectories,
+    mutationEvents, eventSha256, openDescriptors: descriptors.size, openFileHandles: 0, pendingOperations: 0 })
+  function restore() {
+    if (restored) return true
+    assert.equal(descriptors.size, 0, 'Cannot restore while descriptors remain open')
+    hooks.restore(); restored = true
+    return true
+  }
+  return Object.freeze({
+    fixtureIO: Object.freeze({ mkdirSync: mkdir, writeFileSync: writeFile, captureRosterFixture: capture, removeRosterFixture: remove }),
+    snapshot,
+    drain: () => Promise.resolve(),
+    restore,
+    sealAndRestore(receipt) {
+      return mutation(() => {
+        const issued = receipts.get(receipt)
+        assert.ok(issued?.path === root && issued.epoch === mutationEvents && issued.sha256 === receipt.sha256, 'Require the latest complete root receipt')
+        assert.equal(descriptors.size, 0)
+        compareReceipt(root, receipt)
+        restore()
+        return Object.freeze({ fixtureSnapshot: receipt, witness: snapshot() })
+      })
+    },
+  })
+}

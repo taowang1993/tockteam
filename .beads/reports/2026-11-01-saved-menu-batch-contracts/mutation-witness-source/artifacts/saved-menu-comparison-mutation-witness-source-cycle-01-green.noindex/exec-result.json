@@ -1,0 +1,7 @@
+{
+  "chunk_id": "325a3f",
+  "wall_time_seconds": 0.00000575,
+  "exit_code": 0,
+  "original_token_count": 244,
+  "output": "✔ fixture mutation witness records a small source replacement lifecycle (9.339208ms)\nℹ {\"event\":\"mutation-witness-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-source-cycle-01-green.noindex/tockteam-user-raycast-roster-35376d60-45f9-4e18-a0d5-4c8ec5e8e965.noindex\"}\nℹ {\"event\":\"mutation-witness-fixture-created\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-source-cycle-01-green.noindex/tockteam-user-raycast-roster-35376d60-45f9-4e18-a0d5-4c8ec5e8e965.noindex\",\"dev\":16777234,\"ino\":521555215,\"uid\":501,\"mode\":16832}}\nℹ {\"event\":\"mutation-witness-source-lifecycle\",\"v1Files\":2,\"removedFiles\":2,\"v2Files\":2,\"currentChecks\":18,\"fixtureBytes\":48}\nℹ {\"event\":\"mutation-witness-fixture-cleanup\",\"removed\":true,\"bytes\":48}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.03675\n"
+}
