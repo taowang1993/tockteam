@@ -1,0 +1,19 @@
+[
+  {
+    "kind": "ipc-positive",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-positive-01.noindex",
+    "mode": "saved",
+    "frozenSha256": "ef64ed70e36ce4334071bf2595ed7b3157661982fd6ba2dfc6a69960a0811b57",
+    "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-positive-01.noindex/saved-menu-comparison-guarded-harness-ipc.test.mjs"
+  },
+  {
+    "kind": "ipc-resource-refusal-assertion-failed",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-01.noindex",
+    "mode": "resource-refused",
+    "frozenSha256": "6956de62327861b2a5da2df62389f45899bab61e76eb7428e8f14b2dfae639a2",
+    "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-01.noindex/saved-menu-comparison-guarded-harness-ipc-resource-refusal.test.mjs",
+    "expectedTestExit": 1,
+    "expectedTestPass": 0,
+    "expectedTestFail": 1
+  }
+]

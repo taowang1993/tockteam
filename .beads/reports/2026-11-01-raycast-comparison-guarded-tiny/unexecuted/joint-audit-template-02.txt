@@ -1,0 +1,161 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+
+const config=CONFIG_LITERAL
+const git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})
+const repositoryGuard=()=>{assert.equal(git(['rev-parse','HEAD']).trim(),'2d219e0b4c430e090e691ac3217188139ec31df3');assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')}
+repositoryGuard()
+function pinned(row,retain=true,bound=65536){
+ const file=checkedFile(row.path,bound,retain);assert.equal(file.bytes,row.bytes);assert.equal(file.sha256,row.sha256);assert.deepEqual(file.identity,row.identity);return file
+}
+const pureAuditFile=pinned(config.pureAudit),pureAuditTool=JSON.parse(pureAuditFile.content)
+assert.equal(pureAuditTool.exit_code,0);assert.equal(Object.hasOwn(pureAuditTool,'session_id'),false)
+const pureAudit=JSON.parse(pureAuditTool.output)
+assert.equal(pureAudit.proofLeaves,94);assert.equal(pureAudit.originalApiReturns,24);assert.equal(pureAudit.finalTests,17);assert.equal(pureAudit.finalPass,17)
+for(const row of pureAudit.proofRootPins){
+ assert.deepEqual(directoryPin(row.path,true),row.identity)
+ assert.deepEqual(readdirSync(row.path).sort(),pureAudit.proofFilePins.filter(file=>dirname(file.path)===row.path).map(file=>basename(file.path)).sort())
+}
+for(const row of pureAudit.proofFilePins)pinned(row)
+for(const row of config.pureCurrent)pinned(row)
+const ipcProofRootPins=[],ipcProofFilePins=[],runResults=[],originalApiByteJoins=[]
+let currentOriginals=null,referenceFrozen=null
+function add(path){const file=checkedFile(path,65536);const row={path,bytes:file.bytes,sha256:file.sha256,identity:file.identity};ipcProofFilePins.push(row);return file}
+for(const runConfigPin of config.runs){
+ const runConfigFile=pinned(runConfigPin),run=JSON.parse(runConfigFile.content)
+ assert.ok(['saved','resource-refused'].includes(run.mode))
+ const positive=run.mode==='saved',frozenFile=add(join(run.root,'frozen.json')),frozen=JSON.parse(frozenFile.content)
+ assert.equal(frozenFile.sha256,run.frozenSha256);assert.equal(frozen.sources.length,44);assert.equal(frozen.selectedMode,run.mode)
+ assert.equal(frozen.sourceHead,'2d219e0b4c430e090e691ac3217188139ec31df3')
+ assert.deepEqual(directoryPin(run.root,true),frozen.proofRoot)
+ const expectedNames=frozen.sources.map(row=>row.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS',...run.records.map(([name])=>name))
+ assert.equal(expectedNames.length,51);assert.deepEqual(readdirSync(run.root).sort(),expectedNames.sort())
+ ipcProofRootPins.push({kind:run.kind,path:run.root,identity:frozen.proofRoot,leaves:51,frozenSha256:frozenFile.sha256})
+ const originals=[]
+ for(const row of frozen.sources){
+  const copy=add(join(run.root,row.name)),original=checkedFile(row.originalPath,65536)
+  assert.equal(copy.bytes,row.bytes);assert.equal(copy.sha256,row.sha256);assert.deepEqual(copy.identity,row.copyIdentity)
+  assert.equal(original.bytes,row.bytes);assert.equal(original.sha256,row.sha256);assert.deepEqual(original.identity,row.originalIdentity)
+  originals.push({name:row.name,path:row.originalPath,bytes:original.bytes,sha256:original.sha256,identity:original.identity})
+ }
+ originals.sort((a,b)=>a.name<b.name?-1:1)
+ if(currentOriginals)assert.deepEqual(originals,currentOriginals);else{currentOriginals=originals;referenceFrozen=frozen}
+ const sums=add(join(run.root,'SHA256SUMS')),outside=add(join(run.root,'EXTERNAL-SHA256SUMS'))
+ const sorted=[...frozen.sources.map(row=>({name:row.name,sha256:row.sha256})),{name:'frozen.json',sha256:frozenFile.sha256}].sort((a,b)=>a.name<b.name?-1:1)
+ assert.equal(sums.content.toString('utf8'),sorted.map(row=>row.sha256+'  '+row.name).join('\n')+'\n')
+
+ const publicAdmission=JSON.parse(checkedFile(join(run.root,frozen.dependencyAdmission.publicAuditName),65536).content)
+ const packageAdmission=JSON.parse(checkedFile(join(run.root,frozen.dependencyAdmission.packageAuditName),65536).content)
+ const externalRows=new Map([...frozen.externalInputs.map(row=>[row.path,row.sha256]),...[...publicAdmission.files,...packageAdmission.files].map(row=>[row.path,row.sha256]),...frozen.dependencyAdmission.moduleFormatRecords.filter(row=>row.nearest).map(row=>[row.nearest.path,row.nearest.sha256])])
+ assert.equal(externalRows.size,178)
+ assert.equal(outside.content.toString('utf8'),[...externalRows].sort(([a],[b])=>a<b?-1:1).map(([path,sha256])=>sha256+'  '+path).join('\n')+'\n')
+
+ const actuals=new Map()
+ assert.equal(run.records.length,4)
+ for(const[name,actual]of run.records){
+  assert.match(name,/^(?:freeze-exec-result|external-preflight-exec-result|exec-result|source-postflight-exec-result)\.json$/u)
+  assert.equal(actual.exit_code,0);assert.equal(Object.hasOwn(actual,'session_id'),false)
+  const file=add(join(run.root,name));assert.ok(file.content.equals(Buffer.from(JSON.stringify(actual,null,2)+'\n')))
+  originalApiByteJoins.push({kind:run.kind,name,bytes:file.bytes,sha256:file.sha256,chunk_id:actual.chunk_id})
+  actuals.set(name,actual)
+ }
+ const freeze=JSON.parse(actuals.get('freeze-exec-result.json').output)
+ assert.equal(freeze.root,run.root);assert.equal(freeze.frozenSha256,frozenFile.sha256);assert.equal(freeze.sourceFiles,44)
+ assert.equal(actuals.get('external-preflight-exec-result.json').output,sorted.map(row=>row.name+': OK').concat(outside.content.toString('utf8').trim().split('\n').map(line=>line.slice(66)+': OK')).join('\n')+'\n')
+ const execution=actuals.get('exec-result.json')
+ for(const[key,value]of Object.entries({tests:1,pass:1,fail:0,cancelled:0,skipped:0,todo:0}))assert.match(execution.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))
+ assert.equal(/Warning:|unhandledRejection|asynchronous activity/iu.test(execution.output),false)
+ const events=execution.output.split('\n').filter(line=>line.startsWith('ℹ {')).map(line=>JSON.parse(line.slice(2)))
+ assert.equal(events.length,7)
+ const planned=events[0],temporary=events[2],actor=events[3],output=events[4],cleanup=events[6],child=JSON.parse(output.stdout.trim())
+ assert.equal(actor.closed,true);assert.equal(actor.forcedStop,false);assert.deepEqual(actor.terminal,{code:positive?0:7,signal:null})
+ assert.equal(actor.acknowledgementSends,positive?19:1);assert.equal(actor.acknowledgementCallbacks,positive?19:1)
+ assert.equal(child.guardContract.failed,!positive);assert.equal(child.guardContract.completedCases,positive?9:0)
+ assert.equal(child.guardContract.firstFailureIdentityMatchesCaught,positive?null:true)
+ assert.equal(child.fixtureState.removed,true);assert.equal(child.fixtureState.completePriorReceipt,true)
+ assert.deepEqual(child.fixtureState.witness,{failed:false,restored:true,openDescriptors:0,openFileHandles:0,pendingOperations:0})
+ for(const proof of child.guardContract.disposalCounterProofs){assert.equal(proof.passed,true);assert.deepEqual(proof.before,proof.after)}
+ assert.equal(cleanup.removed,true)
+ assert.equal(dirname(planned.root),run.root);assert.equal(dirname(temporary.path),run.root)
+ assert.equal(dirname(child.fixtureState.root),temporary.path)
+ for(const path of [planned.root,temporary.path,child.fixtureState.root])assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ const post=JSON.parse(actuals.get('source-postflight-exec-result.json').output)
+ assert.equal(post.sourceFilesRechecked,44);assert.equal(post.expectedChildExitCode,positive?0:7);assert.equal(post.forcedSignals,0)
+ assert.equal(post.timedCases,positive?9:0);assert.equal(post.performanceMeasured,false);assert.equal(post.fullGoalComplete,false)
+ runResults.push({kind:run.kind,root:run.root,mode:run.mode,frozenSha256:frozenFile.sha256,command:run.command,tests:1,pass:1,expectedChildExitCode:positive?0:7,acks:positive?19:1,fixtureAbsences:3,simulatedControllersClosed:positive?108:27,sampleEvents:positive?96:24,resourceRecordCount:child.guardContract.resourceSnapshotCount,disposalCounterProofs:child.guardContract.disposalCounterProofs.length})
+}
+assert.equal(ipcProofFilePins.length,102);assert.equal(originalApiByteJoins.length,8)
+const publicAudit=JSON.parse(checkedFile(join(work,'saved-menu-comparison-harness-public-import-checked-v2.json'),65536).content)
+const packageAudit=JSON.parse(checkedFile(join(work,'saved-menu-comparison-harness-package-import-checked.json'),65536).content)
+assert.equal(publicAudit.files.length,131);assert.equal(packageAudit.files.length,46);assert.equal(packageAudit.aliases.length,14);assert.equal(packageAudit.packageRoots.length,12);assert.equal(packageAudit.resolutions.length,51)
+for(const row of [...publicAudit.files,...packageAudit.files])pinned(row,false,1048576)
+for(const alias of packageAudit.aliases){assert.deepEqual(full(lstatSync(alias.path,{bigint:true})),alias.identity);assert.equal(realpathSync(alias.path),alias.canonicalRoot)}
+for(const row of packageAudit.packageRoots)assert.deepEqual(directoryPin(row.root),row.pin)
+for(const scope of referenceFrozen.dependencyAdmission.moduleFormatRecords){
+ for(const path of scope.absentCandidates)assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ if(scope.nearest){const file=pinned(scope.nearest);assert.equal(JSON.parse(file.content).type??null,scope.nearest.type)}
+}
+for(const row of referenceFrozen.externalInputs)pinned(row)
+const runtime=pinned(referenceFrozen.runtime,false,134217728)
+const ledger=checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false)
+assert.equal(ledger.sha256,referenceFrozen.ledger.sha256);assert.deepEqual(ledger.identity,referenceFrozen.ledger.identity)
+for(const row of currentOriginals)pinned(row)
+for(const row of config.pureCurrent)pinned(row)
+for(const row of ipcProofFilePins)pinned(row)
+for(const row of pureAudit.proofFilePins)pinned(row)
+for(const row of ipcProofRootPins)assert.deepEqual(directoryPin(row.path,true),row.identity)
+assert.deepEqual(bootstrapHelper(),helperIdentity);repositoryGuard()
+console.log(JSON.stringify({sourceHead:referenceFrozen.sourceHead,proofLeaves:196,pureProofLeaves:94,ipcProofLeaves:102,originalApiReturns:32,pureOriginalApiReturns:24,ipcOriginalApiReturns:8,finalPureTests:17,finalPurePass:17,publicIpcTests:2,publicIpcPass:2,controlledBehaviorFailures:2,pureAudit:config.pureAudit,ipcProofRootPins,ipcProofFilePins,currentSourceCount:currentOriginals.length,originalApiByteJoins,runResults,runtime:{path:process.execPath,bytes:runtime.bytes,sha256:runtime.sha256,identity:runtime.identity},ledger:{path:join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),bytes:ledger.bytes,sha256:ledger.sha256,identity:ledger.identity},sourceFilesRechecked:131,packageFilesRechecked:46,aliasesRechecked:14,packageRootsRechecked:12,entryAndLiteralResolutions:51,producerRerun:false,sourceModulesEvaluated:false,actualHostResourcesRead:false,nativeAddonLoaded:false,performanceMeasured:false,fullGoalComplete:false}))

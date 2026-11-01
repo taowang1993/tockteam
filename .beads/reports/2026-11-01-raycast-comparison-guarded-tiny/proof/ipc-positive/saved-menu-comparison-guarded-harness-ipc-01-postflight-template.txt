@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+const config=CONFIG_LITERAL
+assert.equal(config.actual.exit_code,0);assert.equal(Object.hasOwn(config.actual,'session_id'),false)
+for(const[key,value]of Object.entries({tests:1,pass:1,fail:0,cancelled:0,skipped:0,todo:0}))assert.match(config.actual.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))
+assert.equal(/Warning:|unhandledRejection|asynchronous activity|Parent progress proof and cleanup failed|Parent progress cleanup failed|IPC actor proof and cleanup failed|IPC actor cleanup failed/iu.test(config.actual.output),false)
+assert.ok(['saved','resource-refused'].includes(config.mode))
+const positive=config.mode==='saved', acknowledgements=positive?19:1, expectedChildExitCode=positive?0:7
+const frozenFile=checkedFile(join(config.root,'frozen.json'),65536),frozen=JSON.parse(frozenFile.content)
+assert.equal(frozenFile.sha256,config.frozenSha256);assert.equal(frozen.sources.length,44);assert.deepEqual(directoryPin(config.root,true),frozen.proofRoot)
+assert.equal(frozen.sourceHead,'2d219e0b4c430e090e691ac3217188139ec31df3')
+assert.equal(frozen.selectedMode,config.mode);assert.equal(frozen.resourceEvidenceIsSyntheticSummary,true)
+assert.deepEqual(frozen.fixedCaseDeadlines,{childFallbackMs:20000,parentCloseMs:25000,testMs:45000})
+const copies=new Map()
+for(const source of frozen.sources){
+ const original=checkedFile(source.originalPath,65536),copy=checkedFile(join(config.root,source.name),65536)
+ assert.equal(original.sha256,source.sha256);assert.deepEqual(original.identity,source.originalIdentity)
+ assert.equal(copy.sha256,source.sha256);assert.deepEqual(copy.identity,source.copyIdentity);assert.equal(copy.bytes,source.bytes);copies.set(source.name,copy)
+}
+for(const source of frozen.externalInputs){const original=checkedFile(source.path,65536);assert.equal(original.sha256,source.sha256);assert.deepEqual(original.identity,source.identity)}
+const admission=frozen.dependencyAdmission
+assert.equal(admission.publicAuditName,'saved-menu-comparison-harness-public-import-checked-v2.json')
+assert.equal(admission.packageAuditName,'saved-menu-comparison-harness-package-import-checked.json')
+const publicAudit=JSON.parse(copies.get(admission.publicAuditName).content),packageAudit=JSON.parse(copies.get(admission.packageAuditName).content)
+assert.equal(publicAudit.files.length,131);assert.equal(publicAudit.runtimeReachablePaths.length,92)
+assert.equal(packageAudit.files.length,46);assert.equal(packageAudit.packageRoots.length,12);assert.equal(packageAudit.aliases.length,14);assert.equal(packageAudit.resolutions.length,51)
+const dependencies=[...publicAudit.files,...packageAudit.files]
+assert.equal(new Set(dependencies.map(row=>row.path)).size,177)
+for(const row of dependencies){const current=checkedFile(row.path,1048576,false);assert.equal(current.bytes,row.bytes);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity)}
+for(const alias of packageAudit.aliases){assert.deepEqual(full(lstatSync(alias.path,{bigint:true})),alias.identity);assert.equal(realpathSync(alias.path),alias.canonicalRoot)}
+for(const selected of packageAudit.packageRoots)assert.deepEqual(directoryPin(selected.root),selected.pin)
+for(const record of admission.moduleFormatRecords){
+ if(record.nearest){const current=checkedFile(record.nearest.path,65536);assert.equal(current.bytes,record.nearest.bytes);assert.equal(current.sha256,record.nearest.sha256);assert.deepEqual(current.identity,record.nearest.identity);assert.equal(JSON.parse(current.content).type??null,record.nearest.type)}
+ for(const path of record.absentCandidates)assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+}
+const events=config.actual.output.split('\n').filter(line=>line.startsWith('ℹ {')).map(line=>JSON.parse(line.slice(2)))
+assert.deepEqual(events.map(event=>event.event),['progress-ipc-fixture-planned','progress-ipc-fixture-created','progress-ipc-temporary-planned','progress-ipc-actor-cleanup','comparison-harness-ipc-child-output','progress-ipc-fixture-contract','progress-ipc-fixture-cleanup'])
+const[planned,created,temporary,actor,childOutput,contract,cleanup]=events
+assert.equal(planned.label,positive?'guarded-tiny-public-saved':'guarded-tiny-public-resource-refused')
+assert.equal(dirname(planned.root),config.root);assert.match(basename(planned.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\.noindex$/u)
+assert.equal(created.identity.path,planned.root);assert.equal(created.identity.dev,frozen.proofRoot.dev);assert.equal(created.identity.uid,frozen.proofRoot.uid);assert.equal(created.identity.mode,0o40700)
+assert.equal(temporary.mode,config.mode);assert.equal(dirname(temporary.path),config.root);assert.match(basename(temporary.path),/^progress-ipc-tmp-[a-f0-9-]+\.noindex$/u)
+assert.equal(actor.mode,config.mode);assert.ok(Number.isSafeInteger(actor.pid)&&actor.pid>1);assert.ok(Number.isSafeInteger(actor.parentPid)&&actor.parentPid>1);assert.notEqual(actor.pid,actor.parentPid)
+for(const key of ['closed','temporaryRemoved','releaseCallbackRetired','listenersRemoved','stopCallbackRetired'])assert.equal(actor[key],true)
+for(const key of ['forcedStop','stopControlSent','fullGoalComplete'])assert.equal(actor[key],false)
+assert.deepEqual(actor.terminal,{code:expectedChildExitCode,signal:null});assert.equal(actor.temporary,temporary.path)
+assert.equal(actor.interruptedControlObserved,!positive)
+assert.equal(actor.acknowledgementSends,acknowledgements);assert.equal(actor.acknowledgementCallbacks,acknowledgements);assert.equal(actor.parentDrainStatus,'fulfilled')
+assert.equal(childOutput.mode,config.mode);assert.equal(childOutput.stdoutTruncated,false);assert.equal(childOutput.stderrTruncated,false)
+assert.equal(childOutput.stdoutBytes,Buffer.byteLength(childOutput.stdout));assert.ok(childOutput.stdoutBytes>0&&childOutput.stdoutBytes<=32768)
+assert.equal(childOutput.stderrBytes,0);assert.equal(childOutput.stderr,'');assert.equal(childOutput.fullGoalComplete,false)
+const childLines=childOutput.stdout.trim().split('\n');assert.equal(childLines.length,1);const child=JSON.parse(childLines[0])
+assert.equal(child.event,'progress-ipc-child-result');assert.equal(child.pid,actor.pid);assert.equal(child.parentPid,actor.parentPid);assert.equal(child.mode,config.mode)
+assert.equal(child.success,positive);assert.equal(child.progressCallbacks,acknowledgements);assert.equal(child.controlCallbacks,2);assert.equal(child.controlPending,0)
+assert.equal(child.drainSettled,true);assert.equal(child.listenerCleanupComplete,true);assert.equal(child.disconnectObserved,false);assert.equal(child.parentStopObserved,false);assert.equal(child.fullGoalComplete,false)
+assert.deepEqual(child.fixtureCleanupFailureReports,[])
+const state=child.fixtureState,guard=child.guardContract
+for(const key of ['attempted','acknowledged','ready','sealed','disposed','removed','completePriorReceipt'])assert.equal(state[key],true)
+assert.equal(state.workActive,false);assert.equal(state.openMenus,0);assert.ok(Number.isSafeInteger(state.removedBytes)&&state.removedBytes>0&&state.removedBytes<=1048576)
+assert.equal(dirname(state.root),temporary.path);assert.match(basename(state.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\.noindex$/u)
+assert.deepEqual(state.witness,{failed:false,restored:true,openDescriptors:0,openFileHandles:0,pendingOperations:0})
+assert.equal(state.controlPromiseRejectionObserved,false)
+assert.equal(state.controlCalls.sample,positive?96:24);assert.equal(state.controlCalls.now,positive?48:12)
+assert.ok(Number.isSafeInteger(state.controlCalls.ensureCurrent)&&state.controlCalls.ensureCurrent>0)
+for(const key of ['disposed','cleanupAttempted','parityComplete','resourceEvidenceIsSummary','resourceReaderIsSynthetic','observationClockIsSynthetic'])assert.equal(guard[key],true)
+for(const key of ['actualHostResourcesRead','nativeAddonLoaded','performanceMeasured'])assert.equal(guard[key],false)
+assert.equal(guard.cleanupFailure,null);assert.equal(guard.resourceReads,guard.resourceSnapshotCount)
+assert.match(guard.resourceHistorySha256,/^[a-f0-9]{64}$/u)
+assert.ok(Number.isSafeInteger(guard.setupCurrentnessCalls)&&guard.setupCurrentnessCalls>0)
+assert.equal(guard.resourceSnapshotCount,(positive?119:30)+Math.floor(guard.setupCurrentnessCalls/128))
+assert.equal(guard.resourcePassedCount,guard.resourceSnapshotCount-(positive?0:1))
+assert.equal(guard.disposalCounterProofs.length,positive?2:1)
+for(const proof of guard.disposalCounterProofs){assert.equal(proof.passed,true);assert.deepEqual(proof.after,proof.before)}
+const comparators=['current-node','batched-node','batched-native-four']
+assert.deepEqual(guard.parity,comparators.map(comparator=>({comparator,restoredButtons:9,closedControllers:9,runtimeCalls:0})))
+assert.deepEqual(guard.sampleStages,Object.fromEntries(comparators.map(name=>[name,positive?32:8])))
+assert.equal(guard.failed,!positive);assert.equal(guard.completedCases,positive?9:0)
+assert.equal(guard.firstFailureIdentityMatchesCaught,positive?null:true)
+if(positive){
+ assert.deepEqual(child.summary,{requestsAcknowledged:19,lastCheckpointSequence:18});assert.equal(child.failureReport,null)
+ const{controlCalls,...harnessContract}=child.harnessContract
+ assert.deepEqual(harnessContract,{parityCases:3,timedCases:9,restores:12,simulatedControllersClosed:108,sampleEvents:96,injectedClockReads:48,fakeNativeCalls:8,controlPromiseRejectionObserved:false,harnessDisposed:true,fixtureRemoved:true,nativeAddonLoaded:false,clockSource:'caller control',resourceSource:'caller control',observerUsesFixedSyntheticValues:true,performanceMeasured:false})
+ assert.deepEqual(controlCalls,state.controlCalls);assert.equal(guard.failureCode,null);assert.equal(guard.firstFailedResource,null)
+ assert.equal(guard.caseBoundaries.length,9);assert.ok(guard.caseBoundaries.every(row=>row.workReturned&&row.passedBoundary))
+}else{
+ assert.equal(child.summary,null);assert.equal(child.harnessContract,null);assert.equal(guard.failureCode,'SNAPSHOT_RESOURCE_REFUSED')
+ assert.deepEqual(guard.caseBoundaries,[{round:0,comparator:'current-node',workReturned:false,passedBoundary:false}])
+ assert.equal(guard.firstFailedResource.stage,'before-case');assert.equal(guard.firstFailedResource.freeMemory,536870911);assert.equal(guard.firstFailedResource.passed,false)
+ assert.match(guard.firstFailedResource.issues,/Free memory below 512 MiB/u)
+ const failure=child.failureReport
+ assert.equal(failure.encoding,'base64');assert.equal(failure.truncated,false);assert.ok(Number.isSafeInteger(failure.bytes)&&failure.bytes>0&&failure.bytes<=4096)
+ const decoded=Buffer.from(failure.prefixBase64,'base64')
+ assert.equal(decoded.toString('base64'),failure.prefixBase64);assert.equal(decoded.length,failure.bytes);assert.equal(hash(decoded),failure.sha256)
+ assert.match(decoded.toString('utf8'),/Snapshot resource boundary refused/u)
+}
+assert.equal(child.acknowledgements.length,acknowledgements);let checkpointBytes=0
+for(let index=0;index<acknowledgements;index++){const ack=child.acknowledgements[index];assert.equal(ack.checkpointSequence,index);assert.ok(Number.isSafeInteger(ack.checkpointBytes)&&ack.checkpointBytes>0&&ack.checkpointBytes<=524288);checkpointBytes+=ack.checkpointBytes}
+const seedBytes=Buffer.byteLength(JSON.stringify({schemaVersion:1,purpose:'private-parent-progress-ipc',root:planned.root,version:1})+'\n')
+const removedFixtureBytes=seedBytes+checkpointBytes
+assert.equal(contract.label,planned.label);assert.equal(contract.files,acknowledgements+1);assert.equal(contract.bytes,removedFixtureBytes)
+for(const key of ['actualWriterExercised','actualTransportExercised','workerProcessCreated'])assert.equal(contract[key],true)
+assert.equal(contract.openDescriptors,0);assert.equal(contract.pendingOperations,0);assert.equal(contract.fullGoalComplete,false)
+assert.equal(cleanup.root,planned.root);assert.equal(cleanup.label,planned.label);assert.equal(cleanup.removed,true);assert.equal(cleanup.bytes,removedFixtureBytes)
+assert.throws(()=>lstatSync(state.root),{code:'ENOENT'});assert.throws(()=>lstatSync(planned.root),{code:'ENOENT'});assert.throws(()=>lstatSync(temporary.path),{code:'ENOENT'})
+assert.deepEqual(readdirSync(config.root).sort(),frozen.sources.map(source=>source.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS').sort())
+const runtime=checkedFile(process.execPath,121911744,false);assert.equal(runtime.sha256,frozen.runtime.sha256);assert.deepEqual(runtime.identity,frozen.runtime.identity)
+const ledger=checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false);assert.equal(ledger.sha256,frozen.ledger.sha256);assert.deepEqual(ledger.identity,frozen.ledger.identity)
+const git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})
+assert.equal(git(['rev-parse','HEAD']).trim(),frozen.sourceHead);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')
+console.log(JSON.stringify({sourceFilesRechecked:44,sourceCopyAndOriginalIdentitiesMatched:true,admittedSourceFilesRechecked:131,admittedPackageFilesRechecked:46,admittedAliasesRechecked:14,admittedPackageRootsRechecked:12,moduleFormatScopeChecksMatched:true,tests:1,pass:1,fail:0,behaviourFailures:0,fixtureSetupFailures:0,actualIpcExercised:true,actualPublicHarnessInvoked:true,actualNewChildClosed:true,expectedChildExitCode,forcedSignals:0,acknowledgementCallbacksRetired:acknowledgements,ownedListenersRemoved:true,parentFixtureAbsences:1,childFixtureAbsences:1,temporaryAbsences:1,removedParentFixtureBytes:removedFixtureBytes,removedChildFixtureBytes:state.removedBytes,parityCases:3,timedCases:positive?9:0,simulatedControllersClosed:positive?108:27,sampleEvents:positive?96:24,injectedClockReads:positive?48:12,disposalCounterProofs:guard.disposalCounterProofs.length,resourceRecordCount:guard.resourceSnapshotCount,resourceEvidenceIsSyntheticSummary:true,firstFailureIdentityMatchedInsideChild:positive?null:true,actualNativeAddonLoaded:false,hostResourcesRead:false,benchmarkClockRead:false,performanceMeasured:false,fullGoalComplete:false}))

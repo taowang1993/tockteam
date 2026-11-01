@@ -1,0 +1,7 @@
+{
+  "chunk_id": "774e58",
+  "wall_time_seconds": 0.258512834,
+  "exit_code": 0,
+  "original_token_count": 99,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-positive-01.noindex\",\"sourceFiles\":44,\"admittedSourceFiles\":131,\"admittedPackageFiles\":46,\"admittedAliases\":14,\"externalChecksumEntries\":178,\"frozenBytes\":39941,\"frozenSha256\":\"ef64ed70e36ce4334071bf2595ed7b3157661982fd6ba2dfc6a69960a0811b57\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

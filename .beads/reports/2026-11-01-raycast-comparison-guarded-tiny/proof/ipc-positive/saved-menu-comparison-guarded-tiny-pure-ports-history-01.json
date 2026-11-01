@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "2d219e0b4c430e090e691ac3217188139ec31df3",
+  "runs": [
+    {
+      "kind": "constructor-red",
+      "freeze": {
+        "chunk_id": "116ac3",
+        "wall_time_seconds": 0.155528,
+        "exit_code": 0,
+        "original_token_count": 129,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-cycle-01-red.noindex\",\"files\":12,\"leaves\":15,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":11192,\"sha256\":\"927cade039f58fb698f65fce0c1931b6f39678fe897dd9ca67a457745b8c3401\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521607785\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"11192\",\"mtimeNs\":\"1793542265875668471\",\"ctimeNs\":\"1793542265875668471\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "externalLocal": {
+        "chunk_id": "a90abb",
+        "wall_time_seconds": 0.000006125,
+        "exit_code": 0,
+        "original_token_count": 130,
+        "output": "saved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-guarded-tiny-constructor.test.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nuser-raycast-roster-saved-state.mjs: OK\nfrozen.json: OK\n"
+      },
+      "externalSource": {
+        "chunk_id": "acc21b",
+        "wall_time_seconds": 0.000005333,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "d0aa35",
+        "wall_time_seconds": 0.00000625,
+        "exit_code": 1,
+        "original_token_count": 315,
+        "output": "✖ the guarded tiny factory requires own synchronous controls before setup can begin (0.676042ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 42.081167\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-cycle-01-red.noindex/saved-menu-comparison-guarded-tiny-constructor.test.mjs:5:1\n✖ the guarded tiny factory requires own synchronous controls before setup can begin (0.676042ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError): Accessor control ports must be refused before any fixture setup\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-cycle-01-red.noindex/saved-menu-comparison-guarded-tiny-constructor.test.mjs:11:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+      },
+      "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test-concurrency=4 --test '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-cycle-01-red.noindex/saved-menu-comparison-guarded-tiny-constructor.test.mjs'",
+      "expected": {
+        "exit": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      }
+    },
+    {
+      "kind": "constructor-green",
+      "freeze": {
+        "chunk_id": "efaa58",
+        "wall_time_seconds": 0.15417825,
+        "exit_code": 0,
+        "original_token_count": 130,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-cycle-01-green.noindex\",\"files\":12,\"leaves\":15,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":11196,\"sha256\":\"2e18563590bce77af105a4e79ac74bb03d532571c874138d37fab8a0365ef374\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521607861\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"11196\",\"mtimeNs\":\"1793542344762877260\",\"ctimeNs\":\"1793542344762877260\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "externalLocal": {
+        "chunk_id": "745866",
+        "wall_time_seconds": 0.000005,
+        "exit_code": 0,
+        "original_token_count": 130,
+        "output": "saved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-guarded-tiny-constructor.test.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nuser-raycast-roster-saved-state.mjs: OK\nfrozen.json: OK\n"
+      },
+      "externalSource": {
+        "chunk_id": "8f361d",
+        "wall_time_seconds": 0.000006333,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "5edbe9",
+        "wall_time_seconds": 0.000006833,
+        "exit_code": 0,
+        "original_token_count": 53,
+        "output": "✔ the guarded tiny factory requires own synchronous controls before setup can begin (0.49775ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 37.844791\n"
+      },
+      "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test-concurrency=4 --test '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-cycle-01-green.noindex/saved-menu-comparison-guarded-tiny-constructor.test.mjs'",
+      "expected": {
+        "exit": 0,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      }
+    },
+    {
+      "kind": "constructor-boundaries",
+      "freeze": {
+        "chunk_id": "30a5b3",
+        "wall_time_seconds": 0.172680042,
+        "exit_code": 0,
+        "original_token_count": 130,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-boundaries-01.noindex\",\"files\":13,\"leaves\":16,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":12215,\"sha256\":\"326af1a89de9d7486495b11c1472f65888711ada0c56c15f888724118ca16d58\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521608194\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"12215\",\"mtimeNs\":\"1793542683926503064\",\"ctimeNs\":\"1793542683926503064\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "externalLocal": {
+        "chunk_id": "cceaf2",
+        "wall_time_seconds": 0.000004042,
+        "exit_code": 0,
+        "original_token_count": 148,
+        "output": "saved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-guarded-tiny-constructor.test.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-comparison-guarded-tiny-constructor-boundaries.test.mjs: OK\nuser-raycast-roster-saved-state.mjs: OK\nfrozen.json: OK\n"
+      },
+      "externalSource": {
+        "chunk_id": "c5fe37",
+        "wall_time_seconds": 0.000006292,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "c83926",
+        "wall_time_seconds": 0.000006083,
+        "exit_code": 0,
+        "original_token_count": 202,
+        "output": "✔ rejects invalid control containers and exact-key violations (0.519708ms)\n✔ rejects control-object proxies without invoking traps (0.06725ms)\n✔ rejects accessors for each control without invoking getters (0.107375ms)\n✔ rejects nonfunctions and plain thenables in every control slot (0.216416ms)\n✔ rejects async, generator, and async-generator functions, including bound versions, in every slot (0.185083ms)\n✔ rejects proxied functions without invoking proxy traps (0.074084ms)\n✔ accepts plain, null-prototype, and bound ordinary synchronous controls without calling them (0.559333ms)\n✔ the guarded tiny factory requires own synchronous controls before setup can begin (0.465125ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 43.39\n"
+      },
+      "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test-concurrency=4 --test '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-boundaries-01.noindex/saved-menu-comparison-guarded-tiny-constructor.test.mjs' '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-constructor-boundaries-01.noindex/saved-menu-comparison-guarded-tiny-constructor-boundaries.test.mjs'",
+      "expected": {
+        "exit": 0,
+        "tests": 8,
+        "pass": 8,
+        "fail": 0
+      }
+    },
+    {
+      "kind": "work-ports-red",
+      "freeze": {
+        "chunk_id": "c538c5",
+        "wall_time_seconds": 0.159704958,
+        "exit_code": 0,
+        "original_token_count": 129,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-work-ports-cycle-01-red.noindex\",\"files\":12,\"leaves\":15,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":11189,\"sha256\":\"89fd66c0024b901225928df07c1a38616b2eeec308ea14e99f3a0d418cd1b12a\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521608413\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"11189\",\"mtimeNs\":\"1793543097653523328\",\"ctimeNs\":\"1793543097653523328\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "externalLocal": {
+        "chunk_id": "6a9c6e",
+        "wall_time_seconds": 0.000003917,
+        "exit_code": 0,
+        "original_token_count": 130,
+        "output": "saved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-guarded-tiny-work-ports.test.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nuser-raycast-roster-saved-state.mjs: OK\nfrozen.json: OK\n"
+      },
+      "externalSource": {
+        "chunk_id": "b595d8",
+        "wall_time_seconds": 0.0000065,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "83e6bb",
+        "wall_time_seconds": 0.000005958,
+        "exit_code": 1,
+        "original_token_count": 310,
+        "output": "✖ inactive work cannot invoke control ports, while later active work preserves receiver and arguments (0.554625ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 39.583708\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-work-ports-cycle-01-red.noindex/saved-menu-comparison-guarded-tiny-work-ports.test.mjs:5:1\n✖ inactive work cannot invoke control ports, while later active work preserves receiver and arguments (0.554625ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-work-ports-cycle-01-red.noindex/saved-menu-comparison-guarded-tiny-work-ports.test.mjs:14:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /active/u,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+      },
+      "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test-concurrency=4 --test '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-work-ports-cycle-01-red.noindex/saved-menu-comparison-guarded-tiny-work-ports.test.mjs'",
+      "expected": {
+        "exit": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      }
+    },
+    {
+      "kind": "work-ports-green",
+      "freeze": {
+        "chunk_id": "566410",
+        "wall_time_seconds": 0.155180291,
+        "exit_code": 0,
+        "original_token_count": 130,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-work-ports-cycle-01-green.noindex\",\"files\":12,\"leaves\":15,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":11193,\"sha256\":\"93d9f088ba916aff2bee4fac5164b4538bcf2e40e0b6aaaba26ba55438c5fa04\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521608531\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"11193\",\"mtimeNs\":\"1793543226820456454\",\"ctimeNs\":\"1793543226820456454\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "externalLocal": {
+        "chunk_id": "b64993",
+        "wall_time_seconds": 0.000006708,
+        "exit_code": 0,
+        "original_token_count": 130,
+        "output": "saved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-guarded-tiny-work-ports.test.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nuser-raycast-roster-saved-state.mjs: OK\nfrozen.json: OK\n"
+      },
+      "externalSource": {
+        "chunk_id": "9c02fc",
+        "wall_time_seconds": 0.000006458,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "7166cc",
+        "wall_time_seconds": 0.00000625,
+        "exit_code": 0,
+        "original_token_count": 58,
+        "output": "✔ inactive work cannot invoke control ports, while later active work preserves receiver and arguments (0.764375ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 40.019834\n"
+      },
+      "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test-concurrency=4 --test '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-work-ports-cycle-01-green.noindex/saved-menu-comparison-guarded-tiny-work-ports.test.mjs'",
+      "expected": {
+        "exit": 0,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      }
+    },
+    {
+      "kind": "pure-final",
+      "freeze": {
+        "chunk_id": "f3f8ba",
+        "wall_time_seconds": 0.165090292,
+        "exit_code": 0,
+        "original_token_count": 128,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-pure-ports-final-01.noindex\",\"files\":15,\"leaves\":18,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":14177,\"sha256\":\"24171905ad31ed8f84125a72962a9131c5d3fc682231ad7f51ee80c25b2bca72\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521608619\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"14177\",\"mtimeNs\":\"1793543308820113023\",\"ctimeNs\":\"1793543308820113023\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "externalLocal": {
+        "chunk_id": "525dbe",
+        "wall_time_seconds": 0.000006291,
+        "exit_code": 0,
+        "original_token_count": 180,
+        "output": "saved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-guarded-tiny-work-ports.test.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-comparison-guarded-tiny-constructor.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-constructor-boundaries.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-work-ports-boundaries.test.mjs: OK\nuser-raycast-roster-saved-state.mjs: OK\nfrozen.json: OK\n"
+      },
+      "externalSource": {
+        "chunk_id": "89e997",
+        "wall_time_seconds": 0.000004667,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "31e26c",
+        "wall_time_seconds": 0.000006667,
+        "exit_code": 0,
+        "original_token_count": 410,
+        "output": "✔ rejects invalid control containers and exact-key violations (0.739833ms)\n✔ rejects control-object proxies without invoking traps (0.086083ms)\n✔ rejects accessors for each control without invoking getters (0.1525ms)\n✔ rejects nonfunctions and plain thenables in every control slot (0.1525ms)\n✔ rejects async, generator, and async-generator functions, including bound versions, in every slot (0.152667ms)\n✔ rejects proxied functions without invoking proxy traps (0.081625ms)\n✔ accepts plain, null-prototype, and bound ordinary synchronous controls without calling them (0.729666ms)\n✔ the guarded tiny factory requires own synchronous controls before setup can begin (0.704417ms)\n✔ inactive gate refuses without callback and later admits work (0.701583ms)\n✔ sample and currentness require undefined; clock accepts only finite nonnegative numbers (0.233167ms)\n✔ native rejected promises from each callback are observed and refused synchronously (0.263084ms)\n✔ native rejected promise from gate is observed and callback counts stay zero (0.482833ms)\n✔ thenable results are rejected without reading their then getter (0.143584ms)\n✔ gate and callback thrown values retain their original identity (0.095042ms)\n✔ captures callback values but preserves original receiver (0.077917ms)\n✔ rejects invalid gate functions, including proxy, async, generator, and bound forms (0.091833ms)\n✔ inactive work cannot invoke control ports, while later active work preserves receiver and arguments (0.916875ms)\nℹ tests 17\nℹ suites 0\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.274709\n"
+      },
+      "command": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test-concurrency=4 --test '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-pure-ports-final-01.noindex/saved-menu-comparison-guarded-tiny-work-ports.test.mjs' '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-pure-ports-final-01.noindex/saved-menu-comparison-guarded-tiny-work-ports-boundaries.test.mjs' '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-pure-ports-final-01.noindex/saved-menu-comparison-guarded-tiny-constructor.test.mjs' '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-tiny-pure-ports-final-01.noindex/saved-menu-comparison-guarded-tiny-constructor-boundaries.test.mjs'",
+      "expected": {
+        "exit": 0,
+        "tests": 17,
+        "pass": 17,
+        "fail": 0
+      }
+    }
+  ],
+  "originalApiReturns": 24,
+  "allLifecycleFixtureSetupUnexecuted": true,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "performanceMeasured": false,
+  "fullGoalComplete": false
+}

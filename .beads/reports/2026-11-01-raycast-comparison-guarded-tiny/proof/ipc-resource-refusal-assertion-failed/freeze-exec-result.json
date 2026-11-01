@@ -1,0 +1,7 @@
+{
+  "chunk_id": "da7c69",
+  "wall_time_seconds": 0.260081583,
+  "exit_code": 0,
+  "original_token_count": 101,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-01.noindex\",\"sourceFiles\":44,\"admittedSourceFiles\":131,\"admittedPackageFiles\":46,\"admittedAliases\":14,\"externalChecksumEntries\":178,\"frozenBytes\":39985,\"frozenSha256\":\"6956de62327861b2a5da2df62389f45899bab61e76eb7428e8f14b2dfae639a2\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

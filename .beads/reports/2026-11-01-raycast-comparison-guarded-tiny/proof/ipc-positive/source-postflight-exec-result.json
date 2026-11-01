@@ -1,0 +1,7 @@
+{
+  "chunk_id": "7d20bc",
+  "wall_time_seconds": 0.036744625,
+  "exit_code": 0,
+  "original_token_count": 262,
+  "output": "{\"sourceFilesRechecked\":44,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"admittedSourceFilesRechecked\":131,\"admittedPackageFilesRechecked\":46,\"admittedAliasesRechecked\":14,\"admittedPackageRootsRechecked\":12,\"moduleFormatScopeChecksMatched\":true,\"tests\":1,\"pass\":1,\"fail\":0,\"behaviourFailures\":0,\"fixtureSetupFailures\":0,\"actualIpcExercised\":true,\"actualPublicHarnessInvoked\":true,\"actualNewChildClosed\":true,\"expectedChildExitCode\":0,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":19,\"ownedListenersRemoved\":true,\"parentFixtureAbsences\":1,\"childFixtureAbsences\":1,\"temporaryAbsences\":1,\"removedParentFixtureBytes\":11021,\"removedChildFixtureBytes\":115356,\"parityCases\":3,\"timedCases\":9,\"simulatedControllersClosed\":108,\"sampleEvents\":96,\"injectedClockReads\":48,\"disposalCounterProofs\":2,\"resourceRecordCount\":130,\"resourceEvidenceIsSyntheticSummary\":true,\"firstFailureIdentityMatchedInsideChild\":null,\"actualNativeAddonLoaded\":false,\"hostResourcesRead\":false,\"benchmarkClockRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}
