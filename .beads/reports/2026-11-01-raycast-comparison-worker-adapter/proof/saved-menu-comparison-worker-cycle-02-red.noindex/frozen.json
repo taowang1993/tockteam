@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Pure comparison worker dispatch TDD; no runtime filesystem fixture or IPC worker",
+  "sourceHead": "5734107bb9915377b949d2e9eb6c3ddba84cc8eb",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "proofRoot": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex",
+    "dev": 16777234,
+    "ino": 521581333,
+    "uid": 501,
+    "mode": 16832
+  },
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "ledger": {
+    "sha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521218378",
+      "uid": "501",
+      "mode": "33152",
+      "size": "880735",
+      "mtimeNs": "1793472386557062111",
+      "ctimeNs": "1793472386557062111"
+    }
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-worker.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker.mjs",
+      "bytes": 741,
+      "sha256": "879022b2217336f7127617b4636448f6914e79aaadfc533aaf8697f2a03040b8",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521580199",
+        "uid": "501",
+        "mode": "33152",
+        "size": "741",
+        "mtimeNs": "1793522979745094168",
+        "ctimeNs": "1793522979745094168"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581334",
+        "uid": "501",
+        "mode": "33152",
+        "size": "741",
+        "mtimeNs": "1793523582598986792",
+        "ctimeNs": "1793523582598986792"
+      }
+    },
+    {
+      "name": "saved-menu-worker-progress.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521569218",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793514136047845482",
+        "ctimeNs": "1793514136047845482"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581335",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793523582604940519",
+        "ctimeNs": "1793523582604940519"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-assessment.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521506085",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4094",
+        "mtimeNs": "1793491473003263479",
+        "ctimeNs": "1793491473003263479"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581336",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793523582607820423",
+        "ctimeNs": "1793523582607820423"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-worker.test.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker.test.mjs",
+      "bytes": 911,
+      "sha256": "789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521580200",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793522948505910082",
+        "ctimeNs": "1793522958885623062"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581337",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793523582611867631",
+        "ctimeNs": "1793523582611867631"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-worker-boundaries.test.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-boundaries.test.mjs",
+      "bytes": 20419,
+      "sha256": "2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521580377",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20419",
+        "mtimeNs": "1793523315508316795",
+        "ctimeNs": "1793523315508316795"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581338",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20419",
+        "mtimeNs": "1793523582615917881",
+        "ctimeNs": "1793523582615917881"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-checkpoints.test.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521579128",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2761",
+        "mtimeNs": "1793521959902915044",
+        "ctimeNs": "1793521959902915044"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581339",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793523582618827160",
+        "ctimeNs": "1793523582618827160"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "bytes": 18587,
+      "sha256": "2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521579500",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793522402340466967",
+        "ctimeNs": "1793522402340466967"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581340",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793523582621719064",
+        "ctimeNs": "1793523582621719064"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-checkpoints.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 9673,
+      "sha256": "7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521579127",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9673",
+        "mtimeNs": "1793522641773468293",
+        "ctimeNs": "1793522641773468293"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581341",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9673",
+        "mtimeNs": "1793523582624957847",
+        "ctimeNs": "1793523582624957847"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-dispatch.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521515578",
+        "uid": "501",
+        "mode": "33188",
+        "size": "893",
+        "mtimeNs": "1793492107523017586",
+        "ctimeNs": "1793492107523017586"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581342",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793523582628850845",
+        "ctimeNs": "1793523582628850845"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521250886",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2285",
+        "mtimeNs": "1793479252763155047",
+        "ctimeNs": "1793479252763155047"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581343",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793523582632647051",
+        "ctimeNs": "1793523582632647051"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581344",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793523582635672081",
+        "ctimeNs": "1793523582635672081"
+      }
+    },
+    {
+      "name": "freeze-saved-menu-comparison-worker-boundaries-proof.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-comparison-worker-boundaries-proof.mjs",
+      "bytes": 8957,
+      "sha256": "624f971d576cb6e26b1ff84c2666f7c8eb9970672991f76ee57e914ae3d3ffdb",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521581315",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8957",
+        "mtimeNs": "1793523578495249493",
+        "ctimeNs": "1793523578495249493"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521581345",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8957",
+        "mtimeNs": "1793523582638770029",
+        "ctimeNs": "1793523582638770029"
+      }
+    }
+  ],
+  "invocation": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "executionStateAtFreeze": "Not yet invoked",
+  "workerProcessCreated": false,
+  "fixtureCreated": false,
+  "actualNativeAddonLoaded": false,
+  "hostResourcesRead": false,
+  "benchmarkClockRead": false,
+  "performanceMeasured": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

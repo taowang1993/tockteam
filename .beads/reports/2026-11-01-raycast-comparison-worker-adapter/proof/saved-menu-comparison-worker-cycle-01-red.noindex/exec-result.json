@@ -1,0 +1,7 @@
+{
+  "chunk_id": "e87fc9",
+  "wall_time_seconds": 0.000005667,
+  "exit_code": 1,
+  "original_token_count": 246,
+  "output": "✖ comparison worker completes parity before saving or running any case (0.685125ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 33.871375\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.test.mjs:5:1\n✖ comparison worker completes parity before saving or running any case (0.685125ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.test.mjs:8:3)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+}

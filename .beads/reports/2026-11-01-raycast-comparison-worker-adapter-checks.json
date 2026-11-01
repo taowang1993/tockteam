@@ -1,0 +1,1547 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-worker-publication-checks",
+  "sourceHead": "5734107bb9915377b949d2e9eb6c3ddba84cc8eb",
+  "publication": {
+    "chunk_id": "21fc2f",
+    "wall_time_seconds": 0.598082084,
+    "exit_code": 0,
+    "original_token_count": 103,
+    "output": "{\"root\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-comparison-worker-adapter\",\"files\":105,\"proofFiles\":98,\"artifacts\":103,\"evidence\":{\"bytes\":48270,\"sha256\":\"b9a749f7abd697eb797217ec8abd52ff39c561732f17086fa0e2e5142ebb41b6\"},\"checksums\":{\"bytes\":15871,\"sha256\":\"5ec5e44882002702255333f53728aebd4ac5cf29bb13371398074aca5d288f6a\"},\"producerCodeEvaluated\":false,\"fullGoalComplete\":false}\n"
+  },
+  "publicationProgram": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nimport { mkdirSync } from 'node:fs'\nconst config = {\"roots\":[{\"name\":\"saved-menu-comparison-worker-cycle-01-red.noindex\",\"moduleSha\":\"69a3d11f36eaefe24c35dcd0a37653736225a1acffacf6bd3f61c2a18d3a11ab\",\"codecSha\":\"7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7\",\"testSha\":\"789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513\",\"boundarySha\":null,\"counts\":{\"tests\":1,\"pass\":0,\"fail\":1},\"expectedExit\":1,\"sourceHead\":\"cf4fe3d8d1415ae799ee4997ddc93283288b0bea\",\"fileCount\":14},{\"name\":\"saved-menu-comparison-worker-cycle-01-green.noindex\",\"moduleSha\":\"879022b2217336f7127617b4636448f6914e79aaadfc533aaf8697f2a03040b8\",\"codecSha\":\"7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7\",\"testSha\":\"789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513\",\"boundarySha\":null,\"counts\":{\"tests\":1,\"pass\":1,\"fail\":0},\"expectedExit\":0,\"sourceHead\":\"cf4fe3d8d1415ae799ee4997ddc93283288b0bea\",\"fileCount\":14},{\"name\":\"saved-menu-comparison-worker-cycle-02-red.noindex\",\"moduleSha\":\"879022b2217336f7127617b4636448f6914e79aaadfc533aaf8697f2a03040b8\",\"codecSha\":\"7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7\",\"testSha\":\"789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513\",\"boundarySha\":\"2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138\",\"counts\":{\"tests\":27,\"pass\":21,\"fail\":6},\"expectedExit\":1,\"sourceHead\":\"5734107bb9915377b949d2e9eb6c3ddba84cc8eb\",\"fileCount\":17},{\"name\":\"saved-menu-comparison-worker-cycle-02-green.noindex\",\"moduleSha\":\"84ac9462848ea725e760bd18b731bba9f72e3a88f36b1a2ff5d1682ae9d655e1\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"testSha\":\"789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513\",\"boundarySha\":\"2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138\",\"counts\":{\"tests\":27,\"pass\":27,\"fail\":0},\"expectedExit\":0,\"sourceHead\":\"5734107bb9915377b949d2e9eb6c3ddba84cc8eb\",\"fileCount\":17},{\"name\":\"saved-menu-comparison-worker-cycle-03-red.noindex\",\"moduleSha\":\"84ac9462848ea725e760bd18b731bba9f72e3a88f36b1a2ff5d1682ae9d655e1\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"testSha\":\"789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513\",\"boundarySha\":\"2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138\",\"counts\":{\"tests\":29,\"pass\":28,\"fail\":1},\"expectedExit\":1,\"sourceHead\":\"5734107bb9915377b949d2e9eb6c3ddba84cc8eb\",\"fileCount\":18},{\"name\":\"saved-menu-comparison-worker-cycle-03-green.noindex\",\"moduleSha\":\"450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"testSha\":\"789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513\",\"boundarySha\":\"2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138\",\"counts\":{\"tests\":29,\"pass\":29,\"fail\":0},\"expectedExit\":0,\"sourceHead\":\"5734107bb9915377b949d2e9eb6c3ddba84cc8eb\",\"fileCount\":18}],\"verifierSha256\":\"0cb5c3b68014206f4748992ac552e498e843681079718e5a729515ce65ef72cb\",\"report\":\"# Saved-Menu Comparison Worker Adapter\\n\\nThe pure worker adapter now waits for parity before any comparison, reuses the prescribed nine-case dispatcher, and waits for each before-case and after-case acknowledgement. It serializes each harness row through the checkpoint validator's shared canonical encoder and waits for the final acknowledgement before returning transcript completion.\\n\\nThe final unchanged five-file suite passed **29/29**, including the validator's 15 regression checks. Current worker source is `450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a`; the shared codec is `37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5`. The adapter validates and captures its four configuration fields and three function ports before invoking them. Row checks enforce exact fields, tuple, button counts, zero runtime calls, finite observations, and expected native-call counts. Returned metadata uses copied canonical JSON.\\n\\nReview found one private-tooling P2: bound generator functions could return an iterator that `await` treated as successful completion. A new focused check reproduced the missing refusal before the source fix. The worker now also rejects generator and async-generator function prototypes. The same tests passed afterward, including positive checks for bound ordinary and asynchronous functions.\\n\\nThe archive preserves six test executions, 98 proof files, and 18 original tool returns. Across those executions, 114 tests produced 106 passes and 8 expected failures; three executions demonstrate genuine failing behavior and none failed in fixture setup.\\n\\n| Execution | Tests | Passed | Failed | Meaning |\\n| --- | ---: | ---: | ---: | --- |\\n| Cycle 01 Red | 1 | 0 | 1 | The initial adapter omitted parity |\\n| Cycle 01 Green | 1 | 1 | 0 | The unchanged parity check passed |\\n| Cycle 02 Red | 27 | 21 | 6 | Expanded checks exposed missing input and row validation |\\n| Cycle 02 Green | 27 | 27 | 0 | Strict worker and shared codec passed |\\n| Cycle 03 Red | 29 | 28 | 1 | The bound-generator refusal check reproduced the review finding |\\n| Cycle 03 Green | 29 | 29 | 0 | The function-prototype fix passed all checks |\\n\\nThe [independent review](review.md) applies simplification, security, and performance review with zero current findings and one historical P2 fixed. The [contract review](contract-review.md), [evidence manifest](evidence.json), [operation record](operations.json), and [checksums](SHA256SUMS) preserve the source and receipt bindings. The [portable verifier](verify-evidence.mjs) checks saved data without evaluating producer code.\\n\\nThe tests use synthetic rows and an in-memory client/server/writer. A 9-button transcript completes transport while remaining outside the fixed research assessment. Original thrown and rejected values, including falsey values, propagate without further case or progress work. The caller still owns client abort/drain, harness disposal, actual actor retirement, file authenticity, and fixture cleanup. `workerFinished` denotes transcript completion.\\n\\nThe collector and live worker composition remain open under `tockteam-qwzg.8.13.8.1.9.2.3.7`. No IPC worker, filesystem fixture, host-resource sample, benchmark clock, actual addon, native menu, or performance measurement was exercised here. Product source remains `e78fb59dd37f3c8fab007af59a57cff6dcfd633f`, and the compatibility ledger remains `09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257`. The 735.324 ms saved-menu pause and the full 37-group, 131-clause goal with exactly three exclusions and approved extras remain incomplete.\\n\",\"operations\":{\"schemaVersion\":1,\"kind\":\"saved-menu-comparison-worker-source-audit\",\"actualSourceAudit\":{\"chunk_id\":\"facb6c\",\"wall_time_seconds\":0.0279485,\"exit_code\":0,\"original_token_count\":275,\"output\":\"{\\\"proofFilesRechecked\\\":98,\\\"originalApiReturnsJoined\\\":18,\\\"results\\\":[{\\\"root\\\":\\\"saved-menu-comparison-worker-cycle-01-red.noindex\\\",\\\"files\\\":14,\\\"executionChunk\\\":\\\"e87fc9\\\",\\\"tests\\\":1,\\\"passed\\\":0,\\\"failed\\\":1},{\\\"root\\\":\\\"saved-menu-comparison-worker-cycle-01-green.noindex\\\",\\\"files\\\":14,\\\"executionChunk\\\":\\\"bf40d1\\\",\\\"tests\\\":1,\\\"passed\\\":1,\\\"failed\\\":0},{\\\"root\\\":\\\"saved-menu-comparison-worker-cycle-02-red.noindex\\\",\\\"files\\\":17,\\\"executionChunk\\\":\\\"49d1fb\\\",\\\"tests\\\":27,\\\"passed\\\":21,\\\"failed\\\":6},{\\\"root\\\":\\\"saved-menu-comparison-worker-cycle-02-green.noindex\\\",\\\"files\\\":17,\\\"executionChunk\\\":\\\"3393b2\\\",\\\"tests\\\":27,\\\"passed\\\":27,\\\"failed\\\":0},{\\\"root\\\":\\\"saved-menu-comparison-worker-cycle-03-red.noindex\\\",\\\"files\\\":18,\\\"executionChunk\\\":\\\"b2c068\\\",\\\"tests\\\":29,\\\"passed\\\":28,\\\"failed\\\":1},{\\\"root\\\":\\\"saved-menu-comparison-worker-cycle-03-green.noindex\\\",\\\"files\\\":18,\\\"executionChunk\\\":\\\"144123\\\",\\\"tests\\\":29,\\\"passed\\\":29,\\\"failed\\\":0}],\\\"currentSourceIdentitiesMatched\\\":true,\\\"genuineBehaviourRedCount\\\":3,\\\"fixtureSetupFailureCount\\\":0,\\\"workerIpcLaunched\\\":false,\\\"filesystemFixtureCreated\\\":false,\\\"hostResourcesRead\\\":false,\\\"performanceMeasured\\\":false,\\\"fullGoalComplete\\\":false}\\n\"},\"actualSourceAuditProgram\":\"import assert from 'node:assert/strict'\\nimport { createHash } from 'node:crypto'\\nimport { execFileSync } from 'node:child_process'\\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\\nimport { basename, dirname, join } from 'node:path'\\nimport { pathToFileURL } from 'node:url'\\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\\nassert.equal(process.argv.length, 1)\\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\\nconst helperPath = join(work, helperName)\\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\\nconst folderIdentity = () => {\\n  assert.equal(realpathSync(work), work)\\n  const stat = lstatSync(work, { bigint: true })\\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\\n}\\nconst bootstrapFolder = folderIdentity()\\nfunction bootstrapHelper() {\\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\\n  assert.equal(realpathSync(helperPath), helperPath)\\n  const before = lstatSync(helperPath, { bigint: true })\\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\\n  assert.equal(before.size, 12476n)\\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\\n  const errors = []\\n  try {\\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\\n    const buffer = Buffer.alloc(12477)\\n    let total = 0\\n    while (total < buffer.length) {\\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\\n      if (count === 0) break\\n      total += count\\n    }\\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\\n  } catch (error) { errors.push(error) }\\n  try { closeSync(fd) } catch (error) { errors.push(error) }\\n  if (errors.length === 1) throw errors[0]\\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\\n  return identity\\n}\\nconst helperIdentity = bootstrapHelper()\\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\\nassert.deepEqual(bootstrapHelper(), helperIdentity)\\n\\n\\nconst definitions=[{\\\"suffix\\\":\\\"Cycle01Red\\\",\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-red.noindex\\\",\\\"moduleSha\\\":\\\"69a3d11f36eaefe24c35dcd0a37653736225a1acffacf6bd3f61c2a18d3a11ab\\\",\\\"codecSha\\\":\\\"7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7\\\",\\\"expanded\\\":false,\\\"tests\\\":1,\\\"pass\\\":0,\\\"fail\\\":1,\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"e43748\\\",\\\"wall_time_seconds\\\":0.138865792,\\\"exit_code\\\":0,\\\"original_token_count\\\":69,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-red.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":9,\\\\\\\"frozenBytes\\\\\\\":9025,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"4a2ac623efdbfd043c9cb56f81a9713fc958b837f46cbe250ef2088e55532299\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"2ff9e0\\\",\\\"wall_time_seconds\\\":0.000007125,\\\"exit_code\\\":0,\\\"original_token_count\\\":96,\\\"output\\\":\\\"freeze-saved-menu-comparison-worker-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-comparison-worker.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"e87fc9\\\",\\\"wall_time_seconds\\\":0.000005667,\\\"exit_code\\\":1,\\\"original_token_count\\\":246,\\\"output\\\":\\\"✖ comparison worker completes parity before saving or running any case (0.685125ms)\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 0\\\\nℹ fail 1\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 33.871375\\\\n\\\\n✖ failing tests:\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.test.mjs:5:1\\\\n✖ comparison worker completes parity before saving or running any case (0.685125ms)\\\\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\\\\n      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.test.mjs:8:3)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\\\\n    generatedMessage: false,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: undefined,\\\\n    operator: 'rejects',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\"}]]},{\\\"suffix\\\":\\\"Cycle01Green\\\",\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-green.noindex\\\",\\\"moduleSha\\\":\\\"879022b2217336f7127617b4636448f6914e79aaadfc533aaf8697f2a03040b8\\\",\\\"codecSha\\\":\\\"7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7\\\",\\\"expanded\\\":false,\\\"tests\\\":1,\\\"pass\\\":1,\\\"fail\\\":0,\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"ebfa4a\\\",\\\"wall_time_seconds\\\":0.144839292,\\\"exit_code\\\":0,\\\"original_token_count\\\":70,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-01-green.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":9,\\\\\\\"frozenBytes\\\\\\\":9029,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"f27bb908948d1ac61dfaa64e8169f3ea6719c1f58f1fbb5e99ee7d370ec5f999\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"cd57ea\\\",\\\"wall_time_seconds\\\":0.000005083,\\\"exit_code\\\":0,\\\"original_token_count\\\":96,\\\"output\\\":\\\"freeze-saved-menu-comparison-worker-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-comparison-worker.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"bf40d1\\\",\\\"wall_time_seconds\\\":0.00000625,\\\"exit_code\\\":0,\\\"original_token_count\\\":50,\\\"output\\\":\\\"✔ comparison worker completes parity before saving or running any case (0.444042ms)\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 1\\\\nℹ fail 0\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 33.880209\\\\n\\\"}]]},{\\\"suffix\\\":\\\"Cycle02Red\\\",\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex\\\",\\\"moduleSha\\\":\\\"879022b2217336f7127617b4636448f6914e79aaadfc533aaf8697f2a03040b8\\\",\\\"codecSha\\\":\\\"7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7\\\",\\\"expanded\\\":true,\\\"tests\\\":27,\\\"pass\\\":21,\\\"fail\\\":6,\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"dce47c\\\",\\\"wall_time_seconds\\\":0.146218416,\\\"exit_code\\\":0,\\\"original_token_count\\\":70,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":12,\\\\\\\"frozenBytes\\\\\\\":11921,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"ad8f619b9d25f9ae258e3e03a273eee7039ba230dd237cf381f59e73710b060c\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"5c042e\\\",\\\"wall_time_seconds\\\":0.000006792,\\\"exit_code\\\":0,\\\"original_token_count\\\":138,\\\"output\\\":\\\"freeze-saved-menu-comparison-worker-boundaries-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-checkpoints.test.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-worker-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-comparison-worker.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"49d1fb\\\",\\\"wall_time_seconds\\\":0.000006166,\\\"exit_code\\\":1,\\\"original_token_count\\\":2170,\\\"output\\\":\\\"✔ completed worker checkpoints return a frozen, copied assessment for the 64-button matrix (4.989959ms)\\\\n✔ every valid unfinished prefix remains incomplete and unevaluated (7.309416ms)\\\\n✔ each false parent control keeps a complete transcript unevaluated (5.068167ms)\\\\n✔ configuration, identity, controls, and checkpoint arrays require exact own-data shapes (0.926458ms)\\\\n✔ each foreign identity field invalidates otherwise valid checkpoint provenance (1.580542ms)\\\\n✔ checkpoint path, byte count, digest, owner, and global sequence tampering is rejected (0.948208ms)\\\\n✔ stage transitions reject duplicate, missing, mismatched, parent, unknown, early, and repeated finish events (5.755708ms)\\\\n✔ finish metadata must report exactly nine completed cases (3.360416ms)\\\\n✔ row JSON must be canonical and satisfy tuple, timing, cleanup, and native-call bounds (9.260833ms)\\\\n✔ worker-authored cleanup and result claims are rejected even when checkpoint encoding accepts them (3.312ms)\\\\n✔ expected button bounds are enforced, while a smaller valid matrix cannot earn research assessment (1.66775ms)\\\\n✔ global sequence gaps are valid, request sequences stay contiguous, and reserved bindings are checked (1.907833ms)\\\\n✔ accessors and proxies are rejected before any user trap or getter runs (0.678667ms)\\\\n✔ safe null-prototype records and checkpoint arrays remain admissible (1.210875ms)\\\\n✔ a worker matrix cannot complete without its before-case checkpoints (2.594667ms)\\\\n✔ the worker emits the full rotated 19-checkpoint transcript and returns only completion (6.031084ms)\\\\n✔ parity, before, after, next-case, and finish are strict await fences (0.491ms)\\\\n✔ port failures preserve even falsey original rejection values and stop later work (0.408417ms)\\\\n✖ row schema, own-data shape, and case tuple failures stop before the after checkpoint (0.471916ms)\\\\n✖ times and native-call arrays must be finite, nonnegative, dense, and case-sized (0.186875ms)\\\\n✖ the four-field configuration rejects accessors, proxies, omissions, and extra fields without hooks (0.182542ms)\\\\n✖ all three ports reject proxy and generator functions before invocation (0.1215ms)\\\\n✖ invalid expected button counts reject before invoking any port (0.113917ms)\\\\n✔ row mutation while after-case is pending cannot alter the already serialized checkpoint (1.931667ms)\\\\n✖ safe null-prototype inputs and reordered row fields produce canonical copied metadata (0.294666ms)\\\\n✔ nine-button observations complete transport but stay outside the fixed research gate (2.1435ms)\\\\n✔ comparison worker completes parity before saving or running any case (0.650041ms)\\\\nℹ tests 27\\\\nℹ suites 0\\\\nℹ pass 21\\\\nℹ fail 6\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 89.000916\\\\n\\\\n✖ failing tests:\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:179:1\\\\n✖ row schema, own-data shape, and case tuple failures stop before the after checkpoint (0.471916ms)\\\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\\\n  \\\\n  false !== true\\\\n  \\\\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:196:12)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\\\\n    generatedMessage: true,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: false,\\\\n    expected: true,\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:213:1\\\\n✖ times and native-call arrays must be finite, nonnegative, dense, and case-sized (0.186875ms)\\\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\\\n  \\\\n  false !== true\\\\n  \\\\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:225:12)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\\\\n    generatedMessage: true,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: false,\\\\n    expected: true,\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:251:1\\\\n✖ the four-field configuration rejects accessors, proxies, omissions, and extra fields without hooks (0.182542ms)\\\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\\\n  \\\\n  false !== true\\\\n  \\\\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:258:12)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\\\\n    generatedMessage: true,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: false,\\\\n    expected: true,\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:269:1\\\\n✖ all three ports reject proxy and generator functions before invocation (0.1215ms)\\\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\\\n  \\\\n  false !== true\\\\n  \\\\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:279:14)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\\\\n    generatedMessage: true,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: false,\\\\n    expected: true,\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:286:1\\\\n✖ invalid expected button counts reject before invoking any port (0.113917ms)\\\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\\\n  \\\\n  false !== true\\\\n  \\\\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:292:12)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\\\\n    generatedMessage: true,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: false,\\\\n    expected: true,\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:330:1\\\\n✖ safe null-prototype inputs and reordered row fields produce canonical copied metadata (0.294666ms)\\\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\\\n  + actual - expected\\\\n  \\\\n  + '{\\\\\\\"nativeCallMs\\\\\\\":[],\\\\\\\"runtimeCalls\\\\\\\":0,\\\\\\\"closedControllers\\\\\\\":64,\\\\\\\"restoredButtons\\\\\\\":64,\\\\\\\"maxEventLoopGapMs\\\\\\\":100,\\\\\\\"wallMs\\\\\\\":100,\\\\\\\"comparator\\\\\\\":\\\\\\\"current-node\\\\\\\",\\\\\\\"round\\\\\\\":0}'\\\\n  - '{\\\\\\\"round\\\\\\\":0,\\\\\\\"comparator\\\\\\\":\\\\\\\"current-node\\\\\\\",\\\\\\\"wallMs\\\\\\\":100,\\\\\\\"maxEventLoopGapMs\\\\\\\":100,\\\\\\\"restoredButtons\\\\\\\":64,\\\\\\\"closedControllers\\\\\\\":64,\\\\\\\"runtimeCalls\\\\\\\":0,\\\\\\\"nativeCallMs\\\\\\\":[]}'\\\\n  \\\\n      at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:345:12\\\\n      at Array.forEach (<anonymous>)\\\\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs:344:9)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\\\\n    generatedMessage: true,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: '{\\\\\\\"nativeCallMs\\\\\\\":[],\\\\\\\"runtimeCalls\\\\\\\":0,\\\\\\\"closedControllers\\\\\\\":64,\\\\\\\"restoredButtons\\\\\\\":64,\\\\\\\"maxEventLoopGapMs\\\\\\\":100,\\\\\\\"wallMs\\\\\\\":100,\\\\\\\"comparator\\\\\\\":\\\\\\\"current-node\\\\\\\",\\\\\\\"round\\\\\\\":0}',\\\\n    expected: '{\\\\\\\"round\\\\\\\":0,\\\\\\\"comparator\\\\\\\":\\\\\\\"current-node\\\\\\\",\\\\\\\"wallMs\\\\\\\":100,\\\\\\\"maxEventLoopGapMs\\\\\\\":100,\\\\\\\"restoredButtons\\\\\\\":64,\\\\\\\"closedControllers\\\\\\\":64,\\\\\\\"runtimeCalls\\\\\\\":0,\\\\\\\"nativeCallMs\\\\\\\":[]}',\\\\n    operator: 'strictEqual',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\"}]]},{\\\"suffix\\\":\\\"Cycle02Green\\\",\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-green.noindex\\\",\\\"moduleSha\\\":\\\"84ac9462848ea725e760bd18b731bba9f72e3a88f36b1a2ff5d1682ae9d655e1\\\",\\\"codecSha\\\":\\\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\\\",\\\"expanded\\\":true,\\\"tests\\\":27,\\\"pass\\\":27,\\\"fail\\\":0,\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"f39743\\\",\\\"wall_time_seconds\\\":0.148040916,\\\"exit_code\\\":0,\\\"original_token_count\\\":70,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-02-green.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":12,\\\\\\\"frozenBytes\\\\\\\":11937,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"c0f520182a8dc5e50a5b05939d78d53f15978e12fef9ff8947f2f211a52a91f5\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"10e94e\\\",\\\"wall_time_seconds\\\":0.000006542,\\\"exit_code\\\":0,\\\"original_token_count\\\":138,\\\"output\\\":\\\"freeze-saved-menu-comparison-worker-boundaries-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-checkpoints.test.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-worker-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-comparison-worker.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"3393b2\\\",\\\"wall_time_seconds\\\":0.000005875,\\\"exit_code\\\":0,\\\"original_token_count\\\":688,\\\"output\\\":\\\"✔ completed worker checkpoints return a frozen, copied assessment for the 64-button matrix (5.361416ms)\\\\n✔ every valid unfinished prefix remains incomplete and unevaluated (7.498334ms)\\\\n✔ each false parent control keeps a complete transcript unevaluated (4.784792ms)\\\\n✔ configuration, identity, controls, and checkpoint arrays require exact own-data shapes (0.865792ms)\\\\n✔ each foreign identity field invalidates otherwise valid checkpoint provenance (1.479ms)\\\\n✔ checkpoint path, byte count, digest, owner, and global sequence tampering is rejected (0.948667ms)\\\\n✔ stage transitions reject duplicate, missing, mismatched, parent, unknown, early, and repeated finish events (5.154541ms)\\\\n✔ finish metadata must report exactly nine completed cases (3.068458ms)\\\\n✔ row JSON must be canonical and satisfy tuple, timing, cleanup, and native-call bounds (8.809042ms)\\\\n✔ worker-authored cleanup and result claims are rejected even when checkpoint encoding accepts them (2.928708ms)\\\\n✔ expected button bounds are enforced, while a smaller valid matrix cannot earn research assessment (1.523917ms)\\\\n✔ global sequence gaps are valid, request sequences stay contiguous, and reserved bindings are checked (1.654625ms)\\\\n✔ accessors and proxies are rejected before any user trap or getter runs (0.584208ms)\\\\n✔ safe null-prototype records and checkpoint arrays remain admissible (1.17975ms)\\\\n✔ a worker matrix cannot complete without its before-case checkpoints (2.844875ms)\\\\n✔ the worker emits the full rotated 19-checkpoint transcript and returns only completion (6.8955ms)\\\\n✔ parity, before, after, next-case, and finish are strict await fences (0.506666ms)\\\\n✔ port failures preserve even falsey original rejection values and stop later work (0.415208ms)\\\\n✔ row schema, own-data shape, and case tuple failures stop before the after checkpoint (0.293958ms)\\\\n✔ times and native-call arrays must be finite, nonnegative, dense, and case-sized (0.384417ms)\\\\n✔ the four-field configuration rejects accessors, proxies, omissions, and extra fields without hooks (0.114875ms)\\\\n✔ all three ports reject proxy and generator functions before invocation (0.137042ms)\\\\n✔ invalid expected button counts reject before invoking any port (0.07325ms)\\\\n✔ row mutation while after-case is pending cannot alter the already serialized checkpoint (2.239875ms)\\\\n✔ safe null-prototype inputs and reordered row fields produce canonical copied metadata (0.2365ms)\\\\n✔ nine-button observations complete transport but stay outside the fixed research gate (2.034ms)\\\\n✔ comparison worker completes parity before saving or running any case (0.563708ms)\\\\nℹ tests 27\\\\nℹ suites 0\\\\nℹ pass 27\\\\nℹ fail 0\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 87.207041\\\\n\\\"}]]},{\\\"suffix\\\":\\\"Cycle03Red\\\",\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-03-red.noindex\\\",\\\"moduleSha\\\":\\\"84ac9462848ea725e760bd18b731bba9f72e3a88f36b1a2ff5d1682ae9d655e1\\\",\\\"codecSha\\\":\\\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\\\",\\\"expanded\\\":true,\\\"bound\\\":true,\\\"tests\\\":29,\\\"pass\\\":28,\\\"fail\\\":1,\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"35ecd4\\\",\\\"wall_time_seconds\\\":0.1544435,\\\"exit_code\\\":0,\\\"original_token_count\\\":70,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-03-red.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":13,\\\\\\\"frozenBytes\\\\\\\":12909,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"4f5de6638fa4698c05781eaa4d9e7272af5cfb6d2958275ff54729438aa3c37d\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"26d3fc\\\",\\\"wall_time_seconds\\\":0.000006584,\\\"exit_code\\\":0,\\\"original_token_count\\\":154,\\\"output\\\":\\\"freeze-saved-menu-comparison-worker-bound-functions-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-checkpoints.test.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-worker-bound-functions.test.mjs: OK\\\\nsaved-menu-comparison-worker-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-comparison-worker.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"b2c068\\\",\\\"wall_time_seconds\\\":0.000005416,\\\"exit_code\\\":1,\\\"original_token_count\\\":939,\\\"output\\\":\\\"✔ completed worker checkpoints return a frozen, copied assessment for the 64-button matrix (4.6795ms)\\\\n✔ every valid unfinished prefix remains incomplete and unevaluated (7.860875ms)\\\\n✔ each false parent control keeps a complete transcript unevaluated (5.558583ms)\\\\n✔ configuration, identity, controls, and checkpoint arrays require exact own-data shapes (0.872ms)\\\\n✔ each foreign identity field invalidates otherwise valid checkpoint provenance (1.549709ms)\\\\n✔ checkpoint path, byte count, digest, owner, and global sequence tampering is rejected (0.860625ms)\\\\n✔ stage transitions reject duplicate, missing, mismatched, parent, unknown, early, and repeated finish events (5.215541ms)\\\\n✔ finish metadata must report exactly nine completed cases (3.275917ms)\\\\n✔ row JSON must be canonical and satisfy tuple, timing, cleanup, and native-call bounds (9.176917ms)\\\\n✔ worker-authored cleanup and result claims are rejected even when checkpoint encoding accepts them (3.13875ms)\\\\n✔ expected button bounds are enforced, while a smaller valid matrix cannot earn research assessment (1.623792ms)\\\\n✔ global sequence gaps are valid, request sequences stay contiguous, and reserved bindings are checked (1.860458ms)\\\\n✔ accessors and proxies are rejected before any user trap or getter runs (0.675833ms)\\\\n✔ safe null-prototype records and checkpoint arrays remain admissible (1.253625ms)\\\\n✔ a worker matrix cannot complete without its before-case checkpoints (2.393916ms)\\\\n✖ bound generator ports are rejected before parity, cases, or progress can run (1.451708ms)\\\\n✔ bound ordinary and async function ports remain usable (0.466667ms)\\\\n✔ the worker emits the full rotated 19-checkpoint transcript and returns only completion (6.59675ms)\\\\n✔ parity, before, after, next-case, and finish are strict await fences (0.564833ms)\\\\n✔ port failures preserve even falsey original rejection values and stop later work (0.481166ms)\\\\n✔ row schema, own-data shape, and case tuple failures stop before the after checkpoint (0.327958ms)\\\\n✔ times and native-call arrays must be finite, nonnegative, dense, and case-sized (0.50125ms)\\\\n✔ the four-field configuration rejects accessors, proxies, omissions, and extra fields without hooks (0.157042ms)\\\\n✔ all three ports reject proxy and generator functions before invocation (0.146333ms)\\\\n✔ invalid expected button counts reject before invoking any port (0.078083ms)\\\\n✔ row mutation while after-case is pending cannot alter the already serialized checkpoint (2.201542ms)\\\\n✔ safe null-prototype inputs and reordered row fields produce canonical copied metadata (0.217875ms)\\\\n✔ nine-button observations complete transport but stay outside the fixed research gate (2.213167ms)\\\\n✔ comparison worker completes parity before saving or running any case (0.858833ms)\\\\nℹ tests 29\\\\nℹ suites 0\\\\nℹ pass 28\\\\nℹ fail 1\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 86.434166\\\\n\\\\n✖ failing tests:\\\\n\\\\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker-bound-functions.test.mjs:5:1\\\\n✖ bound generator ports are rejected before parity, cases, or progress can run (1.451708ms)\\\\n  AssertionError [ERR_ASSERTION]: Missing expected rejection (TypeError).\\\\n      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker-bound-functions.test.mjs:23:7)\\\\n      at async Test.run (node:internal/test_runner/test:1404:7)\\\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\\\\n    generatedMessage: false,\\\\n    code: 'ERR_ASSERTION',\\\\n    actual: undefined,\\\\n    operator: 'rejects',\\\\n    diff: 'simple'\\\\n  }\\\\n\\\"}]]},{\\\"suffix\\\":\\\"Cycle03Green\\\",\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-03-green.noindex\\\",\\\"moduleSha\\\":\\\"450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a\\\",\\\"codecSha\\\":\\\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\\\",\\\"expanded\\\":true,\\\"bound\\\":true,\\\"tests\\\":29,\\\"pass\\\":29,\\\"fail\\\":0,\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"c67377\\\",\\\"wall_time_seconds\\\":0.141735875,\\\"exit_code\\\":0,\\\"original_token_count\\\":70,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-cycle-03-green.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":13,\\\\\\\"frozenBytes\\\\\\\":12921,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"315d531ad7e383deaf3f8052701c6123db4697f0f689b27caa72988f8a019d3e\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"adf442\\\",\\\"wall_time_seconds\\\":0.000006084,\\\"exit_code\\\":0,\\\"original_token_count\\\":154,\\\"output\\\":\\\"freeze-saved-menu-comparison-worker-bound-functions-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-checkpoints.test.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-worker-bound-functions.test.mjs: OK\\\\nsaved-menu-comparison-worker-boundaries.test.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-comparison-worker.test.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"144123\\\",\\\"wall_time_seconds\\\":0.000006166,\\\"exit_code\\\":0,\\\"original_token_count\\\":731,\\\"output\\\":\\\"✔ completed worker checkpoints return a frozen, copied assessment for the 64-button matrix (4.976834ms)\\\\n✔ every valid unfinished prefix remains incomplete and unevaluated (7.57075ms)\\\\n✔ each false parent control keeps a complete transcript unevaluated (5.167125ms)\\\\n✔ configuration, identity, controls, and checkpoint arrays require exact own-data shapes (0.853375ms)\\\\n✔ each foreign identity field invalidates otherwise valid checkpoint provenance (1.536875ms)\\\\n✔ checkpoint path, byte count, digest, owner, and global sequence tampering is rejected (0.8615ms)\\\\n✔ stage transitions reject duplicate, missing, mismatched, parent, unknown, early, and repeated finish events (5.407291ms)\\\\n✔ finish metadata must report exactly nine completed cases (3.00275ms)\\\\n✔ row JSON must be canonical and satisfy tuple, timing, cleanup, and native-call bounds (8.89225ms)\\\\n✔ worker-authored cleanup and result claims are rejected even when checkpoint encoding accepts them (3.312667ms)\\\\n✔ expected button bounds are enforced, while a smaller valid matrix cannot earn research assessment (1.695125ms)\\\\n✔ global sequence gaps are valid, request sequences stay contiguous, and reserved bindings are checked (1.82325ms)\\\\n✔ accessors and proxies are rejected before any user trap or getter runs (0.672542ms)\\\\n✔ safe null-prototype records and checkpoint arrays remain admissible (1.207667ms)\\\\n✔ a worker matrix cannot complete without its before-case checkpoints (2.568833ms)\\\\n✔ bound generator ports are rejected before parity, cases, or progress can run (0.572666ms)\\\\n✔ bound ordinary and async function ports remain usable (0.682375ms)\\\\n✔ the worker emits the full rotated 19-checkpoint transcript and returns only completion (6.63625ms)\\\\n✔ parity, before, after, next-case, and finish are strict await fences (0.502458ms)\\\\n✔ port failures preserve even falsey original rejection values and stop later work (0.522042ms)\\\\n✔ row schema, own-data shape, and case tuple failures stop before the after checkpoint (0.32825ms)\\\\n✔ times and native-call arrays must be finite, nonnegative, dense, and case-sized (0.513208ms)\\\\n✔ the four-field configuration rejects accessors, proxies, omissions, and extra fields without hooks (0.133916ms)\\\\n✔ all three ports reject proxy and generator functions before invocation (0.185416ms)\\\\n✔ invalid expected button counts reject before invoking any port (0.094583ms)\\\\n✔ row mutation while after-case is pending cannot alter the already serialized checkpoint (2.174458ms)\\\\n✔ safe null-prototype inputs and reordered row fields produce canonical copied metadata (0.250291ms)\\\\n✔ nine-button observations complete transport but stay outside the fixed research gate (2.238875ms)\\\\n✔ comparison worker completes parity before saving or running any case (0.833167ms)\\\\nℹ tests 29\\\\nℹ suites 0\\\\nℹ pass 29\\\\nℹ fail 0\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 86.290916\\\\n\\\"}]]}]\\nlet files=0,joins=0,tests=0,passed=0,failed=0\\nconst results=[]\\nfor(const definition of definitions){\\n const root=definition.root,frozenFile=checkedFile(join(root,'frozen.json'),65536),frozen=JSON.parse(frozenFile.content)\\n assert.deepEqual(directoryPin(root,true),frozen.proofRoot)\\n assert.equal(frozen.sourceHead,definition.expanded?'5734107bb9915377b949d2e9eb6c3ddba84cc8eb':'cf4fe3d8d1415ae799ee4997ddc93283288b0bea')\\n assert.equal(frozen.fullGoalComplete,false);assert.equal(frozen.sources.length,definition.bound?13:definition.expanded?12:9)\\n const names=frozen.sources.map(row=>row.name).concat('frozen.json','SHA256SUMS',...definition.records.map(row=>row[0]))\\n assert.equal(names.length,definition.bound?18:definition.expanded?17:14);assert.deepEqual(readdirSync(root).sort(),names.sort())\\n for(const source of frozen.sources){\\n  const copy=checkedFile(join(root,source.name),65536)\\n  assert.equal(copy.sha256,source.sha256);assert.equal(copy.bytes,source.bytes);assert.deepEqual(copy.identity,source.copyIdentity)\\n  if(definition.suffix==='Cycle03Green'){\\n   const current=checkedFile(source.originalPath,65536);assert.equal(current.sha256,source.sha256);assert.deepEqual(current.identity,source.originalIdentity)\\n  }\\n }\\n assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-worker.mjs').sha256,definition.moduleSha)\\n assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-checkpoints.mjs').sha256,definition.codecSha)\\n assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-worker.test.mjs').sha256,'789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513')\\n if(definition.expanded)assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-worker-boundaries.test.mjs').sha256,'2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138')\\n if(definition.bound)assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-worker-bound-functions.test.mjs').sha256,'6419d72bde0b2152e6afa9be0348c0c96eb04345f4e6c95ef493e4251448a7a1')\\n const selectors=['saved-menu-comparison-worker.test.mjs',...(definition.expanded?['saved-menu-comparison-worker-boundaries.test.mjs',...(definition.bound?['saved-menu-comparison-worker-bound-functions.test.mjs']:[]),'saved-menu-comparison-checkpoints.test.mjs','saved-menu-comparison-checkpoints-boundaries.test.mjs']:[])]\\n assert.deepEqual(frozen.invocation.args,['--test','--test-concurrency=4',...selectors.map(name=>join(root,name))])\\n const wantedSums=[...frozen.sources.map(row=>({name:row.name,sha256:row.sha256})),{name:'frozen.json',sha256:frozenFile.sha256}].sort((a,b)=>a.name<b.name?-1:1)\\n assert.equal(checkedFile(join(root,'SHA256SUMS'),65536).content.toString('utf8'),wantedSums.map(row=>row.sha256+'  '+row.name).join('\\\\n')+'\\\\n')\\n for(const[name,value]of definition.records){\\n  assert.equal(Object.hasOwn(value,'session_id'),false);assert.ok(Number.isSafeInteger(value.exit_code))\\n  assert.ok(checkedFile(join(root,name),65536).content.equals(Buffer.from(JSON.stringify(value,null,2)+'\\\\n')));joins++\\n }\\n const freeze=JSON.parse(definition.records[0][1].output),actual=definition.records[2][1]\\n assert.equal(freeze.root,root);assert.equal(freeze.sourceFiles,frozen.sources.length);assert.equal(freeze.frozenSha256,frozenFile.sha256);assert.equal(freeze.frozenBytes,frozenFile.bytes)\\n assert.equal(definition.records[0][1].exit_code,0);assert.equal(definition.records[1][1].exit_code,0)\\n assert.equal(definition.records[1][1].output,wantedSums.map(row=>row.name+': OK').join('\\\\n')+'\\\\n')\\n assert.equal(actual.exit_code,definition.fail?1:0)\\n for(const[key,value]of Object.entries({tests:definition.tests,pass:definition.pass,fail:definition.fail,cancelled:0,skipped:0,todo:0}))assert.match(actual.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))\\n assert.equal(/Warning:|unhandledRejection|asynchronous activity/iu.test(actual.output),false)\\n if(definition.suffix==='Cycle01Red')assert.match(actual.output,/Missing expected rejection/u)\\n assert.deepEqual(directoryPin(root,true),frozen.proofRoot)\\n files+=names.length;tests+=definition.tests;passed+=definition.pass;failed+=definition.fail\\n results.push({root:basename(root),files:names.length,executionChunk:actual.chunk_id,tests:definition.tests,passed:definition.pass,failed:definition.fail})\\n}\\nassert.equal(files,98);assert.equal(joins,18);assert.equal(tests,114);assert.equal(passed,106);assert.equal(failed,8)\\nconst git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})\\nassert.equal(git(['rev-parse','HEAD']).trim(),'5734107bb9915377b949d2e9eb6c3ddba84cc8eb')\\nassert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')\\nassert.equal(checkedFile(process.execPath,121911744,false).sha256,'9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')\\nassert.equal(checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false).sha256,'09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257')\\nconsole.log(JSON.stringify({proofFilesRechecked:files,originalApiReturnsJoined:joins,results,currentSourceIdentitiesMatched:true,genuineBehaviourRedCount:3,fixtureSetupFailureCount:0,workerIpcLaunched:false,filesystemFixtureCreated:false,hostResourcesRead:false,performanceMeasured:false,fullGoalComplete:false}))\\n\",\"trustedOperationOriginRequired\":true,\"producerCodeEvaluatedByAudit\":false,\"fullGoalComplete\":false}}\nconst sourceHead = '5734107bb9915377b949d2e9eb6c3ddba84cc8eb'\nconst productSourceCommit = 'e78fb59dd37f3c8fab007af59a57cff6dcfd633f'\nconst ledgerSha256 = '09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257'\nconst destination = join(repo, '.beads/reports/2026-11-01-raycast-comparison-worker-adapter')\nconst git = args => execFileSync('/usr/bin/git', args, { cwd: repo, encoding: 'utf8', timeout: 5000, maxBuffer: 1048576,\n  env: { HOME: process.env.HOME, PATH: '/usr/bin:/bin', LANG: 'C', LC_ALL: 'C' } })\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['status', '--porcelain=v1', '-z', '--untracked-files=all']), '')\nconst runtime = checkedFile(process.execPath, 121911744, false)\nassert.equal(runtime.sha256, '9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')\nconst ledgerPath = join(repo, '.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json')\nconst ledger = checkedFile(ledgerPath, 1048576, false); assert.equal(ledger.sha256, ledgerSha256)\nconst inputs = [], sourceRoots = []\nfor (const definition of config.roots) {\n  const root = join(work, definition.name), frozenFile = checkedFile(join(root, 'frozen.json'), 65536)\n  const frozen = JSON.parse(frozenFile.content)\n  assert.equal(frozen.sourceHead, definition.sourceHead); assert.equal(frozen.fullGoalComplete, false)\n  assert.deepEqual(directoryPin(root, true), frozen.proofRoot)\n  const names = frozen.sources.map(row => row.name).concat('frozen.json', 'SHA256SUMS', 'freeze-exec-result.json', 'external-preflight-exec-result.json', 'exec-result.json')\n  assert.equal(names.length, definition.fileCount)\n  assert.deepEqual(readdirSync(root).sort(), [...names].sort())\n  const local = names.map(name => {\n    const file = checkedFile(join(root, name), 65536)\n    if (frozen.sources.some(source => source.name === name)) {\n      const source = frozen.sources.find(source => source.name === name)\n      assert.equal(file.sha256, source.sha256); assert.equal(file.bytes, source.bytes)\n      assert.deepEqual(file.identity, source.copyIdentity)\n    }\n    return { path: 'proof/' + definition.name + '/' + name, originalPath: join(root, name), ...file }\n  })\n  const freeze = JSON.parse(JSON.parse(local.find(row => row.path.endsWith('/freeze-exec-result.json')).content).output)\n  assert.equal(freeze.root, root); assert.equal(freeze.frozenSha256, frozenFile.sha256); assert.equal(freeze.frozenBytes, frozenFile.bytes)\n  const actual = JSON.parse(local.find(row => row.path.endsWith('/exec-result.json')).content)\n  assert.equal(actual.exit_code, definition.expectedExit); assert.equal(Object.hasOwn(actual, 'session_id'), false)\n  const expected = { ...definition.counts, cancelled: 0, skipped: 0, todo: 0 }\n  for (const [key, value] of Object.entries(expected)) assert.match(actual.output, new RegExp('^ℹ ' + key + ' ' + value + '$', 'mu'))\n  assert.equal(frozen.sources.find(row => row.name === 'saved-menu-comparison-worker.mjs').sha256, definition.moduleSha)\n  assert.equal(frozen.sources.find(row => row.name === 'saved-menu-comparison-worker.test.mjs').sha256, definition.testSha)\n  if (definition.boundarySha) assert.equal(frozen.sources.find(row => row.name === 'saved-menu-comparison-worker-boundaries.test.mjs').sha256, definition.boundarySha)\n  assert.equal(frozen.sources.find(row => row.name === 'saved-menu-comparison-checkpoints.mjs').sha256, definition.codecSha)\n  inputs.push(...local); sourceRoots.push({ root, pin: frozen.proofRoot })\n}\nassert.equal(inputs.length, 98)\nfor (const [name, path, expected] of [\n  ['review.md', join(work, 'saved-menu-comparison-worker-strict-review.md'), 'c6c42442733a7f482355a5db83874a71d3929c633a0b2ef564087cc66c2f4213'],\n  ['contract-review.md', join(work, 'saved-menu-comparison-worker-contract-review.md'), 'aba9e39e292b47e844083d03e0ec0601f538a3a0984cd594e37802170b94ed9a'],\n  ['verify-evidence.mjs', join(work, 'verify-saved-menu-comparison-worker-evidence.mjs'), config.verifierSha256],\n]) {\n  const file = checkedFile(path, 65536); assert.equal(file.sha256, expected)\n  inputs.push({ path: name, originalPath: path, ...file })\n}\nassert.equal(inputs.length, 101)\nconst inline = [\n  { path: 'report.md', content: Buffer.from(config.report) },\n  { path: 'operations.json', content: Buffer.from(JSON.stringify(config.operations, null, 2) + '\\n') },\n]\nfor (const item of inline) assert.ok(item.content.length <= 65536)\nconst parentPin = directoryPin(dirname(destination)); assert.throws(() => lstatSync(destination), { code: 'ENOENT' })\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['status', '--porcelain=v1', '-z', '--untracked-files=all']), '')\nassert.deepEqual(directoryPin(dirname(destination)), parentPin)\nmkdirSync(destination, { mode: 0o700 })\nconst rootPin = directoryPin(destination, true), directories = new Map([[destination, rootPin]])\nfunction makeDirectory(path) {\n  assert.deepEqual(directoryPin(destination, true), rootPin)\n  mkdirSync(path, { mode: 0o700 }); directories.set(path, directoryPin(path, true))\n}\nmakeDirectory(join(destination, 'proof'))\nfor (const definition of config.roots) makeDirectory(join(destination, 'proof', definition.name))\nfunction save(relative, content) {\n  assert.ok(content.length <= 65536)\n  const path = join(destination, relative), parent = dirname(path)\n  assert.deepEqual(directoryPin(destination, true), rootPin); assert.deepEqual(directoryPin(parent, true), directories.get(parent))\n  const fd = openSync(path, 'wx', 0o600), errors = []\n  let identity\n  try { writeFileSync(fd, content); fsyncSync(fd); identity = full(fstatSync(fd, { bigint: true })) } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Checkpoint publication write and close failed', { cause: errors[0] })\n  const selected = checkedFile(path, 65536)\n  assert.ok(selected.content.equals(content)); assert.deepEqual(selected.identity, identity)\n  assert.deepEqual(directoryPin(parent, true), directories.get(parent)); assert.deepEqual(directoryPin(destination, true), rootPin)\n  return selected\n}\nconst artifacts = []\nfor (const input of [...inputs, ...inline]) {\n  const saved = save(input.path, input.content)\n  artifacts.push({ path: input.path, bytes: saved.bytes, sha256: saved.sha256, sourceIdentity: input.identity ?? saved.identity })\n}\nassert.equal(artifacts.length, 103); artifacts.sort((a, b) => a.path < b.path ? -1 : 1)\nconst evidence = save('evidence.json', Buffer.from(JSON.stringify({ schemaVersion: 1, kind: 'saved-menu-comparison-worker-evidence',\n  sourceHead, productSourceCommit, ledgerSha256, artifacts, fullGoalComplete: false }, null, 2) + '\\n'))\nconst entries = [...artifacts, { path: 'evidence.json', bytes: evidence.bytes, sha256: evidence.sha256 }]\nconst sums = [...entries].sort((a, b) => a.path < b.path ? -1 : 1).map(row => row.sha256 + '  ' + row.path).join('\\n') + '\\n'\nconst checksums = save('SHA256SUMS', Buffer.from(sums))\nfor (const input of inputs) {\n  const current = checkedFile(input.originalPath, 65536)\n  assert.equal(current.sha256, input.sha256); assert.deepEqual(current.identity, input.identity)\n}\nfor (const entry of entries) {\n  const saved = checkedFile(join(destination, entry.path), 65536)\n  assert.equal(saved.sha256, entry.sha256); assert.equal(saved.bytes, entry.bytes)\n}\nfor (const { root, pin } of sourceRoots) assert.deepEqual(directoryPin(root, true), pin)\nfor (const [path, pin] of directories) assert.deepEqual(directoryPin(path, true), pin)\nassert.deepEqual(checkedFile(ledgerPath, 1048576, false), ledger)\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['diff', '--name-only']), ''); assert.equal(git(['diff', '--cached', '--name-only']), '')\nconst prefix = '.beads/reports/2026-11-01-raycast-comparison-worker-adapter/'\nfor (const line of git(['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\\0').filter(Boolean)) {\n  assert.equal(line.slice(0, 3), '?? '); assert.ok(line.slice(3).startsWith(prefix))\n}\nassert.deepEqual(bootstrapHelper(), helperIdentity)\nconsole.log(JSON.stringify({ root: destination, files: 105, proofFiles: 98, artifacts: 103, evidence: { bytes: evidence.bytes, sha256: evidence.sha256 },\n  checksums: { bytes: checksums.bytes, sha256: checksums.sha256 }, producerCodeEvaluated: false, fullGoalComplete: false }))\n",
+  "publisherSyntax": {
+    "chunk_id": "97489e",
+    "wall_time_seconds": 0.00000625,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "externalChecks": {
+    "chunk_id": "589de8",
+    "wall_time_seconds": 0.000005666,
+    "exit_code": 0,
+    "original_token_count": 2356,
+    "output": "contract-review.md: OK\nevidence.json: OK\noperations.json: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/freeze-saved-menu-comparison-worker-proof.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/frozen.json: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-worker.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/freeze-saved-menu-comparison-worker-proof.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/frozen.json: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/freeze-saved-menu-comparison-worker-boundaries-proof.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/frozen.json: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-checkpoints.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-worker-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-worker.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/freeze-saved-menu-comparison-worker-boundaries-proof.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/frozen.json: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/freeze-saved-menu-comparison-worker-bound-functions-proof.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/frozen.json: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-checkpoints.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker-bound-functions.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/freeze-saved-menu-comparison-worker-bound-functions-proof.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/frozen.json: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-checkpoints.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker-bound-functions.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker.test.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-worker-progress.mjs: OK\nreport.md: OK\nreview.md: OK\nverify-evidence.mjs: OK\n"
+  },
+  "portableVerification": {
+    "chunk_id": "01f142",
+    "wall_time_seconds": 0.000006917,
+    "exit_code": 0,
+    "original_token_count": 99,
+    "output": "{\"archiveFilesVerified\":105,\"proofFilesVerified\":98,\"originalApiReturnsRead\":18,\"testExecutions\":6,\"tests\":114,\"passed\":106,\"failed\":8,\"genuineBehaviourRedCount\":3,\"fixtureSetupFailureCount\":0,\"producerCodeEvaluated\":false,\"originAuthenticationEstablished\":false,\"currentSourceCustodyEstablished\":false,\"cleanupAuthorityEstablished\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+  },
+  "actualSourceAudit": {
+    "chunk_id": "facb6c",
+    "wall_time_seconds": 0.0279485,
+    "exit_code": 0,
+    "original_token_count": 275,
+    "output": "{\"proofFilesRechecked\":98,\"originalApiReturnsJoined\":18,\"results\":[{\"root\":\"saved-menu-comparison-worker-cycle-01-red.noindex\",\"files\":14,\"executionChunk\":\"e87fc9\",\"tests\":1,\"passed\":0,\"failed\":1},{\"root\":\"saved-menu-comparison-worker-cycle-01-green.noindex\",\"files\":14,\"executionChunk\":\"bf40d1\",\"tests\":1,\"passed\":1,\"failed\":0},{\"root\":\"saved-menu-comparison-worker-cycle-02-red.noindex\",\"files\":17,\"executionChunk\":\"49d1fb\",\"tests\":27,\"passed\":21,\"failed\":6},{\"root\":\"saved-menu-comparison-worker-cycle-02-green.noindex\",\"files\":17,\"executionChunk\":\"3393b2\",\"tests\":27,\"passed\":27,\"failed\":0},{\"root\":\"saved-menu-comparison-worker-cycle-03-red.noindex\",\"files\":18,\"executionChunk\":\"b2c068\",\"tests\":29,\"passed\":28,\"failed\":1},{\"root\":\"saved-menu-comparison-worker-cycle-03-green.noindex\",\"files\":18,\"executionChunk\":\"144123\",\"tests\":29,\"passed\":29,\"failed\":0}],\"currentSourceIdentitiesMatched\":true,\"genuineBehaviourRedCount\":3,\"fixtureSetupFailureCount\":0,\"workerIpcLaunched\":false,\"filesystemFixtureCreated\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+  },
+  "testDraftPreparation": {
+    "unexecutedBoundaryDraftSource": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { join } from 'node:path'\nimport test from 'node:test'\nimport { runComparisonWorkerEvidence } from './saved-menu-comparison-worker.mjs'\nimport { assessComparisonWorkerCheckpoints } from './saved-menu-comparison-checkpoints.mjs'\nimport { createSnapshotProgressClient, createSnapshotProgressServer } from './saved-menu-worker-progress.mjs'\nimport { encodeSnapshotCheckpoint } from './saved-menu-snapshot-progress.mjs'\n\nconst identity = Object.freeze({ phase: 'comparison', childPid: 301301, parentPid: 301302,\n  ownerSha256: 'a'.repeat(64), rootDev: '1', rootIno: '2', rootUid: '3', channelId: 'b'.repeat(64) })\nconst directory = '/comparison-evidence-fixture'\nconst controls = Object.freeze({ matrixFinished: true, sourceIntegrity: true, fixtureIntegrity: true,\n  resourcesPassed: true, actorsStopped: true, fixtureRemoved: true, resultSaved: true })\nconst comparators = ['current-node', 'batched-node', 'batched-native-four']\nconst caseFields = ['round', 'comparator']\nconst rowFields = ['round', 'comparator', 'wallMs', 'maxEventLoopGapMs', 'restoredButtons',\n  'closedControllers', 'runtimeCalls', 'nativeCallMs']\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\n\nfunction caseAt(index) {\n  const round = Math.floor(index / 3)\n  return { round, comparator: comparators[(round + index % 3) % 3] }\n}\nfunction makeRow({ round, comparator }, buttons = 64) {\n  const wallMs = comparator === 'batched-native-four' ? 70 : comparator === 'batched-node' ? 95 : 100\n  return { round, comparator, wallMs, maxEventLoopGapMs: wallMs, restoredButtons: buttons,\n    closedControllers: buttons, runtimeCalls: 0,\n    nativeCallMs: comparator === 'batched-native-four' ? Array(Math.ceil(buttons / 8)).fill(1) : [] }\n}\nfunction deferred() {\n  let resolve, reject\n  const promise = new Promise((res, rej) => { resolve = res; reject = rej })\n  return { promise, resolve, reject }\n}\nasync function flushMicrotasks() {\n  for (let index = 0; index < 12; index++) await new Promise(resolve => queueMicrotask(resolve))\n}\nasync function captureFailure(start) {\n  try { await start(); return { rejected: false } } catch (reason) { return { rejected: true, reason } }\n}\nfunction makeCheckpointChannel() {\n  const checkpoints = []\n  let client\n  const server = createSnapshotProgressServer({ identity, directory, writeCheckpoint(stage, metadata) {\n    const sequence = 3 + checkpoints.length * 2\n    const content = encodeSnapshotCheckpoint({ sequence, stage, ownerSha256: identity.ownerSha256, metadata })\n    const value = JSON.parse(content.toString('utf8'))\n    const path = join(directory, 'snapshot-progress-' + String(sequence).padStart(3, '0') + '.json')\n    checkpoints.push({ path, bytes: content.length, sha256: hash(content), value })\n    return { path, sequence, bytes: content.length, sha256: hash(content) }\n  } })\n  client = createSnapshotProgressClient({ identity, send(request, callback) {\n    const acknowledgement = server.receive(request)\n    callback(null)\n    client.receive(acknowledgement)\n    return true\n  } })\n  return { checkpoints, request: (stage, metadata) => client.request(stage, metadata) }\n}\nfunction workerConfig({ expectedButtons = 64, runParity, runCase, request }) {\n  return { expectedButtons, runParity, runCase, request }\n}\nfunction successPorts(buttons = 64, trace = []) {\n  let parityCalls = 0\n  return {\n    runParity: async () => { parityCalls++; trace.push({ kind: 'parity' }) },\n    runCase: async input => { trace.push({ kind: 'case', input }); return makeRow(input, buttons) },\n    get parityCalls() { return parityCalls },\n  }\n}\nfunction canonicalRow(row) { return JSON.stringify(row) }\nfunction allSteps(channel) { return channel.checkpoints.map(record => record.value) }\n\n// The directory is an inert protocol string. Every writer below stores only memory records.\ntest('the worker emits the full rotated 19-checkpoint transcript and returns only completion', async () => {\n  const channel = makeCheckpointChannel(), trace = [], ports = successPorts(64, trace)\n  const request = async (stage, metadata) => { trace.push({ kind: 'request', stage, metadata }); return channel.request(stage, metadata) }\n  const result = await runComparisonWorkerEvidence(workerConfig({ expectedButtons: 64,\n    runParity: ports.runParity, runCase: ports.runCase, request }))\n  assert.deepEqual(result, { completedCases: 9, workerFinished: true })\n  assert.ok(Object.isFrozen(result))\n  assert.equal(ports.parityCalls, 1)\n  const requests = trace.filter(event => event.kind === 'request')\n  const cases = trace.filter(event => event.kind === 'case')\n  assert.equal(requests.length, 19); assert.equal(cases.length, 9)\n  for (let index = 0; index < 9; index++) {\n    const input = caseAt(index), before = requests[index * 2], after = requests[index * 2 + 1]\n    assert.equal(before.stage, 'before-case'); assert.deepEqual(before.metadata, input)\n    assert.ok(Object.isFrozen(before.metadata)); assert.deepEqual(Object.keys(before.metadata), caseFields)\n    assert.deepEqual(cases[index].input, input); assert.ok(Object.isFrozen(cases[index].input))\n    assert.deepEqual(Object.keys(cases[index].input), caseFields)\n    assert.equal(after.stage, 'after-case')\n    assert.deepEqual(Object.keys(after.metadata), ['round', 'comparator', 'rowJson'])\n    assert.ok(Object.isFrozen(after.metadata)); assert.ok(Buffer.byteLength(after.metadata.rowJson) <= 4096)\n    assert.equal(after.metadata.round, input.round); assert.equal(after.metadata.comparator, input.comparator)\n    const row = JSON.parse(after.metadata.rowJson)\n    assert.deepEqual(Object.keys(row), rowFields); assert.equal(canonicalRow(row), after.metadata.rowJson)\n    assert.equal(row.restoredButtons, 64); assert.equal(row.closedControllers, 64); assert.equal(row.runtimeCalls, 0)\n    assert.equal(row.nativeCallMs.length, input.comparator === 'batched-native-four' ? 8 : 0)\n  }\n  assert.equal(requests.at(-1).stage, 'finished')\n  assert.deepEqual(requests.at(-1).metadata, { completedCases: 9 })\n  assert.ok(Object.isFrozen(requests.at(-1).metadata))\n  assert.equal(channel.checkpoints.length, 19)\n  assert.deepEqual(channel.checkpoints.map(record => record.value.sequence), Array.from({ length: 19 }, (_, i) => 3 + 2 * i))\n  assert.deepEqual(allSteps(channel).map(value => value.stage), requests.map(event => 'worker-' + event.stage))\n  const codec = assessComparisonWorkerCheckpoints({ identity, directory, expectedButtons: 64,\n    checkpoints: channel.checkpoints, controls })\n  assert.equal(codec.workerFinished, true); assert.equal(codec.completedCases, 9)\n  assert.deepEqual(codec.assessment, { evaluated: true, materialGain: true })\n})\n\ntest('parity, before, after, next-case, and finish are strict await fences', async () => {\n  const parity = deferred(), beforeFirst = deferred(), afterFirst = deferred(), beforeSecond = deferred(), finish = deferred()\n  const events = []\n  let beforeCalls = 0, afterCalls = 0\n  const request = (stage, metadata) => {\n    events.push(`request:${stage}:${metadata.round ?? ''}`)\n    if (stage === 'before-case' && ++beforeCalls === 1) return beforeFirst.promise\n    if (stage === 'before-case' && beforeCalls === 2) return beforeSecond.promise\n    if (stage === 'after-case' && ++afterCalls === 1) return afterFirst.promise\n    if (stage === 'finished') return finish.promise\n    return undefined\n  }\n  const runParity = () => { events.push('parity'); return parity.promise }\n  const runCase = input => { events.push(`case:${input.round}:${input.comparator}`); return makeRow(input) }\n  const pending = runComparisonWorkerEvidence(workerConfig({ runParity, runCase, request }))\n  await flushMicrotasks()\n  assert.deepEqual(events, ['parity'])\n  parity.resolve(); await flushMicrotasks()\n  assert.equal(events.at(-1), 'request:before-case:0')\n  assert.equal(events.some(event => event.startsWith('case:')), false)\n  beforeFirst.resolve(); await flushMicrotasks()\n  assert.ok(events.includes('case:0:current-node'))\n  assert.equal(events.at(-1), 'request:after-case:0')\n  assert.equal(events.includes('case:0:batched-node'), false)\n  afterFirst.resolve(); await flushMicrotasks()\n  assert.equal(events.at(-1), 'request:before-case:0')\n  assert.equal(events.includes('case:0:batched-node'), false)\n  beforeSecond.resolve(); await flushMicrotasks()\n  assert.ok(events.includes('case:0:batched-node'))\n  assert.equal(events.at(-1), 'request:finished:')\n  let settled = false\n  pending.then(() => { settled = true }, () => { settled = true })\n  await flushMicrotasks(); assert.equal(settled, false)\n  finish.resolve(); assert.deepEqual(await pending, { completedCases: 9, workerFinished: true })\n})\n\ntest('port failures preserve even falsey original rejection values and stop later work', async () => {\n  const failure = { parity: undefined, before: null, case: false, after: new Error('after failed'), finish: 0 }\n  const scenarios = ['parity', 'before', 'case', 'after', 'finish']\n  for (const boundary of scenarios) {\n    const requests = [], cases = []\n    const request = (stage, metadata) => {\n      requests.push(stage)\n      if (boundary === 'before' && stage === 'before-case') throw failure.before\n      if (boundary === 'after' && stage === 'after-case') return Promise.reject(failure.after)\n      if (boundary === 'finish' && stage === 'finished') throw failure.finish\n      return undefined\n    }\n    const runParity = () => boundary === 'parity' ? Promise.reject(failure.parity) : undefined\n    const runCase = input => {\n      cases.push(input)\n      return boundary === 'case' ? Promise.reject(failure.case) : makeRow(input)\n    }\n    const outcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({ runParity, runCase, request })))\n    assert.equal(outcome.rejected, true, boundary)\n    assert.ok(Object.is(outcome.reason, failure[boundary]), boundary)\n    if (boundary === 'parity') { assert.deepEqual(requests, []); assert.deepEqual(cases, []) }\n    if (boundary === 'before') { assert.deepEqual(requests, ['before-case']); assert.deepEqual(cases, []) }\n    if (boundary === 'case') { assert.deepEqual(requests, ['before-case']); assert.equal(cases.length, 1) }\n    if (boundary === 'after') { assert.deepEqual(requests, ['before-case', 'after-case']); assert.equal(cases.length, 1) }\n    if (boundary === 'finish') { assert.equal(requests.length, 19); assert.equal(cases.length, 9); assert.equal(requests.at(-1), 'finished') }\n  }\n})\n\ntest('row schema, own-data shape, and case tuple failures stop before the after checkpoint', async () => {\n  const invalidRows = [\n    row => { delete row.runtimeCalls },\n    row => { row.extra = true },\n    row => { row.round = 1 },\n    row => { row.comparator = 'batched-node' },\n    row => { row.restoredButtons = 63 },\n    row => { row.closedControllers = 63 },\n    row => { row.runtimeCalls = 1 },\n  ]\n  for (const mutate of invalidRows) {\n    const requests = [], input = caseAt(0)\n    const runCase = () => { const row = makeRow(input); mutate(row); return row }\n    const outcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({\n      runParity: () => undefined, runCase, request: stage => { requests.push(stage) },\n    })))\n    assert.equal(outcome.rejected, true); assert.ok(outcome.reason instanceof TypeError)\n    assert.deepEqual(requests, ['before-case'])\n  }\n  let getterCalls = 0\n  const getterRow = makeRow(caseAt(0))\n  Object.defineProperty(getterRow, 'wallMs', { enumerable: true, get() { getterCalls++; return 100 } })\n  const accessorOutcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({\n    runParity: () => undefined, runCase: () => getterRow, request: () => undefined,\n  })))\n  assert.equal(accessorOutcome.rejected, true); assert.equal(getterCalls, 0)\n  const proxyRow = new Proxy(makeRow(caseAt(0)), { ownKeys() { getterCalls++; return [] } })\n  const proxyOutcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({\n    runParity: () => undefined, runCase: () => proxyRow, request: () => undefined,\n  })))\n  assert.equal(proxyOutcome.rejected, true); assert.equal(getterCalls, 0)\n})\n\ntest('times and native-call arrays must be finite, nonnegative, dense, and case-sized', async () => {\n  const invalid = [\n    row => { row.wallMs = Number.NaN },\n    row => { row.maxEventLoopGapMs = Number.POSITIVE_INFINITY },\n    row => { row.wallMs = -1 },\n    row => { row.wallMs = '100' },\n  ]\n  for (const mutate of invalid) {\n    const row = makeRow(caseAt(0)); mutate(row)\n    const outcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({\n      runParity: () => undefined, runCase: () => row, request: () => undefined,\n    })))\n    assert.equal(outcome.rejected, true); assert.ok(outcome.reason instanceof TypeError)\n  }\n  for (const nativeCallMs of [Array(7).fill(1), Array(9).fill(1), [Number.NaN]]) {\n    let calls = 0\n    const runCase = input => {\n      const row = makeRow(input)\n      return input.comparator === 'batched-native-four' ? { ...row, nativeCallMs } : row\n    }\n    const outcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({\n      runParity: () => undefined, runCase, request: () => { calls++ },\n    })))\n    assert.equal(outcome.rejected, true); assert.ok(outcome.reason instanceof TypeError)\n    assert.equal(calls, 5)\n  }\n  const sparseNative = new Array(8); sparseNative[0] = 1\n  let nativeCases = 0\n  const sparseOutcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({\n    runParity: () => undefined,\n    runCase: input => { nativeCases++; const row = makeRow(input); return input.comparator === 'batched-native-four' ? { ...row, nativeCallMs: sparseNative } : row },\n    request: () => undefined,\n  })))\n  assert.equal(sparseOutcome.rejected, true); assert.ok(sparseOutcome.reason instanceof TypeError)\n  assert.equal(nativeCases, 3)\n})\n\ntest('the four-field configuration rejects accessors, proxies, omissions, and extra fields without hooks', async () => {\n  let calls = 0, traps = 0\n  const valid = workerConfig({ runParity: () => { calls++ }, runCase: input => { calls++; return makeRow(input) }, request: () => { calls++ } })\n  const missing = { ...valid }; delete missing.request\n  const extra = { ...valid, unused: true }\n  for (const config of [missing, extra]) {\n    const outcome = await captureFailure(() => runComparisonWorkerEvidence(config))\n    assert.equal(outcome.rejected, true); assert.ok(outcome.reason instanceof TypeError)\n  }\n  const getterConfig = { expectedButtons: 64, runParity: valid.runParity, request: valid.request }\n  Object.defineProperty(getterConfig, 'runCase', { enumerable: true, get() { calls++; return valid.runCase } })\n  const getterOutcome = await captureFailure(() => runComparisonWorkerEvidence(getterConfig))\n  assert.equal(getterOutcome.rejected, true); assert.equal(calls, 0)\n  const proxyConfig = new Proxy(valid, { ownKeys() { traps++; return Reflect.ownKeys(valid) } })\n  const proxyOutcome = await captureFailure(() => runComparisonWorkerEvidence(proxyConfig))\n  assert.equal(proxyOutcome.rejected, true); assert.equal(traps, 0)\n})\n\ntest('all three ports reject proxy and generator functions before invocation', async () => {\n  let traps = 0, calls = 0\n  const proxied = new Proxy(() => { calls++ }, { apply() { traps++; calls++ } })\n  function* generated() { calls++; yield undefined }\n  async function* asyncGenerated() { calls++; yield undefined }\n  for (const key of ['runParity', 'runCase', 'request']) {\n    for (const fn of [proxied, generated, asyncGenerated]) {\n      const config = workerConfig({ runParity: () => { calls++ }, runCase: input => { calls++; return makeRow(input) }, request: () => { calls++ } })\n      config[key] = fn\n      const outcome = await captureFailure(() => runComparisonWorkerEvidence(config))\n      assert.equal(outcome.rejected, true); assert.ok(outcome.reason instanceof TypeError)\n      assert.equal(calls, 0)\n    }\n  }\n  assert.equal(traps, 0)\n})\n\ntest('invalid expected button counts reject before invoking any port', async () => {\n  for (const expectedButtons of [0, 65, '64', Number.NaN, 1.5]) {\n    let calls = 0\n    const outcome = await captureFailure(() => runComparisonWorkerEvidence(workerConfig({ expectedButtons,\n      runParity: () => { calls++ }, runCase: input => { calls++; return makeRow(input) }, request: () => { calls++ },\n    })))\n    assert.equal(outcome.rejected, true); assert.ok(outcome.reason instanceof TypeError)\n    assert.equal(calls, 0)\n  }\n})\n\ntest('row mutation while after-case is pending cannot alter the already serialized checkpoint', async () => {\n  const channel = makeCheckpointChannel(), gate = deferred()\n  let heldMetadata, blocked = false\n  const request = async (stage, metadata) => {\n    const pending = channel.request(stage, metadata)\n    if (stage === 'after-case' && metadata.comparator === 'batched-native-four' && !blocked) {\n      blocked = true; heldMetadata = metadata\n      await gate.promise\n    }\n    return pending\n  }\n  let nativeOriginal\n  const runCase = input => {\n    if (input.comparator === 'batched-native-four') { nativeOriginal = makeRow(input); return nativeOriginal }\n    return makeRow(input)\n  }\n  const pending = runComparisonWorkerEvidence(workerConfig({ runParity: () => undefined, runCase, request }))\n  await flushMicrotasks()\n  assert.equal(blocked, true)\n  const serialized = canonicalRow(makeRow(caseAt(2)))\n  assert.equal(heldMetadata.rowJson, serialized)\n  nativeOriginal.wallMs = 999; nativeOriginal.nativeCallMs[0] = 999\n  gate.resolve()\n  assert.deepEqual(await pending, { completedCases: 9, workerFinished: true })\n  const nativeRecord = channel.checkpoints.find(record => record.value.stage === 'worker-after-case' &&\n    record.value.metadata.comparator === 'batched-native-four')\n  assert.equal(nativeRecord.value.metadata.rowJson, serialized)\n  const result = assessComparisonWorkerCheckpoints({ identity, directory, expectedButtons: 64,\n    checkpoints: channel.checkpoints, controls })\n  assert.equal(result.assessment.evaluated, true)\n})\n\ntest('nine-button observations complete transport but stay outside the fixed research gate', async () => {\n  const channel = makeCheckpointChannel(), buttons = 9\n  const result = await runComparisonWorkerEvidence(workerConfig({ expectedButtons: buttons,\n    runParity: async () => undefined, runCase: async input => makeRow(input, buttons), request: channel.request }))\n  assert.deepEqual(result, { completedCases: 9, workerFinished: true })\n  assert.equal(channel.checkpoints.length, 19)\n  const native = channel.checkpoints.filter(record => record.value.stage === 'worker-after-case' &&\n    record.value.metadata.comparator === 'batched-native-four')\n  assert.equal(native.length, 3)\n  assert.ok(native.every(record => JSON.parse(record.value.metadata.rowJson).nativeCallMs.length === 2))\n  const assessment = assessComparisonWorkerCheckpoints({ identity, directory, expectedButtons: buttons,\n    checkpoints: channel.checkpoints, controls })\n  assert.equal(assessment.completedCases, 9); assert.equal(assessment.workerFinished, true)\n  assert.deepEqual(assessment.assessment, { evaluated: false, materialGain: null })\n})\n",
+    "draftPreserved": {
+      "chunk_id": "d0605d",
+      "wall_time_seconds": 0.000005834,
+      "exit_code": 0,
+      "original_token_count": 57,
+      "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker-boundaries-draft-01.test.mjs\",\"bytes\":19222,\"sha256\":\"023e48b7052664c56707de9ad0587681ef4b7873478db6709699b593e66f3404\",\"executed\":false}\n"
+    },
+    "strengthenedBeforeFirstExecution": {
+      "chunk_id": "6372e9",
+      "wall_time_seconds": 0.000006708,
+      "exit_code": 1,
+      "original_token_count": 1125,
+      "output": "--- work/saved-menu-comparison-worker-boundaries-draft-01.test.mjs\t2026-11-01 16:55:01\n+++ work/saved-menu-comparison-worker-boundaries.test.mjs\t2026-11-01 16:55:15\n@@ -113,6 +113,7 @@\n \n test('parity, before, after, next-case, and finish are strict await fences', async () => {\n   const parity = deferred(), beforeFirst = deferred(), afterFirst = deferred(), beforeSecond = deferred(), finish = deferred()\n+  const finishReached = deferred()\n   const events = []\n   let beforeCalls = 0, afterCalls = 0\n   const request = (stage, metadata) => {\n@@ -120,7 +121,7 @@\n     if (stage === 'before-case' && ++beforeCalls === 1) return beforeFirst.promise\n     if (stage === 'before-case' && beforeCalls === 2) return beforeSecond.promise\n     if (stage === 'after-case' && ++afterCalls === 1) return afterFirst.promise\n-    if (stage === 'finished') return finish.promise\n+    if (stage === 'finished') { finishReached.resolve(); return finish.promise }\n     return undefined\n   }\n   const runParity = () => { events.push('parity'); return parity.promise }\n@@ -138,7 +139,7 @@\n   afterFirst.resolve(); await flushMicrotasks()\n   assert.equal(events.at(-1), 'request:before-case:0')\n   assert.equal(events.includes('case:0:batched-node'), false)\n-  beforeSecond.resolve(); await flushMicrotasks()\n+  beforeSecond.resolve(); await finishReached.promise\n   assert.ok(events.includes('case:0:batched-node'))\n   assert.equal(events.at(-1), 'request:finished:')\n   let settled = false\n@@ -184,6 +185,7 @@\n     row => { row.restoredButtons = 63 },\n     row => { row.closedControllers = 63 },\n     row => { row.runtimeCalls = 1 },\n+    row => { row.nativeCallMs = [1] },\n   ]\n   for (const mutate of invalidRows) {\n     const requests = [], input = caseAt(0)\n@@ -222,7 +224,8 @@\n     })))\n     assert.equal(outcome.rejected, true); assert.ok(outcome.reason instanceof TypeError)\n   }\n-  for (const nativeCallMs of [Array(7).fill(1), Array(9).fill(1), [Number.NaN]]) {\n+  for (const nativeCallMs of [Array(7).fill(1), Array(9).fill(1),\n+    ...[Number.NaN, Number.POSITIVE_INFINITY, -1, null].map(value => [value, ...Array(7).fill(1)])]) {\n     let calls = 0\n     const runCase = input => {\n       const row = makeRow(input)\n@@ -293,11 +296,12 @@\n \n test('row mutation while after-case is pending cannot alter the already serialized checkpoint', async () => {\n   const channel = makeCheckpointChannel(), gate = deferred()\n+  const afterReached = deferred()\n   let heldMetadata, blocked = false\n   const request = async (stage, metadata) => {\n     const pending = channel.request(stage, metadata)\n     if (stage === 'after-case' && metadata.comparator === 'batched-native-four' && !blocked) {\n-      blocked = true; heldMetadata = metadata\n+      blocked = true; heldMetadata = metadata; afterReached.resolve()\n       await gate.promise\n     }\n     return pending\n@@ -308,7 +312,7 @@\n     return makeRow(input)\n   }\n   const pending = runComparisonWorkerEvidence(workerConfig({ runParity: () => undefined, runCase, request }))\n-  await flushMicrotasks()\n+  await afterReached.promise\n   assert.equal(blocked, true)\n   const serialized = canonicalRow(makeRow(caseAt(2)))\n   assert.equal(heldMetadata.rowJson, serialized)\n@@ -321,6 +325,26 @@\n   const result = assessComparisonWorkerCheckpoints({ identity, directory, expectedButtons: 64,\n     checkpoints: channel.checkpoints, controls })\n   assert.equal(result.assessment.evaluated, true)\n+})\n+\n+test('safe null-prototype inputs and reordered row fields produce canonical copied metadata', async () => {\n+  const requests = []\n+  const config = Object.assign(Object.create(null), workerConfig({\n+    runParity: () => undefined,\n+    runCase: input => {\n+      const row = makeRow(input)\n+      Object.setPrototypeOf(row.nativeCallMs, null)\n+      return Object.assign(Object.create(null), Object.fromEntries(Object.entries(row).reverse()))\n+    },\n+    request: (stage, metadata) => { requests.push({ stage, metadata }) },\n+  }))\n+  assert.deepEqual(await runComparisonWorkerEvidence(config), { completedCases: 9, workerFinished: true })\n+  assert.equal(requests.length, 19)\n+  const after = requests.filter(event => event.stage === 'after-case')\n+  after.forEach((event, index) => {\n+    assert.equal(event.metadata.rowJson, canonicalRow(makeRow(caseAt(index))))\n+    assert.deepEqual(Object.keys(JSON.parse(event.metadata.rowJson)), rowFields)\n+  })\n })\n \n test('nine-button observations complete transport but stay outside the fixed research gate', async () => {\n"
+    },
+    "strengthenedSyntax": {
+      "chunk_id": "f52121",
+      "wall_time_seconds": 0.000005375,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "testsChangedAfterExpandedRed": false
+  },
+  "fullGoalComplete": false,
+  "files": [
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/SHA256SUMS",
+      "bytes": 15871,
+      "sha256": "5ec5e44882002702255333f53728aebd4ac5cf29bb13371398074aca5d288f6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582155",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15871",
+        "mtimeNs": "1793524266783022312",
+        "ctimeNs": "1793524266783022312"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/contract-review.md",
+      "bytes": 7497,
+      "sha256": "aba9e39e292b47e844083d03e0ec0601f538a3a0984cd594e37802170b94ed9a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582150",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7497",
+        "mtimeNs": "1793524266767105150",
+        "ctimeNs": "1793524266767105150"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/evidence.json",
+      "bytes": 48270,
+      "sha256": "b9a749f7abd697eb797217ec8abd52ff39c561732f17086fa0e2e5142ebb41b6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582154",
+        "uid": "501",
+        "mode": "33152",
+        "size": "48270",
+        "mtimeNs": "1793524266779255732",
+        "ctimeNs": "1793524266779255732"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/operations.json",
+      "bytes": 40665,
+      "sha256": "2ab1bcc90111a834f1e0602b45854148af03a1c36e7eb53a37ae6f3a888d232b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582153",
+        "uid": "501",
+        "mode": "33152",
+        "size": "40665",
+        "mtimeNs": "1793524266776148992",
+        "ctimeNs": "1793524266776148992"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 1003,
+      "sha256": "a562ba73c05b5fcfa572162d539193e29242371ec94448def23a780ce0f438df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582075",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1003",
+        "mtimeNs": "1793524266539966718",
+        "ctimeNs": "1793524266539966718"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/exec-result.json",
+      "bytes": 335,
+      "sha256": "99de7aef54b239d10554b2d2220c99368136762a4c2abf07250bd7c47ed70956",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582078",
+        "uid": "501",
+        "mode": "33152",
+        "size": "335",
+        "mtimeNs": "1793524266548882225",
+        "ctimeNs": "1793524266548882225"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 520,
+      "sha256": "f35f65b46404d692aa621f0bbd365837d224d47da230a38af1f0fd93744c046b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582077",
+        "uid": "501",
+        "mode": "33152",
+        "size": "520",
+        "mtimeNs": "1793524266545960363",
+        "ctimeNs": "1793524266545960363"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 422,
+      "sha256": "ba6249225c6b6ca620c3c784aecd688d1464e9d01e377f03ba65dc061837bf42",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582076",
+        "uid": "501",
+        "mode": "33152",
+        "size": "422",
+        "mtimeNs": "1793524266542866248",
+        "ctimeNs": "1793524266542866248"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/freeze-saved-menu-comparison-worker-proof.mjs",
+      "bytes": 8413,
+      "sha256": "95d0b0467f4111f92f3cab85ce88a0fef662caa2796d39f8f7b259576f1216c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582073",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8413",
+        "mtimeNs": "1793524266533998158",
+        "ctimeNs": "1793524266533998158"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/frozen.json",
+      "bytes": 9029,
+      "sha256": "f27bb908948d1ac61dfaa64e8169f3ea6719c1f58f1fbb5e99ee7d370ec5f999",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582074",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9029",
+        "mtimeNs": "1793524266536992438",
+        "ctimeNs": "1793524266536992438"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582067",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793524266515936058",
+        "ctimeNs": "1793524266515936058"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 9673,
+      "sha256": "7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582069",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9673",
+        "mtimeNs": "1793524266522024661",
+        "ctimeNs": "1793524266522024661"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582070",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793524266524966024",
+        "ctimeNs": "1793524266524966024"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 741,
+      "sha256": "879022b2217336f7127617b4636448f6914e79aaadfc533aaf8697f2a03040b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582065",
+        "uid": "501",
+        "mode": "33152",
+        "size": "741",
+        "mtimeNs": "1793524266509083030",
+        "ctimeNs": "1793524266509083030"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-comparison-worker.test.mjs",
+      "bytes": 911,
+      "sha256": "789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582068",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793524266518900088",
+        "ctimeNs": "1793524266518900088"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582072",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793524266530953543",
+        "ctimeNs": "1793524266530953543"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582071",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793524266527901679",
+        "ctimeNs": "1793524266527901679"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582066",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793524266512848693",
+        "ctimeNs": "1793524266512848693"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 1003,
+      "sha256": "a18ee4ad3ced11b969b4d2588c1932800fdec2ea5006f49559eb328164566a5e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582061",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1003",
+        "mtimeNs": "1793524266497011782",
+        "ctimeNs": "1793524266497011782"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1133,
+      "sha256": "5fba4a796c31e5382caf0b830ec7fc304c85a49fed07330f770fef560bf1b4b0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582064",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1133",
+        "mtimeNs": "1793524266505898914",
+        "ctimeNs": "1793524266505898914"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 520,
+      "sha256": "9a9545c8eff04d585c07a4890ee75d6b920efd112373460aa442437f03eea27e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582063",
+        "uid": "501",
+        "mode": "33152",
+        "size": "520",
+        "mtimeNs": "1793524266502911884",
+        "ctimeNs": "1793524266502911884"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 420,
+      "sha256": "a2d15b7b4216a30a85d21d56ca1b578f1d009d1099304ef8a4bc192080bb4f06",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582062",
+        "uid": "501",
+        "mode": "33152",
+        "size": "420",
+        "mtimeNs": "1793524266500029771",
+        "ctimeNs": "1793524266500029771"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/freeze-saved-menu-comparison-worker-proof.mjs",
+      "bytes": 8413,
+      "sha256": "95d0b0467f4111f92f3cab85ce88a0fef662caa2796d39f8f7b259576f1216c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582059",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8413",
+        "mtimeNs": "1793524266490001544",
+        "ctimeNs": "1793524266490001544"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/frozen.json",
+      "bytes": 9025,
+      "sha256": "4a2ac623efdbfd043c9cb56f81a9713fc958b837f46cbe250ef2088e55532299",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582060",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9025",
+        "mtimeNs": "1793524266493292911",
+        "ctimeNs": "1793524266493292911"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582053",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793524266469010248",
+        "ctimeNs": "1793524266469010248"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 9673,
+      "sha256": "7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582055",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9673",
+        "mtimeNs": "1793524266477043288",
+        "ctimeNs": "1793524266477043288"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582056",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793524266480084318",
+        "ctimeNs": "1793524266480084318"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 721,
+      "sha256": "69a3d11f36eaefe24c35dcd0a37653736225a1acffacf6bd3f61c2a18d3a11ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582051",
+        "uid": "501",
+        "mode": "33152",
+        "size": "721",
+        "mtimeNs": "1793524266460228700",
+        "ctimeNs": "1793524266460228700"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-comparison-worker.test.mjs",
+      "bytes": 911,
+      "sha256": "789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582054",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793524266472943413",
+        "ctimeNs": "1793524266472943413"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582058",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793524266487003347",
+        "ctimeNs": "1793524266487003347"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582057",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793524266483940399",
+        "ctimeNs": "1793524266483940399"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582052",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793524266465384086",
+        "ctimeNs": "1793524266465384086"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/SHA256SUMS",
+      "bytes": 1358,
+      "sha256": "d6981810545ee82b9b30e4405e71057b02a46692b5bde2db395b0f3b54150e39",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582109",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1358",
+        "mtimeNs": "1793524266642127839",
+        "ctimeNs": "1793524266642127839"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/exec-result.json",
+      "bytes": 2915,
+      "sha256": "eb059e404e2bb058f24206fd530d782fc75bb7d3187d29ab2bfdc4dfb8c93754",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582112",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2915",
+        "mtimeNs": "1793524266651026430",
+        "ctimeNs": "1793524266651026430"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "bytes": 693,
+      "sha256": "45d93ae91a80483a621aa7f3087aadc3d01108c1847070a932b6b7749bd24f50",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582111",
+        "uid": "501",
+        "mode": "33152",
+        "size": "693",
+        "mtimeNs": "1793524266648091692",
+        "ctimeNs": "1793524266648091692"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 424,
+      "sha256": "f4761b6b9eeaf1bfc2e464c9d0168730b24ea197d2c50a2d6889670087d963e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582110",
+        "uid": "501",
+        "mode": "33152",
+        "size": "424",
+        "mtimeNs": "1793524266645016327",
+        "ctimeNs": "1793524266645016327"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/freeze-saved-menu-comparison-worker-boundaries-proof.mjs",
+      "bytes": 8957,
+      "sha256": "624f971d576cb6e26b1ff84c2666f7c8eb9970672991f76ee57e914ae3d3ffdb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582107",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8957",
+        "mtimeNs": "1793524266635972860",
+        "ctimeNs": "1793524266635972860"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/frozen.json",
+      "bytes": 11937,
+      "sha256": "c0f520182a8dc5e50a5b05939d78d53f15978e12fef9ff8947f2f211a52a91f5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582108",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11937",
+        "mtimeNs": "1793524266638964266",
+        "ctimeNs": "1793524266638964266"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582098",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793524266608921294",
+        "ctimeNs": "1793524266608921294"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "bytes": 18587,
+      "sha256": "2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582102",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793524266621093751",
+        "ctimeNs": "1793524266621093751"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582103",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10539",
+        "mtimeNs": "1793524266623964530",
+        "ctimeNs": "1793524266623964530"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582101",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793524266618127429",
+        "ctimeNs": "1793524266618127429"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582104",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793524266627018603",
+        "ctimeNs": "1793524266627018603"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-worker-boundaries.test.mjs",
+      "bytes": 20419,
+      "sha256": "2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582100",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20419",
+        "mtimeNs": "1793524266615044272",
+        "ctimeNs": "1793524266615044272"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2372,
+      "sha256": "84ac9462848ea725e760bd18b731bba9f72e3a88f36b1a2ff5d1682ae9d655e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582096",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2372",
+        "mtimeNs": "1793524266602983108",
+        "ctimeNs": "1793524266602983108"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-comparison-worker.test.mjs",
+      "bytes": 911,
+      "sha256": "789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582099",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793524266612056951",
+        "ctimeNs": "1793524266612056951"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582106",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793524266632919871",
+        "ctimeNs": "1793524266632919871"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582105",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793524266630038883",
+        "ctimeNs": "1793524266630038883"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582097",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793524266605950222",
+        "ctimeNs": "1793524266605950222"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/SHA256SUMS",
+      "bytes": 1358,
+      "sha256": "cce1e74b45abfa06cc75716945d92cc9d33d8a7654beb33fa6c4a0e554ed9589",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582092",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1358",
+        "mtimeNs": "1793524266590989862",
+        "ctimeNs": "1793524266590989862"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/exec-result.json",
+      "bytes": 9021,
+      "sha256": "ef5cd562094de49d44b6423fd1efd1fce38c3404fcc2b8f8fad019602b2bbdb4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582095",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9021",
+        "mtimeNs": "1793524266600046995",
+        "ctimeNs": "1793524266600046995"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/external-preflight-exec-result.json",
+      "bytes": 693,
+      "sha256": "0465f2ff18f0dfaea29e9c014199fe4fc10b821a2018ab61352dbbdc6ad08a6f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "693",
+        "mtimeNs": "1793524266596984297",
+        "ctimeNs": "1793524266596984297"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/freeze-exec-result.json",
+      "bytes": 422,
+      "sha256": "d0111b497071ced7b2187151d88abc2f271824c26c49697228a9e91c1857d8c0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582093",
+        "uid": "501",
+        "mode": "33152",
+        "size": "422",
+        "mtimeNs": "1793524266594025892",
+        "ctimeNs": "1793524266594025892"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/freeze-saved-menu-comparison-worker-boundaries-proof.mjs",
+      "bytes": 8957,
+      "sha256": "624f971d576cb6e26b1ff84c2666f7c8eb9970672991f76ee57e914ae3d3ffdb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582090",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8957",
+        "mtimeNs": "1793524266585036343",
+        "ctimeNs": "1793524266585036343"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/frozen.json",
+      "bytes": 11921,
+      "sha256": "ad8f619b9d25f9ae258e3e03a273eee7039ba230dd237cf381f59e73710b060c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582091",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11921",
+        "mtimeNs": "1793524266588011165",
+        "ctimeNs": "1793524266588011165"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582081",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793524266558062485",
+        "ctimeNs": "1793524266558062485"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "bytes": 18587,
+      "sha256": "2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582085",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793524266569991982",
+        "ctimeNs": "1793524266569991982"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 9673,
+      "sha256": "7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9673",
+        "mtimeNs": "1793524266572963137",
+        "ctimeNs": "1793524266572963137"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582084",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793524266566970034",
+        "ctimeNs": "1793524266566970034"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582087",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793524266575862291",
+        "ctimeNs": "1793524266575862291"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs",
+      "bytes": 20419,
+      "sha256": "2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582083",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20419",
+        "mtimeNs": "1793524266563873961",
+        "ctimeNs": "1793524266563873961"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 741,
+      "sha256": "879022b2217336f7127617b4636448f6914e79aaadfc533aaf8697f2a03040b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582079",
+        "uid": "501",
+        "mode": "33152",
+        "size": "741",
+        "mtimeNs": "1793524266552002841",
+        "ctimeNs": "1793524266552002841"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-comparison-worker.test.mjs",
+      "bytes": 911,
+      "sha256": "789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582082",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793524266560897223",
+        "ctimeNs": "1793524266560897223"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582089",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793524266582139438",
+        "ctimeNs": "1793524266582139438"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582088",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793524266578933031",
+        "ctimeNs": "1793524266578933031"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-02-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582080",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793524266555033621",
+        "ctimeNs": "1793524266555033621"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/SHA256SUMS",
+      "bytes": 1483,
+      "sha256": "5654df2e35746c76ddecaced2667c15a00917b782c1c47a9e16c6eb19e6a0e6c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1483",
+        "mtimeNs": "1793524266751955955",
+        "ctimeNs": "1793524266751955955"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/exec-result.json",
+      "bytes": 3086,
+      "sha256": "14cda35c5cda237ff0e5ed6e62985e72f30353ebd52f81a5ec26790e9d933db0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582148",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3086",
+        "mtimeNs": "1793524266761162132",
+        "ctimeNs": "1793524266761162132"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/external-preflight-exec-result.json",
+      "bytes": 757,
+      "sha256": "b230a7d449746f1aec7c745fddf651fb5688dc2ed6c101993d627b933a4c1e3c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582147",
+        "uid": "501",
+        "mode": "33152",
+        "size": "757",
+        "mtimeNs": "1793524266757937349",
+        "ctimeNs": "1793524266757937349"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/freeze-exec-result.json",
+      "bytes": 424,
+      "sha256": "6665029bf53ba7e97f802ede550716a7cbef98856da483ddaa3c06c9c228cc4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582146",
+        "uid": "501",
+        "mode": "33152",
+        "size": "424",
+        "mtimeNs": "1793524266754972736",
+        "ctimeNs": "1793524266754972736"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/freeze-saved-menu-comparison-worker-bound-functions-proof.mjs",
+      "bytes": 9122,
+      "sha256": "0e985ae2110327c59007fbd442078983c93a61028cc8aae1b323b06bd15230dd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582143",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9122",
+        "mtimeNs": "1793524266746018270",
+        "ctimeNs": "1793524266746018270"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/frozen.json",
+      "bytes": 12921,
+      "sha256": "315d531ad7e383deaf3f8052701c6123db4697f0f689b27caa72988f8a019d3e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582144",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12921",
+        "mtimeNs": "1793524266749067676",
+        "ctimeNs": "1793524266749067676"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582133",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793524266716094424",
+        "ctimeNs": "1793524266716094424"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "bytes": 18587,
+      "sha256": "2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582138",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793524266731060451",
+        "ctimeNs": "1793524266731060451"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582139",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10539",
+        "mtimeNs": "1793524266734176733",
+        "ctimeNs": "1793524266734176733"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582137",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793524266727934711",
+        "ctimeNs": "1793524266727934711"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582140",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793524266737092512",
+        "ctimeNs": "1793524266737092512"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker-bound-functions.test.mjs",
+      "bytes": 2023,
+      "sha256": "6419d72bde0b2152e6afa9be0348c0c96eb04345f4e6c95ef493e4251448a7a1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582136",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2023",
+        "mtimeNs": "1793524266724985889",
+        "ctimeNs": "1793524266724985889"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker-boundaries.test.mjs",
+      "bytes": 20419,
+      "sha256": "2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582135",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20419",
+        "mtimeNs": "1793524266721934108",
+        "ctimeNs": "1793524266721934108"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582131",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2556",
+        "mtimeNs": "1793524266710000279",
+        "ctimeNs": "1793524266710000279"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-comparison-worker.test.mjs",
+      "bytes": 911,
+      "sha256": "789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582134",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793524266719031787",
+        "ctimeNs": "1793524266719031787"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582142",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793524266742920321",
+        "ctimeNs": "1793524266742920321"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582141",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793524266739918624",
+        "ctimeNs": "1793524266739918624"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582132",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793524266712940767",
+        "ctimeNs": "1793524266712940767"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/SHA256SUMS",
+      "bytes": 1483,
+      "sha256": "67afd83501257324f52c713f3f4a22209538d0f9ac773dda11a77e66aa1841ca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582127",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1483",
+        "mtimeNs": "1793524266697991865",
+        "ctimeNs": "1793524266697991865"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/exec-result.json",
+      "bytes": 3935,
+      "sha256": "c1454cc0785ee953b450946b150f6c1502eaf09533180c21d282c6cff0d4f66b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582130",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3935",
+        "mtimeNs": "1793524266706911789",
+        "ctimeNs": "1793524266706911789"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/external-preflight-exec-result.json",
+      "bytes": 757,
+      "sha256": "dc037d23af3b9d11b3d983197b53e2d9402475510c7449f88cb5668e73274f0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582129",
+        "uid": "501",
+        "mode": "33152",
+        "size": "757",
+        "mtimeNs": "1793524266704094677",
+        "ctimeNs": "1793524266704094677"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/freeze-exec-result.json",
+      "bytes": 420,
+      "sha256": "3d3767b71697a613b884f471b5c4b95bf9e42d2dd2b9a727ba3215f2a949c9ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "420",
+        "mtimeNs": "1793524266701054980",
+        "ctimeNs": "1793524266701054980"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/freeze-saved-menu-comparison-worker-bound-functions-proof.mjs",
+      "bytes": 9122,
+      "sha256": "0e985ae2110327c59007fbd442078983c93a61028cc8aae1b323b06bd15230dd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582125",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9122",
+        "mtimeNs": "1793524266692047638",
+        "ctimeNs": "1793524266692047638"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/frozen.json",
+      "bytes": 12909,
+      "sha256": "4f5de6638fa4698c05781eaa4d9e7272af5cfb6d2958275ff54729438aa3c37d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582126",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12909",
+        "mtimeNs": "1793524266695025210",
+        "ctimeNs": "1793524266695025210"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582115",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793524266660038230",
+        "ctimeNs": "1793524266660038230"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "bytes": 18587,
+      "sha256": "2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582120",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793524266675007173",
+        "ctimeNs": "1793524266675007173"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582121",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10539",
+        "mtimeNs": "1793524266678209706",
+        "ctimeNs": "1793524266678209706"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582119",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793524266672093685",
+        "ctimeNs": "1793524266672093685"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582122",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793524266681948744",
+        "ctimeNs": "1793524266681948744"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker-bound-functions.test.mjs",
+      "bytes": 2023,
+      "sha256": "6419d72bde0b2152e6afa9be0348c0c96eb04345f4e6c95ef493e4251448a7a1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582118",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2023",
+        "mtimeNs": "1793524266668958653",
+        "ctimeNs": "1793524266668958653"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker-boundaries.test.mjs",
+      "bytes": 20419,
+      "sha256": "2191393193f079df9bc5ef0f7bd455da3e4b4a1c695a107783d7ea0ec7214138",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582117",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20419",
+        "mtimeNs": "1793524266665989123",
+        "ctimeNs": "1793524266665989123"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2372,
+      "sha256": "84ac9462848ea725e760bd18b731bba9f72e3a88f36b1a2ff5d1682ae9d655e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582113",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2372",
+        "mtimeNs": "1793524266653958918",
+        "ctimeNs": "1793524266653958918"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-comparison-worker.test.mjs",
+      "bytes": 911,
+      "sha256": "789e716cc1924b16aecf87ae5dcc996f1793af8d3e9efb1a0508e9fd2fb44513",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582116",
+        "uid": "501",
+        "mode": "33152",
+        "size": "911",
+        "mtimeNs": "1793524266662948884",
+        "ctimeNs": "1793524266662948884"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582124",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793524266688013597",
+        "ctimeNs": "1793524266688013597"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582123",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793524266684947858",
+        "ctimeNs": "1793524266684947858"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/proof/saved-menu-comparison-worker-cycle-03-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582114",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793524266656990490",
+        "ctimeNs": "1793524266656990490"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/report.md",
+      "bytes": 3607,
+      "sha256": "985395cb5fdedbf17e29d3f6c78ab9c8709ed76d3ffa0d6da4e444adfb4bd6a5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582152",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3607",
+        "mtimeNs": "1793524266772949085",
+        "ctimeNs": "1793524266772949085"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/review.md",
+      "bytes": 4197,
+      "sha256": "c6c42442733a7f482355a5db83874a71d3929c633a0b2ef564087cc66c2f4213",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582149",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4197",
+        "mtimeNs": "1793524266764147662",
+        "ctimeNs": "1793524266764147662"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-worker-adapter/verify-evidence.mjs",
+      "bytes": 17731,
+      "sha256": "0cb5c3b68014206f4748992ac552e498e843681079718e5a729515ce65ef72cb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521582151",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17731",
+        "mtimeNs": "1793524266770009680",
+        "ctimeNs": "1793524266770009680"
+      }
+    }
+  ],
+  "scope": {
+    "pureCheckpointValidation": true,
+    "actualFilesystemFixtureCreated": false,
+    "workerIpcLaunched": false,
+    "hostResourcesRead": false,
+    "performanceMeasured": false,
+    "fullGoalComplete": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "bf40d1",
+  "wall_time_seconds": 0.00000625,
+  "exit_code": 0,
+  "original_token_count": 50,
+  "output": "✔ comparison worker completes parity before saving or running any case (0.444042ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 33.880209\n"
+}

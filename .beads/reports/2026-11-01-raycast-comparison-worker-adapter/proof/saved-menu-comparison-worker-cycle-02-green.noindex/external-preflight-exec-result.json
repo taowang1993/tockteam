@@ -1,0 +1,7 @@
+{
+  "chunk_id": "10e94e",
+  "wall_time_seconds": 0.000006542,
+  "exit_code": 0,
+  "original_token_count": 138,
+  "output": "freeze-saved-menu-comparison-worker-boundaries-proof.mjs: OK\nfrozen.json: OK\nsaved-menu-comparison-assessment.mjs: OK\nsaved-menu-comparison-checkpoints-boundaries.test.mjs: OK\nsaved-menu-comparison-checkpoints.mjs: OK\nsaved-menu-comparison-checkpoints.test.mjs: OK\nsaved-menu-comparison-dispatch.mjs: OK\nsaved-menu-comparison-worker-boundaries.test.mjs: OK\nsaved-menu-comparison-worker.mjs: OK\nsaved-menu-comparison-worker.test.mjs: OK\nsaved-menu-snapshot-custody-prepare.mjs: OK\nsaved-menu-snapshot-progress.mjs: OK\nsaved-menu-worker-progress.mjs: OK\n"
+}
