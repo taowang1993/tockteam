@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite nonrecursive synchronous owned-directory reuse observer",
+  "sourceHead": "0eb383777684eb5205faf5d6900b9229a8be87de",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "inventory": {
+    "sha256": "94679631770928a33d6f5fe012c475fc120643c4b06eb9be74e52cb872f5ea2e",
+    "bytes": 47673,
+    "sourceTotals": {
+      "rootCount": 3,
+      "rootFileCount": 30,
+      "extraFileCount": 1,
+      "fileCount": 31,
+      "sourceBytes": 297043,
+      "historicalTests": 12,
+      "historicalPass": 11,
+      "historicalFail": 1,
+      "latestTests": 10,
+      "latestPass": 10,
+      "latestFail": 0,
+      "skips": 0,
+      "cancels": 0,
+      "todo": 0,
+      "plannedFixturePaths": 12,
+      "fixturePathsAbsent": 12,
+      "fixtureRootsRemoved": 12,
+      "fixtureBytesRemoved": 163,
+      "eexistAttempts": 4,
+      "createdDirectoriesAcrossReuseCases": 2,
+      "nonrecursiveSynchronousOnly": true,
+      "promiseFilesystemCoverage": false,
+      "fileHandleCoverage": false,
+      "publicSetupComplete": false,
+      "fullBuilderImported": false,
+      "fullBuilderInvoked": false,
+      "nativeAddonLoaded": false,
+      "performanceMeasured": false,
+      "fullMutationWitnessComplete": false,
+      "fullGoalComplete": false
+    },
+    "pinsSha256": "65e9ec5620b70a4a97915c1c2e8c491bfa52825c3a813ed714686fdb6c3fda39"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/exec-result.json",
+      "bytes": 3554,
+      "sha256": "2cbb77b47a5a66a0b58bc62acd8b182c3be6feaf214cb779e26260afd30e795e",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 1409,
+      "sha256": "f2b40aadd5ac56386c0b326500b192a206624aa6c5636c39744bc9e3f4f4ebac",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 789,
+      "sha256": "f518ce7f32a924e9fa35d0ae604fe1a7beed4a900fe4c3c9f787169cd7e064f0",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/frozen.json",
+      "bytes": 5079,
+      "sha256": "c9aef7c11f97bf7ae05f0d312ff21d1f17f3b22510b071abaf42f461b9090ea2",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-fixture-mutation-witness-directory-reuse.test.mjs",
+      "bytes": 13720,
+      "sha256": "5ad2bf743783ac95c6ba87d7b69804a6c73d62376dd2459f7fc09c798541ba52",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-fixture-mutation-witness-directory-reuse.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 28819,
+      "sha256": "1c327cea74bcc6ff68df6cf8b344503e9355dd2be8cc43e45a3f5eda510f778d",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/exec-result.json",
+      "bytes": 1225,
+      "sha256": "c6ef1ce282b5b678eedb34c8827a1480c26d2ac3c6bf166b0e4dda87917f60cf",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 1419,
+      "sha256": "0d4c850b54552f3c074a3015961890b7b53c558fb9c6b31ab866897cf9890603",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 797,
+      "sha256": "db046d3efa53d5c0641cb0a8267fbf255ea373eb3ea6a4f1b5254d1b30021743",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/frozen.json",
+      "bytes": 5030,
+      "sha256": "6ef1b0088e74622dbd323f5b7af9cb9552093706430c003e0295f1effa3c5016",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-fixture-mutation-witness-directory-reuse.test.mjs",
+      "bytes": 13720,
+      "sha256": "5ad2bf743783ac95c6ba87d7b69804a6c73d62376dd2459f7fc09c798541ba52",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-fixture-mutation-witness-directory-reuse.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 29525,
+      "sha256": "770da208059634398c65cc464726ee0ce4d924fa36fc15eea0be24c01cc3e611",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-fixture-mutation-witness.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/exec-result.json",
+      "bytes": 8475,
+      "sha256": "a38eda42d4c7072125f4ad903143c4546673d375d333fbc52ea5db91cdc3fc62",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/external-preflight-exec-result.json",
+      "bytes": 2569,
+      "sha256": "fc29f804b3506cd9b5c512d9cc1616d13e6f470ac4b0ad9db0f15a9055ea0ee7",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/freeze-exec-result.json",
+      "bytes": 795,
+      "sha256": "f6f4f48a728f5f6466d18de6bcf6129dea95f6fb2d917f591b862d0e08d2b86e",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/frozen.json",
+      "bytes": 8834,
+      "sha256": "cc15781ef77eaf7d57448a6941d0e884c89e3913dffb20c36a7d5160429fcc0c",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs",
+      "bytes": 13968,
+      "sha256": "bfd08028efbfeb5e9e190fcfc613e833dbdefa54f382332c3379568a79ee9ec7",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-descriptors.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-directory-reuse.test.mjs",
+      "bytes": 13720,
+      "sha256": "5ad2bf743783ac95c6ba87d7b69804a6c73d62376dd2459f7fc09c798541ba52",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-directory-reuse.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-foreign-descriptor.test.mjs",
+      "bytes": 12186,
+      "sha256": "fa4f9f54708bb416de168e49723a5437ee487f083bc4ea450d80992302968e7a",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-foreign-descriptor.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-removal-boundary.test.mjs",
+      "bytes": 11901,
+      "sha256": "8bb5553ed72487a9114fa8b5508b606987a04ab2527ac97d1f65765ae0cbb427",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-removal-boundary.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-rotations.test.mjs",
+      "bytes": 18110,
+      "sha256": "6c91cde07aeb1566f4a6d77a53961d9868986addeef6260d3770f0c32b451114",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-rotations.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-source-boundaries.test.mjs",
+      "bytes": 9626,
+      "sha256": "9004c8163a48caac474c87e3393fa1ed8a2ee10a59785d0a7296afd9091134f7",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-source-boundaries.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-source.test.mjs",
+      "bytes": 10175,
+      "sha256": "51edfbf66261efda141eac78e680c57dde96f988ee68a9dd0a60d5c1752498c4",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness-source.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 29525,
+      "sha256": "770da208059634398c65cc464726ee0ce4d924fa36fc15eea0be24c01cc3e611",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-fixture-mutation-witness.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "source": "saved-menu-comparison-mutation-witness-directory-reuse-regression-01.noindex/saved-menu-snapshot-port-promises.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-fixture-mutation-witness-directory-reuse-implementation-draft-01.mjs",
+      "bytes": 29525,
+      "sha256": "770da208059634398c65cc464726ee0ce4d924fa36fc15eea0be24c01cc3e611",
+      "source": "saved-menu-fixture-mutation-witness-directory-reuse-implementation-draft-01.mjs"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 47673,
+      "sha256": "94679631770928a33d6f5fe012c475fc120643c4b06eb9be74e52cb872f5ea2e",
+      "source": "saved-menu-fixture-mutation-witness-directory-reuse-inventory-01.json"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3555,
+      "sha256": "1a90381fd172d2b5b1548309ca126e1b91e521e9f6157860938c673961f16db2",
+      "source": "saved-menu-fixture-mutation-witness-directory-reuse-report.md"
+    },
+    {
+      "path": "reviews/mutation-witness-directory-reuse-review.md",
+      "bytes": 4646,
+      "sha256": "2fc2a50b8d8b269a0bc76d23a44322d4254ca9467679f7a5a936255d8aaadf37",
+      "source": "saved-menu-fixture-mutation-witness-directory-reuse-review.md"
+    },
+    {
+      "path": "reviews/source-write-map.md",
+      "bytes": 11923,
+      "sha256": "6a322337bc96fa4712ead20a632520e7c9bb8220fe4bac2b6d7eff54e3265d42",
+      "source": "saved-menu-fixture-mutation-argument-inventory.md"
+    },
+    {
+      "path": "origin-verification.json",
+      "bytes": 39959,
+      "sha256": "3115caffc942b8835fa8e2ebf4127ae82cc4c94e0d545e078ddeeb04ede135f8",
+      "source": "saved-menu-fixture-mutation-witness-directory-reuse-origin-verification.json"
+    },
+    {
+      "path": "tools/archive-mutation-witness-directory-reuse.mjs",
+      "bytes": 12294,
+      "sha256": "6e8c84128af7e686a65efadcc2c71a998aea1b14ea0648b27384e241c92c8704",
+      "source": "archive-saved-menu-fixture-mutation-witness-directory-reuse.mjs"
+    },
+    {
+      "path": "tools/evidence-io-helper.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-snapshot-custody-prepare.mjs"
+    }
+  ],
+  "finalFocusedRun": {
+    "chunk": "bfcb13",
+    "exitCode": 0,
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "directoryReuseCoverage": {
+    "nativeEexistErrors": 2,
+    "createdDirectories": 1,
+    "ordinaryUndefinedReturns": 5,
+    "fixtureBytes": 0,
+    "ownerGuardChecks": 9,
+    "restoredSyncBindings": 11,
+    "restoredPromiseBindings": 5
+  },
+  "origin": {
+    "originalApiReturnsJoined": 9,
+    "sourceFiles": 31,
+    "sourceBytes": 297043,
+    "fixtureRootsAbsent": 12,
+    "verifierChunk": "e43604"
+  },
+  "historicalFindings": {
+    "privateTestDraftConfirmed": 0,
+    "fixed": 0,
+    "current": 0,
+    "product": 0
+  },
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "sourceStageWitnessImplemented": true,
+  "descriptorStageWitnessImplemented": true,
+  "rotationStageWitnessImplemented": true,
+  "directoryReuseImplemented": true,
+  "completeMutationWitnessImplemented": false,
+  "publicSetupExercised": false,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

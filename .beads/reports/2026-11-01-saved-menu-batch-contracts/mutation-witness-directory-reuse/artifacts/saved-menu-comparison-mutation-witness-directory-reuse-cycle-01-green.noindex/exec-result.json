@@ -1,0 +1,7 @@
+{
+  "chunk_id": "15911f",
+  "wall_time_seconds": 0.000006458,
+  "exit_code": 0,
+  "original_token_count": 259,
+  "output": "✔ mutation witness distinguishes owned directory reuse from new directory creation (6.315584ms)\nℹ {\"event\":\"mutation-witness-directory-reuse-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/tockteam-user-raycast-roster-e1cb041c-40e0-4ce5-a89e-c2fc759e6c20.noindex\"}\nℹ {\"event\":\"mutation-witness-directory-reuse-created\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-directory-reuse-cycle-01-green.noindex/tockteam-user-raycast-roster-e1cb041c-40e0-4ce5-a89e-c2fc759e6c20.noindex\",\"dev\":16777234,\"ino\":521563035,\"uid\":501,\"mode\":16832},\"bytes\":0}\nℹ {\"event\":\"mutation-witness-directory-reuse-contract\",\"eexist\":2,\"createdDirectories\":1,\"guardChecks\":9,\"fixtureBytes\":0}\nℹ {\"event\":\"mutation-witness-directory-reuse-cleanup\",\"removed\":true,\"bytes\":0}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 43.671458\n"
+}
