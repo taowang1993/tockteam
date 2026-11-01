@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite setup-only builtin filesystem binding installation and restoration",
+  "sourceHead": "e84428885e4a38cecf6e2474b9c916d0bc153561",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "inventory": {
+    "sha256": "b511f06beee01960ecc9ca3f129336b4759318b8e6363e8ec38b6d995c9ff311",
+    "bytes": 41446,
+    "sourceTotals": {
+      "rootCount": 4,
+      "rootFileCount": 25,
+      "extraFileCount": 2,
+      "fileCount": 27,
+      "bytes": 133143
+    },
+    "pinsSha256": "9149367b3a2d88c93fe8a1da3c88d9e94eae3c82b1d06682d15fb820d1dde49d"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1858,
+      "sha256": "8d9aeba2aeda808778ef21348317b7672a72ac35acb214b95e3042fb108f0bed",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 782,
+      "sha256": "0ea962101431bbca81a07cf4636d474f6df82cd1027ace23c9e33783fdeb9702",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 718,
+      "sha256": "473bb15b6c3a0238364d0ce9ea0759c1f605ddb7cd62cbf80aeb4651063faf2e",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/frozen.json",
+      "bytes": 3073,
+      "sha256": "6352b0051e18a822d0d5c0744e49864abac36dd4afcde691157001b20ea63d7d",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 370,
+      "sha256": "3bc014a9f3281d4b21e46d7130c2d5973cf19ee806f442ad23bca8aaf1de876d",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "bytes": 11515,
+      "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json",
+      "bytes": 1175,
+      "sha256": "2633d95ae3eb79568392edf2dc3959978018f56f8f021428023c40de0cf15f1a",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 787,
+      "sha256": "d7cf4017724fc2febdab61ea3797a640e22904dcdad0949db50678ca02e0103d",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 725,
+      "sha256": "8fd85017fa568a5ec5b189068255f312bd4ea27f1fa162abf6b96c559b9b0aa4",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/frozen.json",
+      "bytes": 3081,
+      "sha256": "d8bef51766a3eb0d084cdccb90092196600f6d1a8951f77e4b889e42fd49ed4f",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 5604,
+      "sha256": "d7f0420be1836645c60691ea53dcc9067d8f0a77308233b00ad96c8bd15b5e66",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "bytes": 11515,
+      "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+      "source": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json",
+      "bytes": 2489,
+      "sha256": "ce20a510edc153c6fa19695717298aa1f38980c837b92bf1c5e85215918e76cb",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json",
+      "bytes": 814,
+      "sha256": "8617952d43e25b86c948ff30fdddbed2ec8c08720c93c64a6869fffdf9848c0f",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json",
+      "bytes": 740,
+      "sha256": "e814bfeee88bb7b970703c30e8ba1351189d8efb8fce27d878f641ec543287bc",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/frozen.json",
+      "bytes": 3094,
+      "sha256": "37c72aaed9bf21a3e0b686a3e5991c6e0afed2fbd65d80c8b028cc57368e6efb",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+      "bytes": 15111,
+      "sha256": "3822108086c4b4db6b8024f8c9d368810fa59bce497bf3f26550e02d6a073cdc",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 5604,
+      "sha256": "d7f0420be1836645c60691ea53dcc9067d8f0a77308233b00ad96c8bd15b5e66",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json",
+      "bytes": 1919,
+      "sha256": "193a424746944145763469f39efb02b742b794fe0bf7e8c987bfdee00d2cd748",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "bytes": 945,
+      "sha256": "daf46e7e130cf0f48a4b4300223f77a1ff635b8d14164b2c9863f6d462683457",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 725,
+      "sha256": "dd17c774f3b6d92ebb5887e18be6258932a8741f88ef40f3a9b998256d90de21",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/frozen.json",
+      "bytes": 3744,
+      "sha256": "d76f96f5eb3fb904d31c7c48ae6f7b927d706e294824ddd35272adc6d5eff7fc",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+      "bytes": 15111,
+      "sha256": "3822108086c4b4db6b8024f8c9d368810fa59bce497bf3f26550e02d6a073cdc",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "bytes": 11515,
+      "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+      "source": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-fixture-fs-hooks-draft-01.test.mjs",
+      "bytes": 11166,
+      "sha256": "fd0c5a85467af8ca985382f24bc892cd5f0f1dcd625dab7f9062287a5e0c073b",
+      "source": "saved-menu-fixture-fs-hooks-draft-01.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-fixture-fs-hooks-boundaries-draft-01.test.mjs",
+      "bytes": 12891,
+      "sha256": "42919dd2c4e81971c55cb97ae6952a0c7fb1f9774bb1517df79ab0b2ecd988e0",
+      "source": "saved-menu-fixture-fs-hooks-boundaries-draft-01.test.mjs"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 41446,
+      "sha256": "b511f06beee01960ecc9ca3f129336b4759318b8e6363e8ec38b6d995c9ff311",
+      "source": "saved-menu-fixture-fs-hooks-inventory-01.json"
+    },
+    {
+      "path": "report.md",
+      "bytes": 6109,
+      "sha256": "aa40c5e1dae74274d385d7c83a046c785486d56654ed698be7b9091f3876a50f",
+      "source": "saved-menu-fixture-fs-hooks-report.md"
+    },
+    {
+      "path": "reviews/fs-hooks-review.md",
+      "bytes": 7299,
+      "sha256": "72b3f104ae63f1f3d967e880c9fad6a3f180c78741490f1a1b56884f4a1352df",
+      "source": "saved-menu-fixture-fs-hooks-review.md"
+    },
+    {
+      "path": "reviews/fixture-write-map.md",
+      "bytes": 15693,
+      "sha256": "15b4cfa7430bb28208bcd1fe4f0d292c036de897cfa65cd7eaad4dad3dfc5b51",
+      "source": "saved-menu-comparison-fixture-writes-review.md"
+    },
+    {
+      "path": "origin-verification.json",
+      "bytes": 36116,
+      "sha256": "24c3c844d7a34754e5f4f15ba8b69ff5044da9894301b517debd555df99a6568",
+      "source": "saved-menu-fixture-fs-hooks-origin-verification.json"
+    },
+    {
+      "path": "tools/archive-fs-hooks.mjs",
+      "bytes": 11403,
+      "sha256": "3f84f801ba312d7c3d67ef3e6b38795f2229c2dd876b5d9c8b83559dc2531ffb",
+      "source": "archive-saved-menu-fixture-fs-hooks.mjs"
+    },
+    {
+      "path": "tools/evidence-io-helper.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-snapshot-custody-prepare.mjs"
+    }
+  ],
+  "finalFocusedRun": {
+    "chunk": "1924f3",
+    "exitCode": 0,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "bindingCoverage": {
+    "syncNames": 11,
+    "promiseNames": 5,
+    "actualSyncCalls": 3,
+    "actualPromiseCalls": 4,
+    "realFilesystemMethods": [
+      "mkdirSync",
+      "mkdir"
+    ],
+    "allSelectedBindingDescriptorsChecked": true
+  },
+  "origin": {
+    "originalApiReturnsJoined": 12,
+    "sourceFiles": 27,
+    "sourceBytes": 133143,
+    "fixtureRootsAbsent": 3,
+    "verifierChunk": "633a79"
+  },
+  "historicalFindings": {
+    "privateHelperConfirmed": 1,
+    "fixed": 1,
+    "current": 0,
+    "product": 0
+  },
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "completeMutationWitnessImplemented": false,
+  "fileHandleInspectedReadOnly": true,
+  "fileHandleHooksInstalled": false,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

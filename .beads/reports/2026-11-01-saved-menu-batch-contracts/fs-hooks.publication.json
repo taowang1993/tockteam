@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite setup-only filesystem binding manager checkpoint; no complete mutation witness or full-goal acceptance.",
+  "sourceHead": "e84428885e4a38cecf6e2474b9c916d0bc153561",
+  "archive": {
+    "relative": ".beads/reports/2026-11-01-saved-menu-batch-contracts/fs-hooks",
+    "artifacts": 34,
+    "files": 36,
+    "artifactBytes": 263685,
+    "checksSha256": "2a0d87812a21088eba897a52f56d1de4fe96baa2e557620a293dae497da8bc1c",
+    "sumsSha256": "3685eb74f7371aea646564f5ad4b6b14c06fbfcacc3ee5b300d96ab3ce667e35"
+  },
+  "portableVerifier": {
+    "relative": ".beads/reports/2026-11-01-saved-menu-batch-contracts/fs-hooks.verify.mjs",
+    "sha256": "a6babc887cb81392e04a70655e55800fb1db1a3f2148657ae1c795ec45cbdcd4",
+    "bytes": 9633,
+    "readOnly": true,
+    "executesSavedTests": false
+  },
+  "finalGate": {
+    "chunk": "1924f3",
+    "exitCode": 0,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "review": {
+    "referencesApplied": [
+      "Code Simplification",
+      "Security and Hardening",
+      "Performance Optimization"
+    ],
+    "independentNoteSha256": "72b3f104ae63f1f3d967e880c9fad6a3f180c78741490f1a1b56884f4a1352df",
+    "currentFindings": 0,
+    "productFindings": 0,
+    "historicalPrivateHelperFindings": 1,
+    "fixed": 1,
+    "rootArchiveAndPortableVerifierReviewed": true
+  },
+  "actualReceipts": [
+    [
+      "origin-preserved",
+      {
+        "chunk_id": "1750c4",
+        "wall_time_seconds": 0.000006125,
+        "exit_code": 0,
+        "original_token_count": 52,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-origin-verification.json\",\"bytes\":36116,\"sha256\":\"24c3c844d7a34754e5f4f15ba8b69ff5044da9894301b517debd555df99a6568\"}\n"
+      }
+    ],
+    [
+      "archiver-created",
+      {
+        "chunk_id": "3cd444",
+        "wall_time_seconds": 0.000007084,
+        "exit_code": 0,
+        "original_token_count": 49,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-saved-menu-fixture-fs-hooks.mjs\",\"bytes\":11403,\"sha256\":\"3f84f801ba312d7c3d67ef3e6b38795f2229c2dd876b5d9c8b83559dc2531ffb\"}\n"
+      }
+    ],
+    [
+      "archiver-syntax",
+      {
+        "chunk_id": "5150f6",
+        "wall_time_seconds": 0.000005625,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    ],
+    [
+      "archive-external-preflight",
+      {
+        "chunk_id": "f05bd6",
+        "wall_time_seconds": 0.097900958,
+        "exit_code": 0,
+        "original_token_count": 190,
+        "output": "/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-saved-menu-fixture-fs-hooks.mjs: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-inventory-01.json: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-report.md: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-review.md: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-origin-verification.json: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-writes-review.md: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n"
+      }
+    ],
+    [
+      "archive-execution",
+      {
+        "chunk_id": "316b78",
+        "wall_time_seconds": 0.15356875,
+        "exit_code": 0,
+        "original_token_count": 88,
+        "output": "{\"destination\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-saved-menu-batch-contracts/fs-hooks\",\"artifacts\":34,\"files\":36,\"artifactBytes\":263685,\"checksSha256\":\"2a0d87812a21088eba897a52f56d1de4fe96baa2e557620a293dae497da8bc1c\",\"sumsSha256\":\"3685eb74f7371aea646564f5ad4b6b14c06fbfcacc3ee5b300d96ab3ce667e35\",\"fullGoalComplete\":false}\n"
+      }
+    ],
+    [
+      "archive-checksum",
+      {
+        "chunk_id": "e0f193",
+        "wall_time_seconds": 0.000006042,
+        "exit_code": 0,
+        "original_token_count": 687,
+        "output": "artifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.test.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.test.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.mjs: OK\nartifacts/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.test.mjs: OK\nartifacts/saved-menu-fixture-fs-hooks-boundaries-draft-01.test.mjs: OK\nartifacts/saved-menu-fixture-fs-hooks-draft-01.test.mjs: OK\nchecks.json: OK\ninventory.json: OK\norigin-verification.json: OK\nreport.md: OK\nreviews/fixture-write-map.md: OK\nreviews/fs-hooks-review.md: OK\ntools/archive-fs-hooks.mjs: OK\ntools/evidence-io-helper.mjs: OK\n"
+      }
+    ],
+    [
+      "portable-verifier-created",
+      {
+        "chunk_id": "701f78",
+        "wall_time_seconds": 0.000006917,
+        "exit_code": 0,
+        "original_token_count": 48,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-fixture-fs-hooks.mjs\",\"bytes\":9633,\"sha256\":\"a6babc887cb81392e04a70655e55800fb1db1a3f2148657ae1c795ec45cbdcd4\"}\n"
+      }
+    ],
+    [
+      "portable-verifier-syntax",
+      {
+        "chunk_id": "b9cef2",
+        "wall_time_seconds": 0.000005792,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    ],
+    [
+      "portable-verifier-execution",
+      {
+        "chunk_id": "8f8c33",
+        "wall_time_seconds": 0.000006625,
+        "exit_code": 0,
+        "original_token_count": 90,
+        "output": "{\"verifiedArtifacts\":34,\"verifiedFiles\":36,\"artifactBytes\":263685,\"sourcePins\":27,\"originalApiReturnsJoined\":12,\"finalTests\":8,\"finalPass\":8,\"requiresExternalExecutionOriginAuthentication\":true,\"requiresSeparateCustodyValidation\":true,\"fullBuilderInvoked\":false,\"completeMutationWitnessImplemented\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+      }
+    ]
+  ],
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "completeMutationWitnessImplemented": false,
+  "fileHandleHooksInstalled": false,
+  "actualNativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

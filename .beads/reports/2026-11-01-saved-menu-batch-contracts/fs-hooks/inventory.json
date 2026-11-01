@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fixture filesystem hook binding controls evidence inventory only; small actual Node builtin behavior, no full fixture or product launch acceptance.",
+  "requiresExternalOriginAuthentication": true,
+  "roots": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543214",
+        "uid": "501",
+        "mode": "16832",
+        "size": "256",
+        "mtimeNs": "1793501049780467135",
+        "ctimeNs": "1793501049780467135"
+      },
+      "entryCount": 6,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-fixture-fs-hooks.mjs",
+        "saved-menu-fixture-fs-hooks.test.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json",
+          "bytes": 1858,
+          "sha256": "8d9aeba2aeda808778ef21348317b7672a72ac35acb214b95e3042fb108f0bed",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543247",
+            "uid": "501",
+            "mode": "33152",
+            "size": "1858",
+            "mtimeNs": "1793501049780498969",
+            "ctimeNs": "1793501049780498969"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json",
+          "bytes": 782,
+          "sha256": "0ea962101431bbca81a07cf4636d474f6df82cd1027ace23c9e33783fdeb9702",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543246",
+            "uid": "501",
+            "mode": "33152",
+            "size": "782",
+            "mtimeNs": "1793501049780401050",
+            "ctimeNs": "1793501049780401050"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json",
+          "bytes": 718,
+          "sha256": "473bb15b6c3a0238364d0ce9ea0759c1f605ddb7cd62cbf80aeb4651063faf2e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543245",
+            "uid": "501",
+            "mode": "33152",
+            "size": "718",
+            "mtimeNs": "1793501049779951874",
+            "ctimeNs": "1793501049779951874"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/frozen.json",
+          "bytes": 3073,
+          "sha256": "6352b0051e18a822d0d5c0744e49864abac36dd4afcde691157001b20ea63d7d",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543217",
+            "uid": "501",
+            "mode": "33152",
+            "size": "3073",
+            "mtimeNs": "1793501031718643260",
+            "ctimeNs": "1793501031718643260"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "bytes": 370,
+          "sha256": "3bc014a9f3281d4b21e46d7130c2d5973cf19ee806f442ad23bca8aaf1de876d",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543215",
+            "uid": "501",
+            "mode": "33152",
+            "size": "370",
+            "mtimeNs": "1793501031717800658",
+            "ctimeNs": "1793501031717800658"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+          "bytes": 11515,
+          "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543216",
+            "uid": "501",
+            "mode": "33152",
+            "size": "11515",
+            "mtimeNs": "1793501031718269126",
+            "ctimeNs": "1793501031718269126"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543338",
+        "uid": "501",
+        "mode": "16832",
+        "size": "256",
+        "mtimeNs": "1793501108040607285",
+        "ctimeNs": "1793501108040607285"
+      },
+      "entryCount": 6,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-fixture-fs-hooks.mjs",
+        "saved-menu-fixture-fs-hooks.test.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json",
+          "bytes": 1175,
+          "sha256": "2633d95ae3eb79568392edf2dc3959978018f56f8f021428023c40de0cf15f1a",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543393",
+            "uid": "501",
+            "mode": "33152",
+            "size": "1175",
+            "mtimeNs": "1793501108040640244",
+            "ctimeNs": "1793501108040640244"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json",
+          "bytes": 787,
+          "sha256": "d7cf4017724fc2febdab61ea3797a640e22904dcdad0949db50678ca02e0103d",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543392",
+            "uid": "501",
+            "mode": "33152",
+            "size": "787",
+            "mtimeNs": "1793501108040539075",
+            "ctimeNs": "1793501108040539075"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json",
+          "bytes": 725,
+          "sha256": "8fd85017fa568a5ec5b189068255f312bd4ea27f1fa162abf6b96c559b9b0aa4",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543391",
+            "uid": "501",
+            "mode": "33152",
+            "size": "725",
+            "mtimeNs": "1793501108040087815",
+            "ctimeNs": "1793501108040087815"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/frozen.json",
+          "bytes": 3081,
+          "sha256": "d8bef51766a3eb0d084cdccb90092196600f6d1a8951f77e4b889e42fd49ed4f",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543341",
+            "uid": "501",
+            "mode": "33152",
+            "size": "3081",
+            "mtimeNs": "1793501084637944300",
+            "ctimeNs": "1793501084637944300"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "bytes": 5604,
+          "sha256": "d7f0420be1836645c60691ea53dcc9067d8f0a77308233b00ad96c8bd15b5e66",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543339",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5604",
+            "mtimeNs": "1793501084637342870",
+            "ctimeNs": "1793501084637342870"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+          "bytes": 11515,
+          "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521543340",
+            "uid": "501",
+            "mode": "33152",
+            "size": "11515",
+            "mtimeNs": "1793501084637596834",
+            "ctimeNs": "1793501084637596834"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544007",
+        "uid": "501",
+        "mode": "16832",
+        "size": "256",
+        "mtimeNs": "1793501274301562642",
+        "ctimeNs": "1793501274301562642"
+      },
+      "entryCount": 6,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+        "saved-menu-fixture-fs-hooks.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json",
+          "bytes": 2489,
+          "sha256": "ce20a510edc153c6fa19695717298aa1f38980c837b92bf1c5e85215918e76cb",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544072",
+            "uid": "501",
+            "mode": "33152",
+            "size": "2489",
+            "mtimeNs": "1793501274301602976",
+            "ctimeNs": "1793501274301602976"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json",
+          "bytes": 814,
+          "sha256": "8617952d43e25b86c948ff30fdddbed2ec8c08720c93c64a6869fffdf9848c0f",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544071",
+            "uid": "501",
+            "mode": "33152",
+            "size": "814",
+            "mtimeNs": "1793501274301483349",
+            "ctimeNs": "1793501274301483349"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json",
+          "bytes": 740,
+          "sha256": "e814bfeee88bb7b970703c30e8ba1351189d8efb8fce27d878f641ec543287bc",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544070",
+            "uid": "501",
+            "mode": "33152",
+            "size": "740",
+            "mtimeNs": "1793501274301008296",
+            "ctimeNs": "1793501274301008296"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/frozen.json",
+          "bytes": 3094,
+          "sha256": "37c72aaed9bf21a3e0b686a3e5991c6e0afed2fbd65d80c8b028cc57368e6efb",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544010",
+            "uid": "501",
+            "mode": "33152",
+            "size": "3094",
+            "mtimeNs": "1793501256146194131",
+            "ctimeNs": "1793501256146194131"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+          "bytes": 15111,
+          "sha256": "3822108086c4b4db6b8024f8c9d368810fa59bce497bf3f26550e02d6a073cdc",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544009",
+            "uid": "501",
+            "mode": "33152",
+            "size": "15111",
+            "mtimeNs": "1793501256145831622",
+            "ctimeNs": "1793501256145831622"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "bytes": 5604,
+          "sha256": "d7f0420be1836645c60691ea53dcc9067d8f0a77308233b00ad96c8bd15b5e66",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544008",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5604",
+            "mtimeNs": "1793501256145363610",
+            "ctimeNs": "1793501256145363610"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544155",
+        "uid": "501",
+        "mode": "16832",
+        "size": "288",
+        "mtimeNs": "1793501318095049772",
+        "ctimeNs": "1793501318095049772"
+      },
+      "entryCount": 7,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+        "saved-menu-fixture-fs-hooks.mjs",
+        "saved-menu-fixture-fs-hooks.test.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json",
+          "bytes": 1919,
+          "sha256": "193a424746944145763469f39efb02b742b794fe0bf7e8c987bfdee00d2cd748",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544179",
+            "uid": "501",
+            "mode": "33152",
+            "size": "1919",
+            "mtimeNs": "1793501318095083940",
+            "ctimeNs": "1793501318095083940"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json",
+          "bytes": 945,
+          "sha256": "daf46e7e130cf0f48a4b4300223f77a1ff635b8d14164b2c9863f6d462683457",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544178",
+            "uid": "501",
+            "mode": "33152",
+            "size": "945",
+            "mtimeNs": "1793501318094976646",
+            "ctimeNs": "1793501318094976646"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json",
+          "bytes": 725,
+          "sha256": "dd17c774f3b6d92ebb5887e18be6258932a8741f88ef40f3a9b998256d90de21",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544177",
+            "uid": "501",
+            "mode": "33152",
+            "size": "725",
+            "mtimeNs": "1793501318094497802",
+            "ctimeNs": "1793501318094497802"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/frozen.json",
+          "bytes": 3744,
+          "sha256": "d76f96f5eb3fb904d31c7c48ae6f7b927d706e294824ddd35272adc6d5eff7fc",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544159",
+            "uid": "501",
+            "mode": "33152",
+            "size": "3744",
+            "mtimeNs": "1793501306856801597",
+            "ctimeNs": "1793501306856801597"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+          "bytes": 15111,
+          "sha256": "3822108086c4b4db6b8024f8c9d368810fa59bce497bf3f26550e02d6a073cdc",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544157",
+            "uid": "501",
+            "mode": "33152",
+            "size": "15111",
+            "mtimeNs": "1793501306856223460",
+            "ctimeNs": "1793501306856223460"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+          "bytes": 6072,
+          "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544156",
+            "uid": "501",
+            "mode": "33152",
+            "size": "6072",
+            "mtimeNs": "1793501306855788076",
+            "ctimeNs": "1793501306855788076"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+          "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+          "bytes": 11515,
+          "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521544158",
+            "uid": "501",
+            "mode": "33152",
+            "size": "11515",
+            "mtimeNs": "1793501306856428298",
+            "ctimeNs": "1793501306856428298"
+          }
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-draft-01.test.mjs",
+      "relative": "saved-menu-fixture-fs-hooks-draft-01.test.mjs",
+      "bytes": 11166,
+      "sha256": "fd0c5a85467af8ca985382f24bc892cd5f0f1dcd625dab7f9062287a5e0c073b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543190",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11166",
+        "mtimeNs": "1793501021920829931",
+        "ctimeNs": "1793501021920829931"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-boundaries-draft-01.test.mjs",
+      "relative": "saved-menu-fixture-fs-hooks-boundaries-draft-01.test.mjs",
+      "bytes": 12891,
+      "sha256": "42919dd2c4e81971c55cb97ae6952a0c7fb1f9774bb1517df79ab0b2ecd988e0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543941",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12891",
+        "mtimeNs": "1793501229276940457",
+        "ctimeNs": "1793501229276940457"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1858,
+      "sha256": "8d9aeba2aeda808778ef21348317b7672a72ac35acb214b95e3042fb108f0bed",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543247",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1858",
+        "mtimeNs": "1793501049780498969",
+        "ctimeNs": "1793501049780498969"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 782,
+      "sha256": "0ea962101431bbca81a07cf4636d474f6df82cd1027ace23c9e33783fdeb9702",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543246",
+        "uid": "501",
+        "mode": "33152",
+        "size": "782",
+        "mtimeNs": "1793501049780401050",
+        "ctimeNs": "1793501049780401050"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 718,
+      "sha256": "473bb15b6c3a0238364d0ce9ea0759c1f605ddb7cd62cbf80aeb4651063faf2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543245",
+        "uid": "501",
+        "mode": "33152",
+        "size": "718",
+        "mtimeNs": "1793501049779951874",
+        "ctimeNs": "1793501049779951874"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/frozen.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/frozen.json",
+      "bytes": 3073,
+      "sha256": "6352b0051e18a822d0d5c0744e49864abac36dd4afcde691157001b20ea63d7d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543217",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3073",
+        "mtimeNs": "1793501031718643260",
+        "ctimeNs": "1793501031718643260"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 370,
+      "sha256": "3bc014a9f3281d4b21e46d7130c2d5973cf19ee806f442ad23bca8aaf1de876d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543215",
+        "uid": "501",
+        "mode": "33152",
+        "size": "370",
+        "mtimeNs": "1793501031717800658",
+        "ctimeNs": "1793501031717800658"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "bytes": 11515,
+      "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543216",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11515",
+        "mtimeNs": "1793501031718269126",
+        "ctimeNs": "1793501031718269126"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json",
+      "bytes": 1175,
+      "sha256": "2633d95ae3eb79568392edf2dc3959978018f56f8f021428023c40de0cf15f1a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543393",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1175",
+        "mtimeNs": "1793501108040640244",
+        "ctimeNs": "1793501108040640244"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 787,
+      "sha256": "d7cf4017724fc2febdab61ea3797a640e22904dcdad0949db50678ca02e0103d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543392",
+        "uid": "501",
+        "mode": "33152",
+        "size": "787",
+        "mtimeNs": "1793501108040539075",
+        "ctimeNs": "1793501108040539075"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 725,
+      "sha256": "8fd85017fa568a5ec5b189068255f312bd4ea27f1fa162abf6b96c559b9b0aa4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543391",
+        "uid": "501",
+        "mode": "33152",
+        "size": "725",
+        "mtimeNs": "1793501108040087815",
+        "ctimeNs": "1793501108040087815"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/frozen.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/frozen.json",
+      "bytes": 3081,
+      "sha256": "d8bef51766a3eb0d084cdccb90092196600f6d1a8951f77e4b889e42fd49ed4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543341",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3081",
+        "mtimeNs": "1793501084637944300",
+        "ctimeNs": "1793501084637944300"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 5604,
+      "sha256": "d7f0420be1836645c60691ea53dcc9067d8f0a77308233b00ad96c8bd15b5e66",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543339",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5604",
+        "mtimeNs": "1793501084637342870",
+        "ctimeNs": "1793501084637342870"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-01-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "bytes": 11515,
+      "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543340",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11515",
+        "mtimeNs": "1793501084637596834",
+        "ctimeNs": "1793501084637596834"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json",
+      "bytes": 2489,
+      "sha256": "ce20a510edc153c6fa19695717298aa1f38980c837b92bf1c5e85215918e76cb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544072",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2489",
+        "mtimeNs": "1793501274301602976",
+        "ctimeNs": "1793501274301602976"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json",
+      "bytes": 814,
+      "sha256": "8617952d43e25b86c948ff30fdddbed2ec8c08720c93c64a6869fffdf9848c0f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544071",
+        "uid": "501",
+        "mode": "33152",
+        "size": "814",
+        "mtimeNs": "1793501274301483349",
+        "ctimeNs": "1793501274301483349"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json",
+      "bytes": 740,
+      "sha256": "e814bfeee88bb7b970703c30e8ba1351189d8efb8fce27d878f641ec543287bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544070",
+        "uid": "501",
+        "mode": "33152",
+        "size": "740",
+        "mtimeNs": "1793501274301008296",
+        "ctimeNs": "1793501274301008296"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/frozen.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/frozen.json",
+      "bytes": 3094,
+      "sha256": "37c72aaed9bf21a3e0b686a3e5991c6e0afed2fbd65d80c8b028cc57368e6efb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544010",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3094",
+        "mtimeNs": "1793501256146194131",
+        "ctimeNs": "1793501256146194131"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+      "bytes": 15111,
+      "sha256": "3822108086c4b4db6b8024f8c9d368810fa59bce497bf3f26550e02d6a073cdc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544009",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15111",
+        "mtimeNs": "1793501256145831622",
+        "ctimeNs": "1793501256145831622"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 5604,
+      "sha256": "d7f0420be1836645c60691ea53dcc9067d8f0a77308233b00ad96c8bd15b5e66",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5604",
+        "mtimeNs": "1793501256145363610",
+        "ctimeNs": "1793501256145363610"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json",
+      "bytes": 1919,
+      "sha256": "193a424746944145763469f39efb02b742b794fe0bf7e8c987bfdee00d2cd748",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544179",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1919",
+        "mtimeNs": "1793501318095083940",
+        "ctimeNs": "1793501318095083940"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "bytes": 945,
+      "sha256": "daf46e7e130cf0f48a4b4300223f77a1ff635b8d14164b2c9863f6d462683457",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544178",
+        "uid": "501",
+        "mode": "33152",
+        "size": "945",
+        "mtimeNs": "1793501318094976646",
+        "ctimeNs": "1793501318094976646"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 725,
+      "sha256": "dd17c774f3b6d92ebb5887e18be6258932a8741f88ef40f3a9b998256d90de21",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544177",
+        "uid": "501",
+        "mode": "33152",
+        "size": "725",
+        "mtimeNs": "1793501318094497802",
+        "ctimeNs": "1793501318094497802"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/frozen.json",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/frozen.json",
+      "bytes": 3744,
+      "sha256": "d76f96f5eb3fb904d31c7c48ae6f7b927d706e294824ddd35272adc6d5eff7fc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544159",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3744",
+        "mtimeNs": "1793501306856801597",
+        "ctimeNs": "1793501306856801597"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks-boundaries.test.mjs",
+      "bytes": 15111,
+      "sha256": "3822108086c4b4db6b8024f8c9d368810fa59bce497bf3f26550e02d6a073cdc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544157",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15111",
+        "mtimeNs": "1793501306856223460",
+        "ctimeNs": "1793501306856223460"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544156",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6072",
+        "mtimeNs": "1793501306855788076",
+        "ctimeNs": "1793501306855788076"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "relative": "saved-menu-comparison-fs-hooks-cycle-02-green.noindex/saved-menu-fixture-fs-hooks.test.mjs",
+      "bytes": 11515,
+      "sha256": "79abe1cf0ca705d3bd2e21a2bdad85c81164cc3d5006cec52db176c76ea89f10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521544158",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11515",
+        "mtimeNs": "1793501306856428298",
+        "ctimeNs": "1793501306856428298"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-draft-01.test.mjs",
+      "relative": "saved-menu-fixture-fs-hooks-draft-01.test.mjs",
+      "bytes": 11166,
+      "sha256": "fd0c5a85467af8ca985382f24bc892cd5f0f1dcd625dab7f9062287a5e0c073b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543190",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11166",
+        "mtimeNs": "1793501021920829931",
+        "ctimeNs": "1793501021920829931"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks-boundaries-draft-01.test.mjs",
+      "relative": "saved-menu-fixture-fs-hooks-boundaries-draft-01.test.mjs",
+      "bytes": 12891,
+      "sha256": "42919dd2c4e81971c55cb97ae6952a0c7fb1f9774bb1517df79ab0b2ecd988e0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521543941",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12891",
+        "mtimeNs": "1793501229276940457",
+        "ctimeNs": "1793501229276940457"
+      }
+    }
+  ],
+  "executionReceipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/exec-result.json",
+      "chunk_id": "a4b7fd",
+      "exit_code": 1,
+      "session_id": null,
+      "reporter": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/exec-result.json",
+      "chunk_id": "47afd7",
+      "exit_code": 0,
+      "session_id": null,
+      "reporter": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/exec-result.json",
+      "chunk_id": "bf359f",
+      "exit_code": 1,
+      "session_id": null,
+      "reporter": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 5,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/exec-result.json",
+      "chunk_id": "1924f3",
+      "exit_code": 0,
+      "session_id": null,
+      "reporter": {
+        "tests": 8,
+        "suites": 0,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "freezeReceipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/freeze-exec-result.json",
+      "chunk_id": "42c0ae",
+      "exit_code": 0,
+      "sourceCount": 2,
+      "frozenBytes": 3073,
+      "frozenSha256": "6352b0051e18a822d0d5c0744e49864abac36dd4afcde691157001b20ea63d7d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/freeze-exec-result.json",
+      "chunk_id": "aea81e",
+      "exit_code": 0,
+      "sourceCount": 2,
+      "frozenBytes": 3081,
+      "frozenSha256": "d8bef51766a3eb0d084cdccb90092196600f6d1a8951f77e4b889e42fd49ed4f"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/freeze-exec-result.json",
+      "chunk_id": "6f7e72",
+      "exit_code": 0,
+      "sourceCount": 2,
+      "frozenBytes": 3094,
+      "frozenSha256": "37c72aaed9bf21a3e0b686a3e5991c6e0afed2fbd65d80c8b028cc57368e6efb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/freeze-exec-result.json",
+      "chunk_id": "890497",
+      "exit_code": 0,
+      "sourceCount": 3,
+      "frozenBytes": 3744,
+      "frozenSha256": "d76f96f5eb3fb904d31c7c48ae6f7b927d706e294824ddd35272adc6d5eff7fc"
+    }
+  ],
+  "externalPreflights": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "chunk_id": "b54354",
+      "exit_code": 0,
+      "checksumLines": 6
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "chunk_id": "748cfe",
+      "exit_code": 0,
+      "checksumLines": 6
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-boundaries.noindex/external-preflight-exec-result.json",
+      "chunk_id": "1ee40a",
+      "exit_code": 0,
+      "checksumLines": 6
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "chunk_id": "4d3650",
+      "exit_code": 0,
+      "checksumLines": 7
+    }
+  ],
+  "totals": {
+    "rootCount": 4,
+    "rootFileCount": 25,
+    "extraFileCount": 2,
+    "fileCount": 27,
+    "bytes": 133143
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "47afd7",
+  "wall_time_seconds": 0.000006959,
+  "exit_code": 0,
+  "original_token_count": 247,
+  "output": "✔ fixture filesystem hooks update and restore sync, promise, namespace, default and named exports (4.025583ms)\nℹ {\"event\":\"filesystem-hooks-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/tockteam-user-raycast-roster-78fbca02-e3c3-4078-a435-e61cb1d4a5fb.noindex\"}\nℹ {\"event\":\"filesystem-hooks-fixture-created\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fs-hooks-cycle-01-green.noindex/tockteam-user-raycast-roster-78fbca02-e3c3-4078-a435-e61cb1d4a5fb.noindex\",\"dev\":16777234,\"ino\":521543347,\"uid\":501,\"mode\":16832}}\nℹ {\"event\":\"filesystem-hooks-contract\",\"syncCalls\":3,\"promiseCalls\":4,\"verifiedWhileOwned\":true,\"restoredIdempotently\":true,\"fixtureBytes\":0}\nℹ {\"event\":\"filesystem-hooks-fixture-cleanup\",\"removed\":true,\"bytes\":0}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 40.4075\n"
+}
