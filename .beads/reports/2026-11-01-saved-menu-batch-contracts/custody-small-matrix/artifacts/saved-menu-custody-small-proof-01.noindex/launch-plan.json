@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Three Inert Custody Phases",
+  "expectedHead": "96552b573b87e7f7a39ff9202a7fdf7f4f3ed9d6",
+  "repository": "/Users/taowang/projects/tockteam",
+  "work": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "version": "v24.20.0",
+    "abi": "137",
+    "v8": "13.6.233.17-node.53",
+    "arch": "arm64",
+    "platform": "darwin"
+  },
+  "files": [
+    {
+      "name": "current-compatibility-build-process-custody.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-assessment.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-child.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-collect.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 14685,
+      "sha256": "6faafe2cc3854727b23eb90ee31c6357b02e87282deb3238b1cbb0c726c13201"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-supervisor.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27391,
+      "sha256": "a86d086d3915305f03a7cdcb5464a09f294e951a3dfee6ba6ae2452c25679701"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+    },
+    {
+      "name": "saved-menu-snapshot-lifecycle.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+    },
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "name": "saved-menu-snapshot-supervision.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+    }
+  ],
+  "requestedDecision": "GO only for the setup-only preparer and three sequential inert Node phases, conditional on external pre-evaluation pins and unchanged resource floors; no large/native/timing GO",
+  "phases": [
+    {
+      "phase": "success",
+      "parentExitCode": 0,
+      "childCode": 0,
+      "childSignal": null,
+      "operationalComplete": true
+    },
+    {
+      "phase": "failure",
+      "parentExitCode": 1,
+      "childCode": 7,
+      "childSignal": null,
+      "operationalComplete": false
+    },
+    {
+      "phase": "hold",
+      "parentExitCode": 1,
+      "childCode": null,
+      "childSignal": "SIGTERM",
+      "operationalComplete": false,
+      "watchdogFired": true
+    }
+  ],
+  "limits": {
+    "minimumAvailableBytes": 4294967296,
+    "minimumFreeBytes": 536870912,
+    "minimumTotalBytes": 8589934592,
+    "minimumNonzeroConstraintBytes": 4294967296,
+    "maximumRssBytes": 2147483648,
+    "minimumDiskFreeBytes": 12884901888,
+    "zeroConstraint": "unknown, not refusal",
+    "normalWorkMs": 15000,
+    "holdWorkMs": 2500,
+    "actorStopMs": 16000,
+    "lifecycleDrainMs": 2000,
+    "childFallbackMs": 10000
+  },
+  "proofDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody-small-proof-01.noindex",
+  "procedure": [
+    "After independent GO, externally hash the exact Node binary, all14program files and this plan before evaluating a new CLI. Preserve HOME; env-i PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1; no preloads/coverage/compilecache/execArgv.",
+    "Create only a fresh mode700 metadata proof directory with exclusive mode600 receipt files. Actual owner roots are separate fresh UUID paths created by preparer only after its one resource check. No existing root is reused.",
+    "For each phase in stated order, run the setup-only preparer once and retain every exact API return in a schema1 snapshot-custody-preparation-invocation envelope with phase, exact fixed command, executionChunks and the unchanged final raw result as execution. Require terminal exit0 and the exact planned/created/prepared events before constructing the fixed parent command.",
+    "A resource refusal stops the entire matrix: preserve the failure and any partial root; no retry, floor/cap lowering, forced GC, purge or substitute fixture.",
+    "Before parent evaluation, externally hash Node, all14working sources, the11frozen modules and owner bytes against the reviewed/prepared pins. Check exact frozen names and creator directory/owner identities. Keep repository HEAD unchanged and clean through all three cases.",
+    "Launch only the prepared staged Node parent via an owned current exec handle, no shell command from unvalidated JSON. Save a schema1 snapshot-custody-parent-invocation envelope containing phase, ownerSha256, exact validated prepared command, all raw executionChunks in order, and the unchanged final tool result as execution. Never replace the final raw receipt with concatenated/reconstructed output.",
+    "Await only current actual handles to terminal status; preserve every partial return. Collector independently validates at most16rawchunks: pending returns share the current numeric session and have no exitcode; final return has a terminal status/no session and equals execution. It concatenates only recorded output strings. Parent monitors SecurityAgent through cleanup, captures the actual fresh child PID/group/UID/birth before IPC release, signals only its actual root handle/fresh eligible descendants, confirms close/census before temporary removal, and preserves uncertainty.",
+    "Externally rehash Node and reviewed sources before read-only collector evaluation. Collector argv: phase preparationReceiptPath preparationSHA256 invocationEnvelopePath invocationSHA256. It joins owner/result/summary/exit, exact source bytes, resource-record consistency, six checkpoints, child log and actual temporary absence; it performs no process query/signal or new host resource sample.",
+    "Authenticate tool-receipt origin from the actual API calls separately from the collector checksum checks. Pure/collector consistency is not live OS authority. Failure and hold remain operationalComplete false even when their expected negative control is verified.",
+    "Any unexpected resource/source/identity/owner/environment drift, new SecurityAgent, protocol/final-checkpoint/report failure, unknown contents/actors, abandonment, unexpected exit or collector mismatch stops later phases. Preserve all raw results and roots; inspect/fix a concrete cause before any separately reviewed future action. Never query old or fake PIDs/groups or delete unknown contents.",
+    "After all actual cases, independently review saved producer/collector evidence with all three references before closing this finite custody-preparation gate. Preserve metadata roots for evidence; no recursive cleanup, product/source/build/app/installed/profile/account/Keychain/GUI action, native addon, large fixture or timing comparison."
+  ],
+  "preparerDelta": "Relative to reviewed1aa32dea draft, currentad7f only freezes/exports sourcePins and exports unchanged checkedFile/directoryPin helpers for the read-only collector. Original12440B draft and reviewaf7474dc are preserved. Importing it as a helper does not enter its guarded main.",
+  "controlledEvidence": {
+    "parentReceipt": "e69e0a",
+    "parentCheckpoint": "96552b57",
+    "assessmentTests": 12,
+    "assessmentReceipt": "ebf37a",
+    "assessmentReview": "3859025d",
+    "preparerOriginalReview": "af7474dc",
+    "combinedParentAndProtocolTests": 23,
+    "parentBoundaryTests": 15,
+    "pureProtocolTests": 8
+  },
+  "externalChecksPerformed": false,
+  "preparerInvoked": false,
+  "collectorInvoked": false,
+  "actualChildLaunched": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "launchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false,
+  "invocationEnvelopes": {
+    "schemaVersion": 1,
+    "preparationKind": "snapshot-custody-preparation-invocation",
+    "parentKind": "snapshot-custody-parent-invocation",
+    "commonFields": [
+      "schemaVersion",
+      "kind",
+      "phase",
+      "command",
+      "executionChunks",
+      "execution"
+    ],
+    "parentAdditionalField": "ownerSha256",
+    "maximumRawToolChunks": 16,
+    "finalExecutionUnmodified": true,
+    "collectorConcatenatesRawOutput": true,
+    "requiresTrustedToolReceiptOrigin": true
+  }
+}

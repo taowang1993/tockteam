@@ -1,0 +1,7 @@
+{
+  "chunk_id": "36d8e1",
+  "wall_time_seconds": 0.000007583,
+  "exit_code": 0,
+  "original_token_count": 80,
+  "output": "TAP version 13\n# Subtest: a positive report cannot certify a nonzero actual invocation exit\nok 1 - a positive report cannot certify a nonzero actual invocation exit\n  ---\n  duration_ms: 0.498334\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.732459\n"
+}

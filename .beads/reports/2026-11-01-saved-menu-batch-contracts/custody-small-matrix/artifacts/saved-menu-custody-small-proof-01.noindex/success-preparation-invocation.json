@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "snapshot-custody-preparation-invocation",
+  "phase": "success",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "success"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "executionChunks": [
+    {
+      "chunk_id": "c7768a",
+      "wall_time_seconds": 0.25233775,
+      "exit_code": 0,
+      "original_token_count": 592,
+      "output": "{\"event\":\"custody-root-planned\",\"phase\":\"success\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"rootCreated\":false,\"actualChildLaunched\":false}\r\n{\"event\":\"custody-root-created\",\"phase\":\"success\",\"rootIdentity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"dev\":16777234,\"ino\":521502808,\"uid\":501,\"mode\":16832},\"actualChildLaunched\":false}\r\n{\"event\":\"custody-prepared\",\"phase\":\"success\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"ownerSha256\":\"d479e6114469f02a7d2eb75fb32a9001ef6ee1eafecdff2f3262713ed7fbee83\",\"ownerIdentity\":{\"dev\":\"16777234\",\"ino\":\"521502821\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3598\",\"mtimeNs\":\"1793489502853365637\",\"ctimeNs\":\"1793489502853365637\"},\"sourceFiles\":11,\"head\":\"96552b573b87e7f7a39ff9202a7fdf7f4f3ed9d6\",\"resourceReads\":1,\"resourceTarget\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work\",\"dev\":16777234,\"ino\":520230562,\"uid\":501,\"mode\":16877},\"resourceRecord\":{\"stage\":\"before-custody-setup\",\"availableMemory\":24133206016,\"constrainedMemory\":0,\"freeMemory\":1521844224,\"totalMemory\":68719476736,\"rss\":57245696,\"heapTotal\":11075584,\"heapUsed\":5809688,\"external\":3101161,\"arrayBuffers\":602403,\"diskFreeBytes\":495319683072,\"constrainedMemoryState\":\"unknown-zero\",\"promiseObservation\":\"not-a-promise\",\"passed\":true,\"issues\":\"\"},\"command\":{\"executable\":\"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\"args\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc/frozen/saved-menu-snapshot-custody-supervisor.mjs\",\"success\"],\"cwd\":\"/Users/taowang/projects/tockteam\",\"environment\":{\"HOME\":\"/Users/taowang\",\"PATH\":\"/usr/bin:/bin\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"NODE_DISABLE_COMPILE_CACHE\":\"1\",\"TOCKTEAM_SNAPSHOT_CUSTODY_ROOT\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"TOCKTEAM_SNAPSHOT_CUSTODY_OWNER_SHA256\":\"d479e6114469f02a7d2eb75fb32a9001ef6ee1eafecdff2f3262713ed7fbee83\"}},\"actualChildLaunched\":false,\"nativeAddonLoaded\":false,\"largeFixtureCreated\":false,\"performanceMeasured\":false,\"launchApproved\":false,\"fullGoalComplete\":false}\r\n"
+    }
+  ],
+  "execution": {
+    "chunk_id": "c7768a",
+    "wall_time_seconds": 0.25233775,
+    "exit_code": 0,
+    "original_token_count": 592,
+    "output": "{\"event\":\"custody-root-planned\",\"phase\":\"success\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"rootCreated\":false,\"actualChildLaunched\":false}\r\n{\"event\":\"custody-root-created\",\"phase\":\"success\",\"rootIdentity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"dev\":16777234,\"ino\":521502808,\"uid\":501,\"mode\":16832},\"actualChildLaunched\":false}\r\n{\"event\":\"custody-prepared\",\"phase\":\"success\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"ownerSha256\":\"d479e6114469f02a7d2eb75fb32a9001ef6ee1eafecdff2f3262713ed7fbee83\",\"ownerIdentity\":{\"dev\":\"16777234\",\"ino\":\"521502821\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3598\",\"mtimeNs\":\"1793489502853365637\",\"ctimeNs\":\"1793489502853365637\"},\"sourceFiles\":11,\"head\":\"96552b573b87e7f7a39ff9202a7fdf7f4f3ed9d6\",\"resourceReads\":1,\"resourceTarget\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work\",\"dev\":16777234,\"ino\":520230562,\"uid\":501,\"mode\":16877},\"resourceRecord\":{\"stage\":\"before-custody-setup\",\"availableMemory\":24133206016,\"constrainedMemory\":0,\"freeMemory\":1521844224,\"totalMemory\":68719476736,\"rss\":57245696,\"heapTotal\":11075584,\"heapUsed\":5809688,\"external\":3101161,\"arrayBuffers\":602403,\"diskFreeBytes\":495319683072,\"constrainedMemoryState\":\"unknown-zero\",\"promiseObservation\":\"not-a-promise\",\"passed\":true,\"issues\":\"\"},\"command\":{\"executable\":\"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\"args\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc/frozen/saved-menu-snapshot-custody-supervisor.mjs\",\"success\"],\"cwd\":\"/Users/taowang/projects/tockteam\",\"environment\":{\"HOME\":\"/Users/taowang\",\"PATH\":\"/usr/bin:/bin\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"NODE_DISABLE_COMPILE_CACHE\":\"1\",\"TOCKTEAM_SNAPSHOT_CUSTODY_ROOT\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc\",\"TOCKTEAM_SNAPSHOT_CUSTODY_OWNER_SHA256\":\"d479e6114469f02a7d2eb75fb32a9001ef6ee1eafecdff2f3262713ed7fbee83\"}},\"actualChildLaunched\":false,\"nativeAddonLoaded\":false,\"largeFixtureCreated\":false,\"performanceMeasured\":false,\"launchApproved\":false,\"fullGoalComplete\":false}\r\n"
+  }
+}

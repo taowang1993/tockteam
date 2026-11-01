@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "phase": "failure",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d",
+  "ownerSha256": "769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260",
+  "head": "96552b573b87e7f7a39ff9202a7fdf7f4f3ed9d6",
+  "workBudgetMs": 15000,
+  "actorStopBudgetMs": 16000,
+  "actorStopElapsedMs": 31.65941700000002,
+  "watchdogFired": false,
+  "released": true,
+  "readyValidated": true,
+  "rootIdentity": {
+    "pid": 39650,
+    "parent": 39642,
+    "group": 39650,
+    "uid": 501,
+    "birth": "Sun Nov 1 07:39:17 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/202",
+    "commandBytes": 230,
+    "commandSha256": "2dd5e5cbc919248f5f4b40735030c81d358c4ed7591e2b697490d8d046a92c39"
+  },
+  "childTerminal": {
+    "code": 7,
+    "signal": null
+  },
+  "observed": [
+    {
+      "pid": 39650,
+      "parent": 39642,
+      "group": 39650,
+      "uid": 501,
+      "birth": "Sun Nov 1 07:39:17 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/202",
+      "commandBytes": 230,
+      "commandSha256": "2dd5e5cbc919248f5f4b40735030c81d358c4ed7591e2b697490d8d046a92c39"
+    }
+  ],
+  "observedCount": 1,
+  "observedSha256": "252fb2219a4befb119167c97a7e5d42f7515d6e675508b1b8c07885cab8b8f7e",
+  "finalState": {
+    "counts": {
+      "eligible": 0,
+      "remaining": 0,
+      "unresolved": 0,
+      "unknownGroup": 0
+    },
+    "sha256": {
+      "eligible": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "remaining": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unresolved": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unknownGroup": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eligible": [],
+    "remaining": [],
+    "unresolved": [],
+    "unknownGroup": []
+  },
+  "actorEvidenceTruncated": true,
+  "actorStopConfirmed": true,
+  "temporary": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d/failure-tmp.noindex",
+  "temporaryAbsent": true,
+  "lifecycleOutcome": {
+    "admitted": true,
+    "workStarted": true,
+    "workCompleted": false,
+    "actorsStopped": true,
+    "fixtureRemoved": true,
+    "checkpointFailed": false,
+    "terminalEvidenceWritten": true,
+    "failureCount": 1,
+    "success": false
+  },
+  "lifecycleDrained": true,
+  "lifecycleAbandoned": false,
+  "drainFailure": null,
+  "lifecycleFailure": {
+    "message": "Snapshot lifecycle failed",
+    "cause": {
+      "message": "Snapshot custody child did not exit successfully"
+    }
+  },
+  "lifecycleFailures": [
+    {
+      "stage": "work",
+      "reason": {
+        "message": "Snapshot custody child did not exit successfully"
+      }
+    }
+  ],
+  "protocolFault": null,
+  "progressFailure": null,
+  "resourceSnapshots": [
+    {
+      "stage": "before-child",
+      "availableMemory": 24344330240,
+      "constrainedMemory": 0,
+      "freeMemory": 1707507712,
+      "totalMemory": 68719476736,
+      "rss": 60030976,
+      "heapTotal": 11812864,
+      "heapUsed": 8057456,
+      "external": 2752261,
+      "arrayBuffers": 216426,
+      "diskFreeBytes": 495314591744,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "lastSample": {
+    "values": {
+      "availableMemory": 24344330240,
+      "constrainedMemory": 0,
+      "freeMemory": 1707507712,
+      "totalMemory": 68719476736,
+      "rss": 60030976,
+      "heapTotal": 11812864,
+      "heapUsed": 8057456,
+      "external": 2752261,
+      "arrayBuffers": 216426,
+      "diskFreeBytes": 495314591744
+    },
+    "failures": []
+  },
+  "deadline": {
+    "stage": "before-child",
+    "phase": "setup",
+    "startedAt": 37.067458,
+    "observedNow": 111.127625,
+    "elapsedMs": 74.06016699999999,
+    "setupBudgetMs": 2700000,
+    "overallBudgetMs": 3600000,
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  },
+  "faults": [
+    {
+      "stage": "supervision",
+      "reason": {
+        "message": "Snapshot lifecycle failed",
+        "cause": {
+          "message": "Snapshot custody child did not exit successfully"
+        }
+      }
+    }
+  ],
+  "securityRows": [],
+  "finalInspectionPassed": true,
+  "complete": false,
+  "completionAssessmentOnly": true,
+  "actualChildLaunched": true,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "launchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

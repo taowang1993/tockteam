@@ -1,0 +1,7 @@
+{
+  "chunk_id": "e79c1b",
+  "wall_time_seconds": 0.000006292,
+  "exit_code": 0,
+  "original_token_count": 16,
+  "output": "{\"phase\":\"hold\",\"ownerIdentityMatched\":true,\"frozenFiles\":11}\n"
+}

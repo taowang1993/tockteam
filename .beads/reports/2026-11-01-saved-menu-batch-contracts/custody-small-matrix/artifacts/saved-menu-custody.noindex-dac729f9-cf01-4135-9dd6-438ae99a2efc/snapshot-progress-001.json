@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sequence": 1,
+  "stage": "admission-resources",
+  "ownerSha256": "d479e6114469f02a7d2eb75fb32a9001ef6ee1eafecdff2f3262713ed7fbee83",
+  "metadata": {
+    "stage": "before-child",
+    "availableMemory": 24421646336,
+    "constrainedMemory": 0,
+    "freeMemory": 2013724672,
+    "totalMemory": 68719476736,
+    "rss": 60030976,
+    "heapTotal": 11550720,
+    "heapUsed": 8066296,
+    "external": 2752261,
+    "arrayBuffers": 216426,
+    "diskFreeBytes": 495322296320,
+    "constrainedMemoryState": "unknown-zero",
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  }
+}

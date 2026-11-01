@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "phase": "success",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc",
+  "ownerSha256": "d479e6114469f02a7d2eb75fb32a9001ef6ee1eafecdff2f3262713ed7fbee83",
+  "head": "96552b573b87e7f7a39ff9202a7fdf7f4f3ed9d6",
+  "workBudgetMs": 15000,
+  "actorStopBudgetMs": 16000,
+  "actorStopElapsedMs": 43.666083000000015,
+  "watchdogFired": false,
+  "released": true,
+  "readyValidated": true,
+  "rootIdentity": {
+    "pid": 39346,
+    "parent": 39338,
+    "group": 39346,
+    "uid": 501,
+    "birth": "Sun Nov 1 07:33:39 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/202",
+    "commandBytes": 230,
+    "commandSha256": "da11a88d134a72e6097d36f9b220cc82762968a40aa279f92547c146f51b93f6"
+  },
+  "childTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "observed": [
+    {
+      "pid": 39346,
+      "parent": 39338,
+      "group": 39346,
+      "uid": 501,
+      "birth": "Sun Nov 1 07:33:39 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/202",
+      "commandBytes": 230,
+      "commandSha256": "da11a88d134a72e6097d36f9b220cc82762968a40aa279f92547c146f51b93f6"
+    }
+  ],
+  "observedCount": 1,
+  "observedSha256": "841098752e88e819d77002fb415648956ab9d09326c4259c4ee93e5290aa8e03",
+  "finalState": {
+    "counts": {
+      "eligible": 0,
+      "remaining": 0,
+      "unresolved": 0,
+      "unknownGroup": 0
+    },
+    "sha256": {
+      "eligible": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "remaining": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unresolved": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unknownGroup": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eligible": [],
+    "remaining": [],
+    "unresolved": [],
+    "unknownGroup": []
+  },
+  "actorEvidenceTruncated": true,
+  "actorStopConfirmed": true,
+  "temporary": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc/success-tmp.noindex",
+  "temporaryAbsent": true,
+  "lifecycleOutcome": {
+    "admitted": true,
+    "workStarted": true,
+    "workCompleted": true,
+    "actorsStopped": true,
+    "fixtureRemoved": true,
+    "checkpointFailed": false,
+    "terminalEvidenceWritten": true,
+    "failureCount": 0,
+    "success": true
+  },
+  "lifecycleDrained": true,
+  "lifecycleAbandoned": false,
+  "drainFailure": null,
+  "lifecycleFailure": null,
+  "lifecycleFailures": [],
+  "protocolFault": null,
+  "progressFailure": null,
+  "resourceSnapshots": [
+    {
+      "stage": "before-child",
+      "availableMemory": 24421646336,
+      "constrainedMemory": 0,
+      "freeMemory": 2013724672,
+      "totalMemory": 68719476736,
+      "rss": 60030976,
+      "heapTotal": 11550720,
+      "heapUsed": 8066296,
+      "external": 2752261,
+      "arrayBuffers": 216426,
+      "diskFreeBytes": 495322296320,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "lastSample": {
+    "values": {
+      "availableMemory": 24421646336,
+      "constrainedMemory": 0,
+      "freeMemory": 2013724672,
+      "totalMemory": 68719476736,
+      "rss": 60030976,
+      "heapTotal": 11550720,
+      "heapUsed": 8066296,
+      "external": 2752261,
+      "arrayBuffers": 216426,
+      "diskFreeBytes": 495322296320
+    },
+    "failures": []
+  },
+  "deadline": {
+    "stage": "after-child",
+    "phase": "setup",
+    "startedAt": 33.89075,
+    "observedNow": 233.52425,
+    "elapsedMs": 199.6335,
+    "setupBudgetMs": 2700000,
+    "overallBudgetMs": 3600000,
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  },
+  "faults": [],
+  "securityRows": [],
+  "finalInspectionPassed": true,
+  "complete": true,
+  "completionAssessmentOnly": true,
+  "actualChildLaunched": true,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "launchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

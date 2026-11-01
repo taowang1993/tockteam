@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Exact pure primary test as REDd1316f; addonly actualexit0 gate to initialreport-only scaffold. Remaining owner/summary/cleanup/negative-phase joins are not implemented or verified; no real invocation authority.",
+  "actualChildLaunched": false,
+  "actualOsProcessQuery": false,
+  "actualOsSignal": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 481,
+      "sha256": "2b2d8ba7cdc33509fe7104bd65e2a92b939e2e338b991dfd5c5ac0ab6426ef53"
+    },
+    {
+      "name": "saved-menu-custody-assessment-fixture.mjs",
+      "bytes": 2656,
+      "sha256": "837cbffd2af5b7ee79bc3c753ede2ea4f2ac3e92265369e2db80b0cb94f07b38"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-assessment.test.mjs",
+      "bytes": 633,
+      "sha256": "346b8dbfcc1010fc0eaa78716dea4494a61c2642c85393f5321c10f72697db8a"
+    }
+  ]
+}

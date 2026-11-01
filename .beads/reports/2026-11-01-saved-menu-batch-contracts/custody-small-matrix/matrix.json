@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "kind": "small-inert-snapshot-custody-matrix",
+  "head": "96552b573b87e7f7a39ff9202a7fdf7f4f3ed9d6",
+  "proofDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody-small-proof-01.noindex",
+  "proofIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody-small-proof-01.noindex",
+    "dev": 16777234,
+    "ino": 521502772,
+    "uid": 501,
+    "mode": 16832
+  },
+  "planSha256": "58f2ed45cad88a3277de4c7241b0d0e6c393904aafdadf36237d5c35787a2e18",
+  "toolOriginSha256": "d4aa3f68ad97183dbb14438e2636c3b9d53cc66f09707ab3531dc4e12a83caec",
+  "sourceFiles": [
+    {
+      "name": "current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 14685,
+      "sha256": "6faafe2cc3854727b23eb90ee31c6357b02e87282deb3238b1cbb0c726c13201"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27391,
+      "sha256": "a86d086d3915305f03a7cdcb5464a09f294e951a3dfee6ba6ae2452c25679701"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+    },
+    {
+      "name": "saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+    },
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "name": "saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "success",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc",
+      "rootIdentity": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-dac729f9-cf01-4135-9dd6-438ae99a2efc",
+        "dev": 16777234,
+        "ino": 521502808,
+        "uid": 501,
+        "mode": 16832
+      },
+      "ownerSha256": "d479e6114469f02a7d2eb75fb32a9001ef6ee1eafecdff2f3262713ed7fbee83",
+      "preparation": {
+        "receipt": "c7768a",
+        "exitCode": 0,
+        "sha256": "76ff6290e05c9ecc86aa85c8c7728139179192dfd9744e66ef0a5c11ada1fb82",
+        "resource": {
+          "stage": "before-custody-setup",
+          "availableMemory": 24133206016,
+          "constrainedMemory": 0,
+          "freeMemory": 1521844224,
+          "totalMemory": 68719476736,
+          "rss": 57245696,
+          "heapTotal": 11075584,
+          "heapUsed": 5809688,
+          "external": 3101161,
+          "arrayBuffers": 602403,
+          "diskFreeBytes": 495319683072,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      },
+      "parent": {
+        "receipt": "e38eda",
+        "exitCode": 0,
+        "sha256": "49141814ecbb49f6cc01ff776a36043b6cfb726a850e440d4a3be55a1bc3ed15",
+        "operationalComplete": true,
+        "childTerminal": {
+          "code": 0,
+          "signal": null
+        },
+        "watchdogFired": false,
+        "actorStopConfirmed": true,
+        "finalActorCounts": {
+          "eligible": 0,
+          "remaining": 0,
+          "unresolved": 0,
+          "unknownGroup": 0
+        },
+        "actorEvidenceTruncated": true,
+        "temporaryAbsent": true,
+        "lifecycleDrained": true,
+        "lifecycleAbandoned": false,
+        "resource": {
+          "stage": "before-child",
+          "availableMemory": 24421646336,
+          "constrainedMemory": 0,
+          "freeMemory": 2013724672,
+          "totalMemory": 68719476736,
+          "rss": 60030976,
+          "heapTotal": 11550720,
+          "heapUsed": 8066296,
+          "external": 2752261,
+          "arrayBuffers": 216426,
+          "diskFreeBytes": 495322296320,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        "securityAgentRows": 0
+      },
+      "collector": {
+        "receipt": "f534a4",
+        "exitCode": 0,
+        "sha256": "c0fb0f97625e39bb01f42de6e792fca4c74348db31834d28a830a924d5d5b8ab",
+        "assessment": {
+          "phase": "success",
+          "evidenceConsistent": true,
+          "expectedFailure": false,
+          "requiresExternalAuthentication": true
+        },
+        "independentTemporaryAbsence": true,
+        "sourceFiles": 11,
+        "checkpoints": 6,
+        "resultSha256": "46e76ab9f2e4379d0c58edf17bc8e627426ef329d07718fbb7d3041d52b23e68",
+        "collectedSha256": "ad75031b2df893846f377e7f2892e6c7ac5718f89d9e2fcb4b4b6102932eca95"
+      }
+    },
+    {
+      "phase": "failure",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d",
+      "rootIdentity": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d",
+        "dev": 16777234,
+        "ino": 521503621,
+        "uid": 501,
+        "mode": 16832
+      },
+      "ownerSha256": "769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260",
+      "preparation": {
+        "receipt": "60f5cf",
+        "exitCode": 0,
+        "sha256": "67dc9fa74985e3280ec0d3cdb0c16308ef9c79f2e789036d790df5e47dd3ea4d",
+        "resource": {
+          "stage": "before-custody-setup",
+          "availableMemory": 24397332480,
+          "constrainedMemory": 0,
+          "freeMemory": 2051096576,
+          "totalMemory": 68719476736,
+          "rss": 57147392,
+          "heapTotal": 10813440,
+          "heapUsed": 5824448,
+          "external": 3101161,
+          "arrayBuffers": 602403,
+          "diskFreeBytes": 495317315584,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      },
+      "parent": {
+        "receipt": "60fcb2",
+        "exitCode": 1,
+        "sha256": "065648f631e8d6007468b143c69cc41a2f995e172f724a1981182a7672634dbe",
+        "operationalComplete": false,
+        "childTerminal": {
+          "code": 7,
+          "signal": null
+        },
+        "watchdogFired": false,
+        "actorStopConfirmed": true,
+        "finalActorCounts": {
+          "eligible": 0,
+          "remaining": 0,
+          "unresolved": 0,
+          "unknownGroup": 0
+        },
+        "actorEvidenceTruncated": true,
+        "temporaryAbsent": true,
+        "lifecycleDrained": true,
+        "lifecycleAbandoned": false,
+        "resource": {
+          "stage": "before-child",
+          "availableMemory": 24344330240,
+          "constrainedMemory": 0,
+          "freeMemory": 1707507712,
+          "totalMemory": 68719476736,
+          "rss": 60030976,
+          "heapTotal": 11812864,
+          "heapUsed": 8057456,
+          "external": 2752261,
+          "arrayBuffers": 216426,
+          "diskFreeBytes": 495314591744,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        "securityAgentRows": 0
+      },
+      "collector": {
+        "receipt": "e43d49",
+        "exitCode": 0,
+        "sha256": "1167e83a5d032070aa31ae311f086d8f0fcb179a41dca40024053d85ad074cf4",
+        "assessment": {
+          "phase": "failure",
+          "evidenceConsistent": true,
+          "expectedFailure": true,
+          "requiresExternalAuthentication": true
+        },
+        "independentTemporaryAbsence": true,
+        "sourceFiles": 11,
+        "checkpoints": 6,
+        "resultSha256": "6c9cdb2aafd8215bd62610c5ae7c0f0b0212f3f08cdb0f3704075295946fbf82",
+        "collectedSha256": "fb4dfe25e28a46854f46e2a6d818559826c19511c7fcebe574ae41174dcd292c"
+      }
+    },
+    {
+      "phase": "hold",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-88ddb574-1d49-401f-8422-6db24c11eeaa",
+      "rootIdentity": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-88ddb574-1d49-401f-8422-6db24c11eeaa",
+        "dev": 16777234,
+        "ino": 521504188,
+        "uid": 501,
+        "mode": 16832
+      },
+      "ownerSha256": "2dc3f9678c68857dd89b08550d9c2e9a98f0f87c92140225a437610740ea3c40",
+      "preparation": {
+        "receipt": "6acc4e",
+        "exitCode": 0,
+        "sha256": "bb712fb61ce4fff3ecbb6ee140e6dfb6c5fd9fec4d3818b4fac85df43e7ad047",
+        "resource": {
+          "stage": "before-custody-setup",
+          "availableMemory": 24136368128,
+          "constrainedMemory": 0,
+          "freeMemory": 1697857536,
+          "totalMemory": 68719476736,
+          "rss": 57556992,
+          "heapTotal": 11075584,
+          "heapUsed": 5795184,
+          "external": 2970089,
+          "arrayBuffers": 471331,
+          "diskFreeBytes": 495309094912,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      },
+      "parent": {
+        "receipt": "af65d2",
+        "exitCode": 1,
+        "sha256": "8a83b48f01a5c86dd153d2d6c0b7c4d1404ba179934b1b65671017cb72d2059e",
+        "operationalComplete": false,
+        "childTerminal": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "watchdogFired": true,
+        "actorStopConfirmed": true,
+        "finalActorCounts": {
+          "eligible": 0,
+          "remaining": 0,
+          "unresolved": 0,
+          "unknownGroup": 0
+        },
+        "actorEvidenceTruncated": true,
+        "temporaryAbsent": true,
+        "lifecycleDrained": true,
+        "lifecycleAbandoned": false,
+        "resource": {
+          "stage": "before-child",
+          "availableMemory": 24649515008,
+          "constrainedMemory": 0,
+          "freeMemory": 2263384064,
+          "totalMemory": 68719476736,
+          "rss": 60063744,
+          "heapTotal": 11550720,
+          "heapUsed": 8061016,
+          "external": 2752255,
+          "arrayBuffers": 216420,
+          "diskFreeBytes": 495326171136,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        "securityAgentRows": 0
+      },
+      "collector": {
+        "receipt": "330f43",
+        "exitCode": 0,
+        "sha256": "1bd0ee3faa13479906b8f9a71b935063e4274601a1ff4963a6fcda753e3b64e1",
+        "assessment": {
+          "phase": "hold",
+          "evidenceConsistent": true,
+          "expectedFailure": true,
+          "requiresExternalAuthentication": true
+        },
+        "independentTemporaryAbsence": true,
+        "sourceFiles": 11,
+        "checkpoints": 6,
+        "resultSha256": "2464c116488e7ec68803ca1c05449ba146a7e41d2d0368ce33eff8b2aa43fb7b",
+        "collectedSha256": "37808895626e28620df433ce898f651114e5c5e85c4624c7a4dcb644d7b4bb25"
+      }
+    }
+  ],
+  "actualToolReturnsMatchedByRoot": 9,
+  "receiptOriginRequiresExternalTrust": true,
+  "resourceSamples": 6,
+  "allResourceSamplesPassed": true,
+  "smallCustodyMatrixComplete": true,
+  "actorEvidenceTruncationMeaning": "Bounded 96-character command projections retain complete byte counts and SHA-256; this is not full command text or a sandbox proof.",
+  "currentLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sequence": 0,
+  "stage": "admission-clock",
+  "ownerSha256": "769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260",
+  "metadata": {
+    "stage": "before-child",
+    "phase": "setup",
+    "startedAt": 37.067458,
+    "observedNow": 111.127625,
+    "elapsedMs": 74.06016699999999,
+    "setupBudgetMs": 2700000,
+    "overallBudgetMs": 3600000,
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "sequence": 4,
+  "stage": "fixture-removed",
+  "ownerSha256": "2dc3f9678c68857dd89b08550d9c2e9a98f0f87c92140225a437610740ea3c40",
+  "metadata": {
+    "admitted": true,
+    "workStarted": true,
+    "workCompleted": false,
+    "actorsStopped": true,
+    "fixtureRemoved": true,
+    "checkpointFailed": false,
+    "terminalEvidenceWritten": false,
+    "failureCount": 1,
+    "successClaim": false
+  }
+}

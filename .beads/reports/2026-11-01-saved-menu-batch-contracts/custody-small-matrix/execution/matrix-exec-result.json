@@ -1,0 +1,7 @@
+{
+  "chunk_id": "a1f390",
+  "wall_time_seconds": 0.068818333,
+  "exit_code": 0,
+  "original_token_count": 174,
+  "output": "{\"event\":\"small-custody-matrix-saved\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody-small-matrix-01.json\",\"bytes\":13232,\"sha256\":\"672c39c0482c81a3720ca6feb8fe524feea563cdaebf9afd0143cb442e847ed5\",\"phases\":[{\"phase\":\"success\",\"parentExit\":0,\"child\":{\"code\":0,\"signal\":null},\"operationalComplete\":true,\"collectorExit\":0},{\"phase\":\"failure\",\"parentExit\":1,\"child\":{\"code\":7,\"signal\":null},\"operationalComplete\":false,\"collectorExit\":0},{\"phase\":\"hold\",\"parentExit\":1,\"child\":{\"code\":null,\"signal\":\"SIGTERM\"},\"operationalComplete\":false,\"collectorExit\":0}],\"resourceSamples\":6,\"actualToolReturnsMatchedByRoot\":9,\"largeLaunchApproved\":false,\"fullGoalComplete\":false}\n"
+}

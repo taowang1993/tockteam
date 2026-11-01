@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Exact primary/boundary/fixture bytes as genuine RED39a32e. Pure own-data join validates anchoredphase/root/head/owner digest, acknowledgments, cleanup, singleinert rootidentity, exact expectedfailure/hold evidence and negativeactualexit1 without promoting operationalfailure. No FS/OS/resource/child authority; caller authentication remainsrequired.",
+  "actualChildLaunched": false,
+  "actualOsProcessQuery": false,
+  "actualOsSignal": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb"
+    },
+    {
+      "name": "saved-menu-custody-assessment-fixture.mjs",
+      "bytes": 2656,
+      "sha256": "837cbffd2af5b7ee79bc3c753ede2ea4f2ac3e92265369e2db80b0cb94f07b38"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-assessment.test.mjs",
+      "bytes": 633,
+      "sha256": "346b8dbfcc1010fc0eaa78716dea4494a61c2642c85393f5321c10f72697db8a"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-assessment-boundaries.test.mjs",
+      "bytes": 15441,
+      "sha256": "5f22aea619d7ee159de3e13156da28680845f1b986bae6fa2bce7093262dd835"
+    }
+  ]
+}

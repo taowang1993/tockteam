@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Newpuremetadata terminal-evidence join scaffold: report.complete alone must not certify a nonzero actual invocation exit. Fixturefields/PIDs are fake data only, no actor or OS authority. No testedfilesystem mutation/resource/clock/process/OS/native/large/timing.",
+  "actualChildLaunched": false,
+  "actualOsProcessQuery": false,
+  "actualOsSignal": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 385,
+      "sha256": "165f9daf28d4bd66565dc9cbf618bf4ea609f087dfb49876459ef46eaf7c89f4"
+    },
+    {
+      "name": "saved-menu-custody-assessment-fixture.mjs",
+      "bytes": 2656,
+      "sha256": "837cbffd2af5b7ee79bc3c753ede2ea4f2ac3e92265369e2db80b0cb94f07b38"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-assessment.test.mjs",
+      "bytes": 633,
+      "sha256": "346b8dbfcc1010fc0eaa78716dea4494a61c2642c85393f5321c10f72697db8a"
+    }
+  ]
+}

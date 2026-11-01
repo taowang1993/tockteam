@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "sequence": 2,
+  "stage": "begin-work",
+  "ownerSha256": "769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260",
+  "metadata": {
+    "admitted": true,
+    "workStarted": false,
+    "workCompleted": false,
+    "actorsStopped": false,
+    "fixtureRemoved": false,
+    "checkpointFailed": false,
+    "terminalEvidenceWritten": false,
+    "failureCount": 0,
+    "successClaim": false
+  }
+}

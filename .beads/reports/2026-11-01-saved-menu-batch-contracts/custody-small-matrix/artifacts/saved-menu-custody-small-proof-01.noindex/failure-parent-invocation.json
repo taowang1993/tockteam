@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "snapshot-custody-parent-invocation",
+  "phase": "failure",
+  "ownerSha256": "769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d/frozen/saved-menu-snapshot-custody-supervisor.mjs",
+      "failure"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "TOCKTEAM_SNAPSHOT_CUSTODY_ROOT": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d",
+      "TOCKTEAM_SNAPSHOT_CUSTODY_OWNER_SHA256": "769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260"
+    }
+  },
+  "requestedShellCommand": "/usr/bin/env -i HOME=\"$HOME\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 TOCKTEAM_SNAPSHOT_CUSTODY_ROOT='/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d' TOCKTEAM_SNAPSHOT_CUSTODY_OWNER_SHA256='769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260' /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d/frozen/saved-menu-snapshot-custody-supervisor.mjs' failure",
+  "executionChunks": [
+    {
+      "chunk_id": "60fcb2",
+      "wall_time_seconds": 0.308405167,
+      "exit_code": 1,
+      "original_token_count": 80,
+      "output": "{\"phase\":\"failure\",\"complete\":false,\"resultSaved\":true,\"resultSaveFailure\":null,\"actorStopConfirmed\":true,\"temporaryAbsent\":true,\"finalInspectionPassed\":true,\"faults\":1,\"result\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d/failure-result.json\"}\r\n"
+    }
+  ],
+  "execution": {
+    "chunk_id": "60fcb2",
+    "wall_time_seconds": 0.308405167,
+    "exit_code": 1,
+    "original_token_count": 80,
+    "output": "{\"phase\":\"failure\",\"complete\":false,\"resultSaved\":true,\"resultSaveFailure\":null,\"actorStopConfirmed\":true,\"temporaryAbsent\":true,\"finalInspectionPassed\":true,\"faults\":1,\"result\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d/failure-result.json\"}\r\n"
+  }
+}

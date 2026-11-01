@@ -1,0 +1,317 @@
+{
+  "event": "custody-phase-evidence-collected",
+  "phase": "failure",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody.noindex-b07634a3-add0-4c24-a7ba-8c541d06177d",
+  "ownerSha256": "769d4a41c19f5441a2ac6e54f82ab38be9790d18e19e04ee40c95afe47361260",
+  "head": "96552b573b87e7f7a39ff9202a7fdf7f4f3ed9d6",
+  "assessment": {
+    "phase": "failure",
+    "evidenceConsistent": true,
+    "expectedFailure": true,
+    "requiresExternalAuthentication": true
+  },
+  "requiresTrustedToolReceiptOrigin": true,
+  "sourceFiles": [
+    {
+      "name": "current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503623",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3905",
+        "mtimeNs": "1793489875770818901",
+        "ctimeNs": "1793489875770818901"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503624",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8073",
+        "mtimeNs": "1793489875775586355",
+        "ctimeNs": "1793489875775586355"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27391,
+      "sha256": "a86d086d3915305f03a7cdcb5464a09f294e951a3dfee6ba6ae2452c25679701",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503625",
+        "uid": "501",
+        "mode": "33152",
+        "size": "27391",
+        "mtimeNs": "1793489875779884639",
+        "ctimeNs": "1793489875779884639"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503626",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3392",
+        "mtimeNs": "1793489875783696044",
+        "ctimeNs": "1793489875783696044"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503627",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4007",
+        "mtimeNs": "1793489875787548991",
+        "ctimeNs": "1793489875787548991"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503628",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1444",
+        "mtimeNs": "1793489875790565473",
+        "ctimeNs": "1793489875790565473"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503629",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4018",
+        "mtimeNs": "1793489875793621456",
+        "ctimeNs": "1793489875793621456"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503630",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793489875796594187",
+        "ctimeNs": "1793489875796594187"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503631",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4479",
+        "mtimeNs": "1793489875799700962",
+        "ctimeNs": "1793489875799700962"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503632",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1592",
+        "mtimeNs": "1793489875802729152",
+        "ctimeNs": "1793489875802729152"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503633",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3860",
+        "mtimeNs": "1793489875805508882",
+        "ctimeNs": "1793489875805508882"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "snapshot-progress-000.json",
+      "stage": "admission-clock",
+      "sha256": "288590069f3747e7d8368cfd49db50d1481b29b70efc9d70f27fa4c1f1cf69d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503816",
+        "uid": "501",
+        "mode": "33152",
+        "size": "466",
+        "mtimeNs": "1793489957640052640",
+        "ctimeNs": "1793489957640052640"
+      }
+    },
+    {
+      "name": "snapshot-progress-001.json",
+      "stage": "admission-resources",
+      "sha256": "f660286a57f4371ec9164f45e395678ac9bd241989783117f38adc7b110bc9c6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503817",
+        "uid": "501",
+        "mode": "33152",
+        "size": "624",
+        "mtimeNs": "1793489957644751714",
+        "ctimeNs": "1793489957644751714"
+      }
+    },
+    {
+      "name": "snapshot-progress-002.json",
+      "stage": "begin-work",
+      "sha256": "92c41a6c1747a227f87bebbcc876eb01124991625ade5ff336a1d1ec0c0566ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "424",
+        "mtimeNs": "1793489957648058112",
+        "ctimeNs": "1793489957648058112"
+      }
+    },
+    {
+      "name": "snapshot-progress-003.json",
+      "stage": "actors-stopped",
+      "sha256": "2d694d01a280a529fb1fb544cce3fca83008448716d2b97cb9f6c9036e0b2f8a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503821",
+        "uid": "501",
+        "mode": "33152",
+        "size": "426",
+        "mtimeNs": "1793489957813998766",
+        "ctimeNs": "1793489957813998766"
+      }
+    },
+    {
+      "name": "snapshot-progress-004.json",
+      "stage": "fixture-removed",
+      "sha256": "616df506ee4660959b1e5978a8738a1a9d67b5ccff7490fad96076ea42b1c337",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503822",
+        "uid": "501",
+        "mode": "33152",
+        "size": "426",
+        "mtimeNs": "1793489957840156823",
+        "ctimeNs": "1793489957840156823"
+      }
+    },
+    {
+      "name": "snapshot-progress-005.json",
+      "stage": "terminal-evidence",
+      "sha256": "dcdec10fd31e5a82cd0c65d27d3a66323d3fce1264f521fc8f20b5e3954ad9f9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521503823",
+        "uid": "501",
+        "mode": "33152",
+        "size": "428",
+        "mtimeNs": "1793489957844213351",
+        "ctimeNs": "1793489957844213351"
+      }
+    }
+  ],
+  "preparationReceipt": {
+    "chunkId": "60f5cf",
+    "chunkIds": [
+      "60f5cf"
+    ],
+    "sha256": "67dc9fa74985e3280ec0d3cdb0c16308ef9c79f2e789036d790df5e47dd3ea4d"
+  },
+  "parentReceipt": {
+    "chunkId": "60fcb2",
+    "chunkIds": [
+      "60fcb2"
+    ],
+    "exitCode": 1,
+    "sha256": "065648f631e8d6007468b143c69cc41a2f995e172f724a1981182a7672634dbe"
+  },
+  "result": {
+    "sha256": "6c9cdb2aafd8215bd62610c5ae7c0f0b0212f3f08cdb0f3704075295946fbf82",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521503824",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4744",
+      "mtimeNs": "1793489957959745487",
+      "ctimeNs": "1793489957959745487"
+    }
+  },
+  "childLog": {
+    "sha256": "3e6c5bb6bea8fe573f9cc9b2583463bc035c55a1c45714a8079fd28f27cb3cc6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521503820",
+      "uid": "501",
+      "mode": "33152",
+      "size": "74",
+      "mtimeNs": "1793489957779870737",
+      "ctimeNs": "1793489957779870737"
+    }
+  },
+  "collector": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-collect.mjs",
+    "sha256": "6faafe2cc3854727b23eb90ee31c6357b02e87282deb3238b1cbb0c726c13201",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521500791",
+      "uid": "501",
+      "mode": "33188",
+      "size": "14685",
+      "mtimeNs": "1793489208969935978",
+      "ctimeNs": "1793489208969935978"
+    }
+  },
+  "independentTemporaryAbsence": true,
+  "actualOsProcessQuery": false,
+  "actualOsSignal": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "launchApproved": false,
+  "fullGoalComplete": false
+}
