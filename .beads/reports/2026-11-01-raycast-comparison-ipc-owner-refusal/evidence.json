@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-ipc-owner-refusal-evidence",
+  "sourceHead": "8a416362b8fdc3b23f6f8f132daa1ae1e3fef14a",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "artifactIdentityPolicy": "Content digests; original identities remain in frozen proof records",
+  "artifacts": [
+    {
+      "path": "audit-program.txt",
+      "bytes": 17406,
+      "sha256": "9dbf483fbfc0ca7aa5045e1bfc16066c8847ea9753e1b72e419979af57f64074"
+    },
+    {
+      "path": "operations.json",
+      "bytes": 16706,
+      "sha256": "b09af1680b8e54a18a8c550223282b1ee6b24c30a578a7b0efde29e0028226e4"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/SHA256SUMS",
+      "bytes": 2617,
+      "sha256": "d5c1d9d11e55953dd81dc77222b76359135c0c056aed7faf7a8aed3d5315113e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/exec-result.json",
+      "bytes": 2462,
+      "sha256": "06f0dbbf696ba3ede1c4c3636386ea210a5cd96091c5746e10a20ba8617e545f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/external-preflight-exec-result.json",
+      "bytes": 1302,
+      "sha256": "7cab3db8e5dad1d2e0e84b6b7120fb5eadf36794187f6c63eac29ecc485d955b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/freeze-exec-result.json",
+      "bytes": 423,
+      "sha256": "bde7d50ff2d0cb852c5e79830d9b2b29258a96367c463281b55cc3b9e76a558f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs",
+      "bytes": 10856,
+      "sha256": "b40daf7d3635b1ce791ed1be60365e9556bd3cc65d19172ceb9999c342f7fd48"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/frozen.json",
+      "bytes": 21279,
+      "sha256": "1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-child.mjs",
+      "bytes": 7658,
+      "sha256": "7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-launch-review-04.md",
+      "bytes": 6049,
+      "sha256": "c842729e3444193ebb924f6960432a3e525ac76b2f42b16bacaf6e168f8b9b45"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-owner-refusal-contract.md",
+      "bytes": 3978,
+      "sha256": "c08f109711578d54ef13d67f04094cf94113fb1583989e219ccc34dd6005163c"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-owner-refusal.test.mjs",
+      "bytes": 2394,
+      "sha256": "59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42188,
+      "sha256": "8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress-ipc-fixture.mjs",
+      "bytes": 8231,
+      "sha256": "80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/source-postflight-exec-result.json",
+      "bytes": 757,
+      "sha256": "793512d95c15eafe52b9254c55b8b65180a16177a196456f403cc2632b7b87c1"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3214,
+      "sha256": "7804782321118fe7e294d045fbb95bb3301cfaea86643afb449ca51558b8ba00"
+    },
+    {
+      "path": "review.md",
+      "bytes": 4391,
+      "sha256": "c9173b10eb4efbc32f9749899de8df111dcd353fd81419314f87f564c8fc4975"
+    }
+  ],
+  "fullGoalComplete": false
+}

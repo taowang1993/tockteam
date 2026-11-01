@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-ipc-owner-refusal-publication-checks",
+  "sourceHead": "8a416362b8fdc3b23f6f8f132daa1ae1e3fef14a",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "files": [
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/SHA256SUMS",
+      "bytes": 5321,
+      "sha256": "685b52576f861bf857b95c467b8182ab6178acd1b9fc925b0410d05c68603922",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590100",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5321",
+        "mtimeNs": "1793529848484474449",
+        "ctimeNs": "1793529848484474449"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/audit-program.txt",
+      "bytes": 17406,
+      "sha256": "9dbf483fbfc0ca7aa5045e1bfc16066c8847ea9753e1b72e419979af57f64074",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590096",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17406",
+        "mtimeNs": "1793529848472518026",
+        "ctimeNs": "1793529848472518026"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/evidence.json",
+      "bytes": 8078,
+      "sha256": "397e5b7aa121d9211ab69d413bdb7749b9becaa3e042af815e24d0e309112b41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590099",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8078",
+        "mtimeNs": "1793529848481515824",
+        "ctimeNs": "1793529848481515824"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/operations.json",
+      "bytes": 16706,
+      "sha256": "b09af1680b8e54a18a8c550223282b1ee6b24c30a578a7b0efde29e0028226e4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590098",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16706",
+        "mtimeNs": "1793529848478477987",
+        "ctimeNs": "1793529848478477987"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590090",
+        "uid": "501",
+        "mode": "33152",
+        "size": "143",
+        "mtimeNs": "1793529848453342521",
+        "ctimeNs": "1793529848453342521"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/SHA256SUMS",
+      "bytes": 2617,
+      "sha256": "d5c1d9d11e55953dd81dc77222b76359135c0c056aed7faf7a8aed3d5315113e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590089",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2617",
+        "mtimeNs": "1793529848450367436",
+        "ctimeNs": "1793529848450367436"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/exec-result.json",
+      "bytes": 2462,
+      "sha256": "06f0dbbf696ba3ede1c4c3636386ea210a5cd96091c5746e10a20ba8617e545f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590093",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2462",
+        "mtimeNs": "1793529848463357890",
+        "ctimeNs": "1793529848463357890"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/external-preflight-exec-result.json",
+      "bytes": 1302,
+      "sha256": "7cab3db8e5dad1d2e0e84b6b7120fb5eadf36794187f6c63eac29ecc485d955b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590092",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1302",
+        "mtimeNs": "1793529848460311261",
+        "ctimeNs": "1793529848460311261"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/freeze-exec-result.json",
+      "bytes": 423,
+      "sha256": "bde7d50ff2d0cb852c5e79830d9b2b29258a96367c463281b55cc3b9e76a558f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590091",
+        "uid": "501",
+        "mode": "33152",
+        "size": "423",
+        "mtimeNs": "1793529848456463526",
+        "ctimeNs": "1793529848456463526"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs",
+      "bytes": 10856,
+      "sha256": "b40daf7d3635b1ce791ed1be60365e9556bd3cc65d19172ceb9999c342f7fd48",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590087",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10856",
+        "mtimeNs": "1793529848444502185",
+        "ctimeNs": "1793529848444502185"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/frozen.json",
+      "bytes": 21279,
+      "sha256": "1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590088",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21279",
+        "mtimeNs": "1793529848447471394",
+        "ctimeNs": "1793529848447471394"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590078",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793529848417330033",
+        "ctimeNs": "1793529848417330033"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590077",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10539",
+        "mtimeNs": "1793529848414532245",
+        "ctimeNs": "1793529848414532245"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590075",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7899",
+        "mtimeNs": "1793529848408497864",
+        "ctimeNs": "1793529848408497864"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590079",
+        "uid": "501",
+        "mode": "33152",
+        "size": "893",
+        "mtimeNs": "1793529848420387245",
+        "ctimeNs": "1793529848420387245"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-child.mjs",
+      "bytes": 7658,
+      "sha256": "7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590080",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7658",
+        "mtimeNs": "1793529848423388706",
+        "ctimeNs": "1793529848423388706"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-fixture.mjs",
+      "bytes": 14995,
+      "sha256": "4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590082",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14995",
+        "mtimeNs": "1793529848429489964",
+        "ctimeNs": "1793529848429489964"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-launch-review-04.md",
+      "bytes": 6049,
+      "sha256": "c842729e3444193ebb924f6960432a3e525ac76b2f42b16bacaf6e168f8b9b45",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6049",
+        "mtimeNs": "1793529848441500765",
+        "ctimeNs": "1793529848441500765"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-owner-refusal-contract.md",
+      "bytes": 3978,
+      "sha256": "c08f109711578d54ef13d67f04094cf94113fb1583989e219ccc34dd6005163c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590085",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3978",
+        "mtimeNs": "1793529848438364009",
+        "ctimeNs": "1793529848438364009"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-owner-refusal.test.mjs",
+      "bytes": 2394,
+      "sha256": "59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590081",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2394",
+        "mtimeNs": "1793529848426436710",
+        "ctimeNs": "1793529848426436710"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590076",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2556",
+        "mtimeNs": "1793529848411411114",
+        "ctimeNs": "1793529848411411114"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590073",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6168",
+        "mtimeNs": "1793529848402524651",
+        "ctimeNs": "1793529848402524651"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590072",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6072",
+        "mtimeNs": "1793529848399494232",
+        "ctimeNs": "1793529848399494232"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42188,
+      "sha256": "8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590071",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42188",
+        "mtimeNs": "1793529848396546981",
+        "ctimeNs": "1793529848396546981"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590068",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6852",
+        "mtimeNs": "1793529848387524306",
+        "ctimeNs": "1793529848387524306"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590067",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16446",
+        "mtimeNs": "1793529848383539942",
+        "ctimeNs": "1793529848383539942"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590070",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793529848393428433",
+        "ctimeNs": "1793529848393428433"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590074",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1444",
+        "mtimeNs": "1793529848405454735",
+        "ctimeNs": "1793529848405454735"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590065",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4018",
+        "mtimeNs": "1793529848375778971",
+        "ctimeNs": "1793529848375778971"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590066",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793529848379573996",
+        "ctimeNs": "1793529848379573996"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590069",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4479",
+        "mtimeNs": "1793529848390423556",
+        "ctimeNs": "1793529848390423556"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress-ipc-fixture.mjs",
+      "bytes": 8231,
+      "sha256": "80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590084",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8231",
+        "mtimeNs": "1793529848435396049",
+        "ctimeNs": "1793529848435396049"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590083",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5752",
+        "mtimeNs": "1793529848432383088",
+        "ctimeNs": "1793529848432383088"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590064",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793529848370739243",
+        "ctimeNs": "1793529848370739243"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/proof/saved-menu-comparison-ipc-owner-refusal-01.noindex/source-postflight-exec-result.json",
+      "bytes": 757,
+      "sha256": "793512d95c15eafe52b9254c55b8b65180a16177a196456f403cc2632b7b87c1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "757",
+        "mtimeNs": "1793529848466466562",
+        "ctimeNs": "1793529848466466562"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/report.md",
+      "bytes": 3214,
+      "sha256": "7804782321118fe7e294d045fbb95bb3301cfaea86643afb449ca51558b8ba00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590097",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3214",
+        "mtimeNs": "1793529848475354023",
+        "ctimeNs": "1793529848475354023"
+      }
+    },
+    {
+      "path": ".beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/review.md",
+      "bytes": 4391,
+      "sha256": "c9173b10eb4efbc32f9749899de8df111dcd353fd81419314f87f564c8fc4975",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521590095",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4391",
+        "mtimeNs": "1793529848469553692",
+        "ctimeNs": "1793529848469553692"
+      }
+    }
+  ],
+  "actualSourceAudit": {
+    "chunk_id": "ae521b",
+    "wall_time_seconds": 0.022651334,
+    "exit_code": 0,
+    "original_token_count": 2387,
+    "output": "{\"proofFilesRechecked\":31,\"originalApiReturnsJoined\":4,\"sourceFilesRechecked\":24,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"proofFilePins\":[{\"name\":\"EXTERNAL-SHA256SUMS\",\"bytes\":143,\"sha256\":\"9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589855\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"143\",\"mtimeNs\":\"1793529656028768064\",\"ctimeNs\":\"1793529656028768064\"}},{\"name\":\"SHA256SUMS\",\"bytes\":2617,\"sha256\":\"d5c1d9d11e55953dd81dc77222b76359135c0c056aed7faf7a8aed3d5315113e\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589854\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2617\",\"mtimeNs\":\"1793529656025924657\",\"ctimeNs\":\"1793529656025924657\"}},{\"name\":\"exec-result.json\",\"bytes\":2462,\"sha256\":\"06f0dbbf696ba3ede1c4c3636386ea210a5cd96091c5746e10a20ba8617e545f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589891\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2462\",\"mtimeNs\":\"1793529667221320083\",\"ctimeNs\":\"1793529667221320083\"}},{\"name\":\"external-preflight-exec-result.json\",\"bytes\":1302,\"sha256\":\"7cab3db8e5dad1d2e0e84b6b7120fb5eadf36794187f6c63eac29ecc485d955b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589890\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1302\",\"mtimeNs\":\"1793529667217446858\",\"ctimeNs\":\"1793529667217446858\"}},{\"name\":\"freeze-exec-result.json\",\"bytes\":423,\"sha256\":\"bde7d50ff2d0cb852c5e79830d9b2b29258a96367c463281b55cc3b9e76a558f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589889\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"423\",\"mtimeNs\":\"1793529667212644941\",\"ctimeNs\":\"1793529667212644941\"}},{\"name\":\"freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs\",\"bytes\":10856,\"sha256\":\"b40daf7d3635b1ce791ed1be60365e9556bd3cc65d19172ceb9999c342f7fd48\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589852\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"10856\",\"mtimeNs\":\"1793529656018864389\",\"ctimeNs\":\"1793529656018864389\"}},{\"name\":\"frozen.json\",\"bytes\":21279,\"sha256\":\"1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589853\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"21279\",\"mtimeNs\":\"1793529656021989804\",\"ctimeNs\":\"1793529656021989804\"}},{\"name\":\"saved-menu-comparison-assessment.mjs\",\"bytes\":4094,\"sha256\":\"d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589843\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4094\",\"mtimeNs\":\"1793529655990838492\",\"ctimeNs\":\"1793529655990838492\"}},{\"name\":\"saved-menu-comparison-checkpoints.mjs\",\"bytes\":10539,\"sha256\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589842\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"10539\",\"mtimeNs\":\"1793529655987928208\",\"ctimeNs\":\"1793529655987928208\"}},{\"name\":\"saved-menu-comparison-collector.mjs\",\"bytes\":7899,\"sha256\":\"af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589840\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7899\",\"mtimeNs\":\"1793529655981723630\",\"ctimeNs\":\"1793529655981723630\"}},{\"name\":\"saved-menu-comparison-dispatch.mjs\",\"bytes\":893,\"sha256\":\"af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589844\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"893\",\"mtimeNs\":\"1793529655993930573\",\"ctimeNs\":\"1793529655993930573\"}},{\"name\":\"saved-menu-comparison-ipc-child.mjs\",\"bytes\":7658,\"sha256\":\"7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589845\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7658\",\"mtimeNs\":\"1793529655996946152\",\"ctimeNs\":\"1793529655996946152\"}},{\"name\":\"saved-menu-comparison-ipc-fixture.mjs\",\"bytes\":14995,\"sha256\":\"4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589847\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"14995\",\"mtimeNs\":\"1793529656003850248\",\"ctimeNs\":\"1793529656003850248\"}},{\"name\":\"saved-menu-comparison-ipc-launch-review-04.md\",\"bytes\":6049,\"sha256\":\"c842729e3444193ebb924f6960432a3e525ac76b2f42b16bacaf6e168f8b9b45\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589851\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6049\",\"mtimeNs\":\"1793529656015813643\",\"ctimeNs\":\"1793529656015813643\"}},{\"name\":\"saved-menu-comparison-ipc-owner-refusal-contract.md\",\"bytes\":3978,\"sha256\":\"c08f109711578d54ef13d67f04094cf94113fb1583989e219ccc34dd6005163c\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589850\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3978\",\"mtimeNs\":\"1793529656012792106\",\"ctimeNs\":\"1793529656012792106\"}},{\"name\":\"saved-menu-comparison-ipc-owner-refusal.test.mjs\",\"bytes\":2394,\"sha256\":\"59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589846\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2394\",\"mtimeNs\":\"1793529656000873545\",\"ctimeNs\":\"1793529656000873545\"}},{\"name\":\"saved-menu-comparison-worker.mjs\",\"bytes\":2556,\"sha256\":\"450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589841\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2556\",\"mtimeNs\":\"1793529655984845503\",\"ctimeNs\":\"1793529655984845503\"}},{\"name\":\"saved-menu-fixture-file-handle-hooks.mjs\",\"bytes\":6168,\"sha256\":\"b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589838\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6168\",\"mtimeNs\":\"1793529655975827851\",\"ctimeNs\":\"1793529655975827851\"}},{\"name\":\"saved-menu-fixture-fs-hooks.mjs\",\"bytes\":6072,\"sha256\":\"8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589837\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6072\",\"mtimeNs\":\"1793529655972817356\",\"ctimeNs\":\"1793529655972817356\"}},{\"name\":\"saved-menu-fixture-mutation-witness.mjs\",\"bytes\":42188,\"sha256\":\"8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589836\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"42188\",\"mtimeNs\":\"1793529655969793361\",\"ctimeNs\":\"1793529655969793361\"}},{\"name\":\"saved-menu-snapshot-custody-assessment.mjs\",\"bytes\":6852,\"sha256\":\"c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589833\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6852\",\"mtimeNs\":\"1793529655960919213\",\"ctimeNs\":\"1793529655960919213\"}},{\"name\":\"saved-menu-snapshot-custody-collect.mjs\",\"bytes\":16446,\"sha256\":\"cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589832\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"16446\",\"mtimeNs\":\"1793529655956854357\",\"ctimeNs\":\"1793529655956854357\"}},{\"name\":\"saved-menu-snapshot-custody-prepare.mjs\",\"bytes\":12476,\"sha256\":\"ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589835\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"12476\",\"mtimeNs\":\"1793529655966728614\",\"ctimeNs\":\"1793529655966728614\"}},{\"name\":\"saved-menu-snapshot-port-promises.mjs\",\"bytes\":1444,\"sha256\":\"c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589839\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1444\",\"mtimeNs\":\"1793529655978771386\",\"ctimeNs\":\"1793529655978771386\"}},{\"name\":\"saved-menu-snapshot-progress-writer.mjs\",\"bytes\":4018,\"sha256\":\"438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589830\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4018\",\"mtimeNs\":\"1793529655950180308\",\"ctimeNs\":\"1793529655950180308\"}},{\"name\":\"saved-menu-snapshot-progress.mjs\",\"bytes\":2285,\"sha256\":\"8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589831\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2285\",\"mtimeNs\":\"1793529655953898072\",\"ctimeNs\":\"1793529655953898072\"}},{\"name\":\"saved-menu-snapshot-resources.mjs\",\"bytes\":4479,\"sha256\":\"c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589834\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4479\",\"mtimeNs\":\"1793529655963770996\",\"ctimeNs\":\"1793529655963770996\"}},{\"name\":\"saved-menu-worker-progress-ipc-fixture.mjs\",\"bytes\":8231,\"sha256\":\"80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589849\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"8231\",\"mtimeNs\":\"1793529656009789028\",\"ctimeNs\":\"1793529656009789028\"}},{\"name\":\"saved-menu-worker-progress-parent-port.mjs\",\"bytes\":5752,\"sha256\":\"3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589848\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5752\",\"mtimeNs\":\"1793529656006794491\",\"ctimeNs\":\"1793529656006794491\"}},{\"name\":\"saved-menu-worker-progress.mjs\",\"bytes\":15105,\"sha256\":\"0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589829\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"15105\",\"mtimeNs\":\"1793529655945982699\",\"ctimeNs\":\"1793529655945982699\"}},{\"name\":\"source-postflight-exec-result.json\",\"bytes\":757,\"sha256\":\"793512d95c15eafe52b9254c55b8b65180a16177a196456f403cc2632b7b87c1\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521589892\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"757\",\"mtimeNs\":\"1793529667225271311\",\"ctimeNs\":\"1793529667225271311\"}}],\"tests\":1,\"pass\":1,\"fail\":0,\"fixtureSetupFailures\":0,\"actualNewChildrenClosed\":1,\"expectedChildExitCode\":7,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":0,\"stopControlCallbackRetired\":true,\"ownedListenersRemoved\":true,\"fixtureAbsences\":1,\"temporaryAbsences\":1,\"removedFixtureBytes\":72,\"ownerRefusalBeforeCheckpoint\":true,\"comparisonHarnessInvoked\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+  },
+  "actualPublication": {
+    "chunk_id": "63db3d",
+    "wall_time_seconds": 0.372328417,
+    "exit_code": 0,
+    "original_token_count": 103,
+    "output": "{\"root\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal\",\"files\":37,\"proofFiles\":31,\"artifacts\":35,\"evidence\":{\"bytes\":8078,\"sha256\":\"397e5b7aa121d9211ab69d413bdb7749b9becaa3e042af815e24d0e309112b41\"},\"checksums\":{\"bytes\":5321,\"sha256\":\"685b52576f861bf857b95c467b8182ab6178acd1b9fc925b0410d05c68603922\"},\"producerCodeEvaluated\":false,\"fullGoalComplete\":false}\n"
+  },
+  "actualExternalChecks": {
+    "chunk_id": "d30286",
+    "wall_time_seconds": 0.000006208,
+    "exit_code": 0,
+    "original_token_count": 773,
+    "output": "audit-program.txt: OK\nevidence.json: OK\noperations.json: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/EXTERNAL-SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/SHA256SUMS: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/exec-result.json: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/external-preflight-exec-result.json: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/freeze-exec-result.json: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/frozen.json: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-assessment.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-checkpoints.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-collector.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-dispatch.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-child.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-launch-review-04.md: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-owner-refusal-contract.md: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-ipc-owner-refusal.test.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-comparison-worker.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-file-handle-hooks.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-fs-hooks.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-fixture-mutation-witness.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-assessment.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-collect.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-custody-prepare.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-port-promises.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-progress-writer.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-progress.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-snapshot-resources.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress-ipc-fixture.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress-parent-port.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/saved-menu-worker-progress.mjs: OK\nproof/saved-menu-comparison-ipc-owner-refusal-01.noindex/source-postflight-exec-result.json: OK\nreport.md: OK\nreview.md: OK\n"
+  },
+  "actualResultReviewRead": {
+    "chunk_id": "056263",
+    "wall_time_seconds": 0.000012042,
+    "exit_code": 0,
+    "original_token_count": 1098,
+    "output": "# Saved Menu Comparison IPC Owner Refusal Result Review\n\n## Result and Scope\n\n**Current findings: 0. Product findings: 0.** The owner-refusal test completed once: execution chunk `b37c11`, exit 0, one test passed, with no failures, skips, cancellations, todos, or warnings. The freeze result was chunk `efefad`, exit 0; external preflight was `b480a9`, exit 0; source postflight was `895006`, exit 0. The saved returns contain no live session handles. I read the saved records and current sources without rerunning or importing code and did not query any process.\n\nThe test exercised the expected refusal: the parent writer was called once and raised the original owner-mismatch `AssertionError`; no checkpoint ACK or continued message was sent. The parent drain rejected with that same error object. The child observed the parent stop, completed its single progress callback and control callback, and exited with code 7 without a signal. The actor record shows a real close, no forced stop, retired stop/release callbacks, removed owned listeners, and fulfilled cleanup requirements; the parent drain is correctly rejected as part of the refusal outcome. The prior fixture receipt still matched after the attempt, with no extra fixture mutations. The known 72-byte fixture was then removed against that receipt, and the separate private TMP was empty and absent.\n\nThe source postflight confirms the 24 pinned source originals and copies, runtime, external fixture helper, ledger, and clean repository state, plus both expected directory absences. The frozen manifest records the source head and runtime pins, the owner-refusal-only selector, and `fullGoalComplete: false`. This is one successful failure-path characterization of existing behavior, not a new RED/GREEN cycle or a product fix.\n\n## Reviewed Source Pins\n\n- Owner-refusal test `work/saved-menu-comparison-ipc-owner-refusal.test.mjs`: SHA-256 `59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9`.\n- Contract `work/saved-menu-comparison-ipc-owner-refusal-contract.md`: `c08f109711578d54ef13d67f04094cf94113fb1583989e219ccc34dd6005163c`.\n- Freezer `work/freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs`: `b40daf7d3635b1ce791ed1be60365e9556bd3cc65d19172ceb9999c342f7fd48`.\n- Adapted child `work/saved-menu-comparison-ipc-child.mjs`: `7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d`.\n- Actor fixture `work/saved-menu-comparison-ipc-fixture.mjs`: `4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6`.\n- Parent fixture `work/saved-menu-worker-progress-ipc-fixture.mjs`: `80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223`.\n- Parent port `work/saved-menu-worker-progress-parent-port.mjs`: `3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74`.\n- Writer and protocol: `work/saved-menu-snapshot-progress-writer.mjs` (`438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d`) and `work/saved-menu-worker-progress.mjs` (`0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5`).\n\nAll three review perspectives were applied: code simplification, security and hardening, and performance optimization.\n\n## Historical Finding — Fixed\n\n1. **[P2, private IPC fixture] A remembered readiness fault could previously be followed by release.** The controlled injected-port regression reproduced release after a recorded fault (`152b08`, exit 1); the pre-release guard made the same check pass (`0a28a4`, exit 0). The corrected helper is part of the frozen source set. This fixed private test-infrastructure issue is not a product finding.\n\n## Evidence Limits\n\nThe positive nine-case test and old generic IPC test were not rerun. This run covers only the `owner-changed` refusal before a checkpoint ACK. It does not establish actual comparison-harness or parity behavior, controller restoration, resource or clock sampling, native-addon behavior, performance, full-size-fixture handling, independent assessment controls, or full-goal acceptance. The owner replacement and all cleanup refer only to the newly created fixture and private TMP; no old actor or process state is evidence here.\n\nThe saved execution and postflight returns support these reported outcomes. Checksums and frozen copies establish byte consistency, but do not by themselves authenticate tool-return origin, establish present filesystem custody, or grant cleanup authority.\n"
+  },
+  "actualResultReviewPinCheck": {
+    "chunk_id": "7d97f9",
+    "wall_time_seconds": 0.000006292,
+    "exit_code": 0,
+    "original_token_count": 44,
+    "output": "c9173b10eb4efbc32f9749899de8df111dcd353fd81419314f87f564c8fc4975  /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-result-review.md\n"
+  },
+  "actualPublisherSyntaxCheck": {
+    "chunk_id": "3cf2bb",
+    "wall_time_seconds": 0.000006333,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "actualPublisherPinCheck": {
+    "chunk_id": "abf793",
+    "wall_time_seconds": 0.000005916,
+    "exit_code": 0,
+    "original_token_count": 92,
+    "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/publish-saved-menu-comparison-ipc-owner-refusal-evidence.mjs\",\"bytes\":53229,\"sha256\":\"109dac22dbae8957316739de5c925290bbe2e8ce230ec9de8b9e5ac848694650\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521590041\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"53229\",\"mtimeNs\":\"1793529843932676519\",\"ctimeNs\":\"1793529843932676519\"}}\n"
+  },
+  "usedPublisherProgram": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nimport { mkdirSync } from 'node:fs'\nconst config={\"roots\":[{\"name\":\"saved-menu-comparison-ipc-owner-refusal-01.noindex\",\"sourceHead\":\"8a416362b8fdc3b23f6f8f132daa1ae1e3fef14a\",\"fileCount\":31,\"records\":[{\"name\":\"freeze-exec-result.json\",\"bytes\":423,\"sha256\":\"bde7d50ff2d0cb852c5e79830d9b2b29258a96367c463281b55cc3b9e76a558f\",\"chunkId\":\"efefad\",\"exitCode\":0},{\"name\":\"external-preflight-exec-result.json\",\"bytes\":1302,\"sha256\":\"7cab3db8e5dad1d2e0e84b6b7120fb5eadf36794187f6c63eac29ecc485d955b\",\"chunkId\":\"b480a9\",\"exitCode\":0},{\"name\":\"exec-result.json\",\"bytes\":2462,\"sha256\":\"06f0dbbf696ba3ede1c4c3636386ea210a5cd96091c5746e10a20ba8617e545f\",\"chunkId\":\"b37c11\",\"exitCode\":0},{\"name\":\"source-postflight-exec-result.json\",\"bytes\":757,\"sha256\":\"793512d95c15eafe52b9254c55b8b65180a16177a196456f403cc2632b7b87c1\",\"chunkId\":\"895006\",\"exitCode\":0}],\"expectedExit\":0,\"counts\":{\"tests\":1,\"pass\":1,\"fail\":0},\"moduleName\":\"saved-menu-comparison-ipc-child.mjs\",\"moduleSha\":\"7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d\",\"testName\":\"saved-menu-comparison-ipc-owner-refusal.test.mjs\",\"testSha\":\"59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9\",\"kind\":\"actual-ipc\",\"codecSha\":\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\"}],\"operations\":{\"actualSourceAudit\":{\"chunk_id\":\"ae521b\",\"wall_time_seconds\":0.022651334,\"exit_code\":0,\"original_token_count\":2387,\"output\":\"{\\\"proofFilesRechecked\\\":31,\\\"originalApiReturnsJoined\\\":4,\\\"sourceFilesRechecked\\\":24,\\\"sourceCopyAndOriginalIdentitiesMatched\\\":true,\\\"proofFilePins\\\":[{\\\"name\\\":\\\"EXTERNAL-SHA256SUMS\\\",\\\"bytes\\\":143,\\\"sha256\\\":\\\"9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589855\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"143\\\",\\\"mtimeNs\\\":\\\"1793529656028768064\\\",\\\"ctimeNs\\\":\\\"1793529656028768064\\\"}},{\\\"name\\\":\\\"SHA256SUMS\\\",\\\"bytes\\\":2617,\\\"sha256\\\":\\\"d5c1d9d11e55953dd81dc77222b76359135c0c056aed7faf7a8aed3d5315113e\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589854\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"2617\\\",\\\"mtimeNs\\\":\\\"1793529656025924657\\\",\\\"ctimeNs\\\":\\\"1793529656025924657\\\"}},{\\\"name\\\":\\\"exec-result.json\\\",\\\"bytes\\\":2462,\\\"sha256\\\":\\\"06f0dbbf696ba3ede1c4c3636386ea210a5cd96091c5746e10a20ba8617e545f\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589891\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"2462\\\",\\\"mtimeNs\\\":\\\"1793529667221320083\\\",\\\"ctimeNs\\\":\\\"1793529667221320083\\\"}},{\\\"name\\\":\\\"external-preflight-exec-result.json\\\",\\\"bytes\\\":1302,\\\"sha256\\\":\\\"7cab3db8e5dad1d2e0e84b6b7120fb5eadf36794187f6c63eac29ecc485d955b\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589890\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"1302\\\",\\\"mtimeNs\\\":\\\"1793529667217446858\\\",\\\"ctimeNs\\\":\\\"1793529667217446858\\\"}},{\\\"name\\\":\\\"freeze-exec-result.json\\\",\\\"bytes\\\":423,\\\"sha256\\\":\\\"bde7d50ff2d0cb852c5e79830d9b2b29258a96367c463281b55cc3b9e76a558f\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589889\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"423\\\",\\\"mtimeNs\\\":\\\"1793529667212644941\\\",\\\"ctimeNs\\\":\\\"1793529667212644941\\\"}},{\\\"name\\\":\\\"freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs\\\",\\\"bytes\\\":10856,\\\"sha256\\\":\\\"b40daf7d3635b1ce791ed1be60365e9556bd3cc65d19172ceb9999c342f7fd48\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589852\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"10856\\\",\\\"mtimeNs\\\":\\\"1793529656018864389\\\",\\\"ctimeNs\\\":\\\"1793529656018864389\\\"}},{\\\"name\\\":\\\"frozen.json\\\",\\\"bytes\\\":21279,\\\"sha256\\\":\\\"1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589853\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"21279\\\",\\\"mtimeNs\\\":\\\"1793529656021989804\\\",\\\"ctimeNs\\\":\\\"1793529656021989804\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-assessment.mjs\\\",\\\"bytes\\\":4094,\\\"sha256\\\":\\\"d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589843\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"4094\\\",\\\"mtimeNs\\\":\\\"1793529655990838492\\\",\\\"ctimeNs\\\":\\\"1793529655990838492\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-checkpoints.mjs\\\",\\\"bytes\\\":10539,\\\"sha256\\\":\\\"37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589842\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"10539\\\",\\\"mtimeNs\\\":\\\"1793529655987928208\\\",\\\"ctimeNs\\\":\\\"1793529655987928208\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-collector.mjs\\\",\\\"bytes\\\":7899,\\\"sha256\\\":\\\"af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589840\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"7899\\\",\\\"mtimeNs\\\":\\\"1793529655981723630\\\",\\\"ctimeNs\\\":\\\"1793529655981723630\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-dispatch.mjs\\\",\\\"bytes\\\":893,\\\"sha256\\\":\\\"af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589844\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"893\\\",\\\"mtimeNs\\\":\\\"1793529655993930573\\\",\\\"ctimeNs\\\":\\\"1793529655993930573\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-ipc-child.mjs\\\",\\\"bytes\\\":7658,\\\"sha256\\\":\\\"7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589845\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"7658\\\",\\\"mtimeNs\\\":\\\"1793529655996946152\\\",\\\"ctimeNs\\\":\\\"1793529655996946152\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-ipc-fixture.mjs\\\",\\\"bytes\\\":14995,\\\"sha256\\\":\\\"4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589847\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"14995\\\",\\\"mtimeNs\\\":\\\"1793529656003850248\\\",\\\"ctimeNs\\\":\\\"1793529656003850248\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-ipc-launch-review-04.md\\\",\\\"bytes\\\":6049,\\\"sha256\\\":\\\"c842729e3444193ebb924f6960432a3e525ac76b2f42b16bacaf6e168f8b9b45\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589851\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"6049\\\",\\\"mtimeNs\\\":\\\"1793529656015813643\\\",\\\"ctimeNs\\\":\\\"1793529656015813643\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-ipc-owner-refusal-contract.md\\\",\\\"bytes\\\":3978,\\\"sha256\\\":\\\"c08f109711578d54ef13d67f04094cf94113fb1583989e219ccc34dd6005163c\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589850\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"3978\\\",\\\"mtimeNs\\\":\\\"1793529656012792106\\\",\\\"ctimeNs\\\":\\\"1793529656012792106\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-ipc-owner-refusal.test.mjs\\\",\\\"bytes\\\":2394,\\\"sha256\\\":\\\"59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589846\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"2394\\\",\\\"mtimeNs\\\":\\\"1793529656000873545\\\",\\\"ctimeNs\\\":\\\"1793529656000873545\\\"}},{\\\"name\\\":\\\"saved-menu-comparison-worker.mjs\\\",\\\"bytes\\\":2556,\\\"sha256\\\":\\\"450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589841\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"2556\\\",\\\"mtimeNs\\\":\\\"1793529655984845503\\\",\\\"ctimeNs\\\":\\\"1793529655984845503\\\"}},{\\\"name\\\":\\\"saved-menu-fixture-file-handle-hooks.mjs\\\",\\\"bytes\\\":6168,\\\"sha256\\\":\\\"b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589838\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"6168\\\",\\\"mtimeNs\\\":\\\"1793529655975827851\\\",\\\"ctimeNs\\\":\\\"1793529655975827851\\\"}},{\\\"name\\\":\\\"saved-menu-fixture-fs-hooks.mjs\\\",\\\"bytes\\\":6072,\\\"sha256\\\":\\\"8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589837\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"6072\\\",\\\"mtimeNs\\\":\\\"1793529655972817356\\\",\\\"ctimeNs\\\":\\\"1793529655972817356\\\"}},{\\\"name\\\":\\\"saved-menu-fixture-mutation-witness.mjs\\\",\\\"bytes\\\":42188,\\\"sha256\\\":\\\"8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589836\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"42188\\\",\\\"mtimeNs\\\":\\\"1793529655969793361\\\",\\\"ctimeNs\\\":\\\"1793529655969793361\\\"}},{\\\"name\\\":\\\"saved-menu-snapshot-custody-assessment.mjs\\\",\\\"bytes\\\":6852,\\\"sha256\\\":\\\"c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589833\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"6852\\\",\\\"mtimeNs\\\":\\\"1793529655960919213\\\",\\\"ctimeNs\\\":\\\"1793529655960919213\\\"}},{\\\"name\\\":\\\"saved-menu-snapshot-custody-collect.mjs\\\",\\\"bytes\\\":16446,\\\"sha256\\\":\\\"cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589832\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"16446\\\",\\\"mtimeNs\\\":\\\"1793529655956854357\\\",\\\"ctimeNs\\\":\\\"1793529655956854357\\\"}},{\\\"name\\\":\\\"saved-menu-snapshot-custody-prepare.mjs\\\",\\\"bytes\\\":12476,\\\"sha256\\\":\\\"ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589835\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"12476\\\",\\\"mtimeNs\\\":\\\"1793529655966728614\\\",\\\"ctimeNs\\\":\\\"1793529655966728614\\\"}},{\\\"name\\\":\\\"saved-menu-snapshot-port-promises.mjs\\\",\\\"bytes\\\":1444,\\\"sha256\\\":\\\"c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589839\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"1444\\\",\\\"mtimeNs\\\":\\\"1793529655978771386\\\",\\\"ctimeNs\\\":\\\"1793529655978771386\\\"}},{\\\"name\\\":\\\"saved-menu-snapshot-progress-writer.mjs\\\",\\\"bytes\\\":4018,\\\"sha256\\\":\\\"438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589830\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"4018\\\",\\\"mtimeNs\\\":\\\"1793529655950180308\\\",\\\"ctimeNs\\\":\\\"1793529655950180308\\\"}},{\\\"name\\\":\\\"saved-menu-snapshot-progress.mjs\\\",\\\"bytes\\\":2285,\\\"sha256\\\":\\\"8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589831\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"2285\\\",\\\"mtimeNs\\\":\\\"1793529655953898072\\\",\\\"ctimeNs\\\":\\\"1793529655953898072\\\"}},{\\\"name\\\":\\\"saved-menu-snapshot-resources.mjs\\\",\\\"bytes\\\":4479,\\\"sha256\\\":\\\"c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589834\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"4479\\\",\\\"mtimeNs\\\":\\\"1793529655963770996\\\",\\\"ctimeNs\\\":\\\"1793529655963770996\\\"}},{\\\"name\\\":\\\"saved-menu-worker-progress-ipc-fixture.mjs\\\",\\\"bytes\\\":8231,\\\"sha256\\\":\\\"80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589849\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"8231\\\",\\\"mtimeNs\\\":\\\"1793529656009789028\\\",\\\"ctimeNs\\\":\\\"1793529656009789028\\\"}},{\\\"name\\\":\\\"saved-menu-worker-progress-parent-port.mjs\\\",\\\"bytes\\\":5752,\\\"sha256\\\":\\\"3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589848\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"5752\\\",\\\"mtimeNs\\\":\\\"1793529656006794491\\\",\\\"ctimeNs\\\":\\\"1793529656006794491\\\"}},{\\\"name\\\":\\\"saved-menu-worker-progress.mjs\\\",\\\"bytes\\\":15105,\\\"sha256\\\":\\\"0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589829\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"15105\\\",\\\"mtimeNs\\\":\\\"1793529655945982699\\\",\\\"ctimeNs\\\":\\\"1793529655945982699\\\"}},{\\\"name\\\":\\\"source-postflight-exec-result.json\\\",\\\"bytes\\\":757,\\\"sha256\\\":\\\"793512d95c15eafe52b9254c55b8b65180a16177a196456f403cc2632b7b87c1\\\",\\\"identity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589892\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"757\\\",\\\"mtimeNs\\\":\\\"1793529667225271311\\\",\\\"ctimeNs\\\":\\\"1793529667225271311\\\"}}],\\\"tests\\\":1,\\\"pass\\\":1,\\\"fail\\\":0,\\\"fixtureSetupFailures\\\":0,\\\"actualNewChildrenClosed\\\":1,\\\"expectedChildExitCode\\\":7,\\\"forcedSignals\\\":0,\\\"acknowledgementCallbacksRetired\\\":0,\\\"stopControlCallbackRetired\\\":true,\\\"ownedListenersRemoved\\\":true,\\\"fixtureAbsences\\\":1,\\\"temporaryAbsences\\\":1,\\\"removedFixtureBytes\\\":72,\\\"ownerRefusalBeforeCheckpoint\\\":true,\\\"comparisonHarnessInvoked\\\":false,\\\"hostResourcesRead\\\":false,\\\"performanceMeasured\\\":false,\\\"fullGoalComplete\\\":false}\\n\"},\"mechanicalTestVerification\":{\"chunk_id\":\"8e525c\",\"wall_time_seconds\":0.042260417,\"exit_code\":0,\"original_token_count\":99,\"output\":\"{\\\"testBytes\\\":2394,\\\"testSha256\\\":\\\"59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9\\\",\\\"testIdentity\\\":{\\\"dev\\\":\\\"16777234\\\",\\\"ino\\\":\\\"521589435\\\",\\\"uid\\\":\\\"501\\\",\\\"mode\\\":\\\"33152\\\",\\\"size\\\":\\\"2394\\\",\\\"mtimeNs\\\":\\\"1793529473972413809\\\",\\\"ctimeNs\\\":\\\"1793529473972413809\\\"},\\\"exactExistingOwnerRefusalBodyAfterActorRename\\\":true,\\\"sourceOnly\\\":true,\\\"testInvoked\\\":false,\\\"workingTreeClean\\\":true,\\\"fullGoalComplete\\\":false}\\n\"},\"resultReviewRead\":{\"chunk_id\":\"056263\",\"wall_time_seconds\":0.000012042,\"exit_code\":0,\"original_token_count\":1098,\"output\":\"# Saved Menu Comparison IPC Owner Refusal Result Review\\n\\n## Result and Scope\\n\\n**Current findings: 0. Product findings: 0.** The owner-refusal test completed once: execution chunk `b37c11`, exit 0, one test passed, with no failures, skips, cancellations, todos, or warnings. The freeze result was chunk `efefad`, exit 0; external preflight was `b480a9`, exit 0; source postflight was `895006`, exit 0. The saved returns contain no live session handles. I read the saved records and current sources without rerunning or importing code and did not query any process.\\n\\nThe test exercised the expected refusal: the parent writer was called once and raised the original owner-mismatch `AssertionError`; no checkpoint ACK or continued message was sent. The parent drain rejected with that same error object. The child observed the parent stop, completed its single progress callback and control callback, and exited with code 7 without a signal. The actor record shows a real close, no forced stop, retired stop/release callbacks, removed owned listeners, and fulfilled cleanup requirements; the parent drain is correctly rejected as part of the refusal outcome. The prior fixture receipt still matched after the attempt, with no extra fixture mutations. The known 72-byte fixture was then removed against that receipt, and the separate private TMP was empty and absent.\\n\\nThe source postflight confirms the 24 pinned source originals and copies, runtime, external fixture helper, ledger, and clean repository state, plus both expected directory absences. The frozen manifest records the source head and runtime pins, the owner-refusal-only selector, and `fullGoalComplete: false`. This is one successful failure-path characterization of existing behavior, not a new RED/GREEN cycle or a product fix.\\n\\n## Reviewed Source Pins\\n\\n- Owner-refusal test `work/saved-menu-comparison-ipc-owner-refusal.test.mjs`: SHA-256 `59060d0b9a87e9fccba3e528f3db39303978c8cb4ba7e92f74bfb3bcdb08bcf9`.\\n- Contract `work/saved-menu-comparison-ipc-owner-refusal-contract.md`: `c08f109711578d54ef13d67f04094cf94113fb1583989e219ccc34dd6005163c`.\\n- Freezer `work/freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs`: `b40daf7d3635b1ce791ed1be60365e9556bd3cc65d19172ceb9999c342f7fd48`.\\n- Adapted child `work/saved-menu-comparison-ipc-child.mjs`: `7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d`.\\n- Actor fixture `work/saved-menu-comparison-ipc-fixture.mjs`: `4400a170e18c068fa0f569a48dad2b3f1bff8253ebec943b0e8c84bb5d2af6e6`.\\n- Parent fixture `work/saved-menu-worker-progress-ipc-fixture.mjs`: `80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223`.\\n- Parent port `work/saved-menu-worker-progress-parent-port.mjs`: `3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74`.\\n- Writer and protocol: `work/saved-menu-snapshot-progress-writer.mjs` (`438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d`) and `work/saved-menu-worker-progress.mjs` (`0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5`).\\n\\nAll three review perspectives were applied: code simplification, security and hardening, and performance optimization.\\n\\n## Historical Finding — Fixed\\n\\n1. **[P2, private IPC fixture] A remembered readiness fault could previously be followed by release.** The controlled injected-port regression reproduced release after a recorded fault (`152b08`, exit 1); the pre-release guard made the same check pass (`0a28a4`, exit 0). The corrected helper is part of the frozen source set. This fixed private test-infrastructure issue is not a product finding.\\n\\n## Evidence Limits\\n\\nThe positive nine-case test and old generic IPC test were not rerun. This run covers only the `owner-changed` refusal before a checkpoint ACK. It does not establish actual comparison-harness or parity behavior, controller restoration, resource or clock sampling, native-addon behavior, performance, full-size-fixture handling, independent assessment controls, or full-goal acceptance. The owner replacement and all cleanup refer only to the newly created fixture and private TMP; no old actor or process state is evidence here.\\n\\nThe saved execution and postflight returns support these reported outcomes. Checksums and frozen copies establish byte consistency, but do not by themselves authenticate tool-return origin, establish present filesystem custody, or grant cleanup authority.\\n\"},\"resultReviewHash\":{\"chunk_id\":\"7d97f9\",\"wall_time_seconds\":0.000006292,\"exit_code\":0,\"original_token_count\":44,\"output\":\"c9173b10eb4efbc32f9749899de8df111dcd353fd81419314f87f564c8fc4975  /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-result-review.md\\n\"}},\"auditProgram\":\"import assert from 'node:assert/strict'\\nimport { createHash } from 'node:crypto'\\nimport { execFileSync } from 'node:child_process'\\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\\nimport { basename, dirname, join } from 'node:path'\\nimport { pathToFileURL } from 'node:url'\\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\\nassert.equal(process.argv.length, 1)\\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\\nconst helperPath = join(work, helperName)\\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\\nconst folderIdentity = () => {\\n  assert.equal(realpathSync(work), work)\\n  const stat = lstatSync(work, { bigint: true })\\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\\n}\\nconst bootstrapFolder = folderIdentity()\\nfunction bootstrapHelper() {\\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\\n  assert.equal(realpathSync(helperPath), helperPath)\\n  const before = lstatSync(helperPath, { bigint: true })\\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\\n  assert.equal(before.size, 12476n)\\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\\n  const errors = []\\n  try {\\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\\n    const buffer = Buffer.alloc(12477)\\n    let total = 0\\n    while (total < buffer.length) {\\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\\n      if (count === 0) break\\n      total += count\\n    }\\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\\n  } catch (error) { errors.push(error) }\\n  try { closeSync(fd) } catch (error) { errors.push(error) }\\n  if (errors.length === 1) throw errors[0]\\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\\n  return identity\\n}\\nconst helperIdentity = bootstrapHelper()\\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\\nassert.deepEqual(bootstrapHelper(), helperIdentity)\\n\\n\\n\\nconst config={\\\"root\\\":\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex\\\",\\\"actual\\\":{\\\"chunk_id\\\":\\\"b37c11\\\",\\\"wall_time_seconds\\\":0.000006,\\\"exit_code\\\":0,\\\"original_token_count\\\":547,\\\"output\\\":\\\"✔ actual IPC owner refusal creates no checkpoint or acknowledgement and retires the child (41.954875ms)\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-planned\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-created\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"identity\\\\\\\":{\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\\\\\\\",\\\\\\\"dev\\\\\\\":16777234,\\\\\\\"ino\\\\\\\":521589868,\\\\\\\"uid\\\\\\\":501,\\\\\\\"mode\\\\\\\":16832}}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-temporary-planned\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-actor-cleanup\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"pid\\\\\\\":84115,\\\\\\\"parentPid\\\\\\\":84114,\\\\\\\"closed\\\\\\\":true,\\\\\\\"terminal\\\\\\\":{\\\\\\\"code\\\\\\\":7,\\\\\\\"signal\\\\\\\":null},\\\\\\\"forcedStop\\\\\\\":false,\\\\\\\"temporary\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\\\\\\\",\\\\\\\"temporaryRemoved\\\\\\\":true,\\\\\\\"releaseCallbackRetired\\\\\\\":true,\\\\\\\"acknowledgementSends\\\\\\\":0,\\\\\\\"acknowledgementCallbacks\\\\\\\":0,\\\\\\\"listenersRemoved\\\\\\\":true,\\\\\\\"stopControlSent\\\\\\\":true,\\\\\\\"stopCallbackRetired\\\\\\\":true,\\\\\\\"parentDrainStatus\\\\\\\":\\\\\\\"rejected\\\\\\\",\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-contract\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"files\\\\\\\":1,\\\\\\\"bytes\\\\\\\":72,\\\\\\\"guardChecks\\\\\\\":9,\\\\\\\"mutationEvents\\\\\\\":5,\\\\\\\"openDescriptors\\\\\\\":0,\\\\\\\"pendingOperations\\\\\\\":0,\\\\\\\"actualWriterExercised\\\\\\\":true,\\\\\\\"actualTransportExercised\\\\\\\":true,\\\\\\\"workerProcessCreated\\\\\\\":true,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-cleanup\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\\\\\\\",\\\\\\\"removed\\\\\\\":true,\\\\\\\"bytes\\\\\\\":72}\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 1\\\\nℹ fail 0\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 84.889417\\\\n\\\"},\\\"frozenSha256\\\":\\\"1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878\\\",\\\"records\\\":[[\\\"freeze-exec-result.json\\\",{\\\"chunk_id\\\":\\\"efefad\\\",\\\"wall_time_seconds\\\":0.189895291,\\\"exit_code\\\":0,\\\"original_token_count\\\":70,\\\"output\\\":\\\"{\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex\\\\\\\",\\\\\\\"sourceFiles\\\\\\\":24,\\\\\\\"frozenBytes\\\\\\\":21279,\\\\\\\"frozenSha256\\\\\\\":\\\\\\\"1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878\\\\\\\",\\\\\\\"testsInvoked\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}],[\\\"external-preflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"b480a9\\\",\\\"wall_time_seconds\\\":0.000006458,\\\"exit_code\\\":0,\\\"original_token_count\\\":287,\\\"output\\\":\\\"freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs: OK\\\\nfrozen.json: OK\\\\nsaved-menu-comparison-assessment.mjs: OK\\\\nsaved-menu-comparison-checkpoints.mjs: OK\\\\nsaved-menu-comparison-collector.mjs: OK\\\\nsaved-menu-comparison-dispatch.mjs: OK\\\\nsaved-menu-comparison-ipc-child.mjs: OK\\\\nsaved-menu-comparison-ipc-fixture.mjs: OK\\\\nsaved-menu-comparison-ipc-launch-review-04.md: OK\\\\nsaved-menu-comparison-ipc-owner-refusal-contract.md: OK\\\\nsaved-menu-comparison-ipc-owner-refusal.test.mjs: OK\\\\nsaved-menu-comparison-worker.mjs: OK\\\\nsaved-menu-fixture-file-handle-hooks.mjs: OK\\\\nsaved-menu-fixture-fs-hooks.mjs: OK\\\\nsaved-menu-fixture-mutation-witness.mjs: OK\\\\nsaved-menu-snapshot-custody-assessment.mjs: OK\\\\nsaved-menu-snapshot-custody-collect.mjs: OK\\\\nsaved-menu-snapshot-custody-prepare.mjs: OK\\\\nsaved-menu-snapshot-port-promises.mjs: OK\\\\nsaved-menu-snapshot-progress-writer.mjs: OK\\\\nsaved-menu-snapshot-progress.mjs: OK\\\\nsaved-menu-snapshot-resources.mjs: OK\\\\nsaved-menu-worker-progress-ipc-fixture.mjs: OK\\\\nsaved-menu-worker-progress-parent-port.mjs: OK\\\\nsaved-menu-worker-progress.mjs: OK\\\\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\\\\n\\\"}],[\\\"exec-result.json\\\",{\\\"chunk_id\\\":\\\"b37c11\\\",\\\"wall_time_seconds\\\":0.000006,\\\"exit_code\\\":0,\\\"original_token_count\\\":547,\\\"output\\\":\\\"✔ actual IPC owner refusal creates no checkpoint or acknowledgement and retires the child (41.954875ms)\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-planned\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-created\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"identity\\\\\\\":{\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\\\\\\\",\\\\\\\"dev\\\\\\\":16777234,\\\\\\\"ino\\\\\\\":521589868,\\\\\\\"uid\\\\\\\":501,\\\\\\\"mode\\\\\\\":16832}}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-temporary-planned\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"path\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\\\\\\\"}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-actor-cleanup\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"pid\\\\\\\":84115,\\\\\\\"parentPid\\\\\\\":84114,\\\\\\\"closed\\\\\\\":true,\\\\\\\"terminal\\\\\\\":{\\\\\\\"code\\\\\\\":7,\\\\\\\"signal\\\\\\\":null},\\\\\\\"forcedStop\\\\\\\":false,\\\\\\\"temporary\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\\\\\\\",\\\\\\\"temporaryRemoved\\\\\\\":true,\\\\\\\"releaseCallbackRetired\\\\\\\":true,\\\\\\\"acknowledgementSends\\\\\\\":0,\\\\\\\"acknowledgementCallbacks\\\\\\\":0,\\\\\\\"listenersRemoved\\\\\\\":true,\\\\\\\"stopControlSent\\\\\\\":true,\\\\\\\"stopCallbackRetired\\\\\\\":true,\\\\\\\"parentDrainStatus\\\\\\\":\\\\\\\"rejected\\\\\\\",\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-contract\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"files\\\\\\\":1,\\\\\\\"bytes\\\\\\\":72,\\\\\\\"guardChecks\\\\\\\":9,\\\\\\\"mutationEvents\\\\\\\":5,\\\\\\\"openDescriptors\\\\\\\":0,\\\\\\\"pendingOperations\\\\\\\":0,\\\\\\\"actualWriterExercised\\\\\\\":true,\\\\\\\"actualTransportExercised\\\\\\\":true,\\\\\\\"workerProcessCreated\\\\\\\":true,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\nℹ {\\\\\\\"event\\\\\\\":\\\\\\\"progress-ipc-fixture-cleanup\\\\\\\",\\\\\\\"label\\\\\\\":\\\\\\\"owner-changed\\\\\\\",\\\\\\\"root\\\\\\\":\\\\\\\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\\\\\\\",\\\\\\\"removed\\\\\\\":true,\\\\\\\"bytes\\\\\\\":72}\\\\nℹ tests 1\\\\nℹ suites 0\\\\nℹ pass 1\\\\nℹ fail 0\\\\nℹ cancelled 0\\\\nℹ skipped 0\\\\nℹ todo 0\\\\nℹ duration_ms 84.889417\\\\n\\\"}],[\\\"source-postflight-exec-result.json\\\",{\\\"chunk_id\\\":\\\"895006\\\",\\\"wall_time_seconds\\\":0.022268875,\\\"exit_code\\\":0,\\\"original_token_count\\\":147,\\\"output\\\":\\\"{\\\\\\\"sourceFilesRechecked\\\\\\\":24,\\\\\\\"sourceCopyAndOriginalIdentitiesMatched\\\\\\\":true,\\\\\\\"tinyComparisonIpcOwnerRefusalPassed\\\\\\\":true,\\\\\\\"passedTests\\\\\\\":1,\\\\\\\"failedTests\\\\\\\":0,\\\\\\\"fixtureSetupFailures\\\\\\\":0,\\\\\\\"actualIpcExercised\\\\\\\":true,\\\\\\\"actualNewChildClosed\\\\\\\":true,\\\\\\\"expectedChildExitCode\\\\\\\":7,\\\\\\\"forcedSignals\\\\\\\":0,\\\\\\\"acknowledgementCallbacksRetired\\\\\\\":0,\\\\\\\"stopControlCallbackRetired\\\\\\\":true,\\\\\\\"ownedListenersRemoved\\\\\\\":true,\\\\\\\"fixtureAbsences\\\\\\\":1,\\\\\\\"temporaryAbsences\\\\\\\":1,\\\\\\\"removedFixtureBytes\\\\\\\":72,\\\\\\\"ownerRefusalBeforeCheckpoint\\\\\\\":true,\\\\\\\"comparisonHarnessInvoked\\\\\\\":false,\\\\\\\"hostResourcesRead\\\\\\\":false,\\\\\\\"performanceMeasured\\\\\\\":false,\\\\\\\"fullGoalComplete\\\\\\\":false}\\\\n\\\"}]]}\\nassert.equal(config.actual.exit_code,0);assert.equal(Object.hasOwn(config.actual,'session_id'),false)\\nfor(const[key,value]of Object.entries({tests:1,pass:1,fail:0,cancelled:0,skipped:0,todo:0}))assert.match(config.actual.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))\\nassert.equal(/Warning:|unhandledRejection|asynchronous activity/iu.test(config.actual.output),false)\\nconst frozenFile=checkedFile(join(config.root,'frozen.json'),65536),frozen=JSON.parse(frozenFile.content)\\nassert.equal(frozenFile.sha256,config.frozenSha256);assert.equal(frozen.sources.length,24);assert.deepEqual(directoryPin(config.root,true),frozen.proofRoot)\\nassert.equal(frozen.sourceHead,'8a416362b8fdc3b23f6f8f132daa1ae1e3fef14a')\\nfor(const source of frozen.sources){\\n const original=checkedFile(source.originalPath,65536),copy=checkedFile(join(config.root,source.name),65536)\\n assert.equal(original.sha256,source.sha256);assert.deepEqual(original.identity,source.originalIdentity)\\n assert.equal(copy.sha256,source.sha256);assert.deepEqual(copy.identity,source.copyIdentity);assert.equal(copy.bytes,source.bytes)\\n}\\nfor(const source of frozen.externalInputs){const original=checkedFile(source.path,65536);assert.equal(original.sha256,source.sha256);assert.deepEqual(original.identity,source.identity)}\\nconst events=config.actual.output.split('\\\\n').filter(line=>line.startsWith('ℹ {')).map(line=>JSON.parse(line.slice(2)))\\nassert.deepEqual(events.map(event=>event.event),['progress-ipc-fixture-planned','progress-ipc-fixture-created','progress-ipc-temporary-planned','progress-ipc-actor-cleanup','progress-ipc-fixture-contract','progress-ipc-fixture-cleanup'])\\nconst[planned,created,temporary,actor,contract,cleanup]=events\\nassert.equal(planned.label,'owner-changed');assert.equal(dirname(planned.root),config.root);assert.match(basename(planned.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\\\\.noindex$/u)\\nassert.equal(created.identity.path,planned.root);assert.equal(created.identity.dev,frozen.proofRoot.dev);assert.equal(created.identity.uid,frozen.proofRoot.uid);assert.equal(created.identity.mode,0o40700)\\nassert.equal(temporary.mode,'owner-changed');assert.equal(dirname(temporary.path),config.root);assert.match(basename(temporary.path),/^progress-ipc-tmp-[a-f0-9-]+\\\\.noindex$/u)\\nassert.equal(actor.mode,'owner-changed');assert.ok(Number.isSafeInteger(actor.pid)&&actor.pid>1);assert.ok(Number.isSafeInteger(actor.parentPid)&&actor.parentPid>1);assert.notEqual(actor.pid,actor.parentPid)\\nfor(const key of ['closed','temporaryRemoved','releaseCallbackRetired','listenersRemoved','stopCallbackRetired','stopControlSent'])assert.equal(actor[key],true)\\nfor(const key of ['forcedStop','fullGoalComplete'])assert.equal(actor[key],false)\\nassert.deepEqual(actor.terminal,{code:7,signal:null});assert.equal(actor.temporary,temporary.path)\\nassert.equal(actor.acknowledgementSends,0);assert.equal(actor.acknowledgementCallbacks,0);assert.equal(actor.parentDrainStatus,'rejected')\\nassert.equal(contract.label,planned.label);assert.equal(contract.files,1);assert.equal(contract.bytes,72);assert.equal(contract.openDescriptors,0);assert.equal(contract.pendingOperations,0);for(const key of ['actualWriterExercised','actualTransportExercised','workerProcessCreated'])assert.equal(contract[key],true);assert.equal(contract.fullGoalComplete,false)\\nassert.equal(cleanup.root,planned.root);assert.equal(cleanup.label,planned.label);assert.equal(cleanup.removed,true);assert.equal(cleanup.bytes,72)\\nassert.throws(()=>lstatSync(planned.root),{code:'ENOENT'});assert.throws(()=>lstatSync(temporary.path),{code:'ENOENT'})\\nassert.deepEqual(readdirSync(config.root).sort(),frozen.sources.map(source=>source.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS',...config.records.map(row=>row[0])).sort())\\nconst runtime=checkedFile(process.execPath,121911744,false);assert.equal(runtime.sha256,frozen.runtime.sha256);assert.deepEqual(runtime.identity,frozen.runtime.identity)\\nconst ledger=checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false)\\nassert.equal(ledger.sha256,frozen.ledger.sha256);assert.deepEqual(ledger.identity,frozen.ledger.identity)\\nconst git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})\\nassert.equal(git(['rev-parse','HEAD']).trim(),frozen.sourceHead);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')\\n\\nassert.equal(config.records.length,4);assert.equal(new Set(config.records.map(row=>row[0])).size,4)\\nfor(const [name,value]of config.records){\\n assert.match(name,/^(?:freeze-exec-result|external-preflight-exec-result|exec-result|source-postflight-exec-result)\\\\.json$/u)\\n const file=checkedFile(join(config.root,name),65536),content=Buffer.from(JSON.stringify(value,null,2)+'\\\\n')\\n assert.ok(file.content.equals(content));assert.equal(value.exit_code,0);assert.equal(Object.hasOwn(value,'session_id'),false)\\n}\\nconst checksum=checkedFile(join(config.root,'SHA256SUMS'),65536),expectedSums=[...frozen.sources.map(row=>({name:row.name,sha256:row.sha256})),{name:'frozen.json',sha256:frozenFile.sha256}]\\n .sort((a,b)=>a.name<b.name?-1:1).map(row=>row.sha256+'  '+row.name).join('\\\\n')+'\\\\n'\\nassert.equal(checksum.content.toString('utf8'),expectedSums)\\nconst externalSums=checkedFile(join(config.root,'EXTERNAL-SHA256SUMS'),65536)\\nassert.equal(externalSums.content.toString('utf8'),frozen.externalInputs.map(row=>row.sha256+'  '+row.path).join('\\\\n')+'\\\\n')\\nconst names=frozen.sources.map(row=>row.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS',...config.records.map(row=>row[0])).sort()\\nassert.equal(names.length,31);assert.equal(new Set(names).size,31)\\nconst proofFilePins=names.map(name=>{const selected=checkedFile(join(config.root,name),65536);return{name,bytes:selected.bytes,sha256:selected.sha256,identity:selected.identity}})\\nassert.deepEqual(directoryPin(config.root,true),frozen.proofRoot)\\nconsole.log(JSON.stringify({proofFilesRechecked:31,originalApiReturnsJoined:4,sourceFilesRechecked:24,sourceCopyAndOriginalIdentitiesMatched:true,proofFilePins,\\n tests:1,pass:1,fail:0,fixtureSetupFailures:0,actualNewChildrenClosed:1,expectedChildExitCode:7,forcedSignals:0,acknowledgementCallbacksRetired:0,stopControlCallbackRetired:true,ownedListenersRemoved:true,fixtureAbsences:1,temporaryAbsences:1,removedFixtureBytes:72,\\n ownerRefusalBeforeCheckpoint:true,comparisonHarnessInvoked:false,hostResourcesRead:false,performanceMeasured:false,fullGoalComplete:false}))\\n\",\"report\":\"# Comparison IPC Owner Refusal\\n\\nOne tiny first-party IPC owner-refusal characterization passed. The original synchronous parent writer rejected the changed owner before opening a checkpoint. The child received no acknowledgement and no continued packet, observed the parent stop, drained, and closed with code 7 and no signal.\\n\\n## Verified Outcome\\n\\n- Actual execution: b37c11, exit 0; one test passed, no failures, skips, cancellations, todos, or warnings.\\n- Exactly one writer attempt; the same original AssertionError reached rejected parent drain. Zero checkpoint acknowledgement sends or callbacks.\\n- Real child close; no forced signals; release and stop callbacks retired; owned listeners removed.\\n- The prelaunch known receipt and mutation count remained unchanged. The one-file, 72-byte fixture and separate empty private TMP directory were removed through the existing ownership and quiescence checks.\\n- Read-only postflight 895006 and independent audit ae521b matched all 24 source originals and copies, runtime, external helper, ledger, and repository state, plus the two expected directory absences. The audit bound 31 proof leaves and joined four saved tool-return files byte-for-byte to their original operation returns.\\n\\n## Evidence\\n\\nThe proof directory preserves the frozen sources, owner-refusal contract, one-attempt launch review, exact invocation, checksums, and original freeze, preflight, execution and postflight returns. review.md contains the independent all-three-perspective result review: zero current findings and zero product findings. audit-program.txt is the exact read-only audit program stored as data; this publication does not evaluate archived producer or audit programs.\\n\\nThe source repository head was 8a416362b8fdc3b23f6f8f132daa1ae1e3fef14a. Product source e78fb59dd37f3c8fab007af59a57cff6dcfd633f and compatibility ledger 09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257 remain unchanged. The earlier positive nine-row transcript is separately preserved at that source-head checkpoint and was not rerun.\\n\\n## Limits and Next Gate\\n\\nThis is characterization of existing refusal behavior, not a new RED/GREEN cycle or a product fix. The prior private readiness-release P2 was fixed before this run and is recorded as historical. All seven assessment controls remain false. No actual comparison harness or parity, restored-controller lifecycle, native addon, host resource read, benchmark clock, throughput, full-size fixture, installed application, or full-goal acceptance is established.\\n\\nThe comparison-worker evidence task, parent driver, 735.324 ms performance issue, and full 37-group/131-clause goal with its exact three exclusions and approved extras remain open. The next integration gate is the actual comparison harness through the existing worker and parent checkpoint path, with synthetic clock and native ports labeled explicitly until separately admitted.\\n\\nStandard SHA-256 checks verify archived bytes. Saved tool returns, hashes and frozen copies do not by themselves authenticate operation origin, establish live filesystem custody, or grant cleanup authority. Do not rerun these historical producer scripts or query retired actor identifiers.\\n\"}\nconst sourceHead = '8a416362b8fdc3b23f6f8f132daa1ae1e3fef14a'\nconst productSourceCommit = 'e78fb59dd37f3c8fab007af59a57cff6dcfd633f'\nconst ledgerSha256 = '09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257'\nconst destination = join(repo, '.beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal')\nconst git = args => execFileSync('/usr/bin/git', args, { cwd: repo, encoding: 'utf8', timeout: 5000, maxBuffer: 1048576,\n  env: { HOME: process.env.HOME, PATH: '/usr/bin:/bin', LANG: 'C', LC_ALL: 'C' } })\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['status', '--porcelain=v1', '-z', '--untracked-files=all']), '')\nconst runtime = checkedFile(process.execPath, 121911744, false)\nassert.equal(runtime.sha256, '9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')\nconst ledgerPath = join(repo, '.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json')\nconst ledger = checkedFile(ledgerPath, 1048576, false); assert.equal(ledger.sha256, ledgerSha256)\nconst observedAudit = JSON.parse(config.operations.actualSourceAudit.output)\nconst inputs = [], sourceRoots = []\nfor (const definition of config.roots) {\n  const root = join(work, definition.name), frozenFile = checkedFile(join(root, 'frozen.json'), 65536)\n  const frozen = JSON.parse(frozenFile.content)\n  assert.equal(frozen.sourceHead, definition.sourceHead); assert.equal(frozen.fullGoalComplete, false)\n  assert.deepEqual(directoryPin(root, true), frozen.proofRoot)\n  const names = frozen.sources.map(row => row.name).concat('frozen.json', 'SHA256SUMS', 'EXTERNAL-SHA256SUMS', 'freeze-exec-result.json', 'external-preflight-exec-result.json', 'exec-result.json', 'source-postflight-exec-result.json')\n  assert.equal(names.length, definition.fileCount)\n  assert.deepEqual(readdirSync(root).sort(), [...names].sort())\n  const local = names.map(name => {\n    const file = checkedFile(join(root, name), 65536)\n    const audited=observedAudit.proofFilePins.find(row=>row.name===name);assert.ok(audited);assert.equal(file.sha256,audited.sha256);assert.equal(file.bytes,audited.bytes);assert.deepEqual(file.identity,audited.identity)\n    if (frozen.sources.some(source => source.name === name)) {\n      const source = frozen.sources.find(source => source.name === name)\n      assert.equal(file.sha256, source.sha256); assert.equal(file.bytes, source.bytes)\n      assert.deepEqual(file.identity, source.copyIdentity)\n    }\n    const originalReturn = definition.records.find(record => record.name === name)\n    if (originalReturn) {\n      assert.equal(file.bytes, originalReturn.bytes); assert.equal(file.sha256, originalReturn.sha256)\n      const parsed = JSON.parse(file.content); assert.equal(parsed.chunk_id, originalReturn.chunkId); assert.equal(parsed.exit_code, originalReturn.exitCode)\n    }\n    return { path: 'proof/' + definition.name + '/' + name, originalPath: join(root, name), ...file }\n  })\n  const freeze = JSON.parse(JSON.parse(local.find(row => row.path.endsWith('/freeze-exec-result.json')).content).output)\n  assert.equal(freeze.root, root); assert.equal(freeze.frozenSha256, frozenFile.sha256); assert.equal(freeze.frozenBytes, frozenFile.bytes)\n  const actual = JSON.parse(local.find(row => row.path.endsWith('/exec-result.json')).content)\n  assert.equal(actual.exit_code, definition.expectedExit); assert.equal(Object.hasOwn(actual, 'session_id'), false)\n  const expected = { ...definition.counts, cancelled: 0, skipped: 0, todo: 0 }\n  for (const [key, value] of Object.entries(expected)) assert.match(actual.output, new RegExp('^ℹ ' + key + ' ' + value + '$', 'mu'))\n  assert.equal(frozen.sources.find(row => row.name === definition.moduleName).sha256, definition.moduleSha)\n  assert.equal(frozen.sources.find(row => row.name === definition.testName).sha256, definition.testSha)\n  if (definition.kind === 'actual-ipc') assert.equal(frozen.sources.find(row => row.name === 'saved-menu-comparison-checkpoints.mjs').sha256, definition.codecSha)\n  assert.equal(frozen.externalInputs.length, 1)\n  const external = frozen.externalInputs[0], externalCurrent = checkedFile(external.path, 65536)\n  assert.equal(externalCurrent.sha256, '0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0')\n  assert.equal(externalCurrent.sha256, external.sha256); assert.deepEqual(externalCurrent.identity, external.identity)\n  if (definition.name === 'saved-menu-comparison-ipc-owner-refusal-01.noindex') {\n    for (const source of frozen.sources) {\n      const current = checkedFile(source.originalPath, 65536)\n      assert.equal(current.sha256, source.sha256); assert.deepEqual(current.identity, source.originalIdentity)\n    }\n  }\n  inputs.push(...local); sourceRoots.push({ root, pin: frozen.proofRoot })\n}\nassert.equal(inputs.length, 31)\nconst reviewPath=join(work,'saved-menu-comparison-ipc-owner-refusal-result-review.md'),review=checkedFile(reviewPath,65536)\nassert.equal(review.sha256,'c9173b10eb4efbc32f9749899de8df111dcd353fd81419314f87f564c8fc4975')\ninputs.push({path:'review.md',originalPath:reviewPath,...review})\nassert.equal(inputs.length, 32)\nassert.equal(config.operations.actualSourceAudit.exit_code, 0)\nassert.equal(observedAudit.proofFilesRechecked, 31); assert.equal(observedAudit.originalApiReturnsJoined, 4)\nassert.equal(observedAudit.fixtureAbsences, 1); assert.equal(observedAudit.fixtureSetupFailures, 0)\nassert.equal(observedAudit.tests, 1); assert.equal(observedAudit.pass, 1); assert.equal(observedAudit.fail, 0)\nassert.equal(observedAudit.actualNewChildrenClosed, 1); assert.equal(observedAudit.acknowledgementCallbacksRetired, 0); assert.equal(observedAudit.removedFixtureBytes, 72)\nconst auditProgram = Buffer.from(config.auditProgram)\nassert.ok(auditProgram.length <= 65536)\nconst operations = { ...config.operations, sourceAuditProgram: { path: 'audit-program.txt', bytes: auditProgram.length, sha256: hash(auditProgram) } }\nconst inline = [\n  { path: 'audit-program.txt', content: auditProgram },\n  { path: 'report.md', content: Buffer.from(config.report) },\n  { path: 'operations.json', content: Buffer.from(JSON.stringify(operations, null, 2) + '\\n') },\n]\nfor (const item of inline) assert.ok(item.content.length <= 65536)\nconst encodeEvidence = artifacts => Buffer.from(JSON.stringify({ schemaVersion: 1, kind: 'saved-menu-comparison-ipc-owner-refusal-evidence',\n  sourceHead, productSourceCommit, ledgerSha256, artifactIdentityPolicy: 'Content digests; original identities remain in frozen proof records', artifacts, fullGoalComplete: false }, null, 2) + '\\n')\nconst plannedArtifacts = [...inputs, ...inline].map(item => ({ path: item.path, bytes: item.content.length, sha256: hash(item.content) }))\n  .sort((a, b) => a.path < b.path ? -1 : 1)\nassert.equal(plannedArtifacts.length, 35); assert.equal(new Set(plannedArtifacts.map(item => item.path)).size, 35)\nconst plannedEvidence = encodeEvidence(plannedArtifacts)\nassert.ok(plannedEvidence.length <= 65536)\nconst parentPin = directoryPin(dirname(destination)); assert.throws(() => lstatSync(destination), { code: 'ENOENT' })\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['status', '--porcelain=v1', '-z', '--untracked-files=all']), '')\nassert.deepEqual(directoryPin(dirname(destination)), parentPin)\nmkdirSync(destination, { mode: 0o700 })\nconst rootPin = directoryPin(destination, true), directories = new Map([[destination, rootPin]])\nfunction makeDirectory(path) {\n  assert.deepEqual(directoryPin(destination, true), rootPin)\n  mkdirSync(path, { mode: 0o700 }); directories.set(path, directoryPin(path, true))\n}\nmakeDirectory(join(destination, 'proof'))\nfor (const definition of config.roots) makeDirectory(join(destination, 'proof', definition.name))\nfunction save(relative, content) {\n  assert.ok(content.length <= 65536)\n  const path = join(destination, relative), parent = dirname(path)\n  assert.deepEqual(directoryPin(destination, true), rootPin); assert.deepEqual(directoryPin(parent, true), directories.get(parent))\n  const fd = openSync(path, 'wx', 0o600), errors = []\n  let identity\n  try { writeFileSync(fd, content); fsyncSync(fd); identity = full(fstatSync(fd, { bigint: true })) } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Checkpoint publication write and close failed', { cause: errors[0] })\n  const selected = checkedFile(path, 65536)\n  assert.ok(selected.content.equals(content)); assert.deepEqual(selected.identity, identity)\n  assert.deepEqual(directoryPin(parent, true), directories.get(parent)); assert.deepEqual(directoryPin(destination, true), rootPin)\n  return selected\n}\nconst artifacts = []\nfor (const input of [...inputs, ...inline]) {\n  const saved = save(input.path, input.content)\n  artifacts.push({ path: input.path, bytes: saved.bytes, sha256: saved.sha256 })\n}\nassert.equal(artifacts.length, 35); artifacts.sort((a, b) => a.path < b.path ? -1 : 1)\nassert.deepEqual(artifacts, plannedArtifacts)\nconst evidence = save('evidence.json', plannedEvidence)\nconst entries = [...artifacts, { path: 'evidence.json', bytes: evidence.bytes, sha256: evidence.sha256 }]\nconst sums = [...entries].sort((a, b) => a.path < b.path ? -1 : 1).map(row => row.sha256 + '  ' + row.path).join('\\n') + '\\n'\nconst checksums = save('SHA256SUMS', Buffer.from(sums))\nfor (const input of inputs) {\n  const current = checkedFile(input.originalPath, 65536)\n  assert.equal(current.sha256, input.sha256); assert.deepEqual(current.identity, input.identity)\n}\nfor (const entry of entries) {\n  const saved = checkedFile(join(destination, entry.path), 65536)\n  assert.equal(saved.sha256, entry.sha256); assert.equal(saved.bytes, entry.bytes)\n}\nfor (const { root, pin } of sourceRoots) assert.deepEqual(directoryPin(root, true), pin)\nfor (const [path, pin] of directories) assert.deepEqual(directoryPin(path, true), pin)\nassert.deepEqual(checkedFile(ledgerPath, 1048576, false), ledger)\nassert.equal(git(['rev-parse', 'HEAD']).trim(), sourceHead)\nassert.equal(git(['diff', '--name-only']), ''); assert.equal(git(['diff', '--cached', '--name-only']), '')\nconst prefix = '.beads/reports/2026-11-01-raycast-comparison-ipc-owner-refusal/'\nfor (const line of git(['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\\0').filter(Boolean)) {\n  assert.equal(line.slice(0, 3), '?? '); assert.ok(line.slice(3).startsWith(prefix))\n}\nassert.deepEqual(bootstrapHelper(), helperIdentity)\nconsole.log(JSON.stringify({ root: destination, files: 37, proofFiles: 31, artifacts: 35, evidence: { bytes: evidence.bytes, sha256: evidence.sha256 },\n  checksums: { bytes: checksums.bytes, sha256: checksums.sha256 }, producerCodeEvaluated: false, fullGoalComplete: false }))\n",
+  "publisherSha256": "109dac22dbae8957316739de5c925290bbe2e8ce230ec9de8b9e5ac848694650",
+  "producerCodeEvaluated": false,
+  "originAuthenticationEstablishedByPortableData": false,
+  "currentCustodyEstablishedByPortableData": false,
+  "cleanupAuthorityEstablishedByPortableData": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

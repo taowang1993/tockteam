@@ -1,0 +1,7 @@
+{
+  "chunk_id": "efefad",
+  "wall_time_seconds": 0.189895291,
+  "exit_code": 0,
+  "original_token_count": 70,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex\",\"sourceFiles\":24,\"frozenBytes\":21279,\"frozenSha256\":\"1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

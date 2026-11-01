@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+
+const config={"root":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex","actual":{"chunk_id":"b37c11","wall_time_seconds":0.000006,"exit_code":0,"original_token_count":547,"output":"✔ actual IPC owner refusal creates no checkpoint or acknowledgement and retires the child (41.954875ms)\nℹ {\"event\":\"progress-ipc-fixture-planned\",\"label\":\"owner-changed\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\"}\nℹ {\"event\":\"progress-ipc-fixture-created\",\"label\":\"owner-changed\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\",\"dev\":16777234,\"ino\":521589868,\"uid\":501,\"mode\":16832}}\nℹ {\"event\":\"progress-ipc-temporary-planned\",\"mode\":\"owner-changed\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\"}\nℹ {\"event\":\"progress-ipc-actor-cleanup\",\"mode\":\"owner-changed\",\"pid\":84115,\"parentPid\":84114,\"closed\":true,\"terminal\":{\"code\":7,\"signal\":null},\"forcedStop\":false,\"temporary\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\",\"temporaryRemoved\":true,\"releaseCallbackRetired\":true,\"acknowledgementSends\":0,\"acknowledgementCallbacks\":0,\"listenersRemoved\":true,\"stopControlSent\":true,\"stopCallbackRetired\":true,\"parentDrainStatus\":\"rejected\",\"fullGoalComplete\":false}\nℹ {\"event\":\"progress-ipc-fixture-contract\",\"label\":\"owner-changed\",\"files\":1,\"bytes\":72,\"guardChecks\":9,\"mutationEvents\":5,\"openDescriptors\":0,\"pendingOperations\":0,\"actualWriterExercised\":true,\"actualTransportExercised\":true,\"workerProcessCreated\":true,\"fullGoalComplete\":false}\nℹ {\"event\":\"progress-ipc-fixture-cleanup\",\"label\":\"owner-changed\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\",\"removed\":true,\"bytes\":72}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 84.889417\n"},"frozenSha256":"1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878","records":[["freeze-exec-result.json",{"chunk_id":"efefad","wall_time_seconds":0.189895291,"exit_code":0,"original_token_count":70,"output":"{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex\",\"sourceFiles\":24,\"frozenBytes\":21279,\"frozenSha256\":\"1a5a06285d8811ceeb4ed9014b40e19ee833d79087322194db9234a1904cf878\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"}],["external-preflight-exec-result.json",{"chunk_id":"b480a9","wall_time_seconds":0.000006458,"exit_code":0,"original_token_count":287,"output":"freeze-saved-menu-comparison-ipc-owner-refusal-proof.mjs: OK\nfrozen.json: OK\nsaved-menu-comparison-assessment.mjs: OK\nsaved-menu-comparison-checkpoints.mjs: OK\nsaved-menu-comparison-collector.mjs: OK\nsaved-menu-comparison-dispatch.mjs: OK\nsaved-menu-comparison-ipc-child.mjs: OK\nsaved-menu-comparison-ipc-fixture.mjs: OK\nsaved-menu-comparison-ipc-launch-review-04.md: OK\nsaved-menu-comparison-ipc-owner-refusal-contract.md: OK\nsaved-menu-comparison-ipc-owner-refusal.test.mjs: OK\nsaved-menu-comparison-worker.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-snapshot-custody-assessment.mjs: OK\nsaved-menu-snapshot-custody-collect.mjs: OK\nsaved-menu-snapshot-custody-prepare.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-snapshot-progress-writer.mjs: OK\nsaved-menu-snapshot-progress.mjs: OK\nsaved-menu-snapshot-resources.mjs: OK\nsaved-menu-worker-progress-ipc-fixture.mjs: OK\nsaved-menu-worker-progress-parent-port.mjs: OK\nsaved-menu-worker-progress.mjs: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"}],["exec-result.json",{"chunk_id":"b37c11","wall_time_seconds":0.000006,"exit_code":0,"original_token_count":547,"output":"✔ actual IPC owner refusal creates no checkpoint or acknowledgement and retires the child (41.954875ms)\nℹ {\"event\":\"progress-ipc-fixture-planned\",\"label\":\"owner-changed\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\"}\nℹ {\"event\":\"progress-ipc-fixture-created\",\"label\":\"owner-changed\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\",\"dev\":16777234,\"ino\":521589868,\"uid\":501,\"mode\":16832}}\nℹ {\"event\":\"progress-ipc-temporary-planned\",\"mode\":\"owner-changed\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\"}\nℹ {\"event\":\"progress-ipc-actor-cleanup\",\"mode\":\"owner-changed\",\"pid\":84115,\"parentPid\":84114,\"closed\":true,\"terminal\":{\"code\":7,\"signal\":null},\"forcedStop\":false,\"temporary\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/progress-ipc-tmp-f584d03d-b3e0-442e-abc4-101a5a56b9e7.noindex\",\"temporaryRemoved\":true,\"releaseCallbackRetired\":true,\"acknowledgementSends\":0,\"acknowledgementCallbacks\":0,\"listenersRemoved\":true,\"stopControlSent\":true,\"stopCallbackRetired\":true,\"parentDrainStatus\":\"rejected\",\"fullGoalComplete\":false}\nℹ {\"event\":\"progress-ipc-fixture-contract\",\"label\":\"owner-changed\",\"files\":1,\"bytes\":72,\"guardChecks\":9,\"mutationEvents\":5,\"openDescriptors\":0,\"pendingOperations\":0,\"actualWriterExercised\":true,\"actualTransportExercised\":true,\"workerProcessCreated\":true,\"fullGoalComplete\":false}\nℹ {\"event\":\"progress-ipc-fixture-cleanup\",\"label\":\"owner-changed\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-ipc-owner-refusal-01.noindex/tockteam-user-raycast-roster-315479b3-8aa4-41d2-8889-b3d355939c8d.noindex\",\"removed\":true,\"bytes\":72}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 84.889417\n"}],["source-postflight-exec-result.json",{"chunk_id":"895006","wall_time_seconds":0.022268875,"exit_code":0,"original_token_count":147,"output":"{\"sourceFilesRechecked\":24,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"tinyComparisonIpcOwnerRefusalPassed\":true,\"passedTests\":1,\"failedTests\":0,\"fixtureSetupFailures\":0,\"actualIpcExercised\":true,\"actualNewChildClosed\":true,\"expectedChildExitCode\":7,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":0,\"stopControlCallbackRetired\":true,\"ownedListenersRemoved\":true,\"fixtureAbsences\":1,\"temporaryAbsences\":1,\"removedFixtureBytes\":72,\"ownerRefusalBeforeCheckpoint\":true,\"comparisonHarnessInvoked\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"}]]}
+assert.equal(config.actual.exit_code,0);assert.equal(Object.hasOwn(config.actual,'session_id'),false)
+for(const[key,value]of Object.entries({tests:1,pass:1,fail:0,cancelled:0,skipped:0,todo:0}))assert.match(config.actual.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))
+assert.equal(/Warning:|unhandledRejection|asynchronous activity/iu.test(config.actual.output),false)
+const frozenFile=checkedFile(join(config.root,'frozen.json'),65536),frozen=JSON.parse(frozenFile.content)
+assert.equal(frozenFile.sha256,config.frozenSha256);assert.equal(frozen.sources.length,24);assert.deepEqual(directoryPin(config.root,true),frozen.proofRoot)
+assert.equal(frozen.sourceHead,'8a416362b8fdc3b23f6f8f132daa1ae1e3fef14a')
+for(const source of frozen.sources){
+ const original=checkedFile(source.originalPath,65536),copy=checkedFile(join(config.root,source.name),65536)
+ assert.equal(original.sha256,source.sha256);assert.deepEqual(original.identity,source.originalIdentity)
+ assert.equal(copy.sha256,source.sha256);assert.deepEqual(copy.identity,source.copyIdentity);assert.equal(copy.bytes,source.bytes)
+}
+for(const source of frozen.externalInputs){const original=checkedFile(source.path,65536);assert.equal(original.sha256,source.sha256);assert.deepEqual(original.identity,source.identity)}
+const events=config.actual.output.split('\n').filter(line=>line.startsWith('ℹ {')).map(line=>JSON.parse(line.slice(2)))
+assert.deepEqual(events.map(event=>event.event),['progress-ipc-fixture-planned','progress-ipc-fixture-created','progress-ipc-temporary-planned','progress-ipc-actor-cleanup','progress-ipc-fixture-contract','progress-ipc-fixture-cleanup'])
+const[planned,created,temporary,actor,contract,cleanup]=events
+assert.equal(planned.label,'owner-changed');assert.equal(dirname(planned.root),config.root);assert.match(basename(planned.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\.noindex$/u)
+assert.equal(created.identity.path,planned.root);assert.equal(created.identity.dev,frozen.proofRoot.dev);assert.equal(created.identity.uid,frozen.proofRoot.uid);assert.equal(created.identity.mode,0o40700)
+assert.equal(temporary.mode,'owner-changed');assert.equal(dirname(temporary.path),config.root);assert.match(basename(temporary.path),/^progress-ipc-tmp-[a-f0-9-]+\.noindex$/u)
+assert.equal(actor.mode,'owner-changed');assert.ok(Number.isSafeInteger(actor.pid)&&actor.pid>1);assert.ok(Number.isSafeInteger(actor.parentPid)&&actor.parentPid>1);assert.notEqual(actor.pid,actor.parentPid)
+for(const key of ['closed','temporaryRemoved','releaseCallbackRetired','listenersRemoved','stopCallbackRetired','stopControlSent'])assert.equal(actor[key],true)
+for(const key of ['forcedStop','fullGoalComplete'])assert.equal(actor[key],false)
+assert.deepEqual(actor.terminal,{code:7,signal:null});assert.equal(actor.temporary,temporary.path)
+assert.equal(actor.acknowledgementSends,0);assert.equal(actor.acknowledgementCallbacks,0);assert.equal(actor.parentDrainStatus,'rejected')
+assert.equal(contract.label,planned.label);assert.equal(contract.files,1);assert.equal(contract.bytes,72);assert.equal(contract.openDescriptors,0);assert.equal(contract.pendingOperations,0);for(const key of ['actualWriterExercised','actualTransportExercised','workerProcessCreated'])assert.equal(contract[key],true);assert.equal(contract.fullGoalComplete,false)
+assert.equal(cleanup.root,planned.root);assert.equal(cleanup.label,planned.label);assert.equal(cleanup.removed,true);assert.equal(cleanup.bytes,72)
+assert.throws(()=>lstatSync(planned.root),{code:'ENOENT'});assert.throws(()=>lstatSync(temporary.path),{code:'ENOENT'})
+assert.deepEqual(readdirSync(config.root).sort(),frozen.sources.map(source=>source.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS',...config.records.map(row=>row[0])).sort())
+const runtime=checkedFile(process.execPath,121911744,false);assert.equal(runtime.sha256,frozen.runtime.sha256);assert.deepEqual(runtime.identity,frozen.runtime.identity)
+const ledger=checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false)
+assert.equal(ledger.sha256,frozen.ledger.sha256);assert.deepEqual(ledger.identity,frozen.ledger.identity)
+const git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})
+assert.equal(git(['rev-parse','HEAD']).trim(),frozen.sourceHead);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')
+
+assert.equal(config.records.length,4);assert.equal(new Set(config.records.map(row=>row[0])).size,4)
+for(const [name,value]of config.records){
+ assert.match(name,/^(?:freeze-exec-result|external-preflight-exec-result|exec-result|source-postflight-exec-result)\.json$/u)
+ const file=checkedFile(join(config.root,name),65536),content=Buffer.from(JSON.stringify(value,null,2)+'\n')
+ assert.ok(file.content.equals(content));assert.equal(value.exit_code,0);assert.equal(Object.hasOwn(value,'session_id'),false)
+}
+const checksum=checkedFile(join(config.root,'SHA256SUMS'),65536),expectedSums=[...frozen.sources.map(row=>({name:row.name,sha256:row.sha256})),{name:'frozen.json',sha256:frozenFile.sha256}]
+ .sort((a,b)=>a.name<b.name?-1:1).map(row=>row.sha256+'  '+row.name).join('\n')+'\n'
+assert.equal(checksum.content.toString('utf8'),expectedSums)
+const externalSums=checkedFile(join(config.root,'EXTERNAL-SHA256SUMS'),65536)
+assert.equal(externalSums.content.toString('utf8'),frozen.externalInputs.map(row=>row.sha256+'  '+row.path).join('\n')+'\n')
+const names=frozen.sources.map(row=>row.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS',...config.records.map(row=>row[0])).sort()
+assert.equal(names.length,31);assert.equal(new Set(names).size,31)
+const proofFilePins=names.map(name=>{const selected=checkedFile(join(config.root,name),65536);return{name,bytes:selected.bytes,sha256:selected.sha256,identity:selected.identity}})
+assert.deepEqual(directoryPin(config.root,true),frozen.proofRoot)
+console.log(JSON.stringify({proofFilesRechecked:31,originalApiReturnsJoined:4,sourceFilesRechecked:24,sourceCopyAndOriginalIdentitiesMatched:true,proofFilePins,
+ tests:1,pass:1,fail:0,fixtureSetupFailures:0,actualNewChildrenClosed:1,expectedChildExitCode:7,forcedSignals:0,acknowledgementCallbacksRetired:0,stopControlCallbackRetired:true,ownedListenersRemoved:true,fixtureAbsences:1,temporaryAbsences:1,removedFixtureBytes:72,
+ ownerRefusalBeforeCheckpoint:true,comparisonHarnessInvoked:false,hostResourcesRead:false,performanceMeasured:false,fullGoalComplete:false}))
