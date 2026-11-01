@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "existing-observer-fake-clock-characterization",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex",
+    "dev": 16777234,
+    "ino": 521523890,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-observer.mjs",
+      "bytes": 1754,
+      "sha256": "7d607fa60f572871829e54cec38e772864dde187e89cb122fa38078ff58bb65f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521523087",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1754",
+        "mtimeNs": "1793493683667854029",
+        "ctimeNs": "1793493683667854029"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-observer.test.mjs",
+      "bytes": 8393,
+      "sha256": "39597f303a58044940eda7645502430a9db82e035c27fd5281167ddea4464cc4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521523370",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8393",
+        "mtimeNs": "1793493804890144638",
+        "ctimeNs": "1793493804890144638"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "original": {
+    "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs",
+    "bytes": 31213,
+    "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "464561607",
+      "uid": "501",
+      "mode": "33188",
+      "size": "31213",
+      "mtimeNs": "1793323711723537542",
+      "ctimeNs": "1793323711723537542"
+    }
+  },
+  "reasonNoBehavioralRed": "The measurement body is reused unchanged from the pinned existing observer; these characterize existing behavior without manufacturing a failure.",
+  "testSelector": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex/saved-menu-comparison-observer.test.mjs",
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}

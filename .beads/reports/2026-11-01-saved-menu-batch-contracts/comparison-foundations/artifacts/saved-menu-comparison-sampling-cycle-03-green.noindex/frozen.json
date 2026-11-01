@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-sampling-tdd-green",
+  "scope": "Same exact14 pure fake-port cases after dense ordering, synchronous Promise/clock validation, reentrancy and fail-stop checks",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-green.noindex",
+    "dev": 16777234,
+    "ino": 521526393,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-sampling.mjs",
+      "bytes": 6681,
+      "sha256": "6e4a9ed1280faaf8d175209d3fd0aeb9144aced3e11fdd116bdfb8bdc49a0392",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525095",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6681",
+        "mtimeNs": "1793494668726652627",
+        "ctimeNs": "1793494668726652627"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525202",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6904",
+        "mtimeNs": "1793494287055682064",
+        "ctimeNs": "1793494287055682064"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-sampling-failures.test.mjs",
+      "bytes": 4376,
+      "sha256": "98f22d2ca751354dda96089a99a1e5fc60a38c7488e1600352a98efab13e108b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525661",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4376",
+        "mtimeNs": "1793494411177975038",
+        "ctimeNs": "1793494411177975038"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-sampling-boundaries.test.mjs",
+      "bytes": 7207,
+      "sha256": "3fb99c703c18830e737443e6caf4afed53c08bed11607f3be3e11aaf9e4b13b4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525953",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7207",
+        "mtimeNs": "1793494577764833348",
+        "ctimeNs": "1793494577764833348"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-sampling-synchronous.test.mjs",
+      "bytes": 6886,
+      "sha256": "c6895aba2b0e28c69b604ffd95293e390958d1bb89d5980c3ab518ce8789a1b4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521526074",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6886",
+        "mtimeNs": "1793494543391143258",
+        "ctimeNs": "1793494543391143258"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-design-review.md",
+      "bytes": 4883,
+      "sha256": "0964a50d0c5eb21d8ce4787589fb7d111cbe2a5997c4bfe0a28b413d010281cf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521524764",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4883",
+        "mtimeNs": "1793494086228295885",
+        "ctimeNs": "1793494086228295885"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-boundaries.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-synchronous.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}

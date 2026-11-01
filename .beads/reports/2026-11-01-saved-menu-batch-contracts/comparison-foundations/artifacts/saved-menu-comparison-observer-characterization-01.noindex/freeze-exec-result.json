@@ -1,0 +1,7 @@
+{
+  "chunk_id": "cf4971",
+  "wall_time_seconds": 0.000006542,
+  "exit_code": 0,
+  "original_token_count": 221,
+  "output": "{\"event\":\"observer-characterization-root-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex\"}\n{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex\",\"creator\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex\",\"dev\":16777234,\"ino\":521523890,\"uid\":501,\"mode\":16832},\"frozenBytes\":2549,\"frozenSha256\":\"2085b7dc8e32ba745ce23b3010e97e4d49b41750ff66898aeb2af27741568bd7\",\"sources\":[{\"name\":\"saved-menu-comparison-observer.mjs\",\"bytes\":1754,\"sha256\":\"7d607fa60f572871829e54cec38e772864dde187e89cb122fa38078ff58bb65f\"},{\"name\":\"saved-menu-comparison-observer.test.mjs\",\"bytes\":8393,\"sha256\":\"39597f303a58044940eda7645502430a9db82e035c27fd5281167ddea4464cc4\"}],\"copiedFiles\":2}\n"
+}

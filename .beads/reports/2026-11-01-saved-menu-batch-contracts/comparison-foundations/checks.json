@@ -1,0 +1,1184 @@
+{
+  "schemaVersion": 1,
+  "scope": "Private observer, sampling, native-port and tiny public-API evidence only",
+  "sourceHead": "796b1701c85e285441c5e6375393c3fc1b4b861b",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "inventory": {
+    "sha256": "d2123003bdb0fbdce4358a0072484cc576008e6ec3c5303b360676b443f09ffb",
+    "bytes": 102121,
+    "sourceTotals": {
+      "rootCount": 14,
+      "rootFileCount": 98,
+      "extraFileCount": 13,
+      "fileCount": 111,
+      "bytes": 557799,
+      "testTotals": {
+        "tests": 71,
+        "pass": 53,
+        "fail": 18,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-comparison-observer-characterization-01.noindex/exec-result.json",
+      "source": "saved-menu-comparison-observer-characterization-01.noindex/exec-result.json",
+      "bytes": 2164,
+      "sha256": "424d69fff90a030c5dbac0008b8d6b1ced68ed388f66e5bb7ed885842bfd8100"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-observer-characterization-01.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-observer-characterization-01.noindex/external-preflight-exec-result.json",
+      "bytes": 736,
+      "sha256": "fbbf1a80991190fbf7826ef95612bc635d0e8105458b6633e3eefc1ae6e53ead"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-observer-characterization-01.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-observer-characterization-01.noindex/freeze-exec-result.json",
+      "bytes": 1069,
+      "sha256": "b05d96e07a2dd3fd53baf13788496fb5685e3e6407caa32b0b650d8122bc253e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-observer-characterization-01.noindex/frozen.json",
+      "source": "saved-menu-comparison-observer-characterization-01.noindex/frozen.json",
+      "bytes": 2549,
+      "sha256": "2085b7dc8e32ba745ce23b3010e97e4d49b41750ff66898aeb2af27741568bd7"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-observer-characterization-01.noindex/saved-menu-comparison-observer.mjs",
+      "source": "saved-menu-comparison-observer-characterization-01.noindex/saved-menu-comparison-observer.mjs",
+      "bytes": 1754,
+      "sha256": "7d607fa60f572871829e54cec38e772864dde187e89cb122fa38078ff58bb65f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-observer-characterization-01.noindex/saved-menu-comparison-observer.test.mjs",
+      "source": "saved-menu-comparison-observer-characterization-01.noindex/saved-menu-comparison-observer.test.mjs",
+      "bytes": 8393,
+      "sha256": "39597f303a58044940eda7645502430a9db82e035c27fd5281167ddea4464cc4"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-01-red.noindex/exec-result.json",
+      "bytes": 5692,
+      "sha256": "5ade721696ca633e571f64bde9becd20f199e4819b79e565fb8c45affa4611b1"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-red.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 719,
+      "sha256": "08c2c0b7bdd381f9bbbb52a3515390ec62a29b345e1b8cfe2b7aa17f9aeedc2f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-cycle-01-red.noindex/frozen.json",
+      "bytes": 2528,
+      "sha256": "d1f9d5036b0592ea8cc21c63e92f05072cf05a56ca712fba2379dad77181de40"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-red.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-01-red.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 1820,
+      "sha256": "e9b4178c1a12547894a9ff91cf143ebaf21c4296081152209daa370623406272"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-red.noindex/saved-menu-comparison-sampling.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-01-red.noindex/saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-01-green.noindex/exec-result.json",
+      "bytes": 518,
+      "sha256": "f4db501cdc3397871bd87468ce99e5a38c71743f58f07e0d3ba00a6b9accccea"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-green.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 725,
+      "sha256": "ecc6d4084cc19f0e0fe67ffbc16f42cd84ce1f40ad2c044b6e07451111042866"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-cycle-01-green.noindex/frozen.json",
+      "bytes": 2563,
+      "sha256": "b6355586d5d6d12bed1217b1b26227894dc60f7114ab3c90af9675e6811fd367"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-green.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-01-green.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 3250,
+      "sha256": "0dcc50f6ce26c66154f86a6c11e30765cac92668acdb1ec3de19f2305774bed5"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-01-green.noindex/saved-menu-comparison-sampling.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-01-green.noindex/saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-02-red.noindex/exec-result.json",
+      "bytes": 3355,
+      "sha256": "67fc14fc29bf9dd936b3d1c187e1a9b14d92137962953065b1f0a1d31fc7c60f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-red.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-02-red.noindex/freeze-exec-result.json",
+      "bytes": 719,
+      "sha256": "10e356c7301536b8020d56f3641f2677134df581f4553b8892cdb8647cab7b35"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-cycle-02-red.noindex/frozen.json",
+      "bytes": 3137,
+      "sha256": "6ecc318f6c1c08cbcd6d2ad289b714b9ea59d1a7608d894f28c08a96adcc2c80"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-red.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-02-red.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "bytes": 4376,
+      "sha256": "98f22d2ca751354dda96089a99a1e5fc60a38c7488e1600352a98efab13e108b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-red.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-02-red.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 3250,
+      "sha256": "0dcc50f6ce26c66154f86a6c11e30765cac92668acdb1ec3de19f2305774bed5"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-red.noindex/saved-menu-comparison-sampling.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-02-red.noindex/saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-02-green.noindex/exec-result.json",
+      "bytes": 1031,
+      "sha256": "f72ce5347f0be85ee8936d2efb1702568f562e87551d644f19a3e3779122bd1f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-green.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 725,
+      "sha256": "ab30611ae911bad53596043f7196f6ce518d542167a5ff244e309ce91d29368e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-cycle-02-green.noindex/frozen.json",
+      "bytes": 3129,
+      "sha256": "056d493c6004aac68f52f04326e44627a3b2ac6b5ab09d48e87108bb6aded45e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-green.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-02-green.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "bytes": 4376,
+      "sha256": "98f22d2ca751354dda96089a99a1e5fc60a38c7488e1600352a98efab13e108b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-green.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-02-green.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 4244,
+      "sha256": "75452d7896b2bc61cddef9847a09889a3196d4942ed109eeb5b44237de6a7408"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-02-green.noindex/saved-menu-comparison-sampling.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-02-green.noindex/saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/exec-result.json",
+      "bytes": 13395,
+      "sha256": "bf4fe594603b04f0ffac9f1246a46217b6fb5109335e18132ac9e2914a6e2263"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/freeze-exec-result.json",
+      "bytes": 719,
+      "sha256": "53a5ed7c6579c5da90e0125d6342fb746c6d842d008904f449eec9cd4e15983a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/frozen.json",
+      "bytes": 4726,
+      "sha256": "76f84e4fda72ce7a96d5b80869b37a3ca68401e5742a698430eb098ed229cda8"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling-boundaries.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling-boundaries.test.mjs",
+      "bytes": 7207,
+      "sha256": "3fb99c703c18830e737443e6caf4afed53c08bed11607f3be3e11aaf9e4b13b4"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "bytes": 4376,
+      "sha256": "98f22d2ca751354dda96089a99a1e5fc60a38c7488e1600352a98efab13e108b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling-synchronous.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling-synchronous.test.mjs",
+      "bytes": 6886,
+      "sha256": "c6895aba2b0e28c69b604ffd95293e390958d1bb89d5980c3ab518ce8789a1b4"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 4244,
+      "sha256": "75452d7896b2bc61cddef9847a09889a3196d4942ed109eeb5b44237de6a7408"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/exec-result.json",
+      "bytes": 3588,
+      "sha256": "8205eb88c323f579679d96e8a22ff8f384c74feaee7169fe111f9490adb3bb4d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/freeze-exec-result.json",
+      "bytes": 723,
+      "sha256": "9e9a1c8c835f1e3f596a244425255c6f1a54d332c0550282b3f6b4665a092b2e"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/frozen.json",
+      "bytes": 4728,
+      "sha256": "a46b08dba46c7ba79062d3e3e86a41dcfa272e5ddd096d392bfa738a1cd32a3a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-boundaries.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-boundaries.test.mjs",
+      "bytes": 7207,
+      "sha256": "3fb99c703c18830e737443e6caf4afed53c08bed11607f3be3e11aaf9e4b13b4"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-failures.test.mjs",
+      "bytes": 4376,
+      "sha256": "98f22d2ca751354dda96089a99a1e5fc60a38c7488e1600352a98efab13e108b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-synchronous.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling-synchronous.test.mjs",
+      "bytes": 6886,
+      "sha256": "c6895aba2b0e28c69b604ffd95293e390958d1bb89d5980c3ab518ce8789a1b4"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 6681,
+      "sha256": "6e4a9ed1280faaf8d175209d3fd0aeb9144aced3e11fdd116bdfb8bdc49a0392"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling.test.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-sampling-cycle-03-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/exec-result.json",
+      "bytes": 2112,
+      "sha256": "0e3baa9bacda5bc8ff8654fcd103c34226f67c841418b4da724753a4988930ee"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/external-preflight-exec-result.json",
+      "bytes": 1718,
+      "sha256": "4fae1ec53adafe30d1ba96c0143a9da5c9c061db41257b207cf7f41ad785f205"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/freeze-exec-result.json",
+      "bytes": 721,
+      "sha256": "62200800b16c29fb6a9df0b84aca4dd714b8c9fc2c283120bac1497dcb270f8c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/frozen.json",
+      "bytes": 6580,
+      "sha256": "d6ac5c50c02ba82391fa534679e2bedfbf0a20b681abfb0d85b20214c0163215"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-batch-variant.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-comparison-sampling-public-api.test.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-comparison-sampling-public-api.test.mjs",
+      "bytes": 20643,
+      "sha256": "be34fccecae0591c5eda6ec711fd12ac75d83bcfd8866fffb88f6d2774f0f091"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 6681,
+      "sha256": "6e4a9ed1280faaf8d175209d3fd0aeb9144aced3e11fdd116bdfb8bdc49a0392"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/exec-result.json",
+      "bytes": 4373,
+      "sha256": "25d2bedfd2f3179ed420c4115e2c9e7cf5ff64160baedb9d2d35c0f8e715bff3"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/external-preflight-exec-result.json",
+      "bytes": 1718,
+      "sha256": "4d02968035ec6839cdb1318316763e96a807c01b26010728c26d074cc2d867f9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/freeze-exec-result.json",
+      "bytes": 722,
+      "sha256": "5c28fb526f172a0bfb6b45050fcbb8fcacc23b5b02fbaaa403617628727f919a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/frozen.json",
+      "bytes": 6574,
+      "sha256": "4b947d7a7a1ae5a22c81cf5032ff0c967f3c71001ee6a36cb08e12dc9098e7a6"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-batch-variant.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-comparison-sampling-public-api.test.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-comparison-sampling-public-api.test.mjs",
+      "bytes": 21373,
+      "sha256": "3946992ea26d5ec4539e94262913b2f031c3fa992eb57bcdee4bf7832ae8c297"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 6681,
+      "sha256": "6e4a9ed1280faaf8d175209d3fd0aeb9144aced3e11fdd116bdfb8bdc49a0392"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-02.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/exec-result.json",
+      "bytes": 13686,
+      "sha256": "9e11c708ab560fb38e8e326c4e32ecb4345bebe11ee71fc50f297d7a270f2af6"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/external-preflight-exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/external-preflight-exec-result.json",
+      "bytes": 1718,
+      "sha256": "b100f7fe5c60303f43b7c155e83107745fd3e36cf879f4c414b3cc5f27d44f84"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/freeze-exec-result.json",
+      "bytes": 722,
+      "sha256": "03475dfe6b2434e46fdcfeb1a7b489fbe18faf970edce8b786ba863404e310bc"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/frozen.json",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/frozen.json",
+      "bytes": 6599,
+      "sha256": "d977c1f4b6084f9e694629eb56e3ac63a2946dbab4a38ce759f635eeedbbc8a6"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-batch-variant.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-comparison-sampling-public-api.test.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-comparison-sampling-public-api.test.mjs",
+      "bytes": 22487,
+      "sha256": "c8292bde4b7d78f46b1feef47ea2f3b566f8d6a284cf6aa1450d0d9e80a84cc9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-comparison-sampling.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-comparison-sampling.mjs",
+      "bytes": 6681,
+      "sha256": "6e4a9ed1280faaf8d175209d3fd0aeb9144aced3e11fdd116bdfb8bdc49a0392"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-03.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1310,
+      "sha256": "aead9aa8bb222c7cec8ac7f3282071bcc7e9e2f6f5f8286dc218e61d3bfa8ba6"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-red.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 713,
+      "sha256": "852f534dc4e39c3c60f58ce0dad1dd3965157639567c4459819ae5ea4e674dab"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-native-cycle-01-red.noindex/frozen.json",
+      "bytes": 2957,
+      "sha256": "68364f5dc3144e06451e1dc30100a47ea513cc0fa100b3b8d1082c99339458dd"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-red.noindex/saved-menu-comparison-native.mjs",
+      "source": "saved-menu-comparison-native-cycle-01-red.noindex/saved-menu-comparison-native.mjs",
+      "bytes": 2248,
+      "sha256": "31f0c4c68211f4d2608ece4a95e765765466c5c819d2de4154fb8d174d331779"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-red.noindex/saved-menu-comparison-native.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-01-red.noindex/saved-menu-comparison-native.test.mjs",
+      "bytes": 1578,
+      "sha256": "d928044757371641211e655689cc4f46c3f4ce920ba76305772dab1454a7736f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-native-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-01-green.noindex/exec-result.json",
+      "bytes": 512,
+      "sha256": "78839471e91ea3d3cf84a296753d495b52c6f58287fa833a97ad36f666d94fd9"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-green.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 719,
+      "sha256": "3af4f9927c8e112b5c1361a5cef8e2c617556c7105c20c472778c295d48ec56b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-native-cycle-01-green.noindex/frozen.json",
+      "bytes": 2961,
+      "sha256": "e6c671520e8633f0e54fbea562d391a66428fa9a003339e151d7e35751c4ec9b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-green.noindex/saved-menu-comparison-native.mjs",
+      "source": "saved-menu-comparison-native-cycle-01-green.noindex/saved-menu-comparison-native.mjs",
+      "bytes": 4531,
+      "sha256": "b2edc6e1827754eb664110a6d9050b15d3f548b1e653a466be810a9a92157a78"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-green.noindex/saved-menu-comparison-native.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-01-green.noindex/saved-menu-comparison-native.test.mjs",
+      "bytes": 1578,
+      "sha256": "d928044757371641211e655689cc4f46c3f4ce920ba76305772dab1454a7736f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-native-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/exec-result.json",
+      "bytes": 6210,
+      "sha256": "f566cafdd1f29cc8ca8422b02ab298b687413fedad4dc788a6acee1d3ab2678c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/freeze-exec-result.json",
+      "bytes": 711,
+      "sha256": "5259e6b7f970e46689a182a3d5388a4708323ada16fe07d9058333ba5872872c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/frozen.json",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/frozen.json",
+      "bytes": 4153,
+      "sha256": "d03183dde16abf6f763641d7ce5e1e90e312718d95f71915e2ff0e67aa1f12c6"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native-inputs.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native-inputs.test.mjs",
+      "bytes": 8870,
+      "sha256": "43ff7eaef765de3b51af91f17ae14210f1561a56899298ab0d12c4720531f527"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native-results.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native-results.test.mjs",
+      "bytes": 5671,
+      "sha256": "ccfa0f89d428657751b27bf759498c30d46a29b25902448a7f4ed88720cede5a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native.mjs",
+      "bytes": 4531,
+      "sha256": "b2edc6e1827754eb664110a6d9050b15d3f548b1e653a466be810a9a92157a78"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-comparison-native.test.mjs",
+      "bytes": 1578,
+      "sha256": "d928044757371641211e655689cc4f46c3f4ce920ba76305772dab1454a7736f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/exec-result.json",
+      "bytes": 3030,
+      "sha256": "5b54951602978423e6b838bf57c2a20903da4a83b8bc8ae5fe1fd4aea9969e94"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/freeze-exec-result.json",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 719,
+      "sha256": "daac1adff09259c3ecde2dc74b1b050141b2a07d098706a5f9ef0ee3a2e2be95"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/frozen.json",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/frozen.json",
+      "bytes": 4125,
+      "sha256": "b01446261ca926479807624ebc7873f4519b52bdea7f5b33f64eb050689aa2b4"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native-inputs.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native-inputs.test.mjs",
+      "bytes": 8870,
+      "sha256": "43ff7eaef765de3b51af91f17ae14210f1561a56899298ab0d12c4720531f527"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native-results.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native-results.test.mjs",
+      "bytes": 5671,
+      "sha256": "ccfa0f89d428657751b27bf759498c30d46a29b25902448a7f4ed88720cede5a"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native.mjs",
+      "bytes": 6132,
+      "sha256": "f0c255f9d098cb39b60cc8ff9753269e005994f16ea81fbbefeaaa06630febfb"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native.test.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-comparison-native.test.mjs",
+      "bytes": 1578,
+      "sha256": "d928044757371641211e655689cc4f46c3f4ce920ba76305772dab1454a7736f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "source": "saved-menu-comparison-native-cycle-02-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-observer-draft-01.test.mjs",
+      "source": "saved-menu-comparison-observer-draft-01.test.mjs",
+      "bytes": 7352,
+      "sha256": "9996e6183fc9d9a6af740f02a2363f627ed8fad9a50333b9281e7358c4295b7f"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-draft-01.test.mjs",
+      "source": "saved-menu-comparison-sampling-draft-01.test.mjs",
+      "bytes": 6619,
+      "sha256": "b8bc54d40aa54040f246f1beb2e210e4c981f5e459c59ba9a388a8bfffa2f10c"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-failures-draft-01.test.mjs",
+      "source": "saved-menu-comparison-sampling-failures-draft-01.test.mjs",
+      "bytes": 4370,
+      "sha256": "96317f2c11673c1ff3263b2af3a4dd10cc7701491534d70aceb873ee04f34125"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-boundaries-draft-01.test.mjs",
+      "source": "saved-menu-comparison-sampling-boundaries-draft-01.test.mjs",
+      "bytes": 7195,
+      "sha256": "6bf561bc6245749e2a94c00bac6463b81ddc04e1b3d9b84d1eed0b98b69b8331"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-native-inputs-draft-01.test.mjs",
+      "source": "saved-menu-comparison-native-inputs-draft-01.test.mjs",
+      "bytes": 8846,
+      "sha256": "3a270c4751328896147951cf23f05f1e3afb6f19f7c5900a59b46227f1c207f2"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-draft-01.test.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-draft-01.test.mjs",
+      "bytes": 18042,
+      "sha256": "83824ef52cc472e9055c1eb8a7f205c93f553e2230bb84cbaecf6d25f06dd96b"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-draft-02.test.mjs",
+      "source": "saved-menu-comparison-sampling-public-api-draft-02.test.mjs",
+      "bytes": 19897,
+      "sha256": "d5a9b42fb9e602f5a659ffeeb0fdc7baf4787074abe8a1454a335fda3601cce4"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-observer-review.md",
+      "source": "saved-menu-comparison-observer-review.md",
+      "bytes": 3625,
+      "sha256": "981fa827414b6708fbcad0cc8bda430a1baa19b2544aca724ec2a72c00be6562"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-design-review.md",
+      "source": "saved-menu-comparison-sampling-design-review.md",
+      "bytes": 4883,
+      "sha256": "0964a50d0c5eb21d8ce4787589fb7d111cbe2a5997c4bfe0a28b413d010281cf"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-review.md",
+      "source": "saved-menu-comparison-sampling-review.md",
+      "bytes": 4819,
+      "sha256": "af322bf25d135baf88b9e830f4191624b318da119a0692819a411722d5aa1361"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-pre-review.md",
+      "source": "saved-menu-comparison-sampling-public-api-pre-review.md",
+      "bytes": 4454,
+      "sha256": "38281b0ca1156ac8f4c0c13e2b9b61d87d1fdc3bc9656a0e0457d2566b2feb87"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-sampling-public-api-discovery-addendum.md",
+      "source": "saved-menu-comparison-sampling-public-api-discovery-addendum.md",
+      "bytes": 4501,
+      "sha256": "c6e10553ac765056b7b09142f81d12cbafe86e86e571e045ae2907b4893a8e17"
+    },
+    {
+      "path": "artifacts/parallel-hash.cc",
+      "source": "parallel-hash.cc",
+      "bytes": 12053,
+      "sha256": "63c98f6e78caaa290209dcd63dfc6fbdb695b602e10bd29aea271d56e5afa5ad"
+    },
+    {
+      "path": "inventory.json",
+      "source": "saved-menu-comparison-foundations-inventory-01.json",
+      "bytes": 102121,
+      "sha256": "d2123003bdb0fbdce4358a0072484cc576008e6ec3c5303b360676b443f09ffb"
+    },
+    {
+      "path": "report.md",
+      "source": "saved-menu-comparison-foundations-report.md",
+      "bytes": 11309,
+      "sha256": "510b4b6ddad7652abcade81ff40abea709cc50a225f175962b792cfd3b2f2494"
+    },
+    {
+      "path": "reviews/foundations-review.md",
+      "source": "saved-menu-comparison-foundations-review.md",
+      "bytes": 5281,
+      "sha256": "a3e3e678a130390fd6f5693fdaeef7fa11fa34b1b218aaa48af50a76de3f7b33"
+    },
+    {
+      "path": "tools/archive-foundations.mjs",
+      "source": "archive-saved-menu-comparison-foundations.mjs",
+      "bytes": 15006,
+      "sha256": "739cf408b04b95ff7fd5a72ce4b9fa182c5fe6eb03d93674ead60c890514d98e"
+    }
+  ],
+  "counts": {
+    "artifacts": 115,
+    "files": 117,
+    "artifactBytes": 691516
+  },
+  "finalChecksPassedSeparately": {
+    "observer": 8,
+    "sampling": 14,
+    "nativePort": 11,
+    "publicApi": 1
+  },
+  "historicalReceiptTotals": {
+    "tests": 71,
+    "pass": 53,
+    "fail": 18,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "receiptSummaries": {
+    "tests": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex/exec-result.json",
+        "chunk_id": "40b02a",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 8,
+          "suites": 0,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 38.750209
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-01-red.noindex/exec-result.json",
+        "chunk_id": "a5762c",
+        "exit_code": 1,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 37.08975
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-01-green.noindex/exec-result.json",
+        "chunk_id": "be07e5",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 33.076875
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-02-red.noindex/exec-result.json",
+        "chunk_id": "3ac85a",
+        "exit_code": 1,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 3,
+          "suites": 0,
+          "pass": 1,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 38.141
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-02-green.noindex/exec-result.json",
+        "chunk_id": "799800",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 3,
+          "suites": 0,
+          "pass": 3,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 34.938208
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-red.noindex/exec-result.json",
+        "chunk_id": "bc7af6",
+        "exit_code": 1,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 14,
+          "suites": 0,
+          "pass": 5,
+          "fail": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 45.751542
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-green.noindex/exec-result.json",
+        "chunk_id": "d2918c",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 14,
+          "suites": 0,
+          "pass": 14,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 44.503917
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-01.noindex/exec-result.json",
+        "chunk_id": "e550be",
+        "exit_code": 1,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 906.455959
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-02.noindex/exec-result.json",
+        "chunk_id": "2ad515",
+        "exit_code": 1,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 818.512916
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-03.noindex/exec-result.json",
+        "chunk_id": "c3c76c",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 1010.135667
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-01-red.noindex/exec-result.json",
+        "chunk_id": "89c73e",
+        "exit_code": 1,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 34.357708
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-01-green.noindex/exec-result.json",
+        "chunk_id": "cfabbf",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 1,
+          "suites": 0,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 35.830584
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-02-red.noindex/exec-result.json",
+        "chunk_id": "9ebbbc",
+        "exit_code": 1,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 11,
+          "suites": 0,
+          "pass": 8,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 42.572584
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-02-green.noindex/exec-result.json",
+        "chunk_id": "25f630",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "tap": {
+          "tests": 11,
+          "suites": 0,
+          "pass": 11,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 41.585791
+        }
+      }
+    ],
+    "freeze": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex/freeze-exec-result.json",
+        "chunk_id": "cf4971",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 2,
+          "frozenBytes": 2549,
+          "frozenSha256": "2085b7dc8e32ba745ce23b3010e97e4d49b41750ff66898aeb2af27741568bd7"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-01-red.noindex/freeze-exec-result.json",
+        "chunk_id": "aa181e",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 2,
+          "frozenBytes": 2528,
+          "frozenSha256": "d1f9d5036b0592ea8cc21c63e92f05072cf05a56ca712fba2379dad77181de40"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-01-green.noindex/freeze-exec-result.json",
+        "chunk_id": "039856",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 2,
+          "frozenBytes": 2563,
+          "frozenSha256": "b6355586d5d6d12bed1217b1b26227894dc60f7114ab3c90af9675e6811fd367"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-02-red.noindex/freeze-exec-result.json",
+        "chunk_id": "fb058a",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 3,
+          "frozenBytes": 3137,
+          "frozenSha256": "6ecc318f6c1c08cbcd6d2ad289b714b9ea59d1a7608d894f28c08a96adcc2c80"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-02-green.noindex/freeze-exec-result.json",
+        "chunk_id": "393c8f",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 3,
+          "frozenBytes": 3129,
+          "frozenSha256": "056d493c6004aac68f52f04326e44627a3b2ac6b5ab09d48e87108bb6aded45e"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-red.noindex/freeze-exec-result.json",
+        "chunk_id": "ab2558",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 6,
+          "frozenBytes": 4726,
+          "frozenSha256": "76f84e4fda72ce7a96d5b80869b37a3ca68401e5742a698430eb098ed229cda8"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-03-green.noindex/freeze-exec-result.json",
+        "chunk_id": "a53232",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 6,
+          "frozenBytes": 4728,
+          "frozenSha256": "a46b08dba46c7ba79062d3e3e86a41dcfa272e5ddd096d392bfa738a1cd32a3a"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-01.noindex/freeze-exec-result.json",
+        "chunk_id": "dc16c1",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 4,
+          "frozenBytes": 6580,
+          "frozenSha256": "d6ac5c50c02ba82391fa534679e2bedfbf0a20b681abfb0d85b20214c0163215"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-02.noindex/freeze-exec-result.json",
+        "chunk_id": "d57e32",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 4,
+          "frozenBytes": 6574,
+          "frozenSha256": "4b947d7a7a1ae5a22c81cf5032ff0c967f3c71001ee6a36cb08e12dc9098e7a6"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-03.noindex/freeze-exec-result.json",
+        "chunk_id": "fd8cea",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 4,
+          "frozenBytes": 6599,
+          "frozenSha256": "d977c1f4b6084f9e694629eb56e3ac63a2946dbab4a38ce759f635eeedbbc8a6"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-01-red.noindex/freeze-exec-result.json",
+        "chunk_id": "7e3f17",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 3,
+          "frozenBytes": 2957,
+          "frozenSha256": "68364f5dc3144e06451e1dc30100a47ea513cc0fa100b3b8d1082c99339458dd"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-01-green.noindex/freeze-exec-result.json",
+        "chunk_id": "989676",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 3,
+          "frozenBytes": 2961,
+          "frozenSha256": "e6c671520e8633f0e54fbea562d391a66428fa9a003339e151d7e35751c4ec9b"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-02-red.noindex/freeze-exec-result.json",
+        "chunk_id": "a8bf58",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 5,
+          "frozenBytes": 4153,
+          "frozenSha256": "d03183dde16abf6f763641d7ce5e1e90e312718d95f71915e2ff0e67aa1f12c6"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-02-green.noindex/freeze-exec-result.json",
+        "chunk_id": "69dd1d",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "metadata": {
+          "sourceCount": 5,
+          "frozenBytes": 4125,
+          "frozenSha256": "b01446261ca926479807624ebc7873f4519b52bdea7f5b33f64eb050689aa2b4"
+        }
+      }
+    ],
+    "external": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-observer-characterization-01.noindex/external-preflight-exec-result.json",
+        "chunk_id": "a47cb2",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "lineCount": 4,
+        "sha256LineCount": 4
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-01.noindex/external-preflight-exec-result.json",
+        "chunk_id": "b647f6",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "lineCount": 11,
+        "sha256LineCount": 11
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-02.noindex/external-preflight-exec-result.json",
+        "chunk_id": "ca36e6",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "lineCount": 11,
+        "sha256LineCount": 11
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-public-api-03.noindex/external-preflight-exec-result.json",
+        "chunk_id": "3e1b06",
+        "exit_code": 0,
+        "sessionIdPresent": false,
+        "lineCount": 11,
+        "sha256LineCount": 11
+      }
+    ]
+  },
+  "actualSmallPublicApi": {
+    "attempts": 6,
+    "successful": 3,
+    "intentionalFailures": 3,
+    "closedSimulatedControllers": 27,
+    "discoveryProbesPerAttempt": 10,
+    "finalIdsPerAttempt": 9,
+    "fixtureBytes": 115460,
+    "fixtureRemoved": true
+  },
+  "historicalFindings": {
+    "testHarnessConfirmed": 2,
+    "testHarnessFixed": 2,
+    "current": 0,
+    "product": 0
+  },
+  "flags": {
+    "requiresExternalExecutionOriginAuthentication": true,
+    "nativeAddonLoaded": false,
+    "nativePortIntegratedWithPublicApi": false,
+    "actualHostResourcesRead": false,
+    "actualBenchmarkClockRead": false,
+    "largeFixtureCreated": false,
+    "performanceMeasured": false,
+    "materialGainEvaluated": false,
+    "largeLaunchApproved": false,
+    "requirementAuditComplete": false,
+    "fullGoalComplete": false
+  }
+}

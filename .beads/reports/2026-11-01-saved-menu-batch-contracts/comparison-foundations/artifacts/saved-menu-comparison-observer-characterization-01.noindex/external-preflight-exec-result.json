@@ -1,0 +1,7 @@
+{
+  "chunk_id": "a47cb2",
+  "wall_time_seconds": 0.098929333,
+  "exit_code": 0,
+  "original_token_count": 151,
+  "output": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a  /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\n7d607fa60f572871829e54cec38e772864dde187e89cb122fa38078ff58bb65f  work/saved-menu-comparison-observer-characterization-01.noindex/saved-menu-comparison-observer.mjs\n39597f303a58044940eda7645502430a9db82e035c27fd5281167ddea4464cc4  work/saved-menu-comparison-observer-characterization-01.noindex/saved-menu-comparison-observer.test.mjs\n0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9  /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs\n"
+}

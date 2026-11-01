@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-native-adapter-tdd-green",
+  "scope": "Same exact tiny fake-port check after intrinsic input byte accounting and exact native-stat binding; no addon, actual hashing, clock or resource reads",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-01-green.noindex",
+    "dev": 16777234,
+    "ino": 521526948,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-native.mjs",
+      "bytes": 4531,
+      "sha256": "b2edc6e1827754eb664110a6d9050b15d3f548b1e653a466be810a9a92157a78",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521526736",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4531",
+        "mtimeNs": "1793494928758107824",
+        "ctimeNs": "1793494928758107824"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-native.test.mjs",
+      "bytes": 1578,
+      "sha256": "d928044757371641211e655689cc4f46c3f4ce920ba76305772dab1454a7736f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521526737",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1578",
+        "mtimeNs": "1793494852571648640",
+        "ctimeNs": "1793494852571648640"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash.cc",
+      "bytes": 12053,
+      "sha256": "63c98f6e78caaa290209dcd63dfc6fbdb695b602e10bd29aea271d56e5afa5ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521199876",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12053",
+        "mtimeNs": "1793468392984512828",
+        "ctimeNs": "1793468392984512828"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native-cycle-01-green.noindex/saved-menu-comparison-native.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}

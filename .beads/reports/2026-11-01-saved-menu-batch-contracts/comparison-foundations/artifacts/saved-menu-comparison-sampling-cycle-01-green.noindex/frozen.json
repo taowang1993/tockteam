@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-sampling-tdd-green",
+  "scope": "Pure fake sample/clock ports, no fixture or host observations; same exact primary check after equal sampling trace implementation",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-01-green.noindex",
+    "dev": 16777234,
+    "ino": 521525434,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-sampling.mjs",
+      "bytes": 3250,
+      "sha256": "0dcc50f6ce26c66154f86a6c11e30765cac92668acdb1ec3de19f2305774bed5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525095",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3250",
+        "mtimeNs": "1793494326382878696",
+        "ctimeNs": "1793494326382878696"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-sampling.test.mjs",
+      "bytes": 6904,
+      "sha256": "d3e0ffb42dd72f9a86eb7370cb4083a5d75d53228e4981cd4bede8c4dcfd04fc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525202",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6904",
+        "mtimeNs": "1793494287055682064",
+        "ctimeNs": "1793494287055682064"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-design-review.md",
+      "bytes": 4883,
+      "sha256": "0964a50d0c5eb21d8ce4787589fb7d111cbe2a5997c4bfe0a28b413d010281cf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521524764",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4883",
+        "mtimeNs": "1793494086228295885",
+        "ctimeNs": "1793494086228295885"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling-cycle-01-green.noindex/saved-menu-comparison-sampling.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}
