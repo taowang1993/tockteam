@@ -1,0 +1,7 @@
+{
+  "chunk_id": "414bb5",
+  "wall_time_seconds": 0.000004708,
+  "exit_code": 0,
+  "original_token_count": 202,
+  "output": "{\"event\":\"fixture-source-root-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex\",\"fullFixtureCreated\":false}\n{\"event\":\"fixture-source-root-created\",\"creator\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex\",\"dev\":16777234,\"ino\":521538826,\"uid\":501,\"mode\":16832},\"fullFixtureCreated\":false}\n{\"event\":\"fixture-builder-source-saved\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex\",\"moduleBytes\":14453,\"moduleSha256\":\"2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde\",\"metadataBytes\":10870,\"metadataSha256\":\"59ffd03a4feb5e8c5d2e47c65f143fb2d298dcad03281555c468ca3403b4ddac\",\"builderInvoked\":false,\"fullFixtureCreated\":false}\n"
+}

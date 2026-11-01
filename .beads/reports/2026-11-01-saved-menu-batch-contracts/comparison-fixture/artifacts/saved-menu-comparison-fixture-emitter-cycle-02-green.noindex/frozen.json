@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-fixture-emitter-and-owner-green-candidate",
+  "scope": "Sameownerregressionas9bb369 plusunchanged3source-emitterchecks. Standardnumericcreatorreceiptclonedimmutable;readonlyguardfragmentonly/emptycache0B;2Node--checkparse-only; nofullbuilderimport/call/recipe/native/resources/performance.",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex",
+    "dev": 16777234,
+    "ino": 521538534,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-fixture-variant.mjs",
+      "bytes": 10246,
+      "sha256": "607f7139ecd6ee02557a2a995f83b67e72000b06a3772dedc4116ece2ffb4e0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521536634",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10246",
+        "mtimeNs": "1793498950153787774",
+        "ctimeNs": "1793498950153787774"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-fixture-owner.test.mjs",
+      "bytes": 5961,
+      "sha256": "811619ade759f05b6b3bc9d522d7c79077c61827bd682aa7a28b24e34c1de346",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521538303",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5961",
+        "mtimeNs": "1793498892794034820",
+        "ctimeNs": "1793498892794034820"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-fixture-variant.test.mjs",
+      "bytes": 8808,
+      "sha256": "0bf9677bc93da41d07c88643d70e74283f8e06dae946f60812231cf2fd1914fe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521536747",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8808",
+        "mtimeNs": "1793498186187406909",
+        "ctimeNs": "1793498186187406909"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs",
+      "bytes": 31213,
+      "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "464561607",
+        "uid": "501",
+        "mode": "33188",
+        "size": "31213",
+        "mtimeNs": "1793323711723537542",
+        "ctimeNs": "1793323711723537542"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-owner.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-variant.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "scope": "Saved Comparison Fixture Emitter Evidence Inventory Only",
+  "requiresExternalOriginAuthentication": true,
+  "roots": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex",
+      "relative": "saved-menu-comparison-fixture-emitter-cycle-01-red.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521536922",
+        "uid": "501",
+        "mode": "16832",
+        "size": "256",
+        "mtimeNs": "1793498285319797826",
+        "ctimeNs": "1793498285319797826"
+      },
+      "entryCount": 6,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-comparison-fixture-variant.mjs",
+        "saved-menu-comparison-fixture-variant.test.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/exec-result.json",
+          "kind": "test-execution-receipt",
+          "bytes": 6015,
+          "sha256": "65c98ad243140f60159d437764d7d4a1929d11296212f89012eed60b932a5776",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537101",
+            "uid": "501",
+            "mode": "33152",
+            "size": "6015",
+            "mtimeNs": "1793498285319847035",
+            "ctimeNs": "1793498285319847035"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/external-preflight-exec-result.json",
+          "kind": "external-preflight-receipt",
+          "bytes": 1353,
+          "sha256": "1ed9055b7ff2b68565b8e76d7900a4579ee532537f4103d78ffc53d829461221",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537100",
+            "uid": "501",
+            "mode": "33152",
+            "size": "1353",
+            "mtimeNs": "1793498285319707408",
+            "ctimeNs": "1793498285319707408"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/freeze-exec-result.json",
+          "kind": "freeze-execution-receipt",
+          "bytes": 740,
+          "sha256": "de2dce050996ce056fdffb9aba37b300438c83a3a365311e4fecf7ed747c6334",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537099",
+            "uid": "501",
+            "mode": "33152",
+            "size": "740",
+            "mtimeNs": "1793498285319213901",
+            "ctimeNs": "1793498285319213901"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/frozen.json",
+          "kind": "frozen-manifest",
+          "bytes": 4056,
+          "sha256": "5658deaed71f719ad342e2e16354e7426d9719fe3817c78e9865c05af2244887",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521536925",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4056",
+            "mtimeNs": "1793498209095071678",
+            "ctimeNs": "1793498209095071678"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "kind": "support-source",
+          "bytes": 239,
+          "sha256": "7e06290cf82117e5e50a60e229d42741ea14744a8cfb5d81de55b693e3d720b2",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521536923",
+            "uid": "501",
+            "mode": "33152",
+            "size": "239",
+            "mtimeNs": "1793498209094232486",
+            "ctimeNs": "1793498209094232486"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/saved-menu-comparison-fixture-variant.test.mjs",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/saved-menu-comparison-fixture-variant.test.mjs",
+          "kind": "test-source",
+          "bytes": 8808,
+          "sha256": "0bf9677bc93da41d07c88643d70e74283f8e06dae946f60812231cf2fd1914fe",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521536924",
+            "uid": "501",
+            "mode": "33152",
+            "size": "8808",
+            "mtimeNs": "1793498209094675833",
+            "ctimeNs": "1793498209094675833"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex",
+      "relative": "saved-menu-comparison-fixture-emitter-cycle-01-green.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521537682",
+        "uid": "501",
+        "mode": "16832",
+        "size": "256",
+        "mtimeNs": "1793498631395337353",
+        "ctimeNs": "1793498631395337353"
+      },
+      "entryCount": 6,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-comparison-fixture-variant.mjs",
+        "saved-menu-comparison-fixture-variant.test.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/exec-result.json",
+          "kind": "test-execution-receipt",
+          "bytes": 2901,
+          "sha256": "f10e47145de354b26bf92cea334b3594b82a37882878581aca9068e756dec4e9",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537762",
+            "uid": "501",
+            "mode": "33152",
+            "size": "2901",
+            "mtimeNs": "1793498631395377437",
+            "ctimeNs": "1793498631395377437"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/external-preflight-exec-result.json",
+          "kind": "external-preflight-receipt",
+          "bytes": 1357,
+          "sha256": "95bca49b589c93e69889435b313250466f9e148f5cad0d9b68c4f43033b07c91",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537761",
+            "uid": "501",
+            "mode": "33152",
+            "size": "1357",
+            "mtimeNs": "1793498631395262602",
+            "ctimeNs": "1793498631395262602"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/freeze-exec-result.json",
+          "kind": "freeze-execution-receipt",
+          "bytes": 746,
+          "sha256": "f6624f54282fad8637a055996070022e59f1a6b5cc08872e8ef7eac9d995479c",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537760",
+            "uid": "501",
+            "mode": "33152",
+            "size": "746",
+            "mtimeNs": "1793498631394791762",
+            "ctimeNs": "1793498631394791762"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/frozen.json",
+          "kind": "frozen-manifest",
+          "bytes": 4062,
+          "sha256": "573c79178d65e8f090a7f46e6730ae77cff34895f0bc5ad0e9968430a64549aa",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537685",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4062",
+            "mtimeNs": "1793498597230066867",
+            "ctimeNs": "1793498597230066867"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "kind": "support-source",
+          "bytes": 9005,
+          "sha256": "c2b44224bc35a6727b41bc623311406428281543f39164fb6f4b00b4a1a8469e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537683",
+            "uid": "501",
+            "mode": "33152",
+            "size": "9005",
+            "mtimeNs": "1793498597229204605",
+            "ctimeNs": "1793498597229204605"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/saved-menu-comparison-fixture-variant.test.mjs",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/saved-menu-comparison-fixture-variant.test.mjs",
+          "kind": "test-source",
+          "bytes": 8808,
+          "sha256": "0bf9677bc93da41d07c88643d70e74283f8e06dae946f60812231cf2fd1914fe",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537684",
+            "uid": "501",
+            "mode": "33152",
+            "size": "8808",
+            "mtimeNs": "1793498597229653986",
+            "ctimeNs": "1793498597229653986"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex",
+      "relative": "saved-menu-comparison-fixture-owner-cycle-02-red.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521538361",
+        "uid": "501",
+        "mode": "16832",
+        "size": "256",
+        "mtimeNs": "1793498950126129395",
+        "ctimeNs": "1793498950126129395"
+      },
+      "entryCount": 6,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-comparison-fixture-owner.test.mjs",
+        "saved-menu-comparison-fixture-variant.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fixture-owner-cycle-02-red.noindex/exec-result.json",
+          "kind": "test-execution-receipt",
+          "bytes": 4534,
+          "sha256": "a0f144250ac0b2d50c4efdb6ff35c1285f01e8cc14a8aea0fa2c79a1431c2f11",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538449",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4534",
+            "mtimeNs": "1793498950126193020",
+            "ctimeNs": "1793498950126193020"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-owner-cycle-02-red.noindex/external-preflight-exec-result.json",
+          "kind": "external-preflight-receipt",
+          "bytes": 1345,
+          "sha256": "fbba75c3923e732aed5c532d29b57711f090e56c8b74d1e3bedd83cbda19ceae",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538448",
+            "uid": "501",
+            "mode": "33152",
+            "size": "1345",
+            "mtimeNs": "1793498950126046018",
+            "ctimeNs": "1793498950126046018"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-owner-cycle-02-red.noindex/freeze-exec-result.json",
+          "kind": "freeze-execution-receipt",
+          "bytes": 734,
+          "sha256": "d827e45ba2de6e24fd77fc931c017648626f8aea8cbcc159022411c6cd2cd0da",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538447",
+            "uid": "501",
+            "mode": "33152",
+            "size": "734",
+            "mtimeNs": "1793498950125578679",
+            "ctimeNs": "1793498950125578679"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fixture-owner-cycle-02-red.noindex/frozen.json",
+          "kind": "frozen-manifest",
+          "bytes": 4060,
+          "sha256": "16525e65ff70598da5da8c2c459245e81a39b8bf0effd04dc84db938b6e68ea8",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538364",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4060",
+            "mtimeNs": "1793498906375367044",
+            "ctimeNs": "1793498906375367044"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/saved-menu-comparison-fixture-owner.test.mjs",
+          "relative": "saved-menu-comparison-fixture-owner-cycle-02-red.noindex/saved-menu-comparison-fixture-owner.test.mjs",
+          "kind": "test-source",
+          "bytes": 5961,
+          "sha256": "811619ade759f05b6b3bc9d522d7c79077c61827bd682aa7a28b24e34c1de346",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538363",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5961",
+            "mtimeNs": "1793498906374964788",
+            "ctimeNs": "1793498906374964788"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "relative": "saved-menu-comparison-fixture-owner-cycle-02-red.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "kind": "support-source",
+          "bytes": 9005,
+          "sha256": "c2b44224bc35a6727b41bc623311406428281543f39164fb6f4b00b4a1a8469e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538362",
+            "uid": "501",
+            "mode": "33152",
+            "size": "9005",
+            "mtimeNs": "1793498906374467156",
+            "ctimeNs": "1793498906374467156"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex",
+      "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521538534",
+        "uid": "501",
+        "mode": "16832",
+        "size": "288",
+        "mtimeNs": "1793499114289870782",
+        "ctimeNs": "1793499114289870782"
+      },
+      "entryCount": 7,
+      "entryNames": [
+        "exec-result.json",
+        "external-preflight-exec-result.json",
+        "freeze-exec-result.json",
+        "frozen.json",
+        "saved-menu-comparison-fixture-owner.test.mjs",
+        "saved-menu-comparison-fixture-variant.mjs",
+        "saved-menu-comparison-fixture-variant.test.mjs"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/exec-result.json",
+          "kind": "test-execution-receipt",
+          "bytes": 4700,
+          "sha256": "a3b0852a2e57d386e36988f97a3983ade2d605d80f7c01cf8950310dfcdc396b",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538825",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4700",
+            "mtimeNs": "1793499114289929200",
+            "ctimeNs": "1793499114289929200"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/external-preflight-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/external-preflight-exec-result.json",
+          "kind": "external-preflight-receipt",
+          "bytes": 1537,
+          "sha256": "831bd3637b2da837e2dae5a86b7779e14160cb31fe52090ca2d73b8282e7d9a6",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538824",
+            "uid": "501",
+            "mode": "33152",
+            "size": "1537",
+            "mtimeNs": "1793499114289795032",
+            "ctimeNs": "1793499114289795032"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/freeze-exec-result.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/freeze-exec-result.json",
+          "kind": "freeze-execution-receipt",
+          "bytes": 746,
+          "sha256": "5435cad5781b7f653dba9320810156b48dfa53052c262746991e61e71a74beef",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538823",
+            "uid": "501",
+            "mode": "33152",
+            "size": "746",
+            "mtimeNs": "1793499114289348234",
+            "ctimeNs": "1793499114289348234"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/frozen.json",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/frozen.json",
+          "kind": "frozen-manifest",
+          "bytes": 4665,
+          "sha256": "749d36d430968a6c3576461a4035050fa895fd9f91918376724d7792ffa4e5ff",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538538",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4665",
+            "mtimeNs": "1793498991875897908",
+            "ctimeNs": "1793498991875897908"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-owner.test.mjs",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-owner.test.mjs",
+          "kind": "test-source",
+          "bytes": 5961,
+          "sha256": "811619ade759f05b6b3bc9d522d7c79077c61827bd682aa7a28b24e34c1de346",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538536",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5961",
+            "mtimeNs": "1793498991875322567",
+            "ctimeNs": "1793498991875322567"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-variant.mjs",
+          "kind": "support-source",
+          "bytes": 10246,
+          "sha256": "607f7139ecd6ee02557a2a995f83b67e72000b06a3772dedc4116ece2ffb4e0b",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538535",
+            "uid": "501",
+            "mode": "33152",
+            "size": "10246",
+            "mtimeNs": "1793498991874845935",
+            "ctimeNs": "1793498991874845935"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-variant.test.mjs",
+          "relative": "saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/saved-menu-comparison-fixture-variant.test.mjs",
+          "kind": "test-source",
+          "bytes": 8808,
+          "sha256": "0bf9677bc93da41d07c88643d70e74283f8e06dae946f60812231cf2fd1914fe",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538537",
+            "uid": "501",
+            "mode": "33152",
+            "size": "8808",
+            "mtimeNs": "1793498991875523153",
+            "ctimeNs": "1793498991875523153"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-01.noindex",
+      "relative": "saved-menu-full-fixture-source-01.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521537809",
+        "uid": "501",
+        "mode": "16832",
+        "size": "160",
+        "mtimeNs": "1793498806465646913",
+        "ctimeNs": "1793498806465646913"
+      },
+      "entryCount": 3,
+      "entryNames": [
+        "saved-menu-full-fixture.mjs",
+        "source-creation-exec-result.json",
+        "variant.json"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-01.noindex/saved-menu-full-fixture.mjs",
+          "relative": "saved-menu-full-fixture-source-01.noindex/saved-menu-full-fixture.mjs",
+          "kind": "support-source",
+          "bytes": 13212,
+          "sha256": "c8dfcc66ffb70fc7a72b8cd2bb3d90c21ffbe35ce82d27a08980e3ac3884cd3e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537810",
+            "uid": "501",
+            "mode": "33152",
+            "size": "13212",
+            "mtimeNs": "1793498656565401725",
+            "ctimeNs": "1793498656565401725"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-01.noindex/source-creation-exec-result.json",
+          "relative": "saved-menu-full-fixture-source-01.noindex/source-creation-exec-result.json",
+          "kind": "source-creation-receipt",
+          "bytes": 993,
+          "sha256": "a77b03b20ef020985b88588cf8e58868b9be6871501f5e0cb885fcd9402bb2e7",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538121",
+            "uid": "501",
+            "mode": "33152",
+            "size": "993",
+            "mtimeNs": "1793498806465723455",
+            "ctimeNs": "1793498806465723455"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-01.noindex/variant.json",
+          "relative": "saved-menu-full-fixture-source-01.noindex/variant.json",
+          "kind": "source-variant-metadata",
+          "bytes": 10870,
+          "sha256": "77f4c19f88cda80ec0543a81b557570cd4d963e38e16d19f90e2ff6c596938a3",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521537811",
+            "uid": "501",
+            "mode": "33152",
+            "size": "10870",
+            "mtimeNs": "1793498656569752242",
+            "ctimeNs": "1793498656569752242"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex",
+      "relative": "saved-menu-full-fixture-source-02.noindex",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521538826",
+        "uid": "501",
+        "mode": "16832",
+        "size": "160",
+        "mtimeNs": "1793499215711369328",
+        "ctimeNs": "1793499215711369328"
+      },
+      "entryCount": 3,
+      "entryNames": [
+        "saved-menu-full-fixture.mjs",
+        "source-creation-exec-result.json",
+        "variant.json"
+      ],
+      "entries": [
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex/saved-menu-full-fixture.mjs",
+          "relative": "saved-menu-full-fixture-source-02.noindex/saved-menu-full-fixture.mjs",
+          "kind": "support-source",
+          "bytes": 14453,
+          "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538827",
+            "uid": "501",
+            "mode": "33152",
+            "size": "14453",
+            "mtimeNs": "1793499114401882110",
+            "ctimeNs": "1793499114401882110"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex/source-creation-exec-result.json",
+          "relative": "saved-menu-full-fixture-source-02.noindex/source-creation-exec-result.json",
+          "kind": "source-creation-receipt",
+          "bytes": 993,
+          "sha256": "8c9c0113fa0dac7addf1662a577dcaad8ead8f303bbf66faa428e74d62caec1b",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521539035",
+            "uid": "501",
+            "mode": "33152",
+            "size": "993",
+            "mtimeNs": "1793499215711454872",
+            "ctimeNs": "1793499215711454872"
+          }
+        },
+        {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex/variant.json",
+          "relative": "saved-menu-full-fixture-source-02.noindex/variant.json",
+          "kind": "source-variant-metadata",
+          "bytes": 10870,
+          "sha256": "59ffd03a4feb5e8c5d2e47c65f143fb2d298dcad03281555c468ca3403b4ddac",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521538828",
+            "uid": "501",
+            "mode": "33152",
+            "size": "10870",
+            "mtimeNs": "1793499114407391686",
+            "ctimeNs": "1793499114407391686"
+          }
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-variant-draft-01.test.mjs",
+      "relative": "saved-menu-comparison-fixture-variant-draft-01.test.mjs",
+      "kind": "unexecuted-draft",
+      "bytes": 8504,
+      "sha256": "30365cb15631feff0c0442ccf308f4517bd509d11ce16136449fca96d54c7e58",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521536875",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8504",
+        "mtimeNs": "1793498186162150901",
+        "ctimeNs": "1793498186162150901"
+      }
+    }
+  ],
+  "executionReceipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/exec-result.json",
+      "chunk_id": "6af00c",
+      "exit_code": 1,
+      "sessionIdPresent": false,
+      "tap": {
+        "tests": 3,
+        "suites": 0,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 41.414709
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/exec-result.json",
+      "chunk_id": "e3627a",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "tap": {
+        "tests": 3,
+        "suites": 0,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 94.609917
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/exec-result.json",
+      "chunk_id": "9bb369",
+      "exit_code": 1,
+      "sessionIdPresent": false,
+      "tap": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 44.933584
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/exec-result.json",
+      "chunk_id": "2bc3bb",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "tap": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 98.520041
+      }
+    }
+  ],
+  "freezeReceipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/freeze-exec-result.json",
+      "chunk_id": "78d106",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "metadata": {
+        "sourceCount": 2,
+        "frozenBytes": 4056,
+        "frozenSha256": "5658deaed71f719ad342e2e16354e7426d9719fe3817c78e9865c05af2244887"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/freeze-exec-result.json",
+      "chunk_id": "11ab40",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "metadata": {
+        "sourceCount": 2,
+        "frozenBytes": 4062,
+        "frozenSha256": "573c79178d65e8f090a7f46e6730ae77cff34895f0bc5ad0e9968430a64549aa"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/freeze-exec-result.json",
+      "chunk_id": "e94d5f",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "metadata": {
+        "sourceCount": 2,
+        "frozenBytes": 4060,
+        "frozenSha256": "16525e65ff70598da5da8c2c459245e81a39b8bf0effd04dc84db938b6e68ea8"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/freeze-exec-result.json",
+      "chunk_id": "96a67c",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "metadata": {
+        "sourceCount": 3,
+        "frozenBytes": 4665,
+        "frozenSha256": "749d36d430968a6c3576461a4035050fa895fd9f91918376724d7792ffa4e5ff"
+      }
+    }
+  ],
+  "externalPreflights": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "chunk_id": "5611e4",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "lineCount": 8,
+      "sha256LineCount": 8
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "chunk_id": "8f5eb3",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "lineCount": 8,
+      "sha256LineCount": 8
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/external-preflight-exec-result.json",
+      "chunk_id": "fad162",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "lineCount": 8,
+      "sha256LineCount": 8
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "chunk_id": "8343b5",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "lineCount": 9,
+      "sha256LineCount": 9
+    }
+  ],
+  "creationReceipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-01.noindex/source-creation-exec-result.json",
+      "chunk_id": "169c46",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "eventCount": 3,
+      "events": [
+        "fixture-source-root-planned",
+        "fixture-source-root-created",
+        "fixture-builder-source-saved"
+      ],
+      "module": {
+        "bytes": 13212,
+        "sha256": "c8dfcc66ffb70fc7a72b8cd2bb3d90c21ffbe35ce82d27a08980e3ac3884cd3e"
+      },
+      "metadata": {
+        "bytes": 10870,
+        "sha256": "77f4c19f88cda80ec0543a81b557570cd4d963e38e16d19f90e2ff6c596938a3"
+      },
+      "builderInvoked": false,
+      "fullFixtureCreated": false,
+      "originalSourcePin": {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs",
+        "bytes": 31213,
+        "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9"
+      },
+      "helperPin": {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+        "bytes": 13545,
+        "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-fixture-source-02.noindex/source-creation-exec-result.json",
+      "chunk_id": "414bb5",
+      "exit_code": 0,
+      "sessionIdPresent": false,
+      "eventCount": 3,
+      "events": [
+        "fixture-source-root-planned",
+        "fixture-source-root-created",
+        "fixture-builder-source-saved"
+      ],
+      "module": {
+        "bytes": 14453,
+        "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde"
+      },
+      "metadata": {
+        "bytes": 10870,
+        "sha256": "59ffd03a4feb5e8c5d2e47c65f143fb2d298dcad03281555c468ca3403b4ddac"
+      },
+      "builderInvoked": false,
+      "fullFixtureCreated": false,
+      "originalSourcePin": {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs",
+        "bytes": 31213,
+        "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9"
+      },
+      "helperPin": {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+        "bytes": 13545,
+        "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+      }
+    }
+  ],
+  "totals": {
+    "rootCount": 6,
+    "rootFileCount": 31,
+    "extraFileCount": 1,
+    "fileCount": 32,
+    "bytes": 170287,
+    "testTotals": {
+      "tests": 11,
+      "pass": 7,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  }
+}

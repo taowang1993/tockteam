@@ -1,0 +1,7 @@
+{
+  "chunk_id": "fad162",
+  "wall_time_seconds": 0.086757458,
+  "exit_code": 0,
+  "original_token_count": 303,
+  "output": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a  /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\n16525e65ff70598da5da8c2c459245e81a39b8bf0effd04dc84db938b6e68ea8  work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/frozen.json\nc2b44224bc35a6727b41bc623311406428281543f39164fb6f4b00b4a1a8469e  work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/saved-menu-comparison-fixture-variant.mjs\n811619ade759f05b6b3bc9d522d7c79077c61827bd682aa7a28b24e34c1de346  work/saved-menu-comparison-fixture-owner-cycle-02-red.noindex/saved-menu-comparison-fixture-owner.test.mjs\n0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9  /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs\n0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0  /Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs\nad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b  /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs\nc46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d  /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs\n"
+}

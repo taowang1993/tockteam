@@ -1,0 +1,7 @@
+{
+  "chunk_id": "11ab40",
+  "wall_time_seconds": 0.000006542,
+  "exit_code": 0,
+  "original_token_count": 146,
+  "output": "{\"event\":\"slice-root-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex\"}\n{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex\",\"creator\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-emitter-cycle-01-green.noindex\",\"dev\":16777234,\"ino\":521537682,\"uid\":501,\"mode\":16832},\"sourceCount\":2,\"frozenBytes\":4062,\"frozenSha256\":\"573c79178d65e8f090a7f46e6730ae77cff34895f0bc5ad0e9968430a64549aa\"}\n"
+}
