@@ -1,0 +1,7 @@
+{
+  "chunk_id": "79b19d",
+  "wall_time_seconds": 1.087454292,
+  "exit_code": 0,
+  "original_token_count": 301,
+  "output": "✔ the comparison harness completes parity and nine measured cases on the public saved-menu API (1170.529ms)\nℹ {\"event\":\"comparison-harness-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-public-api-cycle-01-green.noindex/tockteam-user-raycast-roster-a6b53a36-0768-4ea8-9e53-193a0f6d8644.noindex\"}\nℹ {\"event\":\"comparison-harness-fixture-created\",\"creatorIdentity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-public-api-cycle-01-green.noindex/tockteam-user-raycast-roster-a6b53a36-0768-4ea8-9e53-193a0f6d8644.noindex\",\"dev\":16777234,\"ino\":521534160,\"uid\":501,\"mode\":16832}}\nℹ {\"event\":\"comparison-harness-public-api\",\"parityCases\":3,\"timedCases\":9,\"restores\":12,\"simulatedControllersClosed\":108,\"sampleEvents\":96,\"manualClockReads\":48,\"fakeNativeCalls\":8,\"nativeAddonLoaded\":false,\"actualHostClockUsed\":false,\"actualHostResourcesRead\":false,\"performanceMeasured\":false,\"fixtureBytes\":115356}\nℹ {\"event\":\"comparison-harness-fixture-cleanup\",\"removed\":true,\"bytes\":115356}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1210.344667\n"
+}

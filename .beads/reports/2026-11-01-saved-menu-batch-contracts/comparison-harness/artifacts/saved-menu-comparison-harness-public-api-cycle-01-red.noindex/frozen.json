@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-harness-public-api-first-red",
+  "scope": "Initial no-behavior harness against real tiny public APIs: nine inert installs; fake resource/clock/observer/native; parity then nine rotations, no actual addon/host-clock/performance/largefixture",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-public-api-cycle-01-red.noindex",
+    "dev": 16777234,
+    "ino": 521533441,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-harness.mjs",
+      "bytes": 377,
+      "sha256": "8cba6bf7f0ee8458ddb206f2b91d5f95f245c676f819713fcb41112e2c99b7f1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521532238",
+        "uid": "501",
+        "mode": "33188",
+        "size": "377",
+        "mtimeNs": "1793496917796464721",
+        "ctimeNs": "1793496917796464721"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-harness-public-api.test.mjs",
+      "bytes": 18025,
+      "sha256": "2bfad304af76d937bd7e872b1e31ff8f78802f97930720a5c8150e3760cba7e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521532920",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18025",
+        "mtimeNs": "1793497143797753611",
+        "ctimeNs": "1793497143797753611"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521515578",
+        "uid": "501",
+        "mode": "33188",
+        "size": "893",
+        "mtimeNs": "1793492107523017586",
+        "ctimeNs": "1793492107523017586"
+      }
+    },
+    {
+      "name": "saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521234398",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15138",
+        "mtimeNs": "1793475832158389829",
+        "ctimeNs": "1793475832158389829"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-sampling.mjs",
+      "bytes": 6681,
+      "sha256": "6e4a9ed1280faaf8d175209d3fd0aeb9144aced3e11fdd116bdfb8bdc49a0392",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525095",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6681",
+        "mtimeNs": "1793494668726652627",
+        "ctimeNs": "1793494668726652627"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-native.mjs",
+      "bytes": 6132,
+      "sha256": "f0c255f9d098cb39b60cc8ff9753269e005994f16ea81fbbefeaaa06630febfb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521526736",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6132",
+        "mtimeNs": "1793495624522393630",
+        "ctimeNs": "1793495624522393630"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "62476",
+        "mtimeNs": "1793364340943653851",
+        "ctimeNs": "1793364340943653851"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "384487730",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22445",
+        "mtimeNs": "1793364340943974213",
+        "ctimeNs": "1793364340943974213"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511786",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7430",
+        "mtimeNs": "1793325353795358195",
+        "ctimeNs": "1793325353795358195"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menu.ts",
+      "bytes": 16259,
+      "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388963779",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16259",
+        "mtimeNs": "1792426497970878496",
+        "ctimeNs": "1792426497970878496"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/fixtures/user-raycast-file-icon.ts",
+      "bytes": 260,
+      "sha256": "ba9a85c1cfd9d65ef8713106f4fd3f63db00e840856b885ca17943256c384a46",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477383034",
+        "uid": "501",
+        "mode": "33188",
+        "size": "260",
+        "mtimeNs": "1792419273768872970",
+        "ctimeNs": "1792419273768872970"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-public-api-cycle-01-red.noindex/saved-menu-comparison-harness-public-api.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}
