@@ -1,0 +1,7 @@
+{
+  "chunk_id": "26f75a",
+  "wall_time_seconds": 0.000006416,
+  "exit_code": 0,
+  "original_token_count": 263,
+  "output": "✔ mutation witness tracks synchronous fixture renames and removals (13.625917ms)\nℹ {\"event\":\"mutation-witness-rotation-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-rotations-cycle-01-green.noindex/tockteam-user-raycast-roster-c6fb5222-d47c-493e-a81c-a734dbf7ebb2.noindex\"}\nℹ {\"event\":\"mutation-witness-rotation-fixture-created\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-mutation-witness-rotations-cycle-01-green.noindex/tockteam-user-raycast-roster-c6fb5222-d47c-493e-a81c-a734dbf7ebb2.noindex\",\"dev\":16777234,\"ino\":521557261,\"uid\":501,\"mode\":16832},\"bytes\":0}\nℹ {\"event\":\"mutation-witness-rotation-contract\",\"nativeCalls\":11,\"createdFiles\":3,\"createdDirectories\":2,\"removedFiles\":3,\"removedDirectories\":2,\"fixtureBytes\":0}\nℹ {\"event\":\"mutation-witness-rotation-fixture-cleanup\",\"removed\":true,\"bytes\":0}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 50.601042\n"
+}

@@ -1,0 +1,35 @@
+# Saved Menu Fixture Mutation Witness Rotation Review
+
+## Verdict
+
+**Current findings: 0. Product findings: 0.** The pinned synchronous rotation/removal implementation is consistent with its bounded witness contract. This review covers the saved implementation draft at SHA-256 `1c327cea74bcc6ff68df6cf8b344503e9355dd2be8cc43e45a3f5eda510f778d`, reproduced byte-for-byte in the final frozen regression root. All three review references were applied: Code Simplification, Security and Hardening, and Performance Optimization.
+
+This scope adds known-path `chmodSync`, known-subtree `renameSync`, and known-tree `rmSync`. It does not approve recursive mkdir or EEXIST reuse, asynchronous filesystem mutations, FileHandle tracking, public fixture setup, the full builder, actor custody, native-addon use, full-size fixtures, or performance claims.
+
+## Implementation Review
+
+The rotation additions are localized in `selectedNodes`, `noOpenSubtree`, `verifiedSubtree`, and `forget` ([implementation draft](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-rotations-implementation-draft-01.mjs:342)), then applied by `chmod`, `rename`, and `rm` ([same file](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-rotations-implementation-draft-01.mjs:372)). `selectedNodes` traverses only the selected node’s recorded child sets, with depth and entry limits; it does not scan the full node map for each subtree operation. Before rename/removal, the witness verifies the complete known subtree, file bytes and hashes, parent-child listings, and that no tracked descriptor remains open beneath the affected path.
+
+For rename, the code accepts an absent destination, or replacement of an already witnessed file by another witnessed file. It rejects overlapping paths and directory replacement. After the native call, it verifies the source is absent, confirms moved entries retain their expected identity and contents (allowing the moved root’s ctime to change), transfers only the verified nodes in the map, updates parent child sets and byte/file counters, and appends an event. For recursive removal, all rows are checked before calling native `rmSync`; afterward every selected path must be absent before those rows are forgotten. A forced missing-path removal remains a no-op. Path chmod is limited to 0700 directories and 0600/0700 files and checks identity and file contents before and after the native call.
+
+The operations are synchronous and bounded by the witness’s existing entry, depth, per-file, aggregate-byte, event, and descriptor caps. The verification re-reads and hashes files in a moved or removed subtree, so its cost grows with subtree bytes. The saved fixtures are tiny; no full-fixture performance measurement exists. The code fails closed and latches uncertainty if native mutation or postcondition checks fail. This is a private same-process witness, not protection against a hostile same-UID process racing path operations.
+
+## Saved Verification
+
+The final frozen regression root is `work/saved-menu-comparison-mutation-witness-rotations-regression-01.noindex`. Its manifest records the implementation SHA above, the six selected test files, supporting hook and promise modules, the saved-state helper, preparer, FileHandle reference, and staged Node. The external preflight result (`external-preflight-exec-result.json`, chunk `b4688b`, exit 0) reports all 15 pinned inputs verified.
+
+The saved final execution (`exec-result.json`, chunk `e1f3d7`, exit 0) reports 9/9 tests with no failures, skips, cancellations, or todos. It includes the rotation case alongside prior source, descriptor, foreign-descriptor, and removal-boundary cases. The rotation case checks root chmod, a nested-directory move to an absent sibling, replacement of a known file, recursive removal of a known subtree, forced removal of a missing path, identity continuity, counters, event snapshots, restored bindings, and receipt-based cleanup. The removal-boundary case verifies an unwitnessed child prevents native recursive removal and preserves the known data. The saved output reports successful cleanup for its temporary roots. I did not rerun tests or filesystem operations.
+
+A separate earlier RED/GREEN pair is intentionally limited: the pinned earlier helper refused the newly intended root chmod; the updated helper then passed that selector. That is feature evidence, not a current finding. The final rotation run does not test recursive mkdir/EEXIST reuse or cross-parent directory movement.
+
+## Historical Private Test-Draft Findings — Fixed Before Execution
+
+1. **[P2] Rotation test called a nonexistent binding-restoration assertion — fixed before execution.** The preserved draft `saved-menu-fixture-mutation-witness-rotations-draft-01.test.mjs` (SHA-256 `87c0ace4e677d2fac2c9a96a77ef25027e658ec364ea2707819357f1d2e4918c`) called `verifyBindingsRestored()` although the helper is named `assertBindingsRestored()`. The released test corrects that call and adds assertions for native return values and event snapshots ([rotation test](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-rotations.test.mjs:263)). This would have caused a false test failure after the successful rotation sequence; it was not a product defect or an executed RED.
+
+2. **[P2] Removal-boundary test did not advance its cleanup receipt before the expected refusal — fixed before execution.** The preserved draft (SHA-256 `5fc782f63f66184ecdf0fb2e4b1fb9694cff220fcbe4a5b437c28e1ed69f6dbe`) retained the initial empty-root receipt after creating known source entries. If an assertion failed before the later pre-fault receipt assignment, the `finally` cleanup could only preserve the changed tree as a receipt mismatch. The released test assigns `cleanupReceipt = knownReceipt` immediately after capture ([removal-boundary test](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-removal-boundary.test.mjs:132)).
+
+3. **[P2] Removal-boundary cleanup read a leaf even when its receipt described an empty root — fixed before execution.** The same preserved draft unconditionally read `leaf` during cleanup. On an early failure with the initial empty-root receipt, that read would throw ENOENT and obscure the original outcome. The released cleanup reads the leaf only when the receipt has files ([same test](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-removal-boundary.test.mjs:201)). These were private harness defects, not runtime REDs or product findings.
+
+## Remaining Limits
+
+The next small contract remains recursive synchronous directory creation and EEXIST reuse. Rename across distinct parents is also not exercised by this fixture. Promise filesystem operations remain refused. This evidence does not establish FileHandle or arbitrary filesystem-call coverage, public setup correctness, general same-UID race confinement, actor cleanup, native-addon safety, full-size behavior, or performance. The broader goal remains open.
