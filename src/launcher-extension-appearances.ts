@@ -12,9 +12,9 @@ const tintRows = [
 export type LauncherExtensionTintId = typeof tintRows[number][0]
 export type LauncherExtensionAppearance = Readonly<{ symbol: string; tint: LauncherExtensionTintId }>
 export type LauncherExtensionAppearanceSetting = LauncherExtensionAppearance & Readonly<{ installationId: string }>
-export const LAUNCHER_EXTENSION_TINTS = Object.freeze(tintRows.map(([id, label, color]) => Object.freeze({ id, label, color })))
+export const LAUNCHER_EXTENSION_TINTS = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ tintRows.map(([id, label, color]) => Object.freeze({ id, label, color })))
 
-const tintIds: ReadonlySet<string> = new Set(tintRows.map(([id]) => id))
+const tintIds: ReadonlySet<string> = /* @__PURE__ */ new Set(/* @__PURE__ */ tintRows.map(([id]) => id))
 const SYMBOL_PATTERN = /^[a-z0-9][a-z0-9.]{0,127}$/u
 const INSTALLATION_PATTERN = /^(?:legacy|[a-f0-9]{64})$/u
 

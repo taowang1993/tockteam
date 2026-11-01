@@ -7,26 +7,26 @@ export type LauncherCommandShortcut = Readonly<{
 export const LAUNCHER_COMMAND_SHORTCUT_SETTING = 'searchEngine.commandShortcuts'
 export const LAUNCHER_MAX_COMMAND_SHORTCUTS = 512
 
-const MODIFIERS = new Map<string, 'Command' | 'Control' | 'Alt' | 'Shift'>([
+const MODIFIERS = /* @__PURE__ */ new Map<string, 'Command' | 'Control' | 'Alt' | 'Shift'>([
   ['cmd', 'Command'], ['command', 'Command'], ['meta', 'Command'], ['super', 'Command'],
   ['cmdorctrl', 'Command'], ['commandorcontrol', 'Command'],
   ['ctrl', 'Control'], ['control', 'Control'],
   ['opt', 'Alt'], ['option', 'Alt'], ['alt', 'Alt'], ['shift', 'Shift'],
 ])
 const MODIFIER_ORDER = ['Command', 'Control', 'Alt', 'Shift'] as const
-const SHIFTED_KEYS: Readonly<Record<string, string>> = Object.freeze({
+const SHIFTED_KEYS: Readonly<Record<string, string>> = /* @__PURE__ */ Object.freeze({
   '!': '1', '@': '2', '#': '3', '$': '4', '%': '5', '^': '6', '&': '7', '*': '8', '(': '9', ')': '0',
   '_': '-', '+': '=', '{': '[', '}': ']', '|': '\\', ':': ';', '"': "'", '<': ',', '>': '.', '?': '/', '~': '`',
 })
-const BASE_KEYS = new Set("-=[]\\;',./`=")
-const SPECIAL_KEYS = new Map<string, string>([
+const BASE_KEYS = /* @__PURE__ */ new Set("-=[]\\;',./`=")
+const SPECIAL_KEYS = /* @__PURE__ */ (() => new Map<string, string>([
   ['space', 'Space'], ['tab', 'Tab'], ['backspace', 'Backspace'], ['delete', 'Delete'], ['insert', 'Insert'],
   ['return', 'Return'], ['enter', 'Return'], ['up', 'Up'], ['arrowup', 'Up'], ['down', 'Down'], ['arrowdown', 'Down'],
   ['left', 'Left'], ['arrowleft', 'Left'], ['right', 'Right'], ['arrowright', 'Right'], ['home', 'Home'], ['end', 'End'],
   ['pageup', 'PageUp'], ['pagedown', 'PageDown'], ['escape', 'Escape'], ['esc', 'Escape'],
   ['numdec', 'NumDec'], ['numadd', 'NumAdd'], ['numsub', 'NumSub'], ['nummult', 'NumMult'], ['numdiv', 'NumDiv'],
   ...Array.from({ length: 10 }, (_, index) => [`num${index}`, `Num${index}`] as const),
-])
+]))()
 
 /** Normalize an Electron accelerator without granting keyboard hooks or platform authority. */
 export function normalizeLauncherCommandAccelerator(value: unknown): string | undefined {
