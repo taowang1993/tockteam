@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "1048a5986158dfb4e39ba1b395be79356698e3cb",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "scope": "Finite worker progress protocol and tiny real checkpoint writer; full comparison worker remains open",
+  "artifacts": [
+    {
+      "path": "report.md",
+      "bytes": 5923,
+      "sha256": "6a2357949aec1866ab2c8cd658c2ce6727f99ee9b99d251ee54162bdbd201130"
+    },
+    {
+      "path": "client-review.md",
+      "bytes": 4073,
+      "sha256": "773849e3198bb055c51b0c35ea83267687fd1a05edc1b24726d2b507d0a3f10b"
+    },
+    {
+      "path": "writer-review.md",
+      "bytes": 4432,
+      "sha256": "7218ea6888a31a020a4ec4ec4608c0f1c2058995261dcb7b4e40bd31f36713bb"
+    },
+    {
+      "path": "server-review.md",
+      "bytes": 3944,
+      "sha256": "36fe746e385a3d09de1d14da90e54d81b3821c5095127549a9d8e8cb9ce14d32"
+    },
+    {
+      "path": "packing-review.md",
+      "bytes": 5212,
+      "sha256": "e8b761ebfa1966d48af0581d4360048b2ef7b7a8b1729fc311dc831fff57b029"
+    },
+    {
+      "path": "publication-review.md",
+      "bytes": 5038,
+      "sha256": "7510210ce82e12642624a7981deebb0990939ddecd61d4ffe5f1b3d259ee0724"
+    },
+    {
+      "path": "origin-verification.json",
+      "bytes": 9548,
+      "sha256": "30807af8f28c441f3ba63c395eb154dfc5cc2a48187f5c76e42197409a3b7181"
+    },
+    {
+      "path": "proof-index.json",
+      "bytes": 29006,
+      "sha256": "9bd08df65292c990c5d72fc1e87f315779e982e51631ab7139bacc3a9fdc5144"
+    },
+    {
+      "path": "proof.json.gz",
+      "bytes": 452799,
+      "sha256": "e288403f7fcf726189331804cd697e5456a18ccb45f0b605475896a39d1fcfd7"
+    },
+    {
+      "path": "verify-evidence.mjs",
+      "bytes": 33488,
+      "sha256": "a12ebbdcd20491e8d29c091a0eddb7723618889c4493ffd0612473b04ca79fb9"
+    },
+    {
+      "path": "tools/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "tools/archive-evidence.mjs",
+      "bytes": 15216,
+      "sha256": "a93eb38eaddc4e2eb49f2842ae2f9ff35bfef6b4e1a175b8b62317235053f15b"
+    }
+  ],
+  "packedFiles": 147,
+  "rawPackedBytes": 1798309,
+  "rawPackedSha256": "3b9cf76fbffbe05f5ef18889b9d61f88da0e1a068009c99be86d6ebaf6c33560",
+  "actualPackerReturn": {
+    "chunk_id": "44db94",
+    "wall_time_seconds": 0.00000675,
+    "exit_code": 0,
+    "original_token_count": 117,
+    "output": "{\"outputGzip\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-client-proof-01.json.gz\",\"outputReceipt\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-client-proof-index-01.json\",\"fileCount\":147,\"rawBytes\":1798309,\"gzipBytes\":452799,\"gzipSha256\":\"e288403f7fcf726189331804cd697e5456a18ccb45f0b605475896a39d1fcfd7\",\"scope\":\"Saved evidence only; no product code, native addon, or application execution\"}\n"
+  },
+  "actualPostPackOriginReturn": {
+    "chunk_id": "865846",
+    "wall_time_seconds": 0.040348917,
+    "exit_code": 0,
+    "original_token_count": 315,
+    "output": "{\"inventoriedFiles\":115,\"sourceBytes\":813634,\"inventorySha256\":\"c3ab2ed19a4f93a0f56da11fa3c724131ccadd769b3fe2cde47ddea6881515cc\",\"sourcePinsSha256\":\"886d914dc5fac62996ab6fd949c89c31d5355a22728bd05ba9f748a839daaa2d\",\"originalApiReturnsJoined\":29,\"fixtureRootsAbsent\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-writer-01.noindex/tockteam-user-raycast-roster-109b9922-959f-4a30-a66d-67008a0eb624.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-writer-01.noindex/tockteam-user-raycast-roster-e1979d14-d725-4254-8465-ffa6ed16f9e3.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-regression-01.noindex/tockteam-user-raycast-roster-4c51a2ea-f8d8-41b5-aa3f-8d294b1b56be.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-regression-01.noindex/tockteam-user-raycast-roster-51794a56-9be1-4482-9210-ef7a728e7027.noindex\"],\"cleanupBytes\":2522,\"historicalTests\":138,\"historicalPass\":106,\"historicalFail\":32,\"unhandledRejectionWarnings\":1,\"finalTests\":37,\"finalPass\":37,\"actualWriterExercised\":true,\"actualTransportExercised\":false,\"workerProcessCreated\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+  },
+  "finalFocusedRun": {
+    "chunk": "2e607f",
+    "exitCode": 0,
+    "tests": 37,
+    "pass": 37,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "originalApiReturnsJoined": 29,
+  "inventoriedFiles": 115,
+  "inventoriedBytes": 813634,
+  "historicalFixtureRootsAbsent": 4,
+  "cleanupBytes": 2522,
+  "historicalTests": 138,
+  "historicalPass": 106,
+  "historicalFail": 32,
+  "historicalUnhandledRejectionWarnings": 1,
+  "historicalClientFindings": 1,
+  "currentClientFindings": 0,
+  "currentWriterFindings": 0,
+  "productFindings": 0,
+  "progressServerVerified": true,
+  "progressClientVerified": true,
+  "actualWriterExercised": true,
+  "actualTransportExercised": false,
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "comparisonWorkerCreated": false,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "nativeHashAddonLoaded": false,
+  "actualHostResourcesRead": false,
+  "benchmarkClockRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "launchAuthorized": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}
