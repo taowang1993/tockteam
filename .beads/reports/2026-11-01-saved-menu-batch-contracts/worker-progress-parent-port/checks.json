@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "6f6da5e43097700b265d598ea8bd14a61a01ecb5",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "scope": "Finite parent progress port, tiny real writer and first-party Node IPC; full comparison worker remains open",
+  "artifacts": [
+    {
+      "path": "report.md",
+      "bytes": 5810,
+      "sha256": "1a86b61bf47faf53d3bac5c9e9c264f3ee6f92876de918ab6c7d89c58973d0cc"
+    },
+    {
+      "path": "final-review.md",
+      "bytes": 6870,
+      "sha256": "2eefb3df9cba4c32e5dfb1649df346b72763d57a7db31e08807b94a12cee6ccb"
+    },
+    {
+      "path": "packing-review.md",
+      "bytes": 7077,
+      "sha256": "23070f5b68846e97c172213d3cd926f98da96ac38cceab1895a9938e16a1a487"
+    },
+    {
+      "path": "publication-review.md",
+      "bytes": 6005,
+      "sha256": "601d4baa458730a957debbfa35cc893df43c7f683fd0b005b435458ee64f9d8d"
+    },
+    {
+      "path": "inventory-verification.json",
+      "bytes": 6394,
+      "sha256": "92b2380d6070954f696757e7fa8c0d129bff95cc46e458be31d33edb56ec4421"
+    },
+    {
+      "path": "postpack-verification.json",
+      "bytes": 6834,
+      "sha256": "89428c75d6c03747c26e67bd454b3128a14ca26a650d3930dabade88eaae081a"
+    },
+    {
+      "path": "pack-exec-result.json",
+      "bytes": 625,
+      "sha256": "00eaa7cc6f0861072af641b1e7641a548c2afb09973360985c0ebc2944c0c55a"
+    },
+    {
+      "path": "proof-index.json",
+      "bytes": 45060,
+      "sha256": "9c0e45d715958ca68c6889723fd45ff16a8451a0ef9682860e6de7f83c466969"
+    },
+    {
+      "path": "proof.json.gz",
+      "bytes": 848643,
+      "sha256": "c71bbd6e677e3e2590379b609d4e0e0ff0f756d3cfe6f324a8a7916d210e52ef"
+    },
+    {
+      "path": "verify-evidence.mjs",
+      "bytes": 27331,
+      "sha256": "9a52f53db67c171d0dd1046d9a059b149f42d93329ad9d578e324145ec85dd18"
+    },
+    {
+      "path": "tools/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "tools/archive-evidence.mjs",
+      "bytes": 16734,
+      "sha256": "acbc16b9405da3feeec26562a4983b3abf9b08f5414bc2e69005319743236820"
+    }
+  ],
+  "packedFiles": 234,
+  "rawPackedBytes": 3720635,
+  "rawPackedSha256": "18ea8a3818473e6a6149c4c594dc0d86e811e43cd205016178b8981629448015",
+  "actualPackerReturn": {
+    "chunk_id": "a75bca",
+    "wall_time_seconds": 0.00162925,
+    "exit_code": 0,
+    "original_token_count": 119,
+    "output": "{\"outputGzip\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-parent-port-proof-01.json.gz\",\"outputReceipt\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-parent-port-proof-index-01.json\",\"fileCount\":234,\"rawBytes\":3720635,\"gzipBytes\":848643,\"gzipSha256\":\"c71bbd6e677e3e2590379b609d4e0e0ff0f756d3cfe6f324a8a7916d210e52ef\",\"scope\":\"Saved evidence only; no product code, native addon, or application execution\"}\n"
+  },
+  "actualPostPackOriginReturn": {
+    "chunk_id": "14c19b",
+    "wall_time_seconds": 0.124853084,
+    "exit_code": 0,
+    "original_token_count": 1577,
+    "output": "{\"sourceFiles\":191,\"sourceBytes\":1797046,\"recordsSha256\":\"19db601bf53814e8392d0f21678cd57a47e3c07ba26a988cedd581da747bb82d\",\"summary\":{\"totals\":{\"tests\":134,\"pass\":89,\"fail\":45,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"rootResults\":[{\"name\":\"saved-menu-worker-progress-parent-port-cycle-01-red.noindex\",\"family\":\"parent\",\"files\":11,\"summary\":{\"tests\":1,\"pass\":0,\"fail\":1,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":1},{\"name\":\"saved-menu-worker-progress-parent-port-cycle-01-green.noindex\",\"family\":\"parent\",\"files\":11,\"summary\":{\"tests\":1,\"pass\":1,\"fail\":0,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":0},{\"name\":\"saved-menu-worker-progress-parent-port-cycle-02-red.noindex\",\"family\":\"parent\",\"files\":11,\"summary\":{\"tests\":21,\"pass\":1,\"fail\":20,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":1},{\"name\":\"saved-menu-worker-progress-parent-port-cycle-02-red-02.noindex\",\"family\":\"parent\",\"files\":11,\"summary\":{\"tests\":22,\"pass\":1,\"fail\":21,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":1},{\"name\":\"saved-menu-worker-progress-parent-port-cycle-02-green.noindex\",\"family\":\"parent\",\"files\":11,\"summary\":{\"tests\":22,\"pass\":22,\"fail\":0,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":0},{\"name\":\"saved-menu-worker-progress-ipc-01-red.noindex\",\"family\":\"ipc\",\"files\":27,\"summary\":{\"tests\":2,\"pass\":0,\"fail\":2,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":1},{\"name\":\"saved-menu-worker-progress-ipc-01-green.noindex\",\"family\":\"ipc-failed\",\"files\":27,\"summary\":{\"tests\":2,\"pass\":1,\"fail\":1,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":1},{\"name\":\"saved-menu-worker-progress-ipc-02-green.noindex\",\"family\":\"ipc\",\"files\":27,\"summary\":{\"tests\":2,\"pass\":2,\"fail\":0,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":0},{\"name\":\"saved-menu-ipc-close-diagnostic-01.noindex\",\"family\":\"diagnostic\",\"files\":8,\"summary\":null,\"expectedExitCode\":0},{\"name\":\"saved-menu-worker-progress-ipc-regression-01-green.noindex\",\"family\":\"all\",\"files\":27,\"summary\":{\"tests\":61,\"pass\":61,\"fail\":0,\"cancelled\":0,\"skipped\":0,\"todo\":0},\"expectedExitCode\":0}],\"originalApiReturnsMatched\":35,\"immutableProofFiles\":171,\"confirmedHistoricalActorsClosed\":7,\"unconfirmedHistoricalActorCloses\":1,\"removedFixtureBytes\":5377,\"knownRemovedPaths\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-red.noindex/progress-ipc-tmp-8b179942-3d67-4b23-9e12-fbf8007e38a4.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-red.noindex/progress-ipc-tmp-ed84034e-82a1-412d-90d5-177a40674a81.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-red.noindex/tockteam-user-raycast-roster-c2968327-2dcb-47c9-afce-5b2842b53492.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-red.noindex/tockteam-user-raycast-roster-fd8a2d7b-c916-48ab-bdc9-96700d420097.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-green.noindex/progress-ipc-tmp-71f888c6-f580-42a9-b183-b63884c22d6b.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-green.noindex/tockteam-user-raycast-roster-b0710c85-2463-44c4-957a-b4c5567be043.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-02-green.noindex/progress-ipc-tmp-914ae1cc-a38e-4bd2-868a-e5eecc9d5315.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-02-green.noindex/progress-ipc-tmp-8cace433-57d0-437c-8ecc-852f88edfac5.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-02-green.noindex/tockteam-user-raycast-roster-92ad97bd-5f5f-46ad-bacc-a58c9e8a7241.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-02-green.noindex/tockteam-user-raycast-roster-0eadfd84-eba1-4b56-ae68-c612e8cfedec.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-regression-01-green.noindex/progress-ipc-tmp-8c0213ca-25e1-4cfa-b0cb-c12fdcbd53a2.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-regression-01-green.noindex/progress-ipc-tmp-d5df07ea-5e8e-4f9f-a464-aea34cc8ff1a.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-regression-01-green.noindex/tockteam-user-raycast-roster-975b1ee9-af4f-4b41-92c3-6849d22bf1dd.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-regression-01-green.noindex/tockteam-user-raycast-roster-40251aa2-976f-4b4b-99d3-f8e9188c719b.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-regression-01-green.noindex/tockteam-user-raycast-roster-ad1db62e-260c-4e45-be4e-214802708892.noindex\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-regression-01-green.noindex/tockteam-user-raycast-roster-3b4a3445-660b-4107-ab01-e9ffc29e29d9.noindex\"],\"preservedDirectories\":[{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-green.noindex/progress-ipc-tmp-d5ae8bbb-9e52-4956-8594-b3ae76e79a6f.noindex\",\"name\":\"progress-ipc-tmp-d5ae8bbb-9e52-4956-8594-b3ae76e79a6f.noindex\",\"dev\":16777234,\"ino\":521575478,\"uid\":501,\"mode\":16832},{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-ipc-01-green.noindex/tockteam-user-raycast-roster-877c27ca-7609-4a96-8107-be57b54ab179.noindex\",\"name\":\"tockteam-user-raycast-roster-877c27ca-7609-4a96-8107-be57b54ab179.noindex\",\"dev\":16777234,\"ino\":521575475,\"uid\":501,\"mode\":16832}],\"minimalDiagnosticReproduced\":true,\"finalGate\":{\"tests\":61,\"pass\":61,\"fail\":0},\"comparisonLaunchAuthorized\":false,\"fullGoalComplete\":false},\"proofIndexBytes\":45060,\"proofIndexSha256\":\"9c0e45d715958ca68c6889723fd45ff16a8451a0ef9682860e6de7f83c466969\",\"packedFiles\":234,\"rawPackedBytes\":3720635,\"rawPackedSha256\":\"18ea8a3818473e6a6149c4c594dc0d86e811e43cd205016178b8981629448015\",\"gzipBytes\":848643,\"gzipSha256\":\"c71bbd6e677e3e2590379b609d4e0e0ff0f756d3cfe6f324a8a7916d210e52ef\",\"actualTerminalPackerChunk\":\"a75bca\",\"actualTerminalPackerMatched\":true,\"portableVerifierExecuted\":false,\"fullGoalComplete\":false}\n"
+  },
+  "finalFocusedRun": {
+    "chunk": "321a08",
+    "exitCode": 0,
+    "tests": 61,
+    "pass": 61,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "originalApiReturnsJoined": 35,
+  "inventoriedFiles": 171,
+  "baseFiles": 191,
+  "inventoriedBytes": 1797046,
+  "historicalFixtureRootsAbsent": 9,
+  "historicalTemporaryRootsAbsent": 7,
+  "preservedHistoricalDirectories": 2,
+  "confirmedHistoricalActorsClosed": 7,
+  "unconfirmedHistoricalActorCloses": 1,
+  "cleanupBytes": 5377,
+  "finalGateCleanupBytes": 2564,
+  "historicalTests": 134,
+  "historicalPass": 89,
+  "historicalFail": 45,
+  "historicalUnhandledRejectionWarnings": 0,
+  "historicalInspectorFindings": 2,
+  "currentInspectorFindings": 0,
+  "currentParentPortFindings": 0,
+  "currentIpcFindings": 0,
+  "productFindings": 0,
+  "progressServerVerified": true,
+  "progressClientVerified": true,
+  "parentPortVerified": true,
+  "actualWriterExercised": true,
+  "actualTransportExercised": true,
+  "workerProcessCreated": true,
+  "diagnosticLifecycleClockRead": true,
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "preservedDirectoryCleanupAuthorized": false,
+  "comparisonWorkerCreated": false,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "nativeHashAddonLoaded": false,
+  "actualHostResourcesRead": false,
+  "benchmarkClockRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "launchAuthorized": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

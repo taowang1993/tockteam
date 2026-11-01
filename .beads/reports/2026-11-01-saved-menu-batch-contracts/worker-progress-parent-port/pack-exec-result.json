@@ -1,0 +1,7 @@
+{
+  "chunk_id": "a75bca",
+  "wall_time_seconds": 0.00162925,
+  "exit_code": 0,
+  "original_token_count": 119,
+  "output": "{\"outputGzip\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-parent-port-proof-01.json.gz\",\"outputReceipt\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress-parent-port-proof-index-01.json\",\"fileCount\":234,\"rawBytes\":3720635,\"gzipBytes\":848643,\"gzipSha256\":\"c71bbd6e677e3e2590379b609d4e0e0ff0f756d3cfe6f324a8a7916d210e52ef\",\"scope\":\"Saved evidence only; no product code, native addon, or application execution\"}\n"
+}
