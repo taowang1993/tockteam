@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-full-setup-memory-diagnosis-manifest",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2.3.13",
+  "evidenceCommit": "f09efe9e845201abc3d222f17291a94a98790db8",
+  "root": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis",
+    "dev": 16777234,
+    "ino": 521753567,
+    "uid": 501,
+    "mode": 16832
+  },
+  "payloadFiles": 8,
+  "payloadBytes": 94813,
+  "files": [
+    {
+      "name": "report.md",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/report.md",
+      "bytes": 5453,
+      "sha256": "1e9b7759a72b596ca3c1214e4a9588b64e71af8d1a4d70e4f4ff09eed032a89c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753568",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5453",
+        "mtimeNs": "1793571482971694840",
+        "ctimeNs": "1793571482971694840"
+      },
+      "source": {
+        "name": "saved-menu-setup-memory-diagnosis-02.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-diagnosis-02.md",
+        "bytes": 5453,
+        "sha256": "1e9b7759a72b596ca3c1214e4a9588b64e71af8d1a4d70e4f4ff09eed032a89c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753374",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5453",
+          "mtimeNs": "1793571256156189909",
+          "ctimeNs": "1793571256156189909"
+        }
+      }
+    },
+    {
+      "name": "report-original.md",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/report-original.md",
+      "bytes": 5374,
+      "sha256": "4c98ff2d53bfcab4baf2e5596fe89d3252ddc1d730e2092429e36b7cd592f163",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753569",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5374",
+        "mtimeNs": "1793571482976677294",
+        "ctimeNs": "1793571482976677294"
+      },
+      "source": {
+        "name": "saved-menu-setup-memory-diagnosis-01.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-diagnosis-01.md",
+        "bytes": 5374,
+        "sha256": "4c98ff2d53bfcab4baf2e5596fe89d3252ddc1d730e2092429e36b7cd592f163",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753211",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5374",
+          "mtimeNs": "1793571080243525578",
+          "ctimeNs": "1793571080243525578"
+        }
+      }
+    },
+    {
+      "name": "diagnosis.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/diagnosis.json",
+      "bytes": 16922,
+      "sha256": "a20722f17cb50dd2e555ced0bda5f6b215b7645300414309f7d4b12920e14c11",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753570",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16922",
+        "mtimeNs": "1793571482980889260",
+        "ctimeNs": "1793571482980889260"
+      },
+      "source": {
+        "name": "saved-menu-setup-memory-diagnosis-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-diagnosis-01.json",
+        "bytes": 16922,
+        "sha256": "a20722f17cb50dd2e555ced0bda5f6b215b7645300414309f7d4b12920e14c11",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753210",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16922",
+          "mtimeNs": "1793571080238665164",
+          "ctimeNs": "1793571080238665164"
+        }
+      }
+    },
+    {
+      "name": "analyze.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/analyze.mjs",
+      "bytes": 24700,
+      "sha256": "e751e37182d014c5c07feff5ab8ae9f05f7d3133c14b1c477d051777b9af7884",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753571",
+        "uid": "501",
+        "mode": "33152",
+        "size": "24700",
+        "mtimeNs": "1793571482984517363",
+        "ctimeNs": "1793571482984517363"
+      },
+      "source": {
+        "bytes": 24700,
+        "sha256": "e751e37182d014c5c07feff5ab8ae9f05f7d3133c14b1c477d051777b9af7884",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753175",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24700",
+          "mtimeNs": "1793571069121113856",
+          "ctimeNs": "1793571069121113856"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/analyze-saved-menu-setup-memory-01.mjs"
+      }
+    },
+    {
+      "name": "numerical-audit.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/numerical-audit.json",
+      "bytes": 5493,
+      "sha256": "d06ed4593397f0f82691a4daa4189a95908a55488680f804a8fa38a5d5f29964",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753572",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5493",
+        "mtimeNs": "1793571482988504667",
+        "ctimeNs": "1793571482988504667"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-numerical-audit-01.json",
+        "bytes": 5493,
+        "sha256": "d06ed4593397f0f82691a4daa4189a95908a55488680f804a8fa38a5d5f29964",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753362",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5493",
+          "mtimeNs": "1793571235783579836",
+          "ctimeNs": "1793571235783579836"
+        }
+      }
+    },
+    {
+      "name": "verification.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/verification.json",
+      "bytes": 13841,
+      "sha256": "5244c3e0cd7af7ec63ac517d8dc4dfbee0048ec9549968a14ad05ddf27bb8a8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753573",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13841",
+        "mtimeNs": "1793571482991430157",
+        "ctimeNs": "1793571482991430157"
+      },
+      "source": {
+        "name": "saved-menu-setup-memory-verification-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-verification-01.json",
+        "bytes": 13841,
+        "sha256": "5244c3e0cd7af7ec63ac517d8dc4dfbee0048ec9549968a14ad05ddf27bb8a8e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753393",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13841",
+          "mtimeNs": "1793571284236204615",
+          "ctimeNs": "1793571284236204615"
+        }
+      }
+    },
+    {
+      "name": "source-review.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/source-review.json",
+      "bytes": 9210,
+      "sha256": "667091d544be2253ee38e16fb2ecaa505a3b7901d7068105ec9bb2877e3203f0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753574",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9210",
+        "mtimeNs": "1793571482994445145",
+        "ctimeNs": "1793571482994445145"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-source-review-01.json",
+        "bytes": 9210,
+        "sha256": "667091d544be2253ee38e16fb2ecaa505a3b7901d7068105ec9bb2877e3203f0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753495",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9210",
+          "mtimeNs": "1793571436535708277",
+          "ctimeNs": "1793571436535708277"
+        }
+      }
+    },
+    {
+      "name": "publish.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-memory-diagnosis/publish.mjs",
+      "bytes": 13820,
+      "sha256": "5f52ec0a49fbc7a722d0eeb4a12583269b21103f2f36a6ef570d519a0ec99b35",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521753575",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13820",
+        "mtimeNs": "1793571482997458258",
+        "ctimeNs": "1793571482997458258"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/publish-saved-menu-setup-memory-01.mjs",
+        "bytes": 13820,
+        "sha256": "5f52ec0a49fbc7a722d0eeb4a12583269b21103f2f36a6ef570d519a0ec99b35",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521753539",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13820",
+          "mtimeNs": "1793571468747028036",
+          "ctimeNs": "1793571468747028036"
+        }
+      }
+    }
+  ],
+  "rootFinalReview": {
+    "referencesApplied": [
+      {
+        "name": "code-simplification",
+        "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "bytes": 4631,
+        "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"
+      },
+      {
+        "name": "security-and-hardening",
+        "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "bytes": 7685,
+        "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"
+      },
+      {
+        "name": "performance-optimization",
+        "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+        "bytes": 6484,
+        "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"
+      }
+    ],
+    "analyzerAndReportCurrentFindings": 0,
+    "productFindings": 0,
+    "publisherReview": "Fixed seven supplied work files plus own publisher source; preflight existing parent, absent new destination, exact input hash/full7 pins, clean pinned Git head, exclusive private writes, bounded directory iteration, independent close handling, source/copy rechecks, exact expected untracked inventory. No deletion, captured code import, resource sampling or original producer execution.",
+    "sourceReviewFullRead": true,
+    "numericalAuditFullRead": true,
+    "publisherFullyRead": true,
+    "metadataPublicationOnly": true,
+    "fullGoalComplete": false
+  },
+  "capturedCodeImported": false,
+  "originalProducerReplayed": false,
+  "liveResourceReads": 0,
+  "fixtureCreated": false,
+  "productOrLedgerChanged": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-setup-memory-numerical-audit",
+  "task": "tockteam-qwzg.8.13.8.1.9.2.3.13",
+  "runtime": {
+    "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "checkedInputs": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-diagnosis-01.json",
+      "bytes": 16922,
+      "sha256": "a20722f17cb50dd2e555ced0bda5f6b215b7645300414309f7d4b12920e14c11"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-memory-diagnosis-01.md",
+      "bytes": 5374,
+      "sha256": "4c98ff2d53bfcab4baf2e5596fe89d3252ddc1d730e2092429e36b7cd592f163"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/analyze-saved-menu-setup-memory-01.mjs",
+      "bytes": 24700,
+      "sha256": "e751e37182d014c5c07feff5ab8ae9f05f7d3133c14b1c477d051777b9af7884"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/analysis.json",
+      "bytes": 10894,
+      "sha256": "c4b2c24aacfd2ac5da30f0fdaff4817637c8e46f674d0ba61ef15c3c8bdb2e43"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/probe/child-stdout.ndjson",
+      "bytes": 39090,
+      "sha256": "a5abbe26a419a4de029b6e1f5a5fec7fb5735b0e6478de99d2bc41bfe61d2a3a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/probe/owner.json",
+      "bytes": 39681,
+      "sha256": "32ef69748f6550d534388bdf1c78ef7943dfa7f30d7d0f34b57d1e2129d914fb"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/probe/parent-result.json",
+      "bytes": 13534,
+      "sha256": "cac2ff9f0475a0777c455c542aab1160cbff864cf34216872ba2138f3c1fe259"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/probe/sources/saved-menu-comparison-guarded-harness.mjs",
+      "bytes": 9265,
+      "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/probe/sources/saved-menu-full-setup-probe-child-05.mjs",
+      "bytes": 24126,
+      "sha256": "3c8a9828158a26def344e5807b984c59ffc2a050a5bb8bf73378fda1254f5468"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/probe/sources/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-probe/probe/terminal.json",
+      "bytes": 3642,
+      "sha256": "487938d73b6c74ef6c69ad99ed6446b2715a0cf733e3b8c21684d375b21f66c7"
+    }
+  ],
+  "checks": {
+    "rowStats": {
+      "result": "matched diagnosis for all 10 metrics",
+      "fields": [
+        "first",
+        "last",
+        "delta",
+        "minimum",
+        "maximum",
+        "1-based minimum ordinals",
+        "1-based maximum ordinals"
+      ],
+      "rowCount": 84
+    },
+    "policyGates": {
+      "result": "matched",
+      "gates": {
+        "minimumAvailableBytes": 4294967296,
+        "minimumFreeBytes": 536870912,
+        "minimumTotalBytes": 8589934592,
+        "minimumNonzeroConstrainedBytes": 4294967296,
+        "maximumRssBytes": 2147483648,
+        "minimumDiskBytes": 12884901888
+      },
+      "evaluations": 504,
+      "passedRows": 83,
+      "failedRows": 1,
+      "failedOrdinal": 84,
+      "failedIssue": "Free memory below 512 MiB",
+      "observedFreeBytes": 465174528,
+      "shortfallBytes": 71696384
+    },
+    "canonicalRecords": {
+      "bytes": 30391,
+      "sha256": "e4ad3738f2d82322e36f71c1e8134bc7de9afe56d4e9bef0000e8c8a4a5ae437",
+      "stageCounts": {
+        "before-owner": 1,
+        "before-fixture": 1,
+        "setup-current": 82
+      }
+    },
+    "markdown": {
+      "result": "all seven table rows match binary-unit conversion rounded to three decimals",
+      "units": "MiB=1048576; GiB=1073741824"
+    },
+    "sourceAndInterpretation": {
+      "separateApiCallsRecognized": true,
+      "sampleCadenceMatches128SetupCurrentnessCalls": true,
+      "distinguishesSampledMaximumFromContinuousPeak": true,
+      "doesNotTreatSeparateCallsAsAtomic": true,
+      "noCausalAttribution": true,
+      "noRetryOrFloorChangeRecommendation": true,
+      "doesNotClaimFullSetupOrPerformanceSuccess": true
+    }
+  },
+  "findings": {
+    "severity": "none",
+    "numericalOrReportIssues": [],
+    "optionalSuggestions": []
+  },
+  "limitations": [
+    "Read pinned files only; did not execute the analyzer, captured modules, producer, fixture, app, or native addon.",
+    "Did not compare evidence files with Git blobs; evidence commit association is inherited from the diagnosis artifact.",
+    "Versioned v24.20.0 semantics do not authenticate staged binary build origin.",
+    "Saved API measurements are sequential, not atomic or continuous."
+  ],
+  "outcome": "All recomputed numerical and report checks matched the pinned saved evidence."
+}
