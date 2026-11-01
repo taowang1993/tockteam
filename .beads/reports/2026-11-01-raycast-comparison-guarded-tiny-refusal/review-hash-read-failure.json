@@ -1,0 +1,7 @@
+{
+  "chunk_id": "665f06",
+  "wall_time_seconds": 0.000009334,
+  "exit_code": 1,
+  "original_token_count": 181,
+  "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '0dec7488d0608d5f09e075cde8a095ad459bb55ac920e996d0617f032b65d2cc'\n- '0dec7488d0608d5f09e075cde8a095ad459bb55ac920e996d0617f032b65d2cc0'\n\n    at file:///Users/taowang/projects/tockteam/[eval1]:56:261\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '0dec7488d0608d5f09e075cde8a095ad459bb55ac920e996d0617f032b65d2cc',\n  expected: '0dec7488d0608d5f09e075cde8a095ad459bb55ac920e996d0617f032b65d2cc0',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+}

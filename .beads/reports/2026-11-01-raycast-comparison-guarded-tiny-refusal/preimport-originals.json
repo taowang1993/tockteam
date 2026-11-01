@@ -1,0 +1,60 @@
+{
+  "template": {
+    "name": "saved-menu-comparison-guarded-harness-ipc-resource-refusal-02-preimport-template.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-02-preimport-template.txt",
+    "bytes": 9481,
+    "sha256": "b3f3f199ccecf03049901b3fbd93eeac8e96d5f135779ae45dab1d88d85c5bce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521613483",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9481",
+      "mtimeNs": "1793547209675375111",
+      "ctimeNs": "1793547209675375111"
+    }
+  },
+  "concrete": {
+    "name": "saved-menu-comparison-guarded-harness-ipc-resource-refusal-02-preimport.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-02-preimport.txt",
+    "bytes": 49416,
+    "sha256": "29f7363673dcb0888fb40f775c4d3e9faa2c153abc5dc0b76f69375ea1f31bf7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521614024",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49416",
+      "mtimeNs": "1793547696933616090",
+      "ctimeNs": "1793547696933616090"
+    }
+  },
+  "materialized": {
+    "chunk_id": "9b5fc0",
+    "wall_time_seconds": 0.000007166,
+    "exit_code": 0,
+    "original_token_count": 117,
+    "output": "{\"name\":\"saved-menu-comparison-guarded-harness-ipc-resource-refusal-02-preimport.txt\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-02-preimport.txt\",\"bytes\":49416,\"sha256\":\"29f7363673dcb0888fb40f775c4d3e9faa2c153abc5dc0b76f69375ea1f31bf7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521614024\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"49416\",\"mtimeNs\":\"1793547696933616090\",\"ctimeNs\":\"1793547696933616090\"}}\n"
+  },
+  "syntax": {
+    "chunk_id": "6108bb",
+    "wall_time_seconds": 0.000006292,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "pinReadback": {
+    "chunk_id": "22a4b7",
+    "wall_time_seconds": 0.000005916,
+    "exit_code": 0,
+    "original_token_count": 75,
+    "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-02-preimport.txt\",\"sha256\":\"29f7363673dcb0888fb40f775c4d3e9faa2c153abc5dc0b76f69375ea1f31bf7\",\"fullIdentityMatched\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+  },
+  "execution": {
+    "chunk_id": "e4e6c8",
+    "wall_time_seconds": 0.040670458,
+    "exit_code": 0,
+    "original_token_count": 157,
+    "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-02.noindex\",\"frozenSha256\":\"ba0a35b38e3b186b032dc8a0e1c5f0806334f058833bda5e6e856ac724e18b1f\",\"expectedOriginalIdentitiesMatched\":49,\"copyAndOriginalIdentitiesMatched\":true,\"sourceFilesRechecked\":131,\"packageFilesRechecked\":46,\"aliasesRechecked\":14,\"packageRootsRechecked\":12,\"entryAndLiteralResolutions\":51,\"moduleFormatRecordsMatched\":true,\"localChecksumEntries\":50,\"externalChecksumEntries\":178,\"freshRootLeaves\":52,\"applicationModulesEvaluated\":false,\"producerInvoked\":false,\"fullGoalComplete\":false}\n"
+  }
+}
