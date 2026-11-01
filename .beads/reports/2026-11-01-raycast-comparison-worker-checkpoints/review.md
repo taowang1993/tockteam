@@ -1,0 +1,31 @@
+# Saved-Menu Comparison Checkpoints Strict Review
+
+**Verdict:** GO for the next pure collector design and focused tests. This does not approve worker composition, filesystem collection, IPC, fixture creation, native loading, host-resource sampling, benchmarking, or a comparison launch.
+
+**Review references applied:** Code Simplification, Security and Hardening, and Performance Optimization. I reviewed the current sources and saved execution receipts only; I did not run code or tests.
+
+## Pins and Evidence
+
+- [saved-menu-comparison-checkpoints.mjs](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints.mjs:1), SHA-256 `7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7`.
+- [saved-menu-comparison-checkpoints.test.mjs](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints.test.mjs:1), SHA-256 `30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee`.
+- [saved-menu-comparison-checkpoints-boundaries.test.mjs](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints-boundaries.test.mjs:1), SHA-256 `2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2`.
+- Reused assessor SHA-256 `d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f`; progress server `0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5`; checkpoint encoder `8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e`.
+- Saved strict-expansion RED: [cycle-02-red result](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints-cycle-02-red.noindex/exec-result.json), exit 1, 2 passed / 13 failed against the intentionally incomplete 7a source. Saved GREEN: [cycle-02-green result](/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints-cycle-02-green.noindex/exec-result.json), exit 0, 15/15 passed, no skips or cancellations. The frozen manifest binds the strict module, both tests, and reviewed dependencies to those bytes.
+
+**Confirmed findings:** 0 current implementation findings; 0 product findings. **Historical TDD finding:** 1 behavior defect, fixed in the strict implementation: the prior baseline accepted a complete-looking matrix with nine after-case records and no before-case records. The saved `122a87` RED reproduced that acceptance; `a72883` passed the same focused test after the pairing guard. The earlier `4643fe` attempt failed in test-fixture encoding before reaching the SUT and is not counted as a producer RED. The 13 failures in strict-expansion RED are expected coverage of the deliberately incomplete pre-strict module, not 13 separate defects.
+
+## Review
+
+**Correctness and simplification.** The strict module now has a compact boundary model: own-data record and dense-array readers, a canonical row parser, and a transcript state machine. It reuses the existing `createSnapshotProgressServer`, `encodeSnapshotCheckpoint`, and `assessSavedMenuComparison` rather than inventing another request digest, checkpoint schema, or gain calculation. Its private synchronous writer re-encodes each candidate checkpoint at its recorded global sequence and checks the bytes, length, path, digest, and server acknowledgement. Worker request sequences remain contiguous while global checkpoint sequence gaps are accepted for omitted parent records. The transcript is limited to the exact before/after/finished worker stages, the three-rotation order, and nine paired cases. This is a proportionate implementation; the small row-validation overlap is needed to admit 1–63-button fixtures without running the fixed 64-button research assessor.
+
+The boundary suite exercises complete and partial transcripts, false controls, identity and receipt tampering, global sequence gaps, stage/rotation errors, malformed rows, worker-authored cleanup claims, tiny-button non-evaluation, accessors/proxies, and null-prototype inputs. It checks copied/frozen results and does not mutate its inputs. The saved 15/15 GREEN is credible evidence for this pure seam; it is not a fresh run in this review.
+
+The implementation derives `workerFinished` only from the validated final checkpoint and calls the research assessor only when `expectedButtons` is 64, the transcript is complete, and all seven caller-supplied controls are true. Partial transcripts and tiny fixtures return the unevaluated result, even if controls are all true. The returned row objects, nested native-duration arrays, outer rows array, and assessment are frozen copies.
+
+**Security and data ownership.** The API rejects extra keys, holes, accessors, proxies, and unexpected prototypes before reading their values. It checks identity through the existing progress server; validates owner, request provenance, path, sequence, byte count, digest, stage metadata, and row JSON; and returns fresh frozen rows. Worker metadata cannot claim actor stop, fixture removal, or result save. The module imports no filesystem or process API. Its comment correctly leaves producer origin, actor state, and fixture cleanup to the caller.
+
+The future collector must still prove that the supplied records came from bounded no-follow reads of the owned checkpoint files, bind their actual bytes and file identities, and independently establish lifecycle and cleanup before setting the seven parent controls. This pure parser authenticates internal consistency only; it cannot authenticate source or cleanup facts.
+
+**Performance and scope.** Work is explicitly bounded to at most 128 checkpoints, each at most 512 KiB, and row JSON at most 4 KiB. The worker transcript itself has no more than 19 records and nine rows; no buffer/span arguments are persisted. The parser and checkpoint replay should remain outside the final measured interval. No timing, filesystem fixture, IPC worker, host clock/resource, native-addon, GUI, or full comparison evidence is present in this checkpoint proof.
+
+The small pure contract is ready to underpin a separately reviewed collector design. The actual collector/worker composition, custody, actor shutdown, cleanup, instrumentation, and launch remain open and require their own review. No performance or product-integration conclusion follows from this result.

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "122a87",
+  "wall_time_seconds": 0.000008125,
+  "exit_code": 1,
+  "original_token_count": 279,
+  "output": "✖ a worker matrix cannot complete without its before-case checkpoints (2.473ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 37.984625\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-comparison-checkpoints.test.mjs:42:1\n✖ a worker matrix cannot complete without its before-case checkpoints (2.473ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-comparison-checkpoints.test.mjs:45:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+}

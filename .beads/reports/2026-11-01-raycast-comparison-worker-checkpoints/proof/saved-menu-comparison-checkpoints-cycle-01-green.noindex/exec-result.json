@@ -1,0 +1,7 @@
+{
+  "chunk_id": "a72883",
+  "wall_time_seconds": 0.000005625,
+  "exit_code": 0,
+  "original_token_count": 50,
+  "output": "✔ a worker matrix cannot complete without its before-case checkpoints (2.08775ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 39.444875\n"
+}

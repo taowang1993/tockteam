@@ -1,0 +1,948 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-checkpoint-evidence",
+  "sourceHead": "cf4fe3d8d1415ae799ee4997ddc93283288b0bea",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "artifacts": [
+    {
+      "path": "contract-review.md",
+      "bytes": 8566,
+      "sha256": "502fba51d6be9d6df132687783264b62bdbb9ddc673bc71a2b853a567e3f5845",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579642",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8566",
+        "mtimeNs": "1793522368916123503",
+        "ctimeNs": "1793522368916123503"
+      }
+    },
+    {
+      "path": "operations.json",
+      "bytes": 42452,
+      "sha256": "19efdc93af998654b83ec73ae6e1d996d0b46696781d4448e94bfafb226cd548",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521580718",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42452",
+        "mtimeNs": "1793523249243001735",
+        "ctimeNs": "1793523249243001735"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 813,
+      "sha256": "1773b767d064efe4f4da73740af505005bdd24dc743ae9f8658983d077c5a406",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579268",
+        "uid": "501",
+        "mode": "33152",
+        "size": "813",
+        "mtimeNs": "1793521995953406647",
+        "ctimeNs": "1793521995953406647"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/exec-result.json",
+      "bytes": 334,
+      "sha256": "036e956d2b7e90bd0d4bb746a751d3cb0b0abf55e95ac07f5a5005e2f763430f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579353",
+        "uid": "501",
+        "mode": "33152",
+        "size": "334",
+        "mtimeNs": "1793522060179953409",
+        "ctimeNs": "1793522060179953409"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 452,
+      "sha256": "b06c8a94c8805879b27ec90bf807baeeedd4592f3760e8ece24335daf37dcaaf",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579352",
+        "uid": "501",
+        "mode": "33152",
+        "size": "452",
+        "mtimeNs": "1793522060176296036",
+        "ctimeNs": "1793522060176296036"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 427,
+      "sha256": "82ae87ad332e375b2a85b84313e4f8fdedb4e4663b9b67ee716366f0d4c06799",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579351",
+        "uid": "501",
+        "mode": "33152",
+        "size": "427",
+        "mtimeNs": "1793522060172036747",
+        "ctimeNs": "1793522060172036747"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/freeze-saved-menu-comparison-checkpoints-proof.mjs",
+      "bytes": 8240,
+      "sha256": "f92511e293da01794b16fb7dae38c40495d153986bf16076831f9c7bd054b186",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579266",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8240",
+        "mtimeNs": "1793521995947150026",
+        "ctimeNs": "1793521995947150026"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/frozen.json",
+      "bytes": 7541,
+      "sha256": "d1f18e00105705b38516d4f46cc3f44e5c35aea0acc82870e235fa9a8e565dbb",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579267",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7541",
+        "mtimeNs": "1793521995950151191",
+        "ctimeNs": "1793521995950151191"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579262",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793521995935148825",
+        "ctimeNs": "1793521995935148825"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 1219,
+      "sha256": "7a209fb8d274ee8f19d08fa3c6001be76d242d94f9f1858760773f83fbaeeb8f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579260",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1219",
+        "mtimeNs": "1793521995927308705",
+        "ctimeNs": "1793521995927308705"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579263",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793521995938165448",
+        "ctimeNs": "1793521995938165448"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579265",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793521995944131819",
+        "ctimeNs": "1793521995944131819"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579264",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793521995941161488",
+        "ctimeNs": "1793521995941161488"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579261",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793521995931321078",
+        "ctimeNs": "1793521995931321078"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/SHA256SUMS",
+      "bytes": 813,
+      "sha256": "c9d7b175e710a1f11277dbcc67b3bc2221035b3eb115410154a08bf685e24276",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579219",
+        "uid": "501",
+        "mode": "33152",
+        "size": "813",
+        "mtimeNs": "1793521964504734964",
+        "ctimeNs": "1793521964504734964"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/exec-result.json",
+      "bytes": 1268,
+      "sha256": "3e1a04f89e4e5a800bf3b1a14531af769f8440e77dc9a8901b64ef705d728473",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579244",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1268",
+        "mtimeNs": "1793521991864609314",
+        "ctimeNs": "1793521991864609314"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/external-preflight-exec-result.json",
+      "bytes": 452,
+      "sha256": "982583db0c1420cf6068d94246d718c785dcd3693a1c3eeabfdf7f21bf71614a",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579243",
+        "uid": "501",
+        "mode": "33152",
+        "size": "452",
+        "mtimeNs": "1793521991860794566",
+        "ctimeNs": "1793521991860794566"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/freeze-exec-result.json",
+      "bytes": 428,
+      "sha256": "7015f1dc75be1dcdbae5fd6e7b1573c963288d4210efad1a67aa1300ded5bf08",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579242",
+        "uid": "501",
+        "mode": "33152",
+        "size": "428",
+        "mtimeNs": "1793521991856285361",
+        "ctimeNs": "1793521991856285361"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/freeze-saved-menu-comparison-checkpoints-proof.mjs",
+      "bytes": 8240,
+      "sha256": "f92511e293da01794b16fb7dae38c40495d153986bf16076831f9c7bd054b186",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579217",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8240",
+        "mtimeNs": "1793521964498454593",
+        "ctimeNs": "1793521964498454593"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/frozen.json",
+      "bytes": 7540,
+      "sha256": "c63fc1a58c4a24bd1ef66a2a86b6a1991e2a0861009487bf5562ac99953d57a9",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579218",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7540",
+        "mtimeNs": "1793521964501630425",
+        "ctimeNs": "1793521964501630425"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579213",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793521964484633102",
+        "ctimeNs": "1793521964484633102"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 676,
+      "sha256": "cb420fbfa76dfc8948372a3218b6e1ff7575fafb02c02811bb61f5e6727a0665",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579211",
+        "uid": "501",
+        "mode": "33152",
+        "size": "676",
+        "mtimeNs": "1793521964474687025",
+        "ctimeNs": "1793521964474687025"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579214",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793521964488589516",
+        "ctimeNs": "1793521964488589516"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579216",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793521964495386304",
+        "ctimeNs": "1793521964495386304"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579215",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793521964492486764",
+        "ctimeNs": "1793521964492486764"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red-02.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579212",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793521964480863146",
+        "ctimeNs": "1793521964480863146"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 813,
+      "sha256": "a7f21982c9af9b3839387fbe25b4e37e5befe058df949e332fcad1fa976c4ecb",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579164",
+        "uid": "501",
+        "mode": "33152",
+        "size": "813",
+        "mtimeNs": "1793521920130156623",
+        "ctimeNs": "1793521920130156623"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/exec-result.json",
+      "bytes": 2033,
+      "sha256": "6cf68a05d96317c58aa5abcb5fa6be7f33187d8d241b98a6fe611f9a7d7d1e58",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579190",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2033",
+        "mtimeNs": "1793521949016728117",
+        "ctimeNs": "1793521949016728117"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 452,
+      "sha256": "bdb412071ee374c508f3efdbe25a8e59f6c5632201a261bf1523125f3db5f3d0",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579189",
+        "uid": "501",
+        "mode": "33152",
+        "size": "452",
+        "mtimeNs": "1793521949013052120",
+        "ctimeNs": "1793521949013052120"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 425,
+      "sha256": "6a1f2cf4f9e3a63d85b8cab97db9cf989067e508353d202506952c66502c5332",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579188",
+        "uid": "501",
+        "mode": "33152",
+        "size": "425",
+        "mtimeNs": "1793521949008380873",
+        "ctimeNs": "1793521949008380873"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/freeze-saved-menu-comparison-checkpoints-proof.mjs",
+      "bytes": 8240,
+      "sha256": "f92511e293da01794b16fb7dae38c40495d153986bf16076831f9c7bd054b186",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579162",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8240",
+        "mtimeNs": "1793521920123739169",
+        "ctimeNs": "1793521920123739169"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/frozen.json",
+      "bytes": 7534,
+      "sha256": "2c8de9516c5ad59f18e1c8ebd3ec0053361880db7dafdde93ea104b4708e3a21",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579163",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7534",
+        "mtimeNs": "1793521920126776958",
+        "ctimeNs": "1793521920126776958"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579158",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793521920110942635",
+        "ctimeNs": "1793521920110942635"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 676,
+      "sha256": "cb420fbfa76dfc8948372a3218b6e1ff7575fafb02c02811bb61f5e6727a0665",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579156",
+        "uid": "501",
+        "mode": "33152",
+        "size": "676",
+        "mtimeNs": "1793521920102996349",
+        "ctimeNs": "1793521920102996349"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2748,
+      "sha256": "e223cef78d3a3a5bb32d0611595eae0d47af2184ba8c9d02b773c6d31258598a",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579159",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2748",
+        "mtimeNs": "1793521920114794924",
+        "ctimeNs": "1793521920114794924"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579161",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793521920120756879",
+        "ctimeNs": "1793521920120756879"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579160",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793521920117860339",
+        "ctimeNs": "1793521920117860339"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579157",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793521920107000263",
+        "ctimeNs": "1793521920107000263"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/SHA256SUMS",
+      "bytes": 944,
+      "sha256": "b320852f5c05970910c686d97ac64e94b01502796bcce95d5b93216a26d67c95",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579988",
+        "uid": "501",
+        "mode": "33152",
+        "size": "944",
+        "mtimeNs": "1793522687169088922",
+        "ctimeNs": "1793522687169088922"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/exec-result.json",
+      "bytes": 1736,
+      "sha256": "5189427c1a4dbeb8739441611842140c9708dfcec249524cef5470c28fbd987a",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521580041",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1736",
+        "mtimeNs": "1793522793742266817",
+        "ctimeNs": "1793522793742266817"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/external-preflight-exec-result.json",
+      "bytes": 522,
+      "sha256": "d6385cc81d3c1c28bd4f8f5b14cca3662c34e09379afb1e0d67ddae9fb4a6905",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521580040",
+        "uid": "501",
+        "mode": "33152",
+        "size": "522",
+        "mtimeNs": "1793522793738428921",
+        "ctimeNs": "1793522793738428921"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/freeze-exec-result.json",
+      "bytes": 427,
+      "sha256": "5a4318bdf402b8a14405d6865186a0510b3e4072af909b518bd36d57c7ebe75e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521580039",
+        "uid": "501",
+        "mode": "33152",
+        "size": "427",
+        "mtimeNs": "1793522793734810443",
+        "ctimeNs": "1793522793734810443"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/freeze-saved-menu-comparison-checkpoints-boundaries-proof.mjs",
+      "bytes": 8420,
+      "sha256": "6a52f01b07dd550e8606ddb6aa9259deccb40445483f08171600ddce29255f78",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579986",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8420",
+        "mtimeNs": "1793522687162094592",
+        "ctimeNs": "1793522687162094592"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/frozen.json",
+      "bytes": 8545,
+      "sha256": "5fa53e9689fbbb3233ca273f9b3b802ad78de21a980ae7f578027bad613ef8aa",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579987",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8545",
+        "mtimeNs": "1793522687165310485",
+        "ctimeNs": "1793522687165310485"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579981",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793522687145203666",
+        "ctimeNs": "1793522687145203666"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "bytes": 18587,
+      "sha256": "2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579983",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793522687153023084",
+        "ctimeNs": "1793522687153023084"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 9673,
+      "sha256": "7d7d904bf936647939ad5cba3f110347fbe41a9a1e23cc63f4562e4abd97a2c7",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579979",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9673",
+        "mtimeNs": "1793522687136226492",
+        "ctimeNs": "1793522687136226492"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579982",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793522687149104688",
+        "ctimeNs": "1793522687149104688"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579985",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793522687158940700",
+        "ctimeNs": "1793522687158940700"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579984",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793522687156072809",
+        "ctimeNs": "1793522687156072809"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-green.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579980",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793522687141436896",
+        "ctimeNs": "1793522687141436896"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/SHA256SUMS",
+      "bytes": 944,
+      "sha256": "a5e0fc05244809286dae6114a63f7bed8dfec815dbb533ddaf345edc4f8f4ab6",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579799",
+        "uid": "501",
+        "mode": "33152",
+        "size": "944",
+        "mtimeNs": "1793522483039964438",
+        "ctimeNs": "1793522483039964438"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/exec-result.json",
+      "bytes": 19718,
+      "sha256": "db66496aa2b1f4edbe190e6b185959dcefac8f03a36f6e8e0aece210986a8f9e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19718",
+        "mtimeNs": "1793522613876136802",
+        "ctimeNs": "1793522613876136802"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/external-preflight-exec-result.json",
+      "bytes": 522,
+      "sha256": "33f5af572ea2439e4f4f976470f6c3001054087590f43bbd6ead80dbe12884db",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579886",
+        "uid": "501",
+        "mode": "33152",
+        "size": "522",
+        "mtimeNs": "1793522613873195327",
+        "ctimeNs": "1793522613873195327"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/freeze-exec-result.json",
+      "bytes": 425,
+      "sha256": "f5f968d48c298ba0146ee13ffbaece50ef71278a33890f848ec4e09575dcc9f9",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579885",
+        "uid": "501",
+        "mode": "33152",
+        "size": "425",
+        "mtimeNs": "1793522613869691892",
+        "ctimeNs": "1793522613869691892"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/freeze-saved-menu-comparison-checkpoints-boundaries-proof.mjs",
+      "bytes": 8420,
+      "sha256": "6a52f01b07dd550e8606ddb6aa9259deccb40445483f08171600ddce29255f78",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579797",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8420",
+        "mtimeNs": "1793522483032890900",
+        "ctimeNs": "1793522483032890900"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/frozen.json",
+      "bytes": 8539,
+      "sha256": "d98a93c11ef7e3b759d1f91a7f5770c7933e8705cf170f92b7a0795132442785",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579798",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8539",
+        "mtimeNs": "1793522483036063709",
+        "ctimeNs": "1793522483036063709"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579792",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4094",
+        "mtimeNs": "1793522483015964766",
+        "ctimeNs": "1793522483015964766"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/saved-menu-comparison-checkpoints-boundaries.test.mjs",
+      "bytes": 18587,
+      "sha256": "2e8ccfbd67941e31ebe1321209f4ef3adbf84a8a7b2303683a731508a2d8fcf2",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579794",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18587",
+        "mtimeNs": "1793522483023776267",
+        "ctimeNs": "1793522483023776267"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 1219,
+      "sha256": "7a209fb8d274ee8f19d08fa3c6001be76d242d94f9f1858760773f83fbaeeb8f",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579790",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1219",
+        "mtimeNs": "1793522483006985175",
+        "ctimeNs": "1793522483006985175"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/saved-menu-comparison-checkpoints.test.mjs",
+      "bytes": 2761,
+      "sha256": "30fc71800fde45428d819fdca46c6032661315284911584365e31592cf7972ee",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579793",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2761",
+        "mtimeNs": "1793522483019830703",
+        "ctimeNs": "1793522483019830703"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579796",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793522483029687466",
+        "ctimeNs": "1793522483029687466"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579795",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2285",
+        "mtimeNs": "1793522483026840408",
+        "ctimeNs": "1793522483026840408"
+      }
+    },
+    {
+      "path": "proof/saved-menu-comparison-checkpoints-cycle-02-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521579791",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793522483012221245",
+        "ctimeNs": "1793522483012221245"
+      }
+    },
+    {
+      "path": "report.md",
+      "bytes": 3035,
+      "sha256": "46eecb5718946a2f144387c11aa70564b2fa422b869ae4f95f14b2aca2ebd655",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521580717",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3035",
+        "mtimeNs": "1793523249240205790",
+        "ctimeNs": "1793523249240205790"
+      }
+    },
+    {
+      "path": "review.md",
+      "bytes": 6249,
+      "sha256": "8accd103ffa0229cb61a2a7d69a977ff8ef896a5f0a078f388e501b0d1468d7e",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521580268",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6249",
+        "mtimeNs": "1793522990238962639",
+        "ctimeNs": "1793522990238962639"
+      }
+    },
+    {
+      "path": "verify-evidence.mjs",
+      "bytes": 13020,
+      "sha256": "e44e38eb904489b4fb8869696ec75bdcf82a626eb5834f12fc5fd54f2dbf2371",
+      "sourceIdentity": {
+        "dev": "16777234",
+        "ino": "521580455",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13020",
+        "mtimeNs": "1793523203073698716",
+        "ctimeNs": "1793523203073698716"
+      }
+    }
+  ],
+  "fullGoalComplete": false
+}
