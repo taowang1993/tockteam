@@ -1,0 +1,42 @@
+{
+  "schema": "launcher-staged-file-refresh-boundaries-syntax/v1",
+  "check": {
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --check /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-02.test.mjs",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "testsExecuted": false,
+    "importsEvaluated": false
+  },
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "bytes": 121911744,
+    "sha256Before": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "sha256After": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "full7Before": "16777234:469485738:501:33261:121911744:1787733929000000000:1792374337724547415",
+    "full7After": "16777234:469485738:501:33261:121911744:1787733929000000000:1792374337724547415"
+  },
+  "sourcePins": {
+    "test01": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-01.test.mjs",
+      "bytes": 13579,
+      "sha256": "709d21cfd98aa62e7d030019062bf8e9d2e0c095496aea70fe419247c1efd551",
+      "full7": "16777234:521800716:501:33152:13579:1793604973520181218:1793604973520181218",
+      "unchanged": true
+    },
+    "test02": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-02.test.mjs",
+      "bytes": 13558,
+      "sha256": "a16c15d9def334ff63b18df05926e8996df261f0325ffdf2795788249da61fc6",
+      "full7": "16777234:521801102:501:33152:13558:1793605114037948200:1793605114037948200",
+      "afterSyntaxCheck": true
+    }
+  },
+  "corrections": {
+    "symlinkTarget": "quoted literal file-1.js",
+    "directoryPins": "only base root and actual source/target ancestors; owner remains separately guarded",
+    "directoryAssertion": "removed dead owner exclusion"
+  },
+  "testCases": 42
+}

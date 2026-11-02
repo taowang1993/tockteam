@@ -1,0 +1,567 @@
+{
+  "schema": "launcher-staged-desktop-current-source-namespace/v1",
+  "status": "verified",
+  "authorities": {
+    "inputs": [
+      {
+        "name": "launcher-staged-desktop-copy-descriptors-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-copy-descriptors-02.json",
+        "bytes": 23824,
+        "sha256": "71ec61e2f5569c24254daaa9e413224225e0783a461f416ad9cb6d267aeb9a92",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521798071",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23824",
+          "mtimeNs": "1793601143060717918",
+          "ctimeNs": "1793601143060717918"
+        },
+        "full7": "16777234:521798071:501:33152:23824:1793601143060717918:1793601143060717918"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.json",
+        "bytes": 14144,
+        "sha256": "0f478de22b7ab500a793e38499d8ada70c9c416c64e16ba844d4cf6cecaf507a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799304",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14144",
+          "mtimeNs": "1793602726828247049",
+          "ctimeNs": "1793602726828247049"
+        },
+        "full7": "16777234:521799304:501:33152:14144:1793602726828247049:1793602726828247049"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.json",
+        "bytes": 16580,
+        "sha256": "49cb38ec92b44bed932fed0612befac98dfd05e81a0da314e1009da4b490a4bd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799943",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16580",
+          "mtimeNs": "1793603884778227487",
+          "ctimeNs": "1793603884778227487"
+        },
+        "full7": "16777234:521799943:501:33152:16580:1793603884778227487:1793603884778227487"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-01.json",
+        "bytes": 59441,
+        "sha256": "4c236059c91d5f55c18f4197ce70b309245eb05c7794bec83b995aefbebd1a05",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799296",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59441",
+          "mtimeNs": "1793602726798150643",
+          "ctimeNs": "1793602726798150643"
+        },
+        "full7": "16777234:521799296:501:33152:59441:1793602726798150643:1793602726798150643"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-02.json",
+        "bytes": 59443,
+        "sha256": "d54ae1231ac8e5ce0aac559f6e480b801e7f32552566e35a0a1aea476944bb09",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799297",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59443",
+          "mtimeNs": "1793602726802791219",
+          "ctimeNs": "1793602726802791219"
+        },
+        "full7": "16777234:521799297:501:33152:59443:1793602726802791219:1793602726802791219"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-03.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-03.json",
+        "bytes": 59921,
+        "sha256": "bffa0f67e3b3ad041270f28e418e2a6284a146e15b74d55fcbf9851a258fe790",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799298",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59921",
+          "mtimeNs": "1793602726806574239",
+          "ctimeNs": "1793602726806574239"
+        },
+        "full7": "16777234:521799298:501:33152:59921:1793602726806574239:1793602726806574239"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-04.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-04.json",
+        "bytes": 59837,
+        "sha256": "1730333a42660d1fff763990ac670eb57b53bdef7050b4f60129e3310249ef2b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799299",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59837",
+          "mtimeNs": "1793602726810419218",
+          "ctimeNs": "1793602726810419218"
+        },
+        "full7": "16777234:521799299:501:33152:59837:1793602726810419218:1793602726810419218"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-05.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-05.json",
+        "bytes": 59447,
+        "sha256": "426fbcf7e19b6874c469bdd8a95547745d3cab983d87917c6b2a5d5311b1d1cb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799300",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59447",
+          "mtimeNs": "1793602726814550493",
+          "ctimeNs": "1793602726814550493"
+        },
+        "full7": "16777234:521799300:501:33152:59447:1793602726814550493:1793602726814550493"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-06.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-06.json",
+        "bytes": 59595,
+        "sha256": "ccff108f7b4c8ea38e2a4c0050dbda5961f0e1884a86b89f9d3876646ff30596",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799301",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59595",
+          "mtimeNs": "1793602726818583433",
+          "ctimeNs": "1793602726818583433"
+        },
+        "full7": "16777234:521799301:501:33152:59595:1793602726818583433:1793602726818583433"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-07.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-07.json",
+        "bytes": 59985,
+        "sha256": "8d6d26987c44460a32fd878b693f56aa468a5957b0c36adb43a423e52e957ffe",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799302",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59985",
+          "mtimeNs": "1793602726822397412",
+          "ctimeNs": "1793602726822397412"
+        },
+        "full7": "16777234:521799302:501:33152:59985:1793602726822397412:1793602726822397412"
+      },
+      {
+        "name": "launcher-staged-desktop-expected-targets-01.part-08.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.part-08.json",
+        "bytes": 18766,
+        "sha256": "55e2a6b8c8a658c6f0e895c0b47d454f34f8d89c82cee2995387afb2eb0607a0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799303",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18766",
+          "mtimeNs": "1793602726825305376",
+          "ctimeNs": "1793602726825305376"
+        },
+        "full7": "16777234:521799303:501:33152:18766:1793602726825305376:1793602726825305376"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-01.json",
+        "bytes": 59189,
+        "sha256": "0a591a52226c17c8b524e23b0e8419fd9d67fdfc928f2090c101c499b4f3a207",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799931",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59189",
+          "mtimeNs": "1793603884739555800",
+          "ctimeNs": "1793603884739555800"
+        },
+        "full7": "16777234:521799931:501:33152:59189:1793603884739555800:1793603884739555800"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-02.json",
+        "bytes": 59881,
+        "sha256": "8e492c0be3e964e257d0ff0fee17739d8a759d2707f41d577af361c24eb64a84",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799932",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59881",
+          "mtimeNs": "1793603884743392980",
+          "ctimeNs": "1793603884743392980"
+        },
+        "full7": "16777234:521799932:501:33152:59881:1793603884743392980:1793603884743392980"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-03.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-03.json",
+        "bytes": 59001,
+        "sha256": "909991bc3464b4df5681f6570b744c7b0993ae4e632e68d5b1f46c5f9d2188af",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799933",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59001",
+          "mtimeNs": "1793603884747157159",
+          "ctimeNs": "1793603884747157159"
+        },
+        "full7": "16777234:521799933:501:33152:59001:1793603884747157159:1793603884747157159"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-04.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-04.json",
+        "bytes": 59095,
+        "sha256": "c5dcf05684a7c836930c18954f508d65b38323c7c33e53ad21d9844b99912749",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799934",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59095",
+          "mtimeNs": "1793603884751146385",
+          "ctimeNs": "1793603884751146385"
+        },
+        "full7": "16777234:521799934:501:33152:59095:1793603884751146385:1793603884751146385"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-05.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-05.json",
+        "bytes": 59619,
+        "sha256": "f0e735e873f7ce133d2a3db153a792533f41846208850c13651ed87d6a9661b0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799935",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59619",
+          "mtimeNs": "1793603884754173753",
+          "ctimeNs": "1793603884754173753"
+        },
+        "full7": "16777234:521799935:501:33152:59619:1793603884754173753:1793603884754173753"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-06.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-06.json",
+        "bytes": 59409,
+        "sha256": "703e60b2b2cd7bc7ebfdea0965072e09eb4670ff74f97be955ad2240de0fff21",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799936",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59409",
+          "mtimeNs": "1793603884757208205",
+          "ctimeNs": "1793603884757208205"
+        },
+        "full7": "16777234:521799936:501:33152:59409:1793603884757208205:1793603884757208205"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-07.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-07.json",
+        "bytes": 59589,
+        "sha256": "6f23c91b11338cf2fbe0dab7c5ea2955264975043bbb0066f0846cdc251877da",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799937",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59589",
+          "mtimeNs": "1793603884760116154",
+          "ctimeNs": "1793603884760116154"
+        },
+        "full7": "16777234:521799937:501:33152:59589:1793603884760116154:1793603884760116154"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-08.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-08.json",
+        "bytes": 59459,
+        "sha256": "f75269f2207efa80fa01255b41d26cb168b526ab4e9e8432447e75dcf86e4b58",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799938",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59459",
+          "mtimeNs": "1793603884763078270",
+          "ctimeNs": "1793603884763078270"
+        },
+        "full7": "16777234:521799938:501:33152:59459:1793603884763078270:1793603884763078270"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-09.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-09.json",
+        "bytes": 59571,
+        "sha256": "0fd7538ff94e2354548044f70178af2cc3fd55deacc0ea1d3436e933569e0cdd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799939",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59571",
+          "mtimeNs": "1793603884766164765",
+          "ctimeNs": "1793603884766164765"
+        },
+        "full7": "16777234:521799939:501:33152:59571:1793603884766164765:1793603884766164765"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-10.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-10.json",
+        "bytes": 59029,
+        "sha256": "ad91564b1f4d7d7d310d970ce3a29dff71366669c5802e613bb887929ce162bc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799940",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59029",
+          "mtimeNs": "1793603884769004587",
+          "ctimeNs": "1793603884769004587"
+        },
+        "full7": "16777234:521799940:501:33152:59029:1793603884769004587:1793603884769004587"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-11.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-11.json",
+        "bytes": 59661,
+        "sha256": "59c884a5869aca6eac0b7f0e53da2ed23f88fcd4badc45986dc173688454d54b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799941",
+          "uid": "501",
+          "mode": "33152",
+          "size": "59661",
+          "mtimeNs": "1793603884772090665",
+          "ctimeNs": "1793603884772090665"
+        },
+        "full7": "16777234:521799941:501:33152:59661:1793603884772090665:1793603884772090665"
+      },
+      {
+        "name": "launcher-staged-tocktutor-current-source-check-01.part-12.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.part-12.json",
+        "bytes": 21395,
+        "sha256": "c2f2248e58e6141e664731ae366eb1b5286d66e2ea58122bc57bdd9debc7cabd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521799942",
+          "uid": "501",
+          "mode": "33152",
+          "size": "21395",
+          "mtimeNs": "1793603884774987738",
+          "ctimeNs": "1793603884774987738"
+        },
+        "full7": "16777234:521799942:501:33152:21395:1793603884774987738:1793603884774987738"
+      }
+    ]
+  },
+  "directoryPrefixes": [
+    {
+      "source": "plugins/tocktutor/packages/tockbot-note-desktop/dist",
+      "target": ".stage/dsh-runtime/node_modules/tockbot-note-desktop/dist"
+    },
+    {
+      "source": "plugins/tocktutor/packages/tockbot-note-runtime/lib",
+      "target": ".stage/dsh-runtime/node_modules/tockbot-note-runtime/lib"
+    },
+    {
+      "source": "plugins/tocktutor/packages/tockbot-web-clip/lib",
+      "target": ".stage/dsh-runtime/node_modules/tockbot-web-clip/lib"
+    },
+    {
+      "source": "plugins/tocktutor/packages/tockteam-note-vault-tools/lib",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/note-vault-tools/lib"
+    },
+    {
+      "source": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/tocktutor-assistant/THIRD_PARTY_NOTICES"
+    },
+    {
+      "source": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/tocktutor-assistant/lib"
+    },
+    {
+      "source": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/tocktutor-import-export/dist"
+    },
+    {
+      "source": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist"
+    }
+  ],
+  "directories": {
+    "treeDirectoryCount": 10,
+    "ancestorDirectoryCount": 19,
+    "namespaceNameChecks": 10,
+    "nameRows": [
+      {
+        "relative": "plugins/tocktutor/packages/tockbot-note-desktop/dist",
+        "expectedDirectNames": 33,
+        "observedDirectNames": 33,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockbot-note-runtime/lib",
+        "expectedDirectNames": 22,
+        "observedDirectNames": 22,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockbot-web-clip/lib",
+        "expectedDirectNames": 17,
+        "observedDirectNames": 17,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-note-vault-tools/lib",
+        "expectedDirectNames": 2,
+        "observedDirectNames": 2,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+        "expectedDirectNames": 1,
+        "observedDirectNames": 1,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib",
+        "expectedDirectNames": 83,
+        "observedDirectNames": 83,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist",
+        "expectedDirectNames": 46,
+        "observedDirectNames": 46,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats",
+        "expectedDirectNames": 8,
+        "observedDirectNames": 8,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist",
+        "expectedDirectNames": 467,
+        "observedDirectNames": 467,
+        "complete": true
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts",
+        "expectedDirectNames": 2,
+        "observedDirectNames": 2,
+        "complete": true
+      }
+    ],
+    "directoryPins": [
+      {
+        "relative": "plugins/tocktutor/packages/tockbot-note-desktop/dist",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop/dist",
+        "full7": "16777234:1959615:501:16877:1120:1790398152621099103:1790398152621099103",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop/dist"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockbot-note-runtime/lib",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/lib",
+        "full7": "16777234:1959673:501:16877:768:1790171116572004160:1790171116572004160",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/lib"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockbot-web-clip/lib",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip/lib",
+        "full7": "16777234:1959696:501:16877:608:1790398152633161350:1790398152633161350",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip/lib"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-note-vault-tools/lib",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools/lib",
+        "full7": "16777234:1959743:501:16877:128:1788196337906789198:1788196337906789198",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools/lib"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+        "full7": "16777234:1959756:501:16877:96:1788196337907552208:1788196337907552208",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib",
+        "full7": "16777234:1959759:501:16877:2720:1790398152636610177:1790398152636610177",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist",
+        "full7": "16777234:1959894:501:16877:1536:1790398152641001346:1790398152641001346",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats",
+        "full7": "16777234:1959923:501:16877:320:1788196337920930999:1788196337920930999",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist",
+        "full7": "16777234:1959987:501:16877:15008:1791864384411500406:1791864384411500406",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist"
+      },
+      {
+        "relative": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts",
+        "absolutePath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts",
+        "full7": "16777234:176495898:501:16877:128:1789243414151019905:1789243414151019905",
+        "canonicalPath": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts"
+      }
+    ],
+    "directoryAndAncestorPostpassStable": true,
+    "postpassDirectoryCount": 10
+  },
+  "files": {
+    "expectedFiles": 679,
+    "expectedCurrentSourceFiles": 678,
+    "expectedPennivoNoticeFiles": 1,
+    "observedMetadataFiles": 679,
+    "currentSourceFull7Matches": false,
+    "postpassFileCount": 679,
+    "sourcePayloadBytesRead": 0
+  },
+  "namespace": {
+    "complete": true,
+    "extraNames": [],
+    "missingNames": [],
+    "unknownEntryWasStatOrFollowed": false
+  },
+  "limits": {
+    "sourceFileContentRehashed": false,
+    "stageTargetsReadOrStat": false,
+    "cacheOrOldOwnerRead": false,
+    "pidOrSessionQueried": false,
+    "sourceModified": false,
+    "stageWriteOrBuildRun": false,
+    "currentNamespaceOnlyNoContentFreshness": true,
+    "namespaceCompletenessClaim": true,
+    "targetWriteOrReadinessGranted": false
+  }
+}

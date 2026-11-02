@@ -1,0 +1,450 @@
+{
+  "schema": "launcher-staged-desktop-source-namespace-root-check/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "reports": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-current-source-namespace-01.json",
+      "bytes": 24664,
+      "sha256": "98776668cb6ef9f68e1574a62739dab6215a72df14eafdeb81acf4bca9c221db",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800120",
+        "uid": "501",
+        "mode": "33152",
+        "size": "24664",
+        "mtimeNs": "1793604158871603770",
+        "ctimeNs": "1793604158871603770"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-current-source-namespace-addendum-01.json",
+      "bytes": 2665,
+      "sha256": "9e6b4835300dbcf2106311366a43bb8c951fa5641fa2ea998b9f48c8669a739f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800204",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2665",
+        "mtimeNs": "1793604281635184454",
+        "ctimeNs": "1793604281635184454"
+      }
+    }
+  ],
+  "expected": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-expected-targets-01.json",
+    "bytes": 14144,
+    "sha256": "0f478de22b7ab500a793e38499d8ada70c9c416c64e16ba844d4cf6cecaf507a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521799304",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14144",
+      "mtimeNs": "1793602726828247049",
+      "ctimeNs": "1793602726828247049"
+    }
+  },
+  "originalIdentityAggregateRejected": true,
+  "originalStatusNotAcceptedAsIdentityProof": true,
+  "correction": "Root independently matched all 678 source rows and their current metadata in the separate source/runtime check; the preserved addendum independently reports 678/678 metadata matches. This check independently enumerates all ten current directories.",
+  "sourceFiles": 679,
+  "directories": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/lib",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959743",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1788196337906789198",
+        "ctimeNs": "1788196337906789198"
+      },
+      "children": 2,
+      "namesSha256": "740411b542c3d2ea856c00b0690f2c25f62a85eea147b5042daee4332b49c9a5",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959756",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1788196337907552208",
+        "ctimeNs": "1788196337907552208"
+      },
+      "children": 1,
+      "namesSha256": "5d58a5f47d462450bfc7278291d0a450c3652bb56ef901b1811dfa62929fc26a",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959759",
+        "uid": "501",
+        "mode": "16877",
+        "size": "2720",
+        "mtimeNs": "1790398152636610177",
+        "ctimeNs": "1790398152636610177"
+      },
+      "children": 83,
+      "namesSha256": "7d0027a2a5163b9894dbd7e40cf128c67e9882b0f780bdf01e64bc3c9ffaa85c",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959894",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1536",
+        "mtimeNs": "1790398152641001346",
+        "ctimeNs": "1790398152641001346"
+      },
+      "children": 46,
+      "namesSha256": "aa6b8d2708d850b6ac9c28fcaf60329c5fc7eece3e2bed223500bd2194e83a2c",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959987",
+        "uid": "501",
+        "mode": "16877",
+        "size": "15008",
+        "mtimeNs": "1791864384411500406",
+        "ctimeNs": "1791864384411500406"
+      },
+      "children": 467,
+      "namesSha256": "53012b99878f2fc55a0837d35d6ef21e36d6af98717a42a6c5950c45c8deaa4f",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959615",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1120",
+        "mtimeNs": "1790398152621099103",
+        "ctimeNs": "1790398152621099103"
+      },
+      "children": 33,
+      "namesSha256": "64c15ecfd34307534be19f1c4d31084499e6b11fb62833869b62d4201b8a3c7a",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959673",
+        "uid": "501",
+        "mode": "16877",
+        "size": "768",
+        "mtimeNs": "1790171116572004160",
+        "ctimeNs": "1790171116572004160"
+      },
+      "children": 22,
+      "namesSha256": "8959fa6beef38655d3cfc69ba1dacee6bffaea83259f26675a1a1ad11c05fcaf",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959696",
+        "uid": "501",
+        "mode": "16877",
+        "size": "608",
+        "mtimeNs": "1790398152633161350",
+        "ctimeNs": "1790398152633161350"
+      },
+      "children": 17,
+      "namesSha256": "fec1bc5986bc83fe15fe6b5e1c807bdce08a96ecd1abfe32e512ad3d693f1e04",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959923",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1788196337920930999",
+        "ctimeNs": "1788196337920930999"
+      },
+      "children": 8,
+      "namesSha256": "53393a10c7d6106a888f18d2882dc960f58826997dad56701788b792969f83f8",
+      "unknownNamesStatted": false
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176495898",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1789243414151019905",
+        "ctimeNs": "1789243414151019905"
+      },
+      "children": 2,
+      "namesSha256": "db6925efa978709728bda58f59053f193666c4cdf32f0eaaa6bd31eba199dad6",
+      "unknownNamesStatted": false
+    }
+  ],
+  "ancestorDirectoryPins": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/lib",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools/lib",
+        "dev": 16777234,
+        "ino": 1959743,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools",
+        "dev": 16777234,
+        "ino": 1959741,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages",
+        "dev": 16777234,
+        "ino": 1959611,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor",
+        "dev": 16777234,
+        "ino": 1959607,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins",
+        "dev": 16777234,
+        "ino": 1959516,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+        "dev": 16777234,
+        "ino": 1959756,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "dev": 16777234,
+        "ino": 1959754,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib",
+        "dev": 16777234,
+        "ino": 1959759,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist",
+        "dev": 16777234,
+        "ino": 1959894,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+        "dev": 16777234,
+        "ino": 1959890,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist",
+        "dev": 16777234,
+        "ino": 1959987,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+        "dev": 16777234,
+        "ino": 1959984,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop/dist",
+        "dev": 16777234,
+        "ino": 1959615,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop",
+        "dev": 16777234,
+        "ino": 1959612,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/lib",
+        "dev": 16777234,
+        "ino": 1959673,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime",
+        "dev": 16777234,
+        "ino": 1959671,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip/lib",
+        "dev": 16777234,
+        "ino": 1959696,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip",
+        "dev": 16777234,
+        "ino": 1959694,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats",
+        "dev": 16777234,
+        "ino": 1959923,
+        "uid": 501,
+        "mode": 16877
+      }
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts",
+        "dev": 16777234,
+        "ino": 176495898,
+        "uid": 501,
+        "mode": 16877
+      }
+    }
+  ],
+  "smallSources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/client.d.ts",
+      "bytes": 3197,
+      "sha256": "cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488312",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3197",
+        "mtimeNs": "1791439540590149206",
+        "ctimeNs": "1791439540590149206"
+      },
+      "nlink": 1
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES/Pennivo.txt",
+      "bytes": 1180,
+      "sha256": "da931a6b18e0b80dbd9f1b952074f030b90a8d05ab3baccf12db9d76d3c7ce45",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959757",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1180",
+        "mtimeNs": "1788196337907580250",
+        "ctimeNs": "1788438772374788812"
+      },
+      "nlink": 1
+    }
+  ],
+  "namespaceComplete": true,
+  "extraNames": 0,
+  "missingNames": 0,
+  "unknownEntryStattedOrFollowed": false,
+  "limits": {
+    "nonAtomicInterval": true,
+    "noStageCopyTargetReadOrWrite": true,
+    "noOwnerOrGOOrRuntimeReadinessGrant": true,
+    "noPayloadRehashFor678Files": true,
+    "noSourceModification": true,
+    "noPIDQuery": true
+  }
+}

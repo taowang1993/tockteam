@@ -1,0 +1,202 @@
+{
+  "schema": "launcher-staged-file-refresh-review/v1",
+  "verdict": "NEEDS_REVISION_BEFORE_LIVE_REFRESH",
+  "confirmedFindingCount": 3,
+  "liveExecutionAuthorized": false,
+  "scope": {
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+      "bytes": 12950,
+      "sha256": "1ccbf872c3683db32762becb4a0ccd79f90f9fcfe2ac33bca99ce68a25703ddf",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521800372",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12950",
+        "mtimeNs": "1793604508863307617",
+        "ctimeNs": "1793604508863307617"
+      }
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.test.mjs",
+      "bytes": 3388,
+      "sha256": "e682b6b414364e3f6dfcd98c7a7a1e183be3de9698cc9fe6084f693eb54d7b0c",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521800373",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3388",
+        "mtimeNs": "1793604400846045690",
+        "ctimeNs": "1793604400846045690"
+      }
+    },
+    "redReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-red-01.json",
+      "bytes": 3947,
+      "sha256": "4cf2be707bcf5abd0e01ef1ba9a18b0abb266470d4746423d645156214ec037d",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521800399",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3947",
+        "mtimeNs": "1793604417430628566",
+        "ctimeNs": "1793604417430628566"
+      },
+      "status": 1
+    },
+    "greenReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-green-01.json",
+      "bytes": 2366,
+      "sha256": "017512af885161f2d7f1f54081d63f6fcc97166ea885f9293bd4f0f66d157927",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521800489",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2366",
+        "mtimeNs": "1793604543385269118",
+        "ctimeNs": "1793604543385269118"
+      },
+      "status": 0
+    },
+    "reviewReferences": [
+      {
+        "name": "code-simplification",
+        "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "bytes": 4631,
+        "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993",
+        "full7": {
+          "dev": "16777234",
+          "ino": "480100",
+          "uid": "501",
+          "mode": "33188",
+          "size": "4631",
+          "mtimeNs": "1788113946000000000",
+          "ctimeNs": "1788114033792015704"
+        }
+      },
+      {
+        "name": "security-and-hardening",
+        "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "bytes": 7685,
+        "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140",
+        "full7": {
+          "dev": "16777234",
+          "ino": "480102",
+          "uid": "501",
+          "mode": "33188",
+          "size": "7685",
+          "mtimeNs": "1788113946000000000",
+          "ctimeNs": "1788114033792471405"
+        }
+      },
+      {
+        "name": "performance-optimization",
+        "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+        "bytes": 6484,
+        "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9",
+        "full7": {
+          "dev": "16777234",
+          "ino": "480101",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6484",
+          "mtimeNs": "1788113946000000000",
+          "ctimeNs": "1788114033792257533"
+        }
+      }
+    ],
+    "reviewApplied": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "method": "Static bounded-source review only. No helper/test code was imported or executed; no repository, live stage/source/cache, process, or old owner state was inspected."
+  },
+  "findings": [
+    {
+      "id": "P2-COPY-IDENTITY-ADVANCEMENT",
+      "priority": 2,
+      "location": {
+        "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+        "lines": [
+          159,
+          173
+        ]
+      },
+      "evidence": "createCopy checks initial dev, uid, nlink and exact mode, but its post-write fstat rechecks only size and nlink before the final identity is captured. metadata() later rejects group/world-writable mode but permits execute bits, so a changed mode such as 0755 could become the recorded output identity and pass sealing.",
+      "requiredChange": "Before sealing, require post-write descriptor dev/ino/uid/mode to equal the initial dev/ino/uid/mode and the exact requested mode; retain size/nlink/content checks.",
+      "requiredTests": [
+        "Inject a mode change between initial and post-write fstat; assert failure before any target rename.",
+        "Inject dev/ino/uid identity changes where the fixture port can model them; assert failure and preserve owner artifacts."
+      ]
+    },
+    {
+      "id": "P2-EXACT-FOUR-MAPPING",
+      "priority": 2,
+      "location": {
+        "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+        "lines": [
+          61,
+          73
+        ]
+      },
+      "evidence": "The helper accepts one to four arbitrary normalized source/target rows. It can report complete after refreshing a subset, so it does not itself enforce the four approved stale paths or their source correspondence.",
+      "requiredChange": "Bind the exact four source→target mappings in the planner/caller and reject omitted, substituted, duplicate, or extra rows before creating any copies.",
+      "requiredTests": [
+        "Pass a three-row subset and a four-row mapping with one substituted target; both must fail before creating backups/temps or renaming.",
+        "Pass the exact four mappings and assert deterministic order."
+      ]
+    },
+    {
+      "id": "P2-PARTIAL-PREPARE-RECEIPT",
+      "priority": 2,
+      "location": {
+        "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+        "lines": [
+          90,
+          93,
+          162,
+          190
+        ]
+      },
+      "evidence": "A backup is not added to prepared until both the backup and next copy succeed. If next-copy creation fails, createdPaths names files but the error receipt omits a completed backup pin and does not say whether a created copy was completed or partial.",
+      "requiredChange": "Record each completed copy’s size/hash/full7 in receipt state immediately after createCopy succeeds, and mark an in-progress copy explicitly incomplete on write/close failure. Keep preserving files; do not add cleanup or automatic rollback.",
+      "requiredTests": [
+        "Fail during the next copy after a backup completes; assert the error receipt pins the backup and marks the temp incomplete.",
+        "Fail during copy write/close; assert the created path is retained as uncertain and no rename/deletion occurs."
+      ]
+    }
+  ],
+  "testEvidence": {
+    "red": {
+      "status": 1,
+      "failed": 1,
+      "reason": "The stub retained old target bytes; fixture setup succeeded."
+    },
+    "green": {
+      "status": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    "coverage": "One happy-path test verifies four fixture replacements, backup bytes, and 0644 mode. Failure injection, interruption, exact-map rejection, and rename-boundary preservation remain untested."
+  },
+  "assessment": {
+    "positive": "The helper validates normalized paths and ancestor identities, requires same-device directories, rejects symlinks and nlink != 1, hashes exact byte bounds through no-follow descriptors, stages backups and next files before the first rename, rechecks inputs before rename, preserves failure state without rollback, and fsyncs target parent directories after replacement.",
+    "conditionsBeforeLiveUse": [
+      "Resolve all three findings and add private-fixture failure tests.",
+      "A separate caller/launch review must enforce the exact four approved mappings, fresh owner marker, source full7/content pins, and pre/post guards.",
+      "Treat the API as ordinary-drift detection only. Path guards followed by rename are not atomic compare-and-swap and do not protect against hostile same-UID actors.",
+      "On interruption/error, preserve backups, temps, and receipts; stop without automatic replay or rollback.",
+      "Complete the planned full-stage comparison allowing only four target rows and three target-parent mtime/ctime fields to differ; verify source, dist, runtime, and config remain pinned."
+    ],
+    "limits": [
+      "No live stage/source comparison was run or authorized.",
+      "This review does not authorize a refresh launch, product build, app launch, or output acceptance.",
+      "The single green test is not evidence for broad failure-path behavior."
+    ]
+  }
+}

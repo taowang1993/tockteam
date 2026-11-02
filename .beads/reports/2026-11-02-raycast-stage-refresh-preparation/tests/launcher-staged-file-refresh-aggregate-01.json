@@ -1,0 +1,111 @@
+{
+  "schema": "launcher-staged-file-refresh-test-run/v1",
+  "phase": "AGGREGATE GREEN",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-02.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work"
+  },
+  "pins": {
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+      "bytes": 14646,
+      "sha256": "25e0e5206472a5a0ec1ede8978ab9f0c37d6e99ac65d4fb09ffdca6acbec2289",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800372",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14646",
+        "mtimeNs": "1793605197914784679",
+        "ctimeNs": "1793605197914784679"
+      }
+    },
+    "happy": {
+      "name": "launcher-staged-file-refresh-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.test.mjs",
+      "bytes": 3388,
+      "sha256": "e682b6b414364e3f6dfcd98c7a7a1e183be3de9698cc9fe6084f693eb54d7b0c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800373",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3388",
+        "mtimeNs": "1793604400846045690",
+        "ctimeNs": "1793604400846045690"
+      }
+    },
+    "regressions": {
+      "name": "launcher-staged-file-refresh-regressions-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs",
+      "bytes": 4209,
+      "sha256": "87b4a36b27e82725ac66e33a485c6194143e3f17c64f0d2700f51a9e141bad24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800888",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4209",
+        "mtimeNs": "1793604908510292689",
+        "ctimeNs": "1793604908510292689"
+      }
+    },
+    "mapping": {
+      "name": "launcher-staged-desktop-plan-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-01.test.mjs",
+      "bytes": 5724,
+      "sha256": "e0be0e735ac1d33b5d77b9708ec3b5d835f4480f9b83b31665e2f7cd6ceddaec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521801127",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5724",
+        "mtimeNs": "1793605160686177110",
+        "ctimeNs": "1793605160686177110"
+      }
+    },
+    "boundaries": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-02.test.mjs",
+      "bytes": 13558,
+      "sha256": "a16c15d9def334ff63b18df05926e8996df261f0325ffdf2795788249da61fc6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521801102",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13558",
+        "mtimeNs": "1793605114037948200",
+        "ctimeNs": "1793605114037948200"
+      }
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "stdout": "TAP version 13\n# Subtest: desktop plan rejects an omitted approved bundle\nok 1 - desktop plan rejects an omitted approved bundle\n  ---\n  duration_ms: 1.138959\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects a substituted destination\nok 2 - desktop plan rejects a substituted destination\n  ---\n  duration_ms: 0.380166\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects a substituted source\nok 3 - desktop plan rejects a substituted source\n  ---\n  duration_ms: 0.110584\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects a duplicate bundle\nok 4 - desktop plan rejects a duplicate bundle\n  ---\n  duration_ms: 0.077667\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects an extra bundle\nok 5 - desktop plan rejects an extra bundle\n  ---\n  duration_ms: 0.080292\n  type: 'test'\n  ...\n# Subtest: desktop plan preserves the four approved mappings in order\nok 6 - desktop plan preserves the four approved mappings in order\n  ---\n  duration_ms: 0.367042\n  type: 'test'\n  ...\n# Subtest: desktop plan snapshots source and target identity data\nok 7 - desktop plan snapshots source and target identity data\n  ---\n  duration_ms: 0.096375\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects a reordered mapping\nok 8 - desktop plan rejects a reordered mapping\n  ---\n  duration_ms: 0.081875\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects an invalid source digest\nok 9 - desktop plan rejects an invalid source digest\n  ---\n  duration_ms: 0.095375\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects inconsistent old byte metadata\nok 10 - desktop plan rejects inconsistent old byte metadata\n  ---\n  duration_ms: 0.213541\n  type: 'test'\n  ...\n# Subtest: desktop plan rejects a changed source owner\nok 11 - desktop plan rejects a changed source owner\n  ---\n  duration_ms: 0.111667\n  type: 'test'\n  ...\n# Subtest: refresh replaces the four requested files and preserves their old bytes\nok 12 - refresh replaces the four requested files and preserves their old bytes\n  ---\n  duration_ms: 190.187333\n  type: 'test'\n  ...\n# Subtest: all four backups and next files verify before first rename; sources and unrelated full7 stay fixed\nok 13 - all four backups and next files verify before first rename; sources and unrelated full7 stay fixed\n  ---\n  duration_ms: 195.685583\n  type: 'test'\n  ...\n# Subtest: initial source drift preserves all targets\nok 14 - initial source drift preserves all targets\n  ---\n  duration_ms: 3.613375\n  type: 'test'\n  ...\n# Subtest: initial target drift is refused without overwriting the changed target\nok 15 - initial target drift is refused without overwriting the changed target\n  ---\n  duration_ms: 2.616542\n  type: 'test'\n  ...\n# Subtest: initial owner identity drift stops before creating files\nok 16 - initial owner identity drift stops before creating files\n  ---\n  duration_ms: 2.595708\n  type: 'test'\n  ...\n# Subtest: initial marker drift stops before creating files\nok 17 - initial marker drift stops before creating files\n  ---\n  duration_ms: 2.785334\n  type: 'test'\n  ...\n# Subtest: initial base identity drift is refused\nok 18 - initial base identity drift is refused\n  ---\n  duration_ms: 2.620834\n  type: 'test'\n  ...\n# Subtest: prepared callback source drift is detected without replacement\nok 19 - prepared callback source drift is detected without replacement\n  ---\n  duration_ms: 62.9055\n  type: 'test'\n  ...\n# Subtest: prepared callback target drift is detected without replacement\nok 20 - prepared callback target drift is detected without replacement\n  ---\n  duration_ms: 64.151208\n  type: 'test'\n  ...\n# Subtest: prepared callback temp drift is detected without replacement\nok 21 - prepared callback temp drift is detected without replacement\n  ---\n  duration_ms: 64.767167\n  type: 'test'\n  ...\n# Subtest: prepared callback backup drift is detected without replacement\nok 22 - prepared callback backup drift is detected without replacement\n  ---\n  duration_ms: 61.860166\n  type: 'test'\n  ...\n# Subtest: beforeRename callback source drift is detected without replacement\nok 23 - beforeRename callback source drift is detected without replacement\n  ---\n  duration_ms: 62.182917\n  type: 'test'\n  ...\n# Subtest: beforeRename callback target drift is detected without replacement\nok 24 - beforeRename callback target drift is detected without replacement\n  ---\n  duration_ms: 59.860292\n  type: 'test'\n  ...\n# Subtest: beforeRename callback temp drift is detected without replacement\nok 25 - beforeRename callback temp drift is detected without replacement\n  ---\n  duration_ms: 59.809875\n  type: 'test'\n  ...\n# Subtest: beforeRename callback backup drift is detected without replacement\nok 26 - beforeRename callback backup drift is detected without replacement\n  ---\n  duration_ms: 61.935417\n  type: 'test'\n  ...\n# Subtest: next-copy mode drift is rejected before any rename\nok 27 - next-copy mode drift is rejected before any rename\n  ---\n  duration_ms: 60.150292\n  type: 'test'\n  ...\n# Subtest: symlink source is rejected without following it\nok 28 - symlink source is rejected without following it\n  ---\n  duration_ms: 3.195625\n  type: 'test'\n  ...\n# Subtest: hard-linked source is rejected\nok 29 - hard-linked source is rejected\n  ---\n  duration_ms: 3.961542\n  type: 'test'\n  ...\n# Subtest: wrong expected device refuses before writing\nok 30 - wrong expected device refuses before writing\n  ---\n  duration_ms: 2.788917\n  type: 'test'\n  ...\n# Subtest: wrong source SHA preserves target\nok 31 - wrong source SHA preserves target\n  ---\n  duration_ms: 11.379125\n  type: 'test'\n  ...\n# Subtest: wrong old-target SHA preserves target\nok 32 - wrong old-target SHA preserves target\n  ---\n  duration_ms: 4.329167\n  type: 'test'\n  ...\n# Subtest: smaller forged source byte cap cannot authorize a partial copy\nok 33 - smaller forged source byte cap cannot authorize a partial copy\n  ---\n  duration_ms: 2.638208\n  type: 'test'\n  ...\n# Subtest: smaller forged old-target byte cap cannot authorize a partial copy\nok 34 - smaller forged old-target byte cap cannot authorize a partial copy\n  ---\n  duration_ms: 2.484291\n  type: 'test'\n  ...\n# Subtest: zero-byte source and target files refresh successfully\nok 35 - zero-byte source and target files refresh successfully\n  ---\n  duration_ms: 113.550209\n  type: 'test'\n  ...\n# Subtest: short reads and writes copy non-empty files\nok 36 - short reads and writes copy non-empty files\n  ---\n  duration_ms: 235.297709\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 1 stops before rename\nok 37 - staging file fsync failure boundary 1 stops before rename\n  ---\n  duration_ms: 5.174583\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 2 stops before rename\nok 38 - staging file fsync failure boundary 2 stops before rename\n  ---\n  duration_ms: 11.668625\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 3 stops before rename\nok 39 - staging file fsync failure boundary 3 stops before rename\n  ---\n  duration_ms: 19.188375\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 4 stops before rename\nok 40 - staging file fsync failure boundary 4 stops before rename\n  ---\n  duration_ms: 33.958791\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 5 stops before rename\nok 41 - staging file fsync failure boundary 5 stops before rename\n  ---\n  duration_ms: 33.347125\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 6 stops before rename\nok 42 - staging file fsync failure boundary 6 stops before rename\n  ---\n  duration_ms: 42.480792\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 7 stops before rename\nok 43 - staging file fsync failure boundary 7 stops before rename\n  ---\n  duration_ms: 48.267208\n  type: 'test'\n  ...\n# Subtest: staging file fsync failure boundary 8 stops before rename\nok 44 - staging file fsync failure boundary 8 stops before rename\n  ---\n  duration_ms: 54.463791\n  type: 'test'\n  ...\n# Subtest: rename failure 1 retains earlier replacements, all backups, and pending name\nok 45 - rename failure 1 retains earlier replacements, all backups, and pending name\n  ---\n  duration_ms: 73.865542\n  type: 'test'\n  ...\n# Subtest: rename failure 2 retains earlier replacements, all backups, and pending name\nok 46 - rename failure 2 retains earlier replacements, all backups, and pending name\n  ---\n  duration_ms: 87.093125\n  type: 'test'\n  ...\n# Subtest: rename failure 3 retains earlier replacements, all backups, and pending name\nok 47 - rename failure 3 retains earlier replacements, all backups, and pending name\n  ---\n  duration_ms: 100.608375\n  type: 'test'\n  ...\n# Subtest: rename failure 4 retains earlier replacements, all backups, and pending name\nok 48 - rename failure 4 retains earlier replacements, all backups, and pending name\n  ---\n  duration_ms: 116.018084\n  type: 'test'\n  ...\n# Subtest: first parent-directory fsync failure records first swap and pending target\nok 49 - first parent-directory fsync failure records first swap and pending target\n  ---\n  duration_ms: 75.516041\n  type: 'test'\n  ...\n# Subtest: async progress function rejects before file creation\nok 50 - async progress function rejects before file creation\n  ---\n  duration_ms: 2.611375\n  type: 'test'\n  ...\n# Subtest: thenable progress result rejects before file creation\nok 51 - thenable progress result rejects before file creation\n  ---\n  duration_ms: 3.035333\n  type: 'test'\n  ...\n# Subtest: owner filename collision is preserved\nok 52 - owner filename collision is preserved\n  ---\n  duration_ms: 3.1535\n  type: 'test'\n  ...\n# Subtest: duplicate source and escaping path reject before writes\nok 53 - duplicate source and escaping path reject before writes\n  ---\n  duration_ms: 2.462292\n  type: 'test'\n  ...\n# Subtest: changed published file stops before next rename without rollback\nok 54 - changed published file stops before next rename without rollback\n  ---\n  duration_ms: 74.957125\n  type: 'test'\n  ...\n# Subtest: permission drift on a staged copy stops before any target replacement\nok 55 - permission drift on a staged copy stops before any target replacement\n  ---\n  duration_ms: 38.344792\n  type: 'test'\n  ...\n# Subtest: a preparation failure retains the completed backup pin in its receipt\nok 56 - a preparation failure retains the completed backup pin in its receipt\n  ---\n  duration_ms: 29.908\n  type: 'test'\n  ...\n1..56\n# tests 56\n# suites 0\n# pass 56\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1977.610334\n",
+  "stderr": "",
+  "scope": "only the listed private-fixture or pure-data test files; no live stage or app execution"
+}

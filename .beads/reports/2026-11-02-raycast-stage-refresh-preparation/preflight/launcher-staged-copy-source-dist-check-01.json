@@ -1,0 +1,145 @@
+{
+  "schema": "launcher-staged-copy-source-dist-check/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "outputPin": {
+    "relative": "actual/outputs.json",
+    "bytes": 35153,
+    "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521796756",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35153",
+      "mtimeNs": "1793599665036374608",
+      "ctimeNs": "1793599665036374608"
+    },
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json"
+  },
+  "dist": {
+    "entries": 225,
+    "files": 207,
+    "directories": 18,
+    "symlinks": 0,
+    "fileBytes": 66656576,
+    "postReadVerified": true,
+    "metadataSha256": "ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6"
+  },
+  "sourceFiles": [
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/client.js",
+      "relative": "dist/client.js",
+      "bytes": 669587,
+      "sha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796172",
+        "uid": "501",
+        "mode": "33188",
+        "size": "669587",
+        "mtimeNs": "1793598833533836288",
+        "ctimeNs": "1793598833533836288"
+      },
+      "nlink": 1
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/client.js.map",
+      "relative": "dist/client.js.map",
+      "bytes": 1277836,
+      "sha256": "7dd6bdf00d18fccccaa5d8fb4c875be6ab13db4fb1bd7d5ffd14df89bc0a9ce0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796171",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1277836",
+        "mtimeNs": "1793598833533872413",
+        "ctimeNs": "1793598833533872413"
+      },
+      "nlink": 1
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/skins/client.js",
+      "relative": "dist/plugins/skins/client.js",
+      "bytes": 1954522,
+      "sha256": "e654b8c278cbca2273c791ec4eac2bf58658adaa44c4691b1b00fb85764a894e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796167",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1954522",
+        "mtimeNs": "1793598833520388571",
+        "ctimeNs": "1793598833520388571"
+      },
+      "nlink": 1
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/trusted-raycast/runtime.js",
+      "relative": "dist/plugins/trusted-raycast/runtime.js",
+      "bytes": 132913,
+      "sha256": "1af2767994f983046db3e6c9fd3ff0f0c64081f7ef3f06ca9cb37adcfc65308d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796131",
+        "uid": "501",
+        "mode": "33188",
+        "size": "132913",
+        "mtimeNs": "1793598832955759456",
+        "ctimeNs": "1793598832955759456"
+      },
+      "nlink": 1
+    }
+  ],
+  "hostDeclaration": {
+    "path": "/Users/taowang/projects/tockteam/host.d.ts",
+    "bytes": 22236,
+    "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488313",
+      "uid": "501",
+      "mode": "33188",
+      "size": "22236",
+      "mtimeNs": "1793598833893611993",
+      "ctimeNs": "1793598833893611993"
+    }
+  },
+  "codePins": [
+    {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      }
+    },
+    {
+      "name": "launcher-build-tree-verifier-01.mjs",
+      "bytes": 13944,
+      "sha256": "58d3255aff0746d5c4396b4f040eeafa5d1b94491ddb4d8ee74440b8f2736630",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521777842",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13944",
+        "mtimeNs": "1793589761071299390",
+        "ctimeNs": "1793589761071299390"
+      }
+    }
+  ],
+  "limits": {
+    "readOnly": true,
+    "sourcePhysicalEpochUnchanged": true,
+    "noStageCopyTargetInspection": true,
+    "noBuildOrStageWriteOrOwnershipGrant": true,
+    "nonAtomicInterval": true
+  }
+}

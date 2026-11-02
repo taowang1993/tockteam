@@ -1,0 +1,194 @@
+{
+  "schema": "launcher-stage-refresh-preparation-checkpoint/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "sourceHead": "b31718ba56b94d6cccb80698af1cd2b66fe9bea6",
+  "productSource": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "scope": "Tested guarded file-copy mechanism and exact desktop planner, plus read-only four-target/source preflight summaries. These are preparation artifacts, not a live refresh result.",
+  "filePlan": [
+    {
+      "source": "dist/client.js",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js",
+      "sourcePin": {
+        "bytes": 669587,
+        "sha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796172",
+          "uid": "501",
+          "mode": "33188",
+          "size": "669587",
+          "mtimeNs": "1793598833533836288",
+          "ctimeNs": "1793598833533836288"
+        }
+      },
+      "targetPin": {
+        "bytes": 657893,
+        "sha256": "260b2b3605a606b3e10fbf4f13f5977806a3bcb0f0f27248de94b288bb0fe4ce",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469411290",
+          "uid": "501",
+          "mode": "33188",
+          "size": "657893",
+          "mtimeNs": "1793331224240067153",
+          "ctimeNs": "1793331224240067153"
+        }
+      },
+      "targetNlink": 1
+    },
+    {
+      "source": "dist/client.js.map",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js.map",
+      "sourcePin": {
+        "bytes": 1277836,
+        "sha256": "7dd6bdf00d18fccccaa5d8fb4c875be6ab13db4fb1bd7d5ffd14df89bc0a9ce0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796171",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1277836",
+          "mtimeNs": "1793598833533872413",
+          "ctimeNs": "1793598833533872413"
+        }
+      },
+      "targetPin": {
+        "bytes": 1250607,
+        "sha256": "2fb78ad1f1eaedf12400f17e041fc3a0b39e80d56a4c51b379c7d055555cea7d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469411291",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1250607",
+          "mtimeNs": "1793331224243538648",
+          "ctimeNs": "1793331224243538648"
+        }
+      },
+      "targetNlink": 1
+    },
+    {
+      "source": "dist/plugins/skins/client.js",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+      "sourcePin": {
+        "bytes": 1954522,
+        "sha256": "e654b8c278cbca2273c791ec4eac2bf58658adaa44c4691b1b00fb85764a894e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796167",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1954522",
+          "mtimeNs": "1793598833520388571",
+          "ctimeNs": "1793598833520388571"
+        }
+      },
+      "targetPin": {
+        "bytes": 1953640,
+        "sha256": "3defd363de430779968e9112e4cd9dc571a423a2155143408c08205e65bccfd5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469420595",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1953640",
+          "mtimeNs": "1793331225346597919",
+          "ctimeNs": "1793331225346597919"
+        }
+      },
+      "targetNlink": 1
+    },
+    {
+      "source": "dist/plugins/trusted-raycast/runtime.js",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+      "sourcePin": {
+        "bytes": 132913,
+        "sha256": "1af2767994f983046db3e6c9fd3ff0f0c64081f7ef3f06ca9cb37adcfc65308d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796131",
+          "uid": "501",
+          "mode": "33188",
+          "size": "132913",
+          "mtimeNs": "1793598832955759456",
+          "ctimeNs": "1793598832955759456"
+        }
+      },
+      "targetPin": {
+        "bytes": 123722,
+        "sha256": "7a6aef508cca38c9b24efd3e977456d0d28db679c82a19ea02c4ec73de533538",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469411305",
+          "uid": "501",
+          "mode": "33188",
+          "size": "123722",
+          "mtimeNs": "1793331224246521174",
+          "ctimeNs": "1793331224246521174"
+        }
+      },
+      "targetNlink": 1
+    }
+  ],
+  "proposedStageByteDelta": 48996,
+  "expectedBeforeStagePhysicalEpoch": "a01f537d06b28c953643d99cdad2f51e779f23f3060e00f79df76a28acb88a53",
+  "sourceDistPhysicalEpoch": "ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6",
+  "tests": {
+    "selectedFiles": 6,
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "aggregate": {
+      "name": "launcher-staged-file-refresh-aggregate-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-aggregate-02.json",
+      "bytes": 16968,
+      "sha256": "95eca9f47f9cb39002c0bf076d6afee596fde7e41d86a76662bc482d06c8600c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521803772",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16968",
+        "mtimeNs": "1793605523768290327",
+        "ctimeNs": "1793605523768290327"
+      }
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-review-03.json",
+    "bytes": 10411,
+    "sha256": "81b8d228e0436441fc672942cabf47df6a407c5193b38c1b621f8cdf40817598",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521804067",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10411",
+      "mtimeNs": "1793605615621594309",
+      "ctimeNs": "1793605615621594309"
+    }
+  },
+  "preservedErrors": {
+    "boundaryDraft01": "Rejected before test execution for two fixture setup errors; corrected02 retains42cases.",
+    "namespace01": "Original false aggregate preserved; correction and independent Root namespace check admitted.",
+    "readerLF": "Root console transport newline comparison error preserved and corrected using exact file bytes.",
+    "testSelection": "Regression green01 ran the two regression cases through Node automatic test mode; an extra listed happy file was not selected without --test. Both aggregate runs use explicit --test; final60 covers all6files."
+  },
+  "contents": "This checkpoint archives the tested helper, its six selected test files, historic helper snapshots, test and review receipts, and bounded preflight summaries. Larger upstream comparison/manifest parts remain at their pinned original locations; this is not a complete archive of every preparation input.",
+  "remaining": [
+    "Implement and review the actual caller using the returned exact-four plan.",
+    "Create a fresh owner and concrete single-use Root/strong GO.",
+    "Before writing require the full staged tree to match authenticated rows and physical epoch a01f.",
+    "After writing require only four content rows and three parent timestamp changes; preserve all other physical metadata.",
+    "Verify source/dist/Node/config stability and actual process/FD/log/TMP cleanup; bind real tool terminal and peer review.",
+    "Complete remaining macOS packaging, GUI/native/installed/provider/fidelity/human/full-goal gates."
+  ],
+  "limits": {
+    "noActualStageWrite": true,
+    "noOwnerOrGO": true,
+    "noCPURebuild": true,
+    "noAppNativeOrThirdPartyExtensionRuntime": true,
+    "nonAtomicOrdinaryDriftOnly": true,
+    "fullGoalComplete": false
+  }
+}

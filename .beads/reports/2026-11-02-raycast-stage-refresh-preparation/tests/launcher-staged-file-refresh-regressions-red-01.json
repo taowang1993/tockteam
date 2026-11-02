@@ -1,0 +1,63 @@
+{
+  "schema": "launcher-staged-file-refresh-test-run/v1",
+  "phase": "REGRESSION RED",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work"
+  },
+  "pins": {
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+      "bytes": 12950,
+      "sha256": "1ccbf872c3683db32762becb4a0ccd79f90f9fcfe2ac33bca99ce68a25703ddf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800372",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12950",
+        "mtimeNs": "1793604508863307617",
+        "ctimeNs": "1793604508863307617"
+      }
+    },
+    "test": {
+      "name": "launcher-staged-file-refresh-regressions-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs",
+      "bytes": 4209,
+      "sha256": "87b4a36b27e82725ac66e33a485c6194143e3f17c64f0d2700f51a9e141bad24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800888",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4209",
+        "mtimeNs": "1793604908510292689",
+        "ctimeNs": "1793604908510292689"
+      }
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "stdout": "TAP version 13\n# Subtest: permission drift on a staged copy stops before any target replacement\nnot ok 1 - permission drift on a staged copy stops before any target replacement\n  ---\n  duration_ms: 130.824792\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs:46:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs:56:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n# Subtest: a preparation failure retains the completed backup pin in its receipt\nnot ok 2 - a preparation failure retains the completed backup pin in its receipt\n  ---\n  duration_ms: 12.594875\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs:61:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 1\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 1\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs:71:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 0\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 146.274834\n",
+  "stderr": "",
+  "scope": "private owned fixtures only; no live stage or app execution"
+}

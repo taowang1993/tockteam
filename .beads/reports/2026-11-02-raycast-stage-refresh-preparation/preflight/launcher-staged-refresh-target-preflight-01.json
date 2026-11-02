@@ -1,0 +1,365 @@
+{
+  "schema": "launcher-staged-refresh-target-preflight/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "comparison": {
+    "name": "launcher-staged-desktop-saved-copy-comparison-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-saved-copy-comparison-01.json",
+    "bytes": 19562,
+    "sha256": "5f672d7b7deb443366ae1c1eff8714dc66f32f960a24618554341959c8f4a44d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521799610",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19562",
+      "mtimeNs": "1793603308902598218",
+      "ctimeNs": "1793603308902598218"
+    }
+  },
+  "sourceEvidence": {
+    "name": "launcher-staged-copy-source-dist-check-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-copy-source-dist-check-01.json",
+    "bytes": 4328,
+    "sha256": "03ad5423d60a9ac39f98266f1f8c1bd99984c5a1fe56b54ef03f96d130c8f9ca",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521800149",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4328",
+      "mtimeNs": "1793604207300826000",
+      "ctimeNs": "1793604207300826000"
+    }
+  },
+  "files": [
+    {
+      "source": "dist/client.js",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js",
+      "sourcePin": {
+        "bytes": 669587,
+        "sha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796172",
+          "uid": "501",
+          "mode": "33188",
+          "size": "669587",
+          "mtimeNs": "1793598833533836288",
+          "ctimeNs": "1793598833533836288"
+        }
+      },
+      "targetPin": {
+        "bytes": 657893,
+        "sha256": "260b2b3605a606b3e10fbf4f13f5977806a3bcb0f0f27248de94b288bb0fe4ce",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469411290",
+          "uid": "501",
+          "mode": "33188",
+          "size": "657893",
+          "mtimeNs": "1793331224240067153",
+          "ctimeNs": "1793331224240067153"
+        }
+      },
+      "targetNlink": 1
+    },
+    {
+      "source": "dist/client.js.map",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js.map",
+      "sourcePin": {
+        "bytes": 1277836,
+        "sha256": "7dd6bdf00d18fccccaa5d8fb4c875be6ab13db4fb1bd7d5ffd14df89bc0a9ce0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796171",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1277836",
+          "mtimeNs": "1793598833533872413",
+          "ctimeNs": "1793598833533872413"
+        }
+      },
+      "targetPin": {
+        "bytes": 1250607,
+        "sha256": "2fb78ad1f1eaedf12400f17e041fc3a0b39e80d56a4c51b379c7d055555cea7d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469411291",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1250607",
+          "mtimeNs": "1793331224243538648",
+          "ctimeNs": "1793331224243538648"
+        }
+      },
+      "targetNlink": 1
+    },
+    {
+      "source": "dist/plugins/skins/client.js",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+      "sourcePin": {
+        "bytes": 1954522,
+        "sha256": "e654b8c278cbca2273c791ec4eac2bf58658adaa44c4691b1b00fb85764a894e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796167",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1954522",
+          "mtimeNs": "1793598833520388571",
+          "ctimeNs": "1793598833520388571"
+        }
+      },
+      "targetPin": {
+        "bytes": 1953640,
+        "sha256": "3defd363de430779968e9112e4cd9dc571a423a2155143408c08205e65bccfd5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469420595",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1953640",
+          "mtimeNs": "1793331225346597919",
+          "ctimeNs": "1793331225346597919"
+        }
+      },
+      "targetNlink": 1
+    },
+    {
+      "source": "dist/plugins/trusted-raycast/runtime.js",
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+      "sourcePin": {
+        "bytes": 132913,
+        "sha256": "1af2767994f983046db3e6c9fd3ff0f0c64081f7ef3f06ca9cb37adcfc65308d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796131",
+          "uid": "501",
+          "mode": "33188",
+          "size": "132913",
+          "mtimeNs": "1793598832955759456",
+          "ctimeNs": "1793598832955759456"
+        }
+      },
+      "targetPin": {
+        "bytes": 123722,
+        "sha256": "7a6aef508cca38c9b24efd3e977456d0d28db679c82a19ea02c4ec73de533538",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469411305",
+          "uid": "501",
+          "mode": "33188",
+          "size": "123722",
+          "mtimeNs": "1793331224246521174",
+          "ctimeNs": "1793331224246521174"
+        }
+      },
+      "targetNlink": 1
+    }
+  ],
+  "directories": [
+    {
+      "path": "dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521794889",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1152",
+        "mtimeNs": "1793598833896028532",
+        "ctimeNs": "1793598833896028532"
+      }
+    },
+    {
+      "path": ".",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469411288",
+        "uid": "501",
+        "mode": "16877",
+        "size": "256",
+        "mtimeNs": "1792374321714940100",
+        "ctimeNs": "1792374321714940100"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/desktop",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469406356",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1792374321714825308",
+        "ctimeNs": "1792374321714825308"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469268515",
+        "uid": "501",
+        "mode": "16877",
+        "size": "576",
+        "mtimeNs": "1792374333676978250",
+        "ctimeNs": "1792374333676978250"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469233572",
+        "uid": "501",
+        "mode": "16877",
+        "size": "6592",
+        "mtimeNs": "1792374328073463258",
+        "ctimeNs": "1792374328073463258"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469233478",
+        "uid": "501",
+        "mode": "16877",
+        "size": "352",
+        "mtimeNs": "1792374337845003478",
+        "ctimeNs": "1792374337845003478"
+      }
+    },
+    {
+      "path": ".stage",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469202001",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1792374336501828450",
+        "ctimeNs": "1792374336501828450"
+      }
+    },
+    {
+      "path": "dist/plugins/skins",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796102",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793598833520248986",
+        "ctimeNs": "1793598833520248986"
+      }
+    },
+    {
+      "path": "dist/plugins",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796095",
+        "uid": "501",
+        "mode": "16877",
+        "size": "352",
+        "mtimeNs": "1793598832979292670",
+        "ctimeNs": "1793598832979292670"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/skins/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469420593",
+        "uid": "501",
+        "mode": "16877",
+        "size": "160",
+        "mtimeNs": "1792374323319301877",
+        "ctimeNs": "1792374323319301877"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/skins",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469411739",
+        "uid": "501",
+        "mode": "16877",
+        "size": "160",
+        "mtimeNs": "1792374323316761544",
+        "ctimeNs": "1792374323316761544"
+      }
+    },
+    {
+      "path": "dist/plugins/trusted-raycast",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796108",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1793598833300272939",
+        "ctimeNs": "1793598833300272939"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469411302",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1792374321716624766",
+        "ctimeNs": "1792374321716624766"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469411297",
+        "uid": "501",
+        "mode": "16877",
+        "size": "160",
+        "mtimeNs": "1792374321715499933",
+        "ctimeNs": "1792374321715499933"
+      }
+    },
+    {
+      "path": ".cache",
+      "identity": {
+        "dev": "16777234",
+        "ino": "2089500",
+        "uid": "501",
+        "mode": "16877",
+        "size": "4064",
+        "mtimeNs": "1793598680863470365",
+        "ctimeNs": "1793598680863470365"
+      }
+    }
+  ],
+  "conditionalStagePhysicalEpoch": "a01f537d06b28c953643d99cdad2f51e779f23f3060e00f79df76a28acb88a53",
+  "limits": {
+    "readOnly": true,
+    "allFourTargetHashesModesAndSingleLinksMatched": true,
+    "currentTargetAncestorsCanonicalAndOwned": true,
+    "fullStagePhysicalEpochNotRecheckedHere": true,
+    "noPhysicalRebaseline": true,
+    "noOwnerOrGOOrWriteGrant": true,
+    "nonAtomicInterval": true,
+    "noPIDQueryOrPayloadExecution": true
+  }
+}

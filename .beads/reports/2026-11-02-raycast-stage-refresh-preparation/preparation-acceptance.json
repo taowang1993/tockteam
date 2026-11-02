@@ -1,0 +1,635 @@
+{
+  "schema": "launcher-stage-refresh-preparation-acceptance/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "head": "b31718ba56b94d6cccb80698af1cd2b66fe9bea6",
+  "helper": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+    "bytes": 14662,
+    "sha256": "27676ad531a6788293143da7f42dc4b96884dfab86bbf97a0dd8608f383e9b11",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521800372",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14662",
+      "mtimeNs": "1793605411186673386",
+      "ctimeNs": "1793605411186673386"
+    }
+  },
+  "tests": {
+    "selectedFiles": 6,
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "aggregate": {
+      "name": "launcher-staged-file-refresh-aggregate-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-aggregate-02.json",
+      "bytes": 16968,
+      "sha256": "95eca9f47f9cb39002c0bf076d6afee596fde7e41d86a76662bc482d06c8600c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521803772",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16968",
+        "mtimeNs": "1793605523768290327",
+        "ctimeNs": "1793605523768290327"
+      }
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-review-03.json",
+    "bytes": 10411,
+    "sha256": "81b8d228e0436441fc672942cabf47df6a407c5193b38c1b621f8cdf40817598",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521804067",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10411",
+      "mtimeNs": "1793605615621594309",
+      "ctimeNs": "1793605615621594309"
+    }
+  },
+  "acceptedScope": "Tested guarded file-copy mechanism and exact desktop planner, plus read-only four-target/source preflight summaries. These are preparation artifacts, not a live refresh result.",
+  "originalReviewFindings": {
+    "priority2": 3,
+    "resolvedPriority2": 3,
+    "priority3": 1,
+    "resolvedPriority3": 1,
+    "remaining": 0
+  },
+  "preservedErrors": {
+    "boundaryDraft01": "Rejected before test execution for two fixture setup errors; corrected02 retains42cases.",
+    "namespace01": "Original false aggregate preserved; correction and independent Root namespace check admitted.",
+    "readerLF": "Root console transport newline comparison error preserved and corrected using exact file bytes.",
+    "testSelection": "Regression green01 ran the two regression cases through Node automatic test mode; an extra listed happy file was not selected without --test. Both aggregate runs use explicit --test; final60 covers all6files."
+  },
+  "sources": [
+    {
+      "relative": "code/launcher-staged-file-refresh-01.mjs",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+        "bytes": 14662,
+        "sha256": "27676ad531a6788293143da7f42dc4b96884dfab86bbf97a0dd8608f383e9b11",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800372",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14662",
+          "mtimeNs": "1793605411186673386",
+          "ctimeNs": "1793605411186673386"
+        }
+      }
+    },
+    {
+      "relative": "code/launcher-staged-file-refresh-01.test.mjs",
+      "source": {
+        "name": "launcher-staged-file-refresh-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.test.mjs",
+        "bytes": 3388,
+        "sha256": "e682b6b414364e3f6dfcd98c7a7a1e183be3de9698cc9fe6084f693eb54d7b0c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800373",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3388",
+          "mtimeNs": "1793604400846045690",
+          "ctimeNs": "1793604400846045690"
+        }
+      }
+    },
+    {
+      "relative": "code/launcher-staged-file-refresh-regressions-01.test.mjs",
+      "source": {
+        "name": "launcher-staged-file-refresh-regressions-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs",
+        "bytes": 4209,
+        "sha256": "87b4a36b27e82725ac66e33a485c6194143e3f17c64f0d2700f51a9e141bad24",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800888",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4209",
+          "mtimeNs": "1793604908510292689",
+          "ctimeNs": "1793604908510292689"
+        }
+      }
+    },
+    {
+      "relative": "code/launcher-staged-desktop-plan-01.test.mjs",
+      "source": {
+        "name": "launcher-staged-desktop-plan-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-01.test.mjs",
+        "bytes": 5724,
+        "sha256": "e0be0e735ac1d33b5d77b9708ec3b5d835f4480f9b83b31665e2f7cd6ceddaec",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801127",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5724",
+          "mtimeNs": "1793605160686177110",
+          "ctimeNs": "1793605160686177110"
+        }
+      }
+    },
+    {
+      "relative": "code/launcher-staged-file-refresh-boundaries-02.test.mjs",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-02.test.mjs",
+        "bytes": 13558,
+        "sha256": "a16c15d9def334ff63b18df05926e8996df261f0325ffdf2795788249da61fc6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801102",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13558",
+          "mtimeNs": "1793605114037948200",
+          "ctimeNs": "1793605114037948200"
+        }
+      }
+    },
+    {
+      "relative": "code/launcher-staged-desktop-plan-sparse-01.test.mjs",
+      "source": {
+        "name": "launcher-staged-desktop-plan-sparse-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-sparse-01.test.mjs",
+        "bytes": 3018,
+        "sha256": "7a49f1dc4223de8796681705f371e0b4bee1145ac23b9a4edad63600d6ede147",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521802646",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3018",
+          "mtimeNs": "1793605395461351185",
+          "ctimeNs": "1793605395461351185"
+        }
+      }
+    },
+    {
+      "relative": "code/launcher-staged-file-refresh-resource-failures-01.test.mjs",
+      "source": {
+        "name": "launcher-staged-file-refresh-resource-failures-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-resource-failures-01.test.mjs",
+        "bytes": 4652,
+        "sha256": "96632a258a464ae2fa9ebf418690d6569e19b049eb66ff022e5066dcbb064711",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521802757",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4652",
+          "mtimeNs": "1793605516635694229",
+          "ctimeNs": "1793605516635694229"
+        }
+      }
+    },
+    {
+      "relative": "history/launcher-staged-file-refresh-stub-01.mjs",
+      "source": {
+        "name": "launcher-staged-file-refresh-stub-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-stub-01.mjs",
+        "bytes": 161,
+        "sha256": "8eae13a86693d193d0a7909f26009324e51235160866d5a778400657ec36b8b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800435",
+          "uid": "501",
+          "mode": "33152",
+          "size": "161",
+          "mtimeNs": "1793604508858986988",
+          "ctimeNs": "1793604508858986988"
+        }
+      }
+    },
+    {
+      "relative": "history/launcher-staged-file-refresh-before-review-01.mjs",
+      "source": {
+        "name": "launcher-staged-file-refresh-before-review-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-before-review-01.mjs",
+        "bytes": 12950,
+        "sha256": "1ccbf872c3683db32762becb4a0ccd79f90f9fcfe2ac33bca99ce68a25703ddf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801036",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12950",
+          "mtimeNs": "1793605099562515923",
+          "ctimeNs": "1793605099562515923"
+        }
+      }
+    },
+    {
+      "relative": "history/launcher-staged-file-refresh-before-plan-01.mjs",
+      "source": {
+        "name": "launcher-staged-file-refresh-before-plan-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-before-plan-01.mjs",
+        "bytes": 13578,
+        "sha256": "0f78813505d59d4424556383346d0d28730b80905f6e3fe8c3de1f082bcc5832",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801193",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13578",
+          "mtimeNs": "1793605197910139914",
+          "ctimeNs": "1793605197910139914"
+        }
+      }
+    },
+    {
+      "relative": "history/launcher-staged-file-refresh-before-sparse-01.mjs",
+      "source": {
+        "name": "launcher-staged-file-refresh-before-sparse-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-before-sparse-01.mjs",
+        "bytes": 14646,
+        "sha256": "25e0e5206472a5a0ec1ede8978ab9f0c37d6e99ac65d4fb09ffdca6acbec2289",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521802665",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14646",
+          "mtimeNs": "1793605411183383662",
+          "ctimeNs": "1793605411183383662"
+        }
+      }
+    },
+    {
+      "relative": "history/launcher-staged-file-refresh-boundaries-01.test.mjs",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-01.test.mjs",
+        "bytes": 13579,
+        "sha256": "709d21cfd98aa62e7d030019062bf8e9d2e0c095496aea70fe419247c1efd551",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800716",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13579",
+          "mtimeNs": "1793604973520181218",
+          "ctimeNs": "1793604973520181218"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-file-refresh-red-01.json",
+      "source": {
+        "name": "launcher-staged-file-refresh-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-red-01.json",
+        "bytes": 3947,
+        "sha256": "4cf2be707bcf5abd0e01ef1ba9a18b0abb266470d4746423d645156214ec037d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800399",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3947",
+          "mtimeNs": "1793604417430628566",
+          "ctimeNs": "1793604417430628566"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-file-refresh-green-01.json",
+      "source": {
+        "name": "launcher-staged-file-refresh-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-green-01.json",
+        "bytes": 2366,
+        "sha256": "017512af885161f2d7f1f54081d63f6fcc97166ea885f9293bd4f0f66d157927",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800489",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2366",
+          "mtimeNs": "1793604543385269118",
+          "ctimeNs": "1793604543385269118"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-file-refresh-regressions-red-01.json",
+      "source": {
+        "name": "launcher-staged-file-refresh-regressions-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-red-01.json",
+        "bytes": 4194,
+        "sha256": "ca5a6718dec3d708f8b670ea62f9934efeab66a8feb216056ef93e748d75b61f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800937",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4194",
+          "mtimeNs": "1793604915368743265",
+          "ctimeNs": "1793604915368743265"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-file-refresh-regressions-green-01.json",
+      "source": {
+        "name": "launcher-staged-file-refresh-regressions-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-green-01.json",
+        "bytes": 3257,
+        "sha256": "332fa98dfe75621cfa5a39355254cd48332aaf0367916ee9a5716952c1c8cedd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801082",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3257",
+          "mtimeNs": "1793605109115415408",
+          "ctimeNs": "1793605109115415408"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-desktop-plan-red-01.json",
+      "source": {
+        "name": "launcher-staged-desktop-plan-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-red-01.json",
+        "bytes": 25604,
+        "sha256": "da88fae22721971e868970295fdc3f58582ddf6cb01b9080f56100cbac5c53c2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801149",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25604",
+          "mtimeNs": "1793605168353062816",
+          "ctimeNs": "1793605168353062816"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-file-refresh-aggregate-01.json",
+      "source": {
+        "name": "launcher-staged-file-refresh-aggregate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-aggregate-01.json",
+        "bytes": 14768,
+        "sha256": "211246f2f3b547e905c35ce6f0f66d6674449b2182bc1f02084ad0df8f4c64be",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521802201",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14768",
+          "mtimeNs": "1793605255899197601",
+          "ctimeNs": "1793605255899197601"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-desktop-plan-sparse-red-01.json",
+      "source": {
+        "name": "launcher-staged-desktop-plan-sparse-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-sparse-red-01.json",
+        "bytes": 4075,
+        "sha256": "6edaefb0e303cef4eff4c3e541c258c06d32bcf2a5156bcf7637401125169d4a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521802651",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4075",
+          "mtimeNs": "1793605399702840788",
+          "ctimeNs": "1793605399702840788"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-file-refresh-aggregate-02.json",
+      "source": {
+        "name": "launcher-staged-file-refresh-aggregate-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-aggregate-02.json",
+        "bytes": 16968,
+        "sha256": "95eca9f47f9cb39002c0bf076d6afee596fde7e41d86a76662bc482d06c8600c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521803772",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16968",
+          "mtimeNs": "1793605523768290327",
+          "ctimeNs": "1793605523768290327"
+        }
+      }
+    },
+    {
+      "relative": "tests/launcher-staged-file-refresh-boundaries-02-syntax-receipt.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-02-syntax-receipt.json",
+        "bytes": 1934,
+        "sha256": "e200221a4396962e5ffa2de0563828a220dcde8a71a9239591e499ff3ee11a45",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801128",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1934",
+          "mtimeNs": "1793605161327991155",
+          "ctimeNs": "1793605161327991155"
+        }
+      }
+    },
+    {
+      "relative": "history/launcher-staged-file-refresh-boundary-reader-error-01.json",
+      "source": {
+        "name": "launcher-staged-file-refresh-boundary-reader-error-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundary-reader-error-01.json",
+        "bytes": 6726,
+        "sha256": "f1b374a6cbd07feb559efb552098bed5e8044c5780a7326dc5766ef6b370ba58",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521801229",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6726",
+          "mtimeNs": "1793605242617943246",
+          "ctimeNs": "1793605242617943246"
+        }
+      }
+    },
+    {
+      "relative": "reviews/launcher-staged-file-refresh-review-01.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-review-01.json",
+        "bytes": 9021,
+        "sha256": "f3fb7ccf418175f755a6cfb951c085f88dfe743b191fdcec2a5926c0655d48a3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800685",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9021",
+          "mtimeNs": "1793604770438246033",
+          "ctimeNs": "1793604770438246033"
+        }
+      }
+    },
+    {
+      "relative": "reviews/launcher-staged-file-refresh-review-02.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-review-02.json",
+        "bytes": 9939,
+        "sha256": "f1b0b585ffdaef1f505ce6fd69a111be2a727797bb09e965cb8a69e9967e6ab7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521803029",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9939",
+          "mtimeNs": "1793605522080674241",
+          "ctimeNs": "1793605522080674241"
+        }
+      }
+    },
+    {
+      "relative": "reviews/launcher-staged-file-refresh-review-03.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-review-03.json",
+        "bytes": 10411,
+        "sha256": "81b8d228e0436441fc672942cabf47df6a407c5193b38c1b621f8cdf40817598",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521804067",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10411",
+          "mtimeNs": "1793605615621594309",
+          "ctimeNs": "1793605615621594309"
+        }
+      }
+    },
+    {
+      "relative": "preflight/launcher-staged-refresh-target-preflight-01.json",
+      "source": {
+        "name": "launcher-staged-refresh-target-preflight-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-target-preflight-01.json",
+        "bytes": 10269,
+        "sha256": "968f16bc88dee92a0105af467f923a3cd0a40a76a5474db04b2812521abb253a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800663",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10269",
+          "mtimeNs": "1793604736330236138",
+          "ctimeNs": "1793604736330236138"
+        }
+      }
+    },
+    {
+      "relative": "preflight/launcher-staged-source-and-runtime-metadata-root-check-01.json",
+      "source": {
+        "name": "launcher-staged-source-and-runtime-metadata-root-check-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-source-and-runtime-metadata-root-check-01.json",
+        "bytes": 5730,
+        "sha256": "d27ecf06c2d563f2efba31c874ad372d6281e10154b9d641b67570b1cb11161d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800103",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5730",
+          "mtimeNs": "1793604123686568415",
+          "ctimeNs": "1793604123686568415"
+        }
+      }
+    },
+    {
+      "relative": "preflight/launcher-staged-desktop-source-namespace-root-check-01.json",
+      "source": {
+        "name": "launcher-staged-desktop-source-namespace-root-check-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-source-namespace-root-check-01.json",
+        "bytes": 14127,
+        "sha256": "43f4ac5a56d30d9514d23b28e5f780018d0e2bc29169337b9a543375d79039c0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800631",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14127",
+          "mtimeNs": "1793604675346015894",
+          "ctimeNs": "1793604675346015894"
+        }
+      }
+    },
+    {
+      "relative": "preflight/launcher-staged-copy-source-dist-check-01.json",
+      "source": {
+        "name": "launcher-staged-copy-source-dist-check-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-copy-source-dist-check-01.json",
+        "bytes": 4328,
+        "sha256": "03ad5423d60a9ac39f98266f1f8c1bd99984c5a1fe56b54ef03f96d130c8f9ca",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800149",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4328",
+          "mtimeNs": "1793604207300826000",
+          "ctimeNs": "1793604207300826000"
+        }
+      }
+    },
+    {
+      "relative": "preflight/launcher-staged-desktop-current-source-namespace-01.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-current-source-namespace-01.json",
+        "bytes": 24664,
+        "sha256": "98776668cb6ef9f68e1574a62739dab6215a72df14eafdeb81acf4bca9c221db",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800120",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24664",
+          "mtimeNs": "1793604158871603770",
+          "ctimeNs": "1793604158871603770"
+        }
+      }
+    },
+    {
+      "relative": "preflight/launcher-staged-desktop-current-source-namespace-addendum-01.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-current-source-namespace-addendum-01.json",
+        "bytes": 2665,
+        "sha256": "9e6b4835300dbcf2106311366a43bb8c951fa5641fa2ea998b9f48c8669a739f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521800204",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2665",
+          "mtimeNs": "1793604281635184454",
+          "ctimeNs": "1793604281635184454"
+        }
+      }
+    }
+  ],
+  "remaining": [
+    "Implement and review the actual caller using the returned exact-four plan.",
+    "Create a fresh owner and concrete single-use Root/strong GO.",
+    "Before writing require the full staged tree to match authenticated rows and physical epoch a01f.",
+    "After writing require only four content rows and three parent timestamp changes; preserve all other physical metadata.",
+    "Verify source/dist/Node/config stability and actual process/FD/log/TMP cleanup; bind real tool terminal and peer review.",
+    "Complete remaining macOS packaging, GUI/native/installed/provider/fidelity/human/full-goal gates."
+  ],
+  "limits": {
+    "noActualStageWrite": true,
+    "noOwnerOrGO": true,
+    "noCPURebuild": true,
+    "noAppNativeOrThirdPartyExtensionRuntime": true,
+    "nonAtomicOrdinaryDriftOnly": true,
+    "fullGoalComplete": false
+  }
+}

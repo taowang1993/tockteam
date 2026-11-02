@@ -1,0 +1,254 @@
+{
+  "schema": "launcher-staged-file-refresh-review/v3",
+  "verdict": "HELPER_AND_PURE_PLANNER_REVIEW_CLEAR; PHASE_INTEGRATION_OPEN",
+  "confirmedFindingCount": 0,
+  "priorFindingResolution": {
+    "originalPriority2": 3,
+    "resolvedPriority2": 3,
+    "originalPriority3": 1,
+    "resolvedPriority3": 1,
+    "remaining": 0
+  },
+  "scope": {
+    "inputs": [
+      {
+        "role": "currentHelper",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+        "bytes": 14662,
+        "sha256": "27676ad531a6788293143da7f42dc4b96884dfab86bbf97a0dd8608f383e9b11",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521800372",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14662",
+          "mtimeNs": "1793605411186673386",
+          "ctimeNs": "1793605411186673386"
+        }
+      },
+      {
+        "role": "priorSparseSnapshot",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-before-sparse-01.mjs",
+        "bytes": 14646,
+        "sha256": "25e0e5206472a5a0ec1ede8978ab9f0c37d6e99ac65d4fb09ffdca6acbec2289",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521802665",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14646",
+          "mtimeNs": "1793605411183383662",
+          "ctimeNs": "1793605411183383662"
+        }
+      },
+      {
+        "role": "sparseTest",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-sparse-01.test.mjs",
+        "bytes": 3018,
+        "sha256": "7a49f1dc4223de8796681705f371e0b4bee1145ac23b9a4edad63600d6ede147",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521802646",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3018",
+          "mtimeNs": "1793605395461351185",
+          "ctimeNs": "1793605395461351185"
+        }
+      },
+      {
+        "role": "sparseRed",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-sparse-red-01.json",
+        "bytes": 4075,
+        "sha256": "6edaefb0e303cef4eff4c3e541c258c06d32bcf2a5156bcf7637401125169d4a",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521802651",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4075",
+          "mtimeNs": "1793605399702840788",
+          "ctimeNs": "1793605399702840788"
+        }
+      },
+      {
+        "role": "resourceTest",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-resource-failures-01.test.mjs",
+        "bytes": 4652,
+        "sha256": "96632a258a464ae2fa9ebf418690d6569e19b049eb66ff022e5066dcbb064711",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521802757",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4652",
+          "mtimeNs": "1793605516635694229",
+          "ctimeNs": "1793605516635694229"
+        }
+      },
+      {
+        "role": "aggregate",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-aggregate-02.json",
+        "bytes": 16968,
+        "sha256": "95eca9f47f9cb39002c0bf076d6afee596fde7e41d86a76662bc482d06c8600c",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521803772",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16968",
+          "mtimeNs": "1793605523768290327",
+          "ctimeNs": "1793605523768290327"
+        }
+      }
+    ],
+    "reviewApplied": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "reviewReferences": [
+      {
+        "name": "code-simplification",
+        "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "bytes": 4631,
+        "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993",
+        "full7": {
+          "dev": "16777234",
+          "ino": "480100",
+          "uid": "501",
+          "mode": "33188",
+          "size": "4631",
+          "mtimeNs": "1788113946000000000",
+          "ctimeNs": "1788114033792015704"
+        }
+      },
+      {
+        "name": "security-and-hardening",
+        "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "bytes": 7685,
+        "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140",
+        "full7": {
+          "dev": "16777234",
+          "ino": "480102",
+          "uid": "501",
+          "mode": "33188",
+          "size": "7685",
+          "mtimeNs": "1788113946000000000",
+          "ctimeNs": "1788114033792471405"
+        }
+      },
+      {
+        "name": "performance-optimization",
+        "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+        "bytes": 6484,
+        "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9",
+        "full7": {
+          "dev": "16777234",
+          "ino": "480101",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6484",
+          "mtimeNs": "1788113946000000000",
+          "ctimeNs": "1788114033792257533"
+        }
+      }
+    ],
+    "method": "Bounded read-only FD/hash/full7 reads of the current helper, preserved pre-fix snapshot, sparse regression/red evidence, write/close failure fixtures, and final explicit aggregate receipt. No code or test was executed/imported by this review; no live tree or process state was read."
+  },
+  "helperDelta": {
+    "from": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-before-sparse-01.mjs",
+      "bytes": 14646,
+      "sha256": "25e0e5206472a5a0ec1ede8978ab9f0c37d6e99ac65d4fb09ffdca6acbec2289",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521802665",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14646",
+        "mtimeNs": "1793605411183383662",
+        "ctimeNs": "1793605411183383662"
+      }
+    },
+    "to": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+      "bytes": 14662,
+      "sha256": "27676ad531a6788293143da7f42dc4b96884dfab86bbf97a0dd8608f383e9b11",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521800372",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14662",
+        "mtimeNs": "1793605411186673386",
+        "ctimeNs": "1793605411186673386"
+      }
+    },
+    "onlyChanges": [
+      "generic file normalization: options.files.map(row => ...) → Array.from(options.files, row => ...)",
+      "desktop plan mapping: files.map((row,index) => ...) → Array.from(files,(row,index) => ...)"
+    ],
+    "sparsePlanOutcome": "Array.from invokes the row validator for sparse positions as undefined; both the pure planner and generic normalization now reject holes before file work."
+  },
+  "resolvedFindings": [
+    {
+      "id": "P2-COPY-IDENTITY-ADVANCEMENT",
+      "status": "RESOLVED",
+      "details": "Post-write descriptor dev/ino/uid/mode are compared with the initial identity and exact requested mode is retained."
+    },
+    {
+      "id": "P2-EXACT-FOUR-MAPPING",
+      "status": "RESOLVED",
+      "details": "Helper requires four rows; pure plan enforces the exact approved ordered mappings and detached pins; sparse holes are now rejected."
+    },
+    {
+      "id": "P2-PARTIAL-PREPARE-RECEIPT",
+      "status": "RESOLVED",
+      "details": "Each creation records initial/final identity, close success, and sealed pin only after readback; partial-write and close-error fixtures assert unsealed copies remain preserved."
+    },
+    {
+      "id": "P3-SPARSE-PLANNER-ARRAY",
+      "status": "RESOLVED",
+      "details": "Sparse tests fail on the prior snapshot and pass in the final aggregate after the two Array.from changes."
+    }
+  ],
+  "testEvidence": {
+    "sparseRegression": {
+      "phase": "SPARSE PLAN RED",
+      "status": 1,
+      "tests": 2,
+      "failed": 2,
+      "reason": "Both sparse-array cases failed because expected exceptions were missing on the prior helper snapshot."
+    },
+    "finalAggregate": {
+      "phase": "FINAL AGGREGATE GREEN",
+      "status": 0,
+      "tests": 60,
+      "passed": 60,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "explicitFiles": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.test.mjs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-regressions-01.test.mjs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-01.test.mjs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-boundaries-02.test.mjs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-plan-sparse-01.test.mjs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-resource-failures-01.test.mjs"
+      ]
+    },
+    "resourceFailureCoverage": "The exact test source injects a partial write and a reported close error; it checks descriptors close, target files remain unchanged, incomplete copies have no sealed pin, and the outcome stays uncertain."
+  },
+  "assessment": {
+    "helperAndPlanner": "No remaining helper or pure planner finding in the reviewed 14662-byte snapshot. Exact four-file mapping, mode identity, receipt preservation, sparse rejection, and boundary test evidence are consistent.",
+    "stillOpen": "The actual driver caller and complete phase orchestration remain unreviewed and unimplemented per task context. The caller must use the returned plan and compose it with the admitted input/source pins, fresh owner/marker/GO, current/stage/dist before and after checks, output boundaries, and external tool-terminal admission.",
+    "limits": [
+      "This review approves only the helper and pure planner source snapshot, not live execution.",
+      "The 60/60 aggregate consists of private-fixture and pure-data tests; it is not a real stage integration run.",
+      "No live stage/source/cache/product tree or process state was read.",
+      "Ordinary drift detection is not atomic compare-and-swap or hostile same-UID confinement.",
+      "No refresh launch, CPU build, app/native runtime, packaging/install, or output acceptance is authorized."
+    ]
+  }
+}

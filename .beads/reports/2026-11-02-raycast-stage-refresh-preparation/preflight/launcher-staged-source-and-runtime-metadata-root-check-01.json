@@ -1,0 +1,168 @@
+{
+  "schema": "launcher-staged-source-and-runtime-metadata-root-check/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "sourceEvidence": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.json",
+    "bytes": 16580,
+    "sha256": "49cb38ec92b44bed932fed0612befac98dfd05e81a0da314e1009da4b490a4bd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521799943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16580",
+      "mtimeNs": "1793603884778227487",
+      "ctimeNs": "1793603884778227487"
+    }
+  },
+  "comparison": {
+    "name": "launcher-staged-desktop-saved-copy-comparison-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-saved-copy-comparison-01.json",
+    "bytes": 19562,
+    "sha256": "5f672d7b7deb443366ae1c1eff8714dc66f32f960a24618554341959c8f4a44d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521799610",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19562",
+      "mtimeNs": "1793603308902598218",
+      "ctimeNs": "1793603308902598218"
+    }
+  },
+  "sourceFileChecks": 678,
+  "sourceBytes": 37063102,
+  "sourceRowsSha256": "771b2072f3c0fa22948a8f5adb422501a24a7274db2878b6ee79d807c7eadb75",
+  "independentEvidenceRowsMatched": true,
+  "independentCurrentSourceMetadataPostpass": true,
+  "sourcePayloadHashEvidence": "authenticated Luna proof; Root checked all rows and current metadata independently",
+  "namespaceCompleteness": "separate check pending",
+  "inputSource": {
+    "relative": "data/launcher-next-build-current-input-snapshot-01.json",
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521796764",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1454762",
+      "mtimeNs": "1793599665067472277",
+      "ctimeNs": "1793599665067472277"
+    },
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/data/launcher-next-build-current-input-snapshot-01.json"
+  },
+  "inputSeal": {
+    "rows": 3117,
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "complete": true
+  },
+  "dshInputs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/dsh-source.json",
+      "bytes": 431,
+      "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959506",
+        "uid": "501",
+        "mode": "33188",
+        "size": "431",
+        "mtimeNs": "1788509703451370216",
+        "ctimeNs": "1788509703451370216"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/dsh-source.mjs",
+      "bytes": 12885,
+      "sha256": "0dc1a22bf90444c64b7a03fddb5cf1544ad6c94f0c82edf2f98fc2949b575dbe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960501",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12885",
+        "mtimeNs": "1788509773290187960",
+        "ctimeNs": "1788509773290187960"
+      }
+    }
+  ],
+  "expectedMarker": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==\n",
+  "installedVersions": {
+    "tockbot-note-vault": "0.6.0",
+    "tockbot-note-runtime": "0.1.2",
+    "@tockteam/note-vault-tools": "0.1.2",
+    "@tockteam/tocktutor-workbench": "0.1.7",
+    "tockbot-note-desktop": "0.1.2",
+    "@tockteam/tocktutor-assistant": "0.1.5",
+    "@tockteam/tocktutor-import-export": "0.1.1",
+    "tockbot-web-clip": "0.1.2",
+    "@tockteam/tocktutor": "0.1.1",
+    "@tockteam/desktop": "0.1.14",
+    "@tockteam/trusted-raycast": "0.1.0",
+    "@tockteam/better-sidebar-runtime": "0.1.5",
+    "@tockteam/skins": "0.1.5",
+    "@tockteam/sidebar": "0.1.5",
+    "@tockteam/panel-controls": "0.1.5",
+    "@tockteam/pinned-summary": "0.1.5",
+    "@tockteam/save-as-image": "0.1.5",
+    "@tockteam/plugin-marketplace": "0.1.5"
+  },
+  "smallRuntimeLeaves": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/.tockteam-dsh-source",
+      "bytes": 111,
+      "sha256": "8bffb7faba0960de07ed180a3d962375e0175106a45c608fd6f197f87996bd6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469492190",
+        "uid": "501",
+        "mode": "33188",
+        "size": "111",
+        "mtimeNs": "1792374337845048436",
+        "ctimeNs": "1792374337845048436"
+      },
+      "nlink": 1
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/lib/bin.js",
+      "bytes": 8021,
+      "sha256": "dc23f6c5dd7df8834e3e38bdb9609d77b459834681ae9b7133b417b0c35f3166",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469233481",
+        "uid": "501",
+        "mode": "33261",
+        "size": "8021",
+        "mtimeNs": "499162500000000000",
+        "ctimeNs": "1792374296663034111"
+      },
+      "nlink": 1
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/package.json",
+      "bytes": 21995,
+      "sha256": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469233489",
+        "uid": "501",
+        "mode": "33188",
+        "size": "21995",
+        "mtimeNs": "1793331229935794256",
+        "ctimeNs": "1793331229935794256"
+      },
+      "nlink": 1
+    }
+  ],
+  "limits": {
+    "readOnlySourceAndThreeSmallRuntimeLeaves": true,
+    "noCopyTargetInspectionOrWriteGrant": true,
+    "noSourceResolverExecution": true,
+    "noBuildInstallOrStageWriter": true,
+    "noPIDOrSessionQuery": true,
+    "nonAtomicInterval": true,
+    "fullGoalComplete": false
+  }
+}

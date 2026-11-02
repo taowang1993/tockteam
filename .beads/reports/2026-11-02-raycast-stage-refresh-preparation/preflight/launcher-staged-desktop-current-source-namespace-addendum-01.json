@@ -1,0 +1,41 @@
+{
+  "schema": "launcher-staged-desktop-current-source-namespace-addendum/v1",
+  "purpose": "Corrected aggregate calculation for the existing namespace report; no source payload rereads or baseline changes.",
+  "originalReport": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-desktop-current-source-namespace-01.json",
+    "bytes": 24664,
+    "sha256": "98776668cb6ef9f68e1574a62739dab6215a72df14eafdeb81acf4bca9c221db",
+    "full7": "16777234:521800120:501:33152:24664:1793604158871603770:1793604158871603770",
+    "recordedStatus": "verified",
+    "recordedCurrentSourceFull7Matches": false
+  },
+  "recalculation": {
+    "authorityIndex": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-tocktutor-current-source-check-01.json",
+      "bytes": 16580,
+      "sha256": "49cb38ec92b44bed932fed0612befac98dfd05e81a0da314e1009da4b490a4bd",
+      "full7": "16777234:521799943:501:33152:16580:1793603884778227487:1793603884778227487"
+    },
+    "pinnedPartCount": 12,
+    "priorSourceFull7Records": 678,
+    "expectedCurrentSourceFiles": 678,
+    "observedKnownSourceMetadataRows": 678,
+    "matchedFull7Rows": 678,
+    "mismatchCount": 0,
+    "mismatches": [],
+    "observedMetadataBytes": 37063102,
+    "comparison": "For each of the 678 exact source paths in the already-pinned current-source parts, lstat full7 now equals that row previous observedSource.full7. This is a metadata-only comparison against existing pins; no content read, hash, or rebaseline."
+  },
+  "cause": "The earlier report aggregate boolean is inconsistent with the 678 row-level prior pins: it is false while the independently recomputed row comparisons are all matches. The earlier runner was inline and no separate runner file was produced, so the exact expression causing the false aggregate cannot be identified from a saved runner. Preserve the original report unchanged and treat its aggregate field as a bookkeeping error; this addendum does not rewrite its status or prove content freshness.",
+  "scope": {
+    "directoryNamespaceFromOriginalReport": "complete; no extra or missing names; unknownEntryWasStatOrFollowed=false",
+    "directoryAndAncestorPostpassFromOriginalReport": "stable",
+    "sourceContentRead": false,
+    "stageTargetsReadOrStat": false,
+    "sourceModified": false,
+    "buildOrStageWrite": false,
+    "pennivoFull7Compared": false,
+    "sourceNamespaceReenumerated": false,
+    "limits": "This addendum only recalculates metadata equality for 678 existing pinned file records. It does not repeat namespace enumeration, hash source payloads, or grant stage readiness/write authority."
+  }
+}

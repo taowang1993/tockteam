@@ -1,0 +1,63 @@
+{
+  "schema": "launcher-staged-file-refresh-test-run/v1",
+  "phase": "GREEN",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work"
+  },
+  "pins": {
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.mjs",
+      "bytes": 12950,
+      "sha256": "1ccbf872c3683db32762becb4a0ccd79f90f9fcfe2ac33bca99ce68a25703ddf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800372",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12950",
+        "mtimeNs": "1793604508863307617",
+        "ctimeNs": "1793604508863307617"
+      }
+    },
+    "test": {
+      "name": "launcher-staged-file-refresh-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-file-refresh-01.test.mjs",
+      "bytes": 3388,
+      "sha256": "e682b6b414364e3f6dfcd98c7a7a1e183be3de9698cc9fe6084f693eb54d7b0c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521800373",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3388",
+        "mtimeNs": "1793604400846045690",
+        "ctimeNs": "1793604400846045690"
+      }
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "stdout": "TAP version 13\n# Subtest: refresh replaces the four requested files and preserves their old bytes\nok 1 - refresh replaces the four requested files and preserves their old bytes\n  ---\n  duration_ms: 186.377333\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 188.920833\n",
+  "stderr": "",
+  "scope": "private owned fixtures only; no live stage or app execution"
+}
