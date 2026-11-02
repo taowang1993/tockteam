@@ -109,6 +109,7 @@ export class LauncherOverlayController {
     loadWindow: (window: LauncherOverlayWindow) => Promise<void>
     platform: NodeJS.Platform
     showInactive?: boolean
+    hiddenProof?: boolean
     registerWindow: (
       role: 'launcher',
       window: LauncherOverlayWindow,
@@ -148,6 +149,7 @@ export class LauncherOverlayController {
     loadWindow: (window: LauncherOverlayWindow) => Promise<void>
     platform: NodeJS.Platform
     showInactive?: boolean
+    hiddenProof?: boolean
     registerWindow: (
       role: 'launcher',
       window: LauncherOverlayWindow,
@@ -232,6 +234,7 @@ export class LauncherOverlayController {
     this.assertUsable()
     if (epoch !== this.visibilityEpoch || !isCurrent()) return
     if (this.window !== window || window.isDestroyed()) throw new Error('Launcher window is unavailable')
+    this.assertHiddenProofWindow(window)
     return window
   }
 
@@ -242,14 +245,17 @@ export class LauncherOverlayController {
     const window = await this.getOrCreateWindow()
     this.assertUsable()
     if (epoch !== this.visibilityEpoch || !isCurrent()) return
-    if ((!window.isVisible() || !window.isFocused()) && this.args.beforeShow !== undefined) await this.args.beforeShow()
+    this.assertHiddenProofWindow(window)
+    if (this.args.hiddenProof !== true && (!window.isVisible() || !window.isFocused()) && this.args.beforeShow !== undefined) await this.args.beforeShow()
     this.assertUsable()
     if (epoch !== this.visibilityEpoch || !isCurrent()) return
     if (this.window !== window || window.isDestroyed()) {
       throw new Error('Launcher window is unavailable')
     }
     window.setBounds(resolveLauncherBounds(this.args.getDisplayWorkArea()))
-    if (this.args.showInactive === true) {
+    if (this.args.hiddenProof === true) {
+      this.assertHiddenProofWindow(window)
+    } else if (this.args.showInactive === true) {
       if (window.showInactive === undefined) throw new Error('Inactive visual proof requires showInactive support')
       window.showInactive()
     } else {
@@ -320,6 +326,7 @@ export class LauncherOverlayController {
       this.assertUsable()
       if (!isCurrent()) return
       const currentWindow = this.liveWindow()
+      if (currentWindow !== null) this.assertHiddenProofWindow(currentWindow)
       if (currentWindow?.isVisible()) {
         this.hide()
         return
@@ -395,6 +402,12 @@ export class LauncherOverlayController {
 
   private assertUsable(): void {
     if (this.disposed) throw new Error('Launcher controller is disposed')
+  }
+
+  private assertHiddenProofWindow(window: LauncherOverlayWindow): void {
+    if (this.args.hiddenProof === true && (this.window !== window || window.isDestroyed() || window.isVisible() !== false || window.isFocused() !== false)) {
+      throw new Error('Hidden verification requires an invisible, unfocused launcher window')
+    }
   }
 
   private liveWindow(): LauncherOverlayWindow | null {
