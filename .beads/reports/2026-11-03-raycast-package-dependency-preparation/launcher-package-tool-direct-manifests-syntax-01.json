@@ -1,0 +1,41 @@
+{
+  "consumer": {
+    "name": "launcher-package-tool-direct-manifests-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-capture-01.mjs",
+    "bytes": 10901,
+    "sha256": "84b11dd2ed4b2d136fe742ece0554b8fd70c803943d846b171d40c8e51e00717",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521866701",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10901",
+      "mtimeNs": "1793662129179595208",
+      "ctimeNs": "1793662129179595208"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "argv": [
+    "--check",
+    "--input-type=module"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "",
+  "stderr": "",
+  "executesConsumer": false
+}

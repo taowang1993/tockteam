@@ -1,0 +1,52 @@
+{
+  "schema": "launcher-package-direct-manifests-pre-review/v1",
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "consumer": {
+    "name": "launcher-package-tool-direct-manifests-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-capture-01.mjs",
+    "bytes": 10901,
+    "sha256": "84b11dd2ed4b2d136fe742ece0554b8fd70c803943d846b171d40c8e51e00717",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521866701",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10901",
+      "mtimeNs": "1793662129179595208",
+      "ctimeNs": "1793662129179595208"
+    }
+  },
+  "aliasInput": {
+    "name": "launcher-package-tool-direct-aliases-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-aliases-01.json",
+    "bytes": 13988,
+    "sha256": "cbd02cebd60db291e0c3f161f09d3e4c4548ce1f7712f77939e8d473a98b2390",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521866651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13988",
+      "mtimeNs": "1793662014563192773",
+      "ctimeNs": "1793662014563192773"
+    }
+  },
+  "reviewer": "/root/saved_link_graph_review",
+  "confirmedFindings": 0,
+  "allThreeReferences": true,
+  "rootFullSourceReviewed": true,
+  "eligibleOnly": "Bounded read-only 13 candidate manifest projections; not semver, actual Node resolution, recursive graph or package/tool execution.",
+  "transitiveBuiltinImport": "Accepted custody helper loads node:child_process as a builtin; its standalone main guard is false and no worker child-process path is invoked.",
+  "externalCallerRequired": {
+    "sourceAndNodePins": true,
+    "cleanEnvironment": true,
+    "stdinModule": true,
+    "externalWallMs": 600000,
+    "maxBuffer": 16384,
+    "observedTerminalAndOutputPins": true
+  },
+  "legacyDeployFrozenConstraintAcknowledged": true,
+  "packageOwnerOrGo": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

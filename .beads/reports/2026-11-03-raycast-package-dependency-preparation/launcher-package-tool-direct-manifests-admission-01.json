@@ -1,0 +1,95 @@
+{
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "consumer": {
+    "name": "launcher-package-tool-direct-manifests-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-capture-01.mjs",
+    "bytes": 10901,
+    "sha256": "84b11dd2ed4b2d136fe742ece0554b8fd70c803943d846b171d40c8e51e00717",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521866701",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10901",
+      "mtimeNs": "1793662129179595208",
+      "ctimeNs": "1793662129179595208"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "aliasInput": {
+    "name": "launcher-package-tool-direct-aliases-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-aliases-01.json",
+    "bytes": 13988,
+    "sha256": "cbd02cebd60db291e0c3f161f09d3e4c4548ce1f7712f77939e8d473a98b2390",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521866651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13988",
+      "mtimeNs": "1793662014563192773",
+      "ctimeNs": "1793662014563192773"
+    }
+  },
+  "review": {
+    "name": "launcher-package-tool-direct-manifests-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-review-01.json",
+    "bytes": 1997,
+    "sha256": "12e4bab98b4e75b8669d73c2c4acbef2bac48eb697a26f31c8c045e141a88b6c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521867043",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1997",
+      "mtimeNs": "1793662468140961688",
+      "ctimeNs": "1793662468140961688"
+    }
+  },
+  "syntax": {
+    "name": "launcher-package-tool-direct-manifests-syntax-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-syntax-01.json",
+    "bytes": 1132,
+    "sha256": "2643c00a158a6e61bfaa3808e5a8b2d123556e6f2cf24c39b875b1b673323798",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521867044",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1132",
+      "mtimeNs": "1793662468168433355",
+      "ctimeNs": "1793662468168433355"
+    }
+  },
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1"
+  },
+  "argv": [
+    "--input-type=module"
+  ],
+  "stdinSource": true,
+  "externalWallMs": 600000,
+  "maxBuffer": 16384,
+  "workerHasNoDescendantSpawns": true,
+  "readonlySmallManifestsOnly": true,
+  "packageOwnerOrGo": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

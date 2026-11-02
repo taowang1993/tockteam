@@ -1,0 +1,147 @@
+{
+  "schema": "launcher-package-pnpm-static-effects-facts/v1",
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "source": {
+    "logicalPath": "pnpm/dist/pnpm.mjs",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs",
+    "bytes": 12951274,
+    "sha256": "293dcced3c77f5a633352076fe4c9a768e60c6992ed58bc695b465f839fe9615",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482729657",
+      "uid": "501",
+      "mode": "33188",
+      "size": "12951274",
+      "mtimeNs": "1788208892364183027",
+      "ctimeNs": "1792706568151703415"
+    }
+  },
+  "projections": [
+    {
+      "name": "launcher-package-pnpm-deploy-config-projection-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pnpm-deploy-config-projection-01.json",
+      "bytes": 16703,
+      "sha256": "ee33c4f815047465b4708b5ac20a1ae10f58e8a2ca0e235f5ec402269ff1d70d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521866827",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16703",
+        "mtimeNs": "1793662236380128563",
+        "ctimeNs": "1793662236380128563"
+      }
+    },
+    {
+      "name": "launcher-package-pnpm-deploy-config-projection-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pnpm-deploy-config-projection-02.json",
+      "bytes": 13734,
+      "sha256": "f6cbe3c022430ed74821523e2bc608687d0db74fcdf552eb506180b874cc0725",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521866963",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13734",
+        "mtimeNs": "1793662296791632632",
+        "ctimeNs": "1793662296791632632"
+      }
+    }
+  ],
+  "inputSelection": {
+    "name": "launcher-package-pnpm-static-effect-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pnpm-static-effect-inputs-01.json",
+    "bytes": 4812,
+    "sha256": "6447355539eda52cd8c34daa2991f1b28e7e52524fd481a19553d64c0ee8f43a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521866676",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4812",
+      "mtimeNs": "1793662091438958409",
+      "ctimeNs": "1793662091438958409"
+    }
+  },
+  "facts": [
+    {
+      "topic": "Legacy Deploy Overrides Frozen Options",
+      "lines": [
+        281485,
+        281507
+      ],
+      "observation": "The legacy handler passes frozenLockfile:false and preferFrozenLockfile:false to install.handler, sets saveLockfile:false and virtualStoreDir inside deployDir, and disables the global virtual store.",
+      "implication": "A CLI frozen-lockfile option alone cannot establish frozen legacy deployment; the earlier phase design is not execution-ready."
+    },
+    {
+      "topic": "Deploy Destination Replacement",
+      "lines": [
+        281417,
+        281433
+      ],
+      "observation": "After target checks, the handler calls rimraf(deployDir) and creates the directory again.",
+      "implication": "A future deployment phase would need a fresh exclusively owned target, authorized directory identity advancement and complete post-output verification."
+    },
+    {
+      "topic": "Global Config Location",
+      "lines": [
+        166166,
+        166180,
+        168228,
+        168244
+      ],
+      "observation": "getConfigDir uses XDG_CONFIG_HOME/pnpm when supplied, otherwise the macOS HOME/Library/Preferences/pnpm path. The configuration reader loads global YAML before choosing the npmrc auth file.",
+      "implication": "userconfig alone does not isolate all pnpm settings; a future pnpm run would need a private XDG configuration location while retaining HOME."
+    },
+    {
+      "topic": "Notifier Conditions",
+      "lines": [
+        140669,
+        140700,
+        315606,
+        315609
+      ],
+      "observation": "The shown CLI branch calls checkForUpdates only when updateNotifier is not false, CI/offline/preferOffline are false and the command is install or add. checkForUpdates reads/writes stateDir/pnpm-state.json and resolves a latest version.",
+      "implication": "This describes the selected branch only; no complete absence of other network or state effects has been established."
+    },
+    {
+      "topic": "Pnpmfile Branch",
+      "lines": [
+        217409,
+        217418
+      ],
+      "observation": "One installation branch skips requireHooks when ignorePnpmfile is true.",
+      "implication": "This partial projection does not prove all deployment hook paths are disabled."
+    },
+    {
+      "topic": "Bundled Lifecycle Helper",
+      "lines": [
+        31894,
+        31918,
+        32093,
+        32098
+      ],
+      "observation": "A bundled npm lifecycle helper disables its package script task for ignoreScripts while listing a separate runHookLifecycle task.",
+      "implication": "Its reachability from the current legacy pnpm deploy path has not been established; this is an open inspection question, not a confirmed pnpm or product defect."
+    }
+  ],
+  "confirmedProductFindings": 0,
+  "staticPartialSourceOnly": true,
+  "noWholePnpmEffectAuditClaim": true,
+  "priorOfflinePhaseDesignStillIneligible": true,
+  "candidateAlternative": {
+    "description": "Copy an authenticated, lock-matching installed production dependency projection using guarded file/tree primitives.",
+    "implemented": false,
+    "requires": [
+      "Complete selected physical package and alias graph.",
+      "Lock and package payload integrity admission.",
+      "Tested selected-source namespace projection with original physical identities and sealed EOF.",
+      "Complete destination file, mode, link and target-membership verification.",
+      "Independent copy cost and full bounded phase review."
+    ]
+  },
+  "toolExecutionAdmitted": false,
+  "offlineProtocolAdmitted": false,
+  "packageOwnerOrGo": false,
+  "wholeGoalComplete": false
+}

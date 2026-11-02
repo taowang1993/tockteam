@@ -1,0 +1,373 @@
+{
+  "schema": "launcher-package-tool-direct-aliases/v1",
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "source": {
+    "name": "launcher-package-tool-root-declarations-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-root-declarations-01.json",
+    "bytes": 8724,
+    "sha256": "74076a6c145dbf0fd67f2b2beaa039b29f8d3ae8d6694abd92aa15a86253c050",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8724",
+      "mtimeNs": "1793633006342003603",
+      "ctimeNs": "1793633006342003603"
+    }
+  },
+  "scope": "13 named sibling aliases only; no target traversal or payload reads",
+  "directories": [
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665269",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706568232614134",
+        "ctimeNs": "1792706568232614134"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726118",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1793240498421242403",
+        "ctimeNs": "1793240498421242403"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665270",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1792706567954813466",
+        "ctimeNs": "1792706567954813466"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726066",
+        "uid": "501",
+        "mode": "16877",
+        "size": "448",
+        "mtimeNs": "1792706620203103492",
+        "ctimeNs": "1792706620203103492"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/@electron",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666492",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706542499323495",
+        "ctimeNs": "1792706542499323495"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/@types",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666494",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706542499427499",
+        "ctimeNs": "1792706542499427499"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665263",
+        "uid": "501",
+        "mode": "16877",
+        "size": "416",
+        "mtimeNs": "1792706567963192176",
+        "ctimeNs": "1792706567963192176"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726081",
+        "uid": "501",
+        "mode": "16877",
+        "size": "256",
+        "mtimeNs": "1793240498413056240",
+        "ctimeNs": "1793240498413056240"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "role": "electron",
+      "dependency": "@electron/get",
+      "specifier": "^5.0.0",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/@electron/get",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666493",
+        "uid": "501",
+        "mode": "41453",
+        "size": "76",
+        "mtimeNs": "1792706542499321037",
+        "ctimeNs": "1792706542499335287"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../../@electron+get@5.1.0_supports-color@7.2.0/node_modules/@electron/get",
+      "present": true
+    },
+    {
+      "role": "electron",
+      "dependency": "@types/node",
+      "specifier": "^24.9.0",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/@types/node",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666495",
+        "uid": "501",
+        "mode": "41453",
+        "size": "53",
+        "mtimeNs": "1792706542499425748",
+        "ctimeNs": "1792706542499440082"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../../@types+node@24.13.3/node_modules/@types/node",
+      "present": true
+    },
+    {
+      "role": "electron",
+      "dependency": "extract-zip",
+      "specifier": "^2.0.1",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/extract-zip",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666496",
+        "uid": "501",
+        "mode": "41453",
+        "size": "69",
+        "mtimeNs": "1792706542499720132",
+        "ctimeNs": "1792706542499745175"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../extract-zip@2.0.1_supports-color@7.2.0/node_modules/extract-zip",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "chalk",
+      "specifier": "^4.1.2",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/chalk",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666500",
+        "uid": "501",
+        "mode": "41453",
+        "size": "36",
+        "mtimeNs": "1792706542499922888",
+        "ctimeNs": "1792706542499939347"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../chalk@4.1.2/node_modules/chalk",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "ci-info",
+      "specifier": "^4.2.0",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/ci-info",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666501",
+        "uid": "501",
+        "mode": "41453",
+        "size": "40",
+        "mtimeNs": "1792706542499967973",
+        "ctimeNs": "1792706542499983015"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../ci-info@4.4.0/node_modules/ci-info",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "fs-extra",
+      "specifier": "^10.1.0",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/fs-extra",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666503",
+        "uid": "501",
+        "mode": "41453",
+        "size": "43",
+        "mtimeNs": "1792706542500060476",
+        "ctimeNs": "1792706542500072309"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../fs-extra@10.1.0/node_modules/fs-extra",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "lazy-val",
+      "specifier": "^1.0.5",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/lazy-val",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666504",
+        "uid": "501",
+        "mode": "41453",
+        "size": "42",
+        "mtimeNs": "1792706542500102102",
+        "ctimeNs": "1792706542500114727"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../lazy-val@1.0.5/node_modules/lazy-val",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "simple-update-notifier",
+      "specifier": "2.0.0",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/simple-update-notifier",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666505",
+        "uid": "501",
+        "mode": "41453",
+        "size": "70",
+        "mtimeNs": "1792706542500150270",
+        "ctimeNs": "1792706542500162770"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../simple-update-notifier@2.0.0/node_modules/simple-update-notifier",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "yargs",
+      "specifier": "^17.6.2",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/yargs",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666506",
+        "uid": "501",
+        "mode": "41453",
+        "size": "37",
+        "mtimeNs": "1792706542500189188",
+        "ctimeNs": "1792706542500202480"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../yargs@17.7.3/node_modules/yargs",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "app-builder-lib",
+      "specifier": "26.15.3",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666497",
+        "uid": "501",
+        "mode": "41453",
+        "size": "141",
+        "mtimeNs": "1792706542499782217",
+        "ctimeNs": "1792706542499798385"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "builder-util-runtime",
+      "specifier": "9.7.0",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/builder-util-runtime",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666499",
+        "uid": "501",
+        "mode": "41453",
+        "size": "87",
+        "mtimeNs": "1792706542499878970",
+        "ctimeNs": "1792706542499895846"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../builder-util-runtime@9.7.0_supports-color@7.2.0/node_modules/builder-util-runtime",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "dmg-builder",
+      "specifier": "26.15.3",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/dmg-builder",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666502",
+        "uid": "501",
+        "mode": "41453",
+        "size": "113",
+        "mtimeNs": "1792706542500015558",
+        "ctimeNs": "1792706542500028933"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/dmg-builder",
+      "present": true
+    },
+    {
+      "role": "electron-builder",
+      "dependency": "builder-util",
+      "specifier": "26.15.3",
+      "aliasPath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/builder-util",
+      "location": "Pinned sibling node_modules only; not Node resolution or full dependency graph",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666498",
+        "uid": "501",
+        "mode": "41453",
+        "size": "73",
+        "mtimeNs": "1792706542499831927",
+        "ctimeNs": "1792706542499850053"
+      },
+      "kind": "symlink",
+      "literalTarget": "../../builder-util@26.15.3_supports-color@7.2.0/node_modules/builder-util",
+      "present": true
+    }
+  ],
+  "allAliasAndParentIdentitiesStableAfterRead": true,
+  "actualDependencyResolution": false,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "noPackageOwnerGoAcquisitionBuilderSigningAppNativeInstalledEffects": true,
+  "wholeGoalComplete": false
+}

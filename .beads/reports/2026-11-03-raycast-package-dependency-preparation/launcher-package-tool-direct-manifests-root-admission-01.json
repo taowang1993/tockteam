@@ -1,0 +1,74 @@
+{
+  "schema": "launcher-package-direct-manifests-evidence-admission/v1",
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "consumer": {
+    "name": "launcher-package-tool-direct-manifests-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-capture-01.mjs",
+    "bytes": 10901,
+    "sha256": "84b11dd2ed4b2d136fe742ece0554b8fd70c803943d846b171d40c8e51e00717",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521866701",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10901",
+      "mtimeNs": "1793662129179595208",
+      "ctimeNs": "1793662129179595208"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "externalTerminal": {
+    "name": "launcher-package-tool-direct-manifests-external-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-external-01.json",
+    "bytes": 2545,
+    "sha256": "d9f388bb57646207c8e3f59b7d930411073aba11034d9704e3bbf134cabd62c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521867047",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2545",
+      "mtimeNs": "1793662468365677302",
+      "ctimeNs": "1793662468365677302"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "result": {
+    "name": "launcher-package-tool-direct-manifests-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-direct-manifests-01.json",
+    "bytes": 22924,
+    "sha256": "4729fec4899eb7b7c58e300127ea3f534ff0d18b16fcdf96a8d688b0a87159bc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521867046",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22924",
+      "mtimeNs": "1793662468358800573",
+      "ctimeNs": "1793662468358800573"
+    }
+  },
+  "nodes": 13,
+  "oldDirectoriesAliasesAndNewCandidateRootsManifestsStableAfterRead": true,
+  "selectedManifestKeysOnly": true,
+  "semverAdmitted": false,
+  "actualDependencyResolution": false,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "noPackageOwnerGoAcquisitionBuilderSigningAppNativeInstalledEffects": true,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "launcher-package-pnpm-deploy-config-projection/v1",
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "source": {
+    "logicalPath": "pnpm/dist/pnpm.mjs",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs",
+    "bytes": 12951274,
+    "sha256": "293dcced3c77f5a633352076fe4c9a768e60c6992ed58bc695b465f839fe9615",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482729657",
+      "uid": "501",
+      "mode": "33188",
+      "size": "12951274",
+      "mtimeNs": "1788208892364183027",
+      "ctimeNs": "1792706568151703415"
+    }
+  },
+  "ranges": [
+    [
+      32090,
+      32115
+    ],
+    [
+      140660,
+      140709
+    ],
+    [
+      166160,
+      166192
+    ],
+    [
+      168660,
+      168692
+    ],
+    [
+      217375,
+      217441
+    ],
+    [
+      281465,
+      281518
+    ],
+    [
+      315575,
+      315615
+    ]
+  ],
+  "selections": [
+    {
+      "range": [
+        32090,
+        32115
+      ],
+      "text": "    process.once(\"SIGINT\", procKill);\n  }\n}\nfunction runHookLifecycle(pkg, stage, env4, wd, opts3, cb) {\n  hookStat(opts3.dir, stage, (er) => {\n    if (er) return cb();\n    const cmd = path5.join(opts3.dir, \".hooks\", stage);\n    runCmd(cmd, pkg, env4, stage, wd, opts3, cb);\n  });\n}\nfunction makeEnv(data, opts3, prefix, env4) {\n  prefix = prefix || \"npm_package_\";\n  if (!env4) {\n    env4 = {};\n    for (const i4 in process.env) {\n      if (!i4.match(/^npm_package_/) && !i4.match(/^(npm|pnpm)_config_([/@_]|.*:_)/) && (!i4.match(/^PATH$/i) || i4 === PATH)) {\n        env4[i4] = process.env[i4];\n      }\n    }\n    if (opts3.production) env4.NODE_ENV = \"production\";\n  } else if (!Object.prototype.hasOwnProperty.call(data, \"_lifecycleEnv\")) {\n    Object.defineProperty(\n      data,\n      \"_lifecycleEnv\",\n      {\n        value: env4,\n"
+    },
+    {
+      "range": [
+        140660,
+        140709
+      ],
+      "text": "      }\n      const json2 = JSON.stringify(data, options.replacer, indent);\n      return (0, import_write_file_atomic3.default)(filePath, `${json2}${trailingNewline}`, { mode: options.mode, chown: false });\n    };\n  }\n});\n\n// lib/checkForUpdates.js\nimport path49 from \"node:path\";\nasync function checkForUpdates(config2) {\n  const stateFile = path49.join(config2.stateDir, \"pnpm-state.json\");\n  let state;\n  try {\n    state = await loadJsonFile(stateFile);\n  } catch {\n  }\n  if (state?.lastUpdateCheck && Date.now() - new Date(state.lastUpdateCheck).valueOf() < UPDATE_CHECK_FREQUENCY)\n    return;\n  const { resolve: resolve4 } = createResolver2({\n    ...config2,\n    configByUri: config2.configByUri,\n    retry: {\n      retries: 0\n    }\n  });\n  const resolution = await resolve4({ alias: packageManager.name, bareSpecifier: \"latest\" }, {\n    lockfileDir: config2.lockfileDir ?? config2.dir,\n    preferredVersions: {},\n    projectDir: config2.dir\n  });\n  if (resolution?.manifest?.version) {\n    updateCheckLogger.debug({\n      currentVersion: packageManager.version,\n      latestVersion: resolution?.manifest.version\n    });\n  }\n  await writeJsonFile(stateFile, {\n    ...state,\n    lastUpdateCheck: (/* @__PURE__ */ new Date()).toUTCString()\n  });\n}\nvar UPDATE_CHECK_FREQUENCY;\nvar init_checkForUpdates = __esm({\n  \"lib/checkForUpdates.js\"() {\n    \"use strict\";\n    init_lib25();\n    init_lib6();\n    init_lib63();\n    init_load_json_file();\n    init_write_json_file();\n"
+    },
+    {
+      "range": [
+        166160,
+        166192
+      ],
+      "text": "  }\n  if (opts3.env.LOCALAPPDATA) {\n    return path60.join(opts3.env.LOCALAPPDATA, \"pnpm\");\n  }\n  return path60.join(os9.homedir(), \".pnpm\");\n}\nfunction getConfigDir(opts3) {\n  if (opts3.env.XDG_CONFIG_HOME) {\n    return path60.join(opts3.env.XDG_CONFIG_HOME, \"pnpm\");\n  }\n  if (opts3.platform === \"darwin\") {\n    return path60.join(os9.homedir(), \"Library/Preferences/pnpm\");\n  }\n  if (opts3.platform !== \"win32\") {\n    return path60.join(os9.homedir(), \".config/pnpm\");\n  }\n  if (opts3.env.LOCALAPPDATA) {\n    return path60.join(opts3.env.LOCALAPPDATA, \"pnpm/config\");\n  }\n  return path60.join(os9.homedir(), \".config/pnpm\");\n}\nvar init_dirs = __esm({\n  \"../config/reader/lib/dirs.js\"() {\n    \"use strict\";\n    init_lib();\n  }\n});\n\n// ../config/reader/lib/env.js\nimport path61 from \"node:path\";\nimport url3 from \"node:url\";\nfunction* parseEnvVars(getSchema, env4) {\n  for (const envKey in env4) {\n"
+    },
+    {
+      "range": [
+        168660,
+        168692
+      ],
+      "text": "}\nfunction getProxyValue(value, fallback) {\n  if (value === false || value === null)\n    return void 0;\n  if (typeof value === \"string\" && value.length > 0)\n    return value;\n  return fallback;\n}\nfunction readEnvVar(env4, key) {\n  const value = env4[`pnpm_config_${key}`] ?? env4[`PNPM_CONFIG_${key.toUpperCase()}`];\n  return value !== \"\" ? value : void 0;\n}\nfunction readNpmEnvVar(env4, key) {\n  const value = env4[`npm_config_${key}`] ?? env4[`NPM_CONFIG_${key.toUpperCase()}`];\n  return value !== \"\" ? value : void 0;\n}\nfunction getWantedPackageManager(manifest) {\n  const warnings = [];\n  const pmFromDevEngines = parseDevEnginesPackageManager(manifest.devEngines);\n  if (pmFromDevEngines) {\n    if (pmFromDevEngines.version != null && !import_semver21.default.validRange(pmFromDevEngines.version)) {\n      warnings.push(`Cannot use devEngines.packageManager version \"${pmFromDevEngines.version}\": not a valid version or range`);\n      pmFromDevEngines.version = void 0;\n    }\n    if (manifest.packageManager) {\n      const legacyPm = parsePackageManager(manifest.packageManager);\n      const conflictWarning = getPackageManagerConflictWarning(legacyPm, {\n        name: pmFromDevEngines.name,\n        ...splitPackageManagerVersion(pmFromDevEngines.version)\n      });\n      if (conflictWarning) {\n        warnings.push(conflictWarning);\n      }\n"
+    },
+    {
+      "range": [
+        217375,
+        217441
+      ],
+      "text": "        mutation: \"install\",\n        rootDir: opts3.workspaceDir\n      });\n    }\n    if (mutatedImporters.length === 0 && cmdFullName === \"update\" && opts3.depth === 0) {\n      throw new PnpmError(\"NO_PACKAGE_IN_DEPENDENCIES\", \"None of the specified packages were found in the dependencies of any of the projects.\");\n    }\n    const { updatedCatalogs: updatedCatalogs2, updatedProjects: mutatedPkgs, ignoredBuilds, resolutionPolicyViolations, dryRunResult } = await mutateModules(mutatedImporters, {\n      ...installOpts,\n      storeController: store.ctrl,\n      resolutionVerifiers: store.resolutionVerifiers\n    });\n    if (opts3.save !== false && !opts3.dryRun) {\n      const policyUpdates = policyHandlers?.pickManifestUpdates(resolutionPolicyViolations);\n      const promises = mutatedPkgs.map(async ({ originalManifest, manifest, rootDir }) => {\n        return manifestsByPath[rootDir].writeProjectManifest(originalManifest ?? manifest);\n      });\n      promises.push(updateWorkspaceManifest(opts3.workspaceDir, {\n        updatedCatalogs: updatedCatalogs2,\n        cleanupUnusedCatalogs: opts3.cleanupUnusedCatalogs,\n        allProjects,\n        ...policyUpdates\n      }));\n      await Promise.all(promises);\n    }\n    await handleIgnoredBuilds(opts3, ignoredBuilds);\n    return { passed: true, updatedCatalogs: updatedCatalogs2, dryRunResult };\n  }\n  const pkgPaths = Object.keys(opts3.selectedProjectsGraph).sort();\n  let updatedCatalogs;\n  const allIgnoredBuilds = /* @__PURE__ */ new Set();\n  const allResolutionPolicyViolations = [];\n  const limitInstallation = pLimit(getWorkspaceConcurrency(opts3.workspaceConcurrency));\n  await Promise.all(pkgPaths.map(async (rootDir) => limitInstallation(async () => {\n    const hooks = opts3.ignorePnpmfile ? {} : await (async () => {\n      const { hooks: pnpmfileHooks } = await requireHooks(rootDir, opts3);\n      return {\n        ...opts3.hooks,\n        ...pnpmfileHooks,\n        afterAllResolved: [...pnpmfileHooks.afterAllResolved ?? [], ...opts3.hooks?.afterAllResolved ?? []],\n        readPackage: [...pnpmfileHooks.readPackage ?? [], ...opts3.hooks?.readPackage ?? []]\n      };\n    })();\n    try {\n      if (opts3.ignoredPackages?.has(rootDir)) {\n        return;\n      }\n      result2[rootDir] = { status: \"running\" };\n      const { manifest, writeProjectManifest: writeProjectManifest2 } = manifestsByPath[rootDir];\n      let currentInput = [...params];\n      if (updateMatch != null) {\n        currentInput = matchDependencies(updateMatch, manifest, includeDirect);\n        if (currentInput.length === 0)\n          return;\n      }\n      if (updateToLatest && (!params || params.length === 0)) {\n        currentInput = Object.keys(filterDependenciesByType(manifest, includeDirect));\n      }\n      if (opts3.workspace) {\n        currentInput = toWorkspaceSpecs(currentInput, {\n          manifest,\n          include: includeDirect,\n          workspacePackages,\n          userNamedDeps\n        });\n      }\n      let action;\n"
+    },
+    {
+      "range": [
+        281465,
+        281518
+      ],
+      "text": "    // project, other projects in the \"importers\" lockfile section will be\n    // empty when node-linker=hoisted.\n    //\n    // For example, when deploying project-1, project-2 may not be populated,\n    // even if it has dependencies.\n    //\n    //   importers:\n    //     project-1:\n    //       dependencies:\n    //         foo:\n    //           specifier: ^1.0.0\n    //           version: ^1.0.0\n    //     project-2: {}\n    //\n    // Avoid including these empty importers in the in-memory wanted lockfile.\n    // This is important when node-linker=hoisted to prevent project-2 from\n    // being included in the hoisted install. If project-2 is errantly hoisted\n    // to the root node_modules dir, downstream logic will fail to inject it to\n    // the deploy directory. It's also just weird to include empty importers\n    // that don't matter to the filtered lockfile generated for pnpm deploy.\n    pruneLockfileImporters: true,\n    // The node_modules for a pnpm deploy should be self-contained. The global\n    // virtual store would create symlinks outside of the deploy directory.\n    enableGlobalVirtualStore: false,\n    depth: Infinity,\n    hooks: {\n      ...opts3.hooks,\n      readPackage: [\n        ...opts3.hooks?.readPackage ?? [],\n        deployHook\n      ]\n    },\n    frozenLockfile: false,\n    preferFrozenLockfile: false,\n    // Deploy doesn't work currently with hoisted node_modules.\n    // TODO: make it work as we need to prefer packages from the lockfile during deployment.\n    useLockfile: opts3.nodeLinker !== \"hoisted\",\n    saveLockfile: false,\n    virtualStoreDir: path215.join(deployDir, \"node_modules/.pnpm\"),\n    modulesDir: path215.relative(opts3.workspaceDir, path215.join(deployDir, \"node_modules\")),\n    includeOnlyPackageFiles\n  });\n}\nasync function copyProject(src2, dest, opts3) {\n  const { filesMap } = await fetchFromDir(src2, opts3);\n  const importPkg = createIndexedPkgImporter(\"clone-or-copy\");\n  importPkg(dest, { filesMap, force: true, resolvedFrom: \"local-dir\" });\n}\nfunction validateDeployTarget(deployDir, opts3) {\n  const normalizedDeployDir = path215.resolve(deployDir);\n  const workspaceDir = path215.resolve(opts3.workspaceDir);\n  const projectDir = path215.resolve(opts3.projectDir);\n  const dir = path215.resolve(opts3.dir);\n  if (samePath(normalizedDeployDir, workspaceDir)) {\n"
+    },
+    {
+      "range": [
+        315575,
+        315615
+      ],
+      "text": "      }\n      process.exitCode = config2.failIfNoMatch ? 1 : 0;\n      return;\n    }\n    context.allProjectsGraph = filterResults.allProjectsGraph;\n    context.selectedProjectsGraph = filterResults.selectedProjectsGraph;\n    context.prodAllProjectsGraph = filterResults.prodAllProjectsGraph;\n    context.prodOnlySelectedProjectDirs = filterResults.prodOnlySelectedProjectDirs;\n    if (isEmpty_default(context.selectedProjectsGraph)) {\n      if (printLogs) {\n        console.log(`No projects matched the filters in \"${wsDir}\"`);\n      }\n      if (config2.failIfNoMatch) {\n        process.exitCode = 1;\n        return;\n      }\n      if (cmd !== \"list\" && cmd !== \"change\") {\n        process.exitCode = 0;\n        return;\n      }\n    }\n    if (filterResults.unmatchedFilters.length !== 0 && printLogs) {\n      console.log(`No projects matched the filters \"${filterResults.unmatchedFilters.join(\", \")}\" in \"${wsDir}\"`);\n    }\n    context.allProjects = filterResults.allProjects;\n    config2.workspaceDir = wsDir;\n  }\n  let { output, exitCode } = await (async () => {\n    await new Promise((resolve4) => setTimeout(() => {\n      resolve4();\n    }, 0));\n    if (config2.updateNotifier !== false && !config2.ci && cmd !== \"self-update\" && !config2.offline && !config2.preferOffline && !config2.fallbackCommandUsed && (cmd === \"install\" || cmd === \"add\")) {\n      checkForUpdates(config2).catch(() => {\n      });\n    }\n    if (config2.force === true && !config2.fallbackCommandUsed) {\n      logger.warn({\n        message: \"using --force I sure hope you know what you are doing\",\n        prefix: config2.dir\n      });\n    }\n"
+    }
+  ],
+  "selectedBytes": 11477,
+  "selectedSmallSources": [],
+  "wholeSourceShaAndIdentityStable": true,
+  "partialStaticSourceOnly": true,
+  "noFullSourceBodyRetained": true,
+  "noSourceImportedOrExecuted": true,
+  "toolExecutionAdmitted": false,
+  "offlineProtocolAdmitted": false,
+  "wholeGoalComplete": false
+}

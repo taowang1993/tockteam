@@ -1,0 +1,102 @@
+{
+  "schema": "launcher-package-pnpm-deploy-config-projection/v1",
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "source": {
+    "logicalPath": "pnpm/dist/pnpm.mjs",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs",
+    "bytes": 12951274,
+    "sha256": "293dcced3c77f5a633352076fe4c9a768e60c6992ed58bc695b465f839fe9615",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482729657",
+      "uid": "501",
+      "mode": "33188",
+      "size": "12951274",
+      "mtimeNs": "1788208892364183027",
+      "ctimeNs": "1792706568151703415"
+    }
+  },
+  "ranges": [
+    [
+      31870,
+      31930
+    ],
+    [
+      168180,
+      168270
+    ],
+    [
+      281327,
+      281469
+    ]
+  ],
+  "selections": [
+    {
+      "range": [
+        31870,
+        31930
+      ],
+      "text": "        env4.npm_config_node_gyp = env4.npm_config_node_gyp || DEFAULT_NODE_GYP_PATH;\n        if (opts3.extraEnv) {\n          for (const [key, value] of Object.entries(opts3.extraEnv)) {\n            env4[key] = value;\n          }\n        }\n        if (!opts3.unsafePerm) {\n          const tmpdir = path5.join(wd2, \"node_modules\", \".tmp\");\n          try {\n            fs3.mkdirSync(tmpdir, { recursive: true });\n          } catch (err2) {\n            if (err2.code !== \"EEXIST\") throw err2;\n          }\n          env4.TMPDIR = tmpdir;\n        }\n        lifecycle_(pkg, stage, wd2, opts3, env4, (er2) => {\n          if (er2) return reject3(er2);\n          return resolve4();\n        });\n      });\n    });\n  });\n}\nfunction lifecycle_(pkg, stage, wd, opts3, env4, cb) {\n  env4[PATH] = extendPath(wd, env4[PATH], path5.join(import.meta.dirname, \"node-gyp-bin\"), opts3);\n  let packageLifecycle = pkg.scripts && Object.prototype.hasOwnProperty.call(pkg.scripts, stage);\n  if (opts3.ignoreScripts) {\n    opts3.log.info(\"lifecycle\", logid(pkg, stage), \"ignored because ignore-scripts is set to true\", pkg._id);\n    packageLifecycle = false;\n  } else if (packageLifecycle) {\n    env4.npm_lifecycle_script = pkg.scripts[stage];\n  } else {\n    opts3.log.silly(\"lifecycle\", logid(pkg, stage), `no script for ${stage}, continuing`);\n  }\n  function done(er) {\n    if (er) {\n      if (opts3.force) {\n        opts3.log.info(\"lifecycle\", logid(pkg, stage), \"forced, continuing\", er);\n        er = null;\n      } else if (opts3.failOk) {\n        opts3.log.warn(\"lifecycle\", logid(pkg, stage), \"continuing anyway\", er.message);\n        er = null;\n      }\n    }\n    cb(er);\n  }\n  const tasks = [\n    packageLifecycle && [runPackageLifecycle, pkg, stage, env4, wd, opts3],\n    [runHookLifecycle, pkg, stage, env4, wd, opts3]\n  ];\n  let i4 = 0;\n  function next2(er) {\n    if (er) return done(er);\n    while (i4 < tasks.length) {\n      const task = tasks[i4++];\n      if (task) {\n        const [fn, ...args] = task;\n        fn(...args, next2);\n        return;\n      }\n    }\n"
+    },
+    {
+      "range": [
+        168180,
+        168270
+      ],
+      "text": "    \"inject-workspace-packages\": false,\n    \"link-workspace-packages\": false,\n    \"lockfile-include-tarball-url\": false,\n    \"minimum-release-age\": 24 * 60,\n    // 1 day\n    \"minimum-release-age-ignore-missing-time\": true,\n    \"modules-cache-max-age\": 7 * 24 * 60,\n    // 7 days\n    \"dlx-cache-max-age\": 24 * 60,\n    // 1 day\n    \"node-linker\": \"isolated\",\n    \"package-lock\": npmDefaults[\"package-lock\"],\n    pending: false,\n    \"prefer-workspace-packages\": false,\n    \"public-hoist-pattern\": [],\n    \"recursive-install\": true,\n    registry: npmDefaults.registry,\n    \"block-exotic-subdeps\": true,\n    \"resolution-mode\": \"highest\",\n    \"resolve-peers-from-workspace-root\": true,\n    \"save-peer\": false,\n    \"save-catalog-name\": void 0,\n    \"save-workspace-protocol\": \"rolling\",\n    \"scripts-prepend-node-path\": false,\n    \"strict-dep-builds\": true,\n    \"side-effects-cache\": true,\n    symlink: true,\n    \"shared-workspace-lockfile\": true,\n    \"shell-emulator\": false,\n    \"strict-store-pkg-content-check\": true,\n    reverse: false,\n    sort: true,\n    \"strict-peer-dependencies\": false,\n    \"unsafe-perm\": npmDefaults[\"unsafe-perm\"],\n    \"use-beta-cli\": false,\n    userconfig: npmDefaults.userconfig,\n    \"verify-deps-before-run\": \"install\",\n    \"verify-store-integrity\": true,\n    \"frozen-store\": false,\n    \"workspace-concurrency\": getDefaultWorkspaceConcurrency(),\n    \"workspace-prefix\": opts3.workspaceDir,\n    \"embed-readme\": false,\n    \"skip-manifest-obfuscation\": false,\n    \"registry-supports-time-field\": false,\n    \"virtual-store-dir-max-length\": (0, import_is_windows6.default)() ? 60 : 120,\n    \"virtual-store-only\": false,\n    \"peers-suffix-max-length\": 1e3\n  };\n  const configDir = getConfigDir(process);\n  const globalYamlConfigForNpmrcAuthFile = await readWorkspaceManifest(configDir, GLOBAL_CONFIG_YAML_FILENAME);\n  const npmrcAuthFile = cliOptions[\"npmrc-auth-file\"] ?? cliOptions.userconfig ?? readEnvVar(env4, \"npmrc_auth_file\") ?? readEnvVar(env4, \"userconfig\") ?? globalYamlConfigForNpmrcAuthFile?.npmrcAuthFile ?? readNpmEnvVar(env4, \"userconfig\");\n  const npmrcResult = loadNpmrcConfig({\n    cliOptions,\n    defaultOptions: defaultOptions4,\n    dir: cliOptions.dir,\n    workspaceDir: opts3.workspaceDir,\n    npmrcAuthFile,\n    configDir,\n    moduleDirname: import.meta.dirname,\n    env: opts3.env,\n    // Only the global config yaml may supply `_auth` (deleted from\n    // `globalYamlConfig` below so it isn't flagged as an unknown setting).\n    globalConfigAuth: globalYamlConfigForNpmrcAuthFile?._auth\n  });\n  const warnings = npmrcResult.warnings;\n  const configFromCliOpts = Object.fromEntries(Object.entries(cliOptions).filter(([_, value]) => typeof value !== \"undefined\").map(([name, value]) => [camelCase(name, { locale: \"en-US\" }), value]));\n  const pnpmConfig = Object.fromEntries(Object.entries(defaultOptions4).map(([key, value]) => [camelCase(key, { locale: \"en-US\" }), value]));\n  for (const [key, value] of Object.entries(npmrcResult.mergedConfig)) {\n    if (Object.hasOwn(types2, key)) {\n      ;\n      pnpmConfig[camelCase(key, { locale: \"en-US\" })] = value;\n    }\n  }\n  const globalDepsBuildConfig = extractAndRemoveDependencyBuildOptions(pnpmConfig);\n  const explicitlySetKeys = new Set(Object.keys(configFromCliOpts));\n  pnpmConfig.explicitlySetKeys = explicitlySetKeys;\n  pnpmConfig.cliOptions = cliOptions;\n  Object.assign(pnpmConfig, configFromCliOpts);\n  const cwd = fs37.realpathSync(betterPathResolve(cliOptions.dir ?? npmrcResult.localPrefix));\n  if (cwd.includes(path66.delimiter)) {\n    warnings.push(`Directory \"${cwd}\" contains the path delimiter character (${path66.delimiter}), so binaries from node_modules/.bin will not be accessible via PATH. Consider renaming the directory.`);\n  }\n  pnpmConfig.maxSockets = pnpmConfig.maxSockets ?? pnpmConfig[\"maxsockets\"] ?? npmDefaults.maxsockets;\n  delete pnpmConfig[\"maxsockets\"];\n  pnpmConfig.configDir = configDir;\n  pnpmConfig.workspaceDir = opts3.workspaceDir;\n  pnpmConfig.workspaceRoot = cliOptions[\"workspace-root\"];\n  pnpmConfig.userAgent = cliOptions[\"user-agent\"] ?? `${packageManager2.name}/${packageManager2.version} npm/? node/${process.version} ${process.platform} ${process.arch}`;\n  pnpmConfig.authConfig = pickIniConfig(npmrcResult.rawConfig);\n  let globalYamlRegistries;\n  const globalYamlConfig = globalYamlConfigForNpmrcAuthFile;\n"
+    },
+    {
+      "range": [
+        281327,
+        281469
+      ],
+      "text": "// ../releasing/commands/lib/deploy/deploy.js\nvar deploy_exports = {};\n__export(deploy_exports, {\n  cliOptionsTypes: () => cliOptionsTypes58,\n  commandNames: () => commandNames62,\n  handler: () => handler62,\n  help: () => help62,\n  overridableByScript: () => overridableByScript3,\n  rcOptionsTypes: () => rcOptionsTypes53,\n  shorthands: () => shorthands16\n});\nimport fs117 from \"node:fs\";\nimport path215 from \"node:path\";\nfunction rcOptionsTypes53() {\n  return {\n    ...install_exports.rcOptionsTypes(),\n    ...DEPLOY_OWN_OPTIONS\n  };\n}\nfunction cliOptionsTypes58() {\n  return {\n    ...install_exports.cliOptionsTypes(),\n    ...DEPLOY_OWN_OPTIONS\n  };\n}\nfunction help62() {\n  return renderHelp({\n    description: \"Experimental! Deploy a package from a workspace\",\n    url: docsUrl(\"deploy\"),\n    usages: [\"pnpm --filter=<deployed project name> deploy <target directory>\"],\n    descriptionLists: [\n      {\n        title: \"Options\",\n        list: [\n          {\n            description: \"Packages in `devDependencies` won't be installed\",\n            name: \"--prod\",\n            shortAlias: \"-P\"\n          },\n          {\n            description: \"Only `devDependencies` are installed\",\n            name: \"--dev\",\n            shortAlias: \"-D\"\n          },\n          {\n            description: \"`optionalDependencies` are not installed\",\n            name: \"--no-optional\"\n          },\n          {\n            description: \"Force legacy deploy implementation\",\n            name: \"--legacy\"\n          }\n        ]\n      },\n      FILTERING\n    ]\n  });\n}\nasync function handler62(opts3, params) {\n  if (!opts3.workspaceDir) {\n    let hint;\n    if (opts3.rootProjectManifest?.scripts?.[\"deploy\"] != null) {\n      hint = 'Maybe you wanted to invoke \"pnpm run deploy\"';\n    }\n    throw new PnpmError(\"CANNOT_DEPLOY\", \"A deploy is only possible from inside a workspace\", { hint });\n  }\n  const selectedProjects = Object.values(opts3.selectedProjectsGraph ?? {});\n  if (selectedProjects.length === 0) {\n    throw new PnpmError(\"NOTHING_TO_DEPLOY\", \"No project was selected for deployment\");\n  }\n  if (selectedProjects.length > 1) {\n    throw new PnpmError(\"CANNOT_DEPLOY_MANY\", \"Cannot deploy more than 1 project\");\n  }\n  if (params.length !== 1) {\n    throw new PnpmError(\"INVALID_DEPLOY_TARGET\", \"This command requires one parameter\");\n  }\n  const selectedProject = selectedProjects[0].package;\n  const deployDirParam = params[0];\n  const deployDir = path215.isAbsolute(deployDirParam) ? deployDirParam : path215.join(opts3.dir, deployDirParam);\n  validateDeployTarget(deployDir, {\n    dir: opts3.dir,\n    force: opts3.force,\n    projectDir: selectedProject.rootDir,\n    workspaceDir: opts3.workspaceDir\n  });\n  const normalizedDeployDir = path215.resolve(deployDir);\n  const normalizedWorkspaceDir = path215.resolve(opts3.workspaceDir);\n  const workspaceChildTarget = isChildPath(normalizedDeployDir, normalizedWorkspaceDir);\n  if (workspaceChildTarget) {\n    createWorkspaceChildTargetParents(normalizedWorkspaceDir, normalizedDeployDir);\n  }\n  if (!isEmptyDirOrNothing(deployDir)) {\n    if (!opts3.force) {\n      throw new PnpmError(\"DEPLOY_DIR_NOT_EMPTY\", `Deploy path ${deployDir} is not empty`);\n    }\n    logger.warn({ message: \"using --force, deleting deploy path\", prefix: deployDir });\n  }\n  if (workspaceChildTarget) {\n    validateWorkspaceChildTargetComponents(normalizedWorkspaceDir, normalizedDeployDir);\n  }\n  await rimraf(deployDir);\n  if (workspaceChildTarget) {\n    createWorkspaceChildTargetParents(normalizedWorkspaceDir, normalizedDeployDir);\n    createWorkspaceChildTargetDir(normalizedWorkspaceDir, normalizedDeployDir);\n  } else {\n    await fs117.promises.mkdir(deployDir, { recursive: true });\n  }\n  const includeOnlyPackageFiles = !opts3.deployAllFiles;\n  await copyProject(selectedProject.rootDir, deployDir, { includeOnlyPackageFiles });\n  if (opts3.sharedWorkspaceLockfile) {\n    const warning = opts3.forceLegacyDeploy ? \"Shared workspace lockfile detected but configuration forces legacy deploy implementation.\" : await deployFromSharedLockfile(opts3, selectedProject, deployDir);\n    if (warning) {\n      globalWarn(warning);\n    } else {\n      return;\n    }\n  }\n  const deployedProject = opts3.allProjects?.find(({ rootDir }) => rootDir === selectedProject.rootDir);\n  if (deployedProject) {\n    deployedProject.modulesDir = path215.relative(selectedProject.rootDir, path215.join(deployDir, \"node_modules\"));\n  }\n  await install_exports.handler({\n    ...opts3,\n    confirmModulesPurge: false,\n    // Deploy doesn't work with dedupePeerDependents=true currently as for deploy\n    // we need to select a single project for install, while dedupePeerDependents\n    // doesn't work with filters right now.\n    // Related issue: https://github.com/pnpm/pnpm/issues/6858\n    dedupePeerDependents: false,\n    // If enabled, dedupe-injected-deps will symlink workspace packages in the\n    // deployed dir to their original (non-deployed) directory in an attempt to\n    // dedupe workspace packages that don't need to be injected. The deployed\n    // dir shouldn't have symlinks to the original workspace. Disable\n    // dedupe-injected-deps to always inject workspace packages since copying is\n    // desirable.\n    dedupeInjectedDeps: false,\n    // Compute the wanted lockfile correctly by setting pruneLockfileImporters.\n    // Since pnpm deploy only installs dependencies for a single selected\n    // project, other projects in the \"importers\" lockfile section will be\n    // empty when node-linker=hoisted.\n    //\n    // For example, when deploying project-1, project-2 may not be populated,\n    // even if it has dependencies.\n"
+    }
+  ],
+  "selectedBytes": 12042,
+  "selectedSmallSources": [
+    {
+      "source": {
+        "logicalPath": "pnpm/bin/pnpm.mjs",
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/bin/pnpm.mjs",
+        "bytes": 1464,
+        "sha256": "ff3224d46b47fbb24a7e9fe15fededef7e00892d07d4e376b6762d4899906bfd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482728036",
+          "uid": "501",
+          "mode": "33261",
+          "size": "1464",
+          "mtimeNs": "1788208892366186817",
+          "ctimeNs": "1792706577118729167"
+        }
+      },
+      "text": "#!/usr/bin/env node\nconst [major, minor] = process.version.slice(1).split('.')\nconst COMPATIBILITY_PAGE = `Visit https://r.pnpm.io/comp to see the list of past pnpm versions with respective Node.js version support.`\n\n// We don't use the semver library here because:\n//  1. it is already bundled to dist/pnpm.mjs, so we would load it twice\n//  2. we want this file to support potentially older Node.js versions than what semver supports\nif (major == 20) {\n  console.warn(`warn: This version of pnpm requires at least Node.js v22.13\nwarn: The current version of Node.js is ${process.version}\nwarn: ${COMPATIBILITY_PAGE}`)\n} else if (major < 22 || major == 22 && minor < 13) {\n  console.error(`ERROR: This version of pnpm requires at least Node.js v22.13\nThe current version of Node.js is ${process.version}\n${COMPATIBILITY_PAGE}`)\n  process.exit(1)\n}\n\nimport * as module from 'module'\n\n// We need to load v8-compile-cache.js separately in order to have effect\ntry {\n  module.enableCompileCache?.()\n} catch {\n  // We don't have/need to care about v8-compile-cache failed\n}\n\nglobal['pnpm__startedAt'] = Date.now()\n\n// Use dynamic import so the Node.js version check above runs first; a static\n// import would be hoisted and parse the bundle before the check, crashing on\n// older Node.js versions that don't recognize newer syntax in bundled deps.\nawait import('../dist/pnpm.mjs')\n\n// if you want to debug at your local env, you can use this\n// require('../lib/pnpm')\n"
+    },
+    {
+      "source": {
+        "logicalPath": "pnpm/dist/pnpmrc",
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpmrc",
+        "bytes": 161,
+        "sha256": "6985e6e532eed7e6fd69a7d560ac5a5753d74a9f9709627092d5be02afddd84e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482729661",
+          "uid": "501",
+          "mode": "33188",
+          "size": "161",
+          "mtimeNs": "1788208892364369527",
+          "ctimeNs": "1792706568151842377"
+        }
+      },
+      "text": "# DO NOT MODIFY THIS FILE UNLESS YOU KNOW WHAT WILL HAPPEN\n# This file is intended for changing pnpm's default settings by the package manager that install pnpm\n"
+    }
+  ],
+  "wholeSourceShaAndIdentityStable": true,
+  "partialStaticSourceOnly": true,
+  "noFullSourceBodyRetained": true,
+  "noSourceImportedOrExecuted": true,
+  "toolExecutionAdmitted": false,
+  "offlineProtocolAdmitted": false,
+  "wholeGoalComplete": false
+}
