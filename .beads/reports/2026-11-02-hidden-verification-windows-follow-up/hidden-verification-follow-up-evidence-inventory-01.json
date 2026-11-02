@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "purpose": "read-only hidden-source follow-up evidence inventory",
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/",
+  "files": [
+    {
+      "name": "hidden-native-effects-accepted-test-02.ts",
+      "bytes": 11043,
+      "sha256": "7b9cf1dea47ca4686342acc82a100ac1edc3b161745728a741a839aba7a6f075",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521764926",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11043",
+        "mtimeNs": "1793581529981135824",
+        "ctimeNs": "1793581529981135824"
+      },
+      "role": "Accepted test-source iteration 02; early hidden Main-effects callback coverage."
+    },
+    {
+      "name": "hidden-native-effects-accepted-test-03.ts",
+      "bytes": 15826,
+      "sha256": "d3dfaea382849f0c85a4c2c7acc0f22633b535ef34261a6d232775d3a4fb2712",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765218",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15826",
+        "mtimeNs": "1793581807561904505",
+        "ctimeNs": "1793581807561904505"
+      },
+      "role": "Accepted test-source iteration 03; expanded external/native effects coverage used for an expanded red run."
+    },
+    {
+      "name": "hidden-native-effects-accepted-test-04.ts",
+      "bytes": 17431,
+      "sha256": "1693ccb86d72d69bba436ba7fcc0d84daf01e76bb8f77a0bdaa132639d4bb368",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765410",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17431",
+        "mtimeNs": "1793582101932280650",
+        "ctimeNs": "1793582101932280650"
+      },
+      "role": "Final effects test source snapshot, 17,431 bytes; later quality snapshot source pin."
+    },
+    {
+      "name": "hidden-native-effects-expanded-red-03.json",
+      "bytes": 30531,
+      "sha256": "d45b9350f0e3087252f0fcf3107ffa37c61eacdbae8b98a94957ef5fc3968c52",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765219",
+        "uid": "501",
+        "mode": "33152",
+        "size": "30531",
+        "mtimeNs": "1793581807566417081",
+        "ctimeNs": "1793581807566417081"
+      },
+      "role": "Expanded RED evidence recording failure against the then-current source for newly covered hidden effects.",
+      "classification": "32 pure callback tests:16 ordinary pass/16 hidden failures. Adds webview popup, open/save/workspace dialog, core action dispatch and tray cases to first20. No setup/import failure; no product source edit yet."
+    },
+    {
+      "name": "hidden-native-effects-final-quality-04.json",
+      "bytes": 23111,
+      "sha256": "b96bfd3a1822cee2a947a83ecff9305e1a457e2ce8d8a4fc9beee65f7fcb7af7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765411",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23111",
+        "mtimeNs": "1793582101937741692",
+        "ctimeNs": "1793582101937741692"
+      },
+      "role": "Effects quality snapshot: 232 tests passed, 0 failed; typecheck exit 0; independent final review still pending.",
+      "quality": {
+        "testCount": 232,
+        "pass": 232,
+        "fail": 0,
+        "typecheckExitCode": 0,
+        "independentReviewPending": true
+      }
+    },
+    {
+      "name": "hidden-native-effects-green-03.json",
+      "bytes": 4740,
+      "sha256": "7685292c9581de872310b87202de8ab541d39de27dd674942c3e80a6980d2ccf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765354",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4740",
+        "mtimeNs": "1793582007881270123",
+        "ctimeNs": "1793582007881270123"
+      },
+      "role": "GREEN evidence for expanded effects tests after implementation; source and test snapshot pins included.",
+      "run": {
+        "exitCode": 0,
+        "summary": "expanded effects RED became GREEN"
+      }
+    },
+    {
+      "name": "hidden-native-effects-pre-red-02.json",
+      "bytes": 2000,
+      "sha256": "cb4c61ff79af1c9a640551a9407795be4f6052f80ebbe8da45b0eff5a82a4676",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521764927",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2000",
+        "mtimeNs": "1793581529985098729",
+        "ctimeNs": "1793581529985098729"
+      },
+      "role": "Pre-RED baseline pins for Main and effects test source before those behavior checks."
+    },
+    {
+      "name": "hidden-native-effects-red-02.json",
+      "bytes": 10304,
+      "sha256": "cc867d819b28a1b8b4afe424e6d6a23914d96fe4ebc881e601ebbca7446097c1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765065",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10304",
+        "mtimeNs": "1793581613611895963",
+        "ctimeNs": "1793581613611895963"
+      },
+      "role": "Initial RED run: 10 of 20 tests failed on hidden routes while ordinary-mode counterparts passed.",
+      "run": {
+        "exitCode": 1,
+        "tests": 20,
+        "failed": 10
+      }
+    },
+    {
+      "name": "hidden-native-effects-source-diff-03.patch",
+      "bytes": 34986,
+      "sha256": "4e242e0c47ee2f6d335135ec5b217319a9c66938fe913fd2727cc31701e9b755",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765353",
+        "uid": "501",
+        "mode": "33152",
+        "size": "34986",
+        "mtimeNs": "1793582007877395551",
+        "ctimeNs": "1793582007877395551"
+      },
+      "role": "Source diff artifact for the effects implementation step."
+    },
+    {
+      "name": "hidden-native-effects-source-patch-03.json",
+      "bytes": 3006,
+      "sha256": "78e6f912d1ae21701769d8778521ae39d09cff067560f5923aea44cb038be8b4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765282",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3006",
+        "mtimeNs": "1793581859928161693",
+        "ctimeNs": "1793581859928161693"
+      },
+      "role": "Pinned source/test patch metadata for effects implementation."
+    },
+    {
+      "name": "hidden-native-effects-tests-draft-01.ts",
+      "bytes": 10761,
+      "sha256": "ded7366ababaf7aa4842fb381406151a3abbd0fc44793a8a61e6c7375aa3780e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521764745",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10761",
+        "mtimeNs": "1793581281101697894",
+        "ctimeNs": "1793581281101697894"
+      },
+      "role": "Original test draft from this agent; never imported or executed by this agent."
+    },
+    {
+      "name": "hidden-native-menu-accepted-test-05.ts",
+      "bytes": 20962,
+      "sha256": "cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765831",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20962",
+        "mtimeNs": "1793582535028400660",
+        "ctimeNs": "1793582535028400660"
+      },
+      "role": "Accepted menu-boundary test source, 20,962 bytes; final test pin."
+    },
+    {
+      "name": "hidden-native-menu-final-quality-05.json",
+      "bytes": 29443,
+      "sha256": "a6dfab2fe1772929701583ec6e696f4f18ea73a24e3a1364cf57daed39f0c3f8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765872",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29443",
+        "mtimeNs": "1793582575885839227",
+        "ctimeNs": "1793582575885839227"
+      },
+      "role": "Final quality snapshot: 236 tests passed, 0 failed; TypeScript noEmit exited 0; report03 was still pending.",
+      "quality": {
+        "testCount": "236",
+        "pass": "236",
+        "fail": "0",
+        "typecheckExitCode": 0,
+        "report03Pending": true
+      }
+    },
+    {
+      "name": "hidden-native-menu-pre-red-05.json",
+      "bytes": 1385,
+      "sha256": "3b316502985a287e3fb7965ebf16b5218aa3f51884c573d71968270a730b6e29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765832",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1385",
+        "mtimeNs": "1793582535031670159",
+        "ctimeNs": "1793582535031670159"
+      },
+      "role": "Pre-RED baseline pins for the menu boundary follow-up."
+    },
+    {
+      "name": "hidden-native-menu-red-05.json",
+      "bytes": 14693,
+      "sha256": "23b68b905e38b021b7841e21293e9bd141a84b78442ad4c37face1d4f49ca195",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765848",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14693",
+        "mtimeNs": "1793582551119919879",
+        "ctimeNs": "1793582551119919879"
+      },
+      "role": "RED evidence for the menu-boundary follow-up against its pre-fix source.",
+      "run": {
+        "exitCode": 1,
+        "summary": "menu follow-up red evidence"
+      }
+    },
+    {
+      "name": "hidden-native-menu-source-diff-05.patch",
+      "bytes": 4881,
+      "sha256": "d6eba531086371c252c32a90590ac2838fab8f3e233e40c658555fbbd51c3114",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765871",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4881",
+        "mtimeNs": "1793582575881280311",
+        "ctimeNs": "1793582575881280311"
+      },
+      "role": "Source diff artifact for the menu follow-up implementation."
+    },
+    {
+      "name": "hidden-native-menu-source-patch-05.json",
+      "bytes": 1775,
+      "sha256": "31480ee3e961949bab6d92573d98e736b141d83a263646e0525065db8b9029a1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765849",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1775",
+        "mtimeNs": "1793582551142244791",
+        "ctimeNs": "1793582551142244791"
+      },
+      "role": "Pinned source/test patch metadata for the menu follow-up; Main 320,047 bytes SHA-256 b22390bcf76f76f43d1fb5335e1e5ec7068d0b2a82660a0543346d2d3316e3c9; test 20,962 bytes SHA-256 cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba."
+    },
+    {
+      "name": "hidden-verification-independent-source-review-01.json",
+      "bytes": 15850,
+      "sha256": "d1819cf4961ca411520a62aaf7b6180df88b9dc9ff1adcc8ba7238bf9bebc3a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521764556",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15850",
+        "mtimeNs": "1793581045898561962",
+        "ctimeNs": "1793581045898561962"
+      },
+      "role": "Historical independent source review reporting P2 findings HIDDEN-SOURCE-01 and HIDDEN-SOURCE-02.",
+      "review": {
+        "verdict": "needs attention",
+        "findings": [
+          {
+            "id": "HIDDEN-SOURCE-01",
+            "priority": "P2",
+            "title": "Gate all Main-owned external browser launches in hidden mode"
+          },
+          {
+            "id": "HIDDEN-SOURCE-02",
+            "priority": "P2",
+            "title": "Block native dialogs and permission prompts in hidden mode"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hidden-verification-independent-source-review-02.json",
+      "bytes": 9585,
+      "sha256": "3f400b02b5250507fc9fe2a448c5ec4d176eec516f4000814f09c72bb262c67c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765709",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9585",
+        "mtimeNs": "1793582446015376438",
+        "ctimeNs": "1793582446015376438"
+      },
+      "role": "Historical follow-up source review reporting P2 HIDDEN-SOURCE-03; newer review03 remains pending.",
+      "review": {
+        "baseCommit": "1a889802572a9cd2f7ad41a52519b1b314bd10e2",
+        "targetCommit": "1f218b17f7d9a4b6cf371e59b355e99db5b9236b",
+        "verdict": "needs attention",
+        "findings": [
+          {
+            "id": "HIDDEN-SOURCE-03",
+            "priority": "P2",
+            "title": "Do not install the native application menu in hidden mode"
+          }
+        ]
+      }
+    }
+  ],
+  "history": {
+    "sequence": [
+      "effects pre-red baseline",
+      "initial effects RED (10/20 failed)",
+      "expanded effects RED",
+      "effects GREEN",
+      "effects quality snapshot",
+      "menu pre-red baseline",
+      "menu RED",
+      "menu implementation diff/pins",
+      "menu accepted source and final quality"
+    ],
+    "originalEffectsTestDraft": "The original hidden-native-effects-tests-draft-01.ts was never executed or imported by this agent.",
+    "historicalReviews": {
+      "report01": [
+        "HIDDEN-SOURCE-01",
+        "HIDDEN-SOURCE-02"
+      ],
+      "report02": [
+        "HIDDEN-SOURCE-03"
+      ],
+      "report03": "pending; not included among the 19 files"
+    },
+    "pinnedFinalArtifacts": {
+      "expectedSourceHead": "18c30da8e6ad1c138c110ca294cb9dfa648f2bd7",
+      "main": {
+        "bytes": 320047,
+        "sha256": "b22390bcf76f76f43d1fb5335e1e5ec7068d0b2a82660a0543346d2d3316e3c9"
+      },
+      "effectsTest": {
+        "bytes": 20962,
+        "sha256": "cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba"
+      },
+      "finalQuality": {
+        "tests": "236/236 passed",
+        "noEmitExitCode": 0
+      }
+    },
+    "scope": "Evidence inventory only; does not make final completion or native-app acceptance claims."
+  }
+}

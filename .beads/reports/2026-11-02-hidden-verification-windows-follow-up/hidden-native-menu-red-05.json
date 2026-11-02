@@ -1,0 +1,81 @@
+{
+  "prePins": {
+    "kind": "genuine-pre-product-edit-menu-regression",
+    "baseCommit": "1f218b17f7d9a4b6cf371e59b355e99db5b9236b",
+    "main": {
+      "path": "src/main.ts",
+      "bytes": 319930,
+      "sha256": "4d8a7eb9eafa91a803f1bc2e682eb616b8727bbff94578509082c950780b5305",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "319930",
+        "mtimeNs": "1793581859923946410",
+        "ctimeNs": "1793581859923946410"
+      }
+    },
+    "test": {
+      "path": "tests/launcher-hidden-main-effects.test.ts",
+      "bytes": 20962,
+      "sha256": "cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521764925",
+        "uid": "501",
+        "mode": "33188",
+        "size": "20962",
+        "mtimeNs": "1793582535021698286",
+        "ctimeNs": "1793582535021698286"
+      }
+    },
+    "snapshot": {
+      "name": "hidden-native-menu-accepted-test-05.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-menu-accepted-test-05.ts",
+      "bytes": 20962,
+      "sha256": "cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765831",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20962",
+        "mtimeNs": "1793582535028400660",
+        "ctimeNs": "1793582535028400660"
+      }
+    },
+    "record": {
+      "name": "hidden-native-menu-pre-red-05.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-menu-pre-red-05.json",
+      "bytes": 1385,
+      "sha256": "3b316502985a287e3fb7965ebf16b5218aa3f51884c573d71968270a730b6e29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521765832",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1385",
+        "mtimeNs": "1793582535031670159",
+        "ctimeNs": "1793582535031670159"
+      }
+    }
+  },
+  "actual": {
+    "start": {
+      "chunk_id": "5b4359",
+      "wall_time_seconds": 1.003616834,
+      "session_id": 77457,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "finish": {
+      "chunk_id": "62ece7",
+      "wall_time_seconds": 0.000008,
+      "exit_code": 1,
+      "original_token_count": 2953,
+      "output": "✔ hidden window-open route denies the request without opening an external browser (94.051875ms)\n✔ ordinary window-open route preserves one external browser launch and denies the popup (45.356375ms)\n✔ hidden will-navigate prevents navigation without opening an external browser (38.593042ms)\n✔ ordinary will-navigate preserves external browser launch for a rejected URL (35.588959ms)\n✔ hidden trusted IPC open-external rejects without opening an external browser (26.993125ms)\n✔ ordinary trusted IPC open-external preserves one external browser launch (25.997542ms)\n✔ hidden Desktop dispatch callback cannot open an external browser (25.418292ms)\n✔ ordinary Desktop dispatch callback preserves one external browser launch (22.912625ms)\n✔ hidden DesktopPickerOwner denies native picker availability (24.377625ms)\n✔ ordinary DesktopPickerOwner preserves eligible native picker availability (25.10875ms)\n✔ hidden DesktopMicrophoneOwner denies native microphone availability (21.772875ms)\n✔ ordinary DesktopMicrophoneOwner preserves eligible microphone availability (30.164042ms)\n✔ hidden DesktopPrintExportOwner denies native print and export availability (23.931667ms)\n✔ ordinary DesktopPrintExportOwner preserves eligible print and export availability (22.827917ms)\n✔ hidden DesktopOpenPathChannel denies native path open availability (23.440042ms)\n✔ ordinary DesktopOpenPathChannel preserves eligible path open availability (21.879667ms)\n✔ hidden DesktopCopyPathChannel denies native path copy availability (22.919125ms)\n✔ ordinary DesktopCopyPathChannel preserves eligible path copy availability (21.526625ms)\n✔ hidden DesktopRevealChannel denies native path reveal availability (22.322042ms)\n✔ ordinary DesktopRevealChannel preserves eligible path reveal availability (21.974834ms)\n✔ webview external popup respects hidden=true (31.293084ms)\n✔ webview external popup respects hidden=false (30.722667ms)\n✔ launcherOpenDialog native dialog respects hidden=true (36.336ms)\n✔ launcherOpenDialog native dialog respects hidden=false (32.173458ms)\n✔ launcherSaveDialog native dialog respects hidden=true (32.185959ms)\n✔ launcherSaveDialog native dialog respects hidden=false (32.162916ms)\n✔ selectWorkspacePaths native dialog respects hidden=true (32.10325ms)\n✔ selectWorkspacePaths native dialog respects hidden=false (32.20425ms)\n✔ built-in action dispatch respects hidden=true (27.430834ms)\n✔ built-in action dispatch respects hidden=false (27.331167ms)\n✔ tray visibility respects hidden=true (22.727042ms)\n✔ tray visibility respects hidden=false (20.178959ms)\n✔ openDesktopExternal preserves native arguments and respects hidden=true (12.366042ms)\n✔ openDesktopExternal preserves native arguments and respects hidden=false (11.167541ms)\n✔ openDesktopPath preserves native arguments and respects hidden=true (11.079041ms)\n✔ openDesktopPath preserves native arguments and respects hidden=false (12.169834ms)\n✔ revealDesktopPath preserves native arguments and respects hidden=true (11.015625ms)\n✔ revealDesktopPath preserves native arguments and respects hidden=false (11.028542ms)\n✔ showDesktopOpenDialog preserves native arguments and respects hidden=true (10.634333ms)\n✔ showDesktopOpenDialog preserves native arguments and respects hidden=false (11.458833ms)\n✔ showDesktopSaveDialog preserves native arguments and respects hidden=true (10.906541ms)\n✔ showDesktopSaveDialog preserves native arguments and respects hidden=false (10.865667ms)\n✔ showDesktopMessageBox preserves native arguments and respects hidden=true (12.03725ms)\n✔ showDesktopMessageBox preserves native arguments and respects hidden=false (10.726125ms)\n✖ hidden mode cannot construct or reinstall the native application menu (24.838875ms)\n✔ ordinary mode preserves native application menu roles and installation (21.858542ms)\n✖ bootstrap default menu suppression respects hidden=true (21.766084ms)\n✔ bootstrap default menu suppression respects hidden=false (20.215625ms)\nℹ tests 48\nℹ suites 0\nℹ pass 46\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1343.235959\n\n✖ failing tests:\n\ntest at tests/launcher-hidden-main-effects.test.ts:323:1\n✖ hidden mode cannot construct or reinstall the native application menu (24.838875ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n  + [\n  +   [\n  +     'labels'\n  +   ],\n  +   [\n  +     'info'\n  +   ],\n  +   [\n  +     'profile'\n  +   ],\n  +   [\n  +     'build',\n  +     [\n  +       {\n  +         label: 'Fixture',\n  +         submenu: [\n  +           {\n  +             role: 'about'\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             accelerator: 'CmdOrCtrl+,',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             role: 'services'\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             role: 'hide'\n  +           },\n  +           {\n  +             role: 'hideOthers'\n  +           },\n  +           {\n  +             role: 'unhide'\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             role: 'quit'\n  +           }\n  +         ]\n  +       },\n  +       {\n  +         label: 'File',\n  +         submenu: [\n  +           {\n  +             accelerator: 'CmdOrCtrl+N',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             accelerator: 'CmdOrCtrl+O',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             label: undefined,\n  +             submenu: [\n  +               {\n  +                 click: [Function: click],\n  +                 label: undefined\n  +               },\n  +               {\n  +                 click: [Function: click],\n  +                 label: undefined\n  +               },\n  +               {\n  +                 click: [Function: click],\n  +                 label: undefined\n  +               },\n  +               {\n  +                 click: [Function: click],\n  +                 label: undefined\n  +               }\n  +             ]\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             role: 'close'\n  +           }\n  +         ]\n  +       },\n  +       {\n  +         role: 'editMenu'\n  +       },\n  +       {\n  +         label: 'View',\n  +         submenu: [\n  +           {\n  +             accelerator: 'CmdOrCtrl+B',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             accelerator: 'CmdOrCtrl+J',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             accelerator: 'Alt+CmdOrCtrl+B',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             accelerator: 'Ctrl+Shift+G',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             accelerator: 'CmdOrCtrl+T',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             accelerator: 'CmdOrCtrl+P',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             accelerator: 'Alt+CmdOrCtrl+S',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             accelerator: 'CmdOrCtrl+L',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             role: 'reload'\n  +           },\n  +           {\n  +             role: 'forceReload'\n  +           },\n  +           {\n  +             role: 'toggleDevTools'\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             role: 'resetZoom'\n  +           },\n  +           {\n  +             role: 'zoomIn'\n  +           },\n  +           {\n  +             role: 'zoomOut'\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             role: 'togglefullscreen'\n  +           }\n  +         ]\n  +       },\n  +       {\n  +         label: undefined,\n  +         submenu: [\n  +           {\n  +             accelerator: 'CmdOrCtrl+Shift+R',\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: undefined\n  +           },\n  +           {\n  +             type: 'separator'\n  +           },\n  +           {\n  +             click: [Function: click],\n  +             label: 'Copy Diagnostics'\n  +           }\n  +         ]\n  +       },\n  +       {\n  +         role: 'windowMenu'\n  +       }\n  +     ]\n  +   ],\n  +   [\n  +     'set',\n  +     {\n  +       menu: 'fixture'\n  +     }\n  +   ]\n  + ]\n  - []\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-main-effects.test.ts:324:10)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [Array],\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-main-effects.test.ts:349:37\n✖ bootstrap default menu suppression respects hidden=true (21.766084ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n    [\n      [\n        'ready'\n      ],\n      [\n  -     'set',\n  -     null\n  -   ],\n  -   [\n        'sqlite'\n      ]\n    ]\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-main-effects.test.ts:360:10)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [ [ 'ready' ], [ 'sqlite' ] ],\n    expected: [ [ 'ready' ], [ 'set', null ], [ 'sqlite' ] ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+    }
+  },
+  "assessment": "Both hidden menu behavior checks fail by assertion; ordinary menu and bootstrap behavior pass. No setup failure. Product still at 1f218b17."
+}

@@ -1,0 +1,211 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import vm from 'node:vm'
+import ts from 'typescript'
+
+const sourcePromise = readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
+type CallbackKind = 'window-open' | 'will-navigate' | 'ipc-open-external' | 'dispatch-open-external'
+const optionalHelpers = new Set(['assertDesktopPresentationAllowed', 'openDesktopExternal', 'openDesktopPath', 'revealDesktopPath'])
+function parsed(source: string): ts.SourceFile { return ts.createSourceFile('main.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS) }
+function compile(source: string): string {
+  return ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText
+}
+function functionNode(source: string, name: string): ts.FunctionDeclaration {
+  const file = parsed(source)
+  const found = file.statements.filter((node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && node.name?.text === name)
+  assert.equal(found.length, 1, `Expected exactly one top-level ${name} function`)
+  return found[0]!
+}
+function callbackExpression(source: string, kind: CallbackKind): string {
+  const file = parsed(source)
+  const candidates: ts.Expression[] = []
+  if (kind === 'window-open' || kind === 'will-navigate') {
+    const create = functionNode(source, 'createWindow')
+    const visit = (node: ts.Node): void => {
+      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+        && node.expression.expression.getText(file) === 'window.webContents'
+        && ((kind === 'window-open' && node.expression.name.text === 'setWindowOpenHandler')
+          || (kind === 'will-navigate' && node.expression.name.text === 'on'
+            && node.arguments[0]?.getText(file) === "'will-navigate'"))) {
+        const candidate = node.arguments[kind === 'window-open' ? 0 : 1]
+        if (candidate) candidates.push(candidate)
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(create)
+  } else if (kind === 'ipc-open-external') {
+    const visit = (node: ts.Node): void => {
+      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+        && node.expression.expression.getText(file) === 'ipcMain' && node.expression.name.text === 'handle'
+        && node.arguments[0]?.getText(file) === "'desktop:open-external'" && node.arguments[1]) candidates.push(node.arguments[1])
+      ts.forEachChild(node, visit)
+    }
+    visit(file)
+  } else {
+    const visit = (node: ts.Node): void => {
+      if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'DesktopDispatchChannel'
+        && node.arguments[0] && ts.isObjectLiteralExpression(node.arguments[0])) {
+        const entry = node.arguments[0].properties.filter((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && p.name.getText(file) === 'onCallback')
+        assert.equal(entry.length, 1, 'Expected one DesktopDispatchChannel onCallback')
+        candidates.push(entry[0]!.initializer)
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(file)
+  }
+  assert.equal(candidates.length, 1, `Expected exactly one ${kind} callback in its owning source scope`)
+  const expression = candidates[0]!
+  assert.ok(ts.isArrowFunction(expression) || ts.isFunctionExpression(expression), `${kind} registration must use an inline callback`)
+  return expression.getText(file)
+}
+function extractedHelpers(source: string): string {
+  const file = parsed(source)
+  return file.statements.filter((node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node)
+    && node.name !== undefined && optionalHelpers.has(node.name.text)).map(node => node.getText(file)).join('\n')
+}
+async function route(kind: CallbackKind, hidden: boolean) {
+  const source = await sourcePromise
+  const shellCalls: string[] = []
+  const context = {
+    launcherHiddenVisualProofEnabled: hidden,
+    shell: { openExternal: async (url: string) => { shellCalls.push(url) } },
+    URL,
+    assertTrustedMainIpc: (_event: unknown) => {},
+    isAllowedRuntimeNavigation: (_url: string, _origin: unknown, _splash: unknown) => false,
+    runtimeOrigin: 'http://127.0.0.1', previewOrigin: undefined, splashPath: '/fake/splash',
+  }
+  const expression = callbackExpression(source, kind)
+  const code = `${extractedHelpers(source)}\nglobalThis.__callback = (${expression});`
+  vm.runInNewContext(compile(code), context, { timeout: 1000 })
+  const callback = (context as typeof context & { __callback: (...args: unknown[]) => unknown }).__callback
+  const event = { prevented: 0, preventDefault() { this.prevented++ } }
+  const validUrl = 'https://example.com/resource'
+  let result: unknown
+  if (kind === 'window-open') result = callback({ url: validUrl })
+  else if (kind === 'will-navigate') result = callback(event, validUrl)
+  else if (kind === 'ipc-open-external') result = await callback({ sender: { id: 1 } }, validUrl)
+  else result = callback(validUrl)
+  return { event, result, shellCalls }
+}
+
+test('hidden window-open route denies the request without opening an external browser', async () => {
+  const result = await route('window-open', true)
+  assert.deepEqual(result.result, { action: 'deny' })
+  assert.deepEqual(result.shellCalls, [])
+})
+
+test('ordinary window-open route preserves one external browser launch and denies the popup', async () => {
+  const result = await route('window-open', false)
+  assert.deepEqual(result.result, { action: 'deny' })
+  assert.deepEqual(result.shellCalls, ['https://example.com/resource'])
+})
+
+test('hidden will-navigate prevents navigation without opening an external browser', async () => {
+  const result = await route('will-navigate', true)
+  assert.equal(result.event.prevented, 1)
+  assert.deepEqual(result.shellCalls, [])
+})
+
+test('ordinary will-navigate preserves external browser launch for a rejected URL', async () => {
+  const result = await route('will-navigate', false)
+  assert.equal(result.event.prevented, 1)
+  assert.deepEqual(result.shellCalls, ['https://example.com/resource'])
+})
+
+test('hidden trusted IPC open-external rejects without opening an external browser', async () => {
+  const result = await route('ipc-open-external', true)
+  assert.match(String(result.result), /hidden|unavailable|disabled/iu)
+  assert.deepEqual(result.shellCalls, [])
+})
+
+test('ordinary trusted IPC open-external preserves one external browser launch', async () => {
+  const result = await route('ipc-open-external', false)
+  assert.equal(result.result, undefined)
+  assert.deepEqual(result.shellCalls, ['https://example.com/resource'])
+})
+
+test('hidden Desktop dispatch callback cannot open an external browser', async () => {
+  const result = await route('dispatch-open-external', true)
+  assert.deepEqual(result.shellCalls, [])
+})
+
+test('ordinary Desktop dispatch callback preserves one external browser launch', async () => {
+  const result = await route('dispatch-open-external', false)
+  assert.deepEqual(result.shellCalls, ['https://example.com/resource'])
+})
+
+function ownerAvailability(source: string, ownerName: string): string {
+  const file = parsed(source), matches: ts.ObjectLiteralExpression[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === ownerName) {
+      assert.equal(node.arguments.length, 1, `${ownerName} must receive one options object`)
+      const arg = node.arguments[0]
+      assert.ok(arg && ts.isObjectLiteralExpression(arg), `${ownerName} options must be an object literal`)
+      matches.push(arg)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(file)
+  assert.equal(matches.length, 1, `Expected exactly one ${ownerName} setup`)
+  const entries = matches[0]!.properties.filter((property): property is ts.PropertyAssignment => ts.isPropertyAssignment(property)
+    && property.name.getText(file) === 'isAvailable')
+  assert.equal(entries.length, 1, `${ownerName} must define exactly one isAvailable callback`)
+  assert.ok(ts.isArrowFunction(entries[0]!.initializer) || ts.isFunctionExpression(entries[0]!.initializer))
+  return entries[0]!.initializer.getText(file)
+}
+async function availability(ownerName: string, hidden: boolean): Promise<boolean> {
+  const source = await sourcePromise, callback = ownerAvailability(source, ownerName)
+  const context = { launcherHiddenVisualProofEnabled: hidden,
+    isEligibleDesktopRevealWindow: () => true }
+  vm.runInNewContext(compile(`${extractedHelpers(source)}\nglobalThis.__available = (${callback})();`), context, { timeout: 1000 })
+  return (context as typeof context & { __available: boolean }).__available
+}
+
+test('hidden DesktopPickerOwner denies native picker availability', async () => {
+  assert.equal(await availability('DesktopPickerOwner', true), false)
+})
+
+test('ordinary DesktopPickerOwner preserves eligible native picker availability', async () => {
+  assert.equal(await availability('DesktopPickerOwner', false), true)
+})
+
+test('hidden DesktopMicrophoneOwner denies native microphone availability', async () => {
+  assert.equal(await availability('DesktopMicrophoneOwner', true), false)
+})
+
+test('ordinary DesktopMicrophoneOwner preserves eligible microphone availability', async () => {
+  assert.equal(await availability('DesktopMicrophoneOwner', false), true)
+})
+
+test('hidden DesktopPrintExportOwner denies native print and export availability', async () => {
+  assert.equal(await availability('DesktopPrintExportOwner', true), false)
+})
+
+test('ordinary DesktopPrintExportOwner preserves eligible print and export availability', async () => {
+  assert.equal(await availability('DesktopPrintExportOwner', false), true)
+})
+
+test('hidden DesktopOpenPathChannel denies native path open availability', async () => {
+  assert.equal(await availability('DesktopOpenPathChannel', true), false)
+})
+
+test('ordinary DesktopOpenPathChannel preserves eligible path open availability', async () => {
+  assert.equal(await availability('DesktopOpenPathChannel', false), true)
+})
+
+test('hidden DesktopCopyPathChannel denies native path copy availability', async () => {
+  assert.equal(await availability('DesktopCopyPathChannel', true), false)
+})
+
+test('ordinary DesktopCopyPathChannel preserves eligible path copy availability', async () => {
+  assert.equal(await availability('DesktopCopyPathChannel', false), true)
+})
+
+test('hidden DesktopRevealChannel denies native path reveal availability', async () => {
+  assert.equal(await availability('DesktopRevealChannel', true), false)
+})
+
+test('ordinary DesktopRevealChannel preserves eligible path reveal availability', async () => {
+  assert.equal(await availability('DesktopRevealChannel', false), true)
+})

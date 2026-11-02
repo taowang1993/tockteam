@@ -1,0 +1,74 @@
+{
+  "test": {
+    "path": "tests/launcher-hidden-main-effects.test.ts",
+    "bytes": 15826,
+    "sha256": "d3dfaea382849f0c85a4c2c7acc0f22633b535ef34261a6d232775d3a4fb2712",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764925",
+      "uid": "501",
+      "mode": "33188",
+      "size": "15826",
+      "mtimeNs": "1793581635535538250",
+      "ctimeNs": "1793581635535538250"
+    }
+  },
+  "main": {
+    "bytes": 319930,
+    "sha256": "4d8a7eb9eafa91a803f1bc2e682eb616b8727bbff94578509082c950780b5305",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "319930",
+      "mtimeNs": "1793581859923946410",
+      "ctimeNs": "1793581859923946410"
+    }
+  },
+  "diff": {
+    "name": "hidden-native-effects-source-diff-03.patch",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-effects-source-diff-03.patch",
+    "bytes": 34986,
+    "sha256": "4e242e0c47ee2f6d335135ec5b217319a9c66938fe913fd2727cc31701e9b755",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521765353",
+      "uid": "501",
+      "mode": "33152",
+      "size": "34986",
+      "mtimeNs": "1793582007877395551",
+      "ctimeNs": "1793582007877395551"
+    }
+  },
+  "actualTestsStart": {
+    "chunk_id": "0416f0",
+    "wall_time_seconds": 1.000918709,
+    "session_id": 42617,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "actualTestsFinish": {
+    "chunk_id": "5a0217",
+    "wall_time_seconds": 0.000013417,
+    "exit_code": 0,
+    "original_token_count": 686,
+    "output": "✔ hidden window-open route denies the request without opening an external browser (109.471167ms)\n✔ ordinary window-open route preserves one external browser launch and denies the popup (52.950708ms)\n✔ hidden will-navigate prevents navigation without opening an external browser (47.091625ms)\n✔ ordinary will-navigate preserves external browser launch for a rejected URL (45.616166ms)\n✔ hidden trusted IPC open-external rejects without opening an external browser (34.053167ms)\n✔ ordinary trusted IPC open-external preserves one external browser launch (27.594458ms)\n✔ hidden Desktop dispatch callback cannot open an external browser (26.861416ms)\n✔ ordinary Desktop dispatch callback preserves one external browser launch (29.384666ms)\n✔ hidden DesktopPickerOwner denies native picker availability (25.214959ms)\n✔ ordinary DesktopPickerOwner preserves eligible native picker availability (27.759583ms)\n✔ hidden DesktopMicrophoneOwner denies native microphone availability (30.9975ms)\n✔ ordinary DesktopMicrophoneOwner preserves eligible microphone availability (28.867417ms)\n✔ hidden DesktopPrintExportOwner denies native print and export availability (23.773791ms)\n✔ ordinary DesktopPrintExportOwner preserves eligible print and export availability (21.977417ms)\n✔ hidden DesktopOpenPathChannel denies native path open availability (22.67075ms)\n✔ ordinary DesktopOpenPathChannel preserves eligible path open availability (21.715542ms)\n✔ hidden DesktopCopyPathChannel denies native path copy availability (21.856875ms)\n✔ ordinary DesktopCopyPathChannel preserves eligible path copy availability (22.54175ms)\n✔ hidden DesktopRevealChannel denies native path reveal availability (22.348625ms)\n✔ ordinary DesktopRevealChannel preserves eligible path reveal availability (22.225166ms)\n✔ webview external popup respects hidden=true (31.638791ms)\n✔ webview external popup respects hidden=false (31.033917ms)\n✔ launcherOpenDialog native dialog respects hidden=true (39.579125ms)\n✔ launcherOpenDialog native dialog respects hidden=false (32.025375ms)\n✔ launcherSaveDialog native dialog respects hidden=true (32.315625ms)\n✔ launcherSaveDialog native dialog respects hidden=false (30.729166ms)\n✔ selectWorkspacePaths native dialog respects hidden=true (31.104958ms)\n✔ selectWorkspacePaths native dialog respects hidden=false (31.799708ms)\n✔ built-in action dispatch respects hidden=true (25.567417ms)\n✔ built-in action dispatch respects hidden=false (29.802666ms)\n✔ tray visibility respects hidden=true (22.768375ms)\n✔ tray visibility respects hidden=false (19.424041ms)\nℹ tests 32\nℹ suites 0\nℹ pass 32\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1192.305625\n"
+  },
+  "typecheckStart": {
+    "chunk_id": "962b72",
+    "wall_time_seconds": 1.0009125,
+    "session_id": 15263,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "typecheckFinish": {
+    "chunk_id": "8564c5",
+    "wall_time_seconds": 0.000006875,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "sameAccepted32CaseBytes": true,
+  "sourceOnly": true
+}

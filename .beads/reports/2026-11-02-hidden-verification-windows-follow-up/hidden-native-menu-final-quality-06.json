@@ -1,0 +1,301 @@
+{
+  "schema": "hidden-native-menu-startup-failure-final-quality/v1",
+  "baseCommit": "18c30da8e6ad1c138c110ca294cb9dfa648f2bd7",
+  "pins": [
+    {
+      "path": "src/launcher-proof-mode.ts",
+      "bytes": 2055,
+      "sha256": "2f556f48ff8763003343be59b0567dcef596e20495975f1943e0e9b7b05c7f29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2055",
+        "mtimeNs": "1793578625539515919",
+        "ctimeNs": "1793578625539515919"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-proof-admission.test.ts",
+      "bytes": 2013,
+      "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521760818",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2013",
+        "mtimeNs": "1793577623666401299",
+        "ctimeNs": "1793577623666401299"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-proof-admission-input.test.ts",
+      "bytes": 1085,
+      "sha256": "41c706400d13524eb50d7b61f82068a3fe2eacd0edf9528da35dd07f8023ff6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521761527",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1085",
+        "mtimeNs": "1793578600573232342",
+        "ctimeNs": "1793578600573232342"
+      }
+    },
+    {
+      "path": "tests/launcher-installed-first-use.test.ts",
+      "bytes": 8179,
+      "sha256": "1bbb5e80d79e7120dfeb0ad609a1087700adde0c9319414209ab517bb0ba8a1d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496190",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8179",
+        "mtimeNs": "1793578920306854521",
+        "ctimeNs": "1793578920306854521"
+      }
+    },
+    {
+      "path": "src/launcher-window-controller.ts",
+      "bytes": 19962,
+      "sha256": "9c9175509772ca2379c81d670e4854446bf6aac26581e25cc2e38d5227218724",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496114",
+        "uid": "501",
+        "mode": "33188",
+        "size": "19962",
+        "mtimeNs": "1793579174281066224",
+        "ctimeNs": "1793579174281066224"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-proof-presentation.test.ts",
+      "bytes": 4117,
+      "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521761805",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4117",
+        "mtimeNs": "1793579167659897266",
+        "ctimeNs": "1793579167659897266"
+      }
+    },
+    {
+      "path": "src/launcher-focus-proof.ts",
+      "bytes": 11985,
+      "sha256": "7eafd80ee3143d9534d538d23c2db97f60f8ec6b5aab029fad36bc40a334bafb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496094",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11985",
+        "mtimeNs": "1793579668016661598",
+        "ctimeNs": "1793579668016661598"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "bytes": 13800,
+      "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496060",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13800",
+        "mtimeNs": "1793579538098431048",
+        "ctimeNs": "1793579538098431048"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-proof.test.ts",
+      "bytes": 9942,
+      "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9942",
+        "mtimeNs": "1793579521769114826",
+        "ctimeNs": "1793579521769114826"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-client.test.ts",
+      "bytes": 9168,
+      "sha256": "780dab9e6ebf1c2152d0246cb4f8be12399633dc2faf894ae7d75038fe3779c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762104",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9168",
+        "mtimeNs": "1793579652112444507",
+        "ctimeNs": "1793579652112444507"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-protocol.test.ts",
+      "bytes": 3603,
+      "sha256": "33c047ed3e82481e813f5b56bea697b05df5f3f2e78122c542dff70f7ee21de2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762478",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3603",
+        "mtimeNs": "1793579625205787502",
+        "ctimeNs": "1793579625205787502"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-main-presentation.test.ts",
+      "bytes": 18894,
+      "sha256": "2b88cae6fd0999477561d35676c30a0a2ac5e446c55aa8c5dcf2b86d0985cad2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762663",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18894",
+        "mtimeNs": "1793579941266090869",
+        "ctimeNs": "1793579941266090869"
+      }
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 320020,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320020",
+        "mtimeNs": "1793582752359089370",
+        "ctimeNs": "1793582752359089370"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-main-effects.test.ts",
+      "bytes": 22992,
+      "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521764925",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22992",
+        "mtimeNs": "1793582742543604346",
+        "ctimeNs": "1793582742543604346"
+      }
+    }
+  ],
+  "node": {
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "red": {
+    "name": "hidden-native-menu-red-06.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-menu-red-06.json",
+    "bytes": 9088,
+    "sha256": "4787c5fa6d3a1170d57495dc2a17a91f7cb1e09c83f6660692951f1e5a9b69b8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9088",
+      "mtimeNs": "1793582752337086083",
+      "ctimeNs": "1793582752337086083"
+    }
+  },
+  "quality": {
+    "selectors": [
+      "tests/launcher-hidden-main-effects.test.ts",
+      "tests/launcher-hidden-main-presentation.test.ts",
+      "tests/launcher-hidden-proof-admission.test.ts",
+      "tests/launcher-hidden-proof-admission-input.test.ts",
+      "tests/launcher-hidden-proof-presentation.test.ts",
+      "tests/launcher-window-controller.test.ts",
+      "tests/launcher-hidden-native-client.test.ts",
+      "tests/launcher-hidden-native-proof.test.ts",
+      "tests/launcher-hidden-native-protocol.test.ts",
+      "tests/launcher-focus-proof.test.ts",
+      "tests/trusted-raycast-focus-proof-client.test.ts",
+      "tests/launcher-installed-first-use.test.ts",
+      "tests/right-panel-layout.test.ts"
+    ],
+    "tests": {
+      "start": {
+        "chunk_id": "9b56d6",
+        "wall_time_seconds": 1.001662583,
+        "session_id": 29390,
+        "original_token_count": 213,
+        "output": "✔ main installs the side-effect-free focus seam before bootstrap or any BrowserWindow construction (75.260333ms)\n✔ normal Desktop mode installs no proof listeners or IPC authority (0.588291ms)\n✔ installs app and per-window listeners before READY and latches pre-handshake activation (0.273958ms)\n✔ other-app transitions are invisible while any gate-app activation stays sticky (0.286333ms)\n✔ nonce and command sequence violations reject shutdown while preserving cleanup (0.084542ms)\n✔ gate-app focus after shutdown ACK is flushed and makes the proof inconclusive (0.085042ms)\n✔ gate-app focus after secure teardown starts upgrades the requested exit status (0.064542ms)\n✔ ACK send failure and parent disconnect exit fail closed (0.081708ms)\n✔ parent disconnect forces exit when acknowledged secure teardown has stalled (0.072375ms)\n"
+      },
+      "finish": {
+        "chunk_id": "257459",
+        "wall_time_seconds": 0.000005542,
+        "exit_code": 0,
+        "original_token_count": 4925,
+        "output": "✔ hidden window-open route denies the request without opening an external browser (125.224125ms)\n✔ ordinary window-open route preserves one external browser launch and denies the popup (62.444708ms)\n✔ hidden will-navigate prevents navigation without opening an external browser (55.790584ms)\n✔ ordinary will-navigate preserves external browser launch for a rejected URL (50.392292ms)\n✔ hidden trusted IPC open-external rejects without opening an external browser (41.6105ms)\n✔ ordinary trusted IPC open-external preserves one external browser launch (32.947708ms)\n✔ hidden Desktop dispatch callback cannot open an external browser (35.404584ms)\n✔ ordinary Desktop dispatch callback preserves one external browser launch (41.098458ms)\n✔ hidden DesktopPickerOwner denies native picker availability (30.5655ms)\n✔ ordinary DesktopPickerOwner preserves eligible native picker availability (30.832708ms)\n✔ hidden DesktopMicrophoneOwner denies native microphone availability (36.364208ms)\n✔ ordinary DesktopMicrophoneOwner preserves eligible microphone availability (27.266167ms)\n✔ hidden DesktopPrintExportOwner denies native print and export availability (27.568792ms)\n✔ ordinary DesktopPrintExportOwner preserves eligible print and export availability (25.945417ms)\n✔ hidden DesktopOpenPathChannel denies native path open availability (25.063667ms)\n✔ ordinary DesktopOpenPathChannel preserves eligible path open availability (22.051375ms)\n✔ hidden DesktopCopyPathChannel denies native path copy availability (24.79975ms)\n✔ ordinary DesktopCopyPathChannel preserves eligible path copy availability (26.287375ms)\n✔ hidden DesktopRevealChannel denies native path reveal availability (23.0275ms)\n✔ ordinary DesktopRevealChannel preserves eligible path reveal availability (24.426917ms)\n✔ webview external popup respects hidden=true (32.385708ms)\n✔ webview external popup respects hidden=false (34.610458ms)\n✔ launcherOpenDialog native dialog respects hidden=true (35.028667ms)\n✔ launcherOpenDialog native dialog respects hidden=false (33.60925ms)\n✔ launcherSaveDialog native dialog respects hidden=true (36.8535ms)\n✔ launcherSaveDialog native dialog respects hidden=false (33.193083ms)\n✔ selectWorkspacePaths native dialog respects hidden=true (34.155083ms)\n✔ selectWorkspacePaths native dialog respects hidden=false (33.758541ms)\n✔ built-in action dispatch respects hidden=true (30.2785ms)\n✔ built-in action dispatch respects hidden=false (30.232792ms)\n✔ tray visibility respects hidden=true (26.993875ms)\n✔ tray visibility respects hidden=false (23.54125ms)\n✔ openDesktopExternal preserves native arguments and respects hidden=true (13.464625ms)\n✔ openDesktopExternal preserves native arguments and respects hidden=false (12.396333ms)\n✔ openDesktopPath preserves native arguments and respects hidden=true (11.749375ms)\n✔ openDesktopPath preserves native arguments and respects hidden=false (13.207625ms)\n✔ revealDesktopPath preserves native arguments and respects hidden=true (12.389083ms)\n✔ revealDesktopPath preserves native arguments and respects hidden=false (10.681459ms)\n✔ showDesktopOpenDialog preserves native arguments and respects hidden=true (11.983333ms)\n✔ showDesktopOpenDialog preserves native arguments and respects hidden=false (11.913708ms)\n✔ showDesktopSaveDialog preserves native arguments and respects hidden=true (11.224ms)\n✔ showDesktopSaveDialog preserves native arguments and respects hidden=false (11.701584ms)\n✔ showDesktopMessageBox preserves native arguments and respects hidden=true (13.398208ms)\n✔ showDesktopMessageBox preserves native arguments and respects hidden=false (11.035416ms)\n✔ hidden mode cannot construct or reinstall the native application menu (24.132791ms)\n✔ ordinary mode preserves native application menu roles and installation (22.017167ms)\n✔ bootstrap default menu suppression respects hidden=true (22.049125ms)\n✔ bootstrap default menu suppression respects hidden=false (19.729583ms)\n✔ startup failure suppresses default menus before its splash with hidden=true, ready=true (12.769583ms)\n✔ startup failure suppresses default menus before its splash with hidden=true, ready=false (12.168834ms)\n✔ startup failure suppresses default menus before its splash with hidden=false, ready=true (11.552292ms)\n✔ startup failure suppresses default menus before its splash with hidden=false, ready=false (15.916583ms)\n✔ hidden proof flag enables hidden mode only with the complete development proof envelope (82.44075ms)\n✔ missing hidden flag leaves ordinary development mode unchanged (33.457458ms)\n✔ old inactive visual proof mode remains inactive without becoming hidden (23.05975ms)\n✔ explicit zero hidden flag is rejected (23.570291ms)\n✔ textual true hidden flag is rejected (20.292292ms)\n✔ packaged hidden proof mode is rejected (17.783291ms)\n✔ installed first-use cannot be combined with hidden proof mode (20.900125ms)\n✔ hidden generic window is constructed with native presentation disabled (19.318292ms)\n✔ hidden generic ready event never presents or maximizes (21.449875ms)\n✔ ordinary generic window keeps maximize and show behavior (20.979792ms)\n✔ legacy inactive generic window keeps inactive presentation and avoids maximize (17.089625ms)\n✔ hidden activateWorkbench leaves an existing native window untouched (16.774875ms)\n✔ ordinary activateWorkbench restores, shows, and focuses an existing window (16.633417ms)\n✔ hidden ensureWorkbenchWindow leaves an existing native window untouched (15.9955ms)\n✔ ordinary ensureWorkbenchWindow restores, shows, and focuses an existing window (18.055875ms)\n✔ ordinary packaged first-use configuration retains its dedicated admission (16.708291ms)\n✔ Main cannot admit hidden mode without a connected parent (18.56725ms)\n✔ Main passes hidden mode to the existing observer and controller (41.60225ms)\n✔ dock presentation respects hidden=true (17.609917ms)\n✔ dock presentation respects hidden=false (18.60175ms)\n✔ pop-out focus respects hidden=true (15.004125ms)\n✔ pop-out focus respects hidden=false (17.590083ms)\n✔ pop-out loading keeps native presentation consistent with hidden=true (21.025667ms)\n✔ pop-out loading keeps native presentation consistent with hidden=false (16.4555ms)\n✔ launcher shortcut registration respects hidden=true (16.454375ms)\n✔ launcher shortcut registration respects hidden=false (16.951667ms)\n✔ hidden browser callback rejects before creating a browser or opening an external URL (17.031042ms)\n✔ legacy client accepts the original READY and checkpoint protocol (1.822625ms)\n✔ hidden client accepts a valid hidden READY and deeply freezes copied checkpoint data (0.54175ms)\n✔ hidden client rejects a legacy READY without hidden advertisement (0.298459ms)\n✔ legacy client rejects hidden READY advertisement (0.141167ms)\n✔ hidden client rejects checkpoint without native state (0.195375ms)\n✔ legacy client rejects a hidden checkpoint (0.158792ms)\n✔ hidden client rejects native state with unknown keys (0.263041ms)\n✔ hidden client rejects native count outside the bounded integer range (0.200792ms)\n✔ hidden client rejects malformed native booleans (0.121041ms)\n✔ hidden client rejects nonpositive or unsafe native window ids (0.260417ms)\n✔ hidden client rejects duplicate native window ids (0.128208ms)\n✔ hidden client rejects native row ids that do not match base windows in order (0.096459ms)\n✔ hidden client rejects native and base window count mismatch (0.106375ms)\n✔ hidden client rejects more than 32 native windows (0.115917ms)\n✔ hidden client rejects malformed signed 32-bit native bounds (0.08425ms)\n✔ hidden client rejects zero native width (0.077875ms)\n✔ hidden client rejects visible native window even when peer reports no fault (0.078ms)\n✔ hidden client rejects fullscreen native window even when peer reports no fault (0.067334ms)\n✔ hidden client rejects maximized native window even when peer reports no fault (0.048375ms)\n✔ hidden client rejects positive native violation count even when current windows are hidden (0.151833ms)\n✔ hidden client accepts empty native snapshot only when base window list is empty (0.697208ms)\n✔ client refuses a malformed hidden mode expectation (0.183708ms)\n✔ hidden client retains a provider fault after rejecting its checkpoint (0.096083ms)\n✔ hidden client rejects a sparse native window list (0.066333ms)\n✔ ordinary focus proof leaves READY and CHECKPOINT shape compatible without native methods (2.070958ms)\n✔ hidden READY advertises mode and checkpoint returns an immutable native snapshot (0.444166ms)\n✔ hidden sampling rejects non-boolean visibility without fabricating native fields (0.137375ms)\n✔ hidden sampling rejects non-boolean fullscreen without fabricating native fields (0.111792ms)\n✔ hidden sampling rejects non-boolean maximize without fabricating native fields (0.10425ms)\n✔ hidden sampling rejects unsafe id without fabricating native fields (0.097459ms)\n✔ hidden sampling rejects zero id without fabricating native fields (0.088292ms)\n✔ hidden sampling rejects out-of-range x without fabricating native fields (0.086583ms)\n✔ hidden sampling rejects out-of-range width without fabricating native fields (0.097208ms)\n✔ hidden sampling rejects zero height without fabricating native fields (0.129333ms)\n✔ hidden sampling rejects fractional coordinate without fabricating native fields (0.115209ms)\n✔ hidden sampling rejects non-finite coordinate without fabricating native fields (0.072291ms)\n✔ hidden sampling rejects throwing native query without fabricating native fields (0.081625ms)\n✔ hidden sampling rejects missing native query without fabricating native fields (0.062292ms)\n✔ hidden sampling latches a currently true visible (0.07825ms)\n✔ hidden sampling latches a currently true fullScreen (0.060875ms)\n✔ hidden sampling latches a currently true maximized (0.058583ms)\n✔ hidden sampling rejects duplicate window ids (0.054458ms)\n✔ hidden mode cannot disable its proof observer (0.214208ms)\n✔ hidden mode refuses malformed mode requests (0.119875ms)\n✔ hidden mode observes a window created after READY (0.094292ms)\n✔ hidden show, maximize, and fullscreen events latch transient violations (0.092792ms)\n✔ hidden mode caps sampled rows and saturates violation count (0.253167ms)\n✔ shutdown resamples native state and rejects visible windows (0.11925ms)\n✔ late hidden visibility event after successful exit upgrades shutdown status (0.049209ms)\n✔ hidden observer bounds per-window listeners across the whole session (0.181166ms)\n✔ real provider and client compose over an in-memory owned channel with hidden=false (2.051792ms)\n✔ real provider and client compose over an in-memory owned channel with hidden=true (1.102166ms)\n✔ a transient native show stays rejected across the real provider, client, and owned shutdown (0.802584ms)\n✔ hidden admission requires a literal true inactiveRequested (0.643875ms)\n✔ hidden admission requires a literal true denyEffectsRequested (0.104292ms)\n✔ hidden admission requires a literal true ipcConnected (0.098541ms)\n✔ hidden admission requires an explicitly identified development build (0.11675ms)\n✔ authenticated development proof can request hidden windows (1.089708ms)\n✔ hidden verification refuses without inactive mode (0.34375ms)\n✔ hidden verification refuses without denied effects (0.120708ms)\n✔ hidden verification refuses without connected parent IPC (0.060292ms)\n✔ hidden verification refuses without a nonce (0.069375ms)\n✔ hidden verification refuses with an invalid nonce (0.145375ms)\n✔ hidden verification refuses in a packaged app (0.103334ms)\n✔ hidden verification refuses a non-boolean request (0.13825ms)\n✔ hidden verification never permits installed first-use mode (0.250584ms)\n✔ hidden proof stays hidden on darwin with showInactive=true (1.301791ms)\n✔ hidden proof stays hidden on darwin with showInactive=false (0.155666ms)\n✔ hidden proof stays hidden on linux with showInactive=true (0.125042ms)\n✔ hidden proof stays hidden on linux with showInactive=false (0.125209ms)\n✔ hidden proof rejects an already-visible owned window during prepare (0.304208ms)\n✔ hidden proof rejects an already-visible owned window during show (0.142875ms)\n✔ hidden proof rejects an already-focused owned window during prepare (0.281416ms)\n✔ hidden proof rejects an already-focused owned window during show (0.141958ms)\n✔ hidden proof rejects an owner destroyed during its geometry update (0.242917ms)\n✔ installed proof resolves Playwright from the package inventory, not the global root (1.797417ms)\n✔ installed proof separates verified UI errors from expected connection teardown (1.157583ms)\n✔ installed first-use proof fails closed when not packaged (0.168084ms)\n✔ installed first-use proof fails closed when packaged smoke gate missing (0.133958ms)\n✔ installed first-use proof fails closed when inactive flag missing (0.09075ms)\n✔ installed first-use proof fails closed when effect denial missing (0.06125ms)\n✔ installed first-use proof fails closed when inherited IPC missing (0.054875ms)\n✔ installed first-use proof fails closed when nonce missing (0.133083ms)\n✔ installed first-use proof fails closed when nonce malformed (0.117375ms)\n✔ ordinary packaged and development modes remain unchanged (0.16075ms)\n✔ dedicated flag cannot silently fall through to ordinary smoke (0.07825ms)\n✔ installed first-use harness is inactive, authenticated, direct, and first-use-only (4.310791ms)\n✔ first-use cleanup failure preserves the disposable root (0.104667ms)\n✔ detached descendant identity remains residue until owned cleanup (0.111084ms)\n✔ only the live launcher reports hiding, using its captured web contents owner (1.643334ms)\n✔ destroyed launcher cleanup retains its captured owner without native getters (0.327625ms)\n✔ showing a command host can preserve its active view instead of resetting search (0.277167ms)\n✔ prepare creates, loads, registers, and reuses one hidden launcher window without opening it (0.151583ms)\n✔ prepare on an already visible launcher preserves its focus and sends no open signals (0.153666ms)\n✔ prepare does not create a window when its caller is already obsolete (0.170417ms)\n✔ prepare returns undefined when its caller becomes obsolete during document load (3.684417ms)\n✔ hide while prepare is loading invalidates the prepared result without showing it (0.418167ms)\n✔ concurrent prepares share one loaded and registered hidden window (0.544167ms)\n▶ destroying or disposing a launcher during prepare rejects without creating a replacement\n  ✔ close (0.694ms)\n  ✔ dispose (0.39425ms)\n✔ destroying or disposing a launcher during prepare rejects without creating a replacement (1.567875ms)\n✔ prepare rejects a failed load and a later retry creates one replacement window (0.198708ms)\n✔ main-frame navigation revokes document ownership without discarding the reusable window (0.113333ms)\n✔ every opening captures its current originating app before focus changes (0.241208ms)\n✔ hiding during a pending before-show capture cannot reopen the launcher (0.555417ms)\n✔ launcher shortcut and geometry use the platform contract (0.132708ms)\n✔ smoke placement prefers a connected non-primary display with a safe cursor-display fallback (0.166334ms)\n✔ macOS activates the app before showing the launcher (0.072084ms)\n✔ bounded visual proof can show without activating or focusing the app (0.1375ms)\n✔ bounded visual proof fails closed without inactive window support (0.144916ms)\n✔ launcher lazily creates and reuses one focused, rebound window (0.847667ms)\n✔ concurrent shows wait for the shared load and reject together when it fails (0.338125ms)\n✔ concurrent toggles preserve both intents while the launcher loads (0.342208ms)\n✔ renderer owns Escape while the controller still hides on blur (0.130041ms)\n✔ window clear aborts an OS confirmation before renderer ownership is revoked (1.261167ms)\n✔ renderer cleanup notifies the action owner exactly once (0.097208ms)\n✔ failed load or renderer death destroys ownership and allows retry (0.121042ms)\n✔ renderer failure and disposal reject an in-flight load and destroy only launcher ownership (0.115583ms)\n✔ blur observers run with a captured owner when hiding on blur is disabled (0.093875ms)\n✔ a retired window blur cannot hide the replacement launcher (0.045208ms)\n✔ window preferences apply live and shortcut enablement stays owner-scoped (0.080416ms)\n✔ shortcut conflicts preserve fallback and disposal unregisters only owned shortcut (0.127167ms)\n✔ an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it (0.143125ms)\n✔ dialog visibility ownership does not survive window replacement or prevent explicit destruction (0.151667ms)\n✔ an invalid launcher opener is rejected before window admission (0.038541ms)\n✔ an opener invalidated while the initial document loads cannot focus or show (1.513292ms)\n✔ an opener invalidated during before-show capture cannot focus the app or launcher (0.133625ms)\n✔ owner hide admission requires the exact live window and no dialog hold (0.08875ms)\n✔ owner hide rejects foreign, held, and destroyed targets without changing visibility (0.194292ms)\n✔ owner hide hides only the captured window and rejects if hide refuses or replaces it (0.1675ms)\n✔ owner hide advances visibility ownership so an in-flight show cannot reappear (0.403834ms)\n✔ desktop shell rail switches between TockCoder and TockTutor (3.101875ms)\n✔ desktop titlebar matches Tockbot chrome and stays draggable (4.818625ms)\n✔ accent divider feedback belongs to note splits and the TockCoder right pane only (1.221875ms)\n✔ review, pinned summary, and embedded side tools keep distinct layouts (1.166167ms)\n✔ Electron harness uses inherited IPC shutdown and read-only bounded residue checks (3.646542ms)\n✔ fresh-profile proofs open bundled commands directly and use current preference controls (0.985041ms)\n✔ TTS regression gate cannot substitute historical proof for missing live playback (1.168084ms)\n✔ every source extension proof launch isolates macOS Keychain, including restart and toggle (1.502375ms)\n✔ inactive Electron proof windows cannot accept focus and avoid implicit maximize activation (0.883375ms)\n✔ Electron proof validates canonical Kaomoji data URLs with their rendered theme fill (0.371125ms)\n✔ attaches before READY and authenticates monotonic checkpoint traffic (0.919667ms)\n✔ a longer READY wait keeps the existing short checkpoint timeout (28.362583ms)\n✔ a longer READY wait keeps the existing short shutdown timeout (27.689875ms)\n✔ separate READY override rejects unbounded values while absent override preserves the existing wait (6.013833ms)\n✔ child process errors reject READY without an unhandled error event (0.3685ms)\n✔ rejects malformed, replayed, wrong-nonce, and overflowed responses (0.27875ms)\n✔ gate-app focus after shutdown ACK remains inconclusive until exact child close (0.111166ms)\n✔ shutdown timeout disconnects the identity-owned channel and awaits close (21.129083ms)\n✔ child-close timeout disconnects after ACK and still observes exact close (20.829209ms)\n✔ strict read-only process snapshots include the current test owner (38.620084ms)\n✔ residue detection covers original PGID and newly detached marker processes (0.223667ms)\nℹ tests 240\nℹ suites 0\nℹ pass 240\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1650.144\n"
+      }
+    },
+    "typecheck": {
+      "start": {
+        "chunk_id": "e58969",
+        "wall_time_seconds": 1.001681584,
+        "session_id": 40494,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "finish": {
+        "chunk_id": "eda037",
+        "wall_time_seconds": 3.436267791,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "diff": {
+    "name": "hidden-native-menu-source-diff-06.patch",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-menu-source-diff-06.patch",
+    "bytes": 3377,
+    "sha256": "e700b0b7ff80a33a77aec7c6272907a2d5b43d7c038a2918db2c39b502ee07c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766117",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3377",
+      "mtimeNs": "1793582773510148946",
+      "ctimeNs": "1793582773510148946"
+    }
+  },
+  "rootReview": {
+    "allThreeReferencesApplied": true,
+    "currentFindings": [],
+    "scope": "Source-only review of error-fallback readiness, menu suppression ordering, one error splash with retained detail and ordinary behavior. Prior native boundaries and bounded authenticated protocol retained."
+  },
+  "independentReview": "Historical report03 P2 fixed; final report04 pending",
+  "actualAppOrNativeExecution": false
+}

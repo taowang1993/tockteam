@@ -1,0 +1,240 @@
+{
+  "schema": "hidden-follow-up-whitespace/v1",
+  "archive": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up",
+  "manifest": {
+    "name": "manifest.json",
+    "bytes": 27260,
+    "sha256": "b8291556d81f9ea3505defb53a81381b644a9803d440aaf84e5a5063becaabbb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766325",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27260",
+      "mtimeNs": "1793582961532267372",
+      "ctimeNs": "1793582961532267372"
+    }
+  },
+  "checksums": {
+    "name": "SHA256SUMS",
+    "bytes": 3459,
+    "sha256": "db236dfe4e8798b4a39f303e037c4fe8c7d98dea32e91067aa31fef10ded8263",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766326",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3459",
+      "mtimeNs": "1793582961535247039",
+      "ctimeNs": "1793582961535247039"
+    }
+  },
+  "filesChecked": 34,
+  "checks": [
+    {
+      "name": "hidden-native-effects-accepted-test-02.ts",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-accepted-test-03.ts",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-accepted-test-04.ts",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-expanded-red-03.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-final-quality-04.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-green-03.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-pre-red-02.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-red-02.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-source-diff-03.patch",
+      "status": 3,
+      "stdout": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:14: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:61: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:125: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:401: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:417: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:428: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:458: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:474: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:477: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-effects-source-diff-03.patch:536: trailing whitespace.\n+ \n",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-source-patch-03.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-effects-tests-draft-01.ts",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-accepted-test-05.ts",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-accepted-test-06.ts",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-final-quality-05.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-final-quality-06.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-pre-red-05.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-pre-red-06.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-red-05.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-red-06.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-source-diff-05.patch",
+      "status": 3,
+      "stdout": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-menu-source-diff-05.patch:7: trailing whitespace.\n+ \n/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up/hidden-native-menu-source-diff-05.patch:19: trailing whitespace.\n+ \n",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-source-diff-06.patch",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-source-patch-05.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-native-menu-source-patch-06.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-verification-follow-up-evidence-inventory-01.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-verification-follow-up-source-custody-01.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-verification-independent-source-review-01.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-verification-independent-source-review-02.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-verification-independent-source-review-03.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "hidden-verification-independent-source-review-04.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "publisher.mjs",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "verification.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "report.md",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "manifest.json",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "SHA256SUMS",
+      "status": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "claim": "Read-only diff checks. Original evidence bytes remain untouched."
+}

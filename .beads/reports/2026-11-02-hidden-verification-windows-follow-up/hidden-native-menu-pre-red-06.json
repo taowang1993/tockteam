@@ -1,0 +1,51 @@
+{
+  "kind": "genuine-pre-product-edit-startup-failure-menu-regression",
+  "baseCommit": "18c30da8e6ad1c138c110ca294cb9dfa648f2bd7",
+  "main": {
+    "path": "src/main.ts",
+    "bytes": 320047,
+    "sha256": "b22390bcf76f76f43d1fb5335e1e5ec7068d0b2a82660a0543346d2d3316e3c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "320047",
+      "mtimeNs": "1793582551138194584",
+      "ctimeNs": "1793582551138194584"
+    }
+  },
+  "test": {
+    "path": "tests/launcher-hidden-main-effects.test.ts",
+    "bytes": 22992,
+    "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764925",
+      "uid": "501",
+      "mode": "33188",
+      "size": "22992",
+      "mtimeNs": "1793582742543604346",
+      "ctimeNs": "1793582742543604346"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-native-menu-accepted-test-06.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-menu-accepted-test-06.ts",
+    "bytes": 22992,
+    "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766048",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22992",
+      "mtimeNs": "1793582742548925970",
+      "ctimeNs": "1793582742548925970"
+    }
+  },
+  "review03": {
+    "bytes": 10678,
+    "sha256": "2a3db9824b5f3bbde6db209274b1140429818dc0bff04b8236b8cdd440a433ed"
+  }
+}

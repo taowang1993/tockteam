@@ -1,0 +1,386 @@
+{
+  "schema": "independent-source-review/v1",
+  "reviewDate": "2026-11-02",
+  "repository": "/Users/taowang/projects/tockteam",
+  "reviewScope": {
+    "baseCommit": "f31d4b91cce8f5953488a95244025dfc8e13b5f2",
+    "targetCommit": "3638c8672e64be6d0ed57f954b4d5f4fe3f70351",
+    "observedHead": "1a889802572a9cd2f7ad41a52519b1b314bd10e2",
+    "changedPaths": [
+      "src/launcher-proof-mode.ts",
+      "tests/launcher-hidden-proof-admission.test.ts",
+      "tests/launcher-hidden-proof-admission-input.test.ts",
+      "tests/launcher-installed-first-use.test.ts",
+      "src/launcher-window-controller.ts",
+      "tests/launcher-hidden-proof-presentation.test.ts",
+      "src/launcher-focus-proof.ts",
+      "scripts/trusted-raycast-focus-proof-client.ts",
+      "tests/launcher-hidden-native-proof.test.ts",
+      "tests/launcher-hidden-native-client.test.ts",
+      "tests/launcher-hidden-native-protocol.test.ts",
+      "src/main.ts",
+      "tests/launcher-hidden-main-presentation.test.ts"
+    ],
+    "changedPathCount": 13,
+    "sourceDiffPatch": {
+      "bytes": "86326",
+      "sha256": "f12537c024db9bda54368b2049f5a0d0c70a8842f965c474010baf952d423358",
+      "retainedFullContent": false
+    },
+    "headDelta": "The source files in this range are unchanged between targetCommit and observedHead; git diff targetCommit..HEAD listed only .beads evidence paths.",
+    "worktreeStatusAtReview": "clean",
+    "boundaries": [
+      "Reviewed only baseCommit..targetCommit source changes; did not review the later evidence-only commit as source.",
+      "Source-only review. No app, build, test, package, installed runtime, native producer, browser, GUI, PID, Keychain, account, or cursor actions were performed.",
+      "Actual macOS visibility/fullscreen behavior and extended-display producer integration remain outside this review."
+    ]
+  },
+  "references": {
+    "allThreeApplied": true,
+    "codeSimplification": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "securityAndHardening": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "performanceOptimization": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  },
+  "findings": [
+    {
+      "id": "HIDDEN-SOURCE-01",
+      "priority": "P2",
+      "title": "Gate all Main-owned external browser launches in hidden mode",
+      "location": {
+        "file": "src/main.ts",
+        "line": 3054
+      },
+      "relatedLines": [
+        {
+          "file": "src/main.ts",
+          "line": 4522,
+          "note": "workbench windowOpenHandler"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 4593,
+          "note": "blocked workbench navigation launches HTTP(S) externally"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 5561,
+          "note": "trusted desktop:open-external IPC calls shell.openExternal"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1214,
+          "note": "desktop dispatch callback calls shell.openExternal"
+        }
+      ],
+      "scenario": "The new hidden check rejects openGoogleTranslate, but the trusted hidden workbench can still invoke window.open or an external navigation, and the desktop:open-external IPC remains available. Those other Main paths call shell.openExternal and display the user's browser. The proof channel samples BrowserWindow state, so it cannot observe that external app and may report an otherwise-hidden checkpoint as clean.",
+      "recommendation": "Apply the hidden-mode policy at every Main-owned external-app launch boundary (or through one shared guarded opener), and add source tests for window-open, navigation, and IPC callback paths while preserving ordinary and legacy inactive behavior.",
+      "securityContext": {
+        "trustBoundary": "The trusted local workbench renderer and authenticated desktop IPC.",
+        "asset": "The user's active desktop and the hidden proof's claim that no presentation occurred.",
+        "abuseCase": "A hidden workbench route or callback opens an HTTPS URL through a path other than openGoogleTranslate."
+      }
+    },
+    {
+      "id": "HIDDEN-SOURCE-02",
+      "priority": "P2",
+      "title": "Block native dialogs and permission prompts in hidden mode",
+      "location": {
+        "file": "src/main.ts",
+        "line": 1048
+      },
+      "relatedLines": [
+        {
+          "file": "src/main.ts",
+          "line": 1160,
+          "note": "desktop picker native open/save dialog adapters"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1171,
+          "note": "dialog.showOpenDialog"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1186,
+          "note": "dialog.showSaveDialog"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1235,
+          "note": "desktop microphone owner remains available"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1240,
+          "note": "systemPreferences.askForMediaAccess"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1322,
+          "note": "print owner availability is not hidden-gated"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1328,
+          "note": "webContents.print invokes the interactive native print path"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1438,
+          "note": "picker endpoint/token are passed to the runtime"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1458,
+          "note": "print endpoint/token are passed to the runtime"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 1531,
+          "note": "isEligibleDesktopRevealWindow checks live window and runtime origin only"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 4778,
+          "note": "native channels are started without a hidden-mode gate"
+        }
+      ],
+      "scenario": "The hidden-mode print change only makes the renderer BrowserWindow nonfocusable, nonfullscreenable, and nonmaximizable. The desktop picker, microphone, and print channels remain available for the hidden runtime because their availability predicate does not check hidden mode and their credentials are still supplied. A valid runtime request can open a native file panel, a first-time macOS microphone permission prompt, or an interactive print dialog; those OS surfaces are not BrowserWindows in the focus proof's sampled list, so the hidden checkpoint can miss them.",
+      "recommendation": "Make hidden mode reject UI-producing native operations before they reach Electron, including picker open/save, permission prompting, and interactive print; omit or inert the corresponding runtime endpoints in this mode. Add fake public-boundary tests for those operations while preserving normal mode behavior.",
+      "securityContext": {
+        "trustBoundary": "Authenticated loopback channels and the trusted local runtime.",
+        "asset": "User-selected files, OS permission state, and the user's active desktop.",
+        "abuseCase": "A runtime with its provided channel token requests a picker or microphone grant while hidden mode is active; the OS presents UI outside BrowserWindow monitoring."
+      }
+    }
+  ],
+  "reviewAxes": {
+    "simplification": "No material simplification regression found. The hidden mode is passed through existing proof and window owners; its additional state checks are bounded and named.",
+    "securityAndHardening": "Admission strictly requires development mode, inactive mode, denied effects, connected IPC, a valid nonce, and excludes installed first-use mode. The two findings identify native presentation routes that bypass the new hidden policy.",
+    "performance": "Native snapshot work and listeners are bounded to 32 windows and a saturating 64 violations; no material hot-path or unbounded-work regression found.",
+    "architecture": "The source keeps the hidden proof in the existing observer/controller/protocol. Main-owned presentation adapters still need the same policy at their public boundaries, as reported.",
+    "dependencies": "No dependency or supply-chain change found."
+  },
+  "verification": {
+    "sourceTestsReviewed": [
+      "tests/launcher-hidden-proof-admission.test.ts",
+      "tests/launcher-hidden-proof-admission-input.test.ts",
+      "tests/launcher-installed-first-use.test.ts",
+      "tests/launcher-hidden-proof-presentation.test.ts",
+      "tests/launcher-hidden-native-proof.test.ts",
+      "tests/launcher-hidden-native-client.test.ts",
+      "tests/launcher-hidden-native-protocol.test.ts",
+      "tests/launcher-hidden-main-presentation.test.ts"
+    ],
+    "testsExecutedByThisReview": false,
+    "buildOrTypecheckExecutedByThisReview": false,
+    "appOrNativeProducerExecutedByThisReview": false,
+    "permittedPriorEvidenceRead": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows/report.md",
+      "claim": "The existing report states 188/188 selected CPU tests and TypeScript --noEmit passed.",
+      "independentlyVerified": false
+    },
+    "missingCoverageObserved": [
+      "No source test covers hidden-mode workbench windowOpen/will-navigate or desktop:open-external paths.",
+      "No source test covers hidden-mode picker, microphone-prompt, or native print requests."
+    ],
+    "verificationLimit": "The report's prior tests/typecheck were not rerun because this independent task explicitly restricted work to read-only source/Git/metadata review."
+  },
+  "fileEvidence": {
+    "identityFields": [
+      "dev",
+      "ino",
+      "uid",
+      "mode",
+      "size",
+      "mtimeNs",
+      "ctimeNs"
+    ],
+    "hashingMethod": "Read-only staged Node streaming SHA-256 with a 2097152-byte per-file cap; full file content was not retained. Main source was 316648 bytes and only selected source snippets were inspected.",
+    "files": [
+      {
+        "path": "src/launcher-proof-mode.ts",
+        "exactBytes": "2055",
+        "sha256": "2f556f48ff8763003343be59b0567dcef596e20495975f1943e0e9b7b05c7f29",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496105",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2055",
+          "mtimeNs": "1793578625539515919",
+          "ctimeNs": "1793578625539515919"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-proof-admission.test.ts",
+        "exactBytes": "2013",
+        "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760818",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2013",
+          "mtimeNs": "1793577623666401299",
+          "ctimeNs": "1793577623666401299"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-proof-admission-input.test.ts",
+        "exactBytes": "1085",
+        "sha256": "41c706400d13524eb50d7b61f82068a3fe2eacd0edf9528da35dd07f8023ff6a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761527",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1085",
+          "mtimeNs": "1793578600573232342",
+          "ctimeNs": "1793578600573232342"
+        }
+      },
+      {
+        "path": "tests/launcher-installed-first-use.test.ts",
+        "exactBytes": "8179",
+        "sha256": "1bbb5e80d79e7120dfeb0ad609a1087700adde0c9319414209ab517bb0ba8a1d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496190",
+          "uid": "501",
+          "mode": "33188",
+          "size": "8179",
+          "mtimeNs": "1793578920306854521",
+          "ctimeNs": "1793578920306854521"
+        }
+      },
+      {
+        "path": "src/launcher-window-controller.ts",
+        "exactBytes": "19962",
+        "sha256": "9c9175509772ca2379c81d670e4854446bf6aac26581e25cc2e38d5227218724",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496114",
+          "uid": "501",
+          "mode": "33188",
+          "size": "19962",
+          "mtimeNs": "1793579174281066224",
+          "ctimeNs": "1793579174281066224"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-proof-presentation.test.ts",
+        "exactBytes": "4117",
+        "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761805",
+          "uid": "501",
+          "mode": "33188",
+          "size": "4117",
+          "mtimeNs": "1793579167659897266",
+          "ctimeNs": "1793579167659897266"
+        }
+      },
+      {
+        "path": "src/launcher-focus-proof.ts",
+        "exactBytes": "11985",
+        "sha256": "7eafd80ee3143d9534d538d23c2db97f60f8ec6b5aab029fad36bc40a334bafb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496094",
+          "uid": "501",
+          "mode": "33188",
+          "size": "11985",
+          "mtimeNs": "1793579668016661598",
+          "ctimeNs": "1793579668016661598"
+        }
+      },
+      {
+        "path": "scripts/trusted-raycast-focus-proof-client.ts",
+        "exactBytes": "13800",
+        "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496060",
+          "uid": "501",
+          "mode": "33188",
+          "size": "13800",
+          "mtimeNs": "1793579538098431048",
+          "ctimeNs": "1793579538098431048"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-native-proof.test.ts",
+        "exactBytes": "9942",
+        "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762035",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9942",
+          "mtimeNs": "1793579521769114826",
+          "ctimeNs": "1793579521769114826"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-native-client.test.ts",
+        "exactBytes": "9168",
+        "sha256": "780dab9e6ebf1c2152d0246cb4f8be12399633dc2faf894ae7d75038fe3779c4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762104",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9168",
+          "mtimeNs": "1793579652112444507",
+          "ctimeNs": "1793579652112444507"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-native-protocol.test.ts",
+        "exactBytes": "3603",
+        "sha256": "33c047ed3e82481e813f5b56bea697b05df5f3f2e78122c542dff70f7ee21de2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762478",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3603",
+          "mtimeNs": "1793579625205787502",
+          "ctimeNs": "1793579625205787502"
+        }
+      },
+      {
+        "path": "src/main.ts",
+        "exactBytes": "316648",
+        "sha256": "464fb14898f389306e192c79fddbe32b5fca2fe8ba5b0728d5f74b12d79340a9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "235488532",
+          "uid": "501",
+          "mode": "33188",
+          "size": "316648",
+          "mtimeNs": "1793579861305480485",
+          "ctimeNs": "1793579861305480485"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-main-presentation.test.ts",
+        "exactBytes": "18894",
+        "sha256": "2b88cae6fd0999477561d35676c30a0a2ac5e446c55aa8c5dcf2b86d0985cad2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762663",
+          "uid": "501",
+          "mode": "33188",
+          "size": "18894",
+          "mtimeNs": "1793579941266090869",
+          "ctimeNs": "1793579941266090869"
+        }
+      }
+    ]
+  },
+  "verdict": "needs attention"
+}

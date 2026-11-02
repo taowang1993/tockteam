@@ -1,0 +1,56 @@
+{
+  "redSaved": {
+    "name": "hidden-native-menu-red-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-menu-red-05.json",
+    "bytes": 14693,
+    "sha256": "23b68b905e38b021b7841e21293e9bd141a84b78442ad4c37face1d4f49ca195",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521765848",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14693",
+      "mtimeNs": "1793582551119919879",
+      "ctimeNs": "1793582551119919879"
+    }
+  },
+  "changes": [
+    [
+      "function buildMenu(): void {\n  const text = labels()",
+      "function buildMenu(): void {\n  if (launcherHiddenVisualProofEnabled) return\n  const text = labels()"
+    ],
+    [
+      "  await app.whenReady()\n  if (!launcherNodeSqliteAvailable())",
+      "  await app.whenReady()\n  if (launcherHiddenVisualProofEnabled) Menu.setApplicationMenu(null)\n  if (!launcherNodeSqliteAvailable())"
+    ]
+  ],
+  "main": {
+    "path": "src/main.ts",
+    "bytes": 320047,
+    "sha256": "b22390bcf76f76f43d1fb5335e1e5ec7068d0b2a82660a0543346d2d3316e3c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "320047",
+      "mtimeNs": "1793582551138194584",
+      "ctimeNs": "1793582551138194584"
+    }
+  },
+  "test": {
+    "path": "tests/launcher-hidden-main-effects.test.ts",
+    "bytes": 20962,
+    "sha256": "cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764925",
+      "uid": "501",
+      "mode": "33188",
+      "size": "20962",
+      "mtimeNs": "1793582535021698286",
+      "ctimeNs": "1793582535021698286"
+    }
+  },
+  "claim": "Source-only menu suppression. No actual app/native menu or GUI execution."
+}

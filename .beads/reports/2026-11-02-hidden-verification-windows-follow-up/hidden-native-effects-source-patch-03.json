@@ -1,0 +1,113 @@
+{
+  "before": {
+    "bytes": 316648,
+    "sha256": "464fb14898f389306e192c79fddbe32b5fca2fe8ba5b0728d5f74b12d79340a9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "316648",
+      "mtimeNs": "1793579861305480485",
+      "ctimeNs": "1793579861305480485"
+    }
+  },
+  "after": {
+    "bytes": 319930,
+    "sha256": "4d8a7eb9eafa91a803f1bc2e682eb616b8727bbff94578509082c950780b5305",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "319930",
+      "mtimeNs": "1793581859923946410",
+      "ctimeNs": "1793581859923946410"
+    }
+  },
+  "test": {
+    "path": "tests/launcher-hidden-main-effects.test.ts",
+    "bytes": 15826,
+    "sha256": "d3dfaea382849f0c85a4c2c7acc0f22633b535ef34261a6d232775d3a4fb2712",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764925",
+      "uid": "501",
+      "mode": "33188",
+      "size": "15826",
+      "mtimeNs": "1793581635535538250",
+      "ctimeNs": "1793581635535538250"
+    }
+  },
+  "counts": [
+    {
+      "from": "shell.openExternal(",
+      "count": 11
+    },
+    {
+      "from": "shell.openPath(",
+      "count": 10
+    },
+    {
+      "from": "shell.showItemInFolder(",
+      "count": 4
+    },
+    {
+      "from": "dialog.showOpenDialog(",
+      "count": 11
+    },
+    {
+      "from": "dialog.showSaveDialog(",
+      "count": 4
+    },
+    {
+      "from": "dialog.showMessageBox(",
+      "count": 16
+    },
+    {
+      "from": "isAvailable: () => isEligibleDesktopRevealWindow(),",
+      "count": 11
+    },
+    {
+      "from": "desktopPopOutOwner = new DesktopPopOutOwner({\n    isAvailable: () => !launcherHiddenVisualProofEnabled && isEligibleDesk",
+      "count": 1
+    },
+    {
+      "from": "onCallback: (url) => { void openDesktopExternal(url) },",
+      "count": 1
+    },
+    {
+      "from": "if (url.startsWith('https:') || url.startsWith('http:')) void openDesktopExternal(url)",
+      "count": 3
+    },
+    {
+      "from": "execute: async (record, commandInput) => {\n",
+      "count": 1
+    },
+    {
+      "from": "async function launcherOpenDialog(options: Electron.OpenDialogOptions): Promise<string | undefined> {\n",
+      "count": 1
+    },
+    {
+      "from": "async function launcherSaveDialog(options: Electron.SaveDialogOptions): Promise<string | undefined> {\n",
+      "count": 1
+    },
+    {
+      "from": "async function selectWorkspacePaths(): Promise<string[]> {\n",
+      "count": 1
+    },
+    {
+      "from": "async function installLocalPlugin(): Promise<void> {\n",
+      "count": 1
+    },
+    {
+      "from": "launcherTrayOwner.setVisible(visible)",
+      "count": 1
+    },
+    {
+      "from": "function configureWebClipGuest(embedder: WebContents, contents: WebContents): void {",
+      "count": 1
+    }
+  ],
+  "scope": "Main-owned presentation ports and native Owner availability; preserve global renderer eligibility and ordinary modes. No actual native API called."
+}

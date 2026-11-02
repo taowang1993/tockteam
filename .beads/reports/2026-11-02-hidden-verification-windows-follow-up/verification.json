@@ -1,0 +1,316 @@
+{
+  "schema": "hidden-source-final-verification/v1",
+  "codeHead": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "codeTree": "320deb920e185bde8b28fc65ea3b46fe32b5cdd1",
+  "codePins": [
+    {
+      "path": "src/launcher-proof-mode.ts",
+      "bytes": 2055,
+      "sha256": "2f556f48ff8763003343be59b0567dcef596e20495975f1943e0e9b7b05c7f29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2055",
+        "mtimeNs": "1793578625539515919",
+        "ctimeNs": "1793578625539515919"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-proof-admission.test.ts",
+      "bytes": 2013,
+      "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521760818",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2013",
+        "mtimeNs": "1793577623666401299",
+        "ctimeNs": "1793577623666401299"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-proof-admission-input.test.ts",
+      "bytes": 1085,
+      "sha256": "41c706400d13524eb50d7b61f82068a3fe2eacd0edf9528da35dd07f8023ff6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521761527",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1085",
+        "mtimeNs": "1793578600573232342",
+        "ctimeNs": "1793578600573232342"
+      }
+    },
+    {
+      "path": "tests/launcher-installed-first-use.test.ts",
+      "bytes": 8179,
+      "sha256": "1bbb5e80d79e7120dfeb0ad609a1087700adde0c9319414209ab517bb0ba8a1d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496190",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8179",
+        "mtimeNs": "1793578920306854521",
+        "ctimeNs": "1793578920306854521"
+      }
+    },
+    {
+      "path": "src/launcher-window-controller.ts",
+      "bytes": 19962,
+      "sha256": "9c9175509772ca2379c81d670e4854446bf6aac26581e25cc2e38d5227218724",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496114",
+        "uid": "501",
+        "mode": "33188",
+        "size": "19962",
+        "mtimeNs": "1793579174281066224",
+        "ctimeNs": "1793579174281066224"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-proof-presentation.test.ts",
+      "bytes": 4117,
+      "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521761805",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4117",
+        "mtimeNs": "1793579167659897266",
+        "ctimeNs": "1793579167659897266"
+      }
+    },
+    {
+      "path": "src/launcher-focus-proof.ts",
+      "bytes": 11985,
+      "sha256": "7eafd80ee3143d9534d538d23c2db97f60f8ec6b5aab029fad36bc40a334bafb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496094",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11985",
+        "mtimeNs": "1793579668016661598",
+        "ctimeNs": "1793579668016661598"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "bytes": 13800,
+      "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496060",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13800",
+        "mtimeNs": "1793579538098431048",
+        "ctimeNs": "1793579538098431048"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-proof.test.ts",
+      "bytes": 9942,
+      "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9942",
+        "mtimeNs": "1793579521769114826",
+        "ctimeNs": "1793579521769114826"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-client.test.ts",
+      "bytes": 9168,
+      "sha256": "780dab9e6ebf1c2152d0246cb4f8be12399633dc2faf894ae7d75038fe3779c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762104",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9168",
+        "mtimeNs": "1793579652112444507",
+        "ctimeNs": "1793579652112444507"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-protocol.test.ts",
+      "bytes": 3603,
+      "sha256": "33c047ed3e82481e813f5b56bea697b05df5f3f2e78122c542dff70f7ee21de2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762478",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3603",
+        "mtimeNs": "1793579625205787502",
+        "ctimeNs": "1793579625205787502"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-main-presentation.test.ts",
+      "bytes": 18894,
+      "sha256": "2b88cae6fd0999477561d35676c30a0a2ac5e446c55aa8c5dcf2b86d0985cad2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762663",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18894",
+        "mtimeNs": "1793579941266090869",
+        "ctimeNs": "1793579941266090869"
+      }
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 320020,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320020",
+        "mtimeNs": "1793582752359089370",
+        "ctimeNs": "1793582752359089370"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-main-effects.test.ts",
+      "bytes": 22992,
+      "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521764925",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22992",
+        "mtimeNs": "1793582742543604346",
+        "ctimeNs": "1793582742543604346"
+      }
+    }
+  ],
+  "allFourteenCommittedBlobsMatch": true,
+  "sourceTask": "tockteam-1i1h.1",
+  "parent": "tockteam-1i1h",
+  "tests": 240,
+  "passed": 240,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "todo": 0,
+  "typecheckExit": 0,
+  "selectors": [
+    "tests/launcher-hidden-main-effects.test.ts",
+    "tests/launcher-hidden-main-presentation.test.ts",
+    "tests/launcher-hidden-proof-admission.test.ts",
+    "tests/launcher-hidden-proof-admission-input.test.ts",
+    "tests/launcher-hidden-proof-presentation.test.ts",
+    "tests/launcher-window-controller.test.ts",
+    "tests/launcher-hidden-native-client.test.ts",
+    "tests/launcher-hidden-native-proof.test.ts",
+    "tests/launcher-hidden-native-protocol.test.ts",
+    "tests/launcher-focus-proof.test.ts",
+    "tests/trusted-raycast-focus-proof-client.test.ts",
+    "tests/launcher-installed-first-use.test.ts",
+    "tests/right-panel-layout.test.ts"
+  ],
+  "testFlags": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=30000"
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "version": "v24.20.0",
+    "abi": "137",
+    "v8": "13.6.233.17-node.53"
+  },
+  "handoff": {
+    "bytes": 45630,
+    "sha256": "59e4d54658063cb051610785837457a689be7a62db9fa2d923dc245df38f8fea",
+    "identity": {
+      "dev": "16777234",
+      "ino": "518845434",
+      "uid": "501",
+      "mode": "33188",
+      "size": "45630",
+      "mtimeNs": "1793426009470813587",
+      "ctimeNs": "1793426009470813587"
+    }
+  },
+  "rootReview": {
+    "allThreeReferencesApplied": true,
+    "currentFindings": []
+  },
+  "independentReview": {
+    "name": "hidden-verification-independent-source-review-04.json",
+    "bytes": 9177,
+    "sha256": "5c14268a8f1e3a21464cf89ee4a14eae75bc42356bd97799948088891e584b92",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766201",
+      "uid": "501",
+      "mode": "33188",
+      "size": "9177",
+      "mtimeNs": "1793582848569192838",
+      "ctimeNs": "1793582848569192838"
+    },
+    "currentFindings": [],
+    "allThreeReferencesApplied": true,
+    "testsRerunByReviewer": false
+  },
+  "priorFindings": [
+    {
+      "id": "HIDDEN-SOURCE-01",
+      "status": "resolved in final source"
+    },
+    {
+      "id": "HIDDEN-SOURCE-02",
+      "status": "resolved in final source"
+    },
+    {
+      "id": "HIDDEN-SOURCE-03",
+      "status": "resolved in final source"
+    },
+    {
+      "id": "HIDDEN-SOURCE-04",
+      "status": "resolved in final source"
+    }
+  ],
+  "initialHistory": {
+    "metadata": "1a889802572a9cd2f7ad41a52519b1b314bd10e2",
+    "source": "3638c8672e64be6d0ed57f954b4d5f4fe3f70351",
+    "archiveFiles": 61,
+    "metadataFiles": 63,
+    "allCurrentBytesMatchCommittedHistory": true,
+    "historyIsIntermediate": true
+  },
+  "sourceOnly": true,
+  "actualAppNativeGuiOrBuildRun": false,
+  "requiredExtendedDisplayToolAvailable": false,
+  "legacySettingsProducerExecuted": false,
+  "parentActualVerificationComplete": false,
+  "requirementAuditComplete": false
+}

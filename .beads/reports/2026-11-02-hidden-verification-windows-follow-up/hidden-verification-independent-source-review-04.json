@@ -1,0 +1,140 @@
+{
+  "schema": "independent-source-review/v1",
+  "reviewDate": "2026-11-02",
+  "repository": "/Users/taowang/projects/tockteam",
+  "reviewScope": {
+    "baseCommit": "18c30da8e6ad1c138c110ca294cb9dfa648f2bd7",
+    "targetCommit": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+    "observedHead": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+    "changedPaths": [
+      "src/main.ts",
+      "tests/launcher-hidden-main-effects.test.ts"
+    ],
+    "changedPathCount": 2,
+    "sourceDiffPatch": {
+      "bytes": "3377",
+      "sha256": "e700b0b7ff80a33a77aec7c6272907a2d5b43d7c038a2918db2c39b502ee07c9",
+      "retainedFullContent": false
+    },
+    "headDelta": "The bootstrap failure handler now awaits readiness if needed, clears the application menu in hidden mode, then uses one shared error-splash call. Four source-extracted VM cases cover hidden/ordinary behavior with app already ready or not ready. Cumulative review rechecked hidden admission, presentation, native boundaries, protocol/client validation, and all prior findings.",
+    "priorSourceReviews": [
+      {
+        "report": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-independent-source-review-01.json",
+        "originalBaseCommit": "f31d4b91cce8f5953488a95244025dfc8e13b5f2",
+        "originalTargetCommit": "3638c8672e64be6d0ed57f954b4d5f4fe3f70351",
+        "findingDisposition": {
+          "HIDDEN-SOURCE-01": "Resolved: Main external-open callbacks are hidden-gated, and shell external/path/reveal calls pass through hidden-guarded wrappers.",
+          "HIDDEN-SOURCE-02": "Resolved: picker, microphone, print, path-open, path-copy, reveal, and dispatch availability reject hidden mode; native dialog and shell calls are guarded."
+        }
+      },
+      {
+        "report": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-independent-source-review-02.json",
+        "reviewedCommit": "1f218b17f7d9a4b6cf371e59b355e99db5b9236b",
+        "findingDisposition": {
+          "HIDDEN-SOURCE-03": "Resolved: hidden-mode bootstrap clears the default menu, buildMenu returns before constructing a menu, and the failure fallback now also clears it before the error splash."
+        }
+      },
+      {
+        "report": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-independent-source-review-03.json",
+        "reviewedCommit": "18c30da8e6ad1c138c110ca294cb9dfa648f2bd7",
+        "findingDisposition": {
+          "HIDDEN-SOURCE-04": "Resolved: the catch now awaits app readiness if needed, clears the menu when hidden, and only then shows the error splash in either readiness state."
+        }
+      }
+    ],
+    "worktreeStatusAtReview": "clean",
+    "boundaries": [
+      "Reviewed source diff 18c30da8e6ad1c138c110ca294cb9dfa648f2bd7..0745183c1715c27001ffdd3be860ca96c6557bb6 and cumulatively rechecked the hidden proof admission, launcher/window presentation, native focus observer, protocol/client, Main native boundaries, and supported bootstrap recovery paths.",
+      "Read-only source/Git/metadata review. No tests, build, app, scripts/producers, PIDs, native UI, browser, GUI, Keychain, account, or cursor actions were performed.",
+      "Actual Electron/macOS visibility and menu presentation and extended-display producer behavior remain unverified; the parent fullscreen/native/full-goal remains open."
+    ]
+  },
+  "references": {
+    "allThreeApplied": true,
+    "codeSimplification": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "securityAndHardening": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "performanceOptimization": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  },
+  "findings": [],
+  "cumulativeSourceDisposition": {
+    "admission": "The hidden request remains development-only and requires inactive mode, denied effects, connected IPC, a valid 64-hex nonce, and no installed first-use mode. Existing ordinary and installed-first-use branches remain separate.",
+    "controller": "Hidden launcher show validates an invisible, unfocused owned window and does not call show, showInactive, focusApp, or focus. Main workbench restore/show/focus and hidden pop-out show/focus paths remain guarded.",
+    "focusObserver": "Hidden native state is bounded to 32 windows with a saturating 64-event violation count; show/maximize/fullscreen latches violations, snapshots validate live window state and copy/freeze rows and bounds, and focus/activation is inconclusive.",
+    "protocolClient": "The child protocol binds messages to nonce and sequence, validates exact object shapes and bounds, requires hidden READY/checkpoint state in hidden mode, matches native/base window IDs, rejects sparse/malformed rows, and returns copied/frozen state.",
+    "mainNativeBoundaries": "Main external opens and native dialogs use hidden-guarded wrappers; picker, microphone, print, path-open, path-copy, reveal, and dispatch availability reject hidden mode; ActionStore rejects before provider dispatch; tray visibility is false in hidden mode.",
+    "menuAndRecovery": "The normal bootstrap clears Electron's default menu after readiness before startup work, buildMenu returns early in hidden mode, and the catch clears the menu after ensuring readiness and before showing the hidden error splash. No prior menu finding remains open."
+  },
+  "reviewAxes": {
+    "simplification": "The failure handler now has one readiness guard, one hidden-menu guard, and one shared splash call, removing duplicated error presentation code while preserving splash options.",
+    "securityAndHardening": "The hidden native-menu policy now covers normal bootstrap and both already-ready and pre-ready failure recovery. No current source bypass was found in the reviewed boundaries.",
+    "performance": "The added menu clear is a constant-time startup/error-path operation. No material hot-path or unbounded-work regression found.",
+    "architecture": "Menu suppression is applied at app readiness, custom menu construction, and the shared startup-error boundary. Native boundaries remain in Main and existing owner availability checks.",
+    "dependencies": "No dependency or supply-chain change found."
+  },
+  "verification": {
+    "sourceTestsReviewed": [
+      "tests/launcher-hidden-main-effects.test.ts",
+      "tests/launcher-hidden-proof-admission.test.ts",
+      "tests/launcher-hidden-proof-admission-input.test.ts",
+      "tests/launcher-installed-first-use.test.ts",
+      "tests/launcher-hidden-proof-presentation.test.ts",
+      "tests/launcher-hidden-native-proof.test.ts",
+      "tests/launcher-hidden-native-client.test.ts",
+      "tests/launcher-hidden-native-protocol.test.ts"
+    ],
+    "testsExecutedByThisReview": false,
+    "buildOrTypecheckExecutedByThisReview": false,
+    "appOrNativeProducerExecutedByThisReview": false,
+    "coverageObserved": [
+      "The current source test extracts the actual bootstrap failure callback and covers hidden/ordinary modes with readiness already complete or still pending, asserting menu suppression precedes the error splash.",
+      "Normal bootstrap tests cover hidden menu clearing before startup work and verify ordinary application menu roles/installation are preserved."
+    ],
+    "priorEvidence": "Root reported the genuine catch-path RED and final explicit CPU selectors at 240/240 with TypeScript noEmit at 0; this reviewer did not rerun or independently verify those checks.",
+    "verificationLimit": "This report establishes source behavior only. Actual Electron/macOS visibility, default-menu behavior, and native-producer integration were not exercised, as required by the read-only review boundary."
+  },
+  "fileEvidence": {
+    "identityFields": [
+      "dev",
+      "ino",
+      "uid",
+      "mode",
+      "size",
+      "mtimeNs",
+      "ctimeNs"
+    ],
+    "hashingMethod": "Read-only staged Node streaming SHA-256. Main source used an explicit 2097152-byte cap with false retention; the 22992-byte test remained below the 65536-byte per-file cap. Full files were not retained; only selected Main snippets and the test delta were inspected.",
+    "files": [
+      {
+        "path": "src/main.ts",
+        "exactBytes": "320020",
+        "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+        "retainedFullContent": false,
+        "identity": {
+          "dev": "16777234",
+          "ino": "235488532",
+          "uid": "501",
+          "mode": "33188",
+          "size": "320020",
+          "mtimeNs": "1793582752359089370",
+          "ctimeNs": "1793582752359089370"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-main-effects.test.ts",
+        "exactBytes": "22992",
+        "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+        "retainedFullContent": false,
+        "identity": {
+          "dev": "16777234",
+          "ino": "521764925",
+          "uid": "501",
+          "mode": "33188",
+          "size": "22992",
+          "mtimeNs": "1793582742543604346",
+          "ctimeNs": "1793582742543604346"
+        }
+      }
+    ]
+  },
+  "verdict": "no current findings"
+}

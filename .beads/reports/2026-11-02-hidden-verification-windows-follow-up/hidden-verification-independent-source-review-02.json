@@ -1,0 +1,159 @@
+{
+  "schema": "independent-source-review/v1",
+  "reviewDate": "2026-11-02",
+  "repository": "/Users/taowang/projects/tockteam",
+  "reviewScope": {
+    "baseCommit": "1a889802572a9cd2f7ad41a52519b1b314bd10e2",
+    "targetCommit": "1f218b17f7d9a4b6cf371e59b355e99db5b9236b",
+    "observedHead": "1f218b17f7d9a4b6cf371e59b355e99db5b9236b",
+    "changedPaths": [
+      "src/main.ts",
+      "tests/launcher-hidden-main-effects.test.ts"
+    ],
+    "changedPathCount": 2,
+    "sourceDiffPatch": {
+      "bytes": "52949",
+      "sha256": "18dfa60209a83ed70410b24d837effaea4999cbf6567e2f29a2e1e19c7406a81",
+      "retainedFullContent": false
+    },
+    "headDelta": "This delta adds Main-owned hidden guards for native dialogs, external launches, native channel availability, provider actions, and tray visibility, plus callback-level tests. The cumulative source review also rechecked the two findings in report01 and adjacent built-in/menu/tray entrypoints.",
+    "priorSourceReview": {
+      "report": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-independent-source-review-01.json",
+      "originalBaseCommit": "f31d4b91cce8f5953488a95244025dfc8e13b5f2",
+      "originalTargetCommit": "3638c8672e64be6d0ed57f954b4d5f4fe3f70351",
+      "priorFindingsDisposition": {
+        "HIDDEN-SOURCE-01": "Resolved in current source: all Main-owned shell external/path/reveal calls pass through hidden-guarded wrappers; workbench and webview open/navigation callbacks suppress launches in hidden mode; dispatch callbacks are gated; trusted desktop:open-external uses the guarded wrapper.",
+        "HIDDEN-SOURCE-02": "Resolved in current source: picker, microphone, print, path-open, path-copy, reveal, and dispatch native availability predicates reject hidden mode; direct dialog/shell calls are behind guarded wrappers; launcher dialog entrypoints assert before fixture or metadata work."
+      }
+    },
+    "worktreeStatusAtReview": "clean",
+    "boundaries": [
+      "Reviewed source diff 1a889802572a9cd2f7ad41a52519b1b314bd10e2..1f218b17f7d9a4b6cf371e59b355e99db5b9236b and rechecked cumulative hidden-mode source boundaries implicated by report01.",
+      "Source/Git/metadata review only. No tests, build, app, scripts/producers, PIDs, native UI, browser, GUI, Keychain, account, or cursor actions were performed.",
+      "Actual Electron/macOS visibility, fullscreen, menu presentation, and extended-display producer behavior remain unverified; the parent fullscreen/native/full-goal remains open."
+    ]
+  },
+  "references": {
+    "allThreeApplied": true,
+    "codeSimplification": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "securityAndHardening": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "performanceOptimization": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  },
+  "findings": [
+    {
+      "id": "HIDDEN-SOURCE-03",
+      "priority": "P2",
+      "title": "Do not install the native application menu in hidden mode",
+      "location": {
+        "file": "src/main.ts",
+        "line": 5779
+      },
+      "relatedLines": [
+        {
+          "file": "src/main.ts",
+          "line": 5288,
+          "note": "buildMenu constructs the full menu without checking hidden mode"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 5296,
+          "note": "the app menu includes the native About role"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 5354,
+          "note": "the View menu includes Toggle Developer Tools"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 5375,
+          "note": "Copy Diagnostics writes directly to the system clipboard"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 5391,
+          "note": "the menu is installed through Menu.setApplicationMenu"
+        }
+      ],
+      "scenario": "Startup calls buildMenu unconditionally even when hidden verification is enabled. The menu contains native About and Toggle Developer Tools entries, and Copy Diagnostics writes to the clipboard without a hidden/denied-effects check. On a platform exposing the application menu while the app is active, selecting these entries can present native/app UI or mutate the clipboard while the workbench and Dock are hidden. Those paths bypass the new shell/dialog wrappers and are outside the guarded BrowserWindow presentation path.",
+      "recommendation": "Clear or avoid installing the application menu in hidden mode before bootstrap windows are created, and make buildMenu return early in hidden mode so later setup cannot reinstall the native roles. Add a pure source test for hidden versus ordinary menu installation and preserve ordinary menu behavior.",
+      "securityContext": {
+        "trustBoundary": "The native application menu and its callbacks, which remain callable while the hidden proof process is running.",
+        "asset": "The hidden-mode no-presentation/no-effects guarantee and the user's clipboard contents.",
+        "abuseCase": "While hidden verification is active, a user or desktop automation selects About or Toggle Developer Tools to display UI, or selects Copy Diagnostics to overwrite the clipboard; none of these callbacks crosses the new guarded shell/dialog boundary."
+      }
+    }
+  ],
+  "adjacentRouteDisposition": {
+    "builtinTerminalApplicationWorkflowDiscoveryAndOsActions": "No additional provider-action bypass found in this source review: LauncherActionStore.execute calls assertDesktopPresentationAllowed at src/main.ts:3198 before command-input checks or provider dispatch, so those built-in actions stop before their provider callbacks.",
+    "tray": "Hidden mode now passes false to SingleOwnedTray.setVisible at src/main.ts:5101. The show path therefore does not expose the tray; ordinary visibility remains controlled by the existing lifecycle setting.",
+    "deepLinksAndNotifications": "The required denied-effects flag is also checked by deep-link availability/failure paths, suppressing hidden-mode command launches and failure notifications.",
+    "otherNativeBoundaries": "A read-only search found direct shell and dialog invocations only inside their guarded wrappers. The app-menu callbacks remain the concrete uncovered native entrypoint."
+  },
+  "reviewAxes": {
+    "simplification": "The added guarded adapters keep Main-owned shell and dialog operations on a shared policy boundary. No material simplification regression found in the reviewed delta.",
+    "securityAndHardening": "The two prior findings are resolved by the current wrappers and channel availability gates. The unconditional application menu remains a native presentation and clipboard-effect bypass in hidden mode.",
+    "performance": "No material hot-path, unbounded-work, or dependency regression found in this source delta.",
+    "architecture": "The native menu is an independent presentation boundary; the hidden policy must also govern its installation rather than relying on BrowserWindow and shell/dialog guards.",
+    "dependencies": "No dependency or supply-chain change found."
+  },
+  "verification": {
+    "sourceTestsReviewed": [
+      "tests/launcher-hidden-main-effects.test.ts"
+    ],
+    "testsExecutedByThisReview": false,
+    "buildOrTypecheckExecutedByThisReview": false,
+    "appOrNativeProducerExecutedByThisReview": false,
+    "testCoverageObserved": [
+      "The new source test covers hidden/ordinary external callback behavior, native owner availability, dialog guards, provider-action admission, tray visibility, and argument forwarding.",
+      "No current source test covers hidden-mode application-menu installation or native menu roles/callbacks."
+    ],
+    "priorEvidence": "Root reported final explicit CPU selectors at 232/232 and TypeScript noEmit at 0; this reviewer did not rerun or independently verify those checks.",
+    "verificationLimit": "This report establishes source behavior only. Actual Electron/macOS menu and visibility behavior and native-producer integration were not exercised, as required by the read-only review boundary."
+  },
+  "fileEvidence": {
+    "identityFields": [
+      "dev",
+      "ino",
+      "uid",
+      "mode",
+      "size",
+      "mtimeNs",
+      "ctimeNs"
+    ],
+    "hashingMethod": "Read-only staged Node streaming SHA-256. Main source used an explicit 2097152-byte cap with false retention; the 17431-byte test remained below the 65536-byte per-file cap. Full files were not retained; only selected Main snippets were inspected.",
+    "files": [
+      {
+        "path": "src/main.ts",
+        "exactBytes": "319930",
+        "sha256": "4d8a7eb9eafa91a803f1bc2e682eb616b8727bbff94578509082c950780b5305",
+        "retainedFullContent": false,
+        "identity": {
+          "dev": "16777234",
+          "ino": "235488532",
+          "uid": "501",
+          "mode": "33188",
+          "size": "319930",
+          "mtimeNs": "1793581859923946410",
+          "ctimeNs": "1793581859923946410"
+        }
+      },
+      {
+        "path": "tests/launcher-hidden-main-effects.test.ts",
+        "exactBytes": "17431",
+        "sha256": "1693ccb86d72d69bba436ba7fcc0d84daf01e76bb8f77a0bdaa132639d4bb368",
+        "retainedFullContent": false,
+        "identity": {
+          "dev": "16777234",
+          "ino": "521764925",
+          "uid": "501",
+          "mode": "33188",
+          "size": "17431",
+          "mtimeNs": "1793582007913132786",
+          "ctimeNs": "1793582007913132786"
+        }
+      }
+    ]
+  },
+  "verdict": "needs attention"
+}

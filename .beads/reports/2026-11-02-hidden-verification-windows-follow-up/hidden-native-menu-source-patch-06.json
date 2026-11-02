@@ -1,0 +1,52 @@
+{
+  "redSaved": {
+    "name": "hidden-native-menu-red-06.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-menu-red-06.json",
+    "bytes": 9088,
+    "sha256": "4787c5fa6d3a1170d57495dc2a17a91f7cb1e09c83f6660692951f1e5a9b69b8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9088",
+      "mtimeNs": "1793582752337086083",
+      "ctimeNs": "1793582752337086083"
+    }
+  },
+  "changes": [
+    [
+      "  if (app.isReady()) await showSplash({ error: true, message: 'TockTeam 启动失败。', detail })\n  else {\n    await app.whenReady()\n    await showSplash({ error: true, message: 'TockTeam 启动失败。', detail })\n  }",
+      "  if (!app.isReady()) await app.whenReady()\n  if (launcherHiddenVisualProofEnabled) Menu.setApplicationMenu(null)\n  await showSplash({ error: true, message: 'TockTeam 启动失败。', detail })"
+    ]
+  ],
+  "main": {
+    "path": "src/main.ts",
+    "bytes": 320020,
+    "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "320020",
+      "mtimeNs": "1793582752359089370",
+      "ctimeNs": "1793582752359089370"
+    }
+  },
+  "test": {
+    "path": "tests/launcher-hidden-main-effects.test.ts",
+    "bytes": 22992,
+    "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764925",
+      "uid": "501",
+      "mode": "33188",
+      "size": "22992",
+      "mtimeNs": "1793582742543604346",
+      "ctimeNs": "1793582742543604346"
+    }
+  },
+  "claim": "Source-only readiness and menu suppression before error splash. No actual app/native/GUI."
+}

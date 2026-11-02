@@ -1,0 +1,59 @@
+{
+  "head": "1a889802572a9cd2f7ad41a52519b1b314bd10e2",
+  "main": {
+    "bytes": 316648,
+    "sha256": "464fb14898f389306e192c79fddbe32b5fca2fe8ba5b0728d5f74b12d79340a9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "316648",
+      "mtimeNs": "1793579861305480485",
+      "ctimeNs": "1793579861305480485"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-main-effects.test.ts",
+    "bytes": 11043,
+    "sha256": "7b9cf1dea47ca4686342acc82a100ac1edc3b161745728a741a839aba7a6f075",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764925",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11043",
+      "mtimeNs": "1793581529974970068",
+      "ctimeNs": "1793581529974970068"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-native-effects-accepted-test-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-effects-accepted-test-02.ts",
+    "bytes": 11043,
+    "sha256": "7b9cf1dea47ca4686342acc82a100ac1edc3b161745728a741a839aba7a6f075",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764926",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11043",
+      "mtimeNs": "1793581529981135824",
+      "ctimeNs": "1793581529981135824"
+    }
+  },
+  "draft": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-effects-tests-draft-01.ts",
+    "sha256": "ded7366ababaf7aa4842fb381406151a3abbd0fc44793a8a61e6c7375aa3780e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521764745",
+      "uid": "501",
+      "mode": "33188",
+      "size": "10761",
+      "mtimeNs": "1793581281101697894",
+      "ctimeNs": "1793581281101697894"
+    }
+  },
+  "correctionsBeforeFirstExecution": "Optional TypeScript new-expression argument access; fake options for navigation; compare cross-realm return fields rather than prototypes; capture/inspect expected IPC rejection. No product edit."
+}

@@ -1,0 +1,85 @@
+diff --git a/src/main.ts b/src/main.ts
+index c65f6dd5..05a3b4f9 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -5286,6 +5286,7 @@ async function bypassUpdaterProxy(): Promise<void> {
+ }
+ 
+ function buildMenu(): void {
++  if (launcherHiddenVisualProofEnabled) return
+   const text = labels()
+   const info = desktopInfo()
+   const profile = ensureDesktopProfile(info.dshHome)
+@@ -5676,6 +5677,7 @@ async function bootstrap(): Promise<void> {
+     if (app.isReady()) flushQueuedPaths()
+   })
+   await app.whenReady()
++  if (launcherHiddenVisualProofEnabled) Menu.setApplicationMenu(null)
+   if (!launcherNodeSqliteAvailable()) throw new Error('TockLauncher requires Electron built-in node:sqlite support')
+ 
+   const info = desktopInfo()
+diff --git a/tests/launcher-hidden-main-effects.test.ts b/tests/launcher-hidden-main-effects.test.ts
+index cf27f1b3..ccfb24bf 100644
+--- a/tests/launcher-hidden-main-effects.test.ts
++++ b/tests/launcher-hidden-main-effects.test.ts
+@@ -302,3 +302,60 @@ for (const name of ['openDesktopExternal', 'openDesktopPath', 'revealDesktopPath
+     else { assert.equal(error, undefined); assert.equal(calls.length, 1); assert.equal(calls[0]!.length, args.length); for (let index = 0; index < args.length; index++) assert.equal(calls[0]![index], args[index]) }
+   })
+ }
++
++async function applicationMenu(hidden: boolean) {
++  const source = await sourcePromise, calls: unknown[][] = [], templateMarker = { menu: 'fixture' }
++  const context = {
++    launcherHiddenVisualProofEnabled: hidden,
++    labels: () => { calls.push(['labels']); return {} },
++    desktopInfo: () => { calls.push(['info']); return { dshHome: '/fixture/home' } },
++    ensureDesktopProfile: (_home: string) => { calls.push(['profile']); return { profileDir: '/fixture/profile' } },
++    PRODUCT_NAME: 'Fixture', process: { platform: 'darwin' },
++    Menu: {
++      buildFromTemplate: (template: unknown[]) => { calls.push(['build', template]); return templateMarker },
++      setApplicationMenu: (menu: unknown) => { calls.push(['set', menu]) },
++    },
++  }
++  vm.runInNewContext(compile(functionNode(source, 'buildMenu').getText(parsed(source)) + '\nbuildMenu();'), context, { timeout: 1000 })
++  return { calls, templateMarker }
++}
++
++test('hidden mode cannot construct or reinstall the native application menu', async () => {
++  assert.deepEqual((await applicationMenu(true)).calls, [])
++})
++
++test('ordinary mode preserves native application menu roles and installation', async () => {
++  const { calls, templateMarker } = await applicationMenu(false)
++  assert.deepEqual(calls.map(call => call[0]), ['labels', 'info', 'profile', 'build', 'set'])
++  assert.equal(calls[4]![1], templateMarker)
++  const template = calls[3]![1] as { role?: string; submenu?: { role?: string; label?: string }[] }[]
++  assert.ok(template.flatMap(item => item.submenu ?? []).some(item => item.role === 'about'))
++  assert.ok(template.flatMap(item => item.submenu ?? []).some(item => item.role === 'toggleDevTools'))
++  assert.ok(template.flatMap(item => item.submenu ?? []).some(item => item.label === 'Copy Diagnostics'))
++})
++
++function readyMenuPrefix(source: string): string {
++  const file = parsed(source), statements = functionNode(source, 'bootstrap').body!.statements
++  const ready = statements.findIndex(statement => ts.isExpressionStatement(statement)
++    && ts.isAwaitExpression(statement.expression) && ts.isCallExpression(statement.expression.expression)
++    && statement.expression.expression.expression.getText(file) === 'app.whenReady')
++  assert.ok(ready >= 0, 'Expected one direct readiness boundary in bootstrap')
++  const nextInfo = statements.findIndex((statement, index) => index > ready && ts.isVariableStatement(statement)
++    && statement.declarationList.declarations.some(declaration => ts.isIdentifier(declaration.name) && declaration.name.text === 'info'))
++  assert.ok(nextInfo > ready && nextInfo - ready <= 5, 'Extract only the bounded readiness prefix before startup work')
++  return statements.slice(ready, nextInfo).map(statement => statement.getText(file)).join('\n')
++}
++
++for (const hidden of [true, false]) test('bootstrap default menu suppression respects hidden=' + hidden, async () => {
++  const source = await sourcePromise, calls: unknown[][] = []
++  const context = {
++    launcherHiddenVisualProofEnabled: hidden,
++    app: { whenReady: async () => { calls.push(['ready']) } },
++    Menu: { setApplicationMenu: (menu: unknown) => { calls.push(['set', menu]) } },
++    launcherNodeSqliteAvailable: () => { calls.push(['sqlite']); return true },
++    result: undefined as unknown,
++  }
++  vm.runInNewContext(compile('globalThis.result = (async () => {\n' + readyMenuPrefix(source) + '\n})();'), context, { timeout: 1000 })
++  await context.result
++  assert.deepEqual(calls, hidden ? [['ready'], ['set', null], ['sqlite']] : [['ready'], ['sqlite']])
++})

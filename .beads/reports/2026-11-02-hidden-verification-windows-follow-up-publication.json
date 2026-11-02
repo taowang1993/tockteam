@@ -1,0 +1,949 @@
+{
+  "schema": "hidden-follow-up-publication/v1",
+  "archive": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up",
+  "codeHead": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows-follow-up",
+    "dev": 16777234,
+    "ino": 521766292,
+    "uid": 501,
+    "mode": 16832
+  },
+  "payloadFiles": 29,
+  "payloadBytes": 386447,
+  "fileCount": 34,
+  "totalBytes": 463209,
+  "manifest": {
+    "name": "manifest.json",
+    "bytes": 27260,
+    "sha256": "b8291556d81f9ea3505defb53a81381b644a9803d440aaf84e5a5063becaabbb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766325",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27260",
+      "mtimeNs": "1793582961532267372",
+      "ctimeNs": "1793582961532267372"
+    }
+  },
+  "checksums": {
+    "name": "SHA256SUMS",
+    "bytes": 3459,
+    "sha256": "db236dfe4e8798b4a39f303e037c4fe8c7d98dea32e91067aa31fef10ded8263",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521766326",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3459",
+      "mtimeNs": "1793582961535247039",
+      "ctimeNs": "1793582961535247039"
+    }
+  },
+  "files": [
+    {
+      "name": "hidden-native-effects-accepted-test-02.ts",
+      "bytes": 11043,
+      "sha256": "7b9cf1dea47ca4686342acc82a100ac1edc3b161745728a741a839aba7a6f075",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766293",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11043",
+        "mtimeNs": "1793582961420163332",
+        "ctimeNs": "1793582961420163332"
+      },
+      "original": {
+        "name": "hidden-native-effects-accepted-test-02.ts",
+        "bytes": 11043,
+        "sha256": "7b9cf1dea47ca4686342acc82a100ac1edc3b161745728a741a839aba7a6f075",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521764926",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11043",
+          "mtimeNs": "1793581529981135824",
+          "ctimeNs": "1793581529981135824"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-accepted-test-03.ts",
+      "bytes": 15826,
+      "sha256": "d3dfaea382849f0c85a4c2c7acc0f22633b535ef34261a6d232775d3a4fb2712",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766294",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15826",
+        "mtimeNs": "1793582961426564665",
+        "ctimeNs": "1793582961426564665"
+      },
+      "original": {
+        "name": "hidden-native-effects-accepted-test-03.ts",
+        "bytes": 15826,
+        "sha256": "d3dfaea382849f0c85a4c2c7acc0f22633b535ef34261a6d232775d3a4fb2712",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765218",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15826",
+          "mtimeNs": "1793581807561904505",
+          "ctimeNs": "1793581807561904505"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-accepted-test-04.ts",
+      "bytes": 17431,
+      "sha256": "1693ccb86d72d69bba436ba7fcc0d84daf01e76bb8f77a0bdaa132639d4bb368",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766295",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17431",
+        "mtimeNs": "1793582961430308332",
+        "ctimeNs": "1793582961430308332"
+      },
+      "original": {
+        "name": "hidden-native-effects-accepted-test-04.ts",
+        "bytes": 17431,
+        "sha256": "1693ccb86d72d69bba436ba7fcc0d84daf01e76bb8f77a0bdaa132639d4bb368",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765410",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17431",
+          "mtimeNs": "1793582101932280650",
+          "ctimeNs": "1793582101932280650"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-expanded-red-03.json",
+      "bytes": 30531,
+      "sha256": "d45b9350f0e3087252f0fcf3107ffa37c61eacdbae8b98a94957ef5fc3968c52",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766296",
+        "uid": "501",
+        "mode": "33152",
+        "size": "30531",
+        "mtimeNs": "1793582961433586165",
+        "ctimeNs": "1793582961433586165"
+      },
+      "original": {
+        "name": "hidden-native-effects-expanded-red-03.json",
+        "bytes": 30531,
+        "sha256": "d45b9350f0e3087252f0fcf3107ffa37c61eacdbae8b98a94957ef5fc3968c52",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765219",
+          "uid": "501",
+          "mode": "33152",
+          "size": "30531",
+          "mtimeNs": "1793581807566417081",
+          "ctimeNs": "1793581807566417081"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-final-quality-04.json",
+      "bytes": 23111,
+      "sha256": "b96bfd3a1822cee2a947a83ecff9305e1a457e2ce8d8a4fc9beee65f7fcb7af7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766297",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23111",
+        "mtimeNs": "1793582961437332082",
+        "ctimeNs": "1793582961437332082"
+      },
+      "original": {
+        "name": "hidden-native-effects-final-quality-04.json",
+        "bytes": 23111,
+        "sha256": "b96bfd3a1822cee2a947a83ecff9305e1a457e2ce8d8a4fc9beee65f7fcb7af7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765411",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23111",
+          "mtimeNs": "1793582101937741692",
+          "ctimeNs": "1793582101937741692"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-green-03.json",
+      "bytes": 4740,
+      "sha256": "7685292c9581de872310b87202de8ab541d39de27dd674942c3e80a6980d2ccf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766298",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4740",
+        "mtimeNs": "1793582961440256999",
+        "ctimeNs": "1793582961440256999"
+      },
+      "original": {
+        "name": "hidden-native-effects-green-03.json",
+        "bytes": 4740,
+        "sha256": "7685292c9581de872310b87202de8ab541d39de27dd674942c3e80a6980d2ccf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765354",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4740",
+          "mtimeNs": "1793582007881270123",
+          "ctimeNs": "1793582007881270123"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-pre-red-02.json",
+      "bytes": 2000,
+      "sha256": "cb4c61ff79af1c9a640551a9407795be4f6052f80ebbe8da45b0eff5a82a4676",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766299",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2000",
+        "mtimeNs": "1793582961443234957",
+        "ctimeNs": "1793582961443234957"
+      },
+      "original": {
+        "name": "hidden-native-effects-pre-red-02.json",
+        "bytes": 2000,
+        "sha256": "cb4c61ff79af1c9a640551a9407795be4f6052f80ebbe8da45b0eff5a82a4676",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521764927",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2000",
+          "mtimeNs": "1793581529985098729",
+          "ctimeNs": "1793581529985098729"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-red-02.json",
+      "bytes": 10304,
+      "sha256": "cc867d819b28a1b8b4afe424e6d6a23914d96fe4ebc881e601ebbca7446097c1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766300",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10304",
+        "mtimeNs": "1793582961446231457",
+        "ctimeNs": "1793582961446231457"
+      },
+      "original": {
+        "name": "hidden-native-effects-red-02.json",
+        "bytes": 10304,
+        "sha256": "cc867d819b28a1b8b4afe424e6d6a23914d96fe4ebc881e601ebbca7446097c1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765065",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10304",
+          "mtimeNs": "1793581613611895963",
+          "ctimeNs": "1793581613611895963"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-source-diff-03.patch",
+      "bytes": 34986,
+      "sha256": "4e242e0c47ee2f6d335135ec5b217319a9c66938fe913fd2727cc31701e9b755",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766301",
+        "uid": "501",
+        "mode": "33152",
+        "size": "34986",
+        "mtimeNs": "1793582961449126415",
+        "ctimeNs": "1793582961449126415"
+      },
+      "original": {
+        "name": "hidden-native-effects-source-diff-03.patch",
+        "bytes": 34986,
+        "sha256": "4e242e0c47ee2f6d335135ec5b217319a9c66938fe913fd2727cc31701e9b755",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765353",
+          "uid": "501",
+          "mode": "33152",
+          "size": "34986",
+          "mtimeNs": "1793582007877395551",
+          "ctimeNs": "1793582007877395551"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-source-patch-03.json",
+      "bytes": 3006,
+      "sha256": "78e6f912d1ae21701769d8778521ae39d09cff067560f5923aea44cb038be8b4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766302",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3006",
+        "mtimeNs": "1793582961452124665",
+        "ctimeNs": "1793582961452124665"
+      },
+      "original": {
+        "name": "hidden-native-effects-source-patch-03.json",
+        "bytes": 3006,
+        "sha256": "78e6f912d1ae21701769d8778521ae39d09cff067560f5923aea44cb038be8b4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765282",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3006",
+          "mtimeNs": "1793581859928161693",
+          "ctimeNs": "1793581859928161693"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-effects-tests-draft-01.ts",
+      "bytes": 10761,
+      "sha256": "ded7366ababaf7aa4842fb381406151a3abbd0fc44793a8a61e6c7375aa3780e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766303",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10761",
+        "mtimeNs": "1793582961455154498",
+        "ctimeNs": "1793582961455154498"
+      },
+      "original": {
+        "name": "hidden-native-effects-tests-draft-01.ts",
+        "bytes": 10761,
+        "sha256": "ded7366ababaf7aa4842fb381406151a3abbd0fc44793a8a61e6c7375aa3780e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521764745",
+          "uid": "501",
+          "mode": "33188",
+          "size": "10761",
+          "mtimeNs": "1793581281101697894",
+          "ctimeNs": "1793581281101697894"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-accepted-test-05.ts",
+      "bytes": 20962,
+      "sha256": "cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766304",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20962",
+        "mtimeNs": "1793582961458355123",
+        "ctimeNs": "1793582961458355123"
+      },
+      "original": {
+        "name": "hidden-native-menu-accepted-test-05.ts",
+        "bytes": 20962,
+        "sha256": "cb59466e292fc0f1d38229dac22931934e1a5e97dca6e50ec3d39dffa15ae3ba",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765831",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20962",
+          "mtimeNs": "1793582535028400660",
+          "ctimeNs": "1793582535028400660"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-accepted-test-06.ts",
+      "bytes": 22992,
+      "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766305",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22992",
+        "mtimeNs": "1793582961461229207",
+        "ctimeNs": "1793582961461229207"
+      },
+      "original": {
+        "name": "hidden-native-menu-accepted-test-06.ts",
+        "bytes": 22992,
+        "sha256": "1658a51c8856232b3ec38c5a946f63ca650a194709693c6a748fed6da489d391",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766048",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22992",
+          "mtimeNs": "1793582742548925970",
+          "ctimeNs": "1793582742548925970"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-final-quality-05.json",
+      "bytes": 29443,
+      "sha256": "a6dfab2fe1772929701583ec6e696f4f18ea73a24e3a1364cf57daed39f0c3f8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766306",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29443",
+        "mtimeNs": "1793582961464378915",
+        "ctimeNs": "1793582961464378915"
+      },
+      "original": {
+        "name": "hidden-native-menu-final-quality-05.json",
+        "bytes": 29443,
+        "sha256": "a6dfab2fe1772929701583ec6e696f4f18ea73a24e3a1364cf57daed39f0c3f8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765872",
+          "uid": "501",
+          "mode": "33152",
+          "size": "29443",
+          "mtimeNs": "1793582575885839227",
+          "ctimeNs": "1793582575885839227"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-final-quality-06.json",
+      "bytes": 29988,
+      "sha256": "470d18b3b6e5902ed7267933faf4442dcdb9d415509338cf63ed17491144eb0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766307",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29988",
+        "mtimeNs": "1793582961467125707",
+        "ctimeNs": "1793582961467125707"
+      },
+      "original": {
+        "name": "hidden-native-menu-final-quality-06.json",
+        "bytes": 29988,
+        "sha256": "470d18b3b6e5902ed7267933faf4442dcdb9d415509338cf63ed17491144eb0d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766118",
+          "uid": "501",
+          "mode": "33152",
+          "size": "29988",
+          "mtimeNs": "1793582773513937737",
+          "ctimeNs": "1793582773513937737"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-pre-red-05.json",
+      "bytes": 1385,
+      "sha256": "3b316502985a287e3fb7965ebf16b5218aa3f51884c573d71968270a730b6e29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766308",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1385",
+        "mtimeNs": "1793582961470130748",
+        "ctimeNs": "1793582961470130748"
+      },
+      "original": {
+        "name": "hidden-native-menu-pre-red-05.json",
+        "bytes": 1385,
+        "sha256": "3b316502985a287e3fb7965ebf16b5218aa3f51884c573d71968270a730b6e29",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765832",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1385",
+          "mtimeNs": "1793582535031670159",
+          "ctimeNs": "1793582535031670159"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-pre-red-06.json",
+      "bytes": 1523,
+      "sha256": "8a0ce08813ddeabbc77cd49e4c123d3cad05b213ec97d9e6077d21a941c17d38",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766309",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1523",
+        "mtimeNs": "1793582961473200165",
+        "ctimeNs": "1793582961473200165"
+      },
+      "original": {
+        "name": "hidden-native-menu-pre-red-06.json",
+        "bytes": 1523,
+        "sha256": "8a0ce08813ddeabbc77cd49e4c123d3cad05b213ec97d9e6077d21a941c17d38",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766049",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1523",
+          "mtimeNs": "1793582742552544553",
+          "ctimeNs": "1793582742552544553"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-red-05.json",
+      "bytes": 14693,
+      "sha256": "23b68b905e38b021b7841e21293e9bd141a84b78442ad4c37face1d4f49ca195",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766310",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14693",
+        "mtimeNs": "1793582961476199456",
+        "ctimeNs": "1793582961476199456"
+      },
+      "original": {
+        "name": "hidden-native-menu-red-05.json",
+        "bytes": 14693,
+        "sha256": "23b68b905e38b021b7841e21293e9bd141a84b78442ad4c37face1d4f49ca195",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765848",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14693",
+          "mtimeNs": "1793582551119919879",
+          "ctimeNs": "1793582551119919879"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-red-06.json",
+      "bytes": 9088,
+      "sha256": "4787c5fa6d3a1170d57495dc2a17a91f7cb1e09c83f6660692951f1e5a9b69b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766311",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9088",
+        "mtimeNs": "1793582961479226790",
+        "ctimeNs": "1793582961479226790"
+      },
+      "original": {
+        "name": "hidden-native-menu-red-06.json",
+        "bytes": 9088,
+        "sha256": "4787c5fa6d3a1170d57495dc2a17a91f7cb1e09c83f6660692951f1e5a9b69b8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766061",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9088",
+          "mtimeNs": "1793582752337086083",
+          "ctimeNs": "1793582752337086083"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-source-diff-05.patch",
+      "bytes": 4881,
+      "sha256": "d6eba531086371c252c32a90590ac2838fab8f3e233e40c658555fbbd51c3114",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766312",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4881",
+        "mtimeNs": "1793582961482140915",
+        "ctimeNs": "1793582961482140915"
+      },
+      "original": {
+        "name": "hidden-native-menu-source-diff-05.patch",
+        "bytes": 4881,
+        "sha256": "d6eba531086371c252c32a90590ac2838fab8f3e233e40c658555fbbd51c3114",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765871",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4881",
+          "mtimeNs": "1793582575881280311",
+          "ctimeNs": "1793582575881280311"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-source-diff-06.patch",
+      "bytes": 3377,
+      "sha256": "e700b0b7ff80a33a77aec7c6272907a2d5b43d7c038a2918db2c39b502ee07c9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766313",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3377",
+        "mtimeNs": "1793582961485108831",
+        "ctimeNs": "1793582961485108831"
+      },
+      "original": {
+        "name": "hidden-native-menu-source-diff-06.patch",
+        "bytes": 3377,
+        "sha256": "e700b0b7ff80a33a77aec7c6272907a2d5b43d7c038a2918db2c39b502ee07c9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766117",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3377",
+          "mtimeNs": "1793582773510148946",
+          "ctimeNs": "1793582773510148946"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-source-patch-05.json",
+      "bytes": 1775,
+      "sha256": "31480ee3e961949bab6d92573d98e736b141d83a263646e0525065db8b9029a1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766314",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1775",
+        "mtimeNs": "1793582961488181498",
+        "ctimeNs": "1793582961488181498"
+      },
+      "original": {
+        "name": "hidden-native-menu-source-patch-05.json",
+        "bytes": 1775,
+        "sha256": "31480ee3e961949bab6d92573d98e736b141d83a263646e0525065db8b9029a1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765849",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1775",
+          "mtimeNs": "1793582551142244791",
+          "ctimeNs": "1793582551142244791"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-menu-source-patch-06.json",
+      "bytes": 1829,
+      "sha256": "81a3f87aafc2bcdd3b9a843b4b18fc04e5b501feb2bab50676a4c30f062fb50c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766315",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1829",
+        "mtimeNs": "1793582961491220165",
+        "ctimeNs": "1793582961491220165"
+      },
+      "original": {
+        "name": "hidden-native-menu-source-patch-06.json",
+        "bytes": 1829,
+        "sha256": "81a3f87aafc2bcdd3b9a843b4b18fc04e5b501feb2bab50676a4c30f062fb50c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766062",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1829",
+          "mtimeNs": "1793582752362471620",
+          "ctimeNs": "1793582752362471620"
+        }
+      }
+    },
+    {
+      "name": "hidden-verification-follow-up-evidence-inventory-01.json",
+      "bytes": 13159,
+      "sha256": "04a6d9da585c7f5e1dab39f8d1ef441dde9e328eae6f0008ae3d8d2e09683f9b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766316",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13159",
+        "mtimeNs": "1793582961494214290",
+        "ctimeNs": "1793582961494214290"
+      },
+      "original": {
+        "name": "hidden-verification-follow-up-evidence-inventory-01.json",
+        "bytes": 13159,
+        "sha256": "04a6d9da585c7f5e1dab39f8d1ef441dde9e328eae6f0008ae3d8d2e09683f9b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765993",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13159",
+          "mtimeNs": "1793582679976873774",
+          "ctimeNs": "1793582679976873774"
+        }
+      }
+    },
+    {
+      "name": "hidden-verification-follow-up-source-custody-01.json",
+      "bytes": 22323,
+      "sha256": "e77d03865d144151d472992ce886703aa034e24d37410915d42ad1d2f0adcde9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766317",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22323",
+        "mtimeNs": "1793582961497186373",
+        "ctimeNs": "1793582961497186373"
+      },
+      "original": {
+        "name": "hidden-verification-follow-up-source-custody-01.json",
+        "bytes": 22323,
+        "sha256": "e77d03865d144151d472992ce886703aa034e24d37410915d42ad1d2f0adcde9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766186",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22323",
+          "mtimeNs": "1793582812343641088",
+          "ctimeNs": "1793582812343641088"
+        }
+      }
+    },
+    {
+      "name": "hidden-verification-independent-source-review-01.json",
+      "bytes": 15850,
+      "sha256": "d1819cf4961ca411520a62aaf7b6180df88b9dc9ff1adcc8ba7238bf9bebc3a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766318",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15850",
+        "mtimeNs": "1793582961500212915",
+        "ctimeNs": "1793582961500212915"
+      },
+      "original": {
+        "name": "hidden-verification-independent-source-review-01.json",
+        "bytes": 15850,
+        "sha256": "d1819cf4961ca411520a62aaf7b6180df88b9dc9ff1adcc8ba7238bf9bebc3a0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521764556",
+          "uid": "501",
+          "mode": "33188",
+          "size": "15850",
+          "mtimeNs": "1793581045898561962",
+          "ctimeNs": "1793581045898561962"
+        }
+      }
+    },
+    {
+      "name": "hidden-verification-independent-source-review-02.json",
+      "bytes": 9585,
+      "sha256": "3f400b02b5250507fc9fe2a448c5ec4d176eec516f4000814f09c72bb262c67c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766319",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9585",
+        "mtimeNs": "1793582961503188789",
+        "ctimeNs": "1793582961503188789"
+      },
+      "original": {
+        "name": "hidden-verification-independent-source-review-02.json",
+        "bytes": 9585,
+        "sha256": "3f400b02b5250507fc9fe2a448c5ec4d176eec516f4000814f09c72bb262c67c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521765709",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9585",
+          "mtimeNs": "1793582446015376438",
+          "ctimeNs": "1793582446015376438"
+        }
+      }
+    },
+    {
+      "name": "hidden-verification-independent-source-review-03.json",
+      "bytes": 10678,
+      "sha256": "2a3db9824b5f3bbde6db209274b1140429818dc0bff04b8236b8cdd440a433ed",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766320",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10678",
+        "mtimeNs": "1793582961506205664",
+        "ctimeNs": "1793582961506205664"
+      },
+      "original": {
+        "name": "hidden-verification-independent-source-review-03.json",
+        "bytes": 10678,
+        "sha256": "2a3db9824b5f3bbde6db209274b1140429818dc0bff04b8236b8cdd440a433ed",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766009",
+          "uid": "501",
+          "mode": "33188",
+          "size": "10678",
+          "mtimeNs": "1793582709884543670",
+          "ctimeNs": "1793582709884543670"
+        }
+      }
+    },
+    {
+      "name": "hidden-verification-independent-source-review-04.json",
+      "bytes": 9177,
+      "sha256": "5c14268a8f1e3a21464cf89ee4a14eae75bc42356bd97799948088891e584b92",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766321",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9177",
+        "mtimeNs": "1793582961509146248",
+        "ctimeNs": "1793582961509146248"
+      },
+      "original": {
+        "name": "hidden-verification-independent-source-review-04.json",
+        "bytes": 9177,
+        "sha256": "5c14268a8f1e3a21464cf89ee4a14eae75bc42356bd97799948088891e584b92",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766201",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9177",
+          "mtimeNs": "1793582848569192838",
+          "ctimeNs": "1793582848569192838"
+        }
+      }
+    },
+    {
+      "name": "publisher.mjs",
+      "bytes": 31152,
+      "sha256": "f670e1ebb1ea4b851073b2d761cdbcd2eb62e1f496814848d2e0269f82bfc86d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766322",
+        "uid": "501",
+        "mode": "33152",
+        "size": "31152",
+        "mtimeNs": "1793582961512129998",
+        "ctimeNs": "1793582961512129998"
+      },
+      "original": {
+        "name": "publish-hidden-verification-follow-up-01.mjs",
+        "bytes": 31152,
+        "sha256": "f670e1ebb1ea4b851073b2d761cdbcd2eb62e1f496814848d2e0269f82bfc86d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521766264",
+          "uid": "501",
+          "mode": "33152",
+          "size": "31152",
+          "mtimeNs": "1793582938814553805",
+          "ctimeNs": "1793582938814553805"
+        }
+      }
+    },
+    {
+      "name": "verification.json",
+      "bytes": 9318,
+      "sha256": "a530f73c08d100625cb1627cdd4ec9936d6580f2e5430b238967f985a789d2f3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766323",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9318",
+        "mtimeNs": "1793582961525847789",
+        "ctimeNs": "1793582961525847789"
+      }
+    },
+    {
+      "name": "report.md",
+      "bytes": 5573,
+      "sha256": "89427518cf4e7b9617bf0ede6469f7dc3400b64beca21dec30355441e2a362a2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766324",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5573",
+        "mtimeNs": "1793582961529216414",
+        "ctimeNs": "1793582961529216414"
+      }
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 27260,
+      "sha256": "b8291556d81f9ea3505defb53a81381b644a9803d440aaf84e5a5063becaabbb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766325",
+        "uid": "501",
+        "mode": "33152",
+        "size": "27260",
+        "mtimeNs": "1793582961532267372",
+        "ctimeNs": "1793582961532267372"
+      }
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 3459,
+      "sha256": "db236dfe4e8798b4a39f303e037c4fe8c7d98dea32e91067aa31fef10ded8263",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521766326",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3459",
+        "mtimeNs": "1793582961535247039",
+        "ctimeNs": "1793582961535247039"
+      }
+    }
+  ],
+  "sourceBlobsVerified": 14,
+  "initialHistoryBlobsVerified": 63,
+  "originalPinsUnchanged": true,
+  "allArchiveCopiesMatch": true,
+  "relativeReportLinksVerified": true,
+  "sourceOnly": true,
+  "requirementAuditComplete": false
+}
