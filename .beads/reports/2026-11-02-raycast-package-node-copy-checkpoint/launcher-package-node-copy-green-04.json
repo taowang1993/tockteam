@@ -1,0 +1,155 @@
+{
+  "schema": "launcher-package-node-copy-test-run/v1",
+  "phase": "corrected-boundary-protocol-green",
+  "head": "c4f7195923203d2669f7c521b9ac797b0a8aa8c1",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-boundaries-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-protocol-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-02T13:33:25.300Z",
+  "finished": "2026-11-02T13:33:25.468Z",
+  "pins": [
+    {
+      "name": "launcher-package-node-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+      "bytes": 12674,
+      "sha256": "21df930beb17a0b5a48a0782792921fefc1eba6fc967a36c435a9fef02674cd9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829992",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12674",
+        "mtimeNs": "1793626398895091347",
+        "ctimeNs": "1793626398895091347"
+      }
+    },
+    {
+      "name": "launcher-package-node-copy-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs",
+      "bytes": 4207,
+      "sha256": "9ef8305ef57e4d1c08e230d19aac2899458f07ffdc836f87f631d9eaf65fcd7a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829993",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4207",
+        "mtimeNs": "1793626024583976544",
+        "ctimeNs": "1793626024583976544"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-fixture-01.mjs",
+      "name": "launcher-package-node-copy-fixture-01.mjs",
+      "bytes": 9427,
+      "sha256": "e599b7621c470db1763a46d0eeacff44cc0eea7234f45f3ed3056c22dcef2f5b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829920",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9427",
+        "mtimeNs": "1793625613361122344",
+        "ctimeNs": "1793625613361122344"
+      }
+    },
+    {
+      "name": "launcher-package-file-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+      "bytes": 9360,
+      "sha256": "86c7e83f1bc51bec0385a9bc2e0a51c45d0d3dfedd736ac76ab20902c192d74a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9360",
+        "mtimeNs": "1793617478953391683",
+        "ctimeNs": "1793617478953391683"
+      }
+    },
+    {
+      "name": "launcher-package-link-resolver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.mjs",
+      "bytes": 3759,
+      "sha256": "cf5372a035066c5ac641ac9692c4734ba088ae5f14d7dc6a1218f120afbc64eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3759",
+        "mtimeNs": "1793620127337359225",
+        "ctimeNs": "1793620127337359225"
+      }
+    },
+    {
+      "name": "launcher-package-node-copy-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-boundaries-01.test.mjs",
+      "bytes": 14458,
+      "sha256": "8ba39cfeef1ef56c66e196923227636404696b44054dee2b62a07b0d5e728c4c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521830260",
+        "uid": "501",
+        "mode": "33188",
+        "size": "14458",
+        "mtimeNs": "1793626342704729904",
+        "ctimeNs": "1793626342704729904"
+      }
+    },
+    {
+      "name": "launcher-package-node-copy-protocol-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-protocol-01.test.mjs",
+      "bytes": 2959,
+      "sha256": "107689dcc8a780cf48cde64ffbf07278dee9b3e88802d5ffb64f43551323571f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521830457",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2959",
+        "mtimeNs": "1793626300660825086",
+        "ctimeNs": "1793626300660825086"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: creates private working directories and restores read-only source modes after finishing\nok 1 - creates private working directories and restores read-only source modes after finishing\n  ---\n  duration_ms: 2.067042\n  type: 'test'\n  ...\n# Subtest: copies pinned file bytes and finalizes a read-only sibling before continuing\nok 2 - copies pinned file bytes and finalizes a read-only sibling before continuing\n  ---\n  duration_ms: 1.717958\n  type: 'test'\n  ...\n# Subtest: copies a contained literal symlink with the authenticated mode without following its target\nok 3 - copies a contained literal symlink with the authenticated mode without following its target\n  ---\n  duration_ms: 0.849417\n  type: 'test'\n  ...\n# Subtest: copies and finalizes the fixed root with frozen provisional counts\nok 4 - copies and finalizes the fixed root with frozen provisional counts\n  ---\n  duration_ms: 1.546292\n  type: 'test'\n  ...\n# Subtest: rejects destination base drift before creating the root\nok 5 - rejects destination base drift before creating the root\n  ---\n  duration_ms: 0.732625\n  type: 'test'\n  ...\n# Subtest: wraps a false outer guard and keeps the same sticky failure\nok 6 - wraps a false outer guard and keeps the same sticky failure\n  ---\n  duration_ms: 0.173084\n  type: 'test'\n  ...\n# Subtest: rejects asynchronous guards at construction\nok 7 - rejects asynchronous guards at construction\n  ---\n  duration_ms: 0.143875\n  type: 'test'\n  ...\n# Subtest: preserves a pre-existing destination root\nok 8 - preserves a pre-existing destination root\n  ---\n  duration_ms: 0.14775\n  type: 'test'\n  ...\n# Subtest: rejects unsafe and non-normalized root paths before filesystem changes\nok 9 - rejects unsafe and non-normalized root paths before filesystem changes\n  ---\n  duration_ms: 2.193458\n  type: 'test'\n  ...\n# Subtest: rejects paths outside the root and traversal components\nok 10 - rejects paths outside the root and traversal components\n  ---\n  duration_ms: 0.321917\n  type: 'test'\n  ...\n# Subtest: rejects a destination parent replaced before a child entry\nok 11 - rejects a destination parent replaced before a child entry\n  ---\n  duration_ms: 0.360666\n  type: 'test'\n  ...\n# Subtest: rejects special permission bits on directories before creating them\nok 12 - rejects special permission bits on directories before creating them\n  ---\n  duration_ms: 0.203084\n  type: 'test'\n  ...\n# Subtest: rejects special permission bits on files before opening a destination file\nok 13 - rejects special permission bits on files before opening a destination file\n  ---\n  duration_ms: 0.549209\n  type: 'test'\n  ...\n# Subtest: closes file descriptors and preserves partial output after source ancestor drift during reads\nok 14 - closes file descriptors and preserves partial output after source ancestor drift during reads\n  ---\n  duration_ms: 0.8315\n  type: 'test'\n  ...\n# Subtest: closes file descriptors and preserves partial output after destination ancestor drift during reads\nok 15 - closes file descriptors and preserves partial output after destination ancestor drift during reads\n  ---\n  duration_ms: 0.994125\n  type: 'test'\n  ...\n# Subtest: keeps a successful file result provisional without claiming a destination hash\nok 16 - keeps a successful file result provisional without claiming a destination hash\n  ---\n  duration_ms: 0.533333\n  type: 'test'\n  ...\n# Subtest: rejects file content hash mismatch and closes descriptors\nok 17 - rejects file content hash mismatch and closes descriptors\n  ---\n  duration_ms: 0.424\n  type: 'test'\n  ...\n# Subtest: wraps source read failures, closes descriptors, and preserves output\nok 18 - wraps source read failures, closes descriptors, and preserves output\n  ---\n  duration_ms: 0.279083\n  type: 'test'\n  ...\n# Subtest: preserves a valid relative link literal and final link mode\nok 19 - preserves a valid relative link literal and final link mode\n  ---\n  duration_ms: 0.635084\n  type: 'test'\n  ...\n# Subtest: rejects link mode drift against the authenticated full link mode\nok 20 - rejects link mode drift against the authenticated full link mode\n  ---\n  duration_ms: 0.143042\n  type: 'test'\n  ...\n# Subtest: rejects source link mode drift independently of its literal\nok 21 - rejects source link mode drift independently of its literal\n  ---\n  duration_ms: 0.147667\n  type: 'test'\n  ...\n# Subtest: rejects source link literal drift independently of its mode\nok 22 - rejects source link literal drift independently of its mode\n  ---\n  duration_ms: 0.126375\n  type: 'test'\n  ...\n# Subtest: wraps close failures after closing descriptors and preserves provisional output\nok 23 - wraps close failures after closing descriptors and preserves provisional output\n  ---\n  duration_ms: 0.321208\n  type: 'test'\n  ...\n# Subtest: rejects link cycles, escapes, internal parent traversal, and unresolved targets before creation\nok 24 - rejects link cycles, escapes, internal parent traversal, and unresolved targets before creation\n  ---\n  duration_ms: 0.850291\n  type: 'test'\n  ...\n# Subtest: rejects use after finish with a sticky provisional failure\nok 25 - rejects use after finish with a sticky provisional failure\n  ---\n  duration_ms: 0.189292\n  type: 'test'\n  ...\n# Subtest: a root creation followed by close failure reports the created root truthfully\nok 26 - a root creation followed by close failure reports the created root truthfully\n  ---\n  duration_ms: 1.420542\n  type: 'test'\n  ...\n# Subtest: an unknown parent is rejected before finalizing any active destination directory\nok 27 - an unknown parent is rejected before finalizing any active destination directory\n  ---\n  duration_ms: 0.416375\n  type: 'test'\n  ...\n# Subtest: finishing syncs the destination base that contains the new root entry\nok 28 - finishing syncs the destination base that contains the new root entry\n  ---\n  duration_ms: 0.331458\n  type: 'test'\n  ...\n# Subtest: source root identity drift is rejected before any destination creation\nok 29 - source root identity drift is rejected before any destination creation\n  ---\n  duration_ms: 0.520041\n  type: 'test'\n  ...\n# Subtest: a contained unresolved filesystem target remains a provisional literal copy\nok 30 - a contained unresolved filesystem target remains a provisional literal copy\n  ---\n  duration_ms: 0.658708\n  type: 'test'\n  ...\n1..30\n# tests 30\n# suites 0\n# pass 30\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 51.846583\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

@@ -1,0 +1,56 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createNodeTreeCopyPorts } from './launcher-package-node-copy-01.mjs'
+import { nodeCopyFixture,identity } from './launcher-package-node-copy-fixture-01.mjs'
+
+test('a root creation followed by close failure reports the created root truthfully',()=>{
+ const f=nodeCopyFixture();let injected=false
+ const io={...f.io,closeSync(fd){
+  const path=f.fds.get(fd).path;f.io.closeSync(fd)
+  if(!injected&&path==='/fixture/destination/tree'){injected=true;throw new Error('closed root descriptor failure')}
+ }}
+ const copy=createNodeTreeCopyPorts(f.options,io);let error
+ try{copy.directory({path:'tree',directory:true,mode:0o40555})}catch(e){error=e}
+ assert.ok(error);assert.equal(f.fds.size,0);assert.ok(f.nodes.has('/fixture/destination/tree'))
+ assert.equal(error.receipt.rootCreated,true)
+ assert.equal(error.receipt.preserved,true);assert.throws(()=>copy.finish(),e=>e===error)
+})
+
+test('an unknown parent is rejected before finalizing any active destination directory',()=>{
+ const f=nodeCopyFixture(),copy=createNodeTreeCopyPorts(f.options,f.io)
+ copy.directory({path:'tree',directory:true,mode:0o40555})
+ assert.throws(()=>copy.directory({path:'tree/missing/child',directory:true,mode:0o40755}))
+ assert.equal(Number(f.nodes.get('/fixture/destination/tree').stat.mode),0o40700)
+ assert.equal(f.nodes.has('/fixture/destination/tree/missing'),false)
+ assert.equal(f.fds.size,0)
+})
+
+test('finishing syncs the destination base that contains the new root entry',()=>{
+ const f=nodeCopyFixture(),synced=[]
+ const io={...f.io,fsyncSync(fd){synced.push(f.fds.get(fd).path);f.io.fsyncSync(fd)}}
+ const copy=createNodeTreeCopyPorts(f.options,io)
+ copy.directory({path:'tree',directory:true,mode:0o40555})
+ assert.equal(copy.finish().provisional,true)
+ assert.ok(synced.includes('/fixture/destination'))
+ assert.equal(f.fds.size,0)
+})
+
+test('source root identity drift is rejected before any destination creation',()=>{
+ const f=nodeCopyFixture(),copy=createNodeTreeCopyPorts(f.options,f.io)
+ f.nodes.get('/fixture/source/tree').stat.ctimeNs++
+ assert.throws(()=>copy.directory({path:'tree',directory:true,mode:0o40555}))
+ assert.equal(f.nodes.has('/fixture/destination/tree'),false)
+ assert.equal(f.fds.size,0)
+})
+
+test('a contained unresolved filesystem target remains a provisional literal copy',()=>{
+ const f=nodeCopyFixture()
+ f.addLink('/fixture/source/tree/link','absent',0o120755)
+ f.options.sourceRootIdentity=identity(f.nodes.get('/fixture/source/tree').stat)
+ const copy=createNodeTreeCopyPorts(f.options,f.io)
+ copy.directory({path:'tree',directory:true,mode:0o40555})
+ const result=copy.symlink({path:'tree/link',symlink:'absent',mode:0o120755})
+ assert.equal(result.provisional,true);assert.equal(f.nodes.get('/fixture/destination/tree/link').target,'absent')
+ assert.equal(f.nodes.has('/fixture/destination/tree/absent'),false)
+ assert.equal(copy.finish().provisional,true)
+})

@@ -1,0 +1,95 @@
+{
+  "schema": "launcher-package-node-copy-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "confirmedCurrentFindings": 0,
+  "remainingFindings": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code-simplification.md",
+    "security-and-hardening.md",
+    "performance-optimization.md"
+  ],
+  "implementation": {
+    "name": "launcher-package-node-copy-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+    "bytes": 13853,
+    "sha256": "d82c4a267eb151d853feaa0a48b17feb4e0b2440b96fb58cd0696857ce41c77c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521829992",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13853",
+      "mtimeNs": "1793626666342593784",
+      "ctimeNs": "1793626666342593784"
+    }
+  },
+  "realFixtureTest": {
+    "name": "launcher-package-node-copy-real-io-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-real-io-01.test.mjs",
+    "bytes": 10846,
+    "sha256": "294d5496647780ae006dea1003a4887b09d82583d886604e92c635cb7c99567b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521831159",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10846",
+      "mtimeNs": "1793627115631132281",
+      "ctimeNs": "1793627115631132281"
+    }
+  },
+  "actualAggregate": {
+    "name": "launcher-package-node-copy-aggregate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-aggregate-01.json",
+    "bytes": 15353,
+    "sha256": "4718217a7ef86b1bab14f3a470b389d59b535b3455392a1e9afd32c784671c62",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521831261",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15353",
+      "mtimeNs": "1793627127173880594",
+      "ctimeNs": "1793627127173880594"
+    }
+  },
+  "scope": [
+    "Actual adapter and accepted file-copy/resolver/verifier dependencies, fake filesystem, all tests, real-I/O source and run record read as data; supplied hashes matched.",
+    "Creation directory summaries match the independent verifier's postorder fields and child metadata digest. Results remain provisional until complete destination hashing and post-read checks.",
+    "Real source/destination names, bytes, modes, literal links, identities and both post-read checks passed. lchmod preserved link modes and target-file modes.",
+    "The unique private fixture checked known entries and identities before cleanup, removed only them, and recorded zero open file/directory handles."
+  ],
+  "historicalCorrections": [
+    {
+      "severity": "P2",
+      "path": "launcher-package-node-copy-01.mjs",
+      "issue": "Special directory permission bits could reach private output creation before rejection.",
+      "fixed": "Explicit full mode policy rejects special bits before creation; red-05 to green-04."
+    },
+    {
+      "severity": "P2",
+      "path": "launcher-package-node-copy-01.mjs",
+      "issue": "A root created before a close error was reported as not created.",
+      "fixed": "Record root creation immediately after successful mkdir; red-05 to green-04."
+    },
+    {
+      "severity": "P2",
+      "path": "launcher-package-node-copy-01.mjs",
+      "issue": "An unknown parent could finalize an active private directory before rejection.",
+      "fixed": "Require an existing active true-directory parent before popping; red-05 to green-04."
+    },
+    {
+      "severity": "P2",
+      "path": "launcher-package-node-copy-01.mjs",
+      "issue": "Completion did not sync the base containing the new root entry.",
+      "fixed": "Open, verify, sync and close the pinned destination base before completion; red-05 to green-04."
+    }
+  ],
+  "limitations": [
+    "Review did not run tests, touch the retired fixture, query PIDs or replay any producer.",
+    "Actual recorded run 9bfbf6 reports 32/32 across four exact files, no skips/cancellations; the tiny copy took 35.43 ms for eight entries only.",
+    "Full-stage copy cost, offline dependency/toolchain integrity, phased packaging protocol and actual packaging remain unverified.",
+    "This trusted tooling is not an atomic filesystem or same-user sandbox."
+  ]
+}

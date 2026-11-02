@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict'
+import nodeFs from 'node:fs'
+import { dirname, isAbsolute, resolve, posix } from 'node:path'
+import { types } from 'node:util'
+
+const FIELDS=['dev','ino','uid','mode','size','mtimeNs','ctimeNs']
+const full=stat=>Object.fromEntries(FIELDS.map(key=>[key,String(stat[key])]))
+const fixed=id=>Object.fromEntries(['dev','ino','uid','mode'].map(key=>[key,id[key]]))
+function captured(value){
+ assert.ok(value&&typeof value==='object'&&!Array.isArray(value),'Missing captured identity')
+ return Object.freeze(Object.fromEntries(FIELDS.map(key=>{
+  const text=value[key];assert.ok(typeof text==='string'&&text.length<=64&&(key.endsWith('Ns')?/^-?(?:0|[1-9][0-9]*)$/:/^(?:0|[1-9][0-9]*)$/).test(text),'Invalid identity field')
+  return[key,text]
+ })))
+}
+function text(value,max,label){
+ assert.ok(typeof value==='string'&&value.length>0&&Buffer.byteLength(value)<=max&&!value.includes('\0')&&Buffer.from(value).toString()===value,'Invalid '+label)
+ return value
+}
+function absolute(value){text(value,4096,'base path');assert.ok(isAbsolute(value)&&resolve(value)===value);return value}
+function sync(value){
+ if(value&&typeof value.then==='function'){Promise.resolve(value).catch(()=>{});throw new Error('Copy guards must be synchronous')}
+ return value
+}
+function guardPort(value){assert.equal(typeof value,'function','Missing outer guard');assert.ok(!types.isAsyncFunction(value),'Copy guards must be synchronous');return()=>sync(value())}
+function mode(value,type){assert.ok(Number.isSafeInteger(value)&&value>=0&&value<=0o170777&&(value&0o170000)===type,'Unsupported authenticated mode')}
+
+// Trusted copy ports for createCopyingTreeVerifier. Call only after each source
+// row is authenticated. The outer guards own source-base and destination owner/
+// immutable marker/higher ancestors; this adapter owns its mutable destination
+// base and active directory pins. No discovery, retries, removal or publication.
+// Every result remains provisional until source seals and a separate COMPLETE
+// destination hash/name/mode/literal-link inventory have passed.
+export function createNodeTreeCopyPorts(options,io=nodeFs){
+ assert.ok(options&&typeof options==='object')
+ const root=text(options.root,1024,'inventory root');assert.ok(!root.includes('/')&&root!=='.'&&root!=='..')
+ const sourceBase=absolute(options.sourceBase),destinationBase=absolute(options.destinationBase)
+ const sourceRootIdentity=captured(options.sourceRootIdentity)
+ let baseIdentity=captured(options.destinationBaseIdentity)
+ const uid=BigInt(process.getuid()),guardSource=guardPort(options.guardSource),guardDestination=guardPort(options.guardDestination)
+ assert.equal(sourceRootIdentity.uid,String(uid));mode(Number(sourceRootIdentity.mode),0o040000)
+ assert.equal(baseIdentity.uid,String(uid));assert.equal(Number(baseIdentity.mode),0o40700)
+ const sourceRoot=sourceBase+'/'+root,destinationRoot=destinationBase+'/'+root
+ assert.ok(sourceRoot!==destinationRoot&&!sourceRoot.startsWith(destinationRoot+'/')&&!destinationRoot.startsWith(sourceRoot+'/'),'Copy roots overlap')
+ const stack=[],counts={entries:0,directories:0,files:0,symlinks:0,fileBytes:0}
+ let failed=false,failure,finished,rootCreated=false
+ function location(relative){
+  text(relative,4096,'inventory path');const parts=relative.split('/')
+  assert.ok(parts.every(p=>p&&p!=='.'&&p!=='..')&&parts.length<=64,'Inventory path is not normalized or is too deep')
+  assert.ok(relative===root||relative.startsWith(root+'/'),'Inventory path escapes the fixed root')
+  const source=sourceBase+'/'+relative,destination=destinationBase+'/'+relative
+  assert.ok(Buffer.byteLength(source)<=4096&&Buffer.byteLength(destination)<=4096,'Absolute copy path is too long')
+  return{relative,source,destination}
+ }
+ function directoryIdentity(path){
+  assert.equal(io.realpathSync(path),path,'Directory is not canonical')
+  const stat=io.lstatSync(path,{bigint:true});assert.ok(stat.isDirectory()&&!stat.isSymbolicLink()&&stat.uid===uid,'Expected an owned true directory')
+  return full(stat)
+ }
+ function base(){assert.deepEqual(directoryIdentity(destinationBase),baseIdentity,'Destination base changed')}
+ function sourceAncestors(){guardSource();for(const c of stack)assert.deepEqual(directoryIdentity(c.source),c.sourceIdentity,'Source ancestor changed')}
+ function destinationAncestors(skipImmediate=false){
+  guardDestination();base()
+  for(const c of skipImmediate?stack.slice(0,-1):stack)assert.deepEqual(directoryIdentity(c.destination),c.destinationIdentity,'Destination ancestor changed')
+ }
+ function guards(){sourceAncestors();destinationAncestors()}
+ function parent(){
+  const cursor=stack.at(-1)
+  return cursor?{path:cursor.destination,get id(){return cursor.destinationIdentity},set id(value){cursor.destinationIdentity=captured(value)}}:
+   {path:destinationBase,get id(){return baseIdentity},set id(value){baseIdentity=captured(value)}}
+ }
+ function advanceParent(p){
+  const current=directoryIdentity(p.path);assert.deepEqual(fixed(current),fixed(p.id),'Destination parent identity changed')
+  p.id=current
+ }
+ function withDirectory(path,expected,operation){
+  const fd=io.openSync(path,nodeFs.constants.O_RDONLY|nodeFs.constants.O_DIRECTORY|nodeFs.constants.O_NOFOLLOW|nodeFs.constants.O_NONBLOCK),errors=[]
+  let result
+  try{
+   const stat=io.fstatSync(fd,{bigint:true});assert.ok(stat.isDirectory()&&stat.uid===uid);assert.deepEqual(full(stat),expected,'Directory descriptor changed')
+   assert.deepEqual(directoryIdentity(path),expected)
+   result=operation(fd)
+  }catch(error){errors.push(error)}
+  try{io.closeSync(fd)}catch(error){errors.push(error)}
+  if(errors.length===1)throw errors[0]
+  if(errors.length>1)throw new AggregateError(errors,'Directory operation and close failed')
+  return result
+ }
+ function finishDirectory(){
+  const cursor=stack.at(-1);assert.ok(cursor);guards()
+  const before=cursor.destinationIdentity
+  const final=withDirectory(cursor.destination,before,fd=>{
+   io.fchmodSync(fd,cursor.mode&0o777);io.fsyncSync(fd)
+   const stat=io.fstatSync(fd,{bigint:true}),id=full(stat)
+   assert.ok(stat.isDirectory()&&stat.uid===uid)
+   assert.deepEqual({...fixed(id),mode:before.mode},fixed(before),'Final directory identity changed')
+   assert.equal(Number(stat.mode),cursor.mode);assert.equal(id.size,before.size)
+   assert.deepEqual(directoryIdentity(cursor.destination),id)
+   return id
+  })
+  cursor.destinationIdentity=captured(final);guards();stack.pop()
+ }
+ function prepare(relative,kind){
+  assert.equal(finished,undefined,'Cannot copy after finishing')
+  assert.ok(counts.entries<300000,'Copy entry bound exceeded')
+  const paths=location(relative)
+  if(!rootCreated){assert.equal(relative,root);assert.equal(kind,'directory')}
+  else{
+   assert.notEqual(relative,root,'Cannot recreate the root')
+   const expectedParent=posix.dirname(relative)
+   while(stack.length&&stack.at(-1).relative!==expectedParent)finishDirectory()
+   assert.equal(stack.at(-1)?.relative,expectedParent,'Leaf has no active true-directory parent')
+  }
+  guards();return paths
+ }
+ function directory(row){
+  const paths=prepare(row.path,'directory');assert.equal(row.directory,true);mode(row.mode,0o040000)
+  const sourceIdentity=directoryIdentity(paths.source);assert.equal(Number(sourceIdentity.mode),row.mode)
+  if(!rootCreated)assert.deepEqual(sourceIdentity,sourceRootIdentity,'Source root changed')
+  const p=parent();assert.equal(dirname(paths.destination),p.path)
+  io.mkdirSync(paths.destination,{mode:0o700});advanceParent(p)
+  const initial=directoryIdentity(paths.destination);assert.equal(initial.dev,p.id.dev)
+  assert.equal(Number(initial.mode)&~0o700,0o040000,'New directory has unexpected permissions')
+  const ready=withDirectory(paths.destination,initial,fd=>{
+   io.fchmodSync(fd,0o700)
+   const stat=io.fstatSync(fd,{bigint:true}),id=full(stat)
+   assert.deepEqual({...fixed(id),mode:initial.mode},fixed(initial));assert.equal(Number(stat.mode),0o40700);assert.equal(id.size,initial.size)
+   assert.deepEqual(directoryIdentity(paths.destination),id);return id
+  })
+  stack.push({...paths,sourceIdentity:captured(sourceIdentity),destinationIdentity:captured(ready),mode:row.mode})
+  rootCreated=true;counts.entries++;counts.directories++;guards()
+ }
+ function file(){throw new Error('File copying is not implemented')}
+ function symlink(){throw new Error('Link copying is not implemented')}
+ function finish(){
+  if(finished)return finished
+  assert.ok(rootCreated,'No source root was copied')
+  while(stack.length)finishDirectory()
+  guardSource();guardDestination();base()
+  finished=Object.freeze({...counts,provisional:true})
+  return finished
+ }
+ function guarded(operation){
+  return(...args)=>{
+   if(failed)throw failure
+   try{return operation(...args)}
+   catch(cause){
+    failed=true;failure=new Error('Private tree copy stopped; preserve provisional output',{cause})
+    failure.receipt=Object.freeze({...counts,provisional:true,rootCreated,activeDirectories:stack.length,preserved:true})
+    throw failure
+   }
+  }
+ }
+ return Object.freeze({directory:guarded(directory),file:guarded(file),symlink:guarded(symlink),finish:guarded(finish)})
+}

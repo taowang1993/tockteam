@@ -1,0 +1,26 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { constants } from 'node:fs'
+import { createNodeTreeCopyPorts } from './launcher-package-node-copy-01.mjs'
+import { nodeCopyFixture, identity } from './launcher-package-node-copy-fixture-01.mjs'
+
+test('creates private working directories and restores read-only source modes after finishing', () => {
+ const f=nodeCopyFixture(),sourceBefore=identity(f.nodes.get('/fixture/source/tree').stat)
+ const copy=createNodeTreeCopyPorts(f.options,f.io)
+ copy.directory({path:'tree',directory:true,mode:0o40555})
+ assert.ok(f.nodes.has('/fixture/destination/tree'),'The destination root must be created')
+ assert.equal(Number(f.nodes.get('/fixture/destination/tree').stat.mode),0o40700)
+ copy.directory({path:'tree/empty',directory:true,mode:0o40500})
+ assert.equal(Number(f.nodes.get('/fixture/destination/tree/empty').stat.mode),0o40700)
+ const result=copy.finish()
+ assert.equal(result.provisional,true)
+ assert.equal(Number(f.nodes.get('/fixture/destination/tree').stat.mode),0o40555)
+ assert.equal(Number(f.nodes.get('/fixture/destination/tree/empty').stat.mode),0o40500)
+ assert.deepEqual(identity(f.nodes.get('/fixture/source/tree').stat),sourceBefore)
+ assert.equal(f.fds.size,0)
+ for(const row of f.events.filter(row=>row[0]==='open')){
+  assert.ok(row[2]&constants.O_NOFOLLOW)
+  assert.ok(row[2]&constants.O_DIRECTORY)
+ }
+ assert.deepEqual(copy.finish(),result)
+})

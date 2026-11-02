@@ -1,0 +1,108 @@
+{
+  "schema": "launcher-package-node-copy-test-run/v1",
+  "phase": "link-red",
+  "head": "c4f7195923203d2669f7c521b9ac797b0a8aa8c1",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-02T13:27:10.798Z",
+  "finished": "2026-11-02T13:27:10.955Z",
+  "pins": [
+    {
+      "name": "launcher-package-node-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+      "bytes": 9962,
+      "sha256": "33ecb3ea2df84c8acfca4dd2050d34fbb2f096d7c5e9b9a60287c9d839ad0c82",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829992",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9962",
+        "mtimeNs": "1793625929796441503",
+        "ctimeNs": "1793625929796441503"
+      }
+    },
+    {
+      "name": "launcher-package-node-copy-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs",
+      "bytes": 4207,
+      "sha256": "9ef8305ef57e4d1c08e230d19aac2899458f07ffdc836f87f631d9eaf65fcd7a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829993",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4207",
+        "mtimeNs": "1793626024583976544",
+        "ctimeNs": "1793626024583976544"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-fixture-01.mjs",
+      "name": "launcher-package-node-copy-fixture-01.mjs",
+      "bytes": 9427,
+      "sha256": "e599b7621c470db1763a46d0eeacff44cc0eea7234f45f3ed3056c22dcef2f5b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829920",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9427",
+        "mtimeNs": "1793625613361122344",
+        "ctimeNs": "1793625613361122344"
+      }
+    },
+    {
+      "name": "launcher-package-file-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+      "bytes": 9360,
+      "sha256": "86c7e83f1bc51bec0385a9bc2e0a51c45d0d3dfedd736ac76ab20902c192d74a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9360",
+        "mtimeNs": "1793617478953391683",
+        "ctimeNs": "1793617478953391683"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: creates private working directories and restores read-only source modes after finishing\nok 1 - creates private working directories and restores read-only source modes after finishing\n  ---\n  duration_ms: 2.170334\n  type: 'test'\n  ...\n# Subtest: copies pinned file bytes and finalizes a read-only sibling before continuing\nok 2 - copies pinned file bytes and finalizes a read-only sibling before continuing\n  ---\n  duration_ms: 1.700667\n  type: 'test'\n  ...\n# Subtest: copies a contained literal symlink with the authenticated mode without following its target\nnot ok 3 - copies a contained literal symlink with the authenticated mode without following its target\n  ---\n  duration_ms: 0.284958\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs:55:1'\n  failureType: 'testCodeFailure'\n  error: 'Private tree copy stopped; preserve provisional output'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    Object.symlink (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs:161:25)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs:62:20)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 41.959625\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

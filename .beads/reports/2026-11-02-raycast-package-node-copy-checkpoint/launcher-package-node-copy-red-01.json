@@ -1,0 +1,93 @@
+{
+  "schema": "launcher-package-node-copy-test-run/v1",
+  "phase": "directory-red",
+  "head": "c4f7195923203d2669f7c521b9ac797b0a8aa8c1",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-02T13:21:13.104Z",
+  "finished": "2026-11-02T13:21:13.255Z",
+  "pins": [
+    {
+      "name": "launcher-package-node-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+      "bytes": 257,
+      "sha256": "aa108765f43c53620f61007cafa6dd9f320d2ed9140c30303d3cc65b788392d9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829992",
+        "uid": "501",
+        "mode": "33152",
+        "size": "257",
+        "mtimeNs": "1793625624780495150",
+        "ctimeNs": "1793625624780495150"
+      }
+    },
+    {
+      "name": "launcher-package-node-copy-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs",
+      "bytes": 1440,
+      "sha256": "e71ddf0a2ab48946af50e0e6805b23b2f3d833eebb9e97605b04d9c24fb49685",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829993",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1440",
+        "mtimeNs": "1793625624784752863",
+        "ctimeNs": "1793625624784752863"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-fixture-01.mjs",
+      "name": "launcher-package-node-copy-fixture-01.mjs",
+      "bytes": 9427,
+      "sha256": "e599b7621c470db1763a46d0eeacff44cc0eea7234f45f3ed3056c22dcef2f5b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829920",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9427",
+        "mtimeNs": "1793625613361122344",
+        "ctimeNs": "1793625613361122344"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: creates private working directories and restores read-only source modes after finishing\nnot ok 1 - creates private working directories and restores read-only source modes after finishing\n  ---\n  duration_ms: 0.638042\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: 'The destination root must be created'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs:11:9)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.283375\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

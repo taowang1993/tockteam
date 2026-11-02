@@ -1,0 +1,93 @@
+{
+  "schema": "launcher-package-node-copy-test-run/v1",
+  "phase": "directory-green",
+  "head": "c4f7195923203d2669f7c521b9ac797b0a8aa8c1",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-02T13:22:55.741Z",
+  "finished": "2026-11-02T13:22:55.894Z",
+  "pins": [
+    {
+      "name": "launcher-package-node-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+      "bytes": 9164,
+      "sha256": "7599d7d8b0e016c0bb2280db5963bb5817de8e1b1f765636a0d1f5374c9fe0c5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829992",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9164",
+        "mtimeNs": "1793625767882905480",
+        "ctimeNs": "1793625767882905480"
+      }
+    },
+    {
+      "name": "launcher-package-node-copy-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.test.mjs",
+      "bytes": 1440,
+      "sha256": "e71ddf0a2ab48946af50e0e6805b23b2f3d833eebb9e97605b04d9c24fb49685",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829993",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1440",
+        "mtimeNs": "1793625624784752863",
+        "ctimeNs": "1793625624784752863"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-fixture-01.mjs",
+      "name": "launcher-package-node-copy-fixture-01.mjs",
+      "bytes": 9427,
+      "sha256": "e599b7621c470db1763a46d0eeacff44cc0eea7234f45f3ed3056c22dcef2f5b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829920",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9427",
+        "mtimeNs": "1793625613361122344",
+        "ctimeNs": "1793625613361122344"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: creates private working directories and restores read-only source modes after finishing\nok 1 - creates private working directories and restores read-only source modes after finishing\n  ---\n  duration_ms: 1.913083\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.606125\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}
