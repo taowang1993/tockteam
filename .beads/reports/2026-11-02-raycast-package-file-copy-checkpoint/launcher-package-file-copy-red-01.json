@@ -1,0 +1,95 @@
+{
+  "schema": "launcher-package-file-copy-test-run/v1",
+  "phase": "RED ONE PINNED FILE",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "pins": {
+    "module": {
+      "name": "launcher-package-file-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+      "bytes": 92,
+      "sha256": "9bda59871b14e50d5d4d1d86a7f6a25e6046027cbcf58b0c11adc0c022e2f8c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "92",
+        "mtimeNs": "1793617357947307941",
+        "ctimeNs": "1793617357947307941"
+      }
+    },
+    "fixture": {
+      "name": "launcher-package-file-copy-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-fixture-01.mjs",
+      "bytes": 3336,
+      "sha256": "5c511de90043a48c8c55a35b37d5343841a9382274bcb21d80b8682bd48106bf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813882",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3336",
+        "mtimeNs": "1793617357951427872",
+        "ctimeNs": "1793617357951427872"
+      }
+    },
+    "test": {
+      "name": "launcher-package-file-copy-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.test.mjs",
+      "bytes": 1790,
+      "sha256": "a1fab1517975c672e9a54e9c65626e2abfb04f664e50d30545f900a4e907fcbf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813883",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1790",
+        "mtimeNs": "1793617357955356719",
+        "ctimeNs": "1793617357955356719"
+      }
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: copies an exact pinned file with bounded reads, short writes and preserved mode\nnot ok 1 - copies an exact pinned file with bounded reads, short writes and preserved mode\n  ---\n  duration_ms: 0.679667\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: 'Pinned file copy is not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    copyPinnedFile (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs:1:42)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.test.mjs:9:15)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 40.338208\n",
+  "stderr": "",
+  "tests": 1,
+  "passed": 0,
+  "failed": 1,
+  "cancelled": 0,
+  "skipped": 0,
+  "pureInjectedFixture": true,
+  "sourceAndTestPinsUnchanged": true,
+  "noPackageOrCurrentStageEffects": true
+}

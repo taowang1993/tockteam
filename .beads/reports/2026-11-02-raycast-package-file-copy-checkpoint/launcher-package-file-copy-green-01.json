@@ -1,0 +1,95 @@
+{
+  "schema": "launcher-package-file-copy-test-run/v1",
+  "phase": "GREEN ONE PINNED FILE",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "pins": {
+    "module": {
+      "name": "launcher-package-file-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+      "bytes": 9360,
+      "sha256": "86c7e83f1bc51bec0385a9bc2e0a51c45d0d3dfedd736ac76ab20902c192d74a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9360",
+        "mtimeNs": "1793617478953391683",
+        "ctimeNs": "1793617478953391683"
+      }
+    },
+    "fixture": {
+      "name": "launcher-package-file-copy-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-fixture-01.mjs",
+      "bytes": 3336,
+      "sha256": "5c511de90043a48c8c55a35b37d5343841a9382274bcb21d80b8682bd48106bf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813882",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3336",
+        "mtimeNs": "1793617357951427872",
+        "ctimeNs": "1793617357951427872"
+      }
+    },
+    "test": {
+      "name": "launcher-package-file-copy-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.test.mjs",
+      "bytes": 1790,
+      "sha256": "a1fab1517975c672e9a54e9c65626e2abfb04f664e50d30545f900a4e907fcbf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813883",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1790",
+        "mtimeNs": "1793617357955356719",
+        "ctimeNs": "1793617357955356719"
+      }
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: copies an exact pinned file with bounded reads, short writes and preserved mode\nok 1 - copies an exact pinned file with bounded reads, short writes and preserved mode\n  ---\n  duration_ms: 2.346125\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.612084\n",
+  "stderr": "",
+  "tests": 1,
+  "passed": 1,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "pureInjectedFixture": true,
+  "sourceAndTestPinsUnchanged": true,
+  "noPackageOrCurrentStageEffects": true
+}

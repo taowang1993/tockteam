@@ -1,0 +1,115 @@
+{
+  "schema": "launcher-package-file-copy-review/v1",
+  "confirmedFindingCount": 0,
+  "verdict": "No confirmed material findings in the one-file copy primitive.",
+  "reviewApplied": [
+    {
+      "reference": "code-simplification.md",
+      "application": "Kept review scoped to the small copy primitive and its direct acceptance boundary."
+    },
+    {
+      "reference": "security-and-hardening.md",
+      "application": "Checked path and descriptor identity, no-follow exclusive creation, link counts, mode, exact byte/hash checks, close handling, and preservation of uncertain output."
+    },
+    {
+      "reference": "performance-optimization.md",
+      "application": "Confirmed bounded 64 KiB streaming without a duplicate destination payload pass; the separate complete destination-tree hash remains required."
+    }
+  ],
+  "pins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+      "bytes": 9360,
+      "sha256": "86c7e83f1bc51bec0385a9bc2e0a51c45d0d3dfedd736ac76ab20902c192d74a",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521813881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9360",
+        "mtimeNs": "1793617478953391683",
+        "ctimeNs": "1793617478953391683"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-fixture-01.mjs",
+      "bytes": 3336,
+      "sha256": "5c511de90043a48c8c55a35b37d5343841a9382274bcb21d80b8682bd48106bf",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521813882",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3336",
+        "mtimeNs": "1793617357951427872",
+        "ctimeNs": "1793617357951427872"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.test.mjs",
+      "bytes": 1790,
+      "sha256": "a1fab1517975c672e9a54e9c65626e2abfb04f664e50d30545f900a4e907fcbf",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521813883",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1790",
+        "mtimeNs": "1793617357955356719",
+        "ctimeNs": "1793617357955356719"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-boundaries-01.test.mjs",
+      "bytes": 9340,
+      "sha256": "bbd4daf48537f4f72a56091cafdf28f24e29a2b13ec0954efbdaf70b1ca5d43c",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814059",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9340",
+        "mtimeNs": "1793617598554429218",
+        "ctimeNs": "1793617598554429218"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-real-io-01.test.mjs",
+      "bytes": 4621,
+      "sha256": "57057c662909a5a29a85e30707a9539ed0c4fe2dbb580346566dd4f871f6b1b6",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814077",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4621",
+        "mtimeNs": "1793617654176231388",
+        "ctimeNs": "1793617654176231388"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-aggregate-01.json",
+      "bytes": 9365,
+      "sha256": "7f614d2e23e5d448d2b0366217b66afa966f6f5ba2c07c54b628fe7694b439ea",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814132",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9365",
+        "mtimeNs": "1793617662292171250",
+        "ctimeNs": "1793617662292171250"
+      }
+    }
+  ],
+  "evidence": {
+    "savedRun": "The aggregate receipt binds the unchanged implementation, fixture, original test, boundary test, real-I/O test, and pinned runtime; status 0, 24 passed, 0 failed, 0 skipped, 0 cancelled.",
+    "coverage": "Boundary cases include empty files, destination collision preservation, source identity/owner/type/link-count drift, parent drift, source growth/truncation/digest mismatch, zero/impossible short writes, destination identity/path/link-count drift, fsync/close failures, synchronous-guard enforcement, mode mismatch, and option snapshotting. The private disk fixture verifies a real exclusive copy, exact destination hash and identity, and cleans only its fresh fixture after all checks pass."
+  },
+  "limitations": [
+    "The copied result is provisional and carries expectedSha256; this primitive does not measure a destination digest. The caller must authenticate source EOF/seals and perform complete destination-tree name, metadata, and content-hash verification before any builder reads it.",
+    "The caller remains responsible for authenticated source mapping, known-name enumeration before copying, owner/marker and higher-ancestor guards, and whole-tree acceptance.",
+    "Synchronous guards and path-based identity checks protect against ordinary drift; they do not provide atomic filesystem confinement or a hostile same-user sandbox.",
+    "This review does not approve an owner, GO, package phase, builder, signing, app, GUI, or runtime execution."
+  ]
+}
