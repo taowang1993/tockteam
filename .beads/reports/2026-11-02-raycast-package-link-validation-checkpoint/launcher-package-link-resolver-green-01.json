@@ -1,0 +1,80 @@
+{
+  "schema": "launcher-package-link-resolver-test-run/v1",
+  "phase": "GREEN LINK CYCLE DETECTION",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "pins": {
+    "module": {
+      "name": "launcher-package-link-resolver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.mjs",
+      "bytes": 3759,
+      "sha256": "cf5372a035066c5ac641ac9692c4734ba088ae5f14d7dc6a1218f120afbc64eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3759",
+        "mtimeNs": "1793620127337359225",
+        "ctimeNs": "1793620127337359225"
+      }
+    },
+    "test": {
+      "name": "launcher-package-link-resolver-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.test.mjs",
+      "bytes": 666,
+      "sha256": "f015259d1a7bf71d2ac5fa573a6b98f888c5a171fa0b2c022278d53f23cb85b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816556",
+        "uid": "501",
+        "mode": "33152",
+        "size": "666",
+        "mtimeNs": "1793620044251961346",
+        "ctimeNs": "1793620044251961346"
+      }
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: detects a repeated resolution state in a two-link cycle\nok 1 - detects a repeated resolution state in a two-link cycle\n  ---\n  duration_ms: 0.761833\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.598542\n",
+  "stderr": "",
+  "tests": 1,
+  "passed": 1,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "pureInjectedFixture": true,
+  "sourceAndTestPinsUnchanged": true,
+  "noPackageOrCurrentStageEffects": true
+}

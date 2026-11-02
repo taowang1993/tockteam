@@ -1,0 +1,47 @@
+{
+  "schema": "launcher-mac-package-saved-link-census-summary-error/v1",
+  "script": {
+    "name": "launcher-mac-package-saved-link-census-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-census-01.mjs",
+    "bytes": 12357,
+    "sha256": "c792696660567dd113fdaed1fba3156e13cfb212b6db7557e3a2475db8847f11",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521815644",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12357",
+      "mtimeNs": "1793619487421059927",
+      "ctimeNs": "1793619487421059927"
+    }
+  },
+  "result": {
+    "name": "launcher-mac-package-saved-link-census-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-census-01.json",
+    "bytes": 5511,
+    "sha256": "a042317eab8c01025cb6387a51a4177af817a5e8cd48db4c8a30e7c5f2303cb5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521815729",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5511",
+      "mtimeNs": "1793619611020104402",
+      "ctimeNs": "1793619611020104402"
+    }
+  },
+  "actualTool": {
+    "chunk_id": "9a70bc",
+    "wall_time_seconds": 0.000006791,
+    "exit_code": 1,
+    "original_token_count": 158,
+    "output": "file:///Users/taowang/projects/tockteam/[eval1]:123\nprocess.stdout.write(JSON.stringify({pin,counts:record.counts,selectedDescriptorJsonArrayBytes,wouldFitSelectedMetadataCap:record.wouldFitSelectedMetadataCap,maxTargetBytes,maxPathBytes,modeCounts:record.modeCounts,shape:record.shape,noLiveStageRead:true,noCycleProofYet:true})+'\\n');\n                                                              ^\n\nReferenceError: selectedDescriptorJsonArrayBytes is not defined\n    at file:///Users/taowang/projects/tockteam/[eval1]:123:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nNode.js v24.20.0\n"
+  },
+  "sessionRetired": 98639,
+  "phase": "summary output after successful saved-data seal and exclusive summary save",
+  "operationalExit": 1,
+  "savedDataSealComplete": true,
+  "noQueryReplay": true,
+  "noBehaviorRedClaim": true,
+  "noPackageActions": true
+}

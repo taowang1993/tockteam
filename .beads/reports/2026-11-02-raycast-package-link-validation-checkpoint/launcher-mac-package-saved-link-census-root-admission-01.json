@@ -1,0 +1,68 @@
+{
+  "schema": "launcher-mac-package-saved-link-census-root-admission/v1",
+  "script": {
+    "name": "launcher-mac-package-saved-link-census-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-census-01.mjs",
+    "bytes": 12357,
+    "sha256": "c792696660567dd113fdaed1fba3156e13cfb212b6db7557e3a2475db8847f11",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521815644",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12357",
+      "mtimeNs": "1793619487421059927",
+      "ctimeNs": "1793619487421059927"
+    }
+  },
+  "result": {
+    "name": "launcher-mac-package-saved-link-census-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-census-01.json",
+    "bytes": 5511,
+    "sha256": "a042317eab8c01025cb6387a51a4177af817a5e8cd48db4c8a30e7c5f2303cb5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521815729",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5511",
+      "mtimeNs": "1793619611020104402",
+      "ctimeNs": "1793619611020104402"
+    }
+  },
+  "error": {
+    "name": "launcher-mac-package-saved-link-census-summary-error-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-census-summary-error-01.json",
+    "bytes": 2156,
+    "sha256": "b81352eb1999589abbb81bb333522e9103a1c986cd0f661a47b9c6c2ce1b8a2a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521816400",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2156",
+      "mtimeNs": "1793619874243469760",
+      "ctimeNs": "1793619874243469760"
+    }
+  },
+  "operationalExit": 1,
+  "savedDataSealAdmitted": true,
+  "counts": {
+    "rows": 292383,
+    "files": 232813,
+    "directories": 40739,
+    "symlinks": 18831,
+    "fileBytes": 2626608809,
+    "overrides": 4
+  },
+  "all18831LinksPassInitialShapeOnly": true,
+  "selectedAllLinkDescriptionsBytes": 6144445,
+  "selectedCapBytes": 4194304,
+  "fullDescriptionMapNotEligible": true,
+  "linkDescriptorRowsSha256": "9f8c042bf8acfce28a08e66a8a9d736817364f63ca8bee04b23c97fcbc0fd0fb",
+  "mode": 41453,
+  "noCycleProofYet": true,
+  "noLiveStageRead": true,
+  "noPackageOwnerOrGo": true,
+  "gitClean": true
+}
