@@ -1,0 +1,82 @@
+{
+  "schema": "launcher-package-tree-verifier-implementation/v1",
+  "base": {
+    "name": "launcher-build-tree-verifier-01.mjs",
+    "bytes": 13944,
+    "sha256": "58d3255aff0746d5c4396b4f040eeafa5d1b94491ddb4d8ee74440b8f2736630",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521777842",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13944",
+      "mtimeNs": "1793589761071299390",
+      "ctimeNs": "1793589761071299390"
+    },
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-verifier-01.mjs"
+  },
+  "previousStub": {
+    "name": "launcher-package-tree-verifier-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+    "bytes": 84,
+    "sha256": "57e0419f3d350aff780143e4f8bd85e89c97f656373ed3b531fda39714eb11b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521812408",
+      "uid": "501",
+      "mode": "33152",
+      "size": "84",
+      "mtimeNs": "1793616319917467162",
+      "ctimeNs": "1793616319917467162"
+    }
+  },
+  "historicalStub": {
+    "name": "launcher-package-tree-verifier-stub-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-stub-01.mjs",
+    "bytes": 84,
+    "sha256": "57e0419f3d350aff780143e4f8bd85e89c97f656373ed3b531fda39714eb11b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521812451",
+      "uid": "501",
+      "mode": "33152",
+      "size": "84",
+      "mtimeNs": "1793616418294869870",
+      "ctimeNs": "1793616418294869870"
+    }
+  },
+  "module": {
+    "name": "launcher-package-tree-verifier-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+    "bytes": 14360,
+    "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521812408",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14360",
+      "mtimeNs": "1793616418298784799",
+      "ctimeNs": "1793616418298784799"
+    }
+  },
+  "test": {
+    "name": "launcher-package-tree-verifier-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.test.mjs",
+    "bytes": 2295,
+    "sha256": "d2ea9ace29d62577142ba81f88dcacc465019265f1a7bb0784f78c779d5c0c4c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521812409",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2295",
+      "mtimeNs": "1793616319921206465",
+      "ctimeNs": "1793616319921206465"
+    }
+  },
+  "preserveConsumeVoidContract": true,
+  "onlyNewRuntimeBehavior": "frozen detached four-field expected file description passed to hashFile as fourth argument",
+  "actualCopyAdapterImplemented": false,
+  "noProductOrStageOrPackageEffect": true
+}

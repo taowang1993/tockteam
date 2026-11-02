@@ -1,0 +1,108 @@
+{
+  "schema": "launcher-package-tree-verifier-test-run/v1",
+  "phase": "RED EXPECTED FILE DESCRIPTION",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "pins": {
+    "module": {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+      "bytes": 84,
+      "sha256": "57e0419f3d350aff780143e4f8bd85e89c97f656373ed3b531fda39714eb11b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "84",
+        "mtimeNs": "1793616319917467162",
+        "ctimeNs": "1793616319917467162"
+      }
+    },
+    "test": {
+      "name": "launcher-package-tree-verifier-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.test.mjs",
+      "bytes": 2295,
+      "sha256": "d2ea9ace29d62577142ba81f88dcacc465019265f1a7bb0784f78c779d5c0c4c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812409",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2295",
+        "mtimeNs": "1793616319921206465",
+        "ctimeNs": "1793616319921206465"
+      }
+    },
+    "base": {
+      "name": "launcher-build-tree-verifier-01.mjs",
+      "bytes": 13944,
+      "sha256": "58d3255aff0746d5c4396b4f040eeafa5d1b94491ddb4d8ee74440b8f2736630",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521777842",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13944",
+        "mtimeNs": "1793589761071299390",
+        "ctimeNs": "1793589761071299390"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-verifier-01.mjs"
+    },
+    "suite": {
+      "name": "launcher-build-tree-verifier-tests-accepted-02.mjs",
+      "bytes": 22175,
+      "sha256": "7eb39ae6584a688e8123f94c4f1fe48321d08a7710e9bdec74bd34d15b4ab8d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778423",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22175",
+        "mtimeNs": "1793589716007836941",
+        "ctimeNs": "1793589716007836941"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-verifier-tests-accepted-02.mjs"
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: validates mixed rows in sorted depth-first order and post-read\nok 1 - validates mixed rows in sorted depth-first order and post-read\n  ---\n  duration_ms: 1.937292\n  type: 'test'\n  ...\n# Subtest: accepts an empty root directory with zero files and bytes\nok 2 - accepts an empty root directory with zero files and bytes\n  ---\n  duration_ms: 0.161042\n  type: 'test'\n  ...\n# Subtest: counts and hashes a zero-byte regular file\nok 3 - counts and hashes a zero-byte regular file\n  ---\n  duration_ms: 0.158708\n  type: 'test'\n  ...\n# Subtest: sorts siblings by UTF-16 code units rather than locale or UTF-8 bytes\nok 4 - sorts siblings by UTF-16 code units rather than locale or UTF-8 bytes\n  ---\n  duration_ms: 0.257875\n  type: 'test'\n  ...\n# Subtest: rejects a wrong root before statting that path\nok 5 - rejects a wrong root before statting that path\n  ---\n  duration_ms: 0.362792\n  type: 'test'\n  ...\n# Subtest: rejects absolute, traversal, and non-normalized paths before stat\nok 6 - rejects absolute, traversal, and non-normalized paths before stat\n  ---\n  duration_ms: 0.157709\n  type: 'test'\n  ...\n# Subtest: rejects malformed row shapes before stat or hashing\nok 7 - rejects malformed row shapes before stat or hashing\n  ---\n  duration_ms: 0.514459\n  type: 'test'\n  ...\n# Subtest: rejects invalid counts, root, and UID options before port calls\nok 8 - rejects invalid counts, root, and UID options before port calls\n  ---\n  duration_ms: 0.311958\n  type: 'test'\n  ...\n# Subtest: rejects an extra actual child at finish\nok 9 - rejects an extra actual child at finish\n  ---\n  duration_ms: 0.125167\n  type: 'test'\n  ...\n# Subtest: rejects a declared child absent from names before statting that child\nok 10 - rejects a declared child absent from names before statting that child\n  ---\n  duration_ms: 0.1695\n  type: 'test'\n  ...\n# Subtest: rejects an expected byte-total mismatch at finish\nok 11 - rejects an expected byte-total mismatch at finish\n  ---\n  duration_ms: 0.180334\n  type: 'test'\n  ...\n# Subtest: rejects wrong entry type before hashing\nok 12 - rejects wrong entry type before hashing\n  ---\n  duration_ms: 0.120417\n  type: 'test'\n  ...\n# Subtest: rejects wrong mode before hashing\nok 13 - rejects wrong mode before hashing\n  ---\n  duration_ms: 0.119208\n  type: 'test'\n  ...\n# Subtest: rejects wrong size before hashing\nok 14 - rejects wrong size before hashing\n  ---\n  duration_ms: 0.09275\n  type: 'test'\n  ...\n# Subtest: rejects wrong owner UID before hashing\nok 15 - rejects wrong owner UID before hashing\n  ---\n  duration_ms: 0.083084\n  type: 'test'\n  ...\n# Subtest: rejects a mismatched file digest\nok 16 - rejects a mismatched file digest\n  ---\n  duration_ms: 0.086667\n  type: 'test'\n  ...\n# Subtest: rejects a hash result with a different opened-file identity\nok 17 - rejects a hash result with a different opened-file identity\n  ---\n  duration_ms: 0.127708\n  type: 'test'\n  ...\n# Subtest: checks symlink targets without hashing links\nok 18 - checks symlink targets without hashing links\n  ---\n  duration_ms: 0.0975\n  type: 'test'\n  ...\n# Subtest: checks active ancestor identity before a leaf hash\nok 19 - checks active ancestor identity before a leaf hash\n  ---\n  duration_ms: 0.101208\n  type: 'test'\n  ...\n# Subtest: checks active ancestor identity after a leaf hash\nok 20 - checks active ancestor identity after a leaf hash\n  ---\n  duration_ms: 0.4175\n  type: 'test'\n  ...\n# Subtest: snapshots full7 before a port mutates its returned stat object\nok 21 - snapshots full7 before a port mutates its returned stat object\n  ---\n  duration_ms: 0.105833\n  type: 'test'\n  ...\n# Subtest: rejects a changed symlink target during post-read\nok 22 - rejects a changed symlink target during post-read\n  ---\n  duration_ms: 0.143916\n  type: 'test'\n  ...\n# Subtest: rejects changed names before statting an added unknown child\nok 23 - rejects changed names before statting an added unknown child\n  ---\n  duration_ms: 0.142084\n  type: 'test'\n  ...\n# Subtest: rejects a changed child identity during post-read\nok 24 - rejects a changed child identity during post-read\n  ---\n  duration_ms: 0.12975\n  type: 'test'\n  ...\n# Subtest: rejects a changed directory identity during post-read\nok 25 - rejects a changed directory identity during post-read\n  ---\n  duration_ms: 0.113208\n  type: 'test'\n  ...\n# Subtest: does not retain caller-owned rows after consume\nok 26 - does not retain caller-owned rows after consume\n  ---\n  duration_ms: 0.139292\n  type: 'test'\n  ...\n# Subtest: finish and post-read are idempotent; consume after finish is sticky\nok 27 - finish and post-read are idempotent; consume after finish is sticky\n  ---\n  duration_ms: 0.231125\n  type: 'test'\n  ...\n# Subtest: the first failure stays sticky across consume, finish, and post-read\nok 28 - the first failure stays sticky across consume, finish, and post-read\n  ---\n  duration_ms: 0.069375\n  type: 'test'\n  ...\n# Subtest: post-read before finish fails and stays sticky\nok 29 - post-read before finish fails and stays sticky\n  ---\n  duration_ms: 0.05775\n  type: 'test'\n  ...\n# Subtest: bounds individual name bytes before statting a child\nok 30 - bounds individual name bytes before statting a child\n  ---\n  duration_ms: 0.068584\n  type: 'test'\n  ...\n# Subtest: counts UTF-8 bytes in the active name-memory bound\nok 31 - counts UTF-8 bytes in the active name-memory bound\n  ---\n  duration_ms: 0.059458\n  type: 'test'\n  ...\n# Subtest: bounds combined name storage across active directory cursors\nok 32 - bounds combined name storage across active directory cursors\n  ---\n  duration_ms: 0.082292\n  type: 'test'\n  ...\n# Subtest: rejects duplicate or invalid names without opening them\nok 33 - rejects duplicate or invalid names without opening them\n  ---\n  duration_ms: 0.175667\n  type: 'test'\n  ...\n# Subtest: rejects out-of-order expected rows before statting that candidate\nok 34 - rejects out-of-order expected rows before statting that candidate\n  ---\n  duration_ms: 0.064791\n  type: 'test'\n  ...\n# Subtest: snapshots constructor options before later caller mutation\nok 35 - snapshots constructor options before later caller mutation\n  ---\n  duration_ms: 0.121167\n  type: 'test'\n  ...\n# Subtest: rejects partial or ambiguous directory listings without an EOF seal\nok 36 - rejects partial or ambiguous directory listings without an EOF seal\n  ---\n  duration_ms: 0.137291\n  type: 'test'\n  ...\n# Subtest: supplies the hash port with a frozen detached expected file description\nnot ok 37 - supplies the hash port with a frozen detached expected file description\n  ---\n  duration_ms: 0.198875\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.test.mjs:10:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n    + undefined\n    - {\n    -   bytes: 1,\n    -   mode: 33152,\n    -   path: 'tree/item',\n    -   sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\n    - }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    path: 'tree/item'\n    bytes: 1\n    sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\n    mode: 33152\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.test.mjs:36:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n1..37\n# tests 37\n# suites 0\n# pass 36\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.416334\n",
+  "stderr": "",
+  "tests": 37,
+  "passed": 36,
+  "failed": 1,
+  "expectedMissingBehavior": true,
+  "sourceAndTestPinsUnchanged": true,
+  "noCurrentStageBuildOrPackageEffects": true
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "launcher-package-tree-verifier-root-admission-error/v1",
+  "tool": {
+    "chunk_id": "b102b4",
+    "wall_time_seconds": 0.00000625,
+    "exit_code": 1,
+    "original_token_count": 159,
+    "output": "file:///Users/taowang/projects/tockteam/[eval1]:86\nfor(const [i,status,pass,fail]of [[5,1,36,1],[6,0,37,0]]){const r=JSON.parse(data[i].content);assert.equal(r.result.status,status);assert.ok(r.result.stdout.includes('# pass '+pass));assert.ok(r.result.stdout.includes('# fail '+fail));}\n                                                                                                                    ^\n\nTypeError: Cannot read properties of undefined (reading 'status')\n    at file:///Users/taowang/projects/tockteam/[eval1]:86:117\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nNode.js v24.20.0\n"
+  },
+  "scope": "Read-only admission recipe used r.result instead of saved top-level status/stdout. Failed before any new file or repository write; source and tests not executed. Corrected only receipt field access.",
+  "notBehaviorRed": true
+}

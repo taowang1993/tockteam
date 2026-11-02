@@ -1,0 +1,172 @@
+{
+  "admissionError": {
+    "name": "launcher-package-tree-verifier-root-admission-error-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-root-admission-error-01.json",
+    "bytes": 1107,
+    "sha256": "d3906215ac49f86b8257220482abcd1d438742a5032f45751bd1c40139c58665",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521813705",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1107",
+      "mtimeNs": "1793617168817121298",
+      "ctimeNs": "1793617168817121298"
+    }
+  },
+  "schema": "launcher-package-tree-verifier-root-admission/v1",
+  "sourceHead": "4b3724886d0389edbd056e3a6df765c8f65af857",
+  "pins": [
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.test.mjs",
+      "bytes": 2295,
+      "sha256": "d2ea9ace29d62577142ba81f88dcacc465019265f1a7bb0784f78c779d5c0c4c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812409",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2295",
+        "mtimeNs": "1793616319921206465",
+        "ctimeNs": "1793616319921206465"
+      }
+    },
+    {
+      "name": "launcher-build-tree-verifier-tests-accepted-02.mjs",
+      "bytes": 22175,
+      "sha256": "7eb39ae6584a688e8123f94c4f1fe48321d08a7710e9bdec74bd34d15b4ab8d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778423",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22175",
+        "mtimeNs": "1793589716007836941",
+        "ctimeNs": "1793589716007836941"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-verifier-tests-accepted-02.mjs"
+    },
+    {
+      "name": "launcher-build-tree-verifier-01.mjs",
+      "bytes": 13944,
+      "sha256": "58d3255aff0746d5c4396b4f040eeafa5d1b94491ddb4d8ee74440b8f2736630",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521777842",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13944",
+        "mtimeNs": "1793589761071299390",
+        "ctimeNs": "1793589761071299390"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-verifier-01.mjs"
+    },
+    {
+      "name": "launcher-package-tree-verifier-stub-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-stub-01.mjs",
+      "bytes": 84,
+      "sha256": "57e0419f3d350aff780143e4f8bd85e89c97f656373ed3b531fda39714eb11b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812451",
+        "uid": "501",
+        "mode": "33152",
+        "size": "84",
+        "mtimeNs": "1793616418294869870",
+        "ctimeNs": "1793616418294869870"
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-red-01.json",
+      "bytes": 11600,
+      "sha256": "7de0213f42801c10c5f42ae521ede6a2676b92dc93a236e56b792d75ab4cb814",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812430",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11600",
+        "mtimeNs": "1793616346632707985",
+        "ctimeNs": "1793616346632707985"
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-green-01.json",
+      "bytes": 10996,
+      "sha256": "0b57b106cd99d15b816f692e9a809eed1f348e7dcdf744d14ad12781f354b523",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812464",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10996",
+        "mtimeNs": "1793616446122162054",
+        "ctimeNs": "1793616446122162054"
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-implementation-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-implementation-01.json",
+      "bytes": 2819,
+      "sha256": "717af7d86c5300934d2a6ea8153fd13adfc9905709245544cfec25fc2e49c662",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812452",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2819",
+        "mtimeNs": "1793616418302981355",
+        "ctimeNs": "1793616418302981355"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-review-01.json",
+      "name": "launcher-package-tree-verifier-review-01.json",
+      "bytes": 8204,
+      "sha256": "4efa96b06d5122c9fe577f87238f4eb5bd88ceeebfc63f9be71d74b9dba16b38",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812648",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8204",
+        "mtimeNs": "1793616561599273781",
+        "ctimeNs": "1793616561599273781"
+      }
+    }
+  ],
+  "reviewAdmitted": true,
+  "reviewReferenceCount": 3,
+  "confirmedFindings": 0,
+  "red": {
+    "tests": 37,
+    "pass": 36,
+    "fail": 1
+  },
+  "green": {
+    "tests": 37,
+    "pass": 37,
+    "fail": 0
+  },
+  "consumeStillVoid": true,
+  "scope": "Only a frozen detached fourth hash-port argument. Copy adapter, package preparation and actual Mac acceptance remain open.",
+  "noActualPackageOwnerOrGo": true
+}
