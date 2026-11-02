@@ -1,0 +1,70 @@
+{
+  "schema": "launcher-next-cpu-build-go/v1",
+  "state": "Admitted for One CPU Build",
+  "task": "tockteam-qwzg.10.5.12.9",
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "source": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "nonce": "b8defd760f536ed5d5d87ff3ebd13e62315b149a6c8fe5dff67cf7a7a2944afd",
+  "ownerPath": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f",
+  "proposal": {
+    "name": "launcher-next-cpu-build-launch-proposal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-proposal-01.json",
+    "bytes": 876,
+    "sha256": "d92002ba510fa664edefc138ae7255f26d72c4103c18e09ff37a80f128654d30",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793605",
+      "uid": "501",
+      "mode": "33152",
+      "size": "876",
+      "mtimeNs": "1793597436142696331",
+      "ctimeNs": "1793597436142696331"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-02.mjs",
+    "bytes": 24191,
+    "sha256": "f1a1a911ca4f1f4169d17a96f5746039ebd259c94f0ecee7620960c8d67cbd91",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24191",
+      "mtimeNs": "1793597563926296289",
+      "ctimeNs": "1793597563926296289"
+    }
+  },
+  "peer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-prelaunch-review-01.json",
+    "bytes": 13649,
+    "sha256": "9c085d5b8493eb6ba316c8f7d30cb19960ef3fbbd8a4379dd513763ad4059bee",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793777",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13649",
+      "mtimeNs": "1793597698307221469",
+      "ctimeNs": "1793597698307221469"
+    }
+  },
+  "scope": [
+    "dist",
+    "host.d.ts"
+  ],
+  "singleUse": true,
+  "rootReview": {
+    "allThreeReferencesApplied": true,
+    "findingsRemaining": 0,
+    "scope": "Fresh owner/nonce with exact reviewed supervisor04/driver02; complete pre-write source/stage/dist/nlink gates; native compilation only, no compiled output execution; unchanged stage/source/Node; full observed cleanup/terminal/output binding before admission.",
+    "ownership": "Fresh Codex inventory has only Launcher active; Review Tocktutor notLoaded. All subagents done. Root sole repository writer.",
+    "outerJobControl": "Private tool PTY with login:false; signals forwarded only through the actual new supervisor handle. No foreground user cursor/app or recovered numerical process group."
+  },
+  "limits": {
+    "noAutomaticReplay": true,
+    "preserveUnknownOrPartial": true,
+    "noStageResolverOrStagingPackageAppOrNativeRuntime": true,
+    "fullGoalComplete": false
+  }
+}

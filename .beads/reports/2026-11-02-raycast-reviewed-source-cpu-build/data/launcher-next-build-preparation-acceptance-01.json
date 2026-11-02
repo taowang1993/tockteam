@@ -1,0 +1,276 @@
+{
+  "schema": "launcher-next-build-preparation-acceptance/v1",
+  "task": "tockteam-qwzg.10.5.12.8",
+  "finitePreparationAccepted": true,
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "source": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "artifacts": {
+    "event": "current-tree-terminal-admitted",
+    "candidate": {
+      "name": "launcher-next-build-current-tree-comparison-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-comparison-01.json",
+      "bytes": 11968,
+      "sha256": "f16bd8d625825de8fe964eaac36ae3da5815b06022300b1d7a4cef253af68065",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521782902",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11968",
+        "mtimeNs": "1793591830757173794",
+        "ctimeNs": "1793591830761739959"
+      }
+    },
+    "executionReturn": {
+      "name": "launcher-next-build-current-tree-execution-return-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-execution-return-01.json",
+      "bytes": 2728,
+      "sha256": "2d88d032b2f0e8a67bb9d40b33b4a4b87bf8bd184789692be46b1d22930451be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521782905",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2728",
+        "mtimeNs": "1793591830810393770",
+        "ctimeNs": "1793591830810393770"
+      }
+    },
+    "actual": {
+      "name": "launcher-next-build-current-tree-actual-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-actual-01.json",
+      "bytes": 8645,
+      "sha256": "68494d39c6f355901a2e43a12668cbfa9f109c2267e215f7e524f264c4ff63db",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521782939",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8645",
+        "mtimeNs": "1793591851217784996",
+        "ctimeNs": "1793591851217784996"
+      }
+    }
+  },
+  "inputSnapshot": {
+    "event": "build-input-snapshot-candidate-published",
+    "dataset": {
+      "name": "launcher-next-build-current-input-snapshot-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json",
+      "bytes": 1454762,
+      "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791659",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1454762",
+        "mtimeNs": "1793595718248721136",
+        "ctimeNs": "1793595718254926871"
+      }
+    },
+    "seal": {
+      "name": "launcher-next-build-current-input-snapshot-seal-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-seal-01.json",
+      "bytes": 4358,
+      "sha256": "66d7c6df988c570794f31a67edca5b5fdc8721a6a78ac433c6b88cc2a40871b9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791662",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4358",
+        "mtimeNs": "1793595718340688495",
+        "ctimeNs": "1793595718346939243"
+      }
+    },
+    "totals": {
+      "inputs": 3117,
+      "files": 3117,
+      "directories": 0,
+      "symlinks": 0,
+      "fileBytes": 236334630,
+      "baselineRows": 3111,
+      "declared": 1069,
+      "tracked": 3110,
+      "approvedGitReplacements": 17,
+      "ignoredHistoricalTools": 3
+    },
+    "rowSha256": "2feef29f8743ac9720e9819deb5e34a2310f060c709d05b67f2748da4113cb40",
+    "limits": {
+      "currentDistOrFullStageTraversed": false,
+      "historicalToolPathsAccessed": false,
+      "existingArtifactsModified": false,
+      "buildOwnerOrPhaseCreated": false,
+      "actualBuild": false,
+      "compilerOrNativeOutputExecuted": false,
+      "appPackageOrInstallRun": false,
+      "dependencyTreeIntegrityClaimed": false,
+      "atomicSourceSnapshotClaimed": false,
+      "hostileConcurrentRenameSafetyClaimed": false,
+      "futureWriteCustodyGranted": false,
+      "fullGoalComplete": false
+    },
+    "actual": {
+      "name": "launcher-next-build-current-input-snapshot-actual-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-actual-01.json",
+      "bytes": 8478,
+      "sha256": "8a352defffe9df09109de0c2d65daa31b81ff94dd59018f4f7b25c63df23b152",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791703",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8478",
+        "mtimeNs": "1793595782609566086",
+        "ctimeNs": "1793595782609566086"
+      }
+    },
+    "audit": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-artifact-audit-01.json",
+      "bytes": 4480,
+      "sha256": "4c4d3c9f51a0461f356743504d4450e799570698f5a7aaee6cc3c28f9063e8c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791764",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4480",
+        "mtimeNs": "1793595846341699744",
+        "ctimeNs": "1793595846341699744"
+      }
+    }
+  },
+  "code": [
+    {
+      "name": "launcher-next-build-cpu-driver-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-02.mjs",
+      "bytes": 26960,
+      "sha256": "b0565824dea0997fd54d802e75667e54f34c679d82aa70a5b29c3eda7c63a56a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521792094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "26960",
+        "mtimeNs": "1793596143458831252",
+        "ctimeNs": "1793596143458831252"
+      }
+    },
+    {
+      "name": "launcher-next-build-cpu-supervisor-04.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-supervisor-04.mjs",
+      "bytes": 27191,
+      "sha256": "23c975fd907ce1273b071aabb14a86e833acbecfe9f0dd02772d9517986e6f6c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521793145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "27191",
+        "mtimeNs": "1793596894096884114",
+        "ctimeNs": "1793596894096884114"
+      }
+    },
+    {
+      "name": "launcher-build-cpu-loop-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs",
+      "bytes": 1717,
+      "sha256": "bc212f459ca07f3bb0e6099f73811da08f6448d552e526d9a1158eb0d0808f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791284",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1717",
+        "mtimeNs": "1793595369630736118",
+        "ctimeNs": "1793595369630736118"
+      }
+    },
+    {
+      "name": "launcher-build-process-custody-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-custody-01.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791338",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3905",
+        "mtimeNs": "1793595400144201472",
+        "ctimeNs": "1793595400144201472"
+      }
+    },
+    {
+      "name": "launcher-build-bounded-log-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-bounded-log-01.mjs",
+      "bytes": 1454,
+      "sha256": "cec8eb01b3dd30b76bc4ba8a7c39efaa2c1f5507ca110fce8f3df16bb4200e83",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521793035",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1454",
+        "mtimeNs": "1793596787255088063",
+        "ctimeNs": "1793596787255088063"
+      }
+    }
+  ],
+  "codeReviews": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-review-01.json",
+      "bytes": 9891,
+      "sha256": "d92d7ad01832fd4c52a7ef0e651945a34a9c71125ac906079218c86bc005977e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521792141",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9891",
+        "mtimeNs": "1793596277690874636",
+        "ctimeNs": "1793596277690874636"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-supervisor-review-02.json",
+      "bytes": 14097,
+      "sha256": "b51a43b6b12e2e3ae78b6cc0fb26e2a4963a5366f1ad27b97d866a6a9eeb8f33",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521793184",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14097",
+        "mtimeNs": "1793596995883286851",
+        "ctimeNs": "1793596995883286851"
+      }
+    }
+  ],
+  "checks": {
+    "rootAndPeerAllThreeReviewReferencesApplied": true,
+    "plannerTests": 20,
+    "lifecycleTests": 8,
+    "copiedCustodyTests": 5,
+    "boundedLogTests": 8,
+    "ownedIpcAndPipeChecksPassed": true,
+    "allRecordedTestsNoSkipsOrCancellations": true
+  },
+  "corrections": {
+    "historicalBaselineMode600SupportedOnlyForBaseline": true,
+    "pathspecExcludeClaimCorrectedFailClosed": true,
+    "failedReporterAndBooleanSpecCollectorsPreserved": true,
+    "writeSideLogCapP2Resolved": true
+  },
+  "limits": {
+    "actualCpuBuildExecuted": false,
+    "buildOwnerOrPhaseCreated": false,
+    "stageOrDistOrHostModified": false,
+    "fullSupervisorOsIntegrationAccepted": false,
+    "appNativeRuntimePackagingOrInstallRun": false,
+    "dependencyTreeIntegrityClaimed": false,
+    "fullGoalComplete": false
+  },
+  "next": "A separate actual CPU build task and concrete reviewed single-use GO must create a new canonical private owner, retain actual child handles, run only the pinned supervisor/driver, and admit results only after observed exit0/full checks/cleanup/output-pin binding. The first bounded run is the OS integration exercise; peer clarified no separate inert run is required."
+}

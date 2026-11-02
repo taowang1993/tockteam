@@ -1,0 +1,129 @@
+{
+  "schema": "launcher-next-cpu-first-attempt-assessment/v1",
+  "task": "tockteam-qwzg.10.5.12.9",
+  "operationalSuccess": false,
+  "actualToolStart": {
+    "chunk_id": "c87f61",
+    "wall_time_seconds": 1.002921417,
+    "session_id": 11599,
+    "original_token_count": 157,
+    "output": "{\"event\":\"cpu-build-launch-started\",\"task\":\"tockteam-qwzg.10.5.12.9\",\"owner\":\"/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f\",\"locator\":{\"name\":\"launcher-next-cpu-build-owner-locator-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-owner-locator-01.json\",\"bytes\":2500,\"sha256\":\"6f532608cecb2ea458b91442c0855e12fb69cfc5f93f44d4a1d9e14640c9995a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521793904\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2500\",\"mtimeNs\":\"1793597842778308128\",\"ctimeNs\":\"1793597842778308128\"}},\"accepted\":false}\r\n"
+  },
+  "actualToolTerminal": {
+    "chunk_id": "b29e7c",
+    "wall_time_seconds": 0.000007875,
+    "exit_code": 1,
+    "original_token_count": 265,
+    "output": "{\"event\":\"cpu-build-launch-returned\",\"scriptReturnedWithoutError\":false,\"record\":{\"name\":\"launcher-next-cpu-build-execution-return-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-execution-return-01.json\",\"bytes\":3704,\"sha256\":\"d28bcef9403a0f4ed79574d29b3cd5f54fe38452d5cab9d7b7621ee47e8950f3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521793912\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3704\",\"mtimeNs\":\"1793597843840817978\",\"ctimeNs\":\"1793597843840817978\"}},\"terminal\":{\"code\":1,\"signal\":null},\"owner\":\"/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f\",\"errors\":[\"Error: Owned CPU supervisor exited unsuccessfully\\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-02.mjs:132:49\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\"]}\r\n{\"event\":\"owned-cpu-build-wrapper-returned\",\"scriptExitCode\":1,\"launchCodeAndGoAndPeerStable\":true,\"externalObservedToolTerminalRequired\":true}\r\n"
+  },
+  "sessionRetiredNeverQuery": true,
+  "spentGo": {
+    "name": "launcher-next-cpu-build-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-go-01.json",
+    "bytes": 2815,
+    "sha256": "4b5dd5ddd07647e0a666b041113d5e3c60fd0f50dfc0d0e2404f9871a234e1f1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793868",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2815",
+      "mtimeNs": "1793597806056325305",
+      "ctimeNs": "1793597806056325305"
+    }
+  },
+  "owner": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f",
+  "executionReturn": {
+    "name": "launcher-next-cpu-build-execution-return-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-execution-return-01.json",
+    "bytes": 3704,
+    "sha256": "d28bcef9403a0f4ed79574d29b3cd5f54fe38452d5cab9d7b7621ee47e8950f3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793912",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3704",
+      "mtimeNs": "1793597843840817978",
+      "ctimeNs": "1793597843840817978"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f/supervisor-result.json",
+    "bytes": 5233,
+    "sha256": "0c89a8a4c24712c120673e917926b3aafc320763986381c54edb6774ac07866f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793911",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5233",
+      "mtimeNs": "1793597843734766306",
+      "ctimeNs": "1793597843734766306"
+    }
+  },
+  "driver": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f/driver-result.json",
+    "bytes": 1294,
+    "sha256": "87c57a6d98ae46a98dfbe96bb262c1bb24fac0c9996afbdd718f4b3870b02346",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793910",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1294",
+      "mtimeNs": "1793597843473648544",
+      "ctimeNs": "1793597843473648544"
+    }
+  },
+  "cause": "Foreign-realm parser object prototype rejected by strict identity equality; all actual seven fields and full file SHA matched, and normalized3117 consumer check passed.",
+  "correction": {
+    "name": "launcher-next-cpu-build-input-identity-diagnosis-correction-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-input-identity-diagnosis-correction-02.json",
+    "bytes": 1323,
+    "sha256": "0263dc80311e4469a9ab230ef098c5012f0dd6a556c3b06ae5581b092f8b8788",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794081",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1323",
+      "mtimeNs": "1793598092790722784",
+      "ctimeNs": "1793598092790722784"
+    }
+  },
+  "consumerCheck": {
+    "name": "launcher-next-cpu-input-realm-consumer-check-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-input-realm-consumer-check-01.json",
+    "bytes": 2077,
+    "sha256": "d84066e73d1e885e4608302e57171ddcb78e9d4846e5415ac78dacad07471c89",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794258",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2077",
+      "mtimeNs": "1793598174707559550",
+      "ctimeNs": "1793598174707559550"
+    }
+  },
+  "rootAssessment": {
+    "builderNotInvoked": true,
+    "stageComparisonNotStarted": true,
+    "noProductWritesByThisRun": true,
+    "supervisorAndDriverClosed": true,
+    "allObservedActorsStopped": true,
+    "remainingAndUnresolvedEmpty": true,
+    "privateTmpRemoved": true,
+    "noNewSecurityAgentRecorded": true,
+    "runtimeStable": true
+  },
+  "limits": {
+    "notSuccessfulBuild": true,
+    "failedOwnerAndReceiptsPreserved": true,
+    "noPidRequeries": true,
+    "noAutomaticReplay": true,
+    "noNewInputOrArtifactBaselineAdopted": true,
+    "wholeGoalComplete": false
+  }
+}

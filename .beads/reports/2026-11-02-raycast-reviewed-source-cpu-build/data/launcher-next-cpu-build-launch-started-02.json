@@ -1,0 +1,36 @@
+{
+  "schema": "launcher-next-cpu-build-launch-started/v1",
+  "task": "tockteam-qwzg.10.5.12.9",
+  "nonce": "20a7de0d136c6dc5e31e4488ebd04ebd5f9dbb3305b6f0ad4a348e157fe0e463",
+  "ownerPath": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675",
+  "go": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-go-02.json",
+    "bytes": 3523,
+    "sha256": "bade4d8202742e0282ca0934ea0a5798773f3befd2a9f212af4387dba94144d4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794706",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3523",
+      "mtimeNs": "1793598670056330915",
+      "ctimeNs": "1793598670056330915"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-03.mjs",
+    "bytes": 24545,
+    "sha256": "55b2bc15468f7b0fe582cb577813ab9330047bc3fde0ecb1dc0300276d5145cf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794418",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24545",
+      "mtimeNs": "1793598400970468018",
+      "ctimeNs": "1793598400970468018"
+    }
+  },
+  "started": "2026-11-02T05:51:20.796Z",
+  "singleUseSpent": true
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "launcher-cpu-input-realm-consumer-check/v1",
+  "driver": {
+    "name": "launcher-next-build-cpu-driver-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-03.mjs",
+    "bytes": 26992,
+    "sha256": "5af4d8dfe669b3c73c917d84c6a6e2fa2e990ebbb50906deaef83ad7330f9fa6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794083",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26992",
+      "mtimeNs": "1793598092841164835",
+      "ctimeNs": "1793598092841164835"
+    }
+  },
+  "dataset": {
+    "name": "launcher-next-build-current-input-snapshot-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json",
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1454762",
+      "mtimeNs": "1793595718248721136",
+      "ctimeNs": "1793595718254926871"
+    }
+  },
+  "seal": {
+    "rows": 3117,
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "complete": true
+  },
+  "rows": 3117,
+  "fileBytes": 236334630,
+  "foreignIdentityPrototypes": 3117,
+  "rawStrictObjectEqualityRejects": true,
+  "normalizedAllSevenFieldsMatch": true,
+  "allFullFileHashesMatch": true,
+  "knownPostReadIdentityPass": true,
+  "sourceAuthorityAndPhysicalPinsRefreshed": false,
+  "scope": "The unchanged admitted source dataset was consumed with the exact new driver normalization and verified against all current known file descriptors. This tests the reader/physical-file boundary without invoking the CPU driver, owner, stage traversal or builder.",
+  "limits": {
+    "wholeDatasetBodyRetained": false,
+    "fullStageOrDistTraversed": false,
+    "sourceOrArtifactWrites": false,
+    "buildOwnerOrPhaseCreated": false,
+    "actualBuilderExecuted": false,
+    "oldPidQueries": false,
+    "fullGoalComplete": false
+  }
+}

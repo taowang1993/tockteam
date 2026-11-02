@@ -1,0 +1,17 @@
+{
+  "schema": "launcher-reviewed-cpu-build-driver/v1",
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "nonce": "b8defd760f536ed5d5d87ff3ebd13e62315b149a6c8fe5dff67cf7a7a2944afd",
+  "started": "2026-11-02T05:37:22.915Z",
+  "complete": false,
+  "limits": {
+    "stageMutationAllowed": false,
+    "stagingOrPackageRun": false,
+    "appGuiNativeRuntimeOrThirdPartyCommandExecuted": false,
+    "dependencyTreeIntegrityClaimed": false,
+    "hostileConcurrentRenameSafetyClaimed": false,
+    "fullGoalComplete": false
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Input identity changed: .agents/references/tocklauncher.md\n\n{\n  ctimeNs: '1793445301735666398',\n  dev: '16777234',\n  ino: '474363397',\n  mode: '33188',\n  mtimeNs: '1793445301735666398',\n  size: '134562',\n  uid: '501'\n}\n\n    at checkInput (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-02.mjs:132:44)\n    at verifyInputs (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-02.mjs:137:102)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-02.mjs:150:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "finished": "2026-11-02T05:37:23.473Z"
+}

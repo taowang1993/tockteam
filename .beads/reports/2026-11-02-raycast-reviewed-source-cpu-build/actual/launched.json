@@ -1,0 +1,37 @@
+{
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "nonce": "20a7de0d136c6dc5e31e4488ebd04ebd5f9dbb3305b6f0ad4a348e157fe0e463",
+  "root": {
+    "pid": 64140,
+    "parent": 64136,
+    "group": 64140,
+    "uid": 501,
+    "birth": "Mon Nov 2 13:51:21 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-03.mjs"
+  },
+  "driver": {
+    "name": "launcher-next-build-cpu-driver-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-03.mjs",
+    "bytes": 26992,
+    "sha256": "5af4d8dfe669b3c73c917d84c6a6e2fa2e990ebbb50906deaef83ad7330f9fa6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794083",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26992",
+      "mtimeNs": "1793598092841164835",
+      "ctimeNs": "1793598092841164835"
+    }
+  },
+  "tmp": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/tmp.noindex",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794720",
+      "uid": "501",
+      "mode": "16832"
+    }
+  },
+  "startedAt": "2026-11-02T05:51:21.002Z"
+}

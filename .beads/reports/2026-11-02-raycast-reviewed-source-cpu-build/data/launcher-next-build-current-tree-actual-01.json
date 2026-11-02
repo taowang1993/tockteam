@@ -1,0 +1,166 @@
+{
+  "schema": "launcher-current-tree-terminal-admission/v1",
+  "observedAt": "2026-11-02T03:57:31.216Z",
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "nonce": "cf41d35d7bdd320ddf40128fcb7dada003abc778c510f17cd0a6ddeb6c396580",
+  "go": {
+    "name": "launcher-next-build-current-tree-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-go-01.json",
+    "bytes": 2225,
+    "sha256": "546953da0a508e7ef7911772c2ca12eaef3d2ff6975cfb544a67ef2f804d629a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521782767",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2225",
+      "mtimeNs": "1793591683331066744",
+      "ctimeNs": "1793591683331066744"
+    }
+  },
+  "recipe": {
+    "name": "launcher-next-build-compare-current-trees-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-compare-current-trees-02.mjs",
+    "bytes": 21478,
+    "sha256": "d7cbdc2eb4cccc92b89c9539ed9b1302e84198eb0a9edd44c1e9c34257477968",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521779960",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21478",
+      "mtimeNs": "1793591376898128883",
+      "ctimeNs": "1793591376898128883"
+    }
+  },
+  "wrapper": {
+    "name": "launcher-next-build-current-tree-wrapper-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-wrapper-01.mjs",
+    "bytes": 9601,
+    "sha256": "8a1dae7fd7bd48d00999ffcfc0697a09e317e94e8dc1e1b04c7f7db5f3f5c34a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521780519",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9601",
+      "mtimeNs": "1793591445328314245",
+      "ctimeNs": "1793591445328314245"
+    }
+  },
+  "review": {
+    "name": "launcher-next-build-current-tree-prelaunch-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-prelaunch-review-02.json",
+    "bytes": 10525,
+    "sha256": "218a5f7fa2112217fb2407a2396cb345a081175208b355b8ab5944a26420a076",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521782752",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10525",
+      "mtimeNs": "1793591636865498902",
+      "ctimeNs": "1793591636865498902"
+    }
+  },
+  "toolChunks": [
+    {
+      "chunk_id": "ef11d7",
+      "wall_time_seconds": 1.001924708,
+      "session_id": 43877,
+      "original_token_count": 25,
+      "output": "{\"event\":\"source-preflight-passed-opening-current-stage\",\"root\":\".stage\",\"expectedEntries\":292383}\n"
+    },
+    {
+      "chunk_id": "ccd1d5",
+      "wall_time_seconds": 20.001536417,
+      "session_id": 43877,
+      "original_token_count": 57,
+      "output": "{\"event\":\"current-stage-matched-progress\",\"entries\":25000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":50000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":75000,\"accepted\":false}\n"
+    },
+    {
+      "chunk_id": "01632e",
+      "wall_time_seconds": 5.001943792,
+      "session_id": 43877,
+      "original_token_count": 77,
+      "output": "{\"event\":\"current-stage-matched-progress\",\"entries\":100000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":125000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":150000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":175000,\"accepted\":false}\n"
+    },
+    {
+      "chunk_id": "b2cfe4",
+      "wall_time_seconds": 0.000007541,
+      "exit_code": 0,
+      "original_token_count": 644,
+      "output": "{\"event\":\"current-stage-matched-progress\",\"entries\":200000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":225000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":250000,\"accepted\":false}\n{\"event\":\"current-stage-matched-progress\",\"entries\":275000,\"accepted\":false}\n{\"event\":\"source-fully-sealed-starting-stage-finish\",\"entries\":292383}\n{\"event\":\"current-stage-post-read-started\"}\n{\"event\":\"current-stage-post-read-passed\",\"entries\":292383,\"files\":232813,\"directories\":40739,\"symlinks\":18831,\"fileBytes\":2626559813,\"postReadVerified\":true,\"metadataSha256\":\"a01f537d06b28c953643d99cdad2f51e779f23f3060e00f79df76a28acb88a53\"}\n{\"event\":\"current-trees-matched-read-only\",\"stage\":{\"entries\":292383,\"files\":232813,\"directories\":40739,\"symlinks\":18831,\"fileBytes\":2626559813,\"postReadVerified\":true,\"metadataSha256\":\"a01f537d06b28c953643d99cdad2f51e779f23f3060e00f79df76a28acb88a53\"},\"dist\":{\"entries\":225,\"files\":207,\"directories\":18,\"symlinks\":0,\"fileBytes\":66642672,\"postReadVerified\":true,\"metadataSha256\":\"f78acbd66768f43bc79d1d129322ebb8db868612cbd083a54b1edaf66c4c68af\"},\"proof\":{\"name\":\"launcher-next-build-current-tree-comparison-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-comparison-01.json\",\"bytes\":11968,\"sha256\":\"f16bd8d625825de8fe964eaac36ae3da5815b06022300b1d7a4cef253af68065\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521782902\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"11968\",\"mtimeNs\":\"1793591830757173794\",\"ctimeNs\":\"1793591830761739959\"}}}\n{\"event\":\"current-tree-comparison-execution-return\",\"succeeded\":true,\"proof\":{\"name\":\"launcher-next-build-current-tree-comparison-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-comparison-01.json\",\"bytes\":11968,\"sha256\":\"f16bd8d625825de8fe964eaac36ae3da5815b06022300b1d7a4cef253af68065\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521782902\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"11968\",\"mtimeNs\":\"1793591830757173794\",\"ctimeNs\":\"1793591830761739959\"}},\"errors\":[],\"returnReceipt\":{\"name\":\"launcher-next-build-current-tree-execution-return-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-execution-return-01.json\",\"bytes\":2728,\"sha256\":\"2d88d032b2f0e8a67bb9d40b33b4a4b87bf8bd184789692be46b1d22930451be\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521782905\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2728\",\"mtimeNs\":\"1793591830810393770\",\"ctimeNs\":\"1793591830810393770\"}},\"terminalReceiptRequired\":\"launcher-next-build-current-tree-actual-01.json\"}\n"
+    }
+  ],
+  "observedTerminal": {
+    "exitCode": 0,
+    "chunkId": "b2cfe4",
+    "toolSessionId": 43877,
+    "sessionRetired": true
+  },
+  "accepted": true,
+  "candidate": {
+    "name": "launcher-next-build-current-tree-comparison-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-comparison-01.json",
+    "bytes": 11968,
+    "sha256": "f16bd8d625825de8fe964eaac36ae3da5815b06022300b1d7a4cef253af68065",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521782902",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11968",
+      "mtimeNs": "1793591830757173794",
+      "ctimeNs": "1793591830761739959"
+    }
+  },
+  "executionReturn": {
+    "name": "launcher-next-build-current-tree-execution-return-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-execution-return-01.json",
+    "bytes": 2728,
+    "sha256": "2d88d032b2f0e8a67bb9d40b33b4a4b87bf8bd184789692be46b1d22930451be",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521782905",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2728",
+      "mtimeNs": "1793591830810393770",
+      "ctimeNs": "1793591830810393770"
+    }
+  },
+  "counts": {
+    "stage": {
+      "entries": 292383,
+      "files": 232813,
+      "directories": 40739,
+      "symlinks": 18831,
+      "fileBytes": 2626559813,
+      "postReadVerified": true,
+      "metadataSha256": "a01f537d06b28c953643d99cdad2f51e779f23f3060e00f79df76a28acb88a53"
+    },
+    "dist": {
+      "entries": 225,
+      "files": 207,
+      "directories": 18,
+      "symlinks": 0,
+      "fileBytes": 66642672,
+      "postReadVerified": true,
+      "metadataSha256": "f78acbd66768f43bc79d1d129322ebb8db868612cbd083a54b1edaf66c4c68af"
+    }
+  },
+  "checks": {
+    "observedExitZero": true,
+    "full7AndShaRechecked": true,
+    "nonceAndInputsMatched": true,
+    "emptyExecutionErrors": true,
+    "partialNameAbsent": true
+  },
+  "limits": {
+    "actualBuild": false,
+    "appPackageNativeAddonRun": false,
+    "futureWriteCustodyGranted": false,
+    "fullGoalComplete": false
+  }
+}

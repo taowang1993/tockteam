@@ -1,0 +1,113 @@
+{
+  "schema": "launcher-next-cpu-build-execution-return/v1",
+  "task": "tockteam-qwzg.10.5.12.9",
+  "nonce": "b8defd760f536ed5d5d87ff3ebd13e62315b149a6c8fe5dff67cf7a7a2944afd",
+  "started": "2026-11-02T05:37:22.642Z",
+  "finished": "2026-11-02T05:37:23.840Z",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f",
+    "dev": "16777234",
+    "ino": "521793901",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "marker": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f/owner.json",
+    "bytes": 1105,
+    "sha256": "81f52fda850f9a9cd1806f1bdbc8968559ed54c827de659a1eb2295a4160eb5b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793902",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1105",
+      "mtimeNs": "1793597842709918900",
+      "ctimeNs": "1793597842709918900"
+    }
+  },
+  "start": {
+    "name": "launcher-next-cpu-build-launch-started-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-started-01.json",
+    "bytes": 1257,
+    "sha256": "2aaf2da2161f427f94df174929e6d212537bca4fbcf1c1ddbe6a51f57d91c80d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793900",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1257",
+      "mtimeNs": "1793597842643597767",
+      "ctimeNs": "1793597842643597767"
+    }
+  },
+  "go": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-go-01.json",
+    "bytes": 2815,
+    "sha256": "4b5dd5ddd07647e0a666b041113d5e3c60fd0f50dfc0d0e2404f9871a234e1f1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793868",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2815",
+      "mtimeNs": "1793597806056325305",
+      "ctimeNs": "1793597806056325305"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-02.mjs",
+    "bytes": 24191,
+    "sha256": "f1a1a911ca4f1f4169d17a96f5746039ebd259c94f0ecee7620960c8d67cbd91",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24191",
+      "mtimeNs": "1793597563926296289",
+      "ctimeNs": "1793597563926296289"
+    }
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "supervisorClosed": true,
+  "supervisorResult": null,
+  "outerLog": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-outer-01.log",
+    "bytes": 917,
+    "sha256": "6c8af4be53ca9f3e1534fd241cabac25c05e4ca80470c4dfd23fe2c1f2d9b67e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793903",
+      "uid": "501",
+      "mode": "33152",
+      "size": "917",
+      "mtimeNs": "1793597843771256203",
+      "ctimeNs": "1793597843771256203"
+    }
+  },
+  "logCapture": {
+    "maxBytes": 1048576,
+    "observedBytes": 917,
+    "writtenBytes": 917,
+    "reservedBytes": 917,
+    "discardedBytes": 0,
+    "overflowed": false,
+    "failed": false
+  },
+  "logObserved": 917,
+  "interrupted": false,
+  "errorOverflow": false,
+  "allFailureTextsRetained": true,
+  "errors": [
+    "Error: Owned CPU supervisor exited unsuccessfully\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-02.mjs:132:49\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  ],
+  "scriptReturnedWithoutError": false,
+  "provisionalUntilExternalObservedToolExitZeroAndMatchingPins": true,
+  "limits": {
+    "stagingPackageAppOrNativeRuntimeRun": false,
+    "wholeGoalComplete": false
+  }
+}

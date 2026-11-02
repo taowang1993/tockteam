@@ -1,0 +1,31 @@
+{
+  "schema": "launcher-cpu-input-identity-format-correction/v1",
+  "corrects": "launcher-next-cpu-build-input-identity-diagnosis-01.json",
+  "correction": "The prior null-prototype wording was incorrect (its own identityHasNullPrototype:false already showed this). The pinned parser runs in a VM context and returns ordinary objects from that different realm. Strict deep equality rejects their prototype, while every own field and file hash matches. Normalizing the own-data identity into the current realm preserves all seven checks.",
+  "evidence": {
+    "identityHasNullPrototype": false,
+    "identityPrototypeSameAsRootObject": false,
+    "prototypeParentIsNull": true,
+    "constructorName": "Object",
+    "constructorSameAsRootObject": false,
+    "rawStrictEqualityRejects": true,
+    "normalizedStrictEqualityPasses": true,
+    "unchangedFileSha256": "e0fa78b80dbdb035ff385d212596a6e13c1c39068a31deeb93611d69a6d451a0",
+    "unchangedFileBytes": 134562,
+    "unchangedFull7": {
+      "dev": "16777234",
+      "ino": "474363397",
+      "uid": "501",
+      "mode": "33188",
+      "size": "134562",
+      "mtimeNs": "1793445301735666398",
+      "ctimeNs": "1793445301735666398"
+    }
+  },
+  "limits": {
+    "fileModified": false,
+    "authorityRebased": false,
+    "actualBuild": false,
+    "pidQueried": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "c13358",
+  "wall_time_seconds": 0.155040417,
+  "exit_code": 0,
+  "original_token_count": 326,
+  "output": "{\"pin\":{\"name\":\"launcher-next-cpu-build-actual-admission-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-actual-admission-02.json\",\"bytes\":29201,\"sha256\":\"d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796402\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"29201\",\"mtimeNs\":\"1793599151823056583\",\"ctimeNs\":\"1793599151823056583\"}},\"checks\":{\"externalToolExitZero\":true,\"allReceiptShaAndFull7BeforeAfter\":true,\"driverAndSupervisorComplete\":true,\"all3117SourceInputsUnchanged\":true,\"all292383StageEntriesUnchanged\":true,\"current225OutputsHashedAndPostReadVerified\":true,\"all207OutputFilesLinkCountOne\":true,\"currentHostShaFull7AndLinkCountOne\":true,\"hostBytesUnchanged\":true,\"actualSupervisorClosed\":true,\"allObservedInnerActorsStopped\":true,\"observedInnerActorCount\":18,\"allLogsDrainedAndWithinWriteCaps\":true,\"noNewSecurityAgentObserved\":true,\"cleanupAndTerminalInspectionPassed\":true,\"privateTmpRemoved\":true,\"gitCleanAtSameHead\":true,\"noOldActorQueries\":true},\"output\":{\"entries\":225,\"files\":207,\"directories\":18,\"symlinks\":0,\"fileBytes\":66656576,\"postReadVerified\":true,\"metadataSha256\":\"ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6\"},\"changedFileCount\":18,\"accepted\":true,\"gitClean\":true}\n"
+}

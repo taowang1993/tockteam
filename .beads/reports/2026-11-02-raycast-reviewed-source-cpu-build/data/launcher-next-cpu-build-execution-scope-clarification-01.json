@@ -1,0 +1,88 @@
+{
+  "schema": "launcher-cpu-build-execution-scope-clarification/v1",
+  "task": "tockteam-qwzg.10.5.12.9",
+  "finding": {
+    "priority": 2,
+    "kind": "Receipt Wording Ambiguity",
+    "status": "Clarified Without Changing Frozen Evidence",
+    "originalField": "limits.appGuiNativeRuntimeOrThirdPartyCommandExecuted",
+    "originalValue": false,
+    "issue": "The combined field can be read as denying all third-party executable activity even though the pinned process evidence explicitly records build tools."
+  },
+  "evidence": {
+    "admission": {
+      "name": "launcher-next-cpu-build-actual-admission-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-actual-admission-02.json",
+      "bytes": 29201,
+      "sha256": "d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796402",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29201",
+        "mtimeNs": "1793599151823056583",
+        "ctimeNs": "1793599151823056583"
+      }
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/supervisor-result.json",
+      "bytes": 32354,
+      "sha256": "c4b2229f5940d1ff068a371321e14d6ef2e463a9eb4e0bbb3537e234df962f19",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796332",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32354",
+        "mtimeNs": "1793598977850278383",
+        "ctimeNs": "1793598977850278383"
+      }
+    },
+    "driver": {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/driver-result.json",
+      "bytes": 4449,
+      "sha256": "ae6b5d8359199665ebc0a0621e1532734e450d232c760deda49be1f6024c7a52",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796331",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4449",
+        "mtimeNs": "1793598977588330013",
+        "ctimeNs": "1793598977588330013"
+      }
+    },
+    "observedInnerProcessCount": 18
+  },
+  "clarifiedClaims": {
+    "buildToolchainCommandsDidExecute": true,
+    "examples": [
+      "Git",
+      "bsdtar",
+      "esbuild",
+      "clang/clang++",
+      "ld",
+      "TypeScript tsc via staged Node"
+    ],
+    "raycastExtensionExposedRuntimeCommandsExecuted": false,
+    "producedNativeHelpersOrAddonsExecutedOrLoaded": false,
+    "electronAppGuiOrNativeRuntimeVerificationRun": false,
+    "stagingPackagingOrInstallationRun": false,
+    "newBundledDigestsApprovedForRuntime": false,
+    "thirdPartyProcessAbsenceClaimed": false
+  },
+  "meaning": "Within this Raycast compatibility task, third-party command meant a Raycast extension command exposed to users. Build-tool execution was expressly authorized and observed. This addendum is the authoritative standalone interpretation of the combined false field; it makes no claim that all third-party executable or dependency code was absent.",
+  "limits": {
+    "observedActorsOnly": true,
+    "installedToolDependencyTreeIntegrityUnsealed": true,
+    "hostileSameUserConfinementClaimed": false,
+    "fullGoalComplete": false
+  },
+  "preservation": {
+    "supervisorDriverAndAdmissionUnchanged": true,
+    "noProductRebuildOrRuntimeReplay": true,
+    "noOldProcessOrSessionQueries": true
+  },
+  "createdAt": "2026-11-02T06:02:03.224Z"
+}

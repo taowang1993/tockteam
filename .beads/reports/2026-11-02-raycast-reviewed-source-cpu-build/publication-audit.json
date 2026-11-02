@@ -1,0 +1,577 @@
+{
+  "schema": "launcher-next-cpu-build-publication-audit/v1",
+  "result": "verified",
+  "index": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/archive-index.json",
+    "bytes": 51294,
+    "sha256": "570d27d4402575e45029d8164213133a88cdda356d0fb93272cc3f1e403f408b",
+    "full7": "16777234:521796818:501:33152:51294:1793599665319961456:1793599665319961456",
+    "sourceHead": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+    "entryCount": 65
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/report.md",
+    "bytes": 7421,
+    "sha256": "5e2058f7ac3dce0becb4a33e45e1a3d27a0c26a324b99e56534fdae885de7172",
+    "full7": "16777234:521796817:501:33152:7421:1793599665254201834:1793599665254201834",
+    "nlink": 1
+  },
+  "directories": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build",
+      "dev": "16777234",
+      "ino": "521796746",
+      "uid": "501",
+      "mode": "16832"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual",
+      "dev": "16777234",
+      "ino": "521796747",
+      "uid": "501",
+      "mode": "16832"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/first-attempt",
+      "dev": "16777234",
+      "ino": "521796748",
+      "uid": "501",
+      "mode": "16832"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/tools",
+      "dev": "16777234",
+      "ino": "521796749",
+      "uid": "501",
+      "mode": "16832"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/data",
+      "dev": "16777234",
+      "ino": "521796750",
+      "uid": "501",
+      "mode": "16832"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/logs",
+      "dev": "16777234",
+      "ino": "521796751",
+      "uid": "501",
+      "mode": "16832"
+    }
+  ],
+  "tree": {
+    "expectedFiles": 67,
+    "observedFiles": 67,
+    "copies": 65,
+    "rootMembersExact": true,
+    "allSubdirectoryMembersExact": true,
+    "allowlistExact": true,
+    "extraOrMissingEntries": 0
+  },
+  "verifiedCopies": {
+    "count": 65,
+    "bytes": 2320295,
+    "sourceBytesAndShaMatchIndex": true,
+    "targetBytesShaAndFull7MatchIndex": true,
+    "allNlinkOne": true,
+    "largeDataset": {
+      "relative": "data/launcher-next-build-current-input-snapshot-01.json",
+      "bytes": 1454762,
+      "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+      "full7": "16777234:521796764:501:33152:1454762:1793599665067472277:1793599665067472277",
+      "streamedBytes": 1454762,
+      "retainedOrParsed": false
+    }
+  },
+  "targets": [
+    {
+      "relative": "actual/before.json",
+      "bytes": 2454,
+      "sha256": "8bc688c025e31a43fda8e1c35c71026136fff3de63b8598f4bfd74eb741626a2",
+      "full7": "16777234:521796752:501:33152:2454:1793599665019282532:1793599665019282532",
+      "nlink": 1
+    },
+    {
+      "relative": "actual/driver-result.json",
+      "bytes": 4449,
+      "sha256": "ae6b5d8359199665ebc0a0621e1532734e450d232c760deda49be1f6024c7a52",
+      "full7": "16777234:521796753:501:33152:4449:1793599665024783651:1793599665024783651",
+      "nlink": 1
+    },
+    {
+      "relative": "actual/driver.log",
+      "bytes": 5655,
+      "sha256": "14912ec52e3b9dae591a5d4f88bf6a5ad737a0048342894325f8296c81aeef41",
+      "full7": "16777234:521796754:501:33152:5655:1793599665028502731:1793599665028502731",
+      "nlink": 1
+    },
+    {
+      "relative": "actual/launched.json",
+      "bytes": 1252,
+      "sha256": "bdf3dbedfe28a487200808c0b96e1fa87af09963c4a9769f97347054cbe1ad33",
+      "full7": "16777234:521796755:501:33152:1252:1793599665032594902:1793599665032594902",
+      "nlink": 1
+    },
+    {
+      "relative": "actual/outputs.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "full7": "16777234:521796756:501:33152:35153:1793599665036374608:1793599665036374608",
+      "nlink": 1
+    },
+    {
+      "relative": "actual/owner.json",
+      "bytes": 1105,
+      "sha256": "84dc15ba1b89b651f856e4e7ae13b42e2fec75ab70f0d9907550cecb9e8b650c",
+      "full7": "16777234:521796757:501:33152:1105:1793599665040263650:1793599665040263650",
+      "nlink": 1
+    },
+    {
+      "relative": "actual/supervisor-result.json",
+      "bytes": 32354,
+      "sha256": "c4b2229f5940d1ff068a371321e14d6ef2e463a9eb4e0bbb3537e234df962f19",
+      "full7": "16777234:521796758:501:33152:32354:1793599665043256881:1793599665043256881",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-authenticated-dist-baseline-01.json",
+      "bytes": 44137,
+      "sha256": "f0653b95199db7e9583b272703659e46a322355174f20388aa7a39a831defd14",
+      "full7": "16777234:521796759:501:33152:44137:1793599665046338572:1793599665046338572",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-cpu-build-archive-inputs-01.json",
+      "bytes": 29756,
+      "sha256": "da02f7b11b51caf34b9b18b74e036125dc1c739fc9c485137056428d43f379d9",
+      "full7": "16777234:521796760:501:33152:29756:1793599665050371201:1793599665050371201",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-cpu-driver-review-01.json",
+      "bytes": 9891,
+      "sha256": "d92d7ad01832fd4c52a7ef0e651945a34a9c71125ac906079218c86bc005977e",
+      "full7": "16777234:521796761:501:33152:9891:1793599665054340578:1793599665054340578",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-cpu-realm-fix-review-01.json",
+      "bytes": 7910,
+      "sha256": "54c5bb9948ddd40040ed5acc4691a56b8052b168e5c307465d82a4c9a1374d10",
+      "full7": "16777234:521796762:501:33152:7910:1793599665058396207:1793599665058396207",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-cpu-supervisor-review-02.json",
+      "bytes": 14097,
+      "sha256": "b51a43b6b12e2e3ae78b6cc0fb26e2a4963a5366f1ad27b97d866a6a9eeb8f33",
+      "full7": "16777234:521796763:501:33152:14097:1793599665062440210:1793599665062440210",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-current-input-snapshot-01.json",
+      "bytes": 1454762,
+      "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+      "full7": "16777234:521796764:501:33152:1454762:1793599665067472277:1793599665067472277",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-current-input-snapshot-actual-01.json",
+      "bytes": 8478,
+      "sha256": "8a352defffe9df09109de0c2d65daa31b81ff94dd59018f4f7b25c63df23b152",
+      "full7": "16777234:521796765:501:33152:8478:1793599665072359674:1793599665072359674",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-current-input-snapshot-seal-01.json",
+      "bytes": 4358,
+      "sha256": "66d7c6df988c570794f31a67edca5b5fdc8721a6a78ac433c6b88cc2a40871b9",
+      "full7": "16777234:521796766:501:33152:4358:1793599665076530430:1793599665076530430",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-current-tree-actual-01.json",
+      "bytes": 8645,
+      "sha256": "68494d39c6f355901a2e43a12668cbfa9f109c2267e215f7e524f264c4ff63db",
+      "full7": "16777234:521796767:501:33152:8645:1793599665080385596:1793599665080385596",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-mutable-output-custody-01.json",
+      "bytes": 2230,
+      "sha256": "37310dc4108f95d93b0c1d3455d8820f9bce97c26c5b326e151585e2b550a7f0",
+      "full7": "16777234:521796768:501:33152:2230:1793599665084314097:1793599665084314097",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-build-preparation-acceptance-01.json",
+      "bytes": 9933,
+      "sha256": "106c753c93c7000a00275188f6b83f6adf33230a9049ecbf9253cce8cbbee454",
+      "full7": "16777234:521796769:501:33152:9933:1793599665088348601:1793599665088348601",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-actual-admission-02.json",
+      "bytes": 29201,
+      "sha256": "d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4",
+      "full7": "16777234:521796770:501:33152:29201:1793599665092299811:1793599665092299811",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-admission-reader-errors-01.json",
+      "bytes": 3808,
+      "sha256": "a38ef0ae341fbd4525325a94f25f9bb2aff2396b93e7561f386634975f8c977d",
+      "full7": "16777234:521796771:501:33152:3808:1793599665098930453:1793599665098930453",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-execution-return-01.json",
+      "bytes": 3704,
+      "sha256": "d28bcef9403a0f4ed79574d29b3cd5f54fe38452d5cab9d7b7621ee47e8950f3",
+      "full7": "16777234:521796772:501:33152:3704:1793599665106768872:1793599665106768872",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-execution-return-02.json",
+      "bytes": 3922,
+      "sha256": "10e1abe37b16001bdcd30f31a937439eb9dd46758907c218a5ce9f5976275522",
+      "full7": "16777234:521796773:501:33152:3922:1793599665110168028:1793599665110168028",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-execution-scope-clarification-01.json",
+      "bytes": 3460,
+      "sha256": "2f52d06959cf3671e6661a096dd87684efd67aec00679bceb307da3584d17e4c",
+      "full7": "16777234:521796774:501:33152:3460:1793599665113139592:1793599665113139592",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-final-evidence-review-01.json",
+      "bytes": 24258,
+      "sha256": "9ad60e8af97a3d522b5373e1927e4120f56fbef41f22aeeeb966488fa4d5ab5e",
+      "full7": "16777234:521796815:501:33152:24258:1793599665247223309:1793599665247223309",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-first-attempt-assessment-01.json",
+      "bytes": 6319,
+      "sha256": "3eeb1dc82b30706a6e750998f7fbaa5636a5a41379501ac7eabde7c81a44df6e",
+      "full7": "16777234:521796775:501:33152:6319:1793599665116221408:1793599665116221408",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-go-01.json",
+      "bytes": 2815,
+      "sha256": "4b5dd5ddd07647e0a666b041113d5e3c60fd0f50dfc0d0e2404f9871a234e1f1",
+      "full7": "16777234:521796776:501:33152:2815:1793599665119202472:1793599665119202472",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-go-02.json",
+      "bytes": 3523,
+      "sha256": "bade4d8202742e0282ca0934ea0a5798773f3befd2a9f212af4387dba94144d4",
+      "full7": "16777234:521796777:501:33152:3523:1793599665123396271:1793599665123396271",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-input-identity-diagnosis-correction-02.json",
+      "bytes": 1323,
+      "sha256": "0263dc80311e4469a9ab230ef098c5012f0dd6a556c3b06ae5581b092f8b8788",
+      "full7": "16777234:521796778:501:33152:1323:1793599665127329522:1793599665127329522",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-launch-proposal-01.json",
+      "bytes": 876,
+      "sha256": "d92002ba510fa664edefc138ae7255f26d72c4103c18e09ff37a80f128654d30",
+      "full7": "16777234:521796779:501:33152:876:1793599665131195355:1793599665131195355",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-launch-proposal-02.json",
+      "bytes": 876,
+      "sha256": "8afd3f97d2e68c8d1c7c470fb9b29e7759f83db02081a2065043e47b95a5f2d5",
+      "full7": "16777234:521796780:501:33152:876:1793599665134308839:1793599665134308839",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-launch-started-02.json",
+      "bytes": 1257,
+      "sha256": "9ef3e132dd5a70dc93135617a76d95791e59faf88ca27cc12848122373434686",
+      "full7": "16777234:521796781:501:33152:1257:1793599665138231173:1793599665138231173",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-owner-locator-01.json",
+      "bytes": 2500,
+      "sha256": "6f532608cecb2ea458b91442c0855e12fb69cfc5f93f44d4a1d9e14640c9995a",
+      "full7": "16777234:521796782:501:33152:2500:1793599665141208071:1793599665141208071",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-owner-locator-02.json",
+      "bytes": 2500,
+      "sha256": "ca7874f1e3775460882b7ab53ab61d4f79f566f1d74e7003f084a41c1b89ac03",
+      "full7": "16777234:521796783:501:33152:2500:1793599665144153217:1793599665144153217",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-prelaunch-review-01.json",
+      "bytes": 13649,
+      "sha256": "9c085d5b8493eb6ba316c8f7d30cb19960ef3fbbd8a4379dd513763ad4059bee",
+      "full7": "16777234:521796784:501:33152:13649:1793599665147148615:1793599665147148615",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-prelaunch-review-02.json",
+      "bytes": 7959,
+      "sha256": "fdc400540650e030e423be62fbb6daa42b4d2f91f7b9519ee7fa269c2ca2ba17",
+      "full7": "16777234:521796785:501:33152:7959:1793599665150274307:1793599665150274307",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-build-root-admission-tool-return-01.json",
+      "bytes": 1540,
+      "sha256": "2c2f255b17d023ce70ba078b11bb8c04694ff85c4532dfa2764bcbf224e06a1c",
+      "full7": "16777234:521796786:501:33152:1540:1793599665153137119:1793599665153137119",
+      "nlink": 1
+    },
+    {
+      "relative": "data/launcher-next-cpu-input-realm-consumer-check-01.json",
+      "bytes": 2077,
+      "sha256": "d84066e73d1e885e4608302e57171ddcb78e9d4846e5415ac78dacad07471c89",
+      "full7": "16777234:521796787:501:33152:2077:1793599665156092932:1793599665156092932",
+      "nlink": 1
+    },
+    {
+      "relative": "first-attempt/driver-result.json",
+      "bytes": 1294,
+      "sha256": "87c57a6d98ae46a98dfbe96bb262c1bb24fac0c9996afbdd718f4b3870b02346",
+      "full7": "16777234:521796788:501:33152:1294:1793599665159131498:1793599665159131498",
+      "nlink": 1
+    },
+    {
+      "relative": "first-attempt/supervisor-result.json",
+      "bytes": 5233,
+      "sha256": "0c89a8a4c24712c120673e917926b3aafc320763986381c54edb6774ac07866f",
+      "full7": "16777234:521796789:501:33152:5233:1793599665162177980:1793599665162177980",
+      "nlink": 1
+    },
+    {
+      "relative": "logs/launcher-next-cpu-build-outer-02.log",
+      "bytes": 609,
+      "sha256": "0c455712ffcc0c44e28493defacbe17a3fa051252bcecaa155737cb662d98181",
+      "full7": "16777234:521796790:501:33152:609:1793599665165200295:1793599665165200295",
+      "nlink": 1
+    },
+    {
+      "relative": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-01",
+      "bytes": 60000,
+      "sha256": "16b091dd0819d0710f52c6262f571a35addd8686fd3b3f6c993b50e73990f197",
+      "full7": "16777234:521796791:501:33152:60000:1793599665168354488:1793599665168354488",
+      "nlink": 1
+    },
+    {
+      "relative": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-02",
+      "bytes": 60000,
+      "sha256": "c78c88d602579f0d128955554ac0be348a2448c8ff990daadee2e43ddd106d32",
+      "full7": "16777234:521796792:501:33152:60000:1793599665172359532:1793599665172359532",
+      "nlink": 1
+    },
+    {
+      "relative": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-03",
+      "bytes": 60000,
+      "sha256": "56bd6ccc5a574b6061fe03147615f861213c2e5dda47029d908c61c1e471934e",
+      "full7": "16777234:521796793:501:33152:60000:1793599665176282450:1793599665176282450",
+      "nlink": 1
+    },
+    {
+      "relative": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-04",
+      "bytes": 105,
+      "sha256": "25e66705608e443d99fd360f2a6346856123e21054921418a224999b5b9dcd80",
+      "full7": "16777234:521796794:501:33152:105:1793599665180197534:1793599665180197534",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-bounded-log-01.mjs",
+      "bytes": 1454,
+      "sha256": "cec8eb01b3dd30b76bc4ba8a7c39efaa2c1f5507ca110fce8f3df16bb4200e83",
+      "full7": "16777234:521796795:501:33152:1454:1793599665183162098:1793599665183162098",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-cpu-loop-01.mjs",
+      "bytes": 1717,
+      "sha256": "bc212f459ca07f3bb0e6099f73811da08f6448d552e526d9a1158eb0d0808f28",
+      "full7": "16777234:521796796:501:33152:1717:1793599665186265748:1793599665186265748",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-gzip-01.mjs",
+      "bytes": 4383,
+      "sha256": "ce3a3ab61a1f8cbbbceac27002e36a5556bcd325fb5cd144abd154cd3299d5d7",
+      "full7": "16777234:521796797:501:33152:4383:1793599665190157040:1793599665190157040",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "full7": "16777234:521796798:501:33152:11023:1793599665193172855:1793599665193172855",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "full7": "16777234:521796799:501:33152:2672:1793599665196105168:1793599665196105168",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-process-custody-01.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "full7": "16777234:521796800:501:33152:3905:1793599665199221485:1793599665199221485",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-sealed-gzip-tree-01.mjs",
+      "bytes": 7261,
+      "sha256": "cdad0a4ec9191115180a23aee852d7b700dc278736b8dd4aa5af0b74febb4722",
+      "full7": "16777234:521796801:501:33152:7261:1793599665202249550:1793599665202249550",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "full7": "16777234:521796802:501:33152:4997:1793599665205209280:1793599665205209280",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "full7": "16777234:521796803:501:33152:7904:1793599665208178511:1793599665208178511",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-build-tree-verifier-01.mjs",
+      "bytes": 13944,
+      "sha256": "58d3255aff0746d5c4396b4f040eeafa5d1b94491ddb4d8ee74440b8f2736630",
+      "full7": "16777234:521796804:501:33152:13944:1793599665211130824:1793599665211130824",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-build-cpu-driver-02.mjs",
+      "bytes": 26960,
+      "sha256": "b0565824dea0997fd54d802e75667e54f34c679d82aa70a5b29c3eda7c63a56a",
+      "full7": "16777234:521796805:501:33152:26960:1793599665214178890:1793599665214178890",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-build-cpu-driver-03.mjs",
+      "bytes": 26992,
+      "sha256": "5af4d8dfe669b3c73c917d84c6a6e2fa2e990ebbb50906deaef83ad7330f9fa6",
+      "full7": "16777234:521796806:501:33152:26992:1793599665217351542:1793599665217351542",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-build-cpu-supervisor-04.mjs",
+      "bytes": 27191,
+      "sha256": "23c975fd907ce1273b071aabb14a86e833acbecfe9f0dd02772d9517986e6f6c",
+      "full7": "16777234:521796807:501:33152:27191:1793599665221206374:1793599665221206374",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-build-cpu-supervisor-05.mjs",
+      "bytes": 27191,
+      "sha256": "6c81a38565e0053c49c5e8905afaf78e6cd4d55eda33aaf1640ed5b33c59ea5c",
+      "full7": "16777234:521796808:501:33152:27191:1793599665224153438:1793599665224153438",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-cpu-build-launch-02.mjs",
+      "bytes": 24191,
+      "sha256": "f1a1a911ca4f1f4169d17a96f5746039ebd259c94f0ecee7620960c8d67cbd91",
+      "full7": "16777234:521796809:501:33152:24191:1793599665227212920:1793599665227212920",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-cpu-build-launch-03.mjs",
+      "bytes": 24545,
+      "sha256": "55b2bc15468f7b0fe582cb577813ab9330047bc3fde0ecb1dc0300276d5145cf",
+      "full7": "16777234:521796810:501:33152:24545:1793599665230280444:1793599665230280444",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-cpu-build-outer-bootstrap-02.mjs",
+      "bytes": 5700,
+      "sha256": "d98ad9b9ea7dd2b7610fed273183f15a6b14a5d2145762b1a157b6cc5bea2b61",
+      "full7": "16777234:521796811:501:33152:5700:1793599665234233446:1793599665234233446",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-cpu-build-publish-01.mjs",
+      "bytes": 46987,
+      "sha256": "5766abad602a79499db4993d89cd90caaba7eee8cd198076c34801a399d18833",
+      "full7": "16777234:521796816:501:33152:46987:1793599665250272249:1793599665250272249",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-cpu-build-root-admission-02.mjs",
+      "bytes": 29099,
+      "sha256": "ce50b34718295de323d190a7c1f44c0493fa925c7448af43ad0237b20112f196",
+      "full7": "16777234:521796812:501:33152:29099:1793599665237266428:1793599665237266428",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/launcher-next-cpu-build-root-admission-03.mjs",
+      "bytes": 30276,
+      "sha256": "84e74babca7e1f085b0e348f7811bba5019214b24be47dc67ad8551592947511",
+      "full7": "16777234:521796813:501:33152:30276:1793599665241159137:1793599665241159137",
+      "nlink": 1
+    },
+    {
+      "relative": "tools/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "full7": "16777234:521796814:501:33152:12476:1793599665244171660:1793599665244171660",
+      "nlink": 1
+    }
+  ],
+  "rawReaderParts": {
+    "count": 4,
+    "bytes": 180105,
+    "sha256": "46b51d132f52acd09ed36862b76b5ebeaeb0c87152647ef7ea335700e569ab4e",
+    "matchesCopiedReaderErrorRecord": true
+  },
+  "finalReviewCopy": {
+    "relative": "data/launcher-next-cpu-build-final-evidence-review-01.json",
+    "verdict": "EVIDENCE_ACCEPTED_WITH_SCOPE_CLARIFICATION",
+    "accepted": true,
+    "confirmedFindingCount": 0
+  },
+  "reportChecks": {
+    "sourceCheckpointPresent": true,
+    "buildOutputSummaryPresent": true,
+    "stagedAndSourceCountsPresent": true,
+    "explicitNonAtomicLimitPresent": true,
+    "nativeNotLoadedLimitPresent": true,
+    "noAppOrInstallLimitPresent": true
+  },
+  "effects": {
+    "sourceOrProductModified": false,
+    "buildReplayed": false,
+    "appPackageInstallOrNativeRuntimeRun": false,
+    "sessionOrPidQueried": false,
+    "externalSourcePathsRead": false
+  },
+  "limits": {
+    "onlyArchiveCopiesVerified": true,
+    "noOriginalSourcesRead": true,
+    "noNewSourceValidationClaimed": true,
+    "noNewBuildEvidenceClaimed": true
+  }
+}

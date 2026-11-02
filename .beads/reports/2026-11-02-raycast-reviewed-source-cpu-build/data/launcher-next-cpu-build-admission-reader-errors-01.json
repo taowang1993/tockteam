@@ -1,0 +1,84 @@
+{
+  "schema": "launcher-next-cpu-build-admission-reader-errors/v1",
+  "receiptRead": {
+    "chunkId": "c283c8",
+    "exitCode": 0,
+    "originalTokenCount": 45179,
+    "toolOutputBytes": 180105,
+    "toolOutputSha256": "46b51d132f52acd09ed36862b76b5ebeaeb0c87152647ef7ea335700e569ab4e",
+    "rawOrderedParts": [
+      {
+        "name": "launcher-next-cpu-build-receipt-read-truncated-01.part-01",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-01",
+        "bytes": 60000,
+        "sha256": "16b091dd0819d0710f52c6262f571a35addd8686fd3b3f6c993b50e73990f197",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796376",
+          "uid": "501",
+          "mode": "33152",
+          "size": "60000",
+          "mtimeNs": "1793599136177606811",
+          "ctimeNs": "1793599136177606811"
+        }
+      },
+      {
+        "name": "launcher-next-cpu-build-receipt-read-truncated-01.part-02",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-02",
+        "bytes": 60000,
+        "sha256": "c78c88d602579f0d128955554ac0be348a2448c8ff990daadee2e43ddd106d32",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796377",
+          "uid": "501",
+          "mode": "33152",
+          "size": "60000",
+          "mtimeNs": "1793599136182242964",
+          "ctimeNs": "1793599136182242964"
+        }
+      },
+      {
+        "name": "launcher-next-cpu-build-receipt-read-truncated-01.part-03",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-03",
+        "bytes": 60000,
+        "sha256": "56bd6ccc5a574b6061fe03147615f861213c2e5dda47029d908c61c1e471934e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796378",
+          "uid": "501",
+          "mode": "33152",
+          "size": "60000",
+          "mtimeNs": "1793599136185869727",
+          "ctimeNs": "1793599136185869727"
+        }
+      },
+      {
+        "name": "launcher-next-cpu-build-receipt-read-truncated-01.part-04",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-04",
+        "bytes": 105,
+        "sha256": "25e66705608e443d99fd360f2a6346856123e21054921418a224999b5b9dcd80",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796379",
+          "uid": "501",
+          "mode": "33152",
+          "size": "105",
+          "mtimeNs": "1793599136190256210",
+          "ctimeNs": "1793599136190256210"
+        }
+      }
+    ],
+    "parseError": "SyntaxError: Unexpected token W in truncated tool output; no build repeated"
+  },
+  "firstAdmission": {
+    "chunk_id": "56faca",
+    "wall_time_seconds": 0.000006375,
+    "exit_code": 1,
+    "original_token_count": 140,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'c707508c362b24f7d9b616bd2560f38ac1a234da'\n\n    at file:///Users/taowang/projects/tockteam/[eval1]:84:74\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: 'c707508c362b24f7d9b616bd2560f38ac1a234da',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+    "phase": "Before current-output hash and before admission publication",
+    "cause": "Outer execution-return has nonce but no direct head field; exact head is in its pinned launch/GO and inner driver/supervisor records"
+  },
+  "productBuildRetried": false,
+  "existingArtifactsModified": false
+}

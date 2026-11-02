@@ -1,0 +1,73 @@
+{
+  "schema": "launcher-next-cpu-build-owner-locator/v1",
+  "task": "tockteam-qwzg.10.5.12.9",
+  "nonce": "b8defd760f536ed5d5d87ff3ebd13e62315b149a6c8fe5dff67cf7a7a2944afd",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f",
+    "dev": "16777234",
+    "ino": "521793901",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "marker": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f/owner.json",
+    "bytes": 1105,
+    "sha256": "81f52fda850f9a9cd1806f1bdbc8968559ed54c827de659a1eb2295a4160eb5b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793902",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1105",
+      "mtimeNs": "1793597842709918900",
+      "ctimeNs": "1793597842709918900"
+    }
+  },
+  "go": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-go-01.json",
+    "bytes": 2815,
+    "sha256": "4b5dd5ddd07647e0a666b041113d5e3c60fd0f50dfc0d0e2404f9871a234e1f1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793868",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2815",
+      "mtimeNs": "1793597806056325305",
+      "ctimeNs": "1793597806056325305"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-02.mjs",
+    "bytes": 24191,
+    "sha256": "f1a1a911ca4f1f4169d17a96f5746039ebd259c94f0ecee7620960c8d67cbd91",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24191",
+      "mtimeNs": "1793597563926296289",
+      "ctimeNs": "1793597563926296289"
+    }
+  },
+  "supervisor": {
+    "name": "launcher-next-build-cpu-supervisor-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-supervisor-04.mjs",
+    "bytes": 27191,
+    "sha256": "23c975fd907ce1273b071aabb14a86e833acbecfe9f0dd02772d9517986e6f6c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521793145",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27191",
+      "mtimeNs": "1793596894096884114",
+      "ctimeNs": "1793596894096884114"
+    }
+  },
+  "supervisorPid": 63466,
+  "parentPid": 63455,
+  "started": "2026-11-02T05:37:22.642Z",
+  "notice": "These are actual fresh handles for this live tool run, never a source for later recovered numerical signal authority."
+}

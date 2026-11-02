@@ -1,0 +1,90 @@
+{
+  "schema": "launcher-next-cpu-build-go/v1",
+  "state": "Admitted for One CPU Build",
+  "task": "tockteam-qwzg.10.5.12.9",
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "source": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "nonce": "20a7de0d136c6dc5e31e4488ebd04ebd5f9dbb3305b6f0ad4a348e157fe0e463",
+  "ownerPath": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675",
+  "proposal": {
+    "name": "launcher-next-cpu-build-launch-proposal-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-proposal-02.json",
+    "bytes": 876,
+    "sha256": "8afd3f97d2e68c8d1c7c470fb9b29e7759f83db02081a2065043e47b95a5f2d5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794416",
+      "uid": "501",
+      "mode": "33152",
+      "size": "876",
+      "mtimeNs": "1793598400897727393",
+      "ctimeNs": "1793598400897727393"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-03.mjs",
+    "bytes": 24545,
+    "sha256": "55b2bc15468f7b0fe582cb577813ab9330047bc3fde0ecb1dc0300276d5145cf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794418",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24545",
+      "mtimeNs": "1793598400970468018",
+      "ctimeNs": "1793598400970468018"
+    }
+  },
+  "peer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-prelaunch-review-02.json",
+    "bytes": 7959,
+    "sha256": "fdc400540650e030e423be62fbb6daa42b4d2f91f7b9519ee7fa269c2ca2ba17",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521794681",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7959",
+      "mtimeNs": "1793598637273533894",
+      "ctimeNs": "1793598637273533894"
+    }
+  },
+  "scope": [
+    "dist",
+    "host.d.ts"
+  ],
+  "singleUse": true,
+  "rootReview": {
+    "allThreeReferencesApplied": true,
+    "findingsRemaining": 0,
+    "scope": "Fresh second attempt using exact reviewed driver03/supervisor05 and launch03. VM identity prototypes normalized without changing original input dataset or digest. Current3117 source/stage/dist/nlink guards, compile only, all observed cleanup and external Tool0/pin admission required.",
+    "ownership": "Fresh Codex inventory has only Launcher active; Review Tocktutor notLoaded. Reviewer completed narrow read-only review. Root sole repository writer.",
+    "outerJobControl": "Private tool PTY with login:false; actual new child handles, no foreground user app or recovered numerical signal authority."
+  },
+  "priorAttempt": {
+    "state": "Failed and Frozen Before Builder Import",
+    "session": 11599,
+    "neverQueryOrReplay": true,
+    "assessment": {
+      "name": "launcher-next-cpu-build-first-attempt-assessment-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-first-attempt-assessment-01.json",
+      "bytes": 6319,
+      "sha256": "3eeb1dc82b30706a6e750998f7fbaa5636a5a41379501ac7eabde7c81a44df6e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521794392",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6319",
+        "mtimeNs": "1793598346406798816",
+        "ctimeNs": "1793598346406798816"
+      }
+    }
+  },
+  "limits": {
+    "noAutomaticReplay": true,
+    "preserveUnknownOrPartial": true,
+    "noStageResolverOrStagingPackageAppOrNativeRuntime": true,
+    "fullGoalComplete": false
+  }
+}

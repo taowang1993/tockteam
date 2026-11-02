@@ -1,0 +1,74 @@
+{
+  "schema": "launcher-mutable-output-custody-readiness/v1",
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "admittedComparison": {
+    "name": "launcher-next-build-current-tree-comparison-01.json",
+    "bytes": 11968,
+    "sha256": "f16bd8d625825de8fe964eaac36ae3da5815b06022300b1d7a4cef253af68065",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521782902",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11968",
+      "mtimeNs": "1793591830757173794",
+      "ctimeNs": "1793591830761739959"
+    }
+  },
+  "baseline": {
+    "name": "launcher-next-build-authenticated-dist-baseline-01.json",
+    "bytes": 44137,
+    "sha256": "f0653b95199db7e9583b272703659e46a322355174f20388aa7a39a831defd14",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521777033",
+      "uid": "501",
+      "mode": "33152",
+      "size": "44137",
+      "mtimeNs": "1793587873169985500",
+      "ctimeNs": "1793587873169985500"
+    }
+  },
+  "dist": {
+    "entries": 225,
+    "files": 207,
+    "directories": 18,
+    "symlinks": 0,
+    "fileBytes": 66642672,
+    "postReadVerified": true,
+    "metadataSha256": "f78acbd66768f43bc79d1d129322ebb8db868612cbd083a54b1edaf66c4c68af"
+  },
+  "regularOutputFiles": 207,
+  "allOutputLinkCountsOne": true,
+  "hostDeclaration": {
+    "path": "host.d.ts",
+    "bytes": 22236,
+    "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488313",
+      "uid": "501",
+      "mode": "33188",
+      "size": "22236",
+      "mtimeNs": "1793461967464614653",
+      "ctimeNs": "1793461967464614653"
+    },
+    "nlink": "1",
+    "matchesGitBlob": true
+  },
+  "mutablePathCount": 208,
+  "mutableIdentitySha256": "6613f07d911bf4a0db3beaddf4b6e0c9605c3f9b4d7390551bb0528a44ebc513",
+  "scope": [
+    "dist",
+    "host.d.ts"
+  ],
+  "limits": {
+    "existingFilesModified": false,
+    "currentFullStageRescanned": false,
+    "actualBuild": false,
+    "appPackageNativeAddonRun": false,
+    "futureWriteCustodyGranted": false,
+    "fullGoalComplete": false
+  },
+  "note": "Readiness observation only; the actual build must repeat identity/link-count guards immediately before mutation under its own single-use GO."
+}

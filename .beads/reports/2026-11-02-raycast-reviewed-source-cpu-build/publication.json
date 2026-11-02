@@ -1,0 +1,101 @@
+{
+  "schema": "launcher-reviewed-cpu-build-publication-acceptance/v1",
+  "accepted": true,
+  "baseArchive": {
+    "files": 67,
+    "copiedFiles": 65,
+    "copiedBytes": 2320295,
+    "index": {
+      "relative": "archive-index.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/archive-index.json",
+      "bytes": 51294,
+      "sha256": "570d27d4402575e45029d8164213133a88cdda356d0fb93272cc3f1e403f408b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "51294",
+        "mtimeNs": "1793599665319961456",
+        "ctimeNs": "1793599665319961456"
+      }
+    },
+    "report": {
+      "relative": "report.md",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/report.md",
+      "bytes": 7421,
+      "sha256": "5e2058f7ac3dce0becb4a33e45e1a3d27a0c26a324b99e56534fdae885de7172",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796817",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7421",
+        "mtimeNs": "1793599665254201834",
+        "ctimeNs": "1793599665254201834"
+      }
+    },
+    "tool": {
+      "chunk_id": "4d58aa",
+      "wall_time_seconds": 0.408193292,
+      "exit_code": 0,
+      "original_token_count": 443,
+      "output": "{\"schema\":\"launcher-reviewed-cpu-build-publication/v1\",\"destination\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build\",\"sourceHead\":\"c707508c362b24f7d9b616bd2560f38ac1a234da\",\"copiedFiles\":65,\"copiedBytes\":2320295,\"totalFiles\":67,\"index\":{\"relative\":\"archive-index.json\",\"path\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/archive-index.json\",\"bytes\":51294,\"sha256\":\"570d27d4402575e45029d8164213133a88cdda356d0fb93272cc3f1e403f408b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796818\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"51294\",\"mtimeNs\":\"1793599665319961456\",\"ctimeNs\":\"1793599665319961456\"}},\"report\":{\"relative\":\"report.md\",\"path\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/report.md\",\"bytes\":7421,\"sha256\":\"5e2058f7ac3dce0becb4a33e45e1a3d27a0c26a324b99e56534fdae885de7172\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796817\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7421\",\"mtimeNs\":\"1793599665254201834\",\"ctimeNs\":\"1793599665254201834\"}},\"allSourcesAndDestinationsVerified\":true,\"onlyFreshDestinationWritten\":true,\"oldSourceOrProductMutations\":false,\"limits\":{\"noBuildStagePackageAppRuntimeOrProcessQuery\":true,\"wholeGoalComplete\":false},\"receipt\":{\"name\":\"launcher-next-cpu-build-publication-return-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-publication-return-01.json\",\"bytes\":1523,\"sha256\":\"e0050e6eb1cad91495b8468f247a473f2f2faa53c7ce45424b0af8eec74f8ed4\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796819\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1523\",\"mtimeNs\":\"1793599665387390573\",\"ctimeNs\":\"1793599665387390573\"}}}\n{\"event\":\"publication-wrapper-returned\",\"exitCode\":0,\"sourceStable\":true}\n"
+    }
+  },
+  "independentAudit": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-publication-audit-01.json",
+    "bytes": 23350,
+    "sha256": "501bd7958b330fe924483a43c5a3ccbba9d8f51538e2e590647642ab84f37824",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521796861",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23350",
+      "mtimeNs": "1793599792169128766",
+      "ctimeNs": "1793599792169128766"
+    }
+  },
+  "finalEvidenceReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-final-evidence-review-01.json",
+    "bytes": 24258,
+    "sha256": "9ad60e8af97a3d522b5373e1927e4120f56fbef41f22aeeeb966488fa4d5ab5e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521796646",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24258",
+      "mtimeNs": "1793599513104643744",
+      "ctimeNs": "1793599513104643744"
+    }
+  },
+  "scopeClarification": {
+    "name": "launcher-next-cpu-build-execution-scope-clarification-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-execution-scope-clarification-01.json",
+    "bytes": 3460,
+    "sha256": "2f52d06959cf3671e6661a096dd87684efd67aec00679bceb307da3584d17e4c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521796514",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3460",
+      "mtimeNs": "1793599323225438154",
+      "ctimeNs": "1793599323225438154"
+    }
+  },
+  "postArchiveRecords": [
+    "publication-audit.json",
+    "publication.json"
+  ],
+  "expectedFinalVersionedFileCount": 69,
+  "remainingFindings": 0,
+  "limits": {
+    "allOriginalReceiptsUnchanged": true,
+    "archiveDataNotExecuted": true,
+    "stagingPackagingAppNativeOrInstalledVerificationRun": false,
+    "fullGoalComplete": false
+  }
+}

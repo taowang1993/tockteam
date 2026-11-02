@@ -1,0 +1,160 @@
+{
+  "schema": "launcher-current-build-input-snapshot-actual/v1",
+  "accepted": true,
+  "observedTerminal": {
+    "initialChunk": "6d67eb",
+    "terminalChunk": "c65ab8",
+    "exitCode": 0,
+    "sessionId": 3033,
+    "sessionRetiredNeverQuery": true
+  },
+  "toolReturn": {
+    "start": {
+      "chunk_id": "6d67eb",
+      "wall_time_seconds": 1.002092625,
+      "session_id": 3033,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "terminal": {
+      "chunk_id": "c65ab8",
+      "wall_time_seconds": 0.000007625,
+      "exit_code": 0,
+      "original_token_count": 781,
+      "output": "{\"event\":\"build-input-snapshot-candidate-published\",\"dataset\":{\"name\":\"launcher-next-build-current-input-snapshot-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json\",\"bytes\":1454762,\"sha256\":\"dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521791659\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1454762\",\"mtimeNs\":\"1793595718248721136\",\"ctimeNs\":\"1793595718254926871\"}},\"seal\":{\"name\":\"launcher-next-build-current-input-snapshot-seal-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-seal-01.json\",\"bytes\":4358,\"sha256\":\"66d7c6df988c570794f31a67edca5b5fdc8721a6a78ac433c6b88cc2a40871b9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521791662\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4358\",\"mtimeNs\":\"1793595718340688495\",\"ctimeNs\":\"1793595718346939243\"}},\"totals\":{\"inputs\":3117,\"files\":3117,\"directories\":0,\"symlinks\":0,\"fileBytes\":236334630,\"baselineRows\":3111,\"declared\":1069,\"tracked\":3110,\"approvedGitReplacements\":17,\"ignoredHistoricalTools\":3},\"rowSha256\":\"2feef29f8743ac9720e9819deb5e34a2310f060c709d05b67f2748da4113cb40\",\"limits\":{\"currentDistOrFullStageTraversed\":false,\"historicalToolPathsAccessed\":false,\"existingArtifactsModified\":false,\"buildOwnerOrPhaseCreated\":false,\"actualBuild\":false,\"compilerOrNativeOutputExecuted\":false,\"appPackageOrInstallRun\":false,\"dependencyTreeIntegrityClaimed\":false,\"atomicSourceSnapshotClaimed\":false,\"hostileConcurrentRenameSafetyClaimed\":false,\"futureWriteCustodyGranted\":false,\"fullGoalComplete\":false}}\n{\"event\":\"build-input-snapshot-returned\",\"scriptReturnedWithoutError\":true,\"inputsStable\":true,\"recipe\":{\"name\":\"launcher-next-build-snapshot-inputs-03.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-snapshot-inputs-03.mjs\",\"bytes\":24801,\"sha256\":\"9c0e6a3e8b3b01ce695b293ad6bb5e9816165ac9fe5d295ab1688d8c7f7f520c\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521791600\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"24801\",\"mtimeNs\":\"1793595615256015245\",\"ctimeNs\":\"1793595615256015245\"}},\"peer\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-input-snapshot-prelaunch-review-03.json\",\"bytes\":9953,\"sha256\":\"feb5a103ed4e979599a00615ec1b94d76bd24cce7230da17c0f8cfd613e2698f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521791629\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"9953\",\"mtimeNs\":\"1793595666205652387\",\"ctimeNs\":\"1793595666205652387\"}},\"rootPlan\":{\"name\":\"launcher-next-build-input-snapshot-root-preexecution-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-input-snapshot-root-preexecution-02.json\",\"bytes\":3665,\"sha256\":\"2b773d6986b10d0217180eec3854d49ba3223257278ff423d2faec1e6c7357ea\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521791653\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3665\",\"mtimeNs\":\"1793595709041327109\",\"ctimeNs\":\"1793595709041327109\"}},\"provisionalUntilExternalObservedExitZero\":true}\n{\"event\":\"build-input-snapshot-owned-wrapper-returned\",\"wrapperStable\":true,\"scriptExitCode\":0,\"externalTerminalStillRequired\":true}\n"
+    }
+  },
+  "dataset": {
+    "name": "launcher-next-build-current-input-snapshot-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json",
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1454762",
+      "mtimeNs": "1793595718248721136",
+      "ctimeNs": "1793595718254926871"
+    }
+  },
+  "seal": {
+    "name": "launcher-next-build-current-input-snapshot-seal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-seal-01.json",
+    "bytes": 4358,
+    "sha256": "66d7c6df988c570794f31a67edca5b5fdc8721a6a78ac433c6b88cc2a40871b9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791662",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4358",
+      "mtimeNs": "1793595718340688495",
+      "ctimeNs": "1793595718346939243"
+    }
+  },
+  "recipe": {
+    "name": "launcher-next-build-snapshot-inputs-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-snapshot-inputs-03.mjs",
+    "bytes": 24801,
+    "sha256": "9c0e6a3e8b3b01ce695b293ad6bb5e9816165ac9fe5d295ab1688d8c7f7f520c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791600",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24801",
+      "mtimeNs": "1793595615256015245",
+      "ctimeNs": "1793595615256015245"
+    }
+  },
+  "wrapper": {
+    "name": "launcher-next-build-input-snapshot-wrapper-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-input-snapshot-wrapper-03.mjs",
+    "bytes": 8608,
+    "sha256": "e93dd5f48c099e050bc16fb50be50556fc96af113584572686121a2a310ff820",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791654",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8608",
+      "mtimeNs": "1793595709045229893",
+      "ctimeNs": "1793595709045229893"
+    }
+  },
+  "rootPlan": {
+    "name": "launcher-next-build-input-snapshot-root-preexecution-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-input-snapshot-root-preexecution-02.json",
+    "bytes": 3665,
+    "sha256": "2b773d6986b10d0217180eec3854d49ba3223257278ff423d2faec1e6c7357ea",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791653",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3665",
+      "mtimeNs": "1793595709041327109",
+      "ctimeNs": "1793595709041327109"
+    }
+  },
+  "peer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-input-snapshot-prelaunch-review-03.json",
+    "bytes": 9953,
+    "sha256": "feb5a103ed4e979599a00615ec1b94d76bd24cce7230da17c0f8cfd613e2698f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791629",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9953",
+      "mtimeNs": "1793595666205652387",
+      "ctimeNs": "1793595666205652387"
+    }
+  },
+  "totals": {
+    "inputs": 3117,
+    "files": 3117,
+    "directories": 0,
+    "symlinks": 0,
+    "fileBytes": 236334630,
+    "baselineRows": 3111,
+    "declared": 1069,
+    "tracked": 3110,
+    "approvedGitReplacements": 17,
+    "ignoredHistoricalTools": 3
+  },
+  "rowSha256": "2feef29f8743ac9720e9819deb5e34a2310f060c709d05b67f2748da4113cb40",
+  "readback": {
+    "rows": 3117,
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "complete": true,
+    "files": 3117,
+    "fileBytes": 236334630,
+    "approvedGitReplacements": 17,
+    "rowsAndTotalsMatched": true
+  },
+  "checks": {
+    "summaryFullRead": true,
+    "datasetRehashedWithoutRetainingLargeBody": true,
+    "datasetStrictParserReadbackSealed": true,
+    "allPinsStable": true,
+    "partialNamesAbsent": true
+  },
+  "limits": {
+    "currentDistOrFullStageTraversed": false,
+    "historicalToolPathsAccessed": false,
+    "existingArtifactsModified": false,
+    "buildOwnerOrPhaseCreated": false,
+    "actualBuild": false,
+    "compilerOrNativeOutputExecuted": false,
+    "appPackageOrInstallRun": false,
+    "dependencyTreeIntegrityClaimed": false,
+    "atomicSourceSnapshotClaimed": false,
+    "hostileConcurrentRenameSafetyClaimed": false,
+    "futureWriteCustodyGranted": false,
+    "fullGoalComplete": false
+  }
+}

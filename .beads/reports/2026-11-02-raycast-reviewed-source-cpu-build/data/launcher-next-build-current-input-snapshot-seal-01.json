@@ -1,0 +1,131 @@
+{
+  "schema": "launcher-current-build-input-snapshot-seal/v1",
+  "state": "Provisional Until the Observed Tool Terminal Is Successful",
+  "head": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "dataset": {
+    "name": "launcher-next-build-current-input-snapshot-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json",
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1454762",
+      "mtimeNs": "1793595718248721136",
+      "ctimeNs": "1793595718254926871"
+    }
+  },
+  "totals": {
+    "inputs": 3117,
+    "files": 3117,
+    "directories": 0,
+    "symlinks": 0,
+    "fileBytes": 236334630,
+    "baselineRows": 3111,
+    "declared": 1069,
+    "tracked": 3110,
+    "approvedGitReplacements": 17,
+    "ignoredHistoricalTools": 3
+  },
+  "rowSha256": "2feef29f8743ac9720e9819deb5e34a2310f060c709d05b67f2748da4113cb40",
+  "staticInputsStable": true,
+  "allKnownInputIdentitiesStableAfterScan": true,
+  "sourceLedgerSealed": {
+    "rows": 1069,
+    "bytes": 882700,
+    "sha256": "3002c6a579aec166a385e29c97a291e4bdaa19e951f64ec79d135ba80c9d63bd",
+    "complete": true
+  },
+  "baselineExpandedSha256": "6dbbe51b74f5242e261a7132c2aa367f012ce769908c67f4d197db9c793ef8fb",
+  "self": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-snapshot-inputs-03.mjs",
+    "bytes": 24801,
+    "sha256": "9c0e6a3e8b3b01ce695b293ad6bb5e9816165ac9fe5d295ab1688d8c7f7f520c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791600",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24801",
+      "mtimeNs": "1793595615256015245",
+      "ctimeNs": "1793595615256015245"
+    }
+  },
+  "modules": [
+    {
+      "name": "launcher-build-input-plan-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-input-plan-02.mjs",
+      "bytes": 5158,
+      "sha256": "03b5035c1068153e16bf16f5d06feb0fcf042808a5d0b2098d3ffc8c33f6c99e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791571",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5158",
+        "mtimeNs": "1793595599603226135",
+        "ctimeNs": "1793595599603226135"
+      }
+    },
+    {
+      "name": "launcher-build-sealed-json-array-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521784128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793593211409221673",
+        "ctimeNs": "1793593211409221673"
+      }
+    },
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      }
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      }
+    }
+  ],
+  "limits": {
+    "currentDistOrFullStageTraversed": false,
+    "historicalToolPathsAccessed": false,
+    "existingArtifactsModified": false,
+    "buildOwnerOrPhaseCreated": false,
+    "actualBuild": false,
+    "compilerOrNativeOutputExecuted": false,
+    "appPackageOrInstallRun": false,
+    "dependencyTreeIntegrityClaimed": false,
+    "atomicSourceSnapshotClaimed": false,
+    "hostileConcurrentRenameSafetyClaimed": false,
+    "futureWriteCustodyGranted": false,
+    "fullGoalComplete": false
+  },
+  "publication": "Accept only with the external observed exit-0 receipt and matching dataset/seal SHA and full7."
+}

@@ -1,0 +1,626 @@
+{
+  "schema": "launcher-next-cpu-build-archive-input-inventory/v1",
+  "classification": "Proposed copy inventory only. Entries are pinned references from the three named evidence records; no referenced artifact was opened or rehashed.",
+  "inputPins": [
+    {
+      "name": "launcher-next-cpu-build-actual-admission-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-actual-admission-02.json",
+      "bytes": 29201,
+      "sha256": "d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4",
+      "full7": "16777234:521796402:501:33152:29201:1793599151823056583:1793599151823056583"
+    },
+    {
+      "name": "launcher-next-cpu-build-admission-reader-errors-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-admission-reader-errors-01.json",
+      "bytes": 3808,
+      "sha256": "a38ef0ae341fbd4525325a94f25f9bb2aff2396b93e7561f386634975f8c977d",
+      "full7": "16777234:521796380:501:33152:3808:1793599136193911516:1793599136193911516"
+    },
+    {
+      "name": "launcher-next-cpu-build-first-attempt-assessment-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-first-attempt-assessment-01.json",
+      "bytes": 6319,
+      "sha256": "3eeb1dc82b30706a6e750998f7fbaa5636a5a41379501ac7eabde7c81a44df6e",
+      "full7": "16777234:521794392:501:33152:6319:1793598346406798816:1793598346406798816"
+    }
+  ],
+  "entries": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/before.json",
+      "bytes": 2454,
+      "sha256": "8bc688c025e31a43fda8e1c35c71026136fff3de63b8598f4bfd74eb741626a2",
+      "full7": "16777234:521794888:501:33152:2454:1793598824067926366:1793598824067926366",
+      "sourcePathBinding": "explicit path field",
+      "destination": "actual/before.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/driver-result.json",
+      "bytes": 4449,
+      "sha256": "ae6b5d8359199665ebc0a0621e1532734e450d232c760deda49be1f6024c7a52",
+      "full7": "16777234:521796331:501:33152:4449:1793598977588330013:1793598977588330013",
+      "sourcePathBinding": "explicit path field",
+      "destination": "actual/driver-result.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/driver.log",
+      "bytes": 5655,
+      "sha256": "14912ec52e3b9dae591a5d4f88bf6a5ad737a0048342894325f8296c81aeef41",
+      "full7": "16777234:521794721:501:33152:5655:1793598977591699981:1793598977591699981",
+      "sourcePathBinding": "explicit path field",
+      "destination": "actual/driver.log",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/launched.json",
+      "bytes": 1252,
+      "sha256": "bdf3dbedfe28a487200808c0b96e1fa87af09963c4a9769f97347054cbe1ad33",
+      "full7": "16777234:521794722:501:33152:1252:1793598681069731727:1793598681069731727",
+      "sourcePathBinding": "explicit path field",
+      "destination": "actual/launched.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/outputs.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "full7": "16777234:521796330:501:33152:35153:1793598977331885227:1793598977331885227",
+      "sourcePathBinding": "explicit path field",
+      "destination": "actual/outputs.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/owner.json",
+      "bytes": 1105,
+      "sha256": "84dc15ba1b89b651f856e4e7ae13b42e2fec75ab70f0d9907550cecb9e8b650c",
+      "full7": "16777234:521794717:501:33152:1105:1793598680863659993:1793598680863659993",
+      "sourcePathBinding": "explicit path field",
+      "destination": "actual/owner.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-70505a86-21a0-442b-8b49-c59353072675/supervisor-result.json",
+      "bytes": 32354,
+      "sha256": "c4b2229f5940d1ff068a371321e14d6ef2e463a9eb4e0bbb3537e234df962f19",
+      "full7": "16777234:521796332:501:33152:32354:1793598977850278383:1793598977850278383",
+      "sourcePathBinding": "explicit path field",
+      "destination": "actual/supervisor-result.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-authenticated-dist-baseline-01.json",
+      "bytes": 44137,
+      "sha256": "f0653b95199db7e9583b272703659e46a322355174f20388aa7a39a831defd14",
+      "full7": "16777234:521777033:501:33152:44137:1793587873169985500:1793587873169985500",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "data/launcher-next-build-authenticated-dist-baseline-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-review-01.json",
+      "bytes": 9891,
+      "sha256": "d92d7ad01832fd4c52a7ef0e651945a34a9c71125ac906079218c86bc005977e",
+      "full7": "16777234:521792141:501:33152:9891:1793596277690874636:1793596277690874636",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-cpu-driver-review-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-realm-fix-review-01.json",
+      "bytes": 7910,
+      "sha256": "54c5bb9948ddd40040ed5acc4691a56b8052b168e5c307465d82a4c9a1374d10",
+      "full7": "16777234:521794309:501:33152:7910:1793598280580957987:1793598280580957987",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-cpu-realm-fix-review-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-supervisor-review-02.json",
+      "bytes": 14097,
+      "sha256": "b51a43b6b12e2e3ae78b6cc0fb26e2a4963a5366f1ad27b97d866a6a9eeb8f33",
+      "full7": "16777234:521793184:501:33152:14097:1793596995883286851:1793596995883286851",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-cpu-supervisor-review-02.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json",
+      "bytes": 1454762,
+      "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+      "full7": "16777234:521791659:501:33152:1454762:1793595718248721136:1793595718254926871",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-current-input-snapshot-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-actual-01.json",
+      "bytes": 8478,
+      "sha256": "8a352defffe9df09109de0c2d65daa31b81ff94dd59018f4f7b25c63df23b152",
+      "full7": "16777234:521791703:501:33152:8478:1793595782609566086:1793595782609566086",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-current-input-snapshot-actual-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-seal-01.json",
+      "bytes": 4358,
+      "sha256": "66d7c6df988c570794f31a67edca5b5fdc8721a6a78ac433c6b88cc2a40871b9",
+      "full7": "16777234:521791662:501:33152:4358:1793595718340688495:1793595718346939243",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-current-input-snapshot-seal-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-tree-actual-01.json",
+      "bytes": 8645,
+      "sha256": "68494d39c6f355901a2e43a12668cbfa9f109c2267e215f7e524f264c4ff63db",
+      "full7": "16777234:521782939:501:33152:8645:1793591851217784996:1793591851217784996",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "data/launcher-next-build-current-tree-actual-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-mutable-output-custody-01.json",
+      "bytes": 2230,
+      "sha256": "37310dc4108f95d93b0c1d3455d8820f9bce97c26c5b326e151585e2b550a7f0",
+      "full7": "16777234:521789647:501:33152:2230:1793594211358132134:1793594211358132134",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-mutable-output-custody-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-preparation-acceptance-01.json",
+      "bytes": 9933,
+      "sha256": "106c753c93c7000a00275188f6b83f6adf33230a9049ecbf9253cce8cbbee454",
+      "full7": "16777234:521793330:501:33152:9933:1793597264136677642:1793597264136677642",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-build-preparation-acceptance-01.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-actual-admission-02.json",
+      "bytes": 29201,
+      "sha256": "d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4",
+      "full7": "16777234:521796402:501:33152:29201:1793599151823056583:1793599151823056583",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-actual-admission-02.json",
+      "sources": [
+        "inventory input pin"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-admission-reader-errors-01.json",
+      "bytes": 3808,
+      "sha256": "a38ef0ae341fbd4525325a94f25f9bb2aff2396b93e7561f386634975f8c977d",
+      "full7": "16777234:521796380:501:33152:3808:1793599136193911516:1793599136193911516",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-admission-reader-errors-01.json",
+      "sources": [
+        "actual-admission.artifactPins",
+        "inventory input pin"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-execution-return-01.json",
+      "bytes": 3704,
+      "sha256": "d28bcef9403a0f4ed79574d29b3cd5f54fe38452d5cab9d7b7621ee47e8950f3",
+      "full7": "16777234:521793912:501:33152:3704:1793597843840817978:1793597843840817978",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-execution-return-01.json",
+      "sources": [
+        "first-attempt assessment embedded execution return"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-execution-return-02.json",
+      "bytes": 3922,
+      "sha256": "10e1abe37b16001bdcd30f31a937439eb9dd46758907c218a5ce9f5976275522",
+      "full7": "16777234:521796333:501:33152:3922:1793598977956380984:1793598977956380984",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-execution-return-02.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-first-attempt-assessment-01.json",
+      "bytes": 6319,
+      "sha256": "3eeb1dc82b30706a6e750998f7fbaa5636a5a41379501ac7eabde7c81a44df6e",
+      "full7": "16777234:521794392:501:33152:6319:1793598346406798816:1793598346406798816",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-first-attempt-assessment-01.json",
+      "sources": [
+        "inventory input pin"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-go-01.json",
+      "bytes": 2815,
+      "sha256": "4b5dd5ddd07647e0a666b041113d5e3c60fd0f50dfc0d0e2404f9871a234e1f1",
+      "full7": "16777234:521793868:501:33152:2815:1793597806056325305:1793597806056325305",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-go-01.json",
+      "sources": [
+        "first-attempt assessment spentGo"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-go-02.json",
+      "bytes": 3523,
+      "sha256": "bade4d8202742e0282ca0934ea0a5798773f3befd2a9f212af4387dba94144d4",
+      "full7": "16777234:521794706:501:33152:3523:1793598670056330915:1793598670056330915",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-go-02.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-input-identity-diagnosis-correction-02.json",
+      "bytes": 1323,
+      "sha256": "0263dc80311e4469a9ab230ef098c5012f0dd6a556c3b06ae5581b092f8b8788",
+      "full7": "16777234:521794081:501:33152:1323:1793598092790722784:1793598092790722784",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-input-identity-diagnosis-correction-02.json",
+      "sources": [
+        "first-attempt assessment correction"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-started-02.json",
+      "bytes": 1257,
+      "sha256": "9ef3e132dd5a70dc93135617a76d95791e59faf88ca27cc12848122373434686",
+      "full7": "16777234:521794715:501:33152:1257:1793598680799222605:1793598680799222605",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-launch-started-02.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-owner-locator-01.json",
+      "bytes": 2500,
+      "sha256": "6f532608cecb2ea458b91442c0855e12fb69cfc5f93f44d4a1d9e14640c9995a",
+      "full7": "16777234:521793904:501:33152:2500:1793597842778308128:1793597842778308128",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-owner-locator-01.json",
+      "sources": [
+        "first-attempt assessment embedded launch locator"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-owner-locator-02.json",
+      "bytes": 2500,
+      "sha256": "ca7874f1e3775460882b7ab53ab61d4f79f566f1d74e7003f084a41c1b89ac03",
+      "full7": "16777234:521794719:501:33152:2500:1793598680926959323:1793598680926959323",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-owner-locator-02.json",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-prelaunch-review-02.json",
+      "bytes": 7959,
+      "sha256": "fdc400540650e030e423be62fbb6daa42b4d2f91f7b9519ee7fa269c2ca2ba17",
+      "full7": "16777234:521794681:501:33152:7959:1793598637273533894:1793598637273533894",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-build-prelaunch-review-02.json",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-input-realm-consumer-check-01.json",
+      "bytes": 2077,
+      "sha256": "d84066e73d1e885e4608302e57171ddcb78e9d4846e5415ac78dacad07471c89",
+      "full7": "16777234:521794258:501:33152:2077:1793598174707559550:1793598174707559550",
+      "sourcePathBinding": "explicit path field",
+      "destination": "data/launcher-next-cpu-input-realm-consumer-check-01.json",
+      "sources": [
+        "first-attempt assessment consumerCheck"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f/driver-result.json",
+      "bytes": 1294,
+      "sha256": "87c57a6d98ae46a98dfbe96bb262c1bb24fac0c9996afbdd718f4b3870b02346",
+      "full7": "16777234:521793910:501:33152:1294:1793597843473648544:1793597843473648544",
+      "sourcePathBinding": "explicit path field",
+      "destination": "first-attempt/driver-result.json",
+      "sources": [
+        "first-attempt assessment driver"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-0e16be5b-46e7-462d-9d78-2b8fd864914f/supervisor-result.json",
+      "bytes": 5233,
+      "sha256": "0c89a8a4c24712c120673e917926b3aafc320763986381c54edb6774ac07866f",
+      "full7": "16777234:521793911:501:33152:5233:1793597843734766306:1793597843734766306",
+      "sourcePathBinding": "explicit path field",
+      "destination": "first-attempt/supervisor-result.json",
+      "sources": [
+        "first-attempt assessment supervisor"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-outer-02.log",
+      "bytes": 609,
+      "sha256": "0c455712ffcc0c44e28493defacbe17a3fa051252bcecaa155737cb662d98181",
+      "full7": "16777234:521794718:501:33152:609:1793598977886566598:1793598977886566598",
+      "sourcePathBinding": "explicit path field",
+      "destination": "logs/launcher-next-cpu-build-outer-02.log",
+      "sources": [
+        "actual-admission.artifactPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-01",
+      "bytes": 60000,
+      "sha256": "16b091dd0819d0710f52c6262f571a35addd8686fd3b3f6c993b50e73990f197",
+      "full7": "16777234:521796376:501:33152:60000:1793599136177606811:1793599136177606811",
+      "sourcePathBinding": "explicit path field",
+      "destination": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-01",
+      "sources": [
+        "reader-errors.rawOrderedParts"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-02",
+      "bytes": 60000,
+      "sha256": "c78c88d602579f0d128955554ac0be348a2448c8ff990daadee2e43ddd106d32",
+      "full7": "16777234:521796377:501:33152:60000:1793599136182242964:1793599136182242964",
+      "sourcePathBinding": "explicit path field",
+      "destination": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-02",
+      "sources": [
+        "reader-errors.rawOrderedParts"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-03",
+      "bytes": 60000,
+      "sha256": "56bd6ccc5a574b6061fe03147615f861213c2e5dda47029d908c61c1e471934e",
+      "full7": "16777234:521796378:501:33152:60000:1793599136185869727:1793599136185869727",
+      "sourcePathBinding": "explicit path field",
+      "destination": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-03",
+      "sources": [
+        "reader-errors.rawOrderedParts"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-receipt-read-truncated-01.part-04",
+      "bytes": 105,
+      "sha256": "25e66705608e443d99fd360f2a6346856123e21054921418a224999b5b9dcd80",
+      "full7": "16777234:521796379:501:33152:105:1793599136190256210:1793599136190256210",
+      "sourcePathBinding": "explicit path field",
+      "destination": "logs/launcher-next-cpu-build-receipt-read-truncated-01.part-04",
+      "sources": [
+        "reader-errors.rawOrderedParts"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-bounded-log-01.mjs",
+      "bytes": 1454,
+      "sha256": "cec8eb01b3dd30b76bc4ba8a7c39efaa2c1f5507ca110fce8f3df16bb4200e83",
+      "full7": "16777234:521793035:501:33152:1454:1793596787255088063:1793596787255088063",
+      "sourcePathBinding": "explicit path field",
+      "destination": "tools/launcher-build-bounded-log-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs",
+      "bytes": 1717,
+      "sha256": "bc212f459ca07f3bb0e6099f73811da08f6448d552e526d9a1158eb0d0808f28",
+      "full7": "16777234:521791284:501:33152:1717:1793595369630736118:1793595369630736118",
+      "sourcePathBinding": "explicit path field",
+      "destination": "tools/launcher-build-cpu-loop-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-gzip-01.mjs",
+      "bytes": 4383,
+      "sha256": "ce3a3ab61a1f8cbbbceac27002e36a5556bcd325fb5cd144abd154cd3299d5d7",
+      "full7": "16777234:521775776:501:33152:4383:1793586273866630841:1793586273866630841",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "tools/launcher-build-gzip-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "full7": "16777234:521775006:501:33152:11023:1793586097442201191:1793586097442201191",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "tools/launcher-build-inventory-projector-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "full7": "16777234:521775008:501:33152:2672:1793585294243749705:1793585294243749705",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "tools/launcher-build-json-parser-loader-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-custody-01.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "full7": "16777234:521791338:501:33152:3905:1793595400144201472:1793595400144201472",
+      "sourcePathBinding": "explicit path field",
+      "destination": "tools/launcher-build-process-custody-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-gzip-tree-01.mjs",
+      "bytes": 7261,
+      "sha256": "cdad0a4ec9191115180a23aee852d7b700dc278736b8dd4aa5af0b74febb4722",
+      "full7": "16777234:521779346:501:33152:7261:1793590938043049558:1793590938043049558",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "tools/launcher-build-sealed-gzip-tree-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "full7": "16777234:521784128:501:33152:4997:1793593211409221673:1793593211409221673",
+      "sourcePathBinding": "explicit path field",
+      "destination": "tools/launcher-build-sealed-json-array-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "full7": "16777234:521778917:501:33152:7904:1793590588486366197:1793590588486366197",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "tools/launcher-build-tree-node-ports-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-verifier-01.mjs",
+      "bytes": 13944,
+      "sha256": "58d3255aff0746d5c4396b4f040eeafa5d1b94491ddb4d8ee74440b8f2736630",
+      "full7": "16777234:521777842:501:33152:13944:1793589761071299390:1793589761071299390",
+      "sourcePathBinding": "source-root plus explicit pinned leaf name",
+      "destination": "tools/launcher-build-tree-verifier-01.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-driver-03.mjs",
+      "bytes": 26992,
+      "sha256": "5af4d8dfe669b3c73c917d84c6a6e2fa2e990ebbb50906deaef83ad7330f9fa6",
+      "full7": "16777234:521794083:501:33152:26992:1793598092841164835:1793598092841164835",
+      "sourcePathBinding": "explicit path field",
+      "destination": "tools/launcher-next-build-cpu-driver-03.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-cpu-supervisor-05.mjs",
+      "bytes": 27191,
+      "sha256": "6c81a38565e0053c49c5e8905afaf78e6cd4d55eda33aaf1640ed5b33c59ea5c",
+      "full7": "16777234:521794256:501:33152:27191:1793598173945162705:1793598173945162705",
+      "sourcePathBinding": "explicit path field",
+      "destination": "tools/launcher-next-build-cpu-supervisor-05.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-launch-03.mjs",
+      "bytes": 24545,
+      "sha256": "55b2bc15468f7b0fe582cb577813ab9330047bc3fde0ecb1dc0300276d5145cf",
+      "full7": "16777234:521794418:501:33152:24545:1793598400970468018:1793598400970468018",
+      "sourcePathBinding": "explicit path field",
+      "destination": "tools/launcher-next-cpu-build-launch-03.mjs",
+      "sources": [
+        "actual-admission.frozenPins"
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.git/config",
+      "bytes": 1257,
+      "sha256": "75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab",
+      "full7": "16777234:330292769:501:33188:1257:1790957222709405896:1790957222709473146",
+      "sourcePathBinding": "explicit path field",
+      "excluded": true,
+      "reason": "external repository configuration; expressly excluded"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "full7": "16777234:469485738:501:33261:121911744:1787733929000000000:1792374337724547415",
+      "sourcePathBinding": "explicit path field",
+      "excluded": true,
+      "reason": "staged Node executable; excluded without entering .stage"
+    }
+  ],
+  "summary": {
+    "entryCount": 50,
+    "proposedCopyBytes": 2043000,
+    "externalReferenceCount": 2,
+    "externalReferenceBytes": 121913001,
+    "duplicateSourcePinsCollapsed": 1,
+    "destinationsUnique": true
+  },
+  "limits": {
+    "onlyThreeNamedEvidenceSourcesRead": true,
+    "referencedFilesReadOrRehashed": false,
+    "repoStageOrGitConfigEntered": false,
+    "sourceOrArtifactModified": false,
+    "buildOrTestsRun": false,
+    "sessionOrPidQueried": false,
+    "archiveInputsVerified": false,
+    "copyPerformed": false,
+    "publicationPerformed": false,
+    "inventoryOnly": true
+  },
+  "notes": [
+    "Source pins are preserved as path/bytes/SHA-256/full7. Destination paths are proposed labels only.",
+    "Where an admission frozen pin carries a pinned leaf name but omits an absolute path, the explicit task source root was joined with that leaf name; those entries mark this binding as derived.",
+    "The staged Node executable and repository .git/config are listed separately as external references and excluded from proposed copying.",
+    "Final independent evidence review was pending in the admission record; no additional reviews were searched for."
+  ]
+}
