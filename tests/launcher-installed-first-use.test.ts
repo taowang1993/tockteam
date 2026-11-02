@@ -57,8 +57,8 @@ for (const [name, patch] of [
 }
 
 test('ordinary packaged and development modes remain unchanged', () => {
-  assert.deepEqual(resolveLauncherProofMode({ ...base, argv: ['electron'], inactiveRequested: false, denyEffectsRequested: false }), { installedFirstUse: false, inactive: false })
-  assert.deepEqual(resolveLauncherProofMode({ ...base, isPackaged: false, argv: ['electron'], packagedSmokeEnabled: false, inactiveRequested: true, denyEffectsRequested: true }), { installedFirstUse: false, inactive: true })
+  assert.deepEqual(resolveLauncherProofMode({ ...base, argv: ['electron'], inactiveRequested: false, denyEffectsRequested: false }), { installedFirstUse: false, inactive: false, hidden: false })
+  assert.deepEqual(resolveLauncherProofMode({ ...base, isPackaged: false, argv: ['electron'], packagedSmokeEnabled: false, inactiveRequested: true, denyEffectsRequested: true }), { installedFirstUse: false, inactive: true, hidden: false })
 })
 
 test('dedicated flag cannot silently fall through to ordinary smoke', () => {
