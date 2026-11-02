@@ -1,0 +1,260 @@
+{
+  "schema": "launcher-stage-refresh-copy-root-observation/v1",
+  "session": 86122,
+  "progress": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-10.json",
+    "bytes": 27911,
+    "sha256": "4248a50826f696a5e6d45f822d28377b370f80d89c1e37909596b56587c57c14",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808897",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27911",
+      "mtimeNs": "1793610907761712336",
+      "ctimeNs": "1793610907761712336"
+    }
+  },
+  "go": {
+    "name": "launcher-staged-refresh-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-go-01.json",
+    "bytes": 3352,
+    "sha256": "f6cac07f719e8f57b111f7fadd25abfd81ebd3a2410f09c23853e33a570f5b36",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808784",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3352",
+      "mtimeNs": "1793610654478343629",
+      "ctimeNs": "1793610654478343629"
+    }
+  },
+  "targets": [
+    {
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js",
+      "published": {
+        "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js",
+        "bytes": 669587,
+        "sha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808881",
+          "uid": "501",
+          "mode": "33188",
+          "size": "669587",
+          "mtimeNs": "1793610907410865988",
+          "ctimeNs": "1793610907583439194"
+        }
+      },
+      "backup": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/backup-00.bin",
+        "bytes": 657893,
+        "sha256": "260b2b3605a606b3e10fbf4f13f5977806a3bcb0f0f27248de94b288bb0fe4ce",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808880",
+          "uid": "501",
+          "mode": "33152",
+          "size": "657893",
+          "mtimeNs": "1793610907395131404",
+          "ctimeNs": "1793610907395131404"
+        }
+      },
+      "source": {
+        "bytes": 669587,
+        "sha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796172",
+          "uid": "501",
+          "mode": "33188",
+          "size": "669587",
+          "mtimeNs": "1793598833533836288",
+          "ctimeNs": "1793598833533836288"
+        }
+      }
+    },
+    {
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js.map",
+      "published": {
+        "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js.map",
+        "bytes": 1277836,
+        "sha256": "7dd6bdf00d18fccccaa5d8fb4c875be6ab13db4fb1bd7d5ffd14df89bc0a9ce0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808883",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1277836",
+          "mtimeNs": "1793610907451927090",
+          "ctimeNs": "1793610907641337142"
+        }
+      },
+      "backup": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/backup-01.bin",
+        "bytes": 1250607,
+        "sha256": "2fb78ad1f1eaedf12400f17e041fc3a0b39e80d56a4c51b379c7d055555cea7d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808882",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1250607",
+          "mtimeNs": "1793610907429393352",
+          "ctimeNs": "1793610907429393352"
+        }
+      },
+      "source": {
+        "bytes": 1277836,
+        "sha256": "7dd6bdf00d18fccccaa5d8fb4c875be6ab13db4fb1bd7d5ffd14df89bc0a9ce0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796171",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1277836",
+          "mtimeNs": "1793598833533872413",
+          "ctimeNs": "1793598833533872413"
+        }
+      }
+    },
+    {
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+      "published": {
+        "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+        "bytes": 1954522,
+        "sha256": "e654b8c278cbca2273c791ec4eac2bf58658adaa44c4691b1b00fb85764a894e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808885",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1954522",
+          "mtimeNs": "1793610907509894539",
+          "ctimeNs": "1793610907714697712"
+        }
+      },
+      "backup": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/backup-02.bin",
+        "bytes": 1953640,
+        "sha256": "3defd363de430779968e9112e4cd9dc571a423a2155143408c08205e65bccfd5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808884",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1953640",
+          "mtimeNs": "1793610907479445174",
+          "ctimeNs": "1793610907479445174"
+        }
+      },
+      "source": {
+        "bytes": 1954522,
+        "sha256": "e654b8c278cbca2273c791ec4eac2bf58658adaa44c4691b1b00fb85764a894e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796167",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1954522",
+          "mtimeNs": "1793598833520388571",
+          "ctimeNs": "1793598833520388571"
+        }
+      }
+    },
+    {
+      "target": ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+      "published": {
+        "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+        "bytes": 132913,
+        "sha256": "1af2767994f983046db3e6c9fd3ff0f0c64081f7ef3f06ca9cb37adcfc65308d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808887",
+          "uid": "501",
+          "mode": "33188",
+          "size": "132913",
+          "mtimeNs": "1793610907541332164",
+          "ctimeNs": "1793610907751018056"
+        }
+      },
+      "backup": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/backup-03.bin",
+        "bytes": 123722,
+        "sha256": "7a6aef508cca38c9b24efd3e977456d0d28db679c82a19ea02c4ec73de533538",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808886",
+          "uid": "501",
+          "mode": "33152",
+          "size": "123722",
+          "mtimeNs": "1793610907531073264",
+          "ctimeNs": "1793610907531073264"
+        }
+      },
+      "source": {
+        "bytes": 132913,
+        "sha256": "1af2767994f983046db3e6c9fd3ff0f0c64081f7ef3f06ca9cb37adcfc65308d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796131",
+          "uid": "501",
+          "mode": "33188",
+          "size": "132913",
+          "mtimeNs": "1793598832955759456",
+          "ctimeNs": "1793598832955759456"
+        }
+      }
+    }
+  ],
+  "parents": [
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469411288",
+        "uid": "501",
+        "mode": "16877",
+        "size": "256",
+        "mtimeNs": "1793610907641337142",
+        "ctimeNs": "1793610907641337142"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/skins/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469420593",
+        "uid": "501",
+        "mode": "16877",
+        "size": "160",
+        "mtimeNs": "1793610907714697712",
+        "ctimeNs": "1793610907714697712"
+      }
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469411302",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793610907751018056",
+        "ctimeNs": "1793610907751018056"
+      }
+    }
+  ],
+  "allEightCopiesSealedAndClosed": true,
+  "allFourPublishedHashesAndInodesMatched": true,
+  "oldBackupsHashesMatched": true,
+  "sourceFourPinsUnchanged": true,
+  "limits": {
+    "provisionalUntilExternalToolZeroAndFullPostPass": true,
+    "noFullStageAcceptanceYet": true,
+    "noPIDQueries": true,
+    "noProductStageWriteByObserver": true,
+    "nonAtomicInterval": true
+  }
+}

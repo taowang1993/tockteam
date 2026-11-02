@@ -1,0 +1,130 @@
+{
+  "schema": "launcher-staged-refresh-execution-return/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "nonce": "c5763f8acc37c05a04331455aeec5fa1517787c5e464af7bcb84c83435d690a2",
+  "started": "2026-11-02T09:12:38.976Z",
+  "finished": "2026-11-02T09:17:35.355Z",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a",
+    "dev": "16777234",
+    "ino": "521808834",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "marker": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/owner.json",
+    "bytes": 2370,
+    "sha256": "215fb522767dc954ca8734e52ca5fca10f4e0746ae8b82b20ff9980dc83e1073",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808835",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2370",
+      "mtimeNs": "1793610759055095805",
+      "ctimeNs": "1793610759055095805"
+    }
+  },
+  "start": {
+    "name": "launcher-staged-refresh-launch-started-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-started-01.json",
+    "bytes": 1253,
+    "sha256": "aa91aa34e0f93e6816deb05139b308130595375fa917ebd165997cf984828c87",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808833",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1253",
+      "mtimeNs": "1793610758979774381",
+      "ctimeNs": "1793610758979774381"
+    }
+  },
+  "go": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-go-01.json",
+    "bytes": 3352,
+    "sha256": "f6cac07f719e8f57b111f7fadd25abfd81ebd3a2410f09c23853e33a570f5b36",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808784",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3352",
+      "mtimeNs": "1793610654478343629",
+      "ctimeNs": "1793610654478343629"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-02.mjs",
+    "bytes": 36847,
+    "sha256": "c82aa0521409bb4692b91ea3682eb058ebed0985b8e60f29bf46cbd30fd4a1c3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808683",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36847",
+      "mtimeNs": "1793610433808514227",
+      "ctimeNs": "1793610433808514227"
+    }
+  },
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "supervisorClosed": true,
+  "supervisorResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/supervisor-result.json",
+    "bytes": 6555,
+    "sha256": "2dab19e93f3a3d53e14322f11daca498e99cd7e11cdd71f9846396a21bc1f90b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808986",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6555",
+      "mtimeNs": "1793611055244365493",
+      "ctimeNs": "1793611055244365493"
+    }
+  },
+  "outerLog": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-outer-01.log",
+    "bytes": 607,
+    "sha256": "ae0e524bf708b32d960e8437df87a0d13530f22e0f2447b625cae75e77a44734",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808836",
+      "uid": "501",
+      "mode": "33152",
+      "size": "607",
+      "mtimeNs": "1793611055280770772",
+      "ctimeNs": "1793611055280770772"
+    }
+  },
+  "logCapture": {
+    "maxBytes": 1048576,
+    "observedBytes": 607,
+    "writtenBytes": 607,
+    "reservedBytes": 607,
+    "discardedBytes": 0,
+    "overflowed": false,
+    "failed": false
+  },
+  "logObserved": 607,
+  "interrupted": false,
+  "errorOverflow": false,
+  "failureTextTruncated": false,
+  "allFailureTextsRetained": true,
+  "errors": [],
+  "scriptReturnedWithoutError": true,
+  "provisionalUntilExternalObservedToolExitZeroAndMatchingPins": true,
+  "outerDeadlineIsSoft": true,
+  "limits": {
+    "exactFourProductStageCopiesPermitted": true,
+    "stockStagerResolverBuildPackageOrInstallInvoked": false,
+    "applicationOrGuiLaunched": false,
+    "productNativeAddonOrProductNativeHelperExecuted": false,
+    "thirdPartyRaycastExtensionCommandExecuted": false,
+    "wholeGoalComplete": false
+  }
+}

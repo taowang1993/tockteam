@@ -1,0 +1,38 @@
+{
+  "schema": "launcher-stage-refresh-observed-tool-history/v1",
+  "capturedAt": "2026-11-02T09:31:03.280Z",
+  "session": 86122,
+  "sessionRetired": true,
+  "neverQueryAgain": true,
+  "actualExternalToolExitZeroObserved": true,
+  "history": {
+    "initial": {
+      "chunk_id": "7ed7ba",
+      "wall_time_seconds": 1.000915625,
+      "session_id": 86122,
+      "original_token_count": 157,
+      "output": "{\"event\":\"stage-refresh-launch-started\",\"task\":\"tockteam-qwzg.10.5.12.10\",\"owner\":\"/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a\",\"locator\":{\"name\":\"launcher-staged-refresh-owner-locator-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-owner-locator-01.json\",\"bytes\":2491,\"sha256\":\"ac890185a6c53f1c1bf15ff561d952365ef1dc135995bd56aa459af2717348a7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521808837\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2491\",\"mtimeNs\":\"1793610759128047704\",\"ctimeNs\":\"1793610759128047704\"}},\"accepted\":false}\n"
+    },
+    "poll01": {
+      "chunk_id": "9e0976",
+      "wall_time_seconds": 5.0028115,
+      "session_id": 86122,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "poll02": {
+      "chunk_id": "1dfee1",
+      "wall_time_seconds": 10.002356959,
+      "session_id": 86122,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "final": {
+      "chunk_id": "7178e4",
+      "wall_time_seconds": 0.000007875,
+      "exit_code": 0,
+      "original_token_count": 166,
+      "output": "{\"event\":\"stage-refresh-launch-returned\",\"scriptReturnedWithoutError\":true,\"record\":{\"name\":\"launcher-staged-refresh-execution-return-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-execution-return-01.json\",\"bytes\":4189,\"sha256\":\"c7f433cb77fbfe59e635c8c1ec4e58be0b63ca73f1f430a74546c3d40ae3746e\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521808987\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4189\",\"mtimeNs\":\"1793611055355589218\",\"ctimeNs\":\"1793611055355589218\"}},\"terminal\":{\"code\":0,\"signal\":null},\"owner\":\"/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a\",\"errors\":[]}\n"
+    }
+  }
+}

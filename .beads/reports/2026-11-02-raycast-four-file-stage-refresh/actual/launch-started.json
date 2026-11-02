@@ -1,0 +1,36 @@
+{
+  "schema": "launcher-staged-refresh-launch-started/v1",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "nonce": "c5763f8acc37c05a04331455aeec5fa1517787c5e464af7bcb84c83435d690a2",
+  "ownerPath": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a",
+  "go": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-go-01.json",
+    "bytes": 3352,
+    "sha256": "f6cac07f719e8f57b111f7fadd25abfd81ebd3a2410f09c23853e33a570f5b36",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808784",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3352",
+      "mtimeNs": "1793610654478343629",
+      "ctimeNs": "1793610654478343629"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-02.mjs",
+    "bytes": 36847,
+    "sha256": "c82aa0521409bb4692b91ea3682eb058ebed0985b8e60f29bf46cbd30fd4a1c3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808683",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36847",
+      "mtimeNs": "1793610433808514227",
+      "ctimeNs": "1793610433808514227"
+    }
+  },
+  "started": "2026-11-02T09:12:38.976Z",
+  "singleUseSpent": true
+}

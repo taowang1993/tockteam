@@ -1,0 +1,80 @@
+{
+  "schema": "launcher-staged-file-refresh-test-run/v1",
+  "phase": "PHYSICAL METADATA AGGREGATE",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-metadata-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-metadata-boundaries-03.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work"
+  },
+  "pins": {
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-metadata-01.mjs",
+      "bytes": 3245,
+      "sha256": "182c721223bea3cd227a07e74b81ae5ccd5ad78f9eb7973678444481ec55fd61",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521805390",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3245",
+        "mtimeNs": "1793606859646232348",
+        "ctimeNs": "1793606859646232348"
+      }
+    },
+    "test": {
+      "name": "launcher-staged-refresh-metadata-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-metadata-01.test.mjs",
+      "bytes": 1540,
+      "sha256": "90fa8d2230eebfeab26b81f2a71881a78399654faf968a6654dbd7e731d6714d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521805391",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1540",
+        "mtimeNs": "1793606783626509538",
+        "ctimeNs": "1793606783626509538"
+      }
+    },
+    "boundaries": {
+      "name": "launcher-staged-refresh-metadata-boundaries-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-metadata-boundaries-03.test.mjs",
+      "bytes": 9675,
+      "sha256": "8784b022ce3fc5448a1f769430933cb1779b263f73c6b7810a1e93112a24ec06",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521805759",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9675",
+        "mtimeNs": "1793607401147879515",
+        "ctimeNs": "1793607401147879515"
+      }
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "stdout": "TAP version 13\n# Subtest: physical comparison permits the four replacement identities and three parent timestamps\nok 1 - physical comparison permits the four replacement identities and three parent timestamps\n  ---\n  duration_ms: 0.878708\n  type: 'test'\n  ...\n# Subtest: finish returns frozen exact witness counts and is idempotent\nok 2 - finish returns frozen exact witness counts and is idempotent\n  ---\n  duration_ms: 1.348416\n  type: 'test'\n  ...\n# Subtest: retained root field dev changes digest\nok 3 - retained root field dev changes digest\n  ---\n  duration_ms: 0.241709\n  type: 'test'\n  ...\n# Subtest: retained root field ino changes digest\nok 4 - retained root field ino changes digest\n  ---\n  duration_ms: 0.13675\n  type: 'test'\n  ...\n# Subtest: retained root field uid changes digest\nok 5 - retained root field uid changes digest\n  ---\n  duration_ms: 0.228917\n  type: 'test'\n  ...\n# Subtest: retained root field mode changes digest\nok 6 - retained root field mode changes digest\n  ---\n  duration_ms: 0.203042\n  type: 'test'\n  ...\n# Subtest: retained root field size changes digest\nok 7 - retained root field size changes digest\n  ---\n  duration_ms: 0.145292\n  type: 'test'\n  ...\n# Subtest: retained root field mtimeNs changes digest\nok 8 - retained root field mtimeNs changes digest\n  ---\n  duration_ms: 0.106542\n  type: 'test'\n  ...\n# Subtest: retained root field ctimeNs changes digest\nok 9 - retained root field ctimeNs changes digest\n  ---\n  duration_ms: 0.11675\n  type: 'test'\n  ...\n# Subtest: unrelated file field dev changes digest\nok 10 - unrelated file field dev changes digest\n  ---\n  duration_ms: 0.137667\n  type: 'test'\n  ...\n# Subtest: unrelated file field ino changes digest\nok 11 - unrelated file field ino changes digest\n  ---\n  duration_ms: 0.142667\n  type: 'test'\n  ...\n# Subtest: unrelated file field uid changes digest\nok 12 - unrelated file field uid changes digest\n  ---\n  duration_ms: 0.111583\n  type: 'test'\n  ...\n# Subtest: unrelated file field mode changes digest\nok 13 - unrelated file field mode changes digest\n  ---\n  duration_ms: 0.103041\n  type: 'test'\n  ...\n# Subtest: unrelated file field size changes digest\nok 14 - unrelated file field size changes digest\n  ---\n  duration_ms: 0.09575\n  type: 'test'\n  ...\n# Subtest: unrelated file field mtimeNs changes digest\nok 15 - unrelated file field mtimeNs changes digest\n  ---\n  duration_ms: 0.088083\n  type: 'test'\n  ...\n# Subtest: unrelated file field ctimeNs changes digest\nok 16 - unrelated file field ctimeNs changes digest\n  ---\n  duration_ms: 0.081792\n  type: 'test'\n  ...\n# Subtest: unrelated symlink field dev changes digest\nok 17 - unrelated symlink field dev changes digest\n  ---\n  duration_ms: 0.1055\n  type: 'test'\n  ...\n# Subtest: unrelated symlink field ino changes digest\nok 18 - unrelated symlink field ino changes digest\n  ---\n  duration_ms: 0.0685\n  type: 'test'\n  ...\n# Subtest: unrelated symlink field uid changes digest\nok 19 - unrelated symlink field uid changes digest\n  ---\n  duration_ms: 0.284542\n  type: 'test'\n  ...\n# Subtest: unrelated symlink field mode changes digest\nok 20 - unrelated symlink field mode changes digest\n  ---\n  duration_ms: 0.083333\n  type: 'test'\n  ...\n# Subtest: unrelated symlink field size changes digest\nok 21 - unrelated symlink field size changes digest\n  ---\n  duration_ms: 0.07475\n  type: 'test'\n  ...\n# Subtest: unrelated symlink field mtimeNs changes digest\nok 22 - unrelated symlink field mtimeNs changes digest\n  ---\n  duration_ms: 0.105041\n  type: 'test'\n  ...\n# Subtest: unrelated symlink field ctimeNs changes digest\nok 23 - unrelated symlink field ctimeNs changes digest\n  ---\n  duration_ms: 0.087042\n  type: 'test'\n  ...\n# Subtest: mutable file field ino is masked\nok 24 - mutable file field ino is masked\n  ---\n  duration_ms: 0.088084\n  type: 'test'\n  ...\n# Subtest: mutable file field size is masked\nok 25 - mutable file field size is masked\n  ---\n  duration_ms: 0.064625\n  type: 'test'\n  ...\n# Subtest: mutable file field mtimeNs is masked\nok 26 - mutable file field mtimeNs is masked\n  ---\n  duration_ms: 0.053667\n  type: 'test'\n  ...\n# Subtest: mutable file field ctimeNs is masked\nok 27 - mutable file field ctimeNs is masked\n  ---\n  duration_ms: 0.058291\n  type: 'test'\n  ...\n# Subtest: mutable parent timestamp mtimeNs is masked\nok 28 - mutable parent timestamp mtimeNs is masked\n  ---\n  duration_ms: 0.074625\n  type: 'test'\n  ...\n# Subtest: mutable parent timestamp ctimeNs is masked\nok 29 - mutable parent timestamp ctimeNs is masked\n  ---\n  duration_ms: 0.126625\n  type: 'test'\n  ...\n# Subtest: mutable file dev and uid remain in the digest\nok 30 - mutable file dev and uid remain in the digest\n  ---\n  duration_ms: 0.173291\n  type: 'test'\n  ...\n# Subtest: mutable file mode must stay regular 0644\nok 31 - mutable file mode must stay regular 0644\n  ---\n  duration_ms: 0.481541\n  type: 'test'\n  ...\n# Subtest: parent dev uid inode and size remain in the digest\nok 32 - parent dev uid inode and size remain in the digest\n  ---\n  duration_ms: 0.384166\n  type: 'test'\n  ...\n# Subtest: caller mutations after consume do not change the snapshot\nok 33 - caller mutations after consume do not change the snapshot\n  ---\n  duration_ms: 0.106458\n  type: 'test'\n  ...\n# Subtest: missing and extra row counts refuse finish and stay failed\nok 34 - missing and extra row counts refuse finish and stay failed\n  ---\n  duration_ms: 0.176542\n  type: 'test'\n  ...\n# Subtest: missing replacement witness refuses finish at exact count\nok 35 - missing replacement witness refuses finish at exact count\n  ---\n  duration_ms: 0.135833\n  type: 'test'\n  ...\n# Subtest: missing parent witness refuses finish at exact count\nok 36 - missing parent witness refuses finish at exact count\n  ---\n  duration_ms: 0.270041\n  type: 'test'\n  ...\n# Subtest: duplicate target witness is sticky\nok 37 - duplicate target witness is sticky\n  ---\n  duration_ms: 0.119542\n  type: 'test'\n  ...\n# Subtest: duplicate parent witness is sticky\nok 38 - duplicate parent witness is sticky\n  ---\n  duration_ms: 0.088916\n  type: 'test'\n  ...\n# Subtest: consume after finish is refused and failure stays latched\nok 39 - consume after finish is refused and failure stays latched\n  ---\n  duration_ms: 0.286583\n  type: 'test'\n  ...\n# Subtest: invalid target sets and expected bounds are rejected\nok 40 - invalid target sets and expected bounds are rejected\n  ---\n  duration_ms: 2.359459\n  type: 'test'\n  ...\n# Subtest: invalid identity values and malformed strings are rejected and sticky\nok 41 - invalid identity values and malformed strings are rejected and sticky\n  ---\n  duration_ms: 1.20275\n  type: 'test'\n  ...\n# Subtest: wrong mutable file type and wrong parent type or file mode are rejected\nok 42 - wrong mutable file type and wrong parent type or file mode are rejected\n  ---\n  duration_ms: 0.244459\n  type: 'test'\n  ...\n# Subtest: digest accepts the configured maximum expected-entry bound\nok 43 - digest accepts the configured maximum expected-entry bound\n  ---\n  duration_ms: 0.047041\n  type: 'test'\n  ...\n1..43\n# tests 43\n# suites 0\n# pass 43\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.440417\n",
+  "stderr": "",
+  "scope": "only the listed private-fixture or pure-data test files; no live stage or app execution"
+}

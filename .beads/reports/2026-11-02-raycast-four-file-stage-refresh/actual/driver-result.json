@@ -1,0 +1,359 @@
+{
+  "schema": "launcher-stage-refresh-driver/v1",
+  "head": "a3a61ef0af86e85041bf33523da1bb3a87633c65",
+  "nonce": "c5763f8acc37c05a04331455aeec5fa1517787c5e464af7bcb84c83435d690a2",
+  "started": "2026-11-02T09:12:39.262Z",
+  "complete": true,
+  "progress": [
+    {
+      "phase": "prepare",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-00.json",
+        "bytes": 407,
+        "sha256": "4585722f1b148867954da09be95a410acff39b72399282ab1be664a44ebcd664",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808879",
+          "uid": "501",
+          "mode": "33152",
+          "size": "407",
+          "mtimeNs": "1793610907386038600",
+          "ctimeNs": "1793610907386038600"
+        }
+      }
+    },
+    {
+      "phase": "prepared",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-01.json",
+        "bytes": 17849,
+        "sha256": "20baa4075a8d14411f6a56c09c35e977205cfd020d55850dd317c1c57735703f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808888",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17849",
+          "mtimeNs": "1793610907550502178",
+          "ctimeNs": "1793610907550502178"
+        }
+      }
+    },
+    {
+      "phase": "beforeRename",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-02.json",
+        "bytes": 17915,
+        "sha256": "7651a6fc013c66965d7e22151a42364643680bfe6987d1e47e7ac8437c5e2eec",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808889",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17915",
+          "mtimeNs": "1793610907554498970",
+          "ctimeNs": "1793610907554498970"
+        }
+      }
+    },
+    {
+      "phase": "renamed",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-03.json",
+        "bytes": 20085,
+        "sha256": "f5fa53a321fcdd6483e0684decd3bb9cc51b412a4ae6bdd4fd10349cab0bda97",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808890",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20085",
+          "mtimeNs": "1793610907594310351",
+          "ctimeNs": "1793610907594310351"
+        }
+      }
+    },
+    {
+      "phase": "beforeRename",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-04.json",
+        "bytes": 20156,
+        "sha256": "4bbf7804d2a1a6c24b37d2854e6cc761fbb44a512c09d5c646b8606a9a022e94",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808891",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20156",
+          "mtimeNs": "1793610907598406770",
+          "ctimeNs": "1793610907598406770"
+        }
+      }
+    },
+    {
+      "phase": "renamed",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-05.json",
+        "bytes": 22338,
+        "sha256": "b84803de255cf012a2171ea41ecfdbea759401d1364ee0a31c73fcdfd41eadcf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808892",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22338",
+          "mtimeNs": "1793610907655311290",
+          "ctimeNs": "1793610907655311290"
+        }
+      }
+    },
+    {
+      "phase": "beforeRename",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-06.json",
+        "bytes": 22403,
+        "sha256": "1f96526bd675c18767c0100a0784ed36d009aadae5a8dbf3be603f0eaac2029f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808893",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22403",
+          "mtimeNs": "1793610907659363083",
+          "ctimeNs": "1793610907659363083"
+        }
+      }
+    },
+    {
+      "phase": "renamed",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-07.json",
+        "bytes": 24589,
+        "sha256": "26ae8221e1f837c95e9d506f91c501c53c92486dc1362db5dd1cde9318270150",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808894",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24589",
+          "mtimeNs": "1793610907731361014",
+          "ctimeNs": "1793610907731361014"
+        }
+      }
+    },
+    {
+      "phase": "beforeRename",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-08.json",
+        "bytes": 24665,
+        "sha256": "904b8627b77d8793ec578c9fec62942931f14c32c5322691b9e4b94279d7360d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808895",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24665",
+          "mtimeNs": "1793610907735472349",
+          "ctimeNs": "1793610907735472349"
+        }
+      }
+    },
+    {
+      "phase": "renamed",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-09.json",
+        "bytes": 26865,
+        "sha256": "31e16a33faa225db09a5009eaa710ec4b2f65876b09403fe8eea3c3004b80123",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808896",
+          "uid": "501",
+          "mode": "33152",
+          "size": "26865",
+          "mtimeNs": "1793610907757357873",
+          "ctimeNs": "1793610907757357873"
+        }
+      }
+    },
+    {
+      "phase": "complete",
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-10.json",
+        "bytes": 27911,
+        "sha256": "4248a50826f696a5e6d45f822d28377b370f80d89c1e37909596b56587c57c14",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808897",
+          "uid": "501",
+          "mode": "33152",
+          "size": "27911",
+          "mtimeNs": "1793610907761712336",
+          "ctimeNs": "1793610907761712336"
+        }
+      }
+    }
+  ],
+  "limits": {
+    "onlyFourApprovedProductStageFilesMayChange": true,
+    "stockStagerResolverBuildPackageOrInstallInvoked": false,
+    "applicationOrGuiLaunched": false,
+    "productNativeAddonOrProductNativeHelperExecuted": false,
+    "thirdPartyRaycastExtensionCommandExecuted": false,
+    "hostileSameUidOrAtomicCasSafetyClaimed": false,
+    "fullGoalComplete": false
+  },
+  "inputsBefore": {
+    "coreFiles": 3117,
+    "coreBytes": 236334630,
+    "supplementalFiles": 678,
+    "supplementalBytes": 37063102,
+    "smallSources": 3,
+    "namespaceDirectories": 10,
+    "hashBodiesVerified": true,
+    "sourceSeal": {
+      "rows": 3117,
+      "bytes": 1454762,
+      "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+      "complete": true
+    }
+  },
+  "distBefore": {
+    "entries": 225,
+    "files": 207,
+    "directories": 18,
+    "symlinks": 0,
+    "fileBytes": 66656576,
+    "postReadVerified": true,
+    "metadataSha256": "ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6"
+  },
+  "stageBefore": {
+    "source": {
+      "compressedBytes": 11089386,
+      "decodedBytes": 94743892,
+      "compressedSha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4",
+      "expandedSha256": "c5af37f957584de998344fb301866a68901e44a822a2e8a2ed5deefb3d77e6dc",
+      "complete": true
+    },
+    "rows": 292383,
+    "tree": {
+      "entries": 292383,
+      "files": 232813,
+      "directories": 40739,
+      "symlinks": 18831,
+      "fileBytes": 2626559813,
+      "postReadVerified": true,
+      "metadataSha256": "a01f537d06b28c953643d99cdad2f51e779f23f3060e00f79df76a28acb88a53",
+      "stableMetadata": {
+        "entries": 292383,
+        "sha256": "62f0c2b590b15e5a44f44a798180a8237e50d096a8d820b649a8a9d120786a92",
+        "replacementFiles": 4,
+        "parentDirectories": 3
+      }
+    },
+    "logicalRowsSha256": "a9e4fccd0ccd82d3e090fe797be9d3dda15682689f7542df395fb53403adb870",
+    "matchedTargetRows": 4,
+    "appliedExpectedOverrides": 0
+  },
+  "beforeReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/before.json",
+    "bytes": 11344,
+    "sha256": "3cf8a37c7fe9e7f5da4da1900b416be0a9ea6a77cdd14dc2b99669c89029129f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808878",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11344",
+      "mtimeNs": "1793610907200316296",
+      "ctimeNs": "1793610907200316296"
+    }
+  },
+  "refreshReturned": true,
+  "copyReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/copy-result.json",
+    "bytes": 26233,
+    "sha256": "fc6c3bc08d2b0d320c9e1d2bcbe65b5e4e959689b7cfa6835a4a00d6a0d9a442",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808898",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26233",
+      "mtimeNs": "1793610907765378333",
+      "ctimeNs": "1793610907765378333"
+    }
+  },
+  "copySummary": {
+    "status": "complete",
+    "prepared": 4,
+    "replacements": 4,
+    "progressRecords": 11
+  },
+  "inputsAfter": {
+    "coreFiles": 3117,
+    "coreBytes": 236334630,
+    "supplementalFiles": 678,
+    "supplementalBytes": 37063102,
+    "smallSources": 3,
+    "namespaceDirectories": 10,
+    "hashBodiesVerified": true,
+    "sourceSeal": {
+      "rows": 3117,
+      "bytes": 1454762,
+      "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+      "complete": true
+    }
+  },
+  "distAfter": {
+    "entries": 225,
+    "files": 207,
+    "directories": 18,
+    "symlinks": 0,
+    "fileBytes": 66656576,
+    "postReadVerified": true,
+    "metadataSha256": "ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6"
+  },
+  "stageAfter": {
+    "source": {
+      "compressedBytes": 11089386,
+      "decodedBytes": 94743892,
+      "compressedSha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4",
+      "expandedSha256": "c5af37f957584de998344fb301866a68901e44a822a2e8a2ed5deefb3d77e6dc",
+      "complete": true
+    },
+    "rows": 292383,
+    "tree": {
+      "entries": 292383,
+      "files": 232813,
+      "directories": 40739,
+      "symlinks": 18831,
+      "fileBytes": 2626608809,
+      "postReadVerified": true,
+      "metadataSha256": "e38d99dba81374aa2a5b7e14752ba232af9bfa7eb022de16d9adc5740606f9e6",
+      "stableMetadata": {
+        "entries": 292383,
+        "sha256": "62f0c2b590b15e5a44f44a798180a8237e50d096a8d820b649a8a9d120786a92",
+        "replacementFiles": 4,
+        "parentDirectories": 3
+      }
+    },
+    "logicalRowsSha256": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+    "matchedTargetRows": 4,
+    "appliedExpectedOverrides": 4
+  },
+  "outputManifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/outputs.json",
+    "bytes": 12238,
+    "sha256": "e85caa1ad24d9e6c10a077992643366eb917e32bf3d6d8a00c3a2617d47d9060",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808984",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12238",
+      "mtimeNs": "1793611054667712831",
+      "ctimeNs": "1793611054667712831"
+    }
+  },
+  "finished": "2026-11-02T09:17:34.981Z"
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "launcher-stage-refresh-source-overlap-check/v1",
+  "source": {
+    "name": "launcher-next-build-current-input-snapshot-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json",
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1454762",
+      "mtimeNs": "1793595718248721136",
+      "ctimeNs": "1793595718254926871"
+    }
+  },
+  "seal": {
+    "rows": 3117,
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "complete": true
+  },
+  "rowSha256": "2feef29f8743ac9720e9819deb5e34a2310f060c709d05b67f2748da4113cb40",
+  "files": 3117,
+  "bytes": 236334630,
+  "topLevelCounts": {
+    ".agents": 1,
+    ".beads": 5,
+    ".stage": 1,
+    "LICENSE": 1,
+    "THIRD_PARTY_NOTICES.md": 1,
+    "assets": 83,
+    "bin": 2,
+    "cordis.patch.yml": 1,
+    "dsh-source.json": 1,
+    "node_modules": 5,
+    "package.json": 1,
+    "plugins": 1286,
+    "pnpm-lock.yaml": 1,
+    "scripts": 213,
+    "src": 468,
+    "tests": 1042,
+    "tsconfig.json": 1,
+    "web": 4
+  },
+  "stageInputs": 1,
+  "stageSamples": [
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "canonicalPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "proposedTargets": [
+    ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js",
+    ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js.map",
+    ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+    ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js"
+  ],
+  "overlaps": [],
+  "all3117InputsRemainImmutableDuringRefresh": true,
+  "limits": {
+    "authenticatedMetadataOnly": true,
+    "noCurrentSourceOrStageFileReadOtherThanKnownParserBootstrap": true,
+    "noOwnershipOrWriteGrant": true,
+    "noWholeSnapshotRetained": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "launcher-staged-refresh-launch-syntax/v1",
+  "script": {
+    "name": "launcher-staged-refresh-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-01.mjs",
+    "bytes": 36746,
+    "sha256": "c43c08fecd778bfa9b45700d7830627fa2e7fe4f4dc586a2815f2837bc594960",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521807512",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36746",
+      "mtimeNs": "1793609970280825519",
+      "ctimeNs": "1793609970280825519"
+    }
+  },
+  "proposal": {
+    "name": "launcher-staged-refresh-launch-proposal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-proposal-01.json",
+    "bytes": 1713,
+    "sha256": "f34da96826ab63af345853e77396c691dbff962f5cb1ed8bfb39a506a0d207cd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521807324",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1713",
+      "mtimeNs": "1793609796018590682",
+      "ctimeNs": "1793609796018590682"
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "args": [
+    "--check",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-01.mjs"
+  ],
+  "status": 0,
+  "stdout": "",
+  "stderr": "",
+  "syntaxOnly": true,
+  "noImportsOrExecution": true,
+  "noOwnerCreated": true,
+  "noGoCreated": true,
+  "noProductStageWrite": true
+}

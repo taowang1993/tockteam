@@ -1,0 +1,774 @@
+{
+  "schema": "launcher-stage-refresh-publication-part/v1",
+  "number": 1,
+  "copies": [
+    {
+      "relative": "actual/before.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/before.json",
+        "bytes": 11344,
+        "sha256": "3cf8a37c7fe9e7f5da4da1900b416be0a9ea6a77cdd14dc2b99669c89029129f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808878",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11344",
+          "mtimeNs": "1793610907200316296",
+          "ctimeNs": "1793610907200316296"
+        }
+      },
+      "published": {
+        "relative": "actual/before.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/before.json",
+        "bytes": 11344,
+        "sha256": "3cf8a37c7fe9e7f5da4da1900b416be0a9ea6a77cdd14dc2b99669c89029129f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809934",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11344",
+          "mtimeNs": "1793612593998899991",
+          "ctimeNs": "1793612593998899991"
+        }
+      }
+    },
+    {
+      "relative": "actual/copy-result.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/copy-result.json",
+        "bytes": 26233,
+        "sha256": "fc6c3bc08d2b0d320c9e1d2bcbe65b5e4e959689b7cfa6835a4a00d6a0d9a442",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808898",
+          "uid": "501",
+          "mode": "33152",
+          "size": "26233",
+          "mtimeNs": "1793610907765378333",
+          "ctimeNs": "1793610907765378333"
+        }
+      },
+      "published": {
+        "relative": "actual/copy-result.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/copy-result.json",
+        "bytes": 26233,
+        "sha256": "fc6c3bc08d2b0d320c9e1d2bcbe65b5e4e959689b7cfa6835a4a00d6a0d9a442",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809935",
+          "uid": "501",
+          "mode": "33152",
+          "size": "26233",
+          "mtimeNs": "1793612594004386123",
+          "ctimeNs": "1793612594004386123"
+        }
+      }
+    },
+    {
+      "relative": "actual/driver-result.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/driver-result.json",
+        "bytes": 11866,
+        "sha256": "19c40efae0e8926e8e78e8a46bc63378ac2702b5755bb6a714457d2f577c65ca",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808985",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11866",
+          "mtimeNs": "1793611054984878652",
+          "ctimeNs": "1793611054984878652"
+        }
+      },
+      "published": {
+        "relative": "actual/driver-result.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/driver-result.json",
+        "bytes": 11866,
+        "sha256": "19c40efae0e8926e8e78e8a46bc63378ac2702b5755bb6a714457d2f577c65ca",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809936",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11866",
+          "mtimeNs": "1793612594008344272",
+          "ctimeNs": "1793612594008344272"
+        }
+      }
+    },
+    {
+      "relative": "actual/driver.log",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/driver.log",
+        "bytes": 7459,
+        "sha256": "796397221810acbf7f1a4e1aa343be0c3ec0acc16688a4b3963f3d59539da6fa",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808839",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7459",
+          "mtimeNs": "1793611054989149444",
+          "ctimeNs": "1793611054989149444"
+        }
+      },
+      "published": {
+        "relative": "actual/driver.log",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/driver.log",
+        "bytes": 7459,
+        "sha256": "796397221810acbf7f1a4e1aa343be0c3ec0acc16688a4b3963f3d59539da6fa",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809937",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7459",
+          "mtimeNs": "1793612594013635567",
+          "ctimeNs": "1793612594013635567"
+        }
+      }
+    },
+    {
+      "relative": "actual/execution-return.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-execution-return-01.json",
+        "bytes": 4189,
+        "sha256": "c7f433cb77fbfe59e635c8c1ec4e58be0b63ca73f1f430a74546c3d40ae3746e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808987",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4189",
+          "mtimeNs": "1793611055355589218",
+          "ctimeNs": "1793611055355589218"
+        }
+      },
+      "published": {
+        "relative": "actual/execution-return.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/execution-return.json",
+        "bytes": 4189,
+        "sha256": "c7f433cb77fbfe59e635c8c1ec4e58be0b63ca73f1f430a74546c3d40ae3746e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809938",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4189",
+          "mtimeNs": "1793612594016848745",
+          "ctimeNs": "1793612594016848745"
+        }
+      }
+    },
+    {
+      "relative": "actual/launch-started.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-started-01.json",
+        "bytes": 1253,
+        "sha256": "aa91aa34e0f93e6816deb05139b308130595375fa917ebd165997cf984828c87",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808833",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1253",
+          "mtimeNs": "1793610758979774381",
+          "ctimeNs": "1793610758979774381"
+        }
+      },
+      "published": {
+        "relative": "actual/launch-started.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/launch-started.json",
+        "bytes": 1253,
+        "sha256": "aa91aa34e0f93e6816deb05139b308130595375fa917ebd165997cf984828c87",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809939",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1253",
+          "mtimeNs": "1793612594020982438",
+          "ctimeNs": "1793612594020982438"
+        }
+      }
+    },
+    {
+      "relative": "actual/launched.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/launched.json",
+        "bytes": 1247,
+        "sha256": "312b232352423bb69162a856b65a3611b0ac142926c2352463a1fc165fb09ae5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808840",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1247",
+          "mtimeNs": "1793610759269039950",
+          "ctimeNs": "1793610759269039950"
+        }
+      },
+      "published": {
+        "relative": "actual/launched.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/launched.json",
+        "bytes": 1247,
+        "sha256": "312b232352423bb69162a856b65a3611b0ac142926c2352463a1fc165fb09ae5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809940",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1247",
+          "mtimeNs": "1793612594024831001",
+          "ctimeNs": "1793612594024831001"
+        }
+      }
+    },
+    {
+      "relative": "actual/outer.log",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-outer-01.log",
+        "bytes": 607,
+        "sha256": "ae0e524bf708b32d960e8437df87a0d13530f22e0f2447b625cae75e77a44734",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808836",
+          "uid": "501",
+          "mode": "33152",
+          "size": "607",
+          "mtimeNs": "1793611055280770772",
+          "ctimeNs": "1793611055280770772"
+        }
+      },
+      "published": {
+        "relative": "actual/outer.log",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/outer.log",
+        "bytes": 607,
+        "sha256": "ae0e524bf708b32d960e8437df87a0d13530f22e0f2447b625cae75e77a44734",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809941",
+          "uid": "501",
+          "mode": "33152",
+          "size": "607",
+          "mtimeNs": "1793612594027932177",
+          "ctimeNs": "1793612594027932177"
+        }
+      }
+    },
+    {
+      "relative": "actual/outputs.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/outputs.json",
+        "bytes": 12238,
+        "sha256": "e85caa1ad24d9e6c10a077992643366eb917e32bf3d6d8a00c3a2617d47d9060",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808984",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12238",
+          "mtimeNs": "1793611054667712831",
+          "ctimeNs": "1793611054667712831"
+        }
+      },
+      "published": {
+        "relative": "actual/outputs.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/outputs.json",
+        "bytes": 12238,
+        "sha256": "e85caa1ad24d9e6c10a077992643366eb917e32bf3d6d8a00c3a2617d47d9060",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809942",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12238",
+          "mtimeNs": "1793612594031802616",
+          "ctimeNs": "1793612594031802616"
+        }
+      }
+    },
+    {
+      "relative": "actual/owner-locator.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-owner-locator-01.json",
+        "bytes": 2491,
+        "sha256": "ac890185a6c53f1c1bf15ff561d952365ef1dc135995bd56aa459af2717348a7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808837",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2491",
+          "mtimeNs": "1793610759128047704",
+          "ctimeNs": "1793610759128047704"
+        }
+      },
+      "published": {
+        "relative": "actual/owner-locator.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/owner-locator.json",
+        "bytes": 2491,
+        "sha256": "ac890185a6c53f1c1bf15ff561d952365ef1dc135995bd56aa459af2717348a7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809943",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2491",
+          "mtimeNs": "1793612594034750372",
+          "ctimeNs": "1793612594034750372"
+        }
+      }
+    },
+    {
+      "relative": "actual/owner.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/owner.json",
+        "bytes": 2370,
+        "sha256": "215fb522767dc954ca8734e52ca5fca10f4e0746ae8b82b20ff9980dc83e1073",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808835",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2370",
+          "mtimeNs": "1793610759055095805",
+          "ctimeNs": "1793610759055095805"
+        }
+      },
+      "published": {
+        "relative": "actual/owner.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/owner.json",
+        "bytes": 2370,
+        "sha256": "215fb522767dc954ca8734e52ca5fca10f4e0746ae8b82b20ff9980dc83e1073",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809944",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2370",
+          "mtimeNs": "1793612594037795089",
+          "ctimeNs": "1793612594037795089"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-00.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-00.json",
+        "bytes": 407,
+        "sha256": "4585722f1b148867954da09be95a410acff39b72399282ab1be664a44ebcd664",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808879",
+          "uid": "501",
+          "mode": "33152",
+          "size": "407",
+          "mtimeNs": "1793610907386038600",
+          "ctimeNs": "1793610907386038600"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-00.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-00.json",
+        "bytes": 407,
+        "sha256": "4585722f1b148867954da09be95a410acff39b72399282ab1be664a44ebcd664",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809945",
+          "uid": "501",
+          "mode": "33152",
+          "size": "407",
+          "mtimeNs": "1793612594040864556",
+          "ctimeNs": "1793612594040864556"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-01.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-01.json",
+        "bytes": 17849,
+        "sha256": "20baa4075a8d14411f6a56c09c35e977205cfd020d55850dd317c1c57735703f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808888",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17849",
+          "mtimeNs": "1793610907550502178",
+          "ctimeNs": "1793610907550502178"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-01.json",
+        "bytes": 17849,
+        "sha256": "20baa4075a8d14411f6a56c09c35e977205cfd020d55850dd317c1c57735703f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809946",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17849",
+          "mtimeNs": "1793612594043836813",
+          "ctimeNs": "1793612594043836813"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-02.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-02.json",
+        "bytes": 17915,
+        "sha256": "7651a6fc013c66965d7e22151a42364643680bfe6987d1e47e7ac8437c5e2eec",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808889",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17915",
+          "mtimeNs": "1793610907554498970",
+          "ctimeNs": "1793610907554498970"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-02.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-02.json",
+        "bytes": 17915,
+        "sha256": "7651a6fc013c66965d7e22151a42364643680bfe6987d1e47e7ac8437c5e2eec",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809947",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17915",
+          "mtimeNs": "1793612594046957031",
+          "ctimeNs": "1793612594046957031"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-03.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-03.json",
+        "bytes": 20085,
+        "sha256": "f5fa53a321fcdd6483e0684decd3bb9cc51b412a4ae6bdd4fd10349cab0bda97",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808890",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20085",
+          "mtimeNs": "1793610907594310351",
+          "ctimeNs": "1793610907594310351"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-03.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-03.json",
+        "bytes": 20085,
+        "sha256": "f5fa53a321fcdd6483e0684decd3bb9cc51b412a4ae6bdd4fd10349cab0bda97",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809948",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20085",
+          "mtimeNs": "1793612594050895429",
+          "ctimeNs": "1793612594050895429"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-04.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-04.json",
+        "bytes": 20156,
+        "sha256": "4bbf7804d2a1a6c24b37d2854e6cc761fbb44a512c09d5c646b8606a9a022e94",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808891",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20156",
+          "mtimeNs": "1793610907598406770",
+          "ctimeNs": "1793610907598406770"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-04.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-04.json",
+        "bytes": 20156,
+        "sha256": "4bbf7804d2a1a6c24b37d2854e6cc761fbb44a512c09d5c646b8606a9a022e94",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809949",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20156",
+          "mtimeNs": "1793612594054776743",
+          "ctimeNs": "1793612594054776743"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-05.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-05.json",
+        "bytes": 22338,
+        "sha256": "b84803de255cf012a2171ea41ecfdbea759401d1364ee0a31c73fcdfd41eadcf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808892",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22338",
+          "mtimeNs": "1793610907655311290",
+          "ctimeNs": "1793610907655311290"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-05.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-05.json",
+        "bytes": 22338,
+        "sha256": "b84803de255cf012a2171ea41ecfdbea759401d1364ee0a31c73fcdfd41eadcf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809950",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22338",
+          "mtimeNs": "1793612594057847377",
+          "ctimeNs": "1793612594057847377"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-06.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-06.json",
+        "bytes": 22403,
+        "sha256": "1f96526bd675c18767c0100a0784ed36d009aadae5a8dbf3be603f0eaac2029f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808893",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22403",
+          "mtimeNs": "1793610907659363083",
+          "ctimeNs": "1793610907659363083"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-06.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-06.json",
+        "bytes": 22403,
+        "sha256": "1f96526bd675c18767c0100a0784ed36d009aadae5a8dbf3be603f0eaac2029f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809951",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22403",
+          "mtimeNs": "1793612594060824134",
+          "ctimeNs": "1793612594060824134"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-07.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-07.json",
+        "bytes": 24589,
+        "sha256": "26ae8221e1f837c95e9d506f91c501c53c92486dc1362db5dd1cde9318270150",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808894",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24589",
+          "mtimeNs": "1793610907731361014",
+          "ctimeNs": "1793610907731361014"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-07.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-07.json",
+        "bytes": 24589,
+        "sha256": "26ae8221e1f837c95e9d506f91c501c53c92486dc1362db5dd1cde9318270150",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809952",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24589",
+          "mtimeNs": "1793612594063790933",
+          "ctimeNs": "1793612594063790933"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-08.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-08.json",
+        "bytes": 24665,
+        "sha256": "904b8627b77d8793ec578c9fec62942931f14c32c5322691b9e4b94279d7360d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808895",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24665",
+          "mtimeNs": "1793610907735472349",
+          "ctimeNs": "1793610907735472349"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-08.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-08.json",
+        "bytes": 24665,
+        "sha256": "904b8627b77d8793ec578c9fec62942931f14c32c5322691b9e4b94279d7360d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809953",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24665",
+          "mtimeNs": "1793612594066849442",
+          "ctimeNs": "1793612594066849442"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-09.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-09.json",
+        "bytes": 26865,
+        "sha256": "31e16a33faa225db09a5009eaa710ec4b2f65876b09403fe8eea3c3004b80123",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808896",
+          "uid": "501",
+          "mode": "33152",
+          "size": "26865",
+          "mtimeNs": "1793610907757357873",
+          "ctimeNs": "1793610907757357873"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-09.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-09.json",
+        "bytes": 26865,
+        "sha256": "31e16a33faa225db09a5009eaa710ec4b2f65876b09403fe8eea3c3004b80123",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809954",
+          "uid": "501",
+          "mode": "33152",
+          "size": "26865",
+          "mtimeNs": "1793612594069847574",
+          "ctimeNs": "1793612594069847574"
+        }
+      }
+    },
+    {
+      "relative": "actual/progress-10.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/progress-10.json",
+        "bytes": 27911,
+        "sha256": "4248a50826f696a5e6d45f822d28377b370f80d89c1e37909596b56587c57c14",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808897",
+          "uid": "501",
+          "mode": "33152",
+          "size": "27911",
+          "mtimeNs": "1793610907761712336",
+          "ctimeNs": "1793610907761712336"
+        }
+      },
+      "published": {
+        "relative": "actual/progress-10.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/progress-10.json",
+        "bytes": 27911,
+        "sha256": "4248a50826f696a5e6d45f822d28377b370f80d89c1e37909596b56587c57c14",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809955",
+          "uid": "501",
+          "mode": "33152",
+          "size": "27911",
+          "mtimeNs": "1793612594072781539",
+          "ctimeNs": "1793612594072781539"
+        }
+      }
+    },
+    {
+      "relative": "actual/root-copy-observation.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-copy-root-observation-01.json",
+        "bytes": 8643,
+        "sha256": "f9d756f3a4b9f9213910693dff96c518d82f058897f6e2a3bc4214b7929c622f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809028",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8643",
+          "mtimeNs": "1793611141187682168",
+          "ctimeNs": "1793611141187682168"
+        }
+      },
+      "published": {
+        "relative": "actual/root-copy-observation.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/root-copy-observation.json",
+        "bytes": 8643,
+        "sha256": "f9d756f3a4b9f9213910693dff96c518d82f058897f6e2a3bc4214b7929c622f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809956",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8643",
+          "mtimeNs": "1793612594075794964",
+          "ctimeNs": "1793612594075794964"
+        }
+      }
+    },
+    {
+      "relative": "actual/supervisor-result.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a/supervisor-result.json",
+        "bytes": 6555,
+        "sha256": "2dab19e93f3a3d53e14322f11daca498e99cd7e11cdd71f9846396a21bc1f90b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521808986",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6555",
+          "mtimeNs": "1793611055244365493",
+          "ctimeNs": "1793611055244365493"
+        }
+      },
+      "published": {
+        "relative": "actual/supervisor-result.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/supervisor-result.json",
+        "bytes": 6555,
+        "sha256": "2dab19e93f3a3d53e14322f11daca498e99cd7e11cdd71f9846396a21bc1f90b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521809957",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6555",
+          "mtimeNs": "1793612594078733387",
+          "ctimeNs": "1793612594078733387"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "launcher-staged-refresh-go/v1",
+  "state": "Admitted for One Four-File Refresh",
+  "task": "tockteam-qwzg.10.5.12.10",
+  "head": "a3a61ef0af86e85041bf33523da1bb3a87633c65",
+  "nonce": "c5763f8acc37c05a04331455aeec5fa1517787c5e464af7bcb84c83435d690a2",
+  "ownerPath": "/Users/taowang/projects/tockteam/.cache/launcher-stage-refresh.noindex-b7c8c862-e439-41f1-97ad-9c0df8ac839a",
+  "proposal": {
+    "name": "launcher-staged-refresh-launch-proposal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-proposal-01.json",
+    "bytes": 1713,
+    "sha256": "f34da96826ab63af345853e77396c691dbff962f5cb1ed8bfb39a506a0d207cd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521807324",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1713",
+      "mtimeNs": "1793609796018590682",
+      "ctimeNs": "1793609796018590682"
+    }
+  },
+  "recipe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-launch-02.mjs",
+    "bytes": 36847,
+    "sha256": "c82aa0521409bb4692b91ea3682eb058ebed0985b8e60f29bf46cbd30fd4a1c3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808683",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36847",
+      "mtimeNs": "1793610433808514227",
+      "ctimeNs": "1793610433808514227"
+    }
+  },
+  "scope": [
+    ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js",
+    ".stage/dsh-runtime/node_modules/@tockteam/desktop/dist/client.js.map",
+    ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+    ".stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js"
+  ],
+  "singleUse": true,
+  "peer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-prelaunch-review-02.json",
+    "bytes": 5671,
+    "sha256": "6629c2043240fa0e08aaf4707a0357d196cb1a908ec2294e312814d94d598742",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521808740",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5671",
+      "mtimeNs": "1793610519406282250",
+      "ctimeNs": "1793610519406282250"
+    }
+  },
+  "phaseReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-phase-review-01.json",
+    "bytes": 9712,
+    "sha256": "7325b12b8d7ecc3af09320221a72892074c734bf29f48ee09cb83ca597f0ef60",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521807136",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9712",
+      "mtimeNs": "1793609362789428519",
+      "ctimeNs": "1793609362789428519"
+    }
+  },
+  "rootAdmission": {
+    "approvedAt": "2026-11-02T09:10:54.477Z",
+    "sourceCodeReviewsApplied": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "copyFixtureChecks": 60,
+    "metadataFixtureChecks": 43,
+    "compositionFixtureChecks": 3,
+    "remainingLaunchFindings": 0,
+    "permittedEffects": "fresh private owner and bounded control files; exactly four authenticated product-stage replacements with preserved backups and narrow parent timestamp changes",
+    "softOuterDeadline": true,
+    "requiresFullBeforeAndAfterStageChecks": true,
+    "requiresExternalToolExitAndPinAdmission": true,
+    "noAppNativePackageInstallOrExtensionRuntime": true,
+    "fullGoalComplete": false
+  }
+}
