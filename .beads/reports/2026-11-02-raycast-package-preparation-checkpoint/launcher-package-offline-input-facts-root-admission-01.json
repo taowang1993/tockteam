@@ -1,0 +1,189 @@
+{
+  "schema": "launcher-package-offline-input-facts-root-admission/v1",
+  "head": "517dd98aafe70a59c327547582d24f571534811a",
+  "factsPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-offline-input-facts-01.json",
+    "name": "launcher-package-offline-input-facts-01.json",
+    "bytes": 36284,
+    "sha256": "2472a825781d8643f9b9bc2ac8129f51e8b099285ac762eaf6b10a56eaa4655f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521832758",
+      "uid": "501",
+      "mode": "33188",
+      "size": "36284",
+      "mtimeNs": "1793628352199269145",
+      "ctimeNs": "1793628352199269145"
+    }
+  },
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/ueli/desktop-release-contract.json",
+      "bytes": 25925,
+      "sha256": "14dd90b64c0b6ff2aecb5f5760755e23aa95197ffdd78c2faaaa7902f0c2cf98",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496069",
+        "uid": "501",
+        "mode": "33188",
+        "size": "25925",
+        "mtimeNs": "1792803308298550042",
+        "ctimeNs": "1792803308298550042"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+      "bytes": 6738,
+      "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752",
+      "identity": {
+        "dev": "16777234",
+        "ino": "498790448",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6738",
+        "mtimeNs": "1793317968365124689",
+        "ctimeNs": "1793317968365124689"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-source-projection-01.json",
+      "bytes": 30386,
+      "sha256": "aa03ce8ed4e11437b5a74cb5677e8789071a826fe42b994ffe804fe85baebe9e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811192",
+        "uid": "501",
+        "mode": "33152",
+        "size": "30386",
+        "mtimeNs": "1793613865292510946",
+        "ctimeNs": "1793613865292510946"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-environment-projection-01.json",
+      "bytes": 12501,
+      "sha256": "d6b7bf1dc889efc02421cc8dcc6e6b2a7e0e0ccb79d780926a204bb3b30f5032",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811285",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12501",
+        "mtimeNs": "1793614019591355442",
+        "ctimeNs": "1793614019591355442"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-route-inputs-01.json",
+      "bytes": 7613,
+      "sha256": "2e6d4f6e7abd506632d4435eccf9a119b54390a391697abbbe395b62e91ced55",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811232",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7613",
+        "mtimeNs": "1793613929537891600",
+        "ctimeNs": "1793613929537891600"
+      }
+    }
+  ],
+  "toolMetadataPins": [
+    {
+      "name": "launcher-mac-package-local-tool-metadata-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-local-tool-metadata-01.json",
+      "bytes": 4866,
+      "sha256": "19abffb6ef302033550cffbb450ef68a6d9600884a7568345954c8c3d7251012",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811466",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4866",
+        "mtimeNs": "1793614521825979707",
+        "ctimeNs": "1793614521825979707"
+      }
+    },
+    {
+      "name": "launcher-mac-package-tool-entry-observation-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-tool-entry-observation-01.json",
+      "bytes": 5369,
+      "sha256": "713282dec15a3a0cc6cf6f9575f31ddb5ba810f6098ff6b6143ae3e9658db835",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811575",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5369",
+        "mtimeNs": "1793614628037652946",
+        "ctimeNs": "1793614628037652946"
+      }
+    }
+  ],
+  "protocol": {
+    "name": "launcher-package-preparation-protocol-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-preparation-protocol-01.json",
+    "bytes": 9966,
+    "sha256": "3a5daee8a5022ebb7dd6c63bf8d2a800e249e6cd9867254d653823458414cce3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521833413",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9966",
+      "mtimeNs": "1793629436982244243",
+      "ctimeNs": "1793629436982244243"
+    }
+  },
+  "crossChecks": {
+    "head": "517dd98aafe70a59c327547582d24f571534811a",
+    "lifecycle": {},
+    "rootDependencyCount": 10,
+    "contractDirectCount": 7,
+    "contractClosureCount": 41,
+    "additionalDependencies": {
+      "mdast-util-from-markdown": "2.0.3",
+      "mdast-util-gfm-table": "2.0.0",
+      "micromark-extension-gfm-table": "2.1.1"
+    },
+    "verifiedStaticFacts": true,
+    "noActualDependencyPresenceOrIntegrityClaim": true
+  },
+  "sourceJoin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-source-snapshot-join-01.json",
+    "bytes": 25832,
+    "sha256": "d68e6cfef9c7a402c2f8b2701103d968eefae5e15707b6460e68b1fa486cce1f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521811332",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25832",
+      "mtimeNs": "1793614178904479317",
+      "ctimeNs": "1793614178904479317"
+    },
+    "selected18JoinComplete": true,
+    "fullCurrent3117PayloadClaim": false
+  },
+  "staticSourceSemanticsChecked": true,
+  "rootManifestPackageManagerAbsent": true,
+  "declaredPnpmDevDependency": "11.21.0",
+  "historicalProjectionPendingFlagsDoNotOverrideTheCompleted18FileJoin": true,
+  "notACompleteRuntimeOrToolGraph": true,
+  "noEffectExecution": true,
+  "wholeGoalComplete": false
+}

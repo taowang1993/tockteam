@@ -1,0 +1,59 @@
+{
+  "schema": "launcher-package-capture-tree-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "confirmedCurrentFindings": 0,
+  "remainingFindings": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code-simplification.md",
+    "security-and-hardening.md",
+    "performance-optimization.md"
+  ],
+  "implementation": {
+    "name": "launcher-package-capture-tree-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs",
+    "bytes": 7180,
+    "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521833727",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7180",
+      "mtimeNs": "1793630183709529755",
+      "ctimeNs": "1793630183709529755"
+    }
+  },
+  "aggregate": {
+    "name": "launcher-package-capture-tree-aggregate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-aggregate-01.json",
+    "bytes": 10713,
+    "sha256": "95d56414bca7db220cf7a14053f57c09f1525f5132393a55e69f4c791cec7b9f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521834123",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10713",
+      "mtimeNs": "1793630488122814900",
+      "ctimeNs": "1793630488122814900"
+    }
+  },
+  "scope": [
+    "Actual capture helper, accepted verifier and Node ports, fake-port and boundary tests, real-I/O test, owned fixture and aggregate receipt read as data; supplied hashes matched.",
+    "Sorted EOF-sealed names; entry/depth/path/name/encoded-record/active-name/file-byte bounds; two full payload hashes; original identities and post-read state; closed descriptors.",
+    "Real private tree recorded an external literal symlink without opening its target and cleaned all seven fixture paths.",
+    "Snapshot completion always leaves toolExecutionAdmitted false and does not prove dependency closure or link containment."
+  ],
+  "disposition": "Safe for read-only candidate capture after Root admits exact base, owner and an externally bounded run. Not package or execution approval.",
+  "limitations": [
+    "No tests or actual tool payload capture were rerun by the reviewer.",
+    "Trusted synchronous ports are not an atomic filesystem or same-user sandbox.",
+    "Default file-byte cap is 1 TiB; an actual run needs a smaller concrete payload budget and external deadline.",
+    "Full-stage cost, complete tool graph, offline deployment and package execution remain unverified."
+  ],
+  "beforeExecutionNotes": [
+    "The initial 7069-byte draft retained validation arrays/sets across recursive frames. A standalone readNames scope corrected their lifetime before its first execution; draft preserved as text.",
+    "A boundary assertion was corrected before first execution to prove both hashes occurred before the induced post-read namespace mutation."
+  ]
+}

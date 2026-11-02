@@ -1,0 +1,1198 @@
+{
+  "schema": "launcher-package-offline-input-facts/v1",
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/ueli/desktop-release-contract.json",
+      "bytes": 25925,
+      "sha256": "14dd90b64c0b6ff2aecb5f5760755e23aa95197ffdd78c2faaaa7902f0c2cf98",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496069",
+        "uid": "501",
+        "mode": "33188",
+        "size": "25925",
+        "mtimeNs": "1792803308298550042",
+        "ctimeNs": "1792803308298550042"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+      "bytes": 6738,
+      "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752",
+      "identity": {
+        "dev": "16777234",
+        "ino": "498790448",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6738",
+        "mtimeNs": "1793317968365124689",
+        "ctimeNs": "1793317968365124689"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-source-projection-01.json",
+      "bytes": 30386,
+      "sha256": "aa03ce8ed4e11437b5a74cb5677e8789071a826fe42b994ffe804fe85baebe9e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811192",
+        "uid": "501",
+        "mode": "33152",
+        "size": "30386",
+        "mtimeNs": "1793613865292510946",
+        "ctimeNs": "1793613865292510946"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-environment-projection-01.json",
+      "bytes": 12501,
+      "sha256": "d6b7bf1dc889efc02421cc8dcc6e6b2a7e0e0ccb79d780926a204bb3b30f5032",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811285",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12501",
+        "mtimeNs": "1793614019591355442",
+        "ctimeNs": "1793614019591355442"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-route-inputs-01.json",
+      "bytes": 7613,
+      "sha256": "2e6d4f6e7abd506632d4435eccf9a119b54390a391697abbbe395b62e91ced55",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521811232",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7613",
+        "mtimeNs": "1793613929537891600",
+        "ctimeNs": "1793613929537891600"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "number": 1,
+      "topic": "Package identity and engine",
+      "source": {
+        "file": "package.json",
+        "ref": "/name,/version,/private,/engines"
+      },
+      "value": {
+        "name": "@tockteam/desktop",
+        "version": "0.1.14",
+        "private": true,
+        "engines": {
+          "node": ">=24"
+        }
+      }
+    },
+    {
+      "number": 2,
+      "topic": "Declared runtime package dependencies",
+      "source": {
+        "file": "package.json",
+        "ref": "/dependencies"
+      },
+      "value": {
+        "color": "4.2.3",
+        "electron-updater": "6.8.3",
+        "fast-xml-parser": "5.7.0",
+        "fuse.js": "7.1.0",
+        "fuzzysort": "3.1.0",
+        "mathjs": "15.2.0",
+        "mdast-util-from-markdown": "2.0.3",
+        "mdast-util-gfm-table": "2.0.0",
+        "micromark-extension-gfm-table": "2.1.1",
+        "uuid": "14.0.0"
+      }
+    },
+    {
+      "number": 3,
+      "topic": "Contract root importer dependency names and specs",
+      "source": {
+        "file": "scripts/ueli/desktop-release-contract.json",
+        "ref": "/launcherLockfile/rootImporter"
+      },
+      "value": {
+        "color": {
+          "specifier": "4.2.3",
+          "version": "4.2.3"
+        },
+        "fast-xml-parser": {
+          "specifier": "5.7.0",
+          "version": "5.7.0"
+        },
+        "mathjs": {
+          "specifier": "15.2.0",
+          "version": "15.2.0"
+        },
+        "uuid": {
+          "specifier": "14.0.0",
+          "version": "14.0.0"
+        },
+        "fuse.js": {
+          "specifier": "7.1.0",
+          "version": "7.1.0"
+        },
+        "fuzzysort": {
+          "specifier": "3.1.0",
+          "version": "3.1.0"
+        },
+        "electron-updater": {
+          "specifier": "6.8.3",
+          "version": "6.8.3(supports-color@7.2.0)"
+        }
+      }
+    },
+    {
+      "number": 4,
+      "topic": "Contract admitted runtime dependencies",
+      "source": {
+        "file": "scripts/ueli/desktop-release-contract.json",
+        "ref": "/foundation/admittedRuntimeDependencies"
+      },
+      "value": [
+        "color@4.2.3",
+        "fast-xml-parser@5.7.0",
+        "mathjs@15.2.0",
+        "uuid@14.0.0",
+        "fuse.js@7.1.0",
+        "fuzzysort@3.1.0",
+        "electron-updater@6.8.3"
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "Contract runtime closure",
+      "source": {
+        "file": "scripts/ueli/desktop-release-contract.json",
+        "ref": "/foundation/runtimeDependencyClosure"
+      },
+      "value": [
+        "@babel/runtime@7.29.7",
+        "@nodable/entities@2.1.1",
+        "argparse@2.0.1",
+        "builder-util-runtime@9.5.1",
+        "color-convert@2.0.1",
+        "color-name@1.1.4",
+        "color-string@1.9.1",
+        "color@4.2.3",
+        "complex.js@2.4.3",
+        "debug@4.4.3",
+        "decimal.js@10.6.0",
+        "electron-updater@6.8.3",
+        "escape-latex@1.2.0",
+        "fast-xml-builder@1.2.0",
+        "fast-xml-parser@5.7.0",
+        "fraction.js@5.3.4",
+        "fs-extra@10.1.0",
+        "fuse.js@7.1.0",
+        "fuzzysort@3.1.0",
+        "graceful-fs@4.2.11",
+        "is-arrayish@0.3.4",
+        "javascript-natural-sort@0.7.1",
+        "js-yaml@4.3.1",
+        "jsonfile@6.2.1",
+        "lazy-val@1.0.5",
+        "lodash.escaperegexp@4.1.2",
+        "lodash.isequal@4.5.0",
+        "mathjs@15.2.0",
+        "ms@2.1.3",
+        "path-expression-matcher@1.5.0",
+        "sax@1.6.1",
+        "seedrandom@3.0.5",
+        "semver@7.7.4",
+        "simple-swizzle@0.2.4",
+        "strnum@2.2.3",
+        "tiny-emitter@2.1.0",
+        "tiny-typed-emitter@2.1.0",
+        "typed-function@4.2.2",
+        "universalify@2.0.1",
+        "uuid@14.0.0",
+        "xml-naming@0.1.0"
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "Lockfile path",
+      "source": {
+        "file": "scripts/ueli/desktop-release-contract.json",
+        "ref": "/launcherLockfile/path"
+      },
+      "value": "pnpm-lock.yaml"
+    },
+    {
+      "number": 7,
+      "topic": "Package build, files, resources and platform signing config",
+      "source": {
+        "file": "package.json",
+        "ref": "/build"
+      },
+      "value": {
+        "appId": "ai.deepseek.tockteam-desktop",
+        "productName": "TockTeam Desktop",
+        "asar": true,
+        "asarUnpack": [
+          "dist/trusted-raycast/**",
+          "dist/trusted-raycast-kaomoji/**",
+          "dist/trusted-raycast-can-i-use/**",
+          "dist/user-raycast/**"
+        ],
+        "afterPack": "scripts/after-pack.cjs",
+        "directories": {
+          "output": "release",
+          "buildResources": "assets"
+        },
+        "files": [
+          "dist/main.js",
+          "dist/preload.cjs",
+          "dist/launcher.html",
+          "dist/launcher.js",
+          "dist/launcher.js.map",
+          "dist/launcher.css",
+          "dist/launcher-preload.cjs",
+          "dist/launcher-preload.cjs.map",
+          "dist/user-raycast-alert-preload.cjs",
+          "dist/user-raycast-alert-preload.cjs.map",
+          "dist/launcher-assets/**",
+          "dist/trusted-raycast/**",
+          "dist/trusted-raycast-kaomoji/**",
+          "dist/trusted-raycast-can-i-use/**",
+          "dist/user-raycast/**",
+          "dist/splash.html",
+          "LICENSE",
+          "THIRD_PARTY_NOTICES.md",
+          "package.json"
+        ],
+        "extraResources": [
+          {
+            "from": ".stage",
+            "to": ".",
+            "filter": [
+              "dsh-runtime/**/*",
+              "node-runtime/**/*"
+            ]
+          },
+          {
+            "from": "assets/icons/512x512.png",
+            "to": "tockteam-desktop.png"
+          },
+          {
+            "from": "dist/tockteam.js",
+            "to": "lib/tockteam/cli.js"
+          },
+          {
+            "from": "dist/release-package.json",
+            "to": "lib/tockteam/package.json"
+          },
+          {
+            "from": "bin",
+            "to": "bin",
+            "filter": [
+              "tockteam",
+              "tockteam.cmd"
+            ]
+          }
+        ],
+        "mac": {
+          "protocols": [
+            {
+              "name": "TockTutor Link",
+              "schemes": [
+                "tocktutor"
+              ],
+              "role": "Viewer"
+            },
+            {
+              "name": "TockTeam Command Link",
+              "schemes": [
+                "tockteam"
+              ],
+              "role": "Viewer"
+            }
+          ],
+          "category": "public.app-category.developer-tools",
+          "target": [
+            "dmg",
+            "zip"
+          ],
+          "icon": "assets/TockTeam-Desktop.icns",
+          "identity": null,
+          "darkModeSupport": true,
+          "minimumSystemVersion": "12.0.0",
+          "extendInfo": {
+            "NSAppleEventsUsageDescription": "TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.",
+            "NSDesktopFolderUsageDescription": "TockTeam needs access to workspaces you select on the Desktop.",
+            "NSDocumentsFolderUsageDescription": "TockTeam needs access to workspaces you select in Documents.",
+            "NSDownloadsFolderUsageDescription": "TockTeam needs access to workspaces you select in Downloads."
+          }
+        },
+        "linux": {
+          "category": "Development",
+          "icon": "assets/icons",
+          "maintainer": "dsh-external",
+          "executableName": "tockteam-desktop",
+          "syncDesktopName": true,
+          "synopsis": "An extensible TockTeam desktop workbench",
+          "target": [
+            "AppImage",
+            "deb"
+          ]
+        },
+        "win": {
+          "target": [
+            "dir"
+          ],
+          "icon": "assets/icons/512x512.png"
+        },
+        "dmg": {
+          "title": "TockTeam ${version}",
+          "artifactName": "TockTeam-Desktop-${version}-${arch}.${ext}",
+          "window": {
+            "width": 540,
+            "height": 380
+          },
+          "contents": [
+            {
+              "x": 140,
+              "y": 185,
+              "type": "file"
+            },
+            {
+              "x": 400,
+              "y": 185,
+              "type": "link",
+              "path": "/Applications"
+            }
+          ]
+        },
+        "artifactName": "TockTeam-Desktop-${version}-${arch}.${ext}"
+      }
+    },
+    {
+      "number": 8,
+      "topic": "Release contract configured and completed publication facts",
+      "source": {
+        "file": "scripts/ueli/desktop-release-contract.json",
+        "ref": "/publication"
+      },
+      "value": {
+        "configuredTargets": [
+          "macOS arm64",
+          "macOS x64",
+          "Linux arm64",
+          "Linux x64",
+          "Windows x64"
+        ],
+        "workflowArtifacts": [
+          "macOS arm64",
+          "macOS x64",
+          "Linux x64"
+        ],
+        "launcherArtifacts": [],
+        "installedArtifact": false,
+        "signed": false,
+        "notarized": false,
+        "publicDistribution": false
+      }
+    },
+    {
+      "number": 9,
+      "topic": "Private helper workdir and builder overrides",
+      "source": {
+        "file": "scripts/raycast-private-mac-package.mjs",
+        "ref": "lines 17-26"
+      },
+      "value": {
+        "workPathConstraint": "dirname(work) === join(repo, \".cache\") and basename matches raycast-private-mac-package.noindex-[A-Za-z0-9]+",
+        "builderConfigBase": "packagedBuilderConfig(join(work, \"output\"), currentTarget(), join(work, \"app-input\"))",
+        "stageResourceRewrite": "repo .stage source is rewritten to private work/stage",
+        "electronDist": "repo node_modules/electron/dist",
+        "electronVersion": "repo node_modules/electron/package.json version",
+        "forceCodeSigning": false,
+        "macIdentity": null,
+        "macNotarize": false
+      }
+    },
+    {
+      "number": 10,
+      "topic": "Private helper deployment input manifest",
+      "source": {
+        "file": "scripts/raycast-private-mac-package.mjs",
+        "ref": "lines 53-54"
+      },
+      "value": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "dsh-source.json",
+        "scripts/after-pack.cjs",
+        "scripts/launcher-packaged-smoke.mjs",
+        "scripts/raycast-private-bundle.mjs",
+        "scripts/raycast-private-mac-package.mjs"
+      ]
+    },
+    {
+      "number": 11,
+      "topic": "Private helper operation and environment facts",
+      "source": {
+        "file": "scripts/raycast-private-mac-package.mjs",
+        "ref": "lines 45-89"
+      },
+      "value": {
+        "requiresPlatform": "darwin",
+        "requiresArchitecture": "arm64",
+        "requiresCleanGitStatus": true,
+        "preservesHOME": true,
+        "pnpmConfigOverrides": {
+          "DSH_DESKTOP_SIGN_IDENTITY": "-",
+          "CSC_IDENTITY_AUTO_DISCOVERY": "false",
+          "PNPM_CONFIG_IGNORE_SCRIPTS": "true",
+          "PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS": "false",
+          "PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN": "false",
+          "pnpm_config_verify_deps_before_run": "false",
+          "PNPM_CONFIG_IGNORE_PNPMFILE": "true",
+          "PNPM_CONFIG_UPDATE_NOTIFIER": "false",
+          "COPYFILE_DISABLE": "1"
+        },
+        "pnpmConfigOfflineTemporarily": "false",
+        "builderPublish": "never",
+        "launchesApp": false,
+        "installsApp": false,
+        "adHoc": true,
+        "notarized": false
+      }
+    },
+    {
+      "number": 12,
+      "topic": "Package deployment commands",
+      "source": {
+        "file": "package.json",
+        "ref": "/scripts/dist:mac,/scripts/dist:mac:x64,/scripts/dist:mac:quick,/scripts/pack:desktop"
+      },
+      "value": {
+        "dist:mac": "pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs",
+        "dist:mac:x64": "node scripts/check-mac-architecture.mjs x64 && pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs x64",
+        "dist:mac:quick": "pnpm run build && pnpm run stage:dsh && node scripts/build-mac.mjs",
+        "pack:desktop": "node scripts/pack-desktop.mjs"
+      }
+    },
+    {
+      "number": 13,
+      "topic": "Route projection source pins",
+      "source": {
+        "file": "work/launcher-mac-package-route-inputs-01.json",
+        "ref": "/sourcePins"
+      },
+      "value": [
+        {
+          "path": "/Users/taowang/projects/tockteam/package.json",
+          "bytes": 12397,
+          "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+          "identity": {
+            "dev": "16777234",
+            "ino": "443833219",
+            "uid": "501",
+            "mode": "33188",
+            "size": "12397",
+            "mtimeNs": "1792803285091196058",
+            "ctimeNs": "1792803285091196058"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/scripts/build-mac.mjs",
+          "bytes": 1479,
+          "sha256": "931787e4f5744860fb31f9d23d3ed9ab649c583632a68e11580327b03c7e821d",
+          "identity": {
+            "dev": "16777234",
+            "ino": "1960488",
+            "uid": "501",
+            "mode": "33188",
+            "size": "1479",
+            "mtimeNs": "1788196337959034847",
+            "ctimeNs": "1788196337959034847"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+          "bytes": 6738,
+          "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752",
+          "identity": {
+            "dev": "16777234",
+            "ino": "498790448",
+            "uid": "501",
+            "mode": "33188",
+            "size": "6738",
+            "mtimeNs": "1793317968365124689",
+            "ctimeNs": "1793317968365124689"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/scripts/after-pack.cjs",
+          "bytes": 822,
+          "sha256": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585",
+          "identity": {
+            "dev": "16777234",
+            "ino": "1960483",
+            "uid": "501",
+            "mode": "33188",
+            "size": "822",
+            "mtimeNs": "1788196337958825344",
+            "ctimeNs": "1788196337958825344"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/scripts/desktop-pack-environment.mjs",
+          "bytes": 460,
+          "sha256": "55c3782a49106c9e03bb62884431b678cf3722220b6b46ec1b2bf0bd0938155c",
+          "identity": {
+            "dev": "16777234",
+            "ino": "176496037",
+            "uid": "501",
+            "mode": "33188",
+            "size": "460",
+            "mtimeNs": "1789243414201328701",
+            "ctimeNs": "1789243414201328701"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/scripts/pack-desktop.mjs",
+          "bytes": 2573,
+          "sha256": "b5255e6707e8a8c445067ccc29f46c9590e5f68405cc05f050a5996eb873426a",
+          "identity": {
+            "dev": "16777234",
+            "ino": "176496044",
+            "uid": "501",
+            "mode": "33188",
+            "size": "2573",
+            "mtimeNs": "1789243414203462823",
+            "ctimeNs": "1789243414203462823"
+          }
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "topic": "Smoke source projection identity and static-only limits",
+      "source": {
+        "file": "work/launcher-mac-package-source-projection-01.json",
+        "ref": "/pin,/sourceRanges,/totalLines,/staticDataOnly,/noFullBodyRetained,/limits"
+      },
+      "value": {
+        "pin": {
+          "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+          "bytes": 69722,
+          "sha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+          "identity": {
+            "dev": "16777234",
+            "ino": "176496043",
+            "uid": "501",
+            "mode": "33188",
+            "size": "69722",
+            "mtimeNs": "1792971142537653986",
+            "ctimeNs": "1792971142537653986"
+          }
+        },
+        "sourceRanges": [
+          [
+            1,
+            80
+          ],
+          [
+            680,
+            1080
+          ],
+          [
+            1360,
+            1480
+          ]
+        ],
+        "totalLines": 1413,
+        "staticDataOnly": true,
+        "noFullBodyRetained": true,
+        "limits": {
+          "noImportsPackagingOwnerGoDependencyOrAppEffects": true,
+          "sourceSnapshotJoinStillPending": true,
+          "partialStaticSourceOnly": true
+        }
+      }
+    },
+    {
+      "number": 15,
+      "topic": "Environment projection identity, ranges, and effect limits",
+      "source": {
+        "file": "work/launcher-mac-package-environment-projection-01.json",
+        "ref": "/source,/ranges,/staticOnly,/noFullBodyRetained,/noEffectExecution"
+      },
+      "value": {
+        "source": {
+          "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+          "bytes": 69722,
+          "sha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+          "identity": {
+            "dev": "16777234",
+            "ino": "176496043",
+            "uid": "501",
+            "mode": "33188",
+            "size": "69722",
+            "mtimeNs": "1792971142537653986",
+            "ctimeNs": "1792971142537653986"
+          }
+        },
+        "ranges": [
+          [
+            100,
+            280
+          ],
+          [
+            630,
+            680
+          ]
+        ],
+        "staticOnly": true,
+        "noFullBodyRetained": true,
+        "noEffectExecution": true
+      }
+    },
+    {
+      "number": 16,
+      "topic": "Environment override declarations",
+      "source": {
+        "file": "work/launcher-mac-package-environment-projection-01.json",
+        "ref": "/selectedSource lines 116-147"
+      },
+      "value": {
+        "smokeOverrideKeys": [
+          "TOCKTEAM_RESOURCES_ROOT",
+          "TOCKTEAM_WEB_ROOT",
+          "TOCKTEAM_SOURCE_ROOT",
+          "TOCKTEAM_SURFACES",
+          "TOCKTEAM_MARKETPLACE_CATALOG",
+          "TOCKTEAM_MARKETPLACE_AGENT_URL",
+          "TOCKTEAM_MARKETPLACE_AGENT_TOKEN",
+          "TOCKTEAM_DESKTOP_APP",
+          "TOCKTEAM_TUI_ROOT",
+          "TOCKTEAM_TUI_HOME",
+          "TOCKTEAM_WEB_HOME",
+          "TOCKTEAM_WEB_HOST",
+          "TOCKTEAM_WEB_PORT",
+          "TOCKTEAM_WEB_OPEN",
+          "TOCKTEAM_TUI_CWD",
+          "TOCKTEAM_TUI_SESSION_ID",
+          "DSH_SOURCE",
+          "DSH_HOME",
+          "DSH_DESKTOP_GH_PATH",
+          "DSH_DESKTOP_SIGN_IDENTITY",
+          "DSH_DESKTOP_APP_DATA",
+          "DSH_DESKTOP_PROFILE",
+          "DSH_DESKTOP_VERSION",
+          "DSH_DESKTOP_NODE_VERSION",
+          "DSH_DESKTOP_NODE_PLATFORM",
+          "DSH_DESKTOP_NODE_ARCH",
+          "NODE_OPTIONS",
+          "NODE_PATH"
+        ],
+        "disposableEnvironmentKeys": [
+          "HOME",
+          "USERPROFILE",
+          "APPDATA",
+          "LOCALAPPDATA",
+          "XDG_CONFIG_HOME",
+          "XDG_CACHE_HOME",
+          "XDG_DATA_HOME",
+          "XDG_DATA_DIRS",
+          "XDG_STATE_HOME",
+          "TMPDIR",
+          "TEMP",
+          "TMP",
+          "PATH"
+        ],
+        "pnpmLookupEnvironmentKeys": [
+          "pnpm_config_verify_deps_before_run",
+          "PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN"
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "topic": "Route/build projection fields are configuration metadata",
+      "source": {
+        "file": "work/launcher-package-route-inputs-01.json",
+        "ref": "/packageBuild,/limits"
+      },
+      "value": {
+        "packageBuildFields": [
+          "appId",
+          "productName",
+          "asar",
+          "asarUnpack",
+          "afterPack",
+          "directories",
+          "files",
+          "extraResources",
+          "mac",
+          "linux",
+          "win",
+          "dmg",
+          "artifactName"
+        ],
+        "limits": {
+          "staticDataOnly": true,
+          "doNotImportCode": true,
+          "noOriginalSmokeBodyRetention": true,
+          "sourceSnapshotJoinPending": true,
+          "noPackageOrOwnerOrGoCreated": true,
+          "wholeGoalComplete": false
+        }
+      }
+    }
+  ],
+  "declaredMetadata": {
+    "launcherContractDirectImporter": {
+      "color": {
+        "specifier": "4.2.3",
+        "version": "4.2.3"
+      },
+      "fast-xml-parser": {
+        "specifier": "5.7.0",
+        "version": "5.7.0"
+      },
+      "mathjs": {
+        "specifier": "15.2.0",
+        "version": "15.2.0"
+      },
+      "uuid": {
+        "specifier": "14.0.0",
+        "version": "14.0.0"
+      },
+      "fuse.js": {
+        "specifier": "7.1.0",
+        "version": "7.1.0"
+      },
+      "fuzzysort": {
+        "specifier": "3.1.0",
+        "version": "3.1.0"
+      },
+      "electron-updater": {
+        "specifier": "6.8.3",
+        "version": "6.8.3(supports-color@7.2.0)"
+      }
+    },
+    "launcherContractAdmittedRuntimeDependencies": [
+      "color@4.2.3",
+      "fast-xml-parser@5.7.0",
+      "mathjs@15.2.0",
+      "uuid@14.0.0",
+      "fuse.js@7.1.0",
+      "fuzzysort@3.1.0",
+      "electron-updater@6.8.3"
+    ],
+    "launcherContractRuntimeDependencyClosure": [
+      "@babel/runtime@7.29.7",
+      "@nodable/entities@2.1.1",
+      "argparse@2.0.1",
+      "builder-util-runtime@9.5.1",
+      "color-convert@2.0.1",
+      "color-name@1.1.4",
+      "color-string@1.9.1",
+      "color@4.2.3",
+      "complex.js@2.4.3",
+      "debug@4.4.3",
+      "decimal.js@10.6.0",
+      "electron-updater@6.8.3",
+      "escape-latex@1.2.0",
+      "fast-xml-builder@1.2.0",
+      "fast-xml-parser@5.7.0",
+      "fraction.js@5.3.4",
+      "fs-extra@10.1.0",
+      "fuse.js@7.1.0",
+      "fuzzysort@3.1.0",
+      "graceful-fs@4.2.11",
+      "is-arrayish@0.3.4",
+      "javascript-natural-sort@0.7.1",
+      "js-yaml@4.3.1",
+      "jsonfile@6.2.1",
+      "lazy-val@1.0.5",
+      "lodash.escaperegexp@4.1.2",
+      "lodash.isequal@4.5.0",
+      "mathjs@15.2.0",
+      "ms@2.1.3",
+      "path-expression-matcher@1.5.0",
+      "sax@1.6.1",
+      "seedrandom@3.0.5",
+      "semver@7.7.4",
+      "simple-swizzle@0.2.4",
+      "strnum@2.2.3",
+      "tiny-emitter@2.1.0",
+      "tiny-typed-emitter@2.1.0",
+      "typed-function@4.2.2",
+      "universalify@2.0.1",
+      "uuid@14.0.0",
+      "xml-naming@0.1.0"
+    ],
+    "packageDependencies": {
+      "color": "4.2.3",
+      "electron-updater": "6.8.3",
+      "fast-xml-parser": "5.7.0",
+      "fuse.js": "7.1.0",
+      "fuzzysort": "3.1.0",
+      "mathjs": "15.2.0",
+      "mdast-util-from-markdown": "2.0.3",
+      "mdast-util-gfm-table": "2.0.0",
+      "micromark-extension-gfm-table": "2.1.1",
+      "uuid": "14.0.0"
+    },
+    "packageDevDependencies": {
+      "@deepseek-ai/cordis": "4.0.2",
+      "@deepseek-ai/cordis-plugin-include": "1.0.7",
+      "@deepseek-ai/cordis-plugin-loader": "1.0.3",
+      "@deepseek-ai/dsh-client-store": "0.1.2-rc.1",
+      "@pennivo/mcp-server": "1.4.0",
+      "@tockteam/note-vault-tools": "file:plugins/tocktutor/packages/tockteam-note-vault-tools",
+      "@tockteam/tocktutor-workbench": "file:plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "@tockteam/ui": "workspace:*",
+      "@types/color": "4.2.1",
+      "@types/node": "^24.10.0",
+      "@types/react": "~18.3.31",
+      "@types/react-dom": "^18.3.1",
+      "electron": "42.3.0",
+      "electron-builder": "^26.0.12",
+      "esbuild": "^0.25.12",
+      "lucide": "0.473.0",
+      "lucide-react": "0.473.0",
+      "pnpm": "11.21.0",
+      "tockbot-note-runtime": "file:plugins/tocktutor/packages/tockbot-note-runtime",
+      "tockbot-note-vault": "file:plugins/tocktutor/packages/tockbot-note-vault",
+      "tsdown": "0.22.2",
+      "typescript": "^6.0.3"
+    },
+    "build": {
+      "appId": "ai.deepseek.tockteam-desktop",
+      "productName": "TockTeam Desktop",
+      "asar": true,
+      "asarUnpack": [
+        "dist/trusted-raycast/**",
+        "dist/trusted-raycast-kaomoji/**",
+        "dist/trusted-raycast-can-i-use/**",
+        "dist/user-raycast/**"
+      ],
+      "afterPack": "scripts/after-pack.cjs",
+      "directories": {
+        "output": "release",
+        "buildResources": "assets"
+      },
+      "files": [
+        "dist/main.js",
+        "dist/preload.cjs",
+        "dist/launcher.html",
+        "dist/launcher.js",
+        "dist/launcher.js.map",
+        "dist/launcher.css",
+        "dist/launcher-preload.cjs",
+        "dist/launcher-preload.cjs.map",
+        "dist/user-raycast-alert-preload.cjs",
+        "dist/user-raycast-alert-preload.cjs.map",
+        "dist/launcher-assets/**",
+        "dist/trusted-raycast/**",
+        "dist/trusted-raycast-kaomoji/**",
+        "dist/trusted-raycast-can-i-use/**",
+        "dist/user-raycast/**",
+        "dist/splash.html",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "package.json"
+      ],
+      "extraResources": [
+        {
+          "from": ".stage",
+          "to": ".",
+          "filter": [
+            "dsh-runtime/**/*",
+            "node-runtime/**/*"
+          ]
+        },
+        {
+          "from": "assets/icons/512x512.png",
+          "to": "tockteam-desktop.png"
+        },
+        {
+          "from": "dist/tockteam.js",
+          "to": "lib/tockteam/cli.js"
+        },
+        {
+          "from": "dist/release-package.json",
+          "to": "lib/tockteam/package.json"
+        },
+        {
+          "from": "bin",
+          "to": "bin",
+          "filter": [
+            "tockteam",
+            "tockteam.cmd"
+          ]
+        }
+      ],
+      "mac": {
+        "protocols": [
+          {
+            "name": "TockTutor Link",
+            "schemes": [
+              "tocktutor"
+            ],
+            "role": "Viewer"
+          },
+          {
+            "name": "TockTeam Command Link",
+            "schemes": [
+              "tockteam"
+            ],
+            "role": "Viewer"
+          }
+        ],
+        "category": "public.app-category.developer-tools",
+        "target": [
+          "dmg",
+          "zip"
+        ],
+        "icon": "assets/TockTeam-Desktop.icns",
+        "identity": null,
+        "darkModeSupport": true,
+        "minimumSystemVersion": "12.0.0",
+        "extendInfo": {
+          "NSAppleEventsUsageDescription": "TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.",
+          "NSDesktopFolderUsageDescription": "TockTeam needs access to workspaces you select on the Desktop.",
+          "NSDocumentsFolderUsageDescription": "TockTeam needs access to workspaces you select in Documents.",
+          "NSDownloadsFolderUsageDescription": "TockTeam needs access to workspaces you select in Downloads."
+        }
+      },
+      "linux": {
+        "category": "Development",
+        "icon": "assets/icons",
+        "maintainer": "dsh-external",
+        "executableName": "tockteam-desktop",
+        "syncDesktopName": true,
+        "synopsis": "An extensible TockTeam desktop workbench",
+        "target": [
+          "AppImage",
+          "deb"
+        ]
+      },
+      "win": {
+        "target": [
+          "dir"
+        ],
+        "icon": "assets/icons/512x512.png"
+      },
+      "dmg": {
+        "title": "TockTeam ${version}",
+        "artifactName": "TockTeam-Desktop-${version}-${arch}.${ext}",
+        "window": {
+          "width": 540,
+          "height": 380
+        },
+        "contents": [
+          {
+            "x": 140,
+            "y": 185,
+            "type": "file"
+          },
+          {
+            "x": 400,
+            "y": 185,
+            "type": "link",
+            "path": "/Applications"
+          }
+        ]
+      },
+      "artifactName": "TockTeam-Desktop-${version}-${arch}.${ext}"
+    },
+    "launcherContractTargets": [
+      {
+        "platform": "mac",
+        "formats": [
+          "dmg",
+          "zip"
+        ],
+        "architectures": [
+          "arm64",
+          "x64"
+        ]
+      },
+      {
+        "platform": "linux",
+        "formats": [
+          "AppImage",
+          "deb"
+        ],
+        "architectures": [
+          "arm64",
+          "x64"
+        ]
+      },
+      {
+        "platform": "win",
+        "formats": [
+          "dir"
+        ],
+        "architectures": [
+          "x64"
+        ]
+      }
+    ],
+    "launcherContractIdentity": {
+      "packageName": "@tockteam/desktop",
+      "productName": "TockTeam Desktop",
+      "displayName": "TockTeam",
+      "appId": "ai.deepseek.tockteam-desktop",
+      "executableName": "tockteam-desktop",
+      "desktopName": "tockteam-desktop.desktop",
+      "protocols": [
+        "tocktutor"
+      ],
+      "macProtocols": [
+        "tocktutor",
+        "tockteam"
+      ],
+      "dataDirectory": "TockTeam-Desktop"
+    },
+    "launcherContractResources": {
+      "asar": true,
+      "npmFiles": [
+        "THIRD_PARTY_NOTICES.md",
+        "dist/plugin.js",
+        "dist/launcher.html",
+        "dist/launcher.js",
+        "dist/launcher.js.map",
+        "dist/launcher.css",
+        "dist/launcher-preload.cjs",
+        "dist/launcher-preload.cjs.map",
+        "dist/user-raycast-alert-preload.cjs",
+        "dist/user-raycast-alert-preload.cjs.map",
+        "dist/launcher-assets/**",
+        "dist/trusted-raycast/**",
+        "dist/trusted-raycast-kaomoji/**",
+        "dist/trusted-raycast-can-i-use/**",
+        "dist/user-raycast/**",
+        "dist/client.js",
+        "dist/client.js.map",
+        "dist/client-api.js",
+        "client.d.ts",
+        "dist/host.js",
+        "host.d.ts",
+        "dist/cordis.patch.yml",
+        "plugins/tocktutor/README.md",
+        "plugins/tocktutor/packages/*/package.json",
+        "plugins/tocktutor/packages/*/cordis.patch.yml",
+        "plugins/tocktutor/packages/*/lib/**",
+        "plugins/tocktutor/packages/*/dist/**",
+        "plugins/tocktutor/packages/tockbot-note-vault/index.js",
+        "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+        "plugins/tocktutor/packages/tockbot-note-vault/inspection.d.ts",
+        "plugins/tocktutor/packages/tockbot-note-vault/LICENSE",
+        "plugins/tocktutor/packages/tockbot-note-vault/README.md",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/PENNIVO_PROVENANCE.md",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/README.md",
+        "dist/tockteam.js",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ],
+      "builderFiles": [
+        "dist/main.js",
+        "dist/preload.cjs",
+        "dist/launcher.html",
+        "dist/launcher.js",
+        "dist/launcher.js.map",
+        "dist/launcher.css",
+        "dist/launcher-preload.cjs",
+        "dist/launcher-preload.cjs.map",
+        "dist/user-raycast-alert-preload.cjs",
+        "dist/user-raycast-alert-preload.cjs.map",
+        "dist/launcher-assets/**",
+        "dist/trusted-raycast/**",
+        "dist/trusted-raycast-kaomoji/**",
+        "dist/trusted-raycast-can-i-use/**",
+        "dist/user-raycast/**",
+        "dist/splash.html",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "package.json"
+      ],
+      "builderExtraResources": [
+        {
+          "from": ".stage",
+          "to": ".",
+          "filter": [
+            "dsh-runtime/**/*",
+            "node-runtime/**/*"
+          ]
+        },
+        {
+          "from": "assets/icons/512x512.png",
+          "to": "tockteam-desktop.png"
+        },
+        {
+          "from": "dist/tockteam.js",
+          "to": "lib/tockteam/cli.js"
+        },
+        {
+          "from": "dist/release-package.json",
+          "to": "lib/tockteam/package.json"
+        },
+        {
+          "from": "bin",
+          "to": "bin",
+          "filter": [
+            "tockteam",
+            "tockteam.cmd"
+          ]
+        }
+      ]
+    },
+    "lockfilePath": "pnpm-lock.yaml",
+    "privateHelperInputManifest": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "dsh-source.json",
+      "scripts/after-pack.cjs",
+      "scripts/launcher-packaged-smoke.mjs",
+      "scripts/raycast-private-bundle.mjs",
+      "scripts/raycast-private-mac-package.mjs"
+    ],
+    "packagingCommands": {
+      "dist:mac": "pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs",
+      "dist:mac:x64": "node scripts/check-mac-architecture.mjs x64 && pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs x64",
+      "dist:mac:quick": "pnpm run build && pnpm run stage:dsh && node scripts/build-mac.mjs",
+      "pack:desktop": "node scripts/pack-desktop.mjs"
+    }
+  },
+  "actualAdmittedToolchain": {
+    "status": "NONE",
+    "items": [],
+    "basis": "Only pinned metadata and static projections were read; no package admission/build/toolchain execution or physical node_modules/.pnpm inventory was performed."
+  },
+  "uncertainties": [
+    "Declared dependency metadata and recorded contract closure do not prove installed package presence, payload integrity, or actual toolchain admission.",
+    "The smoke source projection is partial and explicitly records sourceSnapshotJoinStillPending; no complete smoke body or behavior claim is made.",
+    "The private helper was read as text only and not invoked.",
+    "Build projections record configuration metadata, not completed package/build/signing evidence."
+  ],
+  "effectExecution": false,
+  "fullGoalComplete": false
+}

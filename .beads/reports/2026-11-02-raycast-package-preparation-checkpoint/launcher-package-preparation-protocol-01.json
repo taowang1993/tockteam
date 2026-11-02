@@ -1,0 +1,208 @@
+{
+  "schema": "launcher-mac-package-preparation-protocol/v1",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "head": "517dd98aafe70a59c327547582d24f571534811a",
+  "status": "Preparation Only; Not Launch-Eligible",
+  "launchEligible": false,
+  "packageOwnerCreated": false,
+  "goCreated": false,
+  "scope": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "target": "dir",
+    "installed": false,
+    "gui": false,
+    "nativeAppLaunch": false,
+    "publish": "never"
+  },
+  "sourceAuthorities": {
+    "core": {
+      "rows": 3117,
+      "fileBytes": 236334630,
+      "snapshotSha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+      "rowsSha256": "2feef29f8743ac9720e9819deb5e34a2310f060c709d05b67f2748da4113cb40",
+      "only18CurrentSelectedBodiesJoined": true,
+      "allCurrentCorePayloadsRehashed": false
+    },
+    "dist": {
+      "entries": 225,
+      "files": 207,
+      "directories": 18,
+      "fileBytes": 66656576,
+      "physicalMetadataSha256": "ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6"
+    },
+    "stage": {
+      "entries": 292383,
+      "files": 232813,
+      "directories": 40739,
+      "symlinks": 18831,
+      "fileBytes": 2626608809,
+      "originalGzipSha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4",
+      "fourFileOutputsSha256": "e85caa1ad24d9e6c10a077992643366eb917e32bf3d6d8a00c3a2617d47d9060",
+      "physicalMetadataSha256": "e38d99dba81374aa2a5b7e14752ba232af9bfa7eb022de16d9adc5740606f9e6",
+      "logicalRowsSha256": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+      "linkDescriptorRowsSha256": "9f8c042bf8acfce28a08e66a8a9d736817364f63ca8bee04b23c97fcbc0fd0fb"
+    }
+  },
+  "productionInputs": {
+    "rootDependencies": {
+      "color": "4.2.3",
+      "electron-updater": "6.8.3",
+      "fast-xml-parser": "5.7.0",
+      "fuse.js": "7.1.0",
+      "fuzzysort": "3.1.0",
+      "mathjs": "15.2.0",
+      "mdast-util-from-markdown": "2.0.3",
+      "mdast-util-gfm-table": "2.0.0",
+      "micromark-extension-gfm-table": "2.1.1",
+      "uuid": "14.0.0"
+    },
+    "rootDependencyCount": 10,
+    "contractDirectDependencyCount": 7,
+    "contractSubsetClosureCount": 41,
+    "additionalRootDependencies": {
+      "mdast-util-from-markdown": "2.0.3",
+      "mdast-util-gfm-table": "2.0.0",
+      "micromark-extension-gfm-table": "2.1.1"
+    },
+    "sourceLockfile": {
+      "path": "pnpm-lock.yaml",
+      "bytes": 579061,
+      "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+    },
+    "requiredPrivatePnpmVersion": "11.21.0",
+    "rootLifecycleScripts": {},
+    "contractSubsetIsNotCompleteCurrentClosure": true
+  },
+  "phases": [
+    {
+      "order": 0,
+      "name": "Read-Only Toolchain Admission",
+      "implemented": false,
+      "effectsAllowed": [
+        "Read exact pnpm, electron-builder and Electron distribution candidates as data",
+        "Produce complete bounded file/name/mode/link/byte hashes and dependency-edge inventories without evaluating their modules"
+      ],
+      "requirements": [
+        "Bind all reachable tool payloads, native helper executables and resolution links, not only top-level package.json versions",
+        "Preserve pinned Node runtime and distinguish filesystem integrity from package provenance",
+        "Resolve any mismatch or limit before creating a package owner or GO"
+      ],
+      "nextMissingPrerequisite": true
+    },
+    {
+      "order": 1,
+      "name": "Fresh Owner and Execution Admission",
+      "implemented": false,
+      "maxWallMs": 600000,
+      "requirements": [
+        "After this preparation task, require a separate freshly pinned Root and strong-review GO with exact driver, toolchain, inputs, outputs, commands and effects",
+        "One newly created private 0700 overall owner and immutable marker; never adopt or reuse prior owners",
+        "Preserve HOME; explicit private TMP/XDG/tool caches and empty user/global package config; no NODE_OPTIONS, NODE_PATH or compiler preloads",
+        "Use tested actor custody, bounded logs, resource guards and actual-child close/teardown; monitor SecurityAgent through teardown",
+        "No installed/user-data/app/native effect or GUI fallback"
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Authenticated Private Input Copy",
+      "implemented": false,
+      "maxWallMs": 600000,
+      "availableComponents": [
+        "517dd98a private tree copy ports",
+        "b2e61c0e copying verifier",
+        "3a78cdae tree verifier file-description seam",
+        "86faa020 bounded one-file copy",
+        "65a49203 compact link index",
+        "768ad0bf literal resolver",
+        "accepted sealed gzip/JSON readers and Node filesystem ports"
+      ],
+      "requirements": [
+        "Preflight complete saved source SHA before copy factory; stream original archive plus exactly four file overrides",
+        "Require source EOF/SHA/CRC/parser/close, expected counts/logical digest and physical source metadata, then source post-read",
+        "Independently HASH the complete new tree and compare creation-time metadata seal; verify names/modes/literal links/post-read before any consumer",
+        "Copy exact admitted dist/assets/bin/license/notices/package/lock inputs into private roots; no recursive cp or shared writes",
+        "Fail and preserve on unsupported shape, drift, budget/deadline/close failures; no retry or limit relaxation",
+        "Full-stage cost remains unmeasured; the 35.43 ms eight-entry fixture is not a forecast"
+      ]
+    },
+    {
+      "order": 3,
+      "name": "Offline Production Input",
+      "implemented": false,
+      "maxWallMs": 600000,
+      "requirements": [
+        "An independently admitted private store and pinned pnpm 11.21.0 are prerequisites; no hidden registry fallback or user store mutation",
+        "All ten root production dependencies and the complete actual transitive closure must agree with the pinned manifest/lock semantics",
+        "The contract's seven direct requirements and 41-package subset do not define the complete current dependency graph",
+        "Disable lifecycle scripts and pnpmfile/config hooks; keep resolution within private config/caches; preserve source manifest and lock bytes",
+        "Record transformed private manifest and any deployment lockfile as new explicit outputs; do not silently update source lock or integrity values",
+        "Exact CLI invocation, legacy-deploy lock behavior and complete resulting tree remain unimplemented/unverified; versioned docs are design context, not execution proof"
+      ]
+    },
+    {
+      "order": 4,
+      "name": "Directory App and Ad Hoc Signature",
+      "implemented": false,
+      "maxWallMs": 600000,
+      "configuration": {
+        "target": "dir",
+        "publish": "never",
+        "asar": true,
+        "forceCodeSigning": false,
+        "mac": {
+          "identity": null,
+          "notarize": false
+        },
+        "npmRebuild": false,
+        "nodeGypRebuild": false,
+        "buildDependenciesFromSource": false
+      },
+      "requirements": [
+        "Use the admitted builder closure and Electron 42.3.0 distribution; no ensureElectronInstalled, downloader fallback or icon generation",
+        "All builder app/output/build-resource/extra-resource/hook paths must resolve into the fresh private owner; copy every required external resource first",
+        "Preserve current app identity, packaged files, asarUnpack and macOS protocol declarations without Raycast OS protocol takeover",
+        "Ad hoc signing uses only the reviewed private afterPack hook and '-' identity; do not interact with Keychain",
+        "Bound actual child/descendant lifetime; fully close and retire actors before accepting output; preserve all failures"
+      ]
+    },
+    {
+      "order": 5,
+      "name": "Static Output and Final Admission",
+      "implemented": false,
+      "maxWallMs": 600000,
+      "requirements": [
+        "Use a separately reviewed bounded streaming ASAR/bundle inspector, not the mixed app smoke module or whole-file readers",
+        "Verify final complete app namespace, payload bytes, assets, notices, app identity/version/architecture, bundled Node/native ABI facts and code-sign verification with actual exit codes",
+        "Recheck all protected source/dist/stage/tool inputs against original authorities; changed inputs are not silently adopted",
+        "Bind immutable phase receipts to owner, head, original inputs and previous receipt SHA; caller approval is not a cached-file authority",
+        "Full process/descriptor/tmp cleanup must finish before terminal acceptance; preserve final app only under explicitly recorded ownership",
+        "No GUI/native/installed acceptance claim; those still require the supplied supported extended display"
+      ]
+    }
+  ],
+  "currentMissingPrerequisites": [
+    "Complete toolchain/Electron payload and resolution-edge admission",
+    "Full-stage copy cost admission and exact guarded driver",
+    "Independently admitted offline production store/tree for all ten direct dependencies",
+    "Exact private deployment invocation and output lock/closure validation",
+    "Receipt-chained supervisor, bounded static bundle inspector and final package execution"
+  ],
+  "officialVersionedDesignReferences": [
+    {
+      "url": "https://pnpm.io/ja/11.x/cli/install",
+      "scope": "pnpm 11 documentation: offline store-only install, frozen-lock mismatch failure and ignore-scripts semantics; not proof of the installed candidate"
+    },
+    {
+      "url": "https://pnpm.io/tr/11.x/cli/deploy",
+      "scope": "pnpm 11 documentation: private portable dependency tree, --prod and legacy deployment; not proof of exact pinned CLI behavior"
+    }
+  ],
+  "limits": {
+    "noEffectExecution": true,
+    "noDependencyAcquisition": true,
+    "noActualOwnerOrGo": true,
+    "noBuilderImportOrSigningOrAppOrInstalledRun": true,
+    "wholeGoalComplete": false
+  }
+}

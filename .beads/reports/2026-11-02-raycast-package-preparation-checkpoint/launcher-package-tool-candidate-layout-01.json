@@ -1,0 +1,708 @@
+{
+  "schema": "launcher-package-tool-candidate-layout/v1",
+  "head": "517dd98aafe70a59c327547582d24f571534811a",
+  "sourceMetadata": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-local-tool-metadata-01.json",
+    "bytes": 4866,
+    "sha256": "19abffb6ef302033550cffbb450ef68a6d9600884a7568345954c8c3d7251012",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521811466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4866",
+      "mtimeNs": "1793614521825979707",
+      "ctimeNs": "1793614521825979707"
+    }
+  },
+  "ports": {
+    "name": "launcher-build-tree-node-ports-01.mjs",
+    "bytes": 7904,
+    "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521778917",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7904",
+      "mtimeNs": "1793590588486366197",
+      "ctimeNs": "1793590588486366197"
+    },
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs"
+  },
+  "layouts": [
+    {
+      "tool": "pnpm",
+      "declaredVersion": "11.21.0",
+      "folder": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726118",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1793240498421242403",
+        "ctimeNs": "1793240498421242403"
+      },
+      "top": {
+        "path": "pnpm",
+        "completeNames": true,
+        "names": [
+          "CHANGELOG.md",
+          "LICENSE",
+          "README.md",
+          "artifacts",
+          "bin",
+          "dist",
+          "node_modules",
+          "package.json"
+        ],
+        "details": [
+          {
+            "name": "CHANGELOG.md",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482729694",
+              "uid": "501",
+              "mode": "33188",
+              "size": "226995",
+              "mtimeNs": "1788208892385450501",
+              "ctimeNs": "1792706568153436550"
+            }
+          },
+          {
+            "name": "LICENSE",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726537",
+              "uid": "501",
+              "mode": "33188",
+              "size": "1170",
+              "mtimeNs": "1788208892243193300",
+              "ctimeNs": "1792706567974046043"
+            }
+          },
+          {
+            "name": "README.md",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726541",
+              "uid": "501",
+              "mode": "33188",
+              "size": "13453",
+              "mtimeNs": "1788208892243406925",
+              "ctimeNs": "1792706567974299968"
+            }
+          },
+          {
+            "name": "artifacts",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726131",
+              "uid": "501",
+              "mode": "16877",
+              "size": "96",
+              "mtimeNs": "1792706567957016449",
+              "ctimeNs": "1792706567957016449"
+            }
+          },
+          {
+            "name": "bin",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726123",
+              "uid": "501",
+              "mode": "16877",
+              "size": "192",
+              "mtimeNs": "1792706568064588510",
+              "ctimeNs": "1792706568064588510"
+            }
+          },
+          {
+            "name": "dist",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726124",
+              "uid": "501",
+              "mode": "16877",
+              "size": "288",
+              "mtimeNs": "1792706568153244878",
+              "ctimeNs": "1792706568153244878"
+            }
+          },
+          {
+            "name": "node_modules",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "505750097",
+              "uid": "501",
+              "mode": "16877",
+              "size": "96",
+              "mtimeNs": "1793240498421673791",
+              "ctimeNs": "1793240498421673791"
+            }
+          },
+          {
+            "name": "package.json",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482729698",
+              "uid": "501",
+              "mode": "33188",
+              "size": "2349",
+              "mtimeNs": "1788208892384732419",
+              "ctimeNs": "1792706568153567137"
+            }
+          }
+        ],
+        "detailRowsOmitted": 0
+      },
+      "package": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/package.json",
+        "bytes": 2349,
+        "sha256": "d0ffe394c8507f627cca00d09c690467efd8138e78474330631c3b200aa2c56f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482729698",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2349",
+          "mtimeNs": "1788208892384732419",
+          "ctimeNs": "1792706568153567137"
+        }
+      },
+      "declaredDependencyNames": [],
+      "dist": {
+        "path": "pnpm/dist",
+        "completeNames": true,
+        "names": [
+          "node-gyp-bin",
+          "node_modules",
+          "pnpm.mjs",
+          "pnpmrc",
+          "templates",
+          "vendor",
+          "worker.js"
+        ],
+        "details": [
+          {
+            "name": "node-gyp-bin",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726128",
+              "uid": "501",
+              "mode": "16877",
+              "size": "128",
+              "mtimeNs": "1792706568065083316",
+              "ctimeNs": "1792706568065083316"
+            }
+          },
+          {
+            "name": "node_modules",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726129",
+              "uid": "501",
+              "mode": "16877",
+              "size": "832",
+              "mtimeNs": "1792706568065960759",
+              "ctimeNs": "1792706568065960759"
+            }
+          },
+          {
+            "name": "pnpm.mjs",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482729657",
+              "uid": "501",
+              "mode": "33188",
+              "size": "12951274",
+              "mtimeNs": "1788208892364183027",
+              "ctimeNs": "1792706568151703415"
+            }
+          },
+          {
+            "name": "pnpmrc",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482729661",
+              "uid": "501",
+              "mode": "33188",
+              "size": "161",
+              "mtimeNs": "1788208892364369527",
+              "ctimeNs": "1792706568151842377"
+            }
+          },
+          {
+            "name": "templates",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726127",
+              "uid": "501",
+              "mode": "16877",
+              "size": "192",
+              "mtimeNs": "1792706568152575733",
+              "ctimeNs": "1792706568152575733"
+            }
+          },
+          {
+            "name": "vendor",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726125",
+              "uid": "501",
+              "mode": "16877",
+              "size": "128",
+              "mtimeNs": "1792706568153018329",
+              "ctimeNs": "1792706568153018329"
+            }
+          },
+          {
+            "name": "worker.js",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482729690",
+              "uid": "501",
+              "mode": "33188",
+              "size": "434698",
+              "mtimeNs": "1788208892365919317",
+              "ctimeNs": "1792706568153306796"
+            }
+          }
+        ],
+        "detailRowsOmitted": 0
+      }
+    },
+    {
+      "tool": "electron",
+      "declaredVersion": "42.3.0",
+      "folder": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726066",
+        "uid": "501",
+        "mode": "16877",
+        "size": "448",
+        "mtimeNs": "1792706620203103492",
+        "ctimeNs": "1792706620203103492"
+      },
+      "top": {
+        "path": "electron",
+        "completeNames": true,
+        "names": [
+          "LICENSE",
+          "README.md",
+          "abi_version",
+          "checksums.json",
+          "cli.js",
+          "dist",
+          "electron.d.ts",
+          "index.js",
+          "install.js",
+          "node_modules",
+          "package.json",
+          "path.txt"
+        ],
+        "details": [
+          {
+            "name": "LICENSE",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726070",
+              "uid": "501",
+              "mode": "33188",
+              "size": "1096",
+              "mtimeNs": "1788208891884934279",
+              "ctimeNs": "1792706567952310725"
+            }
+          },
+          {
+            "name": "README.md",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726080",
+              "uid": "501",
+              "mode": "33188",
+              "size": "4762",
+              "mtimeNs": "1788208891885987070",
+              "ctimeNs": "1792706567953228669"
+            }
+          },
+          {
+            "name": "abi_version",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726068",
+              "uid": "501",
+              "mode": "33188",
+              "size": "3",
+              "mtimeNs": "1788208891884764446",
+              "ctimeNs": "1792706567952149386"
+            }
+          },
+          {
+            "name": "checksums.json",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726078",
+              "uid": "501",
+              "mode": "33188",
+              "size": "8138",
+              "mtimeNs": "1788208891885599528",
+              "ctimeNs": "1792706567953060914"
+            }
+          },
+          {
+            "name": "cli.js",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726072",
+              "uid": "501",
+              "mode": "33261",
+              "size": "693",
+              "mtimeNs": "1788208891885162821",
+              "ctimeNs": "1792706577118712583"
+            }
+          },
+          {
+            "name": "dist",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482781865",
+              "uid": "501",
+              "mode": "16877",
+              "size": "192",
+              "mtimeNs": "1792706587433184718",
+              "ctimeNs": "1792706620203047615"
+            }
+          },
+          {
+            "name": "electron.d.ts",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726084",
+              "uid": "501",
+              "mode": "33188",
+              "size": "1109469",
+              "mtimeNs": "1788208891886722777",
+              "ctimeNs": "1792706567953431800"
+            }
+          },
+          {
+            "name": "index.js",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726074",
+              "uid": "501",
+              "mode": "33188",
+              "size": "1605",
+              "mtimeNs": "1788208891885368987",
+              "ctimeNs": "1792706567952628818"
+            }
+          },
+          {
+            "name": "install.js",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726076",
+              "uid": "501",
+              "mode": "33261",
+              "size": "3251",
+              "mtimeNs": "1788208891885506612",
+              "ctimeNs": "1792706577118629331"
+            }
+          },
+          {
+            "name": "node_modules",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482780044",
+              "uid": "501",
+              "mode": "16877",
+              "size": "96",
+              "mtimeNs": "1792706571931182087",
+              "ctimeNs": "1792706571931182087"
+            }
+          },
+          {
+            "name": "package.json",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726088",
+              "uid": "501",
+              "mode": "33188",
+              "size": "725",
+              "mtimeNs": "1788208891885777737",
+              "ctimeNs": "1792706567953619889"
+            }
+          },
+          {
+            "name": "path.txt",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482782543",
+              "uid": "501",
+              "mode": "33188",
+              "size": "36",
+              "mtimeNs": "1792706620203145534",
+              "ctimeNs": "1792706620203145534"
+            }
+          }
+        ],
+        "detailRowsOmitted": 0
+      },
+      "package": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/package.json",
+        "bytes": 725,
+        "sha256": "75391e54038ce5fd1006aa602057d09cc8fcef670b81e406c8e98cd3bea35bee",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726088",
+          "uid": "501",
+          "mode": "33188",
+          "size": "725",
+          "mtimeNs": "1788208891885777737",
+          "ctimeNs": "1792706567953619889"
+        }
+      },
+      "declaredDependencyNames": [
+        "@electron/get",
+        "@types/node",
+        "extract-zip"
+      ],
+      "dist": {
+        "path": "electron/dist",
+        "completeNames": true,
+        "names": [
+          "Electron.app",
+          "LICENSE",
+          "LICENSES.chromium.html",
+          "version"
+        ],
+        "details": [
+          {
+            "name": "Electron.app",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482781868",
+              "uid": "501",
+              "mode": "16877",
+              "size": "96",
+              "mtimeNs": "315504000000000000",
+              "ctimeNs": "1792706587447623818"
+            }
+          },
+          {
+            "name": "LICENSE",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482782452",
+              "uid": "501",
+              "mode": "33188",
+              "size": "1096",
+              "mtimeNs": "315504000000000000",
+              "ctimeNs": "1792706587381766717"
+            }
+          },
+          {
+            "name": "LICENSES.chromium.html",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482782453",
+              "uid": "501",
+              "mode": "33188",
+              "size": "20008180",
+              "mtimeNs": "315504000000000000",
+              "ctimeNs": "1792706587433145675"
+            }
+          },
+          {
+            "name": "version",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482782454",
+              "uid": "501",
+              "mode": "33188",
+              "size": "6",
+              "mtimeNs": "315504000000000000",
+              "ctimeNs": "1792706587433239344"
+            }
+          }
+        ],
+        "detailRowsOmitted": 0
+      }
+    },
+    {
+      "tool": "electron-builder",
+      "declaredVersion": "26.15.3",
+      "folder": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726081",
+        "uid": "501",
+        "mode": "16877",
+        "size": "256",
+        "mtimeNs": "1793240498413056240",
+        "ctimeNs": "1793240498413056240"
+      },
+      "top": {
+        "path": "electron-builder",
+        "completeNames": true,
+        "names": [
+          "LICENSE",
+          "cli.js",
+          "install-app-deps.js",
+          "node_modules",
+          "out",
+          "package.json"
+        ],
+        "details": [
+          {
+            "name": "LICENSE",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726183",
+              "uid": "501",
+              "mode": "33188",
+              "size": "1084",
+              "mtimeNs": "1788208891368997201",
+              "ctimeNs": "1792706567959763615"
+            }
+          },
+          {
+            "name": "cli.js",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726094",
+              "uid": "501",
+              "mode": "33261",
+              "size": "90",
+              "mtimeNs": "1788208891357792881",
+              "ctimeNs": "1792706577118690416"
+            }
+          },
+          {
+            "name": "install-app-deps.js",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726103",
+              "uid": "501",
+              "mode": "33261",
+              "size": "103",
+              "mtimeNs": "1788208891360424961",
+              "ctimeNs": "1792706577118652915"
+            }
+          },
+          {
+            "name": "node_modules",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "505750018",
+              "uid": "501",
+              "mode": "16877",
+              "size": "96",
+              "mtimeNs": "1793240498413228079",
+              "ctimeNs": "1793240498413228079"
+            }
+          },
+          {
+            "name": "out",
+            "type": 16384,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726083",
+              "uid": "501",
+              "mode": "16877",
+              "size": "384",
+              "mtimeNs": "1792706567959246933",
+              "ctimeNs": "1792706567959246933"
+            }
+          },
+          {
+            "name": "package.json",
+            "type": 32768,
+            "identity": {
+              "dev": "16777234",
+              "ino": "482726187",
+              "uid": "501",
+              "mode": "33188",
+              "size": "1653",
+              "mtimeNs": "1788208891363039125",
+              "ctimeNs": "1792706567959995914"
+            }
+          }
+        ],
+        "detailRowsOmitted": 0
+      },
+      "package": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/package.json",
+        "bytes": 1653,
+        "sha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726187",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1653",
+          "mtimeNs": "1788208891363039125",
+          "ctimeNs": "1792706567959995914"
+        }
+      },
+      "declaredDependencyNames": [
+        "app-builder-lib",
+        "builder-util",
+        "builder-util-runtime",
+        "chalk",
+        "ci-info",
+        "dmg-builder",
+        "fs-extra",
+        "lazy-val",
+        "simple-update-notifier",
+        "yargs"
+      ]
+    }
+  ],
+  "limits": {
+    "topAndNamedDistDirectoryMetadataOnly": true,
+    "completeToolPayloadsNotReadOrAdmitted": true,
+    "noModuleOrToolEntrypointEvaluation": true,
+    "noWholeNodeModulesTraversal": true,
+    "noBuildOwnerGoAcquisitionSigningAppOrInstalledEffects": true,
+    "wholeGoalComplete": false
+  }
+}

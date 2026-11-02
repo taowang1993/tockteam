@@ -1,0 +1,161 @@
+{
+  "schema": "launcher-mac-package-route-inventory/v1",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "sourceHead": "4b3724886d0389edbd056e3a6df765c8f65af857",
+  "inventoryKind": "bounded static source/effect inventory; statements below are code declarations, not observed runtime effects",
+  "inputs": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-route-inputs-01.json",
+      "bytes": 7613,
+      "sha256": "2e6d4f6e7abd506632d4435eccf9a119b54390a391697abbbe395b62e91ced55",
+      "full7": "16777234:521811232:501:33152:7613:1793613929537891600:1793613929537891600"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-source-projection-01.json",
+      "bytes": 30386,
+      "sha256": "aa03ce8ed4e11437b5a74cb5677e8789071a826fe42b994ffe804fe85baebe9e",
+      "full7": "16777234:521811192:501:33152:30386:1793613865292510946:1793613865292510946",
+      "sourcePath": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "sourceBytes": 69722,
+      "sourceSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+      "sourceFull7": "16777234:176496043:501:33188:69722:1792971142537653986:1792971142537653986",
+      "selectedSourceLines": [
+        [
+          1,
+          80
+        ],
+        [
+          680,
+          1080
+        ],
+        [
+          1360,
+          1480
+        ]
+      ],
+      "sourceTotalLines": 1413,
+      "sourceBodyRead": false
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-environment-projection-01.json",
+      "bytes": 12501,
+      "sha256": "d6b7bf1dc889efc02421cc8dcc6e6b2a7e0e0ccb79d780926a204bb3b30f5032",
+      "full7": "16777234:521811285:501:33152:12501:1793614019591355442:1793614019591355442",
+      "sourcePath": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "sourceBytes": 69722,
+      "sourceSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+      "sourceFull7": "16777234:176496043:501:33188:69722:1792971142537653986:1792971142537653986",
+      "selectedSourceLines": [
+        [
+          100,
+          280
+        ],
+        [
+          630,
+          680
+        ]
+      ],
+      "sourceBodyRead": false
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "full7": "16777234:443833219:501:33188:12397:1792803285091196058:1792803285091196058"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/build-mac.mjs",
+      "bytes": 1479,
+      "sha256": "931787e4f5744860fb31f9d23d3ed9ab649c583632a68e11580327b03c7e821d",
+      "full7": "16777234:1960488:501:33188:1479:1788196337959034847:1788196337959034847"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+      "bytes": 6738,
+      "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752",
+      "full7": "16777234:498790448:501:33188:6738:1793317968365124689:1793317968365124689"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/after-pack.cjs",
+      "bytes": 822,
+      "sha256": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585",
+      "full7": "16777234:1960483:501:33188:822:1788196337958825344:1788196337958825344"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/desktop-pack-environment.mjs",
+      "bytes": 460,
+      "sha256": "55c3782a49106c9e03bb62884431b678cf3722220b6b46ec1b2bf0bd0938155c",
+      "full7": "16777234:176496037:501:33188:460:1789243414201328701:1789243414201328701"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/pack-desktop.mjs",
+      "bytes": 2573,
+      "sha256": "b5255e6707e8a8c445067ccc29f46c9590e5f68405cc05f050a5996eb873426a",
+      "full7": "16777234:176496044:501:33188:2573:1789243414203462823:1789243414203462823"
+    }
+  ],
+  "routeFacts": [
+    {
+      "route": "standard mac package",
+      "provenance": "package.json:128-130, 167-181; scripts/build-mac.mjs:9-42; scripts/after-pack.cjs:5-20",
+      "facts": [
+        "dist:mac runs root build, DSH build, DSH stage, then build-mac; dist:mac:quick omits DSH build.",
+        "build-mac resolves version/architecture, calls ensureElectronInstalled (implementation not inspected), conditionally invokes sh scripts/generate-icon.sh when the ICNS is absent, then invokes repository node_modules/.bin/electron-builder with --mac, --<arch>, --publish never, and an extra version metadata argument.",
+        "package config declares release output, dmg and zip targets, asar, and an afterPack hook; the hook invokes /usr/bin/codesign with --force --deep --sign, defaulting identity to - and disabling timestamp for ad-hoc identity."
+      ]
+    },
+    {
+      "route": "private local Mac directory-app helper",
+      "provenance": "scripts/raycast-private-mac-package.mjs:17-26, 45-89",
+      "facts": [
+        "The helper constrains work to a named .cache/raycast-private-mac-package.noindex-* directory, derives builder config for a dir target, redirects the .stage extraResource to a work/stage path, points electronDist/electronVersion into repository node_modules, and sets forceCodeSigning false, identity null, notarize false.",
+        "Its main path checks Darwin/arm64 and clean Git state, preserves existing HOME, sets pnpm/signing-related environment values, creates private work/tmp/cache paths, records input metadata, copies .stage recursively with verbatim symlinks, and recursively checks links remain under the copied runtime.",
+        "It sets PNPM_CONFIG_OFFLINE=false around createPackageInput (comment says public registry metadata may be read), creates a private app-input workspace, invokes electron-builder for a dir target with publish never, performs static package inspection, verifies the private .app with /usr/bin/codesign, fingerprints it, and writes result evidence. This is a declared helper path, not an observed run."
+      ]
+    },
+    {
+      "route": "desktop npm package tarball",
+      "provenance": "package.json:108; scripts/pack-desktop.mjs:8-58; scripts/desktop-pack-environment.mjs:1-10",
+      "facts": [
+        "pack:desktop is a separate route from Mac .app packaging: pack-desktop requires a new output path, creates temporary work under os.tmpdir(), runs pnpm run build and pnpm pack, extracts the generated .tgz, edits its package.json to remove dependencies/devDependencies/peerDependencies, creates a new compressed package tarball, inspects its member list for AppleDouble names, then removes temporary work.",
+        "pack-desktop writes the requested archive path; its build command may produce repository build outputs. packagingEnvironment copies the supplied environment and sets COPYFILE_DISABLE=1."
+      ]
+    }
+  ],
+  "smokeProjectionFacts": {
+    "provenance": "launcher-packaged-smoke.mjs bounded selected-source projections; lines 1-39, 681-751, 976-1080, 1361-1413, plus environment projection lines 116-218, 220-270, 662-679",
+    "facts": [
+      "Top-level imports include electron-builder, process cleanup, trusted Raycast smoke helpers, launcher security/focus/proof modules; module top level reads package.json and a desktop contract. Effects of imported modules are not inspected here.",
+      "Packaged config selects a dir target with asar and extraResources; package-input preparation creates deploy-source/app-input data, copies selected files and invokes pnpm deploy --prod --legacy. Private helper calls inspectPackage with staticOnly true. The inspected launch path builds app/debug arguments and spawns the packaged executable; later portions of launchPackaged were not in the projection.",
+      "The environment projection declares smokeEnvironment: copy process.env plus overrides, remove named smoke override keys, ELECTRON_RUN_AS_NODE, NODE_OPTIONS and NODE_PATH; set pnpm verify-deps flags false and smoke extended-display flags; when a disposable root is passed, replace HOME/profile/XDG/TMP variables and PATH with constructed trusted entries.",
+      "run uses synchronous spawnSync with inherited stdio and no explicit timeout in the shown call; runPnpm invokes process.execPath with repository node_modules/pnpm/bin/pnpm.cjs and supplied arguments."
+    ]
+  },
+  "uninspectedReferences": [
+    "scripts/electron-runtime.mjs / ensureElectronInstalled implementation",
+    "scripts/generate-icon.sh",
+    "src/node-platform.ts and src/version.ts",
+    "electron-builder installed implementation and lifecycle behavior",
+    "scripts/launcher-packaged-smoke.mjs portions outside the two supplied projections",
+    "scripts/raycast-private-bundle.mjs and fingerprint implementation",
+    "scripts/process-cleanup.mjs",
+    "scripts/path-identity.mjs",
+    "trusted smoke modules and launcher security/focus/proof imports",
+    "pnpm and package lifecycle/network behavior beyond literal call sites"
+  ],
+  "boundedness": {
+    "exactNamedSourcesRead": 6,
+    "pinnedSmokeProjectionsRead": 2,
+    "sourceFilesWereBoundedAndPinMatched": true,
+    "retainedCapBytes": 65536,
+    "oversizedOriginalSmokeBytes": 69722,
+    "oversizedOriginalSmokeBodyRetained": false,
+    "noTransitiveSourceReads": true
+  },
+  "effectsNotExecuted": true,
+  "noPackageOrOwnerOrGoCreated": true,
+  "noBuildOrSigningOrAppLaunched": true,
+  "noLiveStageOrCacheRead": true,
+  "noPidOrSessionQueries": true,
+  "wholeGoalComplete": false
+}

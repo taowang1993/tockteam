@@ -1,0 +1,93 @@
+{
+  "schema": "launcher-package-capture-tree-test-run/v1",
+  "phase": "capture-red",
+  "head": "517dd98aafe70a59c327547582d24f571534811a",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-02T14:33:56.431Z",
+  "finished": "2026-11-02T14:33:56.585Z",
+  "pins": [
+    {
+      "name": "launcher-package-capture-tree-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs",
+      "bytes": 110,
+      "sha256": "ee964e09d71d2eb033b25e097633d5fdac88d12f258ce8764e007825df91a486",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "110",
+        "mtimeNs": "1793629902833986057",
+        "ctimeNs": "1793629902833986057"
+      }
+    },
+    {
+      "name": "launcher-package-capture-tree-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.test.mjs",
+      "bytes": 1061,
+      "sha256": "b8d423529a7529debba356acb3c34605403a2931bf0854d8f9d9005a9ba3b316",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833726",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1061",
+        "mtimeNs": "1793629902829787011",
+        "ctimeNs": "1793629902829787011"
+      }
+    },
+    {
+      "name": "launcher-package-capture-tree-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-fixture-01.mjs",
+      "bytes": 1291,
+      "sha256": "e4e07c2168ee1c836c44894e69d539a6b01dc8262d20b64552f5a07c5f68d34f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833725",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1291",
+        "mtimeNs": "1793629902822621090",
+        "ctimeNs": "1793629902822621090"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: captures a bounded candidate tree and independently verifies every file before returning a complete snapshot\nnot ok 1 - captures a bounded candidate tree and independently verifies every file before returning a complete snapshot\n  ---\n  duration_ms: 0.700666\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.test.mjs:6:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    false !== true\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.test.mjs:8:9)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.49225\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

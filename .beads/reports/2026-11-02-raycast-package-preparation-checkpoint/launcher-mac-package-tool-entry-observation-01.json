@@ -1,0 +1,108 @@
+{
+  "schema": "launcher-mac-package-tool-entry-observation/v1",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "source": {
+    "name": "launcher-mac-package-local-tool-metadata-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-local-tool-metadata-01.json",
+    "bytes": 4866,
+    "sha256": "19abffb6ef302033550cffbb450ef68a6d9600884a7568345954c8c3d7251012",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521811466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4866",
+      "mtimeNs": "1793614521825979707",
+      "ctimeNs": "1793614521825979707"
+    }
+  },
+  "observed": [
+    {
+      "role": "legacy-pnpm-cjs",
+      "path": "/Users/taowang/projects/tockteam/node_modules/pnpm/bin/pnpm.cjs",
+      "exists": true,
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/bin/pnpm.cjs",
+        "bytes": 105,
+        "sha256": "67b035e322203961795e8e34ca63a08c37a4386eda94107fb3d28f3246d882ad",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482728033",
+          "uid": "501",
+          "mode": "33188",
+          "size": "105",
+          "mtimeNs": "1788208892366066817",
+          "ctimeNs": "1792706568064091661"
+        }
+      },
+      "text": "#!/usr/bin/env node\n// CommonJS shim for compatibility with older Corepack versions\nimport('./pnpm.mjs')\n"
+    },
+    {
+      "role": "declared-pnpm-entry",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/bin/pnpm.mjs",
+      "exists": true,
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/bin/pnpm.mjs",
+        "bytes": 1464,
+        "sha256": "ff3224d46b47fbb24a7e9fe15fededef7e00892d07d4e376b6762d4899906bfd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482728036",
+          "uid": "501",
+          "mode": "33261",
+          "size": "1464",
+          "mtimeNs": "1788208892366186817",
+          "ctimeNs": "1792706577118729167"
+        }
+      },
+      "source": "#!/usr/bin/env node\nconst [major, minor] = process.version.slice(1).split('.')\nconst COMPATIBILITY_PAGE = `Visit https://r.pnpm.io/comp to see the list of past pnpm versions with respective Node.js version support.`\n\n// We don't use the semver library here because:\n//  1. it is already bundled to dist/pnpm.mjs, so we would load it twice\n//  2. we want this file to support potentially older Node.js versions than what semver supports\nif (major == 20) {\n  console.warn(`warn: This version of pnpm requires at least Node.js v22.13\nwarn: The current version of Node.js is ${process.version}\nwarn: ${COMPATIBILITY_PAGE}`)\n} else if (major < 22 || major == 22 && minor < 13) {\n  console.error(`ERROR: This version of pnpm requires at least Node.js v22.13\nThe current version of Node.js is ${process.version}\n${COMPATIBILITY_PAGE}`)\n  process.exit(1)\n}\n\nimport * as module from 'module'\n\n// We need to load v8-compile-cache.js separately in order to have effect\ntry {\n  module.enableCompileCache?.()\n} catch {\n  // We don't have/need to care about v8-compile-cache failed\n}\n\nglobal['pnpm__startedAt'] = Date.now()\n\n// Use dynamic import so the Node.js version check above runs first; a static\n// import would be hoisted and parse the bundle before the check, crashing on\n// older Node.js versions that don't recognize newer syntax in bundled deps.\nawait import('../dist/pnpm.mjs')\n\n// if you want to debug at your local env, you can use this\n// require('../lib/pnpm')\n"
+    },
+    {
+      "role": "electron-path",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/path.txt",
+      "exists": true,
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/path.txt",
+        "bytes": 36,
+        "sha256": "3e0e50495f130af5c4349169f9a109d7a1543b8eca72ec2b5c9b3e8028b7a596",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482782543",
+          "uid": "501",
+          "mode": "33188",
+          "size": "36",
+          "mtimeNs": "1792706620203145534",
+          "ctimeNs": "1792706620203145534"
+        }
+      },
+      "text": "Electron.app/Contents/MacOS/Electron"
+    },
+    {
+      "role": "electron-dist-version",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/version",
+      "exists": true,
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/version",
+        "bytes": 6,
+        "sha256": "024e104f25364e43d81421befdcf3385700de62f928f5ccb21ea1e2594664830",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482782454",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6",
+          "mtimeNs": "315504000000000000",
+          "ctimeNs": "1792706587433239344"
+        }
+      },
+      "text": "42.3.0"
+    }
+  ],
+  "limits": {
+    "staticReadsOnly": true,
+    "toolEntrypointsNotExecuted": true,
+    "noDependencyTreeIntegrityClaim": true,
+    "noPackageOrOwnerOrGoCreated": true,
+    "wholeGoalComplete": false
+  }
+}
