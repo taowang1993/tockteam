@@ -5805,9 +5805,7 @@ void bootstrap().catch(async (error: unknown) => {
   const detail = error instanceof Error ? error.stack ?? error.message : String(error)
   try { process.stderr.write(`[desktop] ${detail}\n`) } catch { /* stderr may be unavailable during shutdown */ }
   appendLog('desktop', detail)
-  if (app.isReady()) await showSplash({ error: true, message: 'TockTeam 启动失败。', detail })
-  else {
-    await app.whenReady()
-    await showSplash({ error: true, message: 'TockTeam 启动失败。', detail })
-  }
+  if (!app.isReady()) await app.whenReady()
+  if (launcherHiddenVisualProofEnabled) Menu.setApplicationMenu(null)
+  await showSplash({ error: true, message: 'TockTeam 启动失败。', detail })
 })

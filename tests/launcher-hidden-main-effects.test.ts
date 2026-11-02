@@ -359,3 +359,43 @@ for (const hidden of [true, false]) test('bootstrap default menu suppression res
   await context.result
   assert.deepEqual(calls, hidden ? [['ready'], ['set', null], ['sqlite']] : [['ready'], ['sqlite']])
 })
+
+function bootstrapFailureCallback(source: string): string {
+  const file = parsed(source), callbacks: ts.Expression[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+      && node.expression.name.text === 'catch' && node.expression.expression.getText(file) === 'bootstrap()') {
+      const callback = node.arguments[0]
+      assert.ok(callback && ts.isArrowFunction(callback), 'Bootstrap failure must have one inline handler')
+      callbacks.push(callback)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(file)
+  assert.equal(callbacks.length, 1)
+  return callbacks[0]!.getText(file)
+}
+
+for (const hidden of [true, false]) for (const ready of [true, false]) {
+  test(`startup failure suppresses default menus before its splash with hidden=${hidden}, ready=${ready}`, async () => {
+    const source = await sourcePromise, calls: unknown[][] = [], splashOptions: { error?: boolean; detail?: string }[] = []
+    const context = {
+      launcherHiddenVisualProofEnabled: hidden,
+      process: { stderr: { write: (_text: string) => {} } }, appendLog: () => {},
+      app: { isReady: () => ready, whenReady: async () => { calls.push(['ready']) } },
+      Menu: { setApplicationMenu: (menu: unknown) => { calls.push(['set', menu]) } },
+      showSplash: async (options: { error?: boolean; detail?: string }) => { calls.push(['splash']); splashOptions.push(options) },
+      result: undefined as unknown,
+    }
+    vm.runInNewContext(compile('globalThis.result = (' + bootstrapFailureCallback(source) + ')("fixture startup failure");'), context, { timeout: 1000 })
+    await context.result
+    const expected: unknown[][] = []
+    if (!ready) expected.push(['ready'])
+    if (hidden) expected.push(['set', null])
+    expected.push(['splash'])
+    assert.deepEqual(calls, expected)
+    assert.equal(splashOptions.length, 1)
+    assert.equal(splashOptions[0]!.error, true)
+    assert.equal(splashOptions[0]!.detail, 'fixture startup failure')
+  })
+}
