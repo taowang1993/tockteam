@@ -1,0 +1,56 @@
+{
+  "schema": "launcher-mac-package-saved-link-graph-observation/v1",
+  "basis": "Historical tool observation preserved in the receiving context summary; this is not an original raw tool receipt.",
+  "actualRun": {
+    "startTool": "d987ee",
+    "finalTool": "182cad",
+    "exitCode": 0,
+    "sessionId": 40870,
+    "retired": true,
+    "neverQueryOrReplay": true
+  },
+  "observedProgress": [
+    {
+      "phase": "compact-index",
+      "status": "started"
+    },
+    {
+      "phase": "compact-index",
+      "status": "sealed",
+      "rows": 292383,
+      "links": 18831
+    },
+    {
+      "phase": "resolve-all-links",
+      "status": "started"
+    },
+    {
+      "phase": "resolve-all-links",
+      "status": "sealed",
+      "rows": 292383,
+      "links": 18831
+    }
+  ],
+  "result": {
+    "name": "launcher-mac-package-saved-link-graph-01.json",
+    "bytes": 8225,
+    "sha256": "db7a75274fff552f96fd437a94ea7f313557fb7bbef50090a364bd5bd2ebd69a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521820724",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8225",
+      "mtimeNs": "1793622784847765402",
+      "ctimeNs": "1793622784847765402"
+    },
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-01.json"
+  },
+  "currentRead": {
+    "tool": "workerGraphRead23",
+    "pinChecked": true,
+    "fullSavedResultRead": true
+  },
+  "originalRawTransportAvailable": false,
+  "noFreshAuditExecution": true
+}

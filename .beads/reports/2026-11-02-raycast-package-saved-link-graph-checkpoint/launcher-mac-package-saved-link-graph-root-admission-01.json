@@ -1,0 +1,256 @@
+{
+  "schema": "launcher-mac-package-saved-link-graph-root-admission/v1",
+  "head": "65a492039424eba8d106bc1396b94112ce8bad89",
+  "pins": [
+    {
+      "name": "launcher-mac-package-saved-link-graph-02.mjs",
+      "bytes": 15275,
+      "sha256": "6c4f4a098ba84e614a83e97c4e432e7b5bf9021875c9026d8b6e8b036a4ae87e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521818784",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15275",
+        "mtimeNs": "1793622329985956394",
+        "ctimeNs": "1793622329985956394"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-02.mjs"
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-01.json",
+      "bytes": 8225,
+      "sha256": "db7a75274fff552f96fd437a94ea7f313557fb7bbef50090a364bd5bd2ebd69a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521820724",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8225",
+        "mtimeNs": "1793622784847765402",
+        "ctimeNs": "1793622784847765402"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-01.json"
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-preflight-01.json",
+      "bytes": 1180,
+      "sha256": "8258609ce0330c6d54083a54dd021590ac06ed763040622bec669ca7b680f40b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521819950",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1180",
+        "mtimeNs": "1793622742816782695",
+        "ctimeNs": "1793622742816782695"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-preflight-01.json"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "launcher-staged-refresh-config-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-config-01.json",
+      "bytes": 23026,
+      "sha256": "b927e4ddfaaa5f06924572962cdee75fe3042b9ba693b0ef623dddd089cbc691",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521805792",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23026",
+        "mtimeNs": "1793607493402226517",
+        "ctimeNs": "1793607493402226517"
+      }
+    },
+    {
+      "name": "launcher-mac-package-saved-link-census-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-census-01.json",
+      "bytes": 5511,
+      "sha256": "a042317eab8c01025cb6387a51a4177af817a5e8cd48db4c8a30e7c5f2303cb5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521815729",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5511",
+        "mtimeNs": "1793619611020104402",
+        "ctimeNs": "1793619611020104402"
+      }
+    },
+    {
+      "name": "launcher-package-link-index-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-01.mjs",
+      "bytes": 3617,
+      "sha256": "a297505896d5f9fb4dd3166391576c0614b67189e19b2f2f28e77d3f82c1a45a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521817896",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3617",
+        "mtimeNs": "1793621266891675769",
+        "ctimeNs": "1793621266891675769"
+      }
+    },
+    {
+      "name": "launcher-package-link-resolver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.mjs",
+      "bytes": 3759,
+      "sha256": "cf5372a035066c5ac641ac9692c4734ba088ae5f14d7dc6a1218f120afbc64eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3759",
+        "mtimeNs": "1793620127337359225",
+        "ctimeNs": "1793620127337359225"
+      }
+    },
+    {
+      "name": "launcher-build-sealed-gzip-tree-01.mjs",
+      "bytes": 7261,
+      "sha256": "cdad0a4ec9191115180a23aee852d7b700dc278736b8dd4aa5af0b74febb4722",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521779346",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7261",
+        "mtimeNs": "1793590938043049558",
+        "ctimeNs": "1793590938043049558"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-gzip-tree-01.mjs"
+    },
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    },
+    {
+      "name": "launcher-build-gzip-01.mjs",
+      "bytes": 4383,
+      "sha256": "ce3a3ab61a1f8cbbbceac27002e36a5556bcd325fb5cd144abd154cd3299d5d7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775776",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4383",
+        "mtimeNs": "1793586273866630841",
+        "ctimeNs": "1793586273866630841"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-gzip-01.mjs"
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    },
+    {
+      "relative": "actual/outputs.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-four-file-stage-refresh/actual/outputs.json",
+      "bytes": 12238,
+      "sha256": "e85caa1ad24d9e6c10a077992643366eb917e32bf3d6d8a00c3a2617d47d9060",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521809942",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12238",
+        "mtimeNs": "1793612594031802616",
+        "ctimeNs": "1793612594031802616"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "review": {
+    "name": "launcher-mac-package-saved-link-graph-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-review-01.json",
+    "bytes": 2904,
+    "sha256": "62b7c9d8f33f21237971bec444a434a92bf2718cc259ad0938e2045e10a3ced0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521829377",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2904",
+      "mtimeNs": "1793625139534738075",
+      "ctimeNs": "1793625139534738075"
+    }
+  },
+  "observation": {
+    "name": "launcher-mac-package-saved-link-graph-observation-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-observation-01.json",
+    "bytes": 1477,
+    "sha256": "ca5b03b62d5aa2b769ce9a42fddd2614bdd065c4da5f48ee94506ae244b5472d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521829376",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1477",
+      "mtimeNs": "1793625139530067356",
+      "ctimeNs": "1793625139530067356"
+    }
+  },
+  "checks": {
+    "allCurrentSmallInputBodiesAndFullIdentitiesMatch": true,
+    "originalArchiveIdentityMatchesOnly": true,
+    "twoSavedPassSealsAndCountsMatch": true,
+    "all18831ExpectedLinksResolved": true,
+    "selectedEncodedBudgetWithin4MiB": true,
+    "allThreeReferenceReviewZero": true
+  },
+  "executionEvidence": {
+    "historicalExitCode": 0,
+    "rawTransportAvailable": false,
+    "noReplay": true,
+    "retiredSession": 40870
+  },
+  "limitations": {
+    "savedAuthenticatedMetadataOnly": true,
+    "noCurrentStageTreeEnumerationOrDshPayloadRead": true,
+    "pinnedToolRuntimeAndParserInputsUsed": true,
+    "noFilesystemLinkTraversal": true,
+    "noTargetExistenceOrUsabilityProof": true,
+    "noTotalHeapBudgetClaim": true,
+    "noCopyOrOwnerOrGoOrBuilderOrPackageActions": true,
+    "wholeGoalComplete": false
+  }
+}

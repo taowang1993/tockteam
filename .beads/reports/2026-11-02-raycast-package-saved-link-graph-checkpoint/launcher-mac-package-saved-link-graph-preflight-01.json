@@ -1,0 +1,37 @@
+{
+  "schema": "launcher-mac-package-saved-link-graph-preflight/v1",
+  "script": {
+    "name": "launcher-mac-package-saved-link-graph-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-02.mjs",
+    "bytes": 15275,
+    "sha256": "6c4f4a098ba84e614a83e97c4e432e7b5bf9021875c9026d8b6e8b036a4ae87e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521818784",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15275",
+      "mtimeNs": "1793622329985956394",
+      "ctimeNs": "1793622329985956394"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "head": "65a492039424eba8d106bc1396b94112ce8bad89",
+  "resultAbsent": true,
+  "strongStaticReviewZero": true,
+  "savedMetadataOnly": true,
+  "noPackageOwnerOrGo": true
+}

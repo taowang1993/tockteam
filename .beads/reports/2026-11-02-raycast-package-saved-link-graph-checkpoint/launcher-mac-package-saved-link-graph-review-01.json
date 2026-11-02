@@ -1,0 +1,70 @@
+{
+  "schema": "launcher-mac-package-saved-link-graph-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "confirmedFindings": 0,
+  "remainingFindings": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code-simplification.md",
+    "security-and-hardening.md",
+    "performance-optimization.md"
+  ],
+  "reviewedPins": [
+    {
+      "name": "launcher-mac-package-saved-link-graph-02.mjs",
+      "bytes": 15275,
+      "sha256": "6c4f4a098ba84e614a83e97c4e432e7b5bf9021875c9026d8b6e8b036a4ae87e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521818784",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15275",
+        "mtimeNs": "1793622329985956394",
+        "ctimeNs": "1793622329985956394"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-02.mjs"
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-01.json",
+      "bytes": 8225,
+      "sha256": "db7a75274fff552f96fd437a94ea7f313557fb7bbef50090a364bd5bd2ebd69a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521820724",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8225",
+        "mtimeNs": "1793622784847765402",
+        "ctimeNs": "1793622784847765402"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-01.json"
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-preflight-01.json",
+      "bytes": 1180,
+      "sha256": "8258609ce0330c6d54083a54dd021590ac06ed763040622bec669ca7b680f40b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521819950",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1180",
+        "mtimeNs": "1793622742816782695",
+        "ctimeNs": "1793622742816782695"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-preflight-01.json"
+    }
+  ],
+  "scope": [
+    "Actual recipe, saved result, preflight, compact index, resolver, pinned gzip/parser helpers read as data; hashes matched supplied pins.",
+    "Index is sealed only from tree.finish(), after the sealed gzip helper completes source SHA, CRC, parser EOF, source EOF and descriptor close.",
+    "All 18831 links report resolved; zero cycle, limited, pending or rejected outcomes.",
+    "Encoded metadata 3417923 bytes is under 4194304; this is not a total heap bound."
+  ],
+  "historicalExecution": "Prior run d987ee -> 182cad observed exit 0; session 40870 is retired. Review did not query it or replay the audit. Original raw transport bytes are not available in the current orchestration store after pause/resume.",
+  "limitations": [
+    "Saved metadata graph only; no live filesystem resolution, target existence or usability proof.",
+    "No private-copy, builder, package, app, native or installed verification."
+  ]
+}

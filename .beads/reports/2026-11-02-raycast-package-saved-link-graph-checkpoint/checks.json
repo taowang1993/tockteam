@@ -1,0 +1,305 @@
+{
+  "schema": "launcher-mac-package-saved-link-graph-publication/v1",
+  "head": "65a492039424eba8d106bc1396b94112ce8bad89",
+  "root": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint",
+    "dev": 16777234,
+    "ino": 521829393,
+    "uid": 501,
+    "mode": 16832
+  },
+  "files": [
+    {
+      "relative": ".beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-02.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-02.mjs",
+      "bytes": 15275,
+      "sha256": "6c4f4a098ba84e614a83e97c4e432e7b5bf9021875c9026d8b6e8b036a4ae87e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829394",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15275",
+        "mtimeNs": "1793625188543890376",
+        "ctimeNs": "1793625188543890376"
+      },
+      "source": {
+        "name": "launcher-mac-package-saved-link-graph-02.mjs",
+        "bytes": 15275,
+        "sha256": "6c4f4a098ba84e614a83e97c4e432e7b5bf9021875c9026d8b6e8b036a4ae87e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521818784",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15275",
+          "mtimeNs": "1793622329985956394",
+          "ctimeNs": "1793622329985956394"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-02.mjs"
+      }
+    },
+    {
+      "relative": ".beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-01.json",
+      "bytes": 8225,
+      "sha256": "db7a75274fff552f96fd437a94ea7f313557fb7bbef50090a364bd5bd2ebd69a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829395",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8225",
+        "mtimeNs": "1793625188549011433",
+        "ctimeNs": "1793625188549011433"
+      },
+      "source": {
+        "name": "launcher-mac-package-saved-link-graph-01.json",
+        "bytes": 8225,
+        "sha256": "db7a75274fff552f96fd437a94ea7f313557fb7bbef50090a364bd5bd2ebd69a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521820724",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8225",
+          "mtimeNs": "1793622784847765402",
+          "ctimeNs": "1793622784847765402"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-01.json"
+      }
+    },
+    {
+      "relative": ".beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-preflight-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-preflight-01.json",
+      "bytes": 1180,
+      "sha256": "8258609ce0330c6d54083a54dd021590ac06ed763040622bec669ca7b680f40b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829396",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1180",
+        "mtimeNs": "1793625188552826434",
+        "ctimeNs": "1793625188552826434"
+      },
+      "source": {
+        "name": "launcher-mac-package-saved-link-graph-preflight-01.json",
+        "bytes": 1180,
+        "sha256": "8258609ce0330c6d54083a54dd021590ac06ed763040622bec669ca7b680f40b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521819950",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1180",
+          "mtimeNs": "1793622742816782695",
+          "ctimeNs": "1793622742816782695"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-preflight-01.json"
+      }
+    },
+    {
+      "relative": ".beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-review-01.json",
+      "bytes": 2904,
+      "sha256": "62b7c9d8f33f21237971bec444a434a92bf2718cc259ad0938e2045e10a3ced0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829397",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2904",
+        "mtimeNs": "1793625188557152648",
+        "ctimeNs": "1793625188557152648"
+      },
+      "source": {
+        "name": "launcher-mac-package-saved-link-graph-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-review-01.json",
+        "bytes": 2904,
+        "sha256": "62b7c9d8f33f21237971bec444a434a92bf2718cc259ad0938e2045e10a3ced0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521829377",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2904",
+          "mtimeNs": "1793625139534738075",
+          "ctimeNs": "1793625139534738075"
+        }
+      }
+    },
+    {
+      "relative": ".beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-observation-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-observation-01.json",
+      "bytes": 1477,
+      "sha256": "ca5b03b62d5aa2b769ce9a42fddd2614bdd065c4da5f48ee94506ae244b5472d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829398",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1477",
+        "mtimeNs": "1793625188560718605",
+        "ctimeNs": "1793625188560718605"
+      },
+      "source": {
+        "name": "launcher-mac-package-saved-link-graph-observation-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-observation-01.json",
+        "bytes": 1477,
+        "sha256": "ca5b03b62d5aa2b769ce9a42fddd2614bdd065c4da5f48ee94506ae244b5472d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521829376",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1477",
+          "mtimeNs": "1793625139530067356",
+          "ctimeNs": "1793625139530067356"
+        }
+      }
+    },
+    {
+      "relative": ".beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-root-admission-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/launcher-mac-package-saved-link-graph-root-admission-01.json",
+      "bytes": 8784,
+      "sha256": "79c29c8a714989309cf3d013f876be5ad50f0c830cd872bd5c3f19c230f3ff56",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829399",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8784",
+        "mtimeNs": "1793625188563668096",
+        "ctimeNs": "1793625188563668096"
+      },
+      "source": {
+        "name": "launcher-mac-package-saved-link-graph-root-admission-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-root-admission-01.json",
+        "bytes": 8784,
+        "sha256": "79c29c8a714989309cf3d013f876be5ad50f0c830cd872bd5c3f19c230f3ff56",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521829378",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8784",
+          "mtimeNs": "1793625139538384240",
+          "ctimeNs": "1793625139538384240"
+        }
+      }
+    },
+    {
+      "relative": ".beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/report.md",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-package-saved-link-graph-checkpoint/report.md",
+      "bytes": 2816,
+      "sha256": "663a528b1b8b42d957a055b040315ef0f3ea0cc8f2c37fc7bd8214aa35840dc4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829400",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2816",
+        "mtimeNs": "1793625188566704171",
+        "ctimeNs": "1793625188566704171"
+      }
+    }
+  ],
+  "sourcePins": [
+    {
+      "name": "launcher-mac-package-saved-link-graph-02.mjs",
+      "bytes": 15275,
+      "sha256": "6c4f4a098ba84e614a83e97c4e432e7b5bf9021875c9026d8b6e8b036a4ae87e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521818784",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15275",
+        "mtimeNs": "1793622329985956394",
+        "ctimeNs": "1793622329985956394"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-02.mjs"
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-01.json",
+      "bytes": 8225,
+      "sha256": "db7a75274fff552f96fd437a94ea7f313557fb7bbef50090a364bd5bd2ebd69a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521820724",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8225",
+        "mtimeNs": "1793622784847765402",
+        "ctimeNs": "1793622784847765402"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-01.json"
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-preflight-01.json",
+      "bytes": 1180,
+      "sha256": "8258609ce0330c6d54083a54dd021590ac06ed763040622bec669ca7b680f40b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521819950",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1180",
+        "mtimeNs": "1793622742816782695",
+        "ctimeNs": "1793622742816782695"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-preflight-01.json"
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-review-01.json",
+      "bytes": 2904,
+      "sha256": "62b7c9d8f33f21237971bec444a434a92bf2718cc259ad0938e2045e10a3ced0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829377",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2904",
+        "mtimeNs": "1793625139534738075",
+        "ctimeNs": "1793625139534738075"
+      }
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-observation-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-observation-01.json",
+      "bytes": 1477,
+      "sha256": "ca5b03b62d5aa2b769ce9a42fddd2614bdd065c4da5f48ee94506ae244b5472d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829376",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1477",
+        "mtimeNs": "1793625139530067356",
+        "ctimeNs": "1793625139530067356"
+      }
+    },
+    {
+      "name": "launcher-mac-package-saved-link-graph-root-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-saved-link-graph-root-admission-01.json",
+      "bytes": 8784,
+      "sha256": "79c29c8a714989309cf3d013f876be5ad50f0c830cd872bd5c3f19c230f3ff56",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829378",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8784",
+        "mtimeNs": "1793625139538384240",
+        "ctimeNs": "1793625139538384240"
+      }
+    }
+  ],
+  "allFileCopiesByteEqual": true,
+  "historicalExitCode": 0,
+  "originalRawToolTransportAvailable": false,
+  "noReplay": true,
+  "wholeGoalComplete": false
+}
