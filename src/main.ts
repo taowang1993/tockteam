@@ -5286,6 +5286,7 @@ async function bypassUpdaterProxy(): Promise<void> {
 }
 
 function buildMenu(): void {
+  if (launcherHiddenVisualProofEnabled) return
   const text = labels()
   const info = desktopInfo()
   const profile = ensureDesktopProfile(info.dshHome)
@@ -5676,6 +5677,7 @@ async function bootstrap(): Promise<void> {
     if (app.isReady()) flushQueuedPaths()
   })
   await app.whenReady()
+  if (launcherHiddenVisualProofEnabled) Menu.setApplicationMenu(null)
   if (!launcherNodeSqliteAvailable()) throw new Error('TockLauncher requires Electron built-in node:sqlite support')
 
   const info = desktopInfo()
