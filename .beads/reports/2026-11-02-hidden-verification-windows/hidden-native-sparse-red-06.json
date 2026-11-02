@@ -1,0 +1,150 @@
+{
+  "pins": [
+    {
+      "path": "src/launcher-focus-proof.ts",
+      "bytes": 11931,
+      "sha256": "84de8b0d08cceea295b52a1881b6fcdae4eac23db6ac113fc93ae3e94e5139d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496094",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11931",
+        "mtimeNs": "1793579538098254669",
+        "ctimeNs": "1793579538098254669"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "bytes": 13800,
+      "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496060",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13800",
+        "mtimeNs": "1793579538098431048",
+        "ctimeNs": "1793579538098431048"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-proof.test.ts",
+      "bytes": 9942,
+      "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9942",
+        "mtimeNs": "1793579521769114826",
+        "ctimeNs": "1793579521769114826"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-client.test.ts",
+      "bytes": 9168,
+      "sha256": "780dab9e6ebf1c2152d0246cb4f8be12399633dc2faf894ae7d75038fe3779c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762104",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9168",
+        "mtimeNs": "1793579652112444507",
+        "ctimeNs": "1793579652112444507"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-protocol.test.ts",
+      "bytes": 3603,
+      "sha256": "33c047ed3e82481e813f5b56bea697b05df5f3f2e78122c542dff70f7ee21de2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762478",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3603",
+        "mtimeNs": "1793579625205787502",
+        "ctimeNs": "1793579625205787502"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "hidden-native-provider-before-sparse-fix-06.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-before-sparse-fix-06.ts",
+      "bytes": 11931,
+      "sha256": "84de8b0d08cceea295b52a1881b6fcdae4eac23db6ac113fc93ae3e94e5139d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762539",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11931",
+        "mtimeNs": "1793579667973321529",
+        "ctimeNs": "1793579667973321529"
+      }
+    },
+    {
+      "name": "hidden-native-client-before-sparse-fix-06.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-before-sparse-fix-06.ts",
+      "bytes": 13800,
+      "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762540",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13800",
+        "mtimeNs": "1793579667978440099",
+        "ctimeNs": "1793579667978440099"
+      }
+    },
+    {
+      "name": "hidden-native-client-accepted-test-06.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-accepted-test-06.ts",
+      "bytes": 9168,
+      "sha256": "780dab9e6ebf1c2152d0246cb4f8be12399633dc2faf894ae7d75038fe3779c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762541",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9168",
+        "mtimeNs": "1793579667981879591",
+        "ctimeNs": "1793579667981879591"
+      }
+    }
+  ],
+  "actualSparseRed": {
+    "chunk_id": "199470",
+    "wall_time_seconds": 0.000006125,
+    "exit_code": 1,
+    "original_token_count": 699,
+    "output": "✔ legacy client accepts the original READY and checkpoint protocol (1.348958ms)\n✔ hidden client accepts a valid hidden READY and deeply freezes copied checkpoint data (0.361083ms)\n✔ hidden client rejects a legacy READY without hidden advertisement (0.192041ms)\n✔ legacy client rejects hidden READY advertisement (0.104875ms)\n✔ hidden client rejects checkpoint without native state (0.138084ms)\n✔ legacy client rejects a hidden checkpoint (0.131208ms)\n✔ hidden client rejects native state with unknown keys (0.192792ms)\n✔ hidden client rejects native count outside the bounded integer range (0.134917ms)\n✔ hidden client rejects malformed native booleans (0.107666ms)\n✔ hidden client rejects nonpositive or unsafe native window ids (0.156292ms)\n✔ hidden client rejects duplicate native window ids (0.097334ms)\n✔ hidden client rejects native row ids that do not match base windows in order (0.082417ms)\n✔ hidden client rejects native and base window count mismatch (0.104791ms)\n✔ hidden client rejects more than 32 native windows (0.085ms)\n✔ hidden client rejects malformed signed 32-bit native bounds (0.089833ms)\n✔ hidden client rejects zero native width (0.083708ms)\n✔ hidden client rejects visible native window even when peer reports no fault (0.073375ms)\n✔ hidden client rejects fullscreen native window even when peer reports no fault (0.059875ms)\n✔ hidden client rejects maximized native window even when peer reports no fault (0.050416ms)\n✔ hidden client rejects positive native violation count even when current windows are hidden (0.075416ms)\n✔ hidden client accepts empty native snapshot only when base window list is empty (0.390458ms)\n✔ client refuses a malformed hidden mode expectation (0.147417ms)\n✔ hidden client retains a provider fault after rejecting its checkpoint (0.076708ms)\n✖ hidden client rejects a sparse native window list (0.275417ms)\nℹ tests 24\nℹ suites 0\nℹ pass 23\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 70.275583\n\n✖ failing tests:\n\ntest at tests/launcher-hidden-native-client.test.ts:175:1\n✖ hidden client rejects a sparse native window list (0.275417ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async expectCheckpointRejected (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts:36:3)\n      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts:176:3)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+  },
+  "priorBoundaryGreen": {
+    "chunk_id": "a6b9a3",
+    "wall_time_seconds": 0.133103,
+    "exit_code": 0,
+    "original_token_count": 1650,
+    "output": "✔ main installs the side-effect-free focus seam before bootstrap or any BrowserWindow construction (60.2805ms)\n✔ normal Desktop mode installs no proof listeners or IPC authority (0.56625ms)\n✔ installs app and per-window listeners before READY and latches pre-handshake activation (0.306541ms)\n✔ other-app transitions are invisible while any gate-app activation stays sticky (0.277625ms)\n✔ nonce and command sequence violations reject shutdown while preserving cleanup (0.083625ms)\n✔ gate-app focus after shutdown ACK is flushed and makes the proof inconclusive (0.07675ms)\n✔ gate-app focus after secure teardown starts upgrades the requested exit status (0.057916ms)\n✔ ACK send failure and parent disconnect exit fail closed (0.093667ms)\n✔ parent disconnect forces exit when acknowledged secure teardown has stalled (0.077833ms)\n✔ legacy client accepts the original READY and checkpoint protocol (1.885042ms)\n✔ hidden client accepts a valid hidden READY and deeply freezes copied checkpoint data (0.509333ms)\n✔ hidden client rejects a legacy READY without hidden advertisement (0.326167ms)\n✔ legacy client rejects hidden READY advertisement (0.193416ms)\n✔ hidden client rejects checkpoint without native state (0.243ms)\n✔ legacy client rejects a hidden checkpoint (0.251041ms)\n✔ hidden client rejects native state with unknown keys (0.261083ms)\n✔ hidden client rejects native count outside the bounded integer range (0.1075ms)\n✔ hidden client rejects malformed native booleans (0.234958ms)\n✔ hidden client rejects nonpositive or unsafe native window ids (0.208083ms)\n✔ hidden client rejects duplicate native window ids (0.206375ms)\n✔ hidden client rejects native row ids that do not match base windows in order (0.090125ms)\n✔ hidden client rejects native and base window count mismatch (0.086625ms)\n✔ hidden client rejects more than 32 native windows (0.080209ms)\n✔ hidden client rejects malformed signed 32-bit native bounds (0.083375ms)\n✔ hidden client rejects zero native width (0.076208ms)\n✔ hidden client rejects visible native window even when peer reports no fault (0.139875ms)\n✔ hidden client rejects fullscreen native window even when peer reports no fault (0.074542ms)\n✔ hidden client rejects maximized native window even when peer reports no fault (0.075083ms)\n✔ hidden client rejects positive native violation count even when current windows are hidden (0.065875ms)\n✔ hidden client accepts empty native snapshot only when base window list is empty (0.058917ms)\n✔ client refuses a malformed hidden mode expectation (0.772542ms)\n✔ hidden client retains a provider fault after rejecting its checkpoint (0.180583ms)\n✔ ordinary focus proof leaves READY and CHECKPOINT shape compatible without native methods (1.900625ms)\n✔ hidden READY advertises mode and checkpoint returns an immutable native snapshot (0.668958ms)\n✔ hidden sampling rejects non-boolean visibility without fabricating native fields (0.205292ms)\n✔ hidden sampling rejects non-boolean fullscreen without fabricating native fields (0.145541ms)\n✔ hidden sampling rejects non-boolean maximize without fabricating native fields (0.15425ms)\n✔ hidden sampling rejects unsafe id without fabricating native fields (0.152ms)\n✔ hidden sampling rejects zero id without fabricating native fields (0.092625ms)\n✔ hidden sampling rejects out-of-range x without fabricating native fields (0.076416ms)\n✔ hidden sampling rejects out-of-range width without fabricating native fields (0.0935ms)\n✔ hidden sampling rejects zero height without fabricating native fields (0.113958ms)\n✔ hidden sampling rejects fractional coordinate without fabricating native fields (0.136666ms)\n✔ hidden sampling rejects non-finite coordinate without fabricating native fields (0.075833ms)\n✔ hidden sampling rejects throwing native query without fabricating native fields (0.164833ms)\n✔ hidden sampling rejects missing native query without fabricating native fields (0.103666ms)\n✔ hidden sampling latches a currently true visible (0.055209ms)\n✔ hidden sampling latches a currently true fullScreen (0.034584ms)\n✔ hidden sampling latches a currently true maximized (0.150125ms)\n✔ hidden sampling rejects duplicate window ids (0.08675ms)\n✔ hidden mode cannot disable its proof observer (0.216042ms)\n✔ hidden mode refuses malformed mode requests (0.082917ms)\n✔ hidden mode observes a window created after READY (0.04575ms)\n✔ hidden show, maximize, and fullscreen events latch transient violations (0.054584ms)\n✔ hidden mode caps sampled rows and saturates violation count (0.216125ms)\n✔ shutdown resamples native state and rejects visible windows (0.140833ms)\n✔ late hidden visibility event after successful exit upgrades shutdown status (0.075666ms)\n✔ hidden observer bounds per-window listeners across the whole session (0.139583ms)\n✔ Electron harness uses inherited IPC shutdown and read-only bounded residue checks (3.730542ms)\n✔ fresh-profile proofs open bundled commands directly and use current preference controls (1.127541ms)\n✔ TTS regression gate cannot substitute historical proof for missing live playback (1.199125ms)\n✔ every source extension proof launch isolates macOS Keychain, including restart and toggle (1.399917ms)\n✔ inactive Electron proof windows cannot accept focus and avoid implicit maximize activation (0.735375ms)\n✔ Electron proof validates canonical Kaomoji data URLs with their rendered theme fill (0.309833ms)\n✔ attaches before READY and authenticates monotonic checkpoint traffic (0.91975ms)\n✔ a longer READY wait keeps the existing short checkpoint timeout (27.564791ms)\n✔ a longer READY wait keeps the existing short shutdown timeout (28.203416ms)\n✔ separate READY override rejects unbounded values while absent override preserves the existing wait (6.225916ms)\n✔ child process errors reject READY without an unhandled error event (0.307625ms)\n✔ rejects malformed, replayed, wrong-nonce, and overflowed responses (0.316459ms)\n✔ gate-app focus after shutdown ACK remains inconclusive until exact child close (0.104875ms)\n✔ shutdown timeout disconnects the identity-owned channel and awaits close (21.696584ms)\n✔ child-close timeout disconnects after ACK and still observes exact close (20.702416ms)\n✔ strict read-only process snapshots include the current test owner (35.48925ms)\n✔ residue detection covers original PGID and newly detached marker processes (0.205708ms)\nℹ tests 75\nℹ suites 0\nℹ pass 75\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 233.335958\n"
+  },
+  "priorComposedGreen": {
+    "chunk_id": "c52ef4",
+    "wall_time_seconds": 0.214970209,
+    "exit_code": 0,
+    "original_token_count": 1728,
+    "output": "✔ main installs the side-effect-free focus seam before bootstrap or any BrowserWindow construction (63.669334ms)\n✔ normal Desktop mode installs no proof listeners or IPC authority (0.656417ms)\n✔ installs app and per-window listeners before READY and latches pre-handshake activation (0.32975ms)\n✔ other-app transitions are invisible while any gate-app activation stays sticky (0.346292ms)\n✔ nonce and command sequence violations reject shutdown while preserving cleanup (0.091541ms)\n✔ gate-app focus after shutdown ACK is flushed and makes the proof inconclusive (0.099416ms)\n✔ gate-app focus after secure teardown starts upgrades the requested exit status (0.06025ms)\n✔ ACK send failure and parent disconnect exit fail closed (0.172291ms)\n✔ parent disconnect forces exit when acknowledged secure teardown has stalled (0.099375ms)\n✔ legacy client accepts the original READY and checkpoint protocol (1.74875ms)\n✔ hidden client accepts a valid hidden READY and deeply freezes copied checkpoint data (0.416833ms)\n✔ hidden client rejects a legacy READY without hidden advertisement (0.2625ms)\n✔ legacy client rejects hidden READY advertisement (0.249334ms)\n✔ hidden client rejects checkpoint without native state (0.262084ms)\n✔ legacy client rejects a hidden checkpoint (0.341709ms)\n✔ hidden client rejects native state with unknown keys (0.253833ms)\n✔ hidden client rejects native count outside the bounded integer range (0.238791ms)\n✔ hidden client rejects malformed native booleans (0.2125ms)\n✔ hidden client rejects nonpositive or unsafe native window ids (0.149875ms)\n✔ hidden client rejects duplicate native window ids (0.2315ms)\n✔ hidden client rejects native row ids that do not match base windows in order (0.144209ms)\n✔ hidden client rejects native and base window count mismatch (0.136917ms)\n✔ hidden client rejects more than 32 native windows (0.115584ms)\n✔ hidden client rejects malformed signed 32-bit native bounds (0.094208ms)\n✔ hidden client rejects zero native width (0.102542ms)\n✔ hidden client rejects visible native window even when peer reports no fault (0.115542ms)\n✔ hidden client rejects fullscreen native window even when peer reports no fault (0.078625ms)\n✔ hidden client rejects maximized native window even when peer reports no fault (0.066166ms)\n✔ hidden client rejects positive native violation count even when current windows are hidden (0.088375ms)\n✔ hidden client accepts empty native snapshot only when base window list is empty (0.679541ms)\n✔ client refuses a malformed hidden mode expectation (0.305458ms)\n✔ hidden client retains a provider fault after rejecting its checkpoint (0.122292ms)\n✔ ordinary focus proof leaves READY and CHECKPOINT shape compatible without native methods (1.203833ms)\n✔ hidden READY advertises mode and checkpoint returns an immutable native snapshot (0.403083ms)\n✔ hidden sampling rejects non-boolean visibility without fabricating native fields (0.127792ms)\n✔ hidden sampling rejects non-boolean fullscreen without fabricating native fields (0.094833ms)\n✔ hidden sampling rejects non-boolean maximize without fabricating native fields (0.101792ms)\n✔ hidden sampling rejects unsafe id without fabricating native fields (0.090333ms)\n✔ hidden sampling rejects zero id without fabricating native fields (0.076209ms)\n✔ hidden sampling rejects out-of-range x without fabricating native fields (0.086125ms)\n✔ hidden sampling rejects out-of-range width without fabricating native fields (0.099541ms)\n✔ hidden sampling rejects zero height without fabricating native fields (0.136917ms)\n✔ hidden sampling rejects fractional coordinate without fabricating native fields (0.205625ms)\n✔ hidden sampling rejects non-finite coordinate without fabricating native fields (0.126917ms)\n✔ hidden sampling rejects throwing native query without fabricating native fields (0.097458ms)\n✔ hidden sampling rejects missing native query without fabricating native fields (0.051083ms)\n✔ hidden sampling latches a currently true visible (0.068875ms)\n✔ hidden sampling latches a currently true fullScreen (0.037209ms)\n✔ hidden sampling latches a currently true maximized (0.078833ms)\n✔ hidden sampling rejects duplicate window ids (0.067125ms)\n✔ hidden mode cannot disable its proof observer (0.225375ms)\n✔ hidden mode refuses malformed mode requests (0.067125ms)\n✔ hidden mode observes a window created after READY (0.049ms)\n✔ hidden show, maximize, and fullscreen events latch transient violations (0.083042ms)\n✔ hidden mode caps sampled rows and saturates violation count (0.259083ms)\n✔ shutdown resamples native state and rejects visible windows (0.135458ms)\n✔ late hidden visibility event after successful exit upgrades shutdown status (0.055167ms)\n✔ hidden observer bounds per-window listeners across the whole session (0.148042ms)\n✔ real provider and client compose over an in-memory owned channel with hidden=false (1.683708ms)\n✔ real provider and client compose over an in-memory owned channel with hidden=true (0.816875ms)\n✔ a transient native show stays rejected across the real provider, client, and owned shutdown (0.508334ms)\n✔ Electron harness uses inherited IPC shutdown and read-only bounded residue checks (3.122041ms)\n✔ fresh-profile proofs open bundled commands directly and use current preference controls (0.781833ms)\n✔ TTS regression gate cannot substitute historical proof for missing live playback (3.158291ms)\n✔ every source extension proof launch isolates macOS Keychain, including restart and toggle (1.854917ms)\n✔ inactive Electron proof windows cannot accept focus and avoid implicit maximize activation (0.892208ms)\n✔ Electron proof validates canonical Kaomoji data URLs with their rendered theme fill (0.312959ms)\n✔ attaches before READY and authenticates monotonic checkpoint traffic (0.77575ms)\n✔ a longer READY wait keeps the existing short checkpoint timeout (28.342834ms)\n✔ a longer READY wait keeps the existing short shutdown timeout (28.914584ms)\n✔ separate READY override rejects unbounded values while absent override preserves the existing wait (5.66575ms)\n✔ child process errors reject READY without an unhandled error event (0.286167ms)\n✔ rejects malformed, replayed, wrong-nonce, and overflowed responses (0.250375ms)\n✔ gate-app focus after shutdown ACK remains inconclusive until exact child close (0.123958ms)\n✔ shutdown timeout disconnects the identity-owned channel and awaits close (21.434916ms)\n✔ child-close timeout disconnects after ACK and still observes exact close (21.885417ms)\n✔ strict read-only process snapshots include the current test owner (37.576666ms)\n✔ residue detection covers original PGID and newly detached marker processes (0.243ms)\nℹ tests 78\nℹ suites 0\nℹ pass 78\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 312.092791\n"
+  },
+  "priorTypecheck": {
+    "chunk_id": "6b6f65",
+    "wall_time_seconds": 0.000007292,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "classification": "New sparse-array native schema case: 23/24 pass, missing rejection. Native array hole bypasses every/map, yielding false completeness. Prior new boundary cycles and full in-memory bridge 78/78 and noEmit0; fixes now have meaningful independent RED witnesses."
+}

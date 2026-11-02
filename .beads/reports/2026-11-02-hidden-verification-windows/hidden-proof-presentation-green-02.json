@@ -1,0 +1,55 @@
+{
+  "source": {
+    "path": "src/launcher-window-controller.ts",
+    "bytes": 19912,
+    "sha256": "beab934383d359a80764b339cc0f6613c8815a2774946c91bad169c4dc0b2928",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496114",
+      "uid": "501",
+      "mode": "33188",
+      "size": "19912",
+      "mtimeNs": "1793578993585028251",
+      "ctimeNs": "1793578993585028251"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-proof-presentation.test.ts",
+    "bytes": 3662,
+    "sha256": "8ef2b72a724a37dd242dc5886f4db2065131919de3e3d667375390018fe33d8b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761805",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3662",
+      "mtimeNs": "1793578970496488340",
+      "ctimeNs": "1793578970496488340"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-proof-controller-after-presentation-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-controller-after-presentation-02.ts",
+    "bytes": 19912,
+    "sha256": "beab934383d359a80764b339cc0f6613c8815a2774946c91bad169c4dc0b2928",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761914",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19912",
+      "mtimeNs": "1793579104668178030",
+      "ctimeNs": "1793579104668178030"
+    }
+  },
+  "actual": {
+    "chunk_id": "dd9ec8",
+    "wall_time_seconds": 0.000006541,
+    "exit_code": 0,
+    "original_token_count": 1151,
+    "output": "✔ hidden proof stays hidden on darwin with showInactive=true (1.2085ms)\n✔ hidden proof stays hidden on darwin with showInactive=false (0.133167ms)\n✔ hidden proof stays hidden on linux with showInactive=true (0.096291ms)\n✔ hidden proof stays hidden on linux with showInactive=false (0.094667ms)\n✔ hidden proof rejects an already-visible owned window during prepare (0.239625ms)\n✔ hidden proof rejects an already-visible owned window during show (0.089958ms)\n✔ hidden proof rejects an already-focused owned window during prepare (0.096875ms)\n✔ hidden proof rejects an already-focused owned window during show (0.083958ms)\n✔ only the live launcher reports hiding, using its captured web contents owner (1.045417ms)\n✔ destroyed launcher cleanup retains its captured owner without native getters (0.156042ms)\n✔ showing a command host can preserve its active view instead of resetting search (0.186042ms)\n✔ prepare creates, loads, registers, and reuses one hidden launcher window without opening it (0.121334ms)\n✔ prepare on an already visible launcher preserves its focus and sends no open signals (0.110459ms)\n✔ prepare does not create a window when its caller is already obsolete (0.055042ms)\n✔ prepare returns undefined when its caller becomes obsolete during document load (2.30725ms)\n✔ hide while prepare is loading invalidates the prepared result without showing it (0.295333ms)\n✔ concurrent prepares share one loaded and registered hidden window (0.258458ms)\n▶ destroying or disposing a launcher during prepare rejects without creating a replacement\n  ✔ close (0.423541ms)\n  ✔ dispose (0.236084ms)\n✔ destroying or disposing a launcher during prepare rejects without creating a replacement (0.891875ms)\n✔ prepare rejects a failed load and a later retry creates one replacement window (0.123791ms)\n✔ main-frame navigation revokes document ownership without discarding the reusable window (0.093ms)\n✔ every opening captures its current originating app before focus changes (0.157459ms)\n✔ hiding during a pending before-show capture cannot reopen the launcher (0.397792ms)\n✔ launcher shortcut and geometry use the platform contract (0.096833ms)\n✔ smoke placement prefers a connected non-primary display with a safe cursor-display fallback (0.08475ms)\n✔ macOS activates the app before showing the launcher (0.0585ms)\n✔ bounded visual proof can show without activating or focusing the app (0.045167ms)\n✔ bounded visual proof fails closed without inactive window support (0.055916ms)\n✔ launcher lazily creates and reuses one focused, rebound window (0.581166ms)\n✔ concurrent shows wait for the shared load and reject together when it fails (0.196375ms)\n✔ concurrent toggles preserve both intents while the launcher loads (0.170041ms)\n✔ renderer owns Escape while the controller still hides on blur (0.085333ms)\n✔ window clear aborts an OS confirmation before renderer ownership is revoked (0.90525ms)\n✔ renderer cleanup notifies the action owner exactly once (0.069833ms)\n✔ failed load or renderer death destroys ownership and allows retry (0.084083ms)\n✔ renderer failure and disposal reject an in-flight load and destroy only launcher ownership (0.101542ms)\n✔ blur observers run with a captured owner when hiding on blur is disabled (0.079709ms)\n✔ a retired window blur cannot hide the replacement launcher (0.041375ms)\n✔ window preferences apply live and shortcut enablement stays owner-scoped (0.081125ms)\n✔ shortcut conflicts preserve fallback and disposal unregisters only owned shortcut (0.07625ms)\n✔ an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it (0.094167ms)\n✔ dialog visibility ownership does not survive window replacement or prevent explicit destruction (0.094333ms)\n✔ an invalid launcher opener is rejected before window admission (0.026375ms)\n✔ an opener invalidated while the initial document loads cannot focus or show (0.973958ms)\n✔ an opener invalidated during before-show capture cannot focus the app or launcher (0.086458ms)\n✔ owner hide admission requires the exact live window and no dialog hold (0.059416ms)\n✔ owner hide rejects foreign, held, and destroyed targets without changing visibility (0.098833ms)\n✔ owner hide hides only the captured window and rejects if hide refuses or replaces it (0.087458ms)\n✔ owner hide advances visibility ownership so an in-flight show cannot reappear (0.321125ms)\nℹ tests 50\nℹ suites 0\nℹ pass 50\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 85.563916\n"
+  },
+  "sameAcceptedEightCaseTest": true,
+  "combinedPass": 50,
+  "nativeOrGuiLaunched": false
+}

@@ -1,0 +1,63 @@
+{
+  "head": "1e91cd8a95832081c03344e594b9e2a161cb1bbb",
+  "elevenCommittedSourceAndTestBlobsVerified": true,
+  "main": {
+    "path": "/Users/taowang/projects/tockteam/src/main.ts",
+    "bytes": 315352,
+    "sha256": "b28f5d182c38d94964b882a5aa93e4f3783b21e54f0242bd964de7f73258e6ba",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488532",
+      "uid": "501",
+      "mode": "33188",
+      "size": "315352",
+      "mtimeNs": "1793444807155137561",
+      "ctimeNs": "1793444807155137561"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-main-presentation.test.ts",
+    "bytes": 14490,
+    "sha256": "15ec3e7c9c4e6c404c2c2aa5ce4072a12a45d4fbcfea2454ede8d4978e28b1c1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762663",
+      "uid": "501",
+      "mode": "33188",
+      "size": "14490",
+      "mtimeNs": "1793579799431836863",
+      "ctimeNs": "1793579799431836863"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-main-presentation-accepted-test-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-presentation-accepted-test-02.ts",
+    "bytes": 14490,
+    "sha256": "15ec3e7c9c4e6c404c2c2aa5ce4072a12a45d4fbcfea2454ede8d4978e28b1c1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762664",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14490",
+      "mtimeNs": "1793579799435683988",
+      "ctimeNs": "1793579799435683988"
+    }
+  },
+  "productMainUnchanged": true,
+  "testExecuted": false,
+  "draft": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-presentation-tests-draft-01.ts",
+    "sha256": "3295650efdc1b6b13d434c2f904300b967c75bb4af0283203dc2ca7a0179decd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762409",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11466",
+      "mtimeNs": "1793579505747341130",
+      "ctimeNs": "1793579505747341130"
+    }
+  },
+  "correctionsBeforeFirstRun": "Portable paths; generic window extraction stops immediately after ready callback and inserts only return window (original draft included later handlers); existing-window callable narrowing; approved packaged first-use baseline; separate native-options/ready behavior assertions; explicit observer/controller wiring and dock callbacks."
+}

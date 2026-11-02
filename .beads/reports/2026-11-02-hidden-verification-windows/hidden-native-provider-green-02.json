@@ -1,0 +1,54 @@
+{
+  "source": {
+    "path": "src/launcher-focus-proof.ts",
+    "bytes": 11921,
+    "sha256": "7186d33ab2f8634ca3fd34914d836d7009515b8f99b1362a9011eb5aafe77ee1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496094",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11921",
+      "mtimeNs": "1793579263803542269",
+      "ctimeNs": "1793579263803542269"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-native-proof.test.ts",
+    "bytes": 9530,
+    "sha256": "0552b903c6ef9d4e27d0c467751ae96fba94b76326b1b5a4d1c430b5cc93168e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762035",
+      "uid": "501",
+      "mode": "33188",
+      "size": "9530",
+      "mtimeNs": "1793579221263500232",
+      "ctimeNs": "1793579221263500232"
+    }
+  },
+  "providerSnapshot": {
+    "name": "hidden-native-provider-after-green-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-after-green-02.ts",
+    "bytes": 11921,
+    "sha256": "7186d33ab2f8634ca3fd34914d836d7009515b8f99b1362a9011eb5aafe77ee1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762102",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11921",
+      "mtimeNs": "1793579314092466001",
+      "ctimeNs": "1793579314092466001"
+    }
+  },
+  "actual": {
+    "chunk_id": "be88d8",
+    "wall_time_seconds": 0.00000675,
+    "exit_code": 0,
+    "original_token_count": 768,
+    "output": "✔ main installs the side-effect-free focus seam before bootstrap or any BrowserWindow construction (37.697708ms)\n✔ normal Desktop mode installs no proof listeners or IPC authority (0.489542ms)\n✔ installs app and per-window listeners before READY and latches pre-handshake activation (0.233917ms)\n✔ other-app transitions are invisible while any gate-app activation stays sticky (0.243959ms)\n✔ nonce and command sequence violations reject shutdown while preserving cleanup (0.080541ms)\n✔ gate-app focus after shutdown ACK is flushed and makes the proof inconclusive (0.084ms)\n✔ gate-app focus after secure teardown starts upgrades the requested exit status (0.060958ms)\n✔ ACK send failure and parent disconnect exit fail closed (0.066208ms)\n✔ parent disconnect forces exit when acknowledged secure teardown has stalled (0.059833ms)\n✔ ordinary focus proof leaves READY and CHECKPOINT shape compatible without native methods (1.36125ms)\n✔ hidden READY advertises mode and checkpoint returns an immutable native snapshot (0.316458ms)\n✔ hidden sampling rejects non-boolean visibility without fabricating native fields (0.107166ms)\n✔ hidden sampling rejects non-boolean fullscreen without fabricating native fields (0.08275ms)\n✔ hidden sampling rejects non-boolean maximize without fabricating native fields (0.080542ms)\n✔ hidden sampling rejects unsafe id without fabricating native fields (0.071625ms)\n✔ hidden sampling rejects zero id without fabricating native fields (0.0615ms)\n✔ hidden sampling rejects out-of-range x without fabricating native fields (0.065167ms)\n✔ hidden sampling rejects out-of-range width without fabricating native fields (0.074792ms)\n✔ hidden sampling rejects zero height without fabricating native fields (0.151875ms)\n✔ hidden sampling rejects fractional coordinate without fabricating native fields (0.128583ms)\n✔ hidden sampling rejects non-finite coordinate without fabricating native fields (0.073625ms)\n✔ hidden sampling rejects throwing native query without fabricating native fields (0.063125ms)\n✔ hidden sampling rejects missing native query without fabricating native fields (0.060458ms)\n✔ hidden sampling latches a currently true visible (0.056959ms)\n✔ hidden sampling latches a currently true fullScreen (0.037084ms)\n✔ hidden sampling latches a currently true maximized (0.032459ms)\n✔ hidden sampling rejects duplicate window ids (0.033459ms)\n✔ hidden mode cannot disable its proof observer (0.169333ms)\n✔ hidden mode refuses malformed mode requests (0.057125ms)\n✔ hidden mode observes a window created after READY (0.038708ms)\n✔ hidden show, maximize, and fullscreen events latch transient violations (0.052083ms)\n✔ hidden mode caps sampled rows and saturates violation count (0.192416ms)\n✔ shutdown resamples native state and rejects visible windows (0.0725ms)\n✔ late hidden visibility event after successful exit upgrades shutdown status (0.038917ms)\nℹ tests 34\nℹ suites 0\nℹ pass 34\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 95.368667\n"
+  },
+  "sameAcceptedTest": true,
+  "nativeOrGuiLaunched": false
+}

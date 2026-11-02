@@ -1,0 +1,1637 @@
+{
+  "codeHead": "3638c8672e64be6d0ed57f954b4d5f4fe3f70351",
+  "archive": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows",
+    "dev": 16777234,
+    "ino": 521763088,
+    "uid": 501,
+    "mode": 16832
+  },
+  "files": [
+    {
+      "name": "hidden-main-final-quality-review-03.json",
+      "bytes": 38509,
+      "sha256": "ea9a66aae50887b7dc36dee042d426c8d053342756daad30fdf1d7b07249872a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763089",
+        "uid": "501",
+        "mode": "33152",
+        "size": "38509",
+        "mtimeNs": "1793580340786649730",
+        "ctimeNs": "1793580340786649730"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-final-quality-review-03.json",
+        "bytes": 38509,
+        "sha256": "ea9a66aae50887b7dc36dee042d426c8d053342756daad30fdf1d7b07249872a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762870",
+          "uid": "501",
+          "mode": "33152",
+          "size": "38509",
+          "mtimeNs": "1793580044367480898",
+          "ctimeNs": "1793580044367480898"
+        }
+      }
+    },
+    {
+      "name": "hidden-main-final-source-diff-03.patch",
+      "bytes": 7512,
+      "sha256": "1b6e97d64df41df2d9a44f87a3d76874afb701e0300e8e2a2596607a7eb4b8b7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763090",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7512",
+        "mtimeNs": "1793580340791008033",
+        "ctimeNs": "1793580340791008033"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-final-source-diff-03.patch",
+        "bytes": 7512,
+        "sha256": "1b6e97d64df41df2d9a44f87a3d76874afb701e0300e8e2a2596607a7eb4b8b7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762869",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7512",
+          "mtimeNs": "1793580044363165221",
+          "ctimeNs": "1793580044363165221"
+        }
+      }
+    },
+    {
+      "name": "hidden-main-presentation-accepted-test-02.ts",
+      "bytes": 14490,
+      "sha256": "15ec3e7c9c4e6c404c2c2aa5ce4072a12a45d4fbcfea2454ede8d4978e28b1c1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763091",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14490",
+        "mtimeNs": "1793580340794707197",
+        "ctimeNs": "1793580340794707197"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-presentation-accepted-test-02.ts",
+        "bytes": 14490,
+        "sha256": "15ec3e7c9c4e6c404c2c2aa5ce4072a12a45d4fbcfea2454ede8d4978e28b1c1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762664",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14490",
+          "mtimeNs": "1793579799435683988",
+          "ctimeNs": "1793579799435683988"
+        }
+      }
+    },
+    {
+      "name": "hidden-main-presentation-accepted-test-03.ts",
+      "bytes": 18894,
+      "sha256": "2b88cae6fd0999477561d35676c30a0a2ac5e446c55aa8c5dcf2b86d0985cad2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763092",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18894",
+        "mtimeNs": "1793580340797756888",
+        "ctimeNs": "1793580340797756888"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-presentation-accepted-test-03.ts",
+        "bytes": 18894,
+        "sha256": "2b88cae6fd0999477561d35676c30a0a2ac5e446c55aa8c5dcf2b86d0985cad2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762868",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18894",
+          "mtimeNs": "1793580044343493334",
+          "ctimeNs": "1793580044343493334"
+        }
+      }
+    },
+    {
+      "name": "hidden-main-presentation-pre-red-02.json",
+      "bytes": 2317,
+      "sha256": "0ac5e435235295d8f0c10c6adcb18dcb385710fed7dd92c478a07d00bc561e22",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763093",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2317",
+        "mtimeNs": "1793580340800840789",
+        "ctimeNs": "1793580340800840789"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-presentation-pre-red-02.json",
+        "bytes": 2317,
+        "sha256": "0ac5e435235295d8f0c10c6adcb18dcb385710fed7dd92c478a07d00bc561e22",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762665",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2317",
+          "mtimeNs": "1793579799439320317",
+          "ctimeNs": "1793579799439320317"
+        }
+      }
+    },
+    {
+      "name": "hidden-main-presentation-red-02.json",
+      "bytes": 11995,
+      "sha256": "d56b425f08f57e96caf68b6f5fac986b50d4c34ef4ef3772ed9dbe79ded40010",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11995",
+        "mtimeNs": "1793580340803915439",
+        "ctimeNs": "1793580340803915439"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-presentation-red-02.json",
+        "bytes": 11995,
+        "sha256": "d56b425f08f57e96caf68b6f5fac986b50d4c34ef4ef3772ed9dbe79ded40010",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762681",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11995",
+          "mtimeNs": "1793579852183291006",
+          "ctimeNs": "1793579852183291006"
+        }
+      }
+    },
+    {
+      "name": "hidden-main-presentation-tests-draft-01.ts",
+      "bytes": 11466,
+      "sha256": "3295650efdc1b6b13d434c2f904300b967c75bb4af0283203dc2ca7a0179decd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763095",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11466",
+        "mtimeNs": "1793580340806746084",
+        "ctimeNs": "1793580340806746084"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-main-presentation-tests-draft-01.ts",
+        "bytes": 11466,
+        "sha256": "3295650efdc1b6b13d434c2f904300b967c75bb4af0283203dc2ca7a0179decd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762409",
+          "uid": "501",
+          "mode": "33188",
+          "size": "11466",
+          "mtimeNs": "1793579505747341130",
+          "ctimeNs": "1793579505747341130"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-accepted-test-02.ts",
+      "bytes": 8599,
+      "sha256": "1b1b7274f5c3b06d2dc8b3a87e4a22399a27b302634c0496049b1d04b39baf23",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763096",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8599",
+        "mtimeNs": "1793580340809791109",
+        "ctimeNs": "1793580340809791109"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-accepted-test-02.ts",
+        "bytes": 8599,
+        "sha256": "1b1b7274f5c3b06d2dc8b3a87e4a22399a27b302634c0496049b1d04b39baf23",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762105",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8599",
+          "mtimeNs": "1793579314104413120",
+          "ctimeNs": "1793579314104413120"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-accepted-test-04.ts",
+      "bytes": 9002,
+      "sha256": "be734c44054b3172c8f5703172afdb09c42c6c7d9467b58b6ff09aaec8e84e24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763097",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9002",
+        "mtimeNs": "1793580340812758299",
+        "ctimeNs": "1793580340812758299"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-accepted-test-04.ts",
+        "bytes": 9002,
+        "sha256": "be734c44054b3172c8f5703172afdb09c42c6c7d9467b58b6ff09aaec8e84e24",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762443",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9002",
+          "mtimeNs": "1793579538062711604",
+          "ctimeNs": "1793579538062711604"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-accepted-test-06.ts",
+      "bytes": 9168,
+      "sha256": "780dab9e6ebf1c2152d0246cb4f8be12399633dc2faf894ae7d75038fe3779c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763098",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9168",
+        "mtimeNs": "1793580340815935243",
+        "ctimeNs": "1793580340815935243"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-accepted-test-06.ts",
+        "bytes": 9168,
+        "sha256": "780dab9e6ebf1c2152d0246cb4f8be12399633dc2faf894ae7d75038fe3779c4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762541",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9168",
+          "mtimeNs": "1793579667981879591",
+          "ctimeNs": "1793579667981879591"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-after-checkpoint-03.ts",
+      "bytes": 13657,
+      "sha256": "d57ef81a7c9c4e7b57b86017e5364489b13bff03a68da6e60453070a76381bc8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763099",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13657",
+        "mtimeNs": "1793580340818841389",
+        "ctimeNs": "1793580340818841389"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-after-checkpoint-03.ts",
+        "bytes": 13657,
+        "sha256": "d57ef81a7c9c4e7b57b86017e5364489b13bff03a68da6e60453070a76381bc8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762394",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13657",
+          "mtimeNs": "1793579482844007434",
+          "ctimeNs": "1793579482844007434"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-after-handshake-03.ts",
+      "bytes": 12271,
+      "sha256": "b148f836cf2eeccae3a29428b25d840061f714e1014c30d05d322aa3529b0b29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763100",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12271",
+        "mtimeNs": "1793580340821773411",
+        "ctimeNs": "1793580340821773411"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-after-handshake-03.ts",
+        "bytes": 12271,
+        "sha256": "b148f836cf2eeccae3a29428b25d840061f714e1014c30d05d322aa3529b0b29",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762170",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12271",
+          "mtimeNs": "1793579364083125732",
+          "ctimeNs": "1793579364083125732"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-before-boundary-04.ts",
+      "bytes": 13660,
+      "sha256": "a1dc9d012134592abccf9a5a90e599e1e19f2fc4c5ff9724a7499e35ff68b274",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763101",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13660",
+        "mtimeNs": "1793580340824791436",
+        "ctimeNs": "1793580340824791436"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-before-boundary-04.ts",
+        "bytes": 13660,
+        "sha256": "a1dc9d012134592abccf9a5a90e599e1e19f2fc4c5ff9724a7499e35ff68b274",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762441",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13660",
+          "mtimeNs": "1793579538054908684",
+          "ctimeNs": "1793579538054908684"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-before-sparse-fix-06.ts",
+      "bytes": 13800,
+      "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763102",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13800",
+        "mtimeNs": "1793580340827856211",
+        "ctimeNs": "1793580340827856211"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-before-sparse-fix-06.ts",
+        "bytes": 13800,
+        "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762540",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13800",
+          "mtimeNs": "1793579667978440099",
+          "ctimeNs": "1793579667978440099"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-checkpoint-red-03.json",
+      "bytes": 5647,
+      "sha256": "31f284fe0da9f311e80ea8185347fc6dbecea14802313091f30b44b2cf13194b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763103",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5647",
+        "mtimeNs": "1793580340830736023",
+        "ctimeNs": "1793580340830736023"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-checkpoint-red-03.json",
+        "bytes": 5647,
+        "sha256": "31f284fe0da9f311e80ea8185347fc6dbecea14802313091f30b44b2cf13194b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762171",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5647",
+          "mtimeNs": "1793579364087921793",
+          "ctimeNs": "1793579364087921793"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-final-06.ts",
+      "bytes": 13800,
+      "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763104",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13800",
+        "mtimeNs": "1793580340833779381",
+        "ctimeNs": "1793580340833779381"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-final-06.ts",
+        "bytes": 13800,
+        "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762583",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13800",
+          "mtimeNs": "1793579742843232389",
+          "ctimeNs": "1793579742843232389"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-initial-red-02.json",
+      "bytes": 22363,
+      "sha256": "9ea79fc473c9d8374910ce3ece3ff837a7428283ab961ab4fda076efcc3a76a1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763105",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22363",
+        "mtimeNs": "1793580340836906616",
+        "ctimeNs": "1793580340836906616"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-initial-red-02.json",
+        "bytes": 22363,
+        "sha256": "9ea79fc473c9d8374910ce3ece3ff837a7428283ab961ab4fda076efcc3a76a1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762154",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22363",
+          "mtimeNs": "1793579336737950104",
+          "ctimeNs": "1793579336737950104"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-pre-red-02.json",
+      "bytes": 1980,
+      "sha256": "8f9b8b31b692892fd86254738ea47b24093ea138860ca4a1f70d1d91ce8ec5e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763106",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1980",
+        "mtimeNs": "1793580340839781887",
+        "ctimeNs": "1793580340839781887"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-pre-red-02.json",
+        "bytes": 1980,
+        "sha256": "8f9b8b31b692892fd86254738ea47b24093ea138860ca4a1f70d1d91ce8ec5e3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762106",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1980",
+          "mtimeNs": "1793579314108534372",
+          "ctimeNs": "1793579314108534372"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-client-tests-draft-01.ts",
+      "bytes": 8472,
+      "sha256": "fdada57ce15ea10f7c46349b24cf7bd30dbed3dd2f1249b70c7b68297ccb00ff",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763107",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8472",
+        "mtimeNs": "1793580340842760619",
+        "ctimeNs": "1793580340842760619"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-tests-draft-01.ts",
+        "bytes": 8472,
+        "sha256": "fdada57ce15ea10f7c46349b24cf7bd30dbed3dd2f1249b70c7b68297ccb00ff",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761945",
+          "uid": "501",
+          "mode": "33188",
+          "size": "8472",
+          "mtimeNs": "1793579167942733292",
+          "ctimeNs": "1793579167942733292"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-protocol-boundary-red-04.json",
+      "bytes": 9676,
+      "sha256": "46254bcc019393fdca9786158842c2c1e55507a4b3edb13e1e5f777a464e24c1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763108",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9676",
+        "mtimeNs": "1793580340845768267",
+        "ctimeNs": "1793580340845768267"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-protocol-boundary-red-04.json",
+        "bytes": 9676,
+        "sha256": "46254bcc019393fdca9786158842c2c1e55507a4b3edb13e1e5f777a464e24c1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762444",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9676",
+          "mtimeNs": "1793579538067023823",
+          "ctimeNs": "1793579538067023823"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-protocol-initial-quality-03.json",
+      "bytes": 9733,
+      "sha256": "fa47ea33594a957da9124555cb30ea6fe52cb851510419f00db8d2281fbb9ef4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763109",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9733",
+        "mtimeNs": "1793580340848884335",
+        "ctimeNs": "1793580340848884335"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-protocol-initial-quality-03.json",
+        "bytes": 9733,
+        "sha256": "fa47ea33594a957da9124555cb30ea6fe52cb851510419f00db8d2281fbb9ef4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762395",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9733",
+          "mtimeNs": "1793579482848476615",
+          "ctimeNs": "1793579482848476615"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-protocol-quality-review-06.json",
+      "bytes": 12364,
+      "sha256": "ff9fc0bec926c1d0f562ec3657e8a898e8258f7e890497e0cc19e72f0e006cc7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763110",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12364",
+        "mtimeNs": "1793580340851896318",
+        "ctimeNs": "1793580340851896318"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-protocol-quality-review-06.json",
+        "bytes": 12364,
+        "sha256": "ff9fc0bec926c1d0f562ec3657e8a898e8258f7e890497e0cc19e72f0e006cc7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762584",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12364",
+          "mtimeNs": "1793579742847134182",
+          "ctimeNs": "1793579742847134182"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-accepted-test-02.ts",
+      "bytes": 9530,
+      "sha256": "0552b903c6ef9d4e27d0c467751ae96fba94b76326b1b5a4d1c430b5cc93168e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763111",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9530",
+        "mtimeNs": "1793580340854692087",
+        "ctimeNs": "1793580340854692087"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-accepted-test-02.ts",
+        "bytes": 9530,
+        "sha256": "0552b903c6ef9d4e27d0c467751ae96fba94b76326b1b5a4d1c430b5cc93168e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762036",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9530",
+          "mtimeNs": "1793579221268229958",
+          "ctimeNs": "1793579221268229958"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-accepted-test-04.ts",
+      "bytes": 9942,
+      "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763112",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9942",
+        "mtimeNs": "1793580340857753612",
+        "ctimeNs": "1793580340857753612"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-accepted-test-04.ts",
+        "bytes": 9942,
+        "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762442",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9942",
+          "mtimeNs": "1793579538058903438",
+          "ctimeNs": "1793579538058903438"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-after-green-02.ts",
+      "bytes": 11921,
+      "sha256": "7186d33ab2f8634ca3fd34914d836d7009515b8f99b1362a9011eb5aafe77ee1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763113",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11921",
+        "mtimeNs": "1793580340860725093",
+        "ctimeNs": "1793580340860725093"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-after-green-02.ts",
+        "bytes": 11921,
+        "sha256": "7186d33ab2f8634ca3fd34914d836d7009515b8f99b1362a9011eb5aafe77ee1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762102",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11921",
+          "mtimeNs": "1793579314092466001",
+          "ctimeNs": "1793579314092466001"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-before-sparse-fix-06.ts",
+      "bytes": 11931,
+      "sha256": "84de8b0d08cceea295b52a1881b6fcdae4eac23db6ac113fc93ae3e94e5139d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763114",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11931",
+        "mtimeNs": "1793580340863830911",
+        "ctimeNs": "1793580340863830911"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-before-sparse-fix-06.ts",
+        "bytes": 11931,
+        "sha256": "84de8b0d08cceea295b52a1881b6fcdae4eac23db6ac113fc93ae3e94e5139d1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762539",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11931",
+          "mtimeNs": "1793579667973321529",
+          "ctimeNs": "1793579667973321529"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-final-06.ts",
+      "bytes": 11985,
+      "sha256": "7eafd80ee3143d9534d538d23c2db97f60f8ec6b5aab029fad36bc40a334bafb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763115",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11985",
+        "mtimeNs": "1793580340866757558",
+        "ctimeNs": "1793580340866757558"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-final-06.ts",
+        "bytes": 11985,
+        "sha256": "7eafd80ee3143d9534d538d23c2db97f60f8ec6b5aab029fad36bc40a334bafb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762582",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11985",
+          "mtimeNs": "1793579742838727124",
+          "ctimeNs": "1793579742838727124"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-green-02.json",
+      "bytes": 4656,
+      "sha256": "36f9d4f52a4f58cbc0010e52e7ec1e73992406838f62cadf3fac7801e1e886d0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763116",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4656",
+        "mtimeNs": "1793580340869742748",
+        "ctimeNs": "1793580340869742748"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-green-02.json",
+        "bytes": 4656,
+        "sha256": "36f9d4f52a4f58cbc0010e52e7ec1e73992406838f62cadf3fac7801e1e886d0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762103",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4656",
+          "mtimeNs": "1793579314096587128",
+          "ctimeNs": "1793579314096587128"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-pre-red-02.json",
+      "bytes": 1819,
+      "sha256": "3d9ad8711ca619eb95acbb9ea2f122f143143990b50e7c86caf62de356f2f2d9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763117",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1819",
+        "mtimeNs": "1793580340872821857",
+        "ctimeNs": "1793580340872821857"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-pre-red-02.json",
+        "bytes": 1819,
+        "sha256": "3d9ad8711ca619eb95acbb9ea2f122f143143990b50e7c86caf62de356f2f2d9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762037",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1819",
+          "mtimeNs": "1793579221271911402",
+          "ctimeNs": "1793579221271911402"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-red-02.json",
+      "bytes": 25500,
+      "sha256": "dbb84a94d97beb5423c0724d7ed9589fb74d17eee681e837f62f46950504ba96",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763118",
+        "uid": "501",
+        "mode": "33152",
+        "size": "25500",
+        "mtimeNs": "1793580340875749879",
+        "ctimeNs": "1793580340875749879"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-red-02.json",
+        "bytes": 25500,
+        "sha256": "dbb84a94d97beb5423c0724d7ed9589fb74d17eee681e837f62f46950504ba96",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762045",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25500",
+          "mtimeNs": "1793579228837454895",
+          "ctimeNs": "1793579228837454895"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-provider-tests-draft-01.ts",
+      "bytes": 7072,
+      "sha256": "89dbfac0febd80f5c875e3e1fb942a51de1d328df2f68f33eb7cac071d6b0570",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763119",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7072",
+        "mtimeNs": "1793580340878742360",
+        "ctimeNs": "1793580340878742360"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-tests-draft-01.ts",
+        "bytes": 7072,
+        "sha256": "89dbfac0febd80f5c875e3e1fb942a51de1d328df2f68f33eb7cac071d6b0570",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761891",
+          "uid": "501",
+          "mode": "33188",
+          "size": "7072",
+          "mtimeNs": "1793579069893179209",
+          "ctimeNs": "1793579069893179209"
+        }
+      }
+    },
+    {
+      "name": "hidden-native-sparse-red-06.json",
+      "bytes": 21158,
+      "sha256": "c8cedf9b3eed2fd991bf9da99db96dafb68ef0dd8abe1e136a0d8534108e9ca1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763120",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21158",
+        "mtimeNs": "1793580340881721675",
+        "ctimeNs": "1793580340881721675"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-sparse-red-06.json",
+        "bytes": 21158,
+        "sha256": "c8cedf9b3eed2fd991bf9da99db96dafb68ef0dd8abe1e136a0d8534108e9ca1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521762542",
+          "uid": "501",
+          "mode": "33152",
+          "size": "21158",
+          "mtimeNs": "1793579667986111558",
+          "ctimeNs": "1793579667986111558"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-accepted-test-02.ts",
+      "bytes": 2013,
+      "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763121",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2013",
+        "mtimeNs": "1793580340884786451",
+        "ctimeNs": "1793580340884786451"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-accepted-test-02.ts",
+        "bytes": 2013,
+        "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760928",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2013",
+          "mtimeNs": "1793577683466985706",
+          "ctimeNs": "1793577683466985706"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-corrected-pre-red-02.json",
+      "bytes": 3501,
+      "sha256": "e36354135b896024bcfd9208bf0dea4aa6fe620cf0a55ac27e529baa0bc21e5e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763122",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3501",
+        "mtimeNs": "1793580340887806141",
+        "ctimeNs": "1793580340887806141"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-corrected-pre-red-02.json",
+        "bytes": 3501,
+        "sha256": "e36354135b896024bcfd9208bf0dea4aa6fe620cf0a55ac27e529baa0bc21e5e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760912",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3501",
+          "mtimeNs": "1793577647850814797",
+          "ctimeNs": "1793577647850814797"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-green-01.json",
+      "bytes": 3263,
+      "sha256": "e21c2d5bd89cbaf04116a7e9935bd6e2ffeac3292a2785bf966dbe567bf10630",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763123",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3263",
+        "mtimeNs": "1793580340890725580",
+        "ctimeNs": "1793580340890725580"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-green-01.json",
+        "bytes": 3263,
+        "sha256": "e21c2d5bd89cbaf04116a7e9935bd6e2ffeac3292a2785bf966dbe567bf10630",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760969",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3263",
+          "mtimeNs": "1793577741377782094",
+          "ctimeNs": "1793577741377782094"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-initial-red-01.json",
+      "bytes": 11433,
+      "sha256": "7bd1a2883a9ab49b0671a51263088879df2100a1a499473c37939a64950b4df0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763124",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11433",
+        "mtimeNs": "1793580340893729354",
+        "ctimeNs": "1793580340893729354"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-initial-red-01.json",
+        "bytes": 11433,
+        "sha256": "7bd1a2883a9ab49b0671a51263088879df2100a1a499473c37939a64950b4df0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760886",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11433",
+          "mtimeNs": "1793577620469669336",
+          "ctimeNs": "1793577620469669336"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-initial-test-01.ts",
+      "bytes": 1899,
+      "sha256": "407fb37e69abc67064bfd225edd38a2d3af57dd880ef9aef5fa8fbe8d1faf1ff",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763125",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1899",
+        "mtimeNs": "1793580340896696502",
+        "ctimeNs": "1793580340896696502"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-initial-test-01.ts",
+        "bytes": 1899,
+        "sha256": "407fb37e69abc67064bfd225edd38a2d3af57dd880ef9aef5fa8fbe8d1faf1ff",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760885",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1899",
+          "mtimeNs": "1793577620465190557",
+          "ctimeNs": "1793577620465190557"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-input-red-01.json",
+      "bytes": 5329,
+      "sha256": "454473be7e82da3f7859a9e7cd0ea6e81553fe1730399be904b08e607fa281a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763126",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5329",
+        "mtimeNs": "1793580340899939197",
+        "ctimeNs": "1793580340899939197"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-input-red-01.json",
+        "bytes": 5329,
+        "sha256": "454473be7e82da3f7859a9e7cd0ea6e81553fe1730399be904b08e607fa281a8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761539",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5329",
+          "mtimeNs": "1793578625507244409",
+          "ctimeNs": "1793578625507244409"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-pre-red-01.json",
+      "bytes": 7233,
+      "sha256": "c24368f2c11dc14c9ccd40abc5efbedab8a24977ef1ec8ef230ff4d9a9761a72",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763127",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7233",
+        "mtimeNs": "1793580340902674632",
+        "ctimeNs": "1793580340902674632"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-pre-red-01.json",
+        "bytes": 7233,
+        "sha256": "c24368f2c11dc14c9ccd40abc5efbedab8a24977ef1ec8ef230ff4d9a9761a72",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760819",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7233",
+          "mtimeNs": "1793577548463360356",
+          "ctimeNs": "1793577548463360356"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-quality-review-01.json",
+      "bytes": 10408,
+      "sha256": "eb239ee36473824fb0359cf93b0ac0be1672ca9d16fc590f9858c83cb3e238ef",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10408",
+        "mtimeNs": "1793580340905776241",
+        "ctimeNs": "1793580340905776241"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-quality-review-01.json",
+        "bytes": 10408,
+        "sha256": "eb239ee36473824fb0359cf93b0ac0be1672ca9d16fc590f9858c83cb3e238ef",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761736",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10408",
+          "mtimeNs": "1793578951427212666",
+          "ctimeNs": "1793578951427212666"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-red-02.json",
+      "bytes": 9502,
+      "sha256": "ea4687f51017fba755ec387f421be33c23d267a70b9cb46e40b08679e14752a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763129",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9502",
+        "mtimeNs": "1793580340908686679",
+        "ctimeNs": "1793580340908686679"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-red-02.json",
+        "bytes": 9502,
+        "sha256": "ea4687f51017fba755ec387f421be33c23d267a70b9cb46e40b08679e14752a0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760929",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9502",
+          "mtimeNs": "1793577683471018305",
+          "ctimeNs": "1793577683471018305"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-admission-strict-green-02.json",
+      "bytes": 2306,
+      "sha256": "84f9ccd41b26f23959fd7fe27ba58240fc40bbfdc57c5af504a5af31a7687975",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763130",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2306",
+        "mtimeNs": "1793580340911821123",
+        "ctimeNs": "1793580340911821123"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-strict-green-02.json",
+        "bytes": 2306,
+        "sha256": "84f9ccd41b26f23959fd7fe27ba58240fc40bbfdc57c5af504a5af31a7687975",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761697",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2306",
+          "mtimeNs": "1793578909631299396",
+          "ctimeNs": "1793578909631299396"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-controller-after-boundary-03.ts",
+      "bytes": 19962,
+      "sha256": "9c9175509772ca2379c81d670e4854446bf6aac26581e25cc2e38d5227218724",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763131",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19962",
+        "mtimeNs": "1793580340914718311",
+        "ctimeNs": "1793580340914718311"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-controller-after-boundary-03.ts",
+        "bytes": 19962,
+        "sha256": "9c9175509772ca2379c81d670e4854446bf6aac26581e25cc2e38d5227218724",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761987",
+          "uid": "501",
+          "mode": "33152",
+          "size": "19962",
+          "mtimeNs": "1793579198755530953",
+          "ctimeNs": "1793579198755530953"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-controller-after-presentation-02.ts",
+      "bytes": 19912,
+      "sha256": "beab934383d359a80764b339cc0f6613c8815a2774946c91bad169c4dc0b2928",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763132",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19912",
+        "mtimeNs": "1793580340917680750",
+        "ctimeNs": "1793580340917680750"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-controller-after-presentation-02.ts",
+        "bytes": 19912,
+        "sha256": "beab934383d359a80764b339cc0f6613c8815a2774946c91bad169c4dc0b2928",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761914",
+          "uid": "501",
+          "mode": "33152",
+          "size": "19912",
+          "mtimeNs": "1793579104668178030",
+          "ctimeNs": "1793579104668178030"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-mode-after-admission-01.ts",
+      "bytes": 1995,
+      "sha256": "11496fa5155f1c70fb2d3001618cf5a86991461fbac0a24b112a07af86d71f4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763133",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1995",
+        "mtimeNs": "1793580340920707441",
+        "ctimeNs": "1793580340920707441"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-mode-after-admission-01.ts",
+        "bytes": 1995,
+        "sha256": "11496fa5155f1c70fb2d3001618cf5a86991461fbac0a24b112a07af86d71f4f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760961",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1995",
+          "mtimeNs": "1793577741290553482",
+          "ctimeNs": "1793577741290553482"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-mode-after-strict-admission-02.ts",
+      "bytes": 2055,
+      "sha256": "2f556f48ff8763003343be59b0567dcef596e20495975f1943e0e9b7b05c7f29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763134",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2055",
+        "mtimeNs": "1793580340924654027",
+        "ctimeNs": "1793580340924654027"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-mode-after-strict-admission-02.ts",
+        "bytes": 2055,
+        "sha256": "2f556f48ff8763003343be59b0567dcef596e20495975f1943e0e9b7b05c7f29",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761696",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2055",
+          "mtimeNs": "1793578909626935807",
+          "ctimeNs": "1793578909626935807"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-mode-before-01.ts",
+      "bytes": 1272,
+      "sha256": "65b4f88eef2bccff81c8401ca8d6d097e01e57764d7e1ee9a82ed349decf084d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763135",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1272",
+        "mtimeNs": "1793580340927729802",
+        "ctimeNs": "1793580340927729802"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-mode-before-01.ts",
+        "bytes": 1272,
+        "sha256": "65b4f88eef2bccff81c8401ca8d6d097e01e57764d7e1ee9a82ed349decf084d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760817",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1272",
+          "mtimeNs": "1793577548453414253",
+          "ctimeNs": "1793577548453414253"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-mode-source-inventory-01.json",
+      "bytes": 5537,
+      "sha256": "9b8d29235d6014a81a8cc40623801cedff3dfdef038d049b31a4fb81980746dd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763136",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5537",
+        "mtimeNs": "1793580340930678492",
+        "ctimeNs": "1793580340930678492"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-mode-source-inventory-01.json",
+        "bytes": 5537,
+        "sha256": "9b8d29235d6014a81a8cc40623801cedff3dfdef038d049b31a4fb81980746dd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521760317",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5537",
+          "mtimeNs": "1793576786421982397",
+          "ctimeNs": "1793576786421982397"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-accepted-test-02.ts",
+      "bytes": 3662,
+      "sha256": "8ef2b72a724a37dd242dc5886f4db2065131919de3e3d667375390018fe33d8b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763137",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3662",
+        "mtimeNs": "1793580340933686182",
+        "ctimeNs": "1793580340933686182"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-accepted-test-02.ts",
+        "bytes": 3662,
+        "sha256": "8ef2b72a724a37dd242dc5886f4db2065131919de3e3d667375390018fe33d8b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761806",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3662",
+          "mtimeNs": "1793578970501335735",
+          "ctimeNs": "1793578970501335735"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-accepted-test-03.ts",
+      "bytes": 4117,
+      "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763138",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4117",
+        "mtimeNs": "1793580340936757791",
+        "ctimeNs": "1793580340936757791"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-accepted-test-03.ts",
+        "bytes": 4117,
+        "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761960",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4117",
+          "mtimeNs": "1793579174245495865",
+          "ctimeNs": "1793579174245495865"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-boundary-red-03.json",
+      "bytes": 3098,
+      "sha256": "347b571755b86851a32ad5737f03926ad5a58d2bafeeeb6f2a077713162ea874",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763139",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3098",
+        "mtimeNs": "1793580340939803149",
+        "ctimeNs": "1793580340939803149"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-boundary-red-03.json",
+        "bytes": 3098,
+        "sha256": "347b571755b86851a32ad5737f03926ad5a58d2bafeeeb6f2a077713162ea874",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761961",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3098",
+          "mtimeNs": "1793579174250190464",
+          "ctimeNs": "1793579174250190464"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-green-02.json",
+      "bytes": 6258,
+      "sha256": "ae59ed94040065c93274c503aeedb11c0ffed29aae85feb221931b62b50220c0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763140",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6258",
+        "mtimeNs": "1793580340942668586",
+        "ctimeNs": "1793580340942668586"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-green-02.json",
+        "bytes": 6258,
+        "sha256": "ae59ed94040065c93274c503aeedb11c0ffed29aae85feb221931b62b50220c0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761915",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6258",
+          "mtimeNs": "1793579104672386864",
+          "ctimeNs": "1793579104672386864"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-pre-red-02.json",
+      "bytes": 1912,
+      "sha256": "66d87058e04b9f91a3deab7a14c3d444ea87bdda63813c042dcc12077477444e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763141",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1912",
+        "mtimeNs": "1793580340945594108",
+        "ctimeNs": "1793580340945594108"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-pre-red-02.json",
+        "bytes": 1912,
+        "sha256": "66d87058e04b9f91a3deab7a14c3d444ea87bdda63813c042dcc12077477444e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761807",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1912",
+          "mtimeNs": "1793578970504900009",
+          "ctimeNs": "1793578970504900009"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-quality-review-03.json",
+      "bytes": 10831,
+      "sha256": "b436055f79d3066cdc4f0acaa8f1c741140b5d657613d44285abcc63ccacce97",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763142",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10831",
+        "mtimeNs": "1793580340948759427",
+        "ctimeNs": "1793580340948759427"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-quality-review-03.json",
+        "bytes": 10831,
+        "sha256": "b436055f79d3066cdc4f0acaa8f1c741140b5d657613d44285abcc63ccacce97",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761988",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10831",
+          "mtimeNs": "1793579198759510030",
+          "ctimeNs": "1793579198759510030"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-red-02.json",
+      "bytes": 8795,
+      "sha256": "6d6231df624f11b58c6955454f1012f6fc6ccdf32f997e4f7c61304f918ae728",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763143",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8795",
+        "mtimeNs": "1793580340951756743",
+        "ctimeNs": "1793580340951756743"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-red-02.json",
+        "bytes": 8795,
+        "sha256": "6d6231df624f11b58c6955454f1012f6fc6ccdf32f997e4f7c61304f918ae728",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761827",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8795",
+          "mtimeNs": "1793578993553748938",
+          "ctimeNs": "1793578993553748938"
+        }
+      }
+    },
+    {
+      "name": "hidden-proof-presentation-test-draft-01.ts",
+      "bytes": 3158,
+      "sha256": "561f8df73503c22750dd10f6cd658175d5708e432e53205049690d880d3badc3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763144",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3158",
+        "mtimeNs": "1793580340954668723",
+        "ctimeNs": "1793580340954668723"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-test-draft-01.ts",
+        "bytes": 3158,
+        "sha256": "561f8df73503c22750dd10f6cd658175d5708e432e53205049690d880d3badc3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521761407",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3158",
+          "mtimeNs": "1793578445740787403",
+          "ctimeNs": "1793578448461422265"
+        }
+      }
+    },
+    {
+      "name": "publish-program.mjs",
+      "bytes": 41689,
+      "sha256": "89d796f16f2eae8d1ab62da76ad7e552c4b694b75abbbf4c5f07c60d6f99ec07",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "41689",
+        "mtimeNs": "1793580340957631162",
+        "ctimeNs": "1793580340957631162"
+      },
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-publish-02.mjs",
+        "bytes": 41689,
+        "sha256": "89d796f16f2eae8d1ab62da76ad7e552c4b694b75abbbf4c5f07c60d6f99ec07",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521763074",
+          "uid": "501",
+          "mode": "33152",
+          "size": "41689",
+          "mtimeNs": "1793580324533276542",
+          "ctimeNs": "1793580324533276542"
+        }
+      }
+    },
+    {
+      "name": "verification.json",
+      "bytes": 9723,
+      "sha256": "59ca23b56ef5c553ece8fb7b2f73ce0d7ed66ae4f7e6b39e788fe27ccc5662d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763146",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9723",
+        "mtimeNs": "1793580340971432671",
+        "ctimeNs": "1793580340971432671"
+      }
+    },
+    {
+      "name": "report.md",
+      "bytes": 6354,
+      "sha256": "1e2b1cc75895ae4b2e97dffa4ced1f97eabe240a8acbc9c714329f9db3f13c6f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763147",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6354",
+        "mtimeNs": "1793580340974741660",
+        "ctimeNs": "1793580340974741660"
+      }
+    }
+  ]
+}

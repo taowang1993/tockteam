@@ -1,0 +1,60 @@
+{
+  "head": "5a35b0db8d209fb82cb3ca179ea704841246c220",
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-native-proof.test.ts",
+    "bytes": 9530,
+    "sha256": "0552b903c6ef9d4e27d0c467751ae96fba94b76326b1b5a4d1c430b5cc93168e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762035",
+      "uid": "501",
+      "mode": "33188",
+      "size": "9530",
+      "mtimeNs": "1793579221263500232",
+      "ctimeNs": "1793579221263500232"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-native-provider-accepted-test-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-accepted-test-02.ts",
+    "bytes": 9530,
+    "sha256": "0552b903c6ef9d4e27d0c467751ae96fba94b76326b1b5a4d1c430b5cc93168e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762036",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9530",
+      "mtimeNs": "1793579221268229958",
+      "ctimeNs": "1793579221268229958"
+    }
+  },
+  "source": {
+    "bytes": 7468,
+    "sha256": "0632c9ae4cf4509905fffb5c3458b9e9e5bb5bc418c9c2ec9ca4afa60fc8188b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496094",
+      "uid": "501",
+      "mode": "33188",
+      "size": "7468",
+      "mtimeNs": "1789243414210254114",
+      "ctimeNs": "1789243414210254114"
+    }
+  },
+  "draft": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-tests-draft-01.ts",
+    "sha256": "89dbfac0febd80f5c875e3e1fb942a51de1d328df2f68f33eb7cac071d6b0570",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761891",
+      "uid": "501",
+      "mode": "33188",
+      "size": "7072",
+      "mtimeNs": "1793579069893179209",
+      "ctimeNs": "1793579069893179209"
+    }
+  },
+  "testExecuted": false,
+  "productSourceUnchanged": true
+}

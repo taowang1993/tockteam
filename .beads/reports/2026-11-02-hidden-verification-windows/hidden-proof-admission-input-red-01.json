@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "/Users/taowang/projects/tockteam/src/launcher-proof-mode.ts",
+    "bytes": 1995,
+    "sha256": "11496fa5155f1c70fb2d3001618cf5a86991461fbac0a24b112a07af86d71f4f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496105",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1995",
+      "mtimeNs": "1793577686993051293",
+      "ctimeNs": "1793577686993051293"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission-input.test.ts",
+    "bytes": 1085,
+    "sha256": "41c706400d13524eb50d7b61f82068a3fe2eacd0edf9528da35dd07f8023ff6a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761527",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1085",
+      "mtimeNs": "1793578600573232342",
+      "ctimeNs": "1793578600573232342"
+    }
+  },
+  "originalToolReturn": {
+    "chunk_id": "d67205",
+    "wall_time_seconds": 0.000006292,
+    "exit_code": 1,
+    "original_token_count": 966,
+    "output": "✖ hidden admission requires a literal true inactiveRequested (0.62475ms)\n✖ hidden admission requires a literal true denyEffectsRequested (0.091667ms)\n✖ hidden admission requires a literal true ipcConnected (0.052333ms)\n✖ hidden admission requires an explicitly identified development build (0.075334ms)\nℹ tests 4\nℹ suites 0\nℹ pass 0\nℹ fail 4\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 56.045875\n\n✖ failing tests:\n\ntest at tests/launcher-hidden-proof-admission-input.test.ts:17:3\n✖ hidden admission requires a literal true inactiveRequested (0.62475ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission-input.test.ts:19:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission-input.test.ts:17:3\n✖ hidden admission requires a literal true denyEffectsRequested (0.091667ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission-input.test.ts:19:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission-input.test.ts:17:3\n✖ hidden admission requires a literal true ipcConnected (0.052333ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission-input.test.ts:19:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission-input.test.ts:23:1\n✖ hidden admission requires an explicitly identified development build (0.075334ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission-input.test.ts:26:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+  },
+  "tests": 4,
+  "pass": 0,
+  "fail": 4,
+  "noSetupFailure": true,
+  "explicitDevelopmentLoopSecondNullCaseUnreachedInRed": true,
+  "scope": "Malformed values in the new hidden-mode resolver contract; not an existing Main IPC-authentication finding.",
+  "productSourceStillFirst1995ByteImplementation": true,
+  "actualAppOrGuiLaunched": false
+}

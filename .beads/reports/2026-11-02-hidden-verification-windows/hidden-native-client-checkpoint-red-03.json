@@ -1,0 +1,52 @@
+{
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts",
+    "bytes": 8599,
+    "sha256": "1b1b7274f5c3b06d2dc8b3a87e4a22399a27b302634c0496049b1d04b39baf23",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762104",
+      "uid": "501",
+      "mode": "33188",
+      "size": "8599",
+      "mtimeNs": "1793579314100613753",
+      "ctimeNs": "1793579314100613753"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-native-client-after-handshake-03.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-after-handshake-03.ts",
+    "bytes": 12271,
+    "sha256": "b148f836cf2eeccae3a29428b25d840061f714e1014c30d05d322aa3529b0b29",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762170",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12271",
+      "mtimeNs": "1793579364083125732",
+      "ctimeNs": "1793579364083125732"
+    }
+  },
+  "source": {
+    "bytes": 12271,
+    "sha256": "b148f836cf2eeccae3a29428b25d840061f714e1014c30d05d322aa3529b0b29",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496060",
+      "uid": "501",
+      "mode": "33188",
+      "size": "12271",
+      "mtimeNs": "1793579336771343112",
+      "ctimeNs": "1793579336771343112"
+    }
+  },
+  "actual": {
+    "chunk_id": "dcf5a3",
+    "wall_time_seconds": 0.000005833,
+    "exit_code": 1,
+    "original_token_count": 951,
+    "output": "✔ legacy client accepts the original READY and checkpoint protocol (1.314334ms)\n✖ hidden client accepts a valid hidden READY and deeply freezes copied checkpoint data (0.252292ms)\n✔ hidden client rejects a legacy READY without hidden advertisement (0.1515ms)\n✔ legacy client rejects hidden READY advertisement (0.085875ms)\n✖ hidden client rejects checkpoint without native state (0.262875ms)\n✔ legacy client rejects a hidden checkpoint (0.125875ms)\n✔ hidden client rejects native state with unknown keys (0.112791ms)\n✔ hidden client rejects native count outside the bounded integer range (0.09675ms)\n✔ hidden client rejects malformed native booleans (0.084375ms)\n✔ hidden client rejects nonpositive or unsafe native window ids (0.113458ms)\n✔ hidden client rejects duplicate native window ids (0.079583ms)\n✔ hidden client rejects native row ids that do not match base windows in order (0.068292ms)\n✔ hidden client rejects native and base window count mismatch (0.086167ms)\n✔ hidden client rejects more than 32 native windows (0.08375ms)\n✔ hidden client rejects malformed signed 32-bit native bounds (0.064041ms)\n✔ hidden client rejects zero native width (0.058916ms)\n✔ hidden client rejects visible native window even when peer reports no fault (0.104583ms)\n✔ hidden client rejects fullscreen native window even when peer reports no fault (0.084709ms)\n✔ hidden client rejects maximized native window even when peer reports no fault (0.060583ms)\n✔ hidden client rejects positive native violation count even when current windows are hidden (0.067417ms)\n✖ hidden client accepts empty native snapshot only when base window list is empty (0.079542ms)\n✔ client refuses a malformed hidden mode expectation (0.144917ms)\nℹ tests 22\nℹ suites 0\nℹ pass 19\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 71.541709\n\n✖ failing tests:\n\ntest at tests/launcher-hidden-native-client.test.ts:51:1\n✖ hidden client accepts a valid hidden READY and deeply freezes copied checkpoint data (0.252292ms)\n  Error: Invalid focus proof protocol response\n      at FakeChild.<anonymous> (file:///Users/taowang/projects/tockteam/scripts/trusted-raycast-focus-proof-client.ts:90:54)\n      at FakeChild.emit (node:events:514:28)\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts:56:9)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n\ntest at tests/launcher-hidden-native-client.test.ts:77:1\n✖ hidden client rejects checkpoint without native state (0.262875ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts:83:3)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-native-client.test.ts:153:1\n✖ hidden client accepts empty native snapshot only when base window list is empty (0.079542ms)\n  Error: Invalid focus proof protocol response\n      at FakeChild.<anonymous> (file:///Users/taowang/projects/tockteam/scripts/trusted-raycast-focus-proof-client.ts:90:54)\n      at FakeChild.emit (node:events:514:28)\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts:156:9)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n"
+  },
+  "classification": "Same 8599-byte/1b1b test: 19 pass/3 fail after implementing only hidden READY/expectation. Valid native checkpoints still rejected and missing native state still accepted. Other native-negative cases currently reject the entire unknown hiddenState field, so they do not yet establish individual native-field validation."
+}

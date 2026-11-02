@@ -1,0 +1,122 @@
+{
+  "pins": [
+    {
+      "path": "src/launcher-focus-proof.ts",
+      "bytes": 11921,
+      "sha256": "7186d33ab2f8634ca3fd34914d836d7009515b8f99b1362a9011eb5aafe77ee1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496094",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11921",
+        "mtimeNs": "1793579263803542269",
+        "ctimeNs": "1793579263803542269"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "bytes": 13660,
+      "sha256": "a1dc9d012134592abccf9a5a90e599e1e19f2fc4c5ff9724a7499e35ff68b274",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496060",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13660",
+        "mtimeNs": "1793579482881277037",
+        "ctimeNs": "1793579482881277037"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-proof.test.ts",
+      "bytes": 9942,
+      "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9942",
+        "mtimeNs": "1793579521769114826",
+        "ctimeNs": "1793579521769114826"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-native-client.test.ts",
+      "bytes": 9002,
+      "sha256": "be734c44054b3172c8f5703172afdb09c42c6c7d9467b58b6ff09aaec8e84e24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762104",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9002",
+        "mtimeNs": "1793579521769308830",
+        "ctimeNs": "1793579521769308830"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "hidden-native-client-before-boundary-04.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-before-boundary-04.ts",
+      "bytes": 13660,
+      "sha256": "a1dc9d012134592abccf9a5a90e599e1e19f2fc4c5ff9724a7499e35ff68b274",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762441",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13660",
+        "mtimeNs": "1793579538054908684",
+        "ctimeNs": "1793579538054908684"
+      }
+    },
+    {
+      "name": "hidden-native-provider-accepted-test-04.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-provider-accepted-test-04.ts",
+      "bytes": 9942,
+      "sha256": "428eb3005dcd656a80e9d46370e97dabe7c00544a5f77532aeaa08fbdb957a44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762442",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9942",
+        "mtimeNs": "1793579538058903438",
+        "ctimeNs": "1793579538058903438"
+      }
+    },
+    {
+      "name": "hidden-native-client-accepted-test-04.ts",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-accepted-test-04.ts",
+      "bytes": 9002,
+      "sha256": "be734c44054b3172c8f5703172afdb09c42c6c7d9467b58b6ff09aaec8e84e24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521762443",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9002",
+        "mtimeNs": "1793579538062711604",
+        "ctimeNs": "1793579538062711604"
+      }
+    }
+  ],
+  "actual": {
+    "chunk_id": "c54941",
+    "wall_time_seconds": 0.000005834,
+    "exit_code": 1,
+    "original_token_count": 1427,
+    "output": "✔ legacy client accepts the original READY and checkpoint protocol (1.465042ms)\n✔ hidden client accepts a valid hidden READY and deeply freezes copied checkpoint data (0.502083ms)\n✔ hidden client rejects a legacy READY without hidden advertisement (0.184125ms)\n✔ legacy client rejects hidden READY advertisement (0.082959ms)\n✔ hidden client rejects checkpoint without native state (0.252375ms)\n✔ legacy client rejects a hidden checkpoint (0.166917ms)\n✔ hidden client rejects native state with unknown keys (0.205542ms)\n✔ hidden client rejects native count outside the bounded integer range (0.090583ms)\n✔ hidden client rejects malformed native booleans (0.102375ms)\n✔ hidden client rejects nonpositive or unsafe native window ids (0.202417ms)\n✔ hidden client rejects duplicate native window ids (0.115708ms)\n✔ hidden client rejects native row ids that do not match base windows in order (0.096166ms)\n✔ hidden client rejects native and base window count mismatch (0.086958ms)\n✔ hidden client rejects more than 32 native windows (0.083583ms)\n✔ hidden client rejects malformed signed 32-bit native bounds (0.078833ms)\n✔ hidden client rejects zero native width (0.072333ms)\n✔ hidden client rejects visible native window even when peer reports no fault (0.082041ms)\n✔ hidden client rejects fullscreen native window even when peer reports no fault (0.053542ms)\n✔ hidden client rejects maximized native window even when peer reports no fault (0.048042ms)\n✔ hidden client rejects positive native violation count even when current windows are hidden (0.058625ms)\n✔ hidden client accepts empty native snapshot only when base window list is empty (0.0535ms)\n✔ client refuses a malformed hidden mode expectation (0.168958ms)\n✖ hidden client retains a provider fault after rejecting its checkpoint (0.673625ms)\n✔ ordinary focus proof leaves READY and CHECKPOINT shape compatible without native methods (1.359417ms)\n✔ hidden READY advertises mode and checkpoint returns an immutable native snapshot (1.061875ms)\n✔ hidden sampling rejects non-boolean visibility without fabricating native fields (0.20425ms)\n✔ hidden sampling rejects non-boolean fullscreen without fabricating native fields (0.144583ms)\n✔ hidden sampling rejects non-boolean maximize without fabricating native fields (0.141584ms)\n✔ hidden sampling rejects unsafe id without fabricating native fields (0.099375ms)\n✔ hidden sampling rejects zero id without fabricating native fields (0.108542ms)\n✔ hidden sampling rejects out-of-range x without fabricating native fields (0.114375ms)\n✔ hidden sampling rejects out-of-range width without fabricating native fields (0.127917ms)\n✔ hidden sampling rejects zero height without fabricating native fields (0.158417ms)\n✔ hidden sampling rejects fractional coordinate without fabricating native fields (0.100708ms)\n✔ hidden sampling rejects non-finite coordinate without fabricating native fields (0.141834ms)\n✔ hidden sampling rejects throwing native query without fabricating native fields (0.092958ms)\n✔ hidden sampling rejects missing native query without fabricating native fields (0.072792ms)\n✔ hidden sampling latches a currently true visible (0.102916ms)\n✔ hidden sampling latches a currently true fullScreen (0.045417ms)\n✔ hidden sampling latches a currently true maximized (0.036ms)\n✔ hidden sampling rejects duplicate window ids (0.068292ms)\n✔ hidden mode cannot disable its proof observer (0.212209ms)\n✔ hidden mode refuses malformed mode requests (0.074167ms)\n✔ hidden mode observes a window created after READY (0.072291ms)\n✔ hidden show, maximize, and fullscreen events latch transient violations (0.066375ms)\n✔ hidden mode caps sampled rows and saturates violation count (0.230625ms)\n✔ shutdown resamples native state and rejects visible windows (0.099208ms)\n✔ late hidden visibility event after successful exit upgrades shutdown status (0.052833ms)\n✖ hidden observer bounds per-window listeners across the whole session (0.50575ms)\nℹ tests 49\nℹ suites 0\nℹ pass 47\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 80.371042\n\n✖ failing tests:\n\ntest at tests/launcher-hidden-native-client.test.ts:166:1\n✖ hidden client retains a provider fault after rejecting its checkpoint (0.673625ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts:172:3)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-native-proof.test.ts:186:1\n✖ hidden observer bounds per-window listeners across the whole session (0.50575ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-native-proof.test.ts:191:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+  },
+  "priorTypecheck": {
+    "chunk_id": "84fd6c",
+    "wall_time_seconds": 0.000008166,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "classification": "47/49 pass, two meaningful new failures: 33rd window still has focus listener, and hidden client assertClean forgets a faulted provider checkpoint. Prior TypeScript-only fix had noEmit0; provider test added two non-null type assertions, not a same-final-bytes claim."
+}

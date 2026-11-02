@@ -1,0 +1,62 @@
+{
+  "head": "60a1c985e9590a8c52824af0c0851a6310c731b8",
+  "admissionCommittedBytesVerified": true,
+  "controllerPin": {
+    "bytes": 19288,
+    "sha256": "6fec893b06e799c156b9de8e4ebd2d7f475018e63bfe013c87da3c593ad7a14a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496114",
+      "uid": "501",
+      "mode": "33188",
+      "size": "19288",
+      "mtimeNs": "1793387405873798494",
+      "ctimeNs": "1793387405873798494"
+    }
+  },
+  "draft": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-test-draft-01.ts",
+    "bytes": 3158,
+    "sha256": "561f8df73503c22750dd10f6cd658175d5708e432e53205049690d880d3badc3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761407",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3158",
+      "mtimeNs": "1793578445740787403",
+      "ctimeNs": "1793578448461422265"
+    }
+  },
+  "acceptedTest": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-proof-presentation.test.ts",
+    "bytes": 3662,
+    "sha256": "8ef2b72a724a37dd242dc5886f4db2065131919de3e3d667375390018fe33d8b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761805",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3662",
+      "mtimeNs": "1793578970496488340",
+      "ctimeNs": "1793578970496488340"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-proof-presentation-accepted-test-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-accepted-test-02.ts",
+    "bytes": 3662,
+    "sha256": "8ef2b72a724a37dd242dc5886f4db2065131919de3e3d667375390018fe33d8b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761806",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3662",
+      "mtimeNs": "1793578970501335735",
+      "ctimeNs": "1793578970501335735"
+    }
+  },
+  "productSourceUnchanged": true,
+  "testExecuted": false
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "purpose": "read-only hidden proof mode source inventory",
+  "repository": "/Users/taowang/projects/tockteam",
+  "head": "f31d4b91cce8f5953488a95244025dfc8e13b5f2",
+  "files": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-proof-mode.ts",
+      "bytes": 1272,
+      "sha256": "65b4f88eef2bccff81c8401ca8d6d097e01e57764d7e1ee9a82ed349decf084d",
+      "dev": 16777234,
+      "ino": 176496105,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1789243414212054272,
+      "ctime_ns": 1789243414212054272
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-installed-first-use.test.ts",
+      "bytes": 8149,
+      "sha256": "89ca58a562f1b0f66baa5a3f28b4c525f9d11f5cb6f38cd3b031f3f17853bc51",
+      "dev": 16777234,
+      "ino": 176496190,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1789720793467580175,
+      "ctime_ns": 1789720793467580175
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "bytes": 315352,
+      "sha256": "b28f5d182c38d94964b882a5aa93e4f3783b21e54f0242bd964de7f73258e6ba",
+      "dev": 16777234,
+      "ino": 235488532,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1793444807155137561,
+      "ctime_ns": 1793444807155137561
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/settings-layout-electron-proof.mjs",
+      "bytes": 4359,
+      "sha256": "b699651229ec525b2211f0d913f73e4dd367e0b480f3d8bb9779cfaa4f93dfb6",
+      "dev": 16777234,
+      "ino": 235575534,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1790174487027034324,
+      "ctime_ns": 1790174487027034324
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/settings-layout-electron-checks.js",
+      "bytes": 5313,
+      "sha256": "53c6dc309f8a77e0f6550b9e00d68f9c14094d852e509565ece5bcbbb1de9e37",
+      "dev": 16777234,
+      "ino": 235575533,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1790677498724761617,
+      "ctime_ns": 1790677498724761617
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-window-controller.ts",
+      "bytes": 19288,
+      "sha256": "6fec893b06e799c156b9de8e4ebd2d7f475018e63bfe013c87da3c593ad7a14a",
+      "dev": 16777234,
+      "ino": 176496114,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1793387405873798494,
+      "ctime_ns": 1793387405873798494
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-window-controller.test.ts",
+      "bytes": 36992,
+      "sha256": "185c9e98ef99fa3f9d526ae3953d9737c4abc399254775199f760c0ebb3e1d43",
+      "dev": 16777234,
+      "ino": 176496208,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1793387405695548105,
+      "ctime_ns": 1793387405695548105
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-focus-proof.ts",
+      "bytes": 7468,
+      "sha256": "0632c9ae4cf4509905fffb5c3458b9e9e5bb5bc418c9c2ec9ca4afa60fc8188b",
+      "dev": 16777234,
+      "ino": 176496094,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1789243414210254114,
+      "ctime_ns": 1789243414210254114
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-focus-proof.test.ts",
+      "bytes": 8592,
+      "sha256": "75d99ff6cef1c9a0928b4447fe10766f2e105264665a2421dd59140b931a9739",
+      "dev": 16777234,
+      "ino": 176496189,
+      "uid": 501,
+      "mode": "0o100644",
+      "mtime_ns": 1792397370279480142,
+      "ctime_ns": 1792397370279480142
+    }
+  ],
+  "findings": {
+    "admission": "resolveLauncherProofMode admits installed first-use only if packaged smoke, inactive requested, effects denied, IPC connected, nonce valid. For non-installed mode it returns inactiveRequested && !isPackaged; thus development env TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF=1 activates inactive visual proof.",
+    "windowBehavior": "launcher window createLauncherWindow sets focusable false and show:false under launcherInactiveVisualProofEnabled. Controller receives showInactive:true. This makes it visible without activation (source/controller contract). Generic createWindow also uses focusable false, skips maximize, and ready-to-show calls showInactive under same boolean. Therefore settings proof windows become visible despite hidden-window intent.",
+    "scriptClaims": "settings-layout-electron-proof.mjs comment claims hidden windows; launches with inactive proof env and deny effects, then app-scoped CDP captures layout. It checks focus proof checkpoint focusedWindowCount===0, but no explicit visibility, focusability, fullscreen, or window geometry assertion in helper. settings-layout-electron-checks.js checks renderer viewport [1512,949,2], not native window bounds/fullscreen.",
+    "relevantCPU": "tests/launcher-installed-first-use.test.ts covers package/flags/effects/IPC/nonce rejection, ordinary packaged and dev mode outputs, static wiring that installed harness uses inactive controls, and preservation of first-use flow. tests/launcher-window-controller.test.ts has bounded visual proof showInactive call/no focus plus support failure; many visibility/show behavior cases. tests/launcher-focus-proof.test.ts validates activation/focus detection and handshake, not window hidden state.",
+    "candidateSeams": "Admission semantics in src/launcher-proof-mode.ts; settings proof mode invocation in scripts/settings-layout-electron-proof.mjs; dedicated launcher constructor and generic createWindow in src/main.ts. Root owns decision."
+  }
+}

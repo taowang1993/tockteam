@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "codeHead": "3638c8672e64be6d0ed57f954b4d5f4fe3f70351",
+  "sourceOnly": true,
+  "requirementAuditComplete": false,
+  "actualArchivePublication": {
+    "chunk_id": "d0062c",
+    "wall_time_seconds": 0.480359792,
+    "exit_code": 0,
+    "original_token_count": 406,
+    "output": "{\"archive\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows\",\"head\":\"3638c8672e64be6d0ed57f954b4d5f4fe3f70351\",\"owner\":{\"path\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows\",\"dev\":16777234,\"ino\":521763088,\"uid\":501,\"mode\":16832},\"payloadFiles\":56,\"payloadBytes\":534340,\"fileCount\":61,\"totalBytes\":651980,\"manifest\":{\"name\":\"manifest.json\",\"bytes\":53513,\"sha256\":\"bf89243dd745e3c519cab35826872f0d3eb83c2beef2f54e206b179d384c230e\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521763148\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"53513\",\"mtimeNs\":\"1793580340977752559\",\"ctimeNs\":\"1793580340977752559\"}},\"checksums\":{\"name\":\"SHA256SUMS\",\"bytes\":6361,\"sha256\":\"111e71e62336002bbfe2a3aa28e3323b85395c49d308f35fd0181dcc9eeffcab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521763149\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6361\",\"mtimeNs\":\"1793580340985185429\",\"ctimeNs\":\"1793580340985185429\"}},\"report\":{\"name\":\"report.md\",\"bytes\":6354,\"sha256\":\"1e2b1cc75895ae4b2e97dffa4ced1f97eabe240a8acbc9c714329f9db3f13c6f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521763147\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6354\",\"mtimeNs\":\"1793580340974741660\",\"ctimeNs\":\"1793580340974741660\"}},\"verification\":{\"name\":\"verification.json\",\"bytes\":9723,\"sha256\":\"59ca23b56ef5c553ece8fb7b2f73ce0d7ed66ae4f7e6b39e788fe27ccc5662d2\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521763146\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"9723\",\"mtimeNs\":\"1793580340971432671\",\"ctimeNs\":\"1793580340971432671\"}},\"allOriginalAndCopyPinsMatch\":true,\"allCommittedSourceBlobsMatch\":true,\"sourceOnly\":true,\"requirementAuditComplete\":false}\n"
+  },
+  "archive": {
+    "archive": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows",
+    "head": "3638c8672e64be6d0ed57f954b4d5f4fe3f70351",
+    "owner": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-hidden-verification-windows",
+      "dev": 16777234,
+      "ino": 521763088,
+      "uid": 501,
+      "mode": 16832
+    },
+    "payloadFiles": 56,
+    "payloadBytes": 534340,
+    "fileCount": 61,
+    "totalBytes": 651980,
+    "manifest": {
+      "name": "manifest.json",
+      "bytes": 53513,
+      "sha256": "bf89243dd745e3c519cab35826872f0d3eb83c2beef2f54e206b179d384c230e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763148",
+        "uid": "501",
+        "mode": "33152",
+        "size": "53513",
+        "mtimeNs": "1793580340977752559",
+        "ctimeNs": "1793580340977752559"
+      }
+    },
+    "checksums": {
+      "name": "SHA256SUMS",
+      "bytes": 6361,
+      "sha256": "111e71e62336002bbfe2a3aa28e3323b85395c49d308f35fd0181dcc9eeffcab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763149",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6361",
+        "mtimeNs": "1793580340985185429",
+        "ctimeNs": "1793580340985185429"
+      }
+    },
+    "report": {
+      "name": "report.md",
+      "bytes": 6354,
+      "sha256": "1e2b1cc75895ae4b2e97dffa4ced1f97eabe240a8acbc9c714329f9db3f13c6f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763147",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6354",
+        "mtimeNs": "1793580340974741660",
+        "ctimeNs": "1793580340974741660"
+      }
+    },
+    "verification": {
+      "name": "verification.json",
+      "bytes": 9723,
+      "sha256": "59ca23b56ef5c553ece8fb7b2f73ce0d7ed66ae4f7e6b39e788fe27ccc5662d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763146",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9723",
+        "mtimeNs": "1793580340971432671",
+        "ctimeNs": "1793580340971432671"
+      }
+    },
+    "allOriginalAndCopyPinsMatch": true,
+    "allCommittedSourceBlobsMatch": true,
+    "sourceOnly": true,
+    "requirementAuditComplete": false
+  },
+  "acceptedAudit": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-archive-audit-01.json",
+    "bytes": 15017,
+    "sha256": "34031908f88c9b96644fdb1f4670933df667b5ce7784f03427c82cb442d8c9b0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521763193",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15017",
+      "mtimeNs": "1793580411830848559",
+      "ctimeNs": "1793580411830848559"
+    },
+    "counts": {
+      "manifestEntries": 59,
+      "actualMembers": 61,
+      "manifestPlusChecksums": 2,
+      "contentBytes": 592106,
+      "archiveBytesIncludingMetadata": 651980
+    },
+    "findings": {
+      "exactFlatMemberSet": true,
+      "allManifestHashesAndSevenFieldIdentitiesMatch": true,
+      "allChecksumRowsMatchManifestAndVerification": true,
+      "codePinsByteEqualGitBlobs": true,
+      "relativeReportLinksResolve": true
+    }
+  },
+  "whitespace": {
+    "actual": {
+      "chunk_id": "8a6458",
+      "wall_time_seconds": 0.490428417,
+      "exit_code": 0,
+      "original_token_count": 109,
+      "output": "{\"record\":{\"name\":\"hidden-verification-archive-whitespace-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-archive-whitespace-01.json\",\"bytes\":196,\"sha256\":\"ad8a98d610dfa46b20f307c7e023e743a90257686ff081ae7513adb5c75fa0ed\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521763185\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"196\",\"mtimeNs\":\"1793580395342864811\",\"ctimeNs\":\"1793580395342864811\"}},\"exceptions\":[]}\n"
+    },
+    "record": {
+      "name": "hidden-verification-archive-whitespace-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-archive-whitespace-01.json",
+      "bytes": 196,
+      "sha256": "ad8a98d610dfa46b20f307c7e023e743a90257686ff081ae7513adb5c75fa0ed",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763185",
+        "uid": "501",
+        "mode": "33152",
+        "size": "196",
+        "mtimeNs": "1793580395342864811",
+        "ctimeNs": "1793580395342864811"
+      }
+    },
+    "exceptions": []
+  },
+  "review": {
+    "references": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "findings": [],
+    "scope": "Publication only. Root read the complete independent audit, checked the finite source/test evidence and limitations, and accepted seven relative report links. Archive byte arithmetic excludes no files and double-counts none."
+  },
+  "programs": {
+    "executed02": {
+      "name": "hidden-verification-publish-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-publish-02.mjs",
+      "bytes": 41689,
+      "sha256": "89d796f16f2eae8d1ab62da76ad7e552c4b694b75abbbf4c5f07c60d6f99ec07",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763074",
+        "uid": "501",
+        "mode": "33152",
+        "size": "41689",
+        "mtimeNs": "1793580324533276542",
+        "ctimeNs": "1793580324533276542"
+      }
+    },
+    "unexecuted01": {
+      "name": "hidden-verification-publish-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-verification-publish-01.mjs",
+      "bytes": 41660,
+      "sha256": "84128ef49eca08eb8638c349e446062ef2bcd4471e3dd8e78c645d737e51d7ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521763035",
+        "uid": "501",
+        "mode": "33152",
+        "size": "41660",
+        "mtimeNs": "1793580258400788048",
+        "ctimeNs": "1793580258400788048"
+      }
+    },
+    "note": "Draft 01 was never executed. Draft 02 tightened the report's effects wording before the single metadata publication; no completed producer was replayed."
+  },
+  "parentActualMacVerificationComplete": false,
+  "fullGoalComplete": false
+}

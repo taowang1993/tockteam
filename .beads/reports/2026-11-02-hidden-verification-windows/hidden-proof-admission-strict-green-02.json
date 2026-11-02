@@ -1,0 +1,45 @@
+{
+  "source": {
+    "bytes": 2055,
+    "sha256": "2f556f48ff8763003343be59b0567dcef596e20495975f1943e0e9b7b05c7f29",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496105",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2055",
+      "mtimeNs": "1793578625539515919",
+      "ctimeNs": "1793578625539515919"
+    }
+  },
+  "tests": [
+    {
+      "path": "tests/launcher-hidden-proof-admission.test.ts",
+      "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission-input.test.ts",
+      "bytes": 1085,
+      "sha256": "41c706400d13524eb50d7b61f82068a3fe2eacd0edf9528da35dd07f8023ff6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521761527",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1085",
+        "mtimeNs": "1793578600573232342",
+        "ctimeNs": "1793578600573232342"
+      }
+    }
+  ],
+  "actualToolReturn": {
+    "chunk_id": "86570e",
+    "wall_time_seconds": 0.000005125,
+    "exit_code": 0,
+    "original_token_count": 261,
+    "output": "✔ hidden admission requires a literal true inactiveRequested (0.473125ms)\n✔ hidden admission requires a literal true denyEffectsRequested (0.073875ms)\n✔ hidden admission requires a literal true ipcConnected (0.045125ms)\n✔ hidden admission requires an explicitly identified development build (0.058334ms)\n✔ authenticated development proof can request hidden windows (0.626792ms)\n✔ hidden verification refuses without inactive mode (0.173ms)\n✔ hidden verification refuses without denied effects (0.061375ms)\n✔ hidden verification refuses without connected parent IPC (0.043333ms)\n✔ hidden verification refuses without a nonce (0.043834ms)\n✔ hidden verification refuses with an invalid nonce (0.056083ms)\n✔ hidden verification refuses in a packaged app (0.037375ms)\n✔ hidden verification refuses a non-boolean request (0.044125ms)\n✔ hidden verification never permits installed first-use mode (0.088667ms)\nℹ tests 13\nℹ suites 0\nℹ pass 13\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 53.819042\n"
+  },
+  "testBytesUnchanged": true,
+  "otherEightSourcePinsUnchanged": true,
+  "nativeOrGuiLaunched": false
+}

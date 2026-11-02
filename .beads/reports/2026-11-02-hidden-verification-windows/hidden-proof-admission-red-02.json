@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "originalToolReturn": {
+    "chunk_id": "dcdab8",
+    "wall_time_seconds": 0.0000055,
+    "exit_code": 1,
+    "original_token_count": 1940,
+    "output": "✖ authenticated development proof can request hidden windows (1.047584ms)\n✖ hidden verification refuses without inactive mode (0.128125ms)\n✖ hidden verification refuses without denied effects (0.054209ms)\n✖ hidden verification refuses without connected parent IPC (0.043208ms)\n✖ hidden verification refuses without a nonce (0.055417ms)\n✖ hidden verification refuses with an invalid nonce (0.04675ms)\n✖ hidden verification refuses in a packaged app (0.037ms)\n✖ hidden verification refuses a non-boolean request (0.050083ms)\n✔ hidden verification never permits installed first-use mode (0.08675ms)\nℹ tests 9\nℹ suites 0\nℹ pass 1\nℹ fail 8\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57.309667\n\n✖ failing tests:\n\ntest at tests/launcher-hidden-proof-admission.test.ts:22:1\n✖ authenticated development proof can request hidden windows (1.047584ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n    {\n  -   hidden: true,\n      inactive: true,\n      installedFirstUse: false\n    }\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:23:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: { installedFirstUse: false, inactive: true },\n    expected: { hidden: true, inactive: true, installedFirstUse: false },\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission.test.ts:40:3\n✖ hidden verification refuses without inactive mode (0.128125ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:41:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission.test.ts:40:3\n✖ hidden verification refuses without denied effects (0.054209ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:41:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission.test.ts:40:3\n✖ hidden verification refuses without connected parent IPC (0.043208ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:41:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission.test.ts:40:3\n✖ hidden verification refuses without a nonce (0.055417ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:41:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission.test.ts:40:3\n✖ hidden verification refuses with an invalid nonce (0.04675ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:41:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission.test.ts:40:3\n✖ hidden verification refuses in a packaged app (0.037ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:41:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at tests/launcher-hidden-proof-admission.test.ts:45:1\n✖ hidden verification refuses a non-boolean request (0.050083ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts:47:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden/iu,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts",
+    "bytes": 2013,
+    "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521760818",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2013",
+      "mtimeNs": "1793577623666401299",
+      "ctimeNs": "1793577623666401299"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-proof-admission-accepted-test-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-accepted-test-02.ts",
+    "bytes": 2013,
+    "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521760928",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2013",
+      "mtimeNs": "1793577683466985706",
+      "ctimeNs": "1793577683466985706"
+    }
+  },
+  "originalProductSourcesUnchanged": true,
+  "tests": 9,
+  "pass": 1,
+  "fail": 8,
+  "acceptedRed": true,
+  "classification": "Missing hidden resolver result and seven missing refusals for the new hidden request contract; existing installed-first-use refusal already passes. This is not a claim that existing Main lacked IPC authentication.",
+  "noSetupOrDependencyFailure": true,
+  "actualAppOrGuiLaunched": false,
+  "fullGoalComplete": false
+}

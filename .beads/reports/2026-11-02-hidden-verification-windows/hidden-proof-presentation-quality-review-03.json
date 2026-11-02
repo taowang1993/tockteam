@@ -1,0 +1,85 @@
+{
+  "pins": [
+    {
+      "path": "src/launcher-window-controller.ts",
+      "bytes": 19962,
+      "sha256": "9c9175509772ca2379c81d670e4854446bf6aac26581e25cc2e38d5227218724",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496114",
+        "uid": "501",
+        "mode": "33188",
+        "size": "19962",
+        "mtimeNs": "1793579174281066224",
+        "ctimeNs": "1793579174281066224"
+      }
+    },
+    {
+      "path": "tests/launcher-hidden-proof-presentation.test.ts",
+      "bytes": 4117,
+      "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521761805",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4117",
+        "mtimeNs": "1793579167659897266",
+        "ctimeNs": "1793579167659897266"
+      }
+    }
+  ],
+  "snapshot": {
+    "name": "hidden-proof-controller-after-boundary-03.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-controller-after-boundary-03.ts",
+    "bytes": 19962,
+    "sha256": "9c9175509772ca2379c81d670e4854446bf6aac26581e25cc2e38d5227218724",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761987",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19962",
+      "mtimeNs": "1793579198755530953",
+      "ctimeNs": "1793579198755530953"
+    }
+  },
+  "green": {
+    "chunk_id": "880ee2",
+    "wall_time_seconds": 0.007261333,
+    "exit_code": 0,
+    "original_token_count": 1173,
+    "output": "✔ hidden proof stays hidden on darwin with showInactive=true (1.600834ms)\n✔ hidden proof stays hidden on darwin with showInactive=false (0.205083ms)\n✔ hidden proof stays hidden on linux with showInactive=true (0.151459ms)\n✔ hidden proof stays hidden on linux with showInactive=false (0.175958ms)\n✔ hidden proof rejects an already-visible owned window during prepare (0.281208ms)\n✔ hidden proof rejects an already-visible owned window during show (0.147292ms)\n✔ hidden proof rejects an already-focused owned window during prepare (0.248083ms)\n✔ hidden proof rejects an already-focused owned window during show (0.145875ms)\n✔ hidden proof rejects an owner destroyed during its geometry update (0.180625ms)\n✔ only the live launcher reports hiding, using its captured web contents owner (1.477708ms)\n✔ destroyed launcher cleanup retains its captured owner without native getters (0.204333ms)\n✔ showing a command host can preserve its active view instead of resetting search (0.263917ms)\n✔ prepare creates, loads, registers, and reuses one hidden launcher window without opening it (0.139791ms)\n✔ prepare on an already visible launcher preserves its focus and sends no open signals (0.153167ms)\n✔ prepare does not create a window when its caller is already obsolete (0.126334ms)\n✔ prepare returns undefined when its caller becomes obsolete during document load (3.053666ms)\n✔ hide while prepare is loading invalidates the prepared result without showing it (0.265792ms)\n✔ concurrent prepares share one loaded and registered hidden window (0.407542ms)\n▶ destroying or disposing a launcher during prepare rejects without creating a replacement\n  ✔ close (0.470667ms)\n  ✔ dispose (0.306875ms)\n✔ destroying or disposing a launcher during prepare rejects without creating a replacement (1.028958ms)\n✔ prepare rejects a failed load and a later retry creates one replacement window (0.115084ms)\n✔ main-frame navigation revokes document ownership without discarding the reusable window (0.095958ms)\n✔ every opening captures its current originating app before focus changes (0.208125ms)\n✔ hiding during a pending before-show capture cannot reopen the launcher (0.406042ms)\n✔ launcher shortcut and geometry use the platform contract (0.073792ms)\n✔ smoke placement prefers a connected non-primary display with a safe cursor-display fallback (0.089833ms)\n✔ macOS activates the app before showing the launcher (0.047084ms)\n✔ bounded visual proof can show without activating or focusing the app (0.04475ms)\n✔ bounded visual proof fails closed without inactive window support (0.049458ms)\n✔ launcher lazily creates and reuses one focused, rebound window (0.548542ms)\n✔ concurrent shows wait for the shared load and reject together when it fails (0.247667ms)\n✔ concurrent toggles preserve both intents while the launcher loads (0.213542ms)\n✔ renderer owns Escape while the controller still hides on blur (0.100208ms)\n✔ window clear aborts an OS confirmation before renderer ownership is revoked (1.365542ms)\n✔ renderer cleanup notifies the action owner exactly once (0.098917ms)\n✔ failed load or renderer death destroys ownership and allows retry (0.097291ms)\n✔ renderer failure and disposal reject an in-flight load and destroy only launcher ownership (0.123083ms)\n✔ blur observers run with a captured owner when hiding on blur is disabled (0.094042ms)\n✔ a retired window blur cannot hide the replacement launcher (0.045291ms)\n✔ window preferences apply live and shortcut enablement stays owner-scoped (0.076125ms)\n✔ shortcut conflicts preserve fallback and disposal unregisters only owned shortcut (0.0825ms)\n✔ an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it (0.116791ms)\n✔ dialog visibility ownership does not survive window replacement or prevent explicit destruction (0.147208ms)\n✔ an invalid launcher opener is rejected before window admission (0.040125ms)\n✔ an opener invalidated while the initial document loads cannot focus or show (1.383ms)\n✔ an opener invalidated during before-show capture cannot focus the app or launcher (0.142458ms)\n✔ owner hide admission requires the exact live window and no dialog hold (0.080541ms)\n✔ owner hide rejects foreign, held, and destroyed targets without changing visibility (0.13ms)\n✔ owner hide hides only the captured window and rejects if hide refuses or replaces it (0.135167ms)\n✔ owner hide advances visibility ownership so an in-flight show cannot reappear (0.343417ms)\nℹ tests 51\nℹ suites 0\nℹ pass 51\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 98.827084\n"
+  },
+  "typecheckStart": {
+    "chunk_id": "d60007",
+    "wall_time_seconds": 1.003406333,
+    "session_id": 72027,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "typecheckEnd": {
+    "chunk_id": "905a0c",
+    "wall_time_seconds": 0.000004541,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "diff": {
+    "chunk_id": "4c101d",
+    "wall_time_seconds": 0.000005209,
+    "exit_code": 0,
+    "original_token_count": 804,
+    "output": "diff --git a/src/launcher-window-controller.ts b/src/launcher-window-controller.ts\nindex a75a7143..b9f13ffa 100644\n--- a/src/launcher-window-controller.ts\n+++ b/src/launcher-window-controller.ts\n@@ -109,6 +109,7 @@ export class LauncherOverlayController {\n     loadWindow: (window: LauncherOverlayWindow) => Promise<void>\n     platform: NodeJS.Platform\n     showInactive?: boolean\n+    hiddenProof?: boolean\n     registerWindow: (\n       role: 'launcher',\n       window: LauncherOverlayWindow,\n@@ -148,6 +149,7 @@ export class LauncherOverlayController {\n     loadWindow: (window: LauncherOverlayWindow) => Promise<void>\n     platform: NodeJS.Platform\n     showInactive?: boolean\n+    hiddenProof?: boolean\n     registerWindow: (\n       role: 'launcher',\n       window: LauncherOverlayWindow,\n@@ -232,6 +234,7 @@ export class LauncherOverlayController {\n     this.assertUsable()\n     if (epoch !== this.visibilityEpoch || !isCurrent()) return\n     if (this.window !== window || window.isDestroyed()) throw new Error('Launcher window is unavailable')\n+    this.assertHiddenProofWindow(window)\n     return window\n   }\n \n@@ -242,14 +245,17 @@ export class LauncherOverlayController {\n     const window = await this.getOrCreateWindow()\n     this.assertUsable()\n     if (epoch !== this.visibilityEpoch || !isCurrent()) return\n-    if ((!window.isVisible() || !window.isFocused()) && this.args.beforeShow !== undefined) await this.args.beforeShow()\n+    this.assertHiddenProofWindow(window)\n+    if (this.args.hiddenProof !== true && (!window.isVisible() || !window.isFocused()) && this.args.beforeShow !== undefined) await this.args.beforeShow()\n     this.assertUsable()\n     if (epoch !== this.visibilityEpoch || !isCurrent()) return\n     if (this.window !== window || window.isDestroyed()) {\n       throw new Error('Launcher window is unavailable')\n     }\n     window.setBounds(resolveLauncherBounds(this.args.getDisplayWorkArea()))\n-    if (this.args.showInactive === true) {\n+    if (this.args.hiddenProof === true) {\n+      this.assertHiddenProofWindow(window)\n+    } else if (this.args.showInactive === true) {\n       if (window.showInactive === undefined) throw new Error('Inactive visual proof requires showInactive support')\n       window.showInactive()\n     } else {\n@@ -320,6 +326,7 @@ export class LauncherOverlayController {\n       this.assertUsable()\n       if (!isCurrent()) return\n       const currentWindow = this.liveWindow()\n+      if (currentWindow !== null) this.assertHiddenProofWindow(currentWindow)\n       if (currentWindow?.isVisible()) {\n         this.hide()\n         return\n@@ -397,6 +404,12 @@ export class LauncherOverlayController {\n     if (this.disposed) throw new Error('Launcher controller is disposed')\n   }\n \n+  private assertHiddenProofWindow(window: LauncherOverlayWindow): void {\n+    if (this.args.hiddenProof === true && (this.window !== window || window.isDestroyed() || window.isVisible() !== false || window.isFocused() !== false)) {\n+      throw new Error('Hidden verification requires an invisible, unfocused launcher window')\n+    }\n+  }\n+\n   private liveWindow(): LauncherOverlayWindow | null {\n     if (this.window?.isDestroyed()) {\n       this.clearWindow(this.window)\n"
+  },
+  "review": {
+    "references": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "currentFindings": [],
+    "assessment": "One optional internal mode flag and one native state assertion reuse the existing controller and owner fences. Hidden paths skip beforeShow/capture, show, showInactive and native focus while retaining bounds, theme, locale and renderer focus delivery. Assertions reject presented, focused, destroyed and replaced owners. Ordinary/inactive branches and cleanup are unchanged. Constant-time guards add no async runtime or per-window listeners.",
+    "limits": "Main wiring and native proof protocol remain open. Pure fake-window evidence does not establish actual macOS visibility or the historical fullscreen cause."
+  }
+}

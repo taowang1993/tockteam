@@ -1,0 +1,139 @@
+diff --git a/src/main.ts b/src/main.ts
+index 3391b31a..7e155837 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -321,21 +321,26 @@ if (process.platform === 'darwin' && launcherPackagedSmokeEnabled) app.commandLi
+ const launcherNetworkFixtureEnabled = !app.isPackaged && process.env.TOCKTEAM_NETWORK_FIXTURE === '1'
+ const webClipFixtureUrl = !app.isPackaged ? process.env.TOCKTEAM_WEB_CLIP_FIXTURE_URL : undefined
+ const launcherOsFixtureEnabled = !app.isPackaged && process.env.TOCKTEAM_OS_FIXTURE === '1'
++const launcherHiddenVisualProofRequest = process.env.TOCKTEAM_LAUNCHER_HIDDEN_VISUAL_PROOF
++if (launcherHiddenVisualProofRequest !== undefined && launcherHiddenVisualProofRequest !== '1') throw new Error('Hidden verification requires the explicit value 1.')
+ const launcherProofMode = resolveLauncherProofMode({
+   argv: process.argv,
+   denyEffectsRequested: process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1',
+   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
++  hiddenRequested: launcherHiddenVisualProofRequest === '1',
+   ipcConnected: typeof process.send === 'function' && process.connected === true,
+   isPackaged: app.isPackaged,
+   nonce: process.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE,
+   packagedSmokeEnabled: launcherPackagedSmokeEnabled,
+ })
+ const launcherInactiveVisualProofEnabled = launcherProofMode.inactive
++const launcherHiddenVisualProofEnabled = launcherProofMode.hidden
+ installLauncherFocusProof({
+   app: app as unknown as LauncherFocusProofApp,
+   channel: typeof process.send === 'function' ? process as unknown as LauncherFocusProofChannel : undefined,
+   emergencyExit: code => { const timer = setTimeout(() => { void emergencyExitAfterClipboardCleanup(code) }, 5_000); timer.unref() },
+   enabled: launcherInactiveVisualProofEnabled,
++  hidden: launcherHiddenVisualProofEnabled,
+   getAllWindows: () => BrowserWindow.getAllWindows(),
+   nonce: process.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE,
+   scheduleExit: callback => { setImmediate(callback) },
+@@ -1040,6 +1045,7 @@ async function withPrintRenderer<Result>(
+   const partition = `tockteam-print-${randomBytes(18).toString('base64url')}`
+   const window = new BrowserWindow({
+     show: false,
++    ...(launcherHiddenVisualProofEnabled ? { focusable: false, fullscreenable: false, maximizable: false } : {}),
+     webPreferences: {
+       contextIsolation: true,
+       nodeIntegration: false,
+@@ -1245,6 +1251,7 @@ function initializeDesktopPicker(): void {
+         if (window !== undefined && !window.isDestroyed()) window.destroy()
+       },
+       focus(windowId) {
++        if (launcherHiddenVisualProofEnabled) return false
+         const window = popOutWindows.get(windowId)
+         if (window === undefined || window.isDestroyed()) return false
+         window.show()
+@@ -1265,6 +1272,7 @@ function initializeDesktopPicker(): void {
+           minWidth: 480,
+           minHeight: 360,
+           show: false,
++          ...(launcherHiddenVisualProofEnabled ? { focusable: false, fullscreenable: false, maximizable: false } : {}),
+           title: relativePath,
+           webPreferences: {
+             additionalArguments: ['--tockteam-note-popout'],
+@@ -1298,7 +1306,7 @@ function initializeDesktopPicker(): void {
+             || new URL(window.webContents.getURL()).pathname !== target.pathname) {
+             throw new Error('Desktop pop-out route bootstrap failed')
+           }
+-          window.show()
++          if (!launcherHiddenVisualProofEnabled) window.show()
+           return windowId
+         } catch (error) {
+           popOutWindows.delete(windowId)
+@@ -3043,6 +3051,7 @@ function initializeLauncher(): void {
+       if (proof) writeFileSync(join(app.getPath('userData'), 'launcher', 'trusted-raycast-clipboard-proof.json'), JSON.stringify(proof), { mode: 0o600 })
+     },
+     openGoogleTranslate: async url => {
++      if (launcherHiddenVisualProofEnabled) throw new Error('Browser opening is disabled in hidden verification.')
+       // Bounded development proof owns this private browser; never touch the user's default browser.
+       if (!app.isPackaged && process.env.TOCKTEAM_TRUSTED_RAYCAST_BROWSER_FIXTURE === '1') {
+         const extended = process.env.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY === '1'
+@@ -3359,7 +3368,7 @@ function initializeLauncher(): void {
+     },
+     globalShortcut: {
+       register: (accelerator, callback) => {
+-        if (launcherProofMode.installedFirstUse) return false
++        if (launcherProofMode.installedFirstUse || launcherHiddenVisualProofEnabled) return false
+         return globalShortcut.register(accelerator, callback)
+       },
+       unregister: accelerator => { globalShortcut.unregister(accelerator) },
+@@ -3379,6 +3388,7 @@ function initializeLauncher(): void {
+     getThemeProjection: () => launcherThemeProjector.get(),
+     platform: process.platform,
+     showInactive: launcherInactiveVisualProofEnabled,
++    hiddenProof: launcherHiddenVisualProofEnabled,
+     registerWindow: (_role, window) => launcherWindowRegistry.register(
+       'launcher',
+       window as unknown as LauncherRegistryWindow,
+@@ -4210,6 +4220,7 @@ function activateWorkbench(): void {
+     })
+     return
+   }
++  if (launcherHiddenVisualProofEnabled) return
+   if (mainWindow.isMinimized()) mainWindow.restore()
+   mainWindow.show()
+   mainWindow.focus()
+@@ -4245,6 +4256,7 @@ async function ensureWorkbenchWindow(): Promise<void> {
+     ? assignMainWindow(createWindow())
+     : current
+   if (!isEligibleDesktopRevealWindow()) await window.loadURL(runtimeUrl.href)
++  if (launcherHiddenVisualProofEnabled) return
+   if (window.isMinimized()) window.restore()
+   window.show()
+   window.focus()
+@@ -4441,6 +4453,7 @@ function createWindow(options: { preview?: boolean; title?: string } = {}): Brow
+     minHeight: 620,
+     focusable: !launcherInactiveVisualProofEnabled,
+     show: false,
++    ...(launcherHiddenVisualProofEnabled ? { fullscreenable: false, maximizable: false } : {}),
+     title: options.title ?? PRODUCT_NAME,
+     ...(process.platform === 'darwin'
+       ? { titleBarStyle: 'hidden' as const, trafficLightPosition: { x: 16, y: 12 } }
+@@ -4458,8 +4471,14 @@ function createWindow(options: { preview?: boolean; title?: string } = {}): Brow
+   })
+   const windowId = String(window.webContents.id)
+   window.webContents.setZoomFactor(DEFAULT_UI_ZOOM_FACTOR)
+-  if (options.preview !== true && !launcherInactiveVisualProofEnabled) window.maximize()
+-  window.once('ready-to-show', () => { if (launcherInactiveVisualProofEnabled) window.showInactive(); else window.show() })
++  if (!launcherHiddenVisualProofEnabled) {
++    if (options.preview !== true && !launcherInactiveVisualProofEnabled) window.maximize()
++  }
++  window.once('ready-to-show', () => {
++    if (launcherHiddenVisualProofEnabled) return
++    if (launcherInactiveVisualProofEnabled) window.showInactive()
++    else window.show()
++  })
+   window.on('close', event => {
+     if (options.preview === true || !shouldCloseToTray({
+       platform: process.platform,
+@@ -5023,7 +5042,7 @@ function labels() {
+ function setLauncherDockVisible(visible: boolean): void {
+   if (process.platform !== 'darwin' || app.dock === undefined) return
+   try {
+-    if (visible) app.dock.show()
++    if (visible && !launcherHiddenVisualProofEnabled) app.dock.show()
+     else app.dock.hide()
+   } catch (error) {
+     appendLog('desktop', `Dock visibility update failed: ${error instanceof Error ? error.message : String(error)}`)

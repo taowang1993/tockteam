@@ -1,0 +1,52 @@
+{
+  "test": {
+    "path": "tests/launcher-hidden-proof-presentation.test.ts",
+    "bytes": 4117,
+    "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761805",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4117",
+      "mtimeNs": "1793579167659897266",
+      "ctimeNs": "1793579167659897266"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-proof-presentation-accepted-test-03.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-presentation-accepted-test-03.ts",
+    "bytes": 4117,
+    "sha256": "c9157c61ca15f39bf8dd9fec5f8c95ad8d81017fd642ee8d1b8b902534aedc00",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521761960",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4117",
+      "mtimeNs": "1793579174245495865",
+      "ctimeNs": "1793579174245495865"
+    }
+  },
+  "source": {
+    "bytes": 19912,
+    "sha256": "beab934383d359a80764b339cc0f6613c8815a2774946c91bad169c4dc0b2928",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496114",
+      "uid": "501",
+      "mode": "33188",
+      "size": "19912",
+      "mtimeNs": "1793578993585028251",
+      "ctimeNs": "1793578993585028251"
+    }
+  },
+  "actual": {
+    "chunk_id": "aaed83",
+    "wall_time_seconds": 0.000005375,
+    "exit_code": 1,
+    "original_token_count": 375,
+    "output": "✔ hidden proof stays hidden on darwin with showInactive=true (1.081084ms)\n✔ hidden proof stays hidden on darwin with showInactive=false (0.112625ms)\n✔ hidden proof stays hidden on linux with showInactive=true (0.096084ms)\n✔ hidden proof stays hidden on linux with showInactive=false (0.11675ms)\n✔ hidden proof rejects an already-visible owned window during prepare (0.254125ms)\n✔ hidden proof rejects an already-visible owned window during show (0.10375ms)\n✔ hidden proof rejects an already-focused owned window during prepare (0.153792ms)\n✔ hidden proof rejects an already-focused owned window during show (0.115792ms)\n✖ hidden proof rejects an owner destroyed during its geometry update (0.362ms)\nℹ tests 9\nℹ suites 0\nℹ pass 8\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 64.291416\n\n✖ failing tests:\n\ntest at tests/launcher-hidden-proof-presentation.test.ts:94:1\n✖ hidden proof rejects an owner destroyed during its geometry update (0.362ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-hidden-proof-presentation.test.ts:99:5)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /hidden|window/iu,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+  },
+  "classification": "Eight earlier cases still pass; one new owner-destruction case fails with missing rejection. Source unchanged since first green."
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "f31d4b91cce8f5953488a95244025dfc8e13b5f2",
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts",
+    "bytes": 2013,
+    "sha256": "5809d9971a1a91e4a26e2e5f895a670ab7a23438a96ef4405973ecdb088db51f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521760818",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2013",
+      "mtimeNs": "1793577623666401299",
+      "ctimeNs": "1793577623666401299"
+    }
+  },
+  "testSource": "import assert from 'node:assert/strict'\nimport { test } from 'node:test'\nimport {\n  LAUNCHER_INSTALLED_FIRST_USE_FLAG,\n  resolveLauncherProofMode,\n  type LauncherProofModeOptions,\n} from '../src/launcher-proof-mode.ts'\n\ntype HiddenOptions = LauncherProofModeOptions & { hiddenRequested: boolean }\n\nconst ownedDevelopmentProof = (): HiddenOptions => ({\n  argv: ['electron'],\n  denyEffectsRequested: true,\n  hiddenRequested: true,\n  inactiveRequested: true,\n  ipcConnected: true,\n  isPackaged: false,\n  nonce: 'a'.repeat(64),\n  packagedSmokeEnabled: false,\n})\n\ntest('authenticated development proof can request hidden windows', () => {\n  assert.deepEqual(resolveLauncherProofMode(ownedDevelopmentProof()), {\n    hidden: true,\n    inactive: true,\n    installedFirstUse: false,\n  })\n})\n\nconst invalidRequests: readonly Readonly<{ name: string; patch: Partial<HiddenOptions> }>[] = [\n  { name: 'without inactive mode', patch: { inactiveRequested: false } },\n  { name: 'without denied effects', patch: { denyEffectsRequested: false } },\n  { name: 'without connected parent IPC', patch: { ipcConnected: false } },\n  { name: 'without a nonce', patch: { nonce: undefined } },\n  { name: 'with an invalid nonce', patch: { nonce: 'not-a-proof-nonce' } },\n  { name: 'in a packaged app', patch: { isPackaged: true, packagedSmokeEnabled: true } },\n]\n\nfor (const { name, patch } of invalidRequests) {\n  test('hidden verification refuses ' + name, () => {\n    assert.throws(() => resolveLauncherProofMode({ ...ownedDevelopmentProof(), ...patch }), /hidden/iu)\n  })\n}\n\ntest('hidden verification refuses a non-boolean request', () => {\n  const request = { ...ownedDevelopmentProof(), hiddenRequested: '1' } as unknown as HiddenOptions\n  assert.throws(() => resolveLauncherProofMode(request), /hidden/iu)\n})\n\ntest('hidden verification never permits installed first-use mode', () => {\n  assert.throws(() => resolveLauncherProofMode({\n    ...ownedDevelopmentProof(),\n    argv: ['electron', LAUNCHER_INSTALLED_FIRST_USE_FLAG],\n  }))\n})\n",
+  "allOriginalProductSourcePinsUnchanged": true,
+  "productSourceEdited": false,
+  "initialRedRecord": {
+    "name": "hidden-proof-admission-initial-red-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-admission-initial-red-01.json",
+    "bytes": 11433,
+    "sha256": "7bd1a2883a9ab49b0671a51263088879df2100a1a499473c37939a64950b4df0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521760886",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11433",
+      "mtimeNs": "1793577620469669336",
+      "ctimeNs": "1793577620469669336"
+    }
+  },
+  "correction": "The installed-first-use combination already refused the request. Its test now checks refusal rather than demanding a hidden-specific error message. Eight other new resolver-contract assertions are still expected to fail before implementation.",
+  "actualAppOrGuiLaunched": false
+}

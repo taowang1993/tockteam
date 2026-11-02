@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-1i1h.1",
+  "sourceHead": "f31d4b91cce8f5953488a95244025dfc8e13b5f2",
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-proof-mode.ts",
+      "bytes": 1272,
+      "sha256": "65b4f88eef2bccff81c8401ca8d6d097e01e57764d7e1ee9a82ed349decf084d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1272",
+        "mtimeNs": "1789243414212054272",
+        "ctimeNs": "1789243414212054272"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-installed-first-use.test.ts",
+      "bytes": 8149,
+      "sha256": "89ca58a562f1b0f66baa5a3f28b4c525f9d11f5cb6f38cd3b031f3f17853bc51",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496190",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8149",
+        "mtimeNs": "1789720793467580175",
+        "ctimeNs": "1789720793467580175"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "bytes": 315352,
+      "sha256": "b28f5d182c38d94964b882a5aa93e4f3783b21e54f0242bd964de7f73258e6ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "315352",
+        "mtimeNs": "1793444807155137561",
+        "ctimeNs": "1793444807155137561"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/settings-layout-electron-proof.mjs",
+      "bytes": 4359,
+      "sha256": "b699651229ec525b2211f0d913f73e4dd367e0b480f3d8bb9779cfaa4f93dfb6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235575534",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4359",
+        "mtimeNs": "1790174487027034324",
+        "ctimeNs": "1790174487027034324"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/settings-layout-electron-checks.js",
+      "bytes": 5313,
+      "sha256": "53c6dc309f8a77e0f6550b9e00d68f9c14094d852e509565ece5bcbbb1de9e37",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235575533",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5313",
+        "mtimeNs": "1790677498724761617",
+        "ctimeNs": "1790677498724761617"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-window-controller.ts",
+      "bytes": 19288,
+      "sha256": "6fec893b06e799c156b9de8e4ebd2d7f475018e63bfe013c87da3c593ad7a14a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496114",
+        "uid": "501",
+        "mode": "33188",
+        "size": "19288",
+        "mtimeNs": "1793387405873798494",
+        "ctimeNs": "1793387405873798494"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-window-controller.test.ts",
+      "bytes": 36992,
+      "sha256": "185c9e98ef99fa3f9d526ae3953d9737c4abc399254775199f760c0ebb3e1d43",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496208",
+        "uid": "501",
+        "mode": "33188",
+        "size": "36992",
+        "mtimeNs": "1793387405695548105",
+        "ctimeNs": "1793387405695548105"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-focus-proof.ts",
+      "bytes": 7468,
+      "sha256": "0632c9ae4cf4509905fffb5c3458b9e9e5bb5bc418c9c2ec9ca4afa60fc8188b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496094",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7468",
+        "mtimeNs": "1789243414210254114",
+        "ctimeNs": "1789243414210254114"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-focus-proof.test.ts",
+      "bytes": 8592,
+      "sha256": "75d99ff6cef1c9a0928b4447fe10766f2e105264665a2421dd59140b931a9739",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496189",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8592",
+        "mtimeNs": "1792397370279480142",
+        "ctimeNs": "1792397370279480142"
+      }
+    }
+  ],
+  "snapshot": {
+    "name": "hidden-proof-mode-before-01.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-proof-mode-before-01.ts",
+    "bytes": 1272,
+    "sha256": "65b4f88eef2bccff81c8401ca8d6d097e01e57764d7e1ee9a82ed349decf084d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521760817",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1272",
+      "mtimeNs": "1793577548453414253",
+      "ctimeNs": "1793577548453414253"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-proof-admission.test.ts",
+    "bytes": 1899,
+    "sha256": "407fb37e69abc67064bfd225edd38a2d3af57dd880ef9aef5fa8fbe8d1faf1ff",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521760818",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1899",
+      "mtimeNs": "1793577548459478146",
+      "ctimeNs": "1793577548459478146"
+    }
+  },
+  "testSource": "import assert from 'node:assert/strict'\nimport { test } from 'node:test'\nimport {\n  LAUNCHER_INSTALLED_FIRST_USE_FLAG,\n  resolveLauncherProofMode,\n  type LauncherProofModeOptions,\n} from '../src/launcher-proof-mode.ts'\n\ntype HiddenOptions = LauncherProofModeOptions & { hiddenRequested: boolean }\n\nconst ownedDevelopmentProof = (): HiddenOptions => ({\n  argv: ['electron'],\n  denyEffectsRequested: true,\n  hiddenRequested: true,\n  inactiveRequested: true,\n  ipcConnected: true,\n  isPackaged: false,\n  nonce: 'a'.repeat(64),\n  packagedSmokeEnabled: false,\n})\n\ntest('authenticated development proof can request hidden windows', () => {\n  assert.deepEqual(resolveLauncherProofMode(ownedDevelopmentProof()), {\n    hidden: true,\n    inactive: true,\n    installedFirstUse: false,\n  })\n})\n\nconst invalidRequests: readonly Readonly<{ name: string; patch: Partial<HiddenOptions> }>[] = [\n  { name: 'without inactive mode', patch: { inactiveRequested: false } },\n  { name: 'without denied effects', patch: { denyEffectsRequested: false } },\n  { name: 'without connected parent IPC', patch: { ipcConnected: false } },\n  { name: 'without a nonce', patch: { nonce: undefined } },\n  { name: 'with an invalid nonce', patch: { nonce: 'not-a-proof-nonce' } },\n  { name: 'in a packaged app', patch: { isPackaged: true, packagedSmokeEnabled: true } },\n  { name: 'with installed first-use mode', patch: { argv: ['electron', LAUNCHER_INSTALLED_FIRST_USE_FLAG] } },\n]\n\nfor (const { name, patch } of invalidRequests) {\n  test('hidden verification refuses ' + name, () => {\n    assert.throws(() => resolveLauncherProofMode({ ...ownedDevelopmentProof(), ...patch }), /hidden/iu)\n  })\n}\n\ntest('hidden verification refuses a non-boolean request', () => {\n  const request = { ...ownedDevelopmentProof(), hiddenRequested: '1' } as unknown as HiddenOptions\n  assert.throws(() => resolveLauncherProofMode(request), /hidden/iu)\n})\n",
+  "sourcePinNsCapturedAsStrings": true,
+  "agentNumericStatFieldsNotUsedAsExactPins": true,
+  "testExecuted": false,
+  "productSourceEdited": false,
+  "actualAppOrGuiLaunched": false,
+  "oldRawProofProducerExecuted": false,
+  "fullGoalComplete": false
+}

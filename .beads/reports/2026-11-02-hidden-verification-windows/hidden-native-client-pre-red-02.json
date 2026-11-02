@@ -1,0 +1,61 @@
+{
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-hidden-native-client.test.ts",
+    "bytes": 8599,
+    "sha256": "1b1b7274f5c3b06d2dc8b3a87e4a22399a27b302634c0496049b1d04b39baf23",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762104",
+      "uid": "501",
+      "mode": "33188",
+      "size": "8599",
+      "mtimeNs": "1793579314100613753",
+      "ctimeNs": "1793579314100613753"
+    }
+  },
+  "snapshot": {
+    "name": "hidden-native-client-accepted-test-02.ts",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hidden-native-client-accepted-test-02.ts",
+    "bytes": 8599,
+    "sha256": "1b1b7274f5c3b06d2dc8b3a87e4a22399a27b302634c0496049b1d04b39baf23",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521762105",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8599",
+      "mtimeNs": "1793579314104413120",
+      "ctimeNs": "1793579314104413120"
+    }
+  },
+  "clientSource": {
+    "bytes": 11851,
+    "sha256": "270311ef3d68a3292491d26ea9f4bbd08e5c5d0b90fbf07a2692ccfc9203d8e1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496060",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11851",
+      "mtimeNs": "1792721773663162952",
+      "ctimeNs": "1792721773663162952"
+    }
+  },
+  "provider": {
+    "path": "src/launcher-focus-proof.ts",
+    "bytes": 11921,
+    "sha256": "7186d33ab2f8634ca3fd34914d836d7009515b8f99b1362a9011eb5aafe77ee1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "176496094",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11921",
+      "mtimeNs": "1793579263803542269",
+      "ctimeNs": "1793579263803542269"
+    }
+  },
+  "productClientUnchanged": true,
+  "testExecuted": false,
+  "correctionsBeforeFirstRun": "Portable relative import, correct test title and simplified type cast. Invalid native cases await READY so an early mode failure cannot pass their expected checkpoint rejection or produce unobserved READY rejections."
+}
