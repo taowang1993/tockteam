@@ -1,0 +1,95 @@
+{
+  "schema": "launcher-package-link-index-test-run/v1",
+  "phase": "GREEN SEALED COMPACT LINK NAMESPACE",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "pins": {
+    "module": {
+      "name": "launcher-package-link-index-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-01.mjs",
+      "bytes": 3617,
+      "sha256": "a297505896d5f9fb4dd3166391576c0614b67189e19b2f2f28e77d3f82c1a45a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521817896",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3617",
+        "mtimeNs": "1793621266891675769",
+        "ctimeNs": "1793621266891675769"
+      }
+    },
+    "test": {
+      "name": "launcher-package-link-index-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-01.test.mjs",
+      "bytes": 1981,
+      "sha256": "264b83d47ad38b96bd507994f98a4eb2fb4f53087560641c2b692cc635d0e8f3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521817897",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1981",
+        "mtimeNs": "1793621168443940007",
+        "ctimeNs": "1793621168443940007"
+      }
+    },
+    "resolver": {
+      "name": "launcher-package-link-resolver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.mjs",
+      "bytes": 3759,
+      "sha256": "cf5372a035066c5ac641ac9692c4734ba088ae5f14d7dc6a1218f120afbc64eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3759",
+        "mtimeNs": "1793620127337359225",
+        "ctimeNs": "1793620127337359225"
+      }
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: rejects a partial namespace lookup and latches the failure\nok 1 - rejects a partial namespace lookup and latches the failure\n  ---\n  duration_ms: 1.341458\n  type: 'test'\n  ...\n# Subtest: seals the complete expected namespace and resolves through its compact lookup\nok 2 - seals the complete expected namespace and resolves through its compact lookup\n  ---\n  duration_ms: 0.411208\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 41.113125\n",
+  "stderr": "",
+  "tests": 2,
+  "passed": 2,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "pureInjectedFixture": true,
+  "sourceAndTestPinsUnchanged": true,
+  "noPackageOrCurrentStageEffects": true
+}

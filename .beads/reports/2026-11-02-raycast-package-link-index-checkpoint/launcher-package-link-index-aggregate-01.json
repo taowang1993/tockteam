@@ -1,0 +1,187 @@
+{
+  "schema": "launcher-package-link-index-test-run/v1",
+  "phase": "COMPACT LINK INDEX BOUNDARIES AND SOURCE SEALS",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-boundaries-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-sealed-source-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "pins": {
+    "module": {
+      "name": "launcher-package-link-index-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-01.mjs",
+      "bytes": 3617,
+      "sha256": "a297505896d5f9fb4dd3166391576c0614b67189e19b2f2f28e77d3f82c1a45a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521817896",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3617",
+        "mtimeNs": "1793621266891675769",
+        "ctimeNs": "1793621266891675769"
+      }
+    },
+    "test": {
+      "name": "launcher-package-link-index-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-01.test.mjs",
+      "bytes": 1981,
+      "sha256": "264b83d47ad38b96bd507994f98a4eb2fb4f53087560641c2b692cc635d0e8f3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521817897",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1981",
+        "mtimeNs": "1793621168443940007",
+        "ctimeNs": "1793621168443940007"
+      }
+    },
+    "resolver": {
+      "name": "launcher-package-link-resolver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.mjs",
+      "bytes": 3759,
+      "sha256": "cf5372a035066c5ac641ac9692c4734ba088ae5f14d7dc6a1218f120afbc64eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3759",
+        "mtimeNs": "1793620127337359225",
+        "ctimeNs": "1793620127337359225"
+      }
+    },
+    "boundaries": {
+      "name": "launcher-package-link-index-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-boundaries-01.test.mjs",
+      "bytes": 8864,
+      "sha256": "ac4641b36870307619e89edf27638464937a3513bb250d828fa0ca5d6382a74e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521818084",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8864",
+        "mtimeNs": "1793621369106338046",
+        "ctimeNs": "1793621369106338046"
+      }
+    },
+    "sealed": {
+      "name": "launcher-package-link-index-sealed-source-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-index-sealed-source-01.test.mjs",
+      "bytes": 4650,
+      "sha256": "cd265263ad4ddedc8453e21b8300afa6682c61e71b545ab80576fa89c7d17327",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521818238",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4650",
+        "mtimeNs": "1793621658073554378",
+        "ctimeNs": "1793621658073554378"
+      }
+    },
+    "parser": {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    },
+    "sealedTree": {
+      "name": "launcher-build-sealed-gzip-tree-01.mjs",
+      "bytes": 7261,
+      "sha256": "cdad0a4ec9191115180a23aee852d7b700dc278736b8dd4aa5af0b74febb4722",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521779346",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7261",
+        "mtimeNs": "1793590938043049558",
+        "ctimeNs": "1793590938043049558"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-gzip-tree-01.mjs"
+    },
+    "gzip": {
+      "name": "launcher-build-gzip-01.mjs",
+      "bytes": 4383,
+      "sha256": "ce3a3ab61a1f8cbbbceac27002e36a5556bcd325fb5cd144abd154cd3299d5d7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775776",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4383",
+        "mtimeNs": "1793586273866630841",
+        "ctimeNs": "1793586273866630841"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-gzip-01.mjs"
+    },
+    "projector": {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: rejects a partial namespace lookup and latches the failure\nok 1 - rejects a partial namespace lookup and latches the failure\n  ---\n  duration_ms: 1.229417\n  type: 'test'\n  ...\n# Subtest: seals the complete expected namespace and resolves through its compact lookup\nok 2 - seals the complete expected namespace and resolves through its compact lookup\n  ---\n  duration_ms: 0.478333\n  type: 'test'\n  ...\n# Subtest: seals an empty complete namespace and returns no link for its root\nok 3 - seals an empty complete namespace and returns no link for its root\n  ---\n  duration_ms: 1.366667\n  type: 'test'\n  ...\n# Subtest: seals ordered rows and supplies the complete namespace to the pure resolver\nok 4 - seals ordered rows and supplies the complete namespace to the pure resolver\n  ---\n  duration_ms: 0.349542\n  type: 'test'\n  ...\n# Subtest: stores an absolute target as data while the separate resolver rejects it\nok 5 - stores an absolute target as data while the separate resolver rejects it\n  ---\n  duration_ms: 0.413792\n  type: 'test'\n  ...\n# Subtest: fails stickily when the complete expected row count is missing\nok 6 - fails stickily when the complete expected row count is missing\n  ---\n  duration_ms: 0.304292\n  type: 'test'\n  ...\n# Subtest: rejects an extra row against a zero-row index and latches failure\nok 7 - rejects an extra row against a zero-row index and latches failure\n  ---\n  duration_ms: 0.108208\n  type: 'test'\n  ...\n# Subtest: rejects a descriptor digest mismatch at seal and latches failure\nok 8 - rejects a descriptor digest mismatch at seal and latches failure\n  ---\n  duration_ms: 0.218708\n  type: 'test'\n  ...\n# Subtest: rejects duplicate link paths and latches failure\nok 9 - rejects duplicate link paths and latches failure\n  ---\n  duration_ms: 0.262\n  type: 'test'\n  ...\n# Subtest: rejects malformed row keys and latches failure\nok 10 - rejects malformed row keys and latches failure\n  ---\n  duration_ms: 0.256375\n  type: 'test'\n  ...\n# Subtest: rejects invalid roots, counts, and descriptor digests\nok 11 - rejects invalid roots, counts, and descriptor digests\n  ---\n  duration_ms: 0.284834\n  type: 'test'\n  ...\n# Subtest: rejects noncanonical, outside, deep, or invalid-UTF8 paths\nok 12 - rejects noncanonical, outside, deep, or invalid-UTF8 paths\n  ---\n  duration_ms: 0.310916\n  type: 'test'\n  ...\n# Subtest: rejects empty, oversized, NUL, and invalid-UTF8 literal targets\nok 13 - rejects empty, oversized, NUL, and invalid-UTF8 literal targets\n  ---\n  duration_ms: 0.145667\n  type: 'test'\n  ...\n# Subtest: snapshots caller row data when adding it\nok 14 - snapshots caller row data when adding it\n  ---\n  duration_ms: 0.101166\n  type: 'test'\n  ...\n# Subtest: snapshots constructor options before caller mutation\nok 15 - snapshots constructor options before caller mutation\n  ---\n  duration_ms: 0.100959\n  type: 'test'\n  ...\n# Subtest: makes add-after-seal failure sticky\nok 16 - makes add-after-seal failure sticky\n  ---\n  duration_ms: 0.207417\n  type: 'test'\n  ...\n# Subtest: rejects invalid lookup paths after sealing and latches failure\nok 17 - rejects invalid lookup paths after sealing and latches failure\n  ---\n  duration_ms: 0.086292\n  type: 'test'\n  ...\n# Subtest: fails before completing the namespace when encoded metadata budget is exceeded\nok 18 - fails before completing the namespace when encoded metadata budget is exceeded\n  ---\n  duration_ms: 12.5885\n  type: 'test'\n  ...\n# Subtest: source seals precede index seal and complete namespace lookup\nok 19 - source seals precede index seal and complete namespace lookup\n  ---\n  duration_ms: 14.174292\n  type: 'test'\n  ...\n# Subtest: unfinished source EOF cannot expose an index even after every expected row\nok 20 - unfinished source EOF cannot expose an index even after every expected row\n  ---\n  duration_ms: 6.830458\n  type: 'test'\n  ...\n# Subtest: source close failure cannot expose an index after every expected row\nok 21 - source close failure cannot expose an index after every expected row\n  ---\n  duration_ms: 6.446666\n  type: 'test'\n  ...\n1..21\n# tests 21\n# suites 0\n# pass 21\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 67.194042\n",
+  "stderr": "",
+  "tests": 21,
+  "passed": 21,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "pureAndPrivateArchiveFixtures": true,
+  "sourceAndTestPinsUnchanged": true,
+  "noPackageOrCurrentStageEffects": true
+}
