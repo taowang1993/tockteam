@@ -1,0 +1,18 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createCopyingTreeVerifier } from './launcher-package-copying-tree-01.mjs'
+import { copyingTreeFixture } from './launcher-package-copying-tree-fixture-01.mjs'
+
+test('stops an unexpected source name before reading or copying that file',()=>{
+ const f=copyingTreeFixture()
+ f.names.set('tree',['0-unexpected','data','empty','link'])
+ const tree=createCopyingTreeVerifier(f.source,f.copy,{...f.options,expectedEntries:5,expectedFiles:2,expectedFileBytes:2})
+ assert.equal(tree.consume(f.rows[0]),undefined)
+ assert.throws(()=>tree.consume(f.rows[1]),/Current path differs from the expected inventory/)
+ assert.equal(f.writes.length,1)
+ assert.equal(f.writes[0].kind,'directory')
+ assert.equal(f.readPaths.includes('tree/0-unexpected'),false)
+ assert.equal(f.readPaths.includes('tree/data'),false)
+ assert.throws(()=>tree.finish())
+ assert.equal(f.finishes.length,0)
+})

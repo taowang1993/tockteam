@@ -1,0 +1,361 @@
+{
+  "schema": "launcher-package-copying-tree-root-admission/v1",
+  "sourceHead": "86faa020b54668052b73fc48eb6720706506c94a",
+  "pins": [
+    {
+      "name": "launcher-package-copying-tree-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-01.mjs",
+      "bytes": 2563,
+      "sha256": "8aa545db6025a9897be48e55b1b398713c9762a1e5d3ef5bd4b3d731a200067b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814691",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2563",
+        "mtimeNs": "1793618255449739512",
+        "ctimeNs": "1793618255449739512"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-fixture-01.mjs",
+      "bytes": 1622,
+      "sha256": "e1e4d9cabbb5d732f77055284d903aebc54296aedb1012aa5422778e11dd3612",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814692",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1622",
+        "mtimeNs": "1793618114511172573",
+        "ctimeNs": "1793618114511172573"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-01.test.mjs",
+      "bytes": 1957,
+      "sha256": "0ed9099c5859297beed424e84ad0c16c2060491a3251f5ce66c08d68ec71149e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814693",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1957",
+        "mtimeNs": "1793618214229614647",
+        "ctimeNs": "1793618214229614647"
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-boundaries-01.test.mjs",
+      "bytes": 8536,
+      "sha256": "455a7691cac580d131e9ea6bac93f63b2c99dea64d5a3b740669c39f5f765723",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814841",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8536",
+        "mtimeNs": "1793618431177809651",
+        "ctimeNs": "1793618431177809651"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-sealed-source-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-sealed-source-01.test.mjs",
+      "bytes": 4505,
+      "sha256": "5687790a68621ff614835c29ea0999f9a024fbb98ba05f05541817fb86e63990",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814855",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4505",
+        "mtimeNs": "1793618472395345705",
+        "ctimeNs": "1793618472395345705"
+      }
+    },
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    },
+    {
+      "name": "launcher-build-sealed-gzip-tree-01.mjs",
+      "bytes": 7261,
+      "sha256": "cdad0a4ec9191115180a23aee852d7b700dc278736b8dd4aa5af0b74febb4722",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521779346",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7261",
+        "mtimeNs": "1793590938043049558",
+        "ctimeNs": "1793590938043049558"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-gzip-tree-01.mjs"
+    },
+    {
+      "name": "launcher-build-gzip-01.mjs",
+      "bytes": 4383,
+      "sha256": "ce3a3ab61a1f8cbbbceac27002e36a5556bcd325fb5cd144abd154cd3299d5d7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775776",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4383",
+        "mtimeNs": "1793586273866630841",
+        "ctimeNs": "1793586273866630841"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-gzip-01.mjs"
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    },
+    {
+      "name": "launcher-package-copying-tree-stub-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-stub-01.mjs",
+      "bytes": 103,
+      "sha256": "4a44c5a287c9d1084235b8bfbf0b35557790019c16893ddae4e19ec657e95311",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814722",
+        "uid": "501",
+        "mode": "33152",
+        "size": "103",
+        "mtimeNs": "1793618146120578008",
+        "ctimeNs": "1793618146120578008"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-first-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-first-implementation-01.mjs",
+      "bytes": 957,
+      "sha256": "7ecccb9c5ed60323cbf809c7f5101641793d28e4f33e69de48fc15b7d854a3e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814797",
+        "uid": "501",
+        "mode": "33152",
+        "size": "957",
+        "mtimeNs": "1793618255445680726",
+        "ctimeNs": "1793618255445680726"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-first-test-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-first-test-01.txt",
+      "bytes": 943,
+      "sha256": "07e4f60745230f28500d2befe300b38134f01fb458d4647438250a504e486200",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814777",
+        "uid": "501",
+        "mode": "33152",
+        "size": "943",
+        "mtimeNs": "1793618214224924521",
+        "ctimeNs": "1793618214224924521"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-sealed-source-before-import-fix-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-sealed-source-before-import-fix-01.txt",
+      "bytes": 4498,
+      "sha256": "bf11a98782f6aa4ecb10efe026a42dd35ea5e3810f77ec6dd80e4e69f17a6bca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814914",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4498",
+        "mtimeNs": "1793618472391282918",
+        "ctimeNs": "1793618472391282918"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-red-01.json",
+      "bytes": 4498,
+      "sha256": "ae1aed901bb9c9bb6bcf8cd88079827c71ea5bdeefad3585bdb7d035804fbbbc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814703",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4498",
+        "mtimeNs": "1793618123844819894",
+        "ctimeNs": "1793618123844819894"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-green-01.json",
+      "bytes": 3832,
+      "sha256": "83a086b4801e447e761162664957e7e1ab7a72a596ca03ab466592f3f9be2c61",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814726",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3832",
+        "mtimeNs": "1793618151058754208",
+        "ctimeNs": "1793618151058754208"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-red-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-red-02.json",
+      "bytes": 5291,
+      "sha256": "9d1cc8b3646893c9d546a7dd6f26f4e6cead6a872e0c9ff06ea4ad7bb234ef54",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814779",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5291",
+        "mtimeNs": "1793618217614042002",
+        "ctimeNs": "1793618217614042002"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-green-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-green-02.json",
+      "bytes": 4061,
+      "sha256": "6bf4967fa2f27692b8cd9416c8cbe0e5339b65c4b6dacd5d43321e8c7222eaf0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814802",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4061",
+        "mtimeNs": "1793618259257696595",
+        "ctimeNs": "1793618259257696595"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-aggregate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-aggregate-01.json",
+      "bytes": 11969,
+      "sha256": "a17095c734a7d2c3de902f37eef94c5a819dd28757e2ec46e100d4434716e9a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814933",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11969",
+        "mtimeNs": "1793618482265599698",
+        "ctimeNs": "1793618482265599698"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-sealed-source-run-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-sealed-source-run-01.json",
+      "bytes": 8663,
+      "sha256": "e6bbb8b3d23f186e4cd034f387565e7b0e23ede838d8a696aa64256724a6ce4d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814893",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8663",
+        "mtimeNs": "1793618438734899237",
+        "ctimeNs": "1793618438734899237"
+      }
+    },
+    {
+      "name": "launcher-package-copying-tree-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-review-01.json",
+      "bytes": 6693,
+      "sha256": "54c902c1139a10b1da46f29c50d6fb62627e7aecb0965de9048476502e8466de",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814961",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6693",
+        "mtimeNs": "1793618566095198246",
+        "ctimeNs": "1793618566095198246"
+      }
+    }
+  ],
+  "allThreeReferencesApplied": true,
+  "reviewAdmitted": true,
+  "confirmedFindings": 0,
+  "genuineCycles": [
+    {
+      "red": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "green": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      }
+    },
+    {
+      "red": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1
+      },
+      "green": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      }
+    }
+  ],
+  "focusedAggregate": {
+    "tests": 23,
+    "pass": 23,
+    "fail": 0,
+    "skip": 0,
+    "cancel": 0
+  },
+  "setupFailureNotBehaviorRed": true,
+  "setupImportOnlyCorrected": true,
+  "scope": "Trusted copy-port bridge and small authenticated gzip fixtures. Copies remain provisional. Actual Node directory/link/owner adapter and complete destination hash inventory remain open.",
+  "noActualPackageOwnerOrGo": true
+}

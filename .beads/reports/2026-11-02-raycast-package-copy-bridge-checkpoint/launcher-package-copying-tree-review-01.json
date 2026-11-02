@@ -1,0 +1,164 @@
+{
+  "schema": "launcher-package-copying-tree-review/v1",
+  "confirmedFindingCount": 0,
+  "verdict": "No confirmed material findings in the source-inventory-to-copy bridge within the reviewed scope.",
+  "reviewApplied": [
+    {
+      "reference": "code-simplification.md",
+      "application": "The bridge reuses the accepted inventory tree verifier and adds only the synchronous copy callbacks and provisional-state tracking needed to connect verified source rows to copying."
+    },
+    {
+      "reference": "security-and-hardening.md",
+      "application": "Checked callback ordering, sticky failures, source completion gates, and explicit separation between trusted copy ports and the unimplemented filesystem adapter."
+    },
+    {
+      "reference": "performance-optimization.md",
+      "application": "The copy port supplies each file measurement, avoiding a second source payload read; destination verification remains a later complete-tree pass."
+    }
+  ],
+  "pins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-01.mjs",
+      "bytes": 2563,
+      "sha256": "8aa545db6025a9897be48e55b1b398713c9762a1e5d3ef5bd4b3d731a200067b",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814691",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2563",
+        "mtimeNs": "1793618255449739512",
+        "ctimeNs": "1793618255449739512"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-fixture-01.mjs",
+      "bytes": 1622,
+      "sha256": "e1e4d9cabbb5d732f77055284d903aebc54296aedb1012aa5422778e11dd3612",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814692",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1622",
+        "mtimeNs": "1793618114511172573",
+        "ctimeNs": "1793618114511172573"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-01.test.mjs",
+      "bytes": 1957,
+      "sha256": "0ed9099c5859297beed424e84ad0c16c2060491a3251f5ce66c08d68ec71149e",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814693",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1957",
+        "mtimeNs": "1793618214229614647",
+        "ctimeNs": "1793618214229614647"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-boundaries-01.test.mjs",
+      "bytes": 8536,
+      "sha256": "455a7691cac580d131e9ea6bac93f63b2c99dea64d5a3b740669c39f5f765723",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814841",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8536",
+        "mtimeNs": "1793618431177809651",
+        "ctimeNs": "1793618431177809651"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-sealed-source-01.test.mjs",
+      "bytes": 4505,
+      "sha256": "5687790a68621ff614835c29ea0999f9a024fbb98ba05f05541817fb86e63990",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814855",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4505",
+        "mtimeNs": "1793618472395345705",
+        "ctimeNs": "1793618472395345705"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-aggregate-01.json",
+      "bytes": 11969,
+      "sha256": "a17095c734a7d2c3de902f37eef94c5a819dd28757e2ec46e100d4434716e9a4",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521814933",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11969",
+        "mtimeNs": "1793618482265599698",
+        "ctimeNs": "1793618482265599698"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-gzip-tree-01.mjs",
+      "bytes": 7261,
+      "sha256": "cdad0a4ec9191115180a23aee852d7b700dc278736b8dd4aa5af0b74febb4722",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521779346",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7261",
+        "mtimeNs": "1793590938043049558",
+        "ctimeNs": "1793590938043049558"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      }
+    }
+  ],
+  "evidence": {
+    "savedAggregate": {
+      "status": 0,
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "coverage": "The reviewed bridge tests reject an unexpected inventory name before stat/copy of that path, exercise mixed directory/file/symlink rows through the copy ports, and preserve provisional status. The aggregate adds sealed-source cases: valid source completion still leaves copies provisional; incomplete inventory EOF and source close failure block copy finalization after provisional rows; source hash preflight failure occurs before a copy consumer is created.",
+    "integration": "The bridge requires source.finish before copy.finish, then keeps copiesProvisional true through verifyPostRead. The aggregate binds the bridge, fixture, tests, accepted tree verifier and source-seal/parser/projector dependencies."
+  },
+  "limitations": [
+    "Copy ports are trusted and simulated by these bridge tests; no actual Node filesystem directory/symlink/owner adapter is reviewed here.",
+    "The caller must authenticate and seal the complete source archive before accepting finish, and must perform complete destination content-hash plus name, mode, and link inventory verification before any builder reads the copy.",
+    "Owner/marker and higher-ancestor guards remain caller responsibilities. No actual owner, GO, private package phase, builder, signing, app, native runtime, GUI, or full-goal acceptance is approved by this review."
+  ]
+}

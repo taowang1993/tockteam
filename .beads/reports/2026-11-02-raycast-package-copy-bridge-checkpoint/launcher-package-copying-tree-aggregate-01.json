@@ -1,0 +1,202 @@
+{
+  "schema": "launcher-package-copying-tree-test-run/v1",
+  "phase": "COPY BRIDGE BOUNDARIES AND SOURCE SEALS",
+  "command": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-boundaries-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-sealed-source-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "pins": {
+    "module": {
+      "name": "launcher-package-copying-tree-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-01.mjs",
+      "bytes": 2563,
+      "sha256": "8aa545db6025a9897be48e55b1b398713c9762a1e5d3ef5bd4b3d731a200067b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814691",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2563",
+        "mtimeNs": "1793618255449739512",
+        "ctimeNs": "1793618255449739512"
+      }
+    },
+    "fixture": {
+      "name": "launcher-package-copying-tree-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-fixture-01.mjs",
+      "bytes": 1622,
+      "sha256": "e1e4d9cabbb5d732f77055284d903aebc54296aedb1012aa5422778e11dd3612",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814692",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1622",
+        "mtimeNs": "1793618114511172573",
+        "ctimeNs": "1793618114511172573"
+      }
+    },
+    "test": {
+      "name": "launcher-package-copying-tree-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-01.test.mjs",
+      "bytes": 1957,
+      "sha256": "0ed9099c5859297beed424e84ad0c16c2060491a3251f5ce66c08d68ec71149e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814693",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1957",
+        "mtimeNs": "1793618214229614647",
+        "ctimeNs": "1793618214229614647"
+      }
+    },
+    "verifier": {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      }
+    },
+    "boundaries": {
+      "name": "launcher-package-copying-tree-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-boundaries-01.test.mjs",
+      "bytes": 8536,
+      "sha256": "455a7691cac580d131e9ea6bac93f63b2c99dea64d5a3b740669c39f5f765723",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814841",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8536",
+        "mtimeNs": "1793618431177809651",
+        "ctimeNs": "1793618431177809651"
+      }
+    },
+    "sealed": {
+      "name": "launcher-package-copying-tree-sealed-source-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-copying-tree-sealed-source-01.test.mjs",
+      "bytes": 4505,
+      "sha256": "5687790a68621ff614835c29ea0999f9a024fbb98ba05f05541817fb86e63990",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521814855",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4505",
+        "mtimeNs": "1793618472395345705",
+        "ctimeNs": "1793618472395345705"
+      }
+    },
+    "parser": {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    },
+    "sealedTree": {
+      "name": "launcher-build-sealed-gzip-tree-01.mjs",
+      "bytes": 7261,
+      "sha256": "cdad0a4ec9191115180a23aee852d7b700dc278736b8dd4aa5af0b74febb4722",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521779346",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7261",
+        "mtimeNs": "1793590938043049558",
+        "ctimeNs": "1793590938043049558"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-gzip-tree-01.mjs"
+    },
+    "gzip": {
+      "name": "launcher-build-gzip-01.mjs",
+      "bytes": 4383,
+      "sha256": "ce3a3ab61a1f8cbbbceac27002e36a5556bcd325fb5cd144abd154cd3299d5d7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775776",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4383",
+        "mtimeNs": "1793586273866630841",
+        "ctimeNs": "1793586273866630841"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-gzip-01.mjs"
+    },
+    "projector": {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: stops an unexpected source name before reading or copying that file\nok 1 - stops an unexpected source name before reading or copying that file\n  ---\n  duration_ms: 1.840209\n  type: 'test'\n  ...\n# Subtest: copies only verified mixed rows through the copy hash port and finishes once\nok 2 - copies only verified mixed rows through the copy hash port and finishes once\n  ---\n  duration_ms: 1.011833\n  type: 'test'\n  ...\n# Subtest: rejects extra row keys without invoking a destination callback for that row\nok 3 - rejects extra row keys without invoking a destination callback for that row\n  ---\n  duration_ms: 1.863583\n  type: 'test'\n  ...\n# Subtest: rejects a source directory mode mismatch before copying that directory\nok 4 - rejects a source directory mode mismatch before copying that directory\n  ---\n  duration_ms: 0.324209\n  type: 'test'\n  ...\n# Subtest: rejects a source file mode mismatch before invoking its file copy callback\nok 5 - rejects a source file mode mismatch before invoking its file copy callback\n  ---\n  duration_ms: 0.335291\n  type: 'test'\n  ...\n# Subtest: rejects a source link-target mismatch before copying the link\nok 6 - rejects a source link-target mismatch before copying the link\n  ---\n  duration_ms: 0.432459\n  type: 'test'\n  ...\n# Subtest: keeps a provisional file copy failed when its measured source digest is wrong\nok 7 - keeps a provisional file copy failed when its measured source digest is wrong\n  ---\n  duration_ms: 0.230542\n  type: 'test'\n  ...\n# Subtest: latches a directory callback error before later rows or finish\nok 8 - latches a directory callback error before later rows or finish\n  ---\n  duration_ms: 0.12575\n  type: 'test'\n  ...\n# Subtest: latches a file callback error after the source row reaches its copy port\nok 9 - latches a file callback error after the source row reaches its copy port\n  ---\n  duration_ms: 0.113084\n  type: 'test'\n  ...\n# Subtest: latches a falsy symlink callback error\nok 10 - latches a falsy symlink callback error\n  ---\n  duration_ms: 0.302917\n  type: 'test'\n  ...\n# Subtest: latches a falsy finish callback error\nok 11 - latches a falsy finish callback error\n  ---\n  duration_ms: 0.376833\n  type: 'test'\n  ...\n# Subtest: rejects missing and asynchronous copy ports before reading source rows\nok 12 - rejects missing and asynchronous copy ports before reading source rows\n  ---\n  duration_ms: 0.350041\n  type: 'test'\n  ...\n# Subtest: rejects thenable copy ports, absorbs their rejection, and latches the failure\nok 13 - rejects thenable copy ports, absorbs their rejection, and latches the failure\n  ---\n  duration_ms: 0.154041\n  type: 'test'\n  ...\n# Subtest: a post-read request before finish fails sticky without invoking copy finish\nok 14 - a post-read request before finish fails sticky without invoking copy finish\n  ---\n  duration_ms: 0.115416\n  type: 'test'\n  ...\n# Subtest: refuses source rows after finish\nok 15 - refuses source rows after finish\n  ---\n  duration_ms: 0.267625\n  type: 'test'\n  ...\n# Subtest: post-read name drift rejects while copied outputs remain provisional\nok 16 - post-read name drift rejects while copied outputs remain provisional\n  ---\n  duration_ms: 0.256333\n  type: 'test'\n  ...\n# Subtest: post-read metadata drift rejects while copied outputs remain provisional\nok 17 - post-read metadata drift rejects while copied outputs remain provisional\n  ---\n  duration_ms: 0.190917\n  type: 'test'\n  ...\n# Subtest: snapshots the caller row before a copy callback mutates it\nok 18 - snapshots the caller row before a copy callback mutates it\n  ---\n  duration_ms: 0.138583\n  type: 'test'\n  ...\n# Subtest: rejects a file copy result that is not marked provisional and latches failure\nok 19 - rejects a file copy result that is not marked provisional and latches failure\n  ---\n  duration_ms: 0.114667\n  type: 'test'\n  ...\n# Subtest: sealed archive completes source verification while copied output stays provisional\nok 20 - sealed archive completes source verification while copied output stays provisional\n  ---\n  duration_ms: 12.8975\n  type: 'test'\n  ...\n# Subtest: unfinished inventory EOF prevents finalization after provisional rows were copied\nok 21 - unfinished inventory EOF prevents finalization after provisional rows were copied\n  ---\n  duration_ms: 7.043625\n  type: 'test'\n  ...\n# Subtest: source close failure prevents copy finalization after all provisional rows\nok 22 - source close failure prevents copy finalization after all provisional rows\n  ---\n  duration_ms: 6.094625\n  type: 'test'\n  ...\n# Subtest: source hash preflight fails before creating any copy consumer\nok 23 - source hash preflight fails before creating any copy consumer\n  ---\n  duration_ms: 4.830125\n  type: 'test'\n  ...\n1..23\n# tests 23\n# suites 0\n# pass 23\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.222708\n",
+  "stderr": "",
+  "tests": 23,
+  "passed": 23,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "purePortsAndPrivateArchiveFixture": true,
+  "sourceAndTestPinsUnchanged": true,
+  "noPackageOrCurrentStageEffects": true
+}
