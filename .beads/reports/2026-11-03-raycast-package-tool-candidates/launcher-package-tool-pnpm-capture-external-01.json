@@ -1,0 +1,60 @@
+{
+  "schema": "launcher-package-readonly-candidate-external-terminal/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "consumer": {
+    "name": "launcher-package-tool-pnpm-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-01.mjs",
+    "bytes": 14005,
+    "sha256": "09edf5062c3080be9d27290d68928966e2e6a44591ba60afaf161d5837dc91c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521834857",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14005",
+      "mtimeNs": "1793631756173183263",
+      "ctimeNs": "1793631756173183263"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "admission": {
+    "name": "launcher-package-tool-pnpm-capture-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-admission-01.json",
+    "bytes": 3166,
+    "sha256": "a6771a0b778ada5b5794a8b353f81255ed2c2468821bfccc4be26d28c1425e9a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835166",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3166",
+      "mtimeNs": "1793632357307533083",
+      "ctimeNs": "1793632357307533083"
+    }
+  },
+  "startedAtMs": 1793632357310,
+  "observedAtMs": 1793632358055,
+  "elapsedMs": 745,
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"result\":{\"name\":\"launcher-package-tool-pnpm-candidate-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-result-01.json\",\"bytes\":5593,\"sha256\":\"a5376cda1bf1c41a9e69ac50503f00a271ef2f0f8d5f14755a1018c20759657e\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521835170\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5593\",\"mtimeNs\":\"1793632358048689917\",\"ctimeNs\":\"1793632358048689917\"}},\"dataset\":{\"name\":\"launcher-package-tool-pnpm-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-01.json\",\"bytes\":353381,\"sha256\":\"ce8e64ba3f1dd2cbb0ec48a44210414c8c55dd19b7b83a50014977e4243afd20\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521835169\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"353381\",\"mtimeNs\":\"1793632358037056961\",\"ctimeNs\":\"1793632358037056961\"}},\"counts\":{\"entries\":1103,\"files\":895,\"directories\":208,\"symlinks\":0,\"fileBytes\":36803640},\"executionAdmitted\":false}\n",
+  "stderr": "{\"phase\":\"pnpm\",\"status\":\"capturing\",\"readOnlyCandidate\":true}\n{\"phase\":\"pnpm\",\"status\":\"candidate-saved\",\"counts\":{\"entries\":1103,\"files\":895,\"directories\":208,\"symlinks\":0,\"fileBytes\":36803640},\"executionAdmitted\":false}\n",
+  "observedSynchronousTerminal": true,
+  "workerHasNoDescendantSpawns": true,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

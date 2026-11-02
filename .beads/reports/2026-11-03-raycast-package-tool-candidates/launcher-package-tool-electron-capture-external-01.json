@@ -1,0 +1,61 @@
+{
+  "schema": "launcher-package-readonly-candidate-external-terminal/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "role": "electron",
+  "consumer": {
+    "name": "launcher-package-tool-electron-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-01.mjs",
+    "bytes": 14009,
+    "sha256": "1c8ece9cabb73e02dbbb3240bbb5eca8f82506509cd5d17c19305f8af3be6412",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835208",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14009",
+      "mtimeNs": "1793632451153982189",
+      "ctimeNs": "1793632451153982189"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "admission": {
+    "name": "launcher-package-tool-electron-capture-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-admission-01.json",
+    "bytes": 3222,
+    "sha256": "c113bb85b9c343944d6170f334349b553116044ddaabcbd2a6f527a31dd99ee5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835300",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3222",
+      "mtimeNs": "1793632656756049207",
+      "ctimeNs": "1793632656756049207"
+    }
+  },
+  "startedAtMs": 1793632656759,
+  "observedAtMs": 1793632657715,
+  "elapsedMs": 956,
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"result\":{\"name\":\"launcher-package-tool-electron-candidate-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-result-01.json\",\"bytes\":5685,\"sha256\":\"2a2f2c0e4f8ec5ef50f75e2d26f9ba5ecf2e3511f4b1f780ed66aff3d0b1e73b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521835304\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5685\",\"mtimeNs\":\"1793632657708166168\",\"ctimeNs\":\"1793632657708166168\"}},\"dataset\":{\"name\":\"launcher-package-tool-electron-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-01.json\",\"bytes\":207124,\"sha256\":\"06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521835303\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"207124\",\"mtimeNs\":\"1793632657695427817\",\"ctimeNs\":\"1793632657695427817\"}},\"counts\":{\"entries\":602,\"files\":274,\"directories\":314,\"symlinks\":14,\"fileBytes\":301152514},\"executionAdmitted\":false}\n",
+  "stderr": "{\"phase\":\"electron\",\"status\":\"capturing\",\"readOnlyCandidate\":true}\n{\"phase\":\"electron\",\"status\":\"candidate-saved\",\"counts\":{\"entries\":602,\"files\":274,\"directories\":314,\"symlinks\":14,\"fileBytes\":301152514},\"executionAdmitted\":false}\n",
+  "observedSynchronousTerminal": true,
+  "workerHasNoDescendantSpawns": true,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

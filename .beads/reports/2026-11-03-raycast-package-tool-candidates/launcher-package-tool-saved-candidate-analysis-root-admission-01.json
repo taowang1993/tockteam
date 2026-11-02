@@ -1,0 +1,107 @@
+{
+  "schema": "launcher-package-saved-candidate-analysis-evidence-admission/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "consumer": {
+    "name": "launcher-package-tool-saved-candidate-analysis-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-02.mjs",
+    "bytes": 15905,
+    "sha256": "b49261c2ae32ae41770146ad84abcfac9cb8d3448e573e094d9059f42275ff30",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15905",
+      "mtimeNs": "1793632893540993446",
+      "ctimeNs": "1793632893540993446"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "externalTerminal": {
+    "name": "launcher-package-tool-saved-candidate-analysis-external-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-external-01.json",
+    "bytes": 2914,
+    "sha256": "9eef3ee16c6c7a37ab1a9d5ab0ebf1cdd607672d1e34be475b3f5f96de344cf8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835521",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2914",
+      "mtimeNs": "1793633166792729109",
+      "ctimeNs": "1793633166792729109"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "result": {
+    "name": "launcher-package-tool-saved-candidate-analysis-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-01.json",
+    "bytes": 25265,
+    "sha256": "7964bd472ed6a87e4ca3ebd90d699366e0369d0b2984bb57de168991e5c5fb81",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835520",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25265",
+      "mtimeNs": "1793633166785073817",
+      "ctimeNs": "1793633166785073817"
+    }
+  },
+  "observations": [
+    {
+      "role": "pnpm",
+      "counts": {
+        "entries": 1103,
+        "files": 895,
+        "directories": 208,
+        "symlinks": 0,
+        "fileBytes": 36803640
+      },
+      "linksResolved": 0
+    },
+    {
+      "role": "electron",
+      "counts": {
+        "entries": 602,
+        "files": 274,
+        "directories": 314,
+        "symlinks": 14,
+        "fileBytes": 301152514
+      },
+      "linksResolved": 14
+    },
+    {
+      "role": "electron-builder",
+      "counts": {
+        "entries": 38,
+        "files": 33,
+        "directories": 5,
+        "symlinks": 0,
+        "fileBytes": 91730
+      },
+      "linksResolved": 0
+    }
+  ],
+  "savedMetadataSealed": true,
+  "all14CapturedElectronLinksResolveInsideSavedExistingNamespace": true,
+  "noPackageFilesystemLinkFollowing": true,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "noPackageOwnerGoAcquisitionBuilderSigningAppNativeInstalledEffects": true,
+  "wholeGoalComplete": false
+}

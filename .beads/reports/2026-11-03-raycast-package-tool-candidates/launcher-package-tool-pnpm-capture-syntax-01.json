@@ -1,0 +1,42 @@
+{
+  "schema": "launcher-package-candidate-syntax/v1",
+  "consumer": {
+    "name": "launcher-package-tool-pnpm-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-01.mjs",
+    "bytes": 14005,
+    "sha256": "09edf5062c3080be9d27290d68928966e2e6a44591ba60afaf161d5837dc91c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521834857",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14005",
+      "mtimeNs": "1793631756173183263",
+      "ctimeNs": "1793631756173183263"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "argv": [
+    "--check",
+    "--input-type=module"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "",
+  "stderr": "",
+  "executesConsumer": false
+}

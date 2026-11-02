@@ -1,0 +1,662 @@
+{
+  "schema": "launcher-package-tool-saved-candidate-analysis/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "inputs": [
+    {
+      "accepted": {
+        "name": "launcher-package-tool-pnpm-candidate-admission-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-admission-01.json",
+        "bytes": 3116,
+        "sha256": "32fdc363b782d8d51c284632951ed713868e8d79e412350b12c43dcdc1d8fed3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835172",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3116",
+          "mtimeNs": "1793632358193944187",
+          "ctimeNs": "1793632358193944187"
+        }
+      },
+      "terminal": {
+        "name": "launcher-package-tool-pnpm-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-external-01.json",
+        "bytes": 3231,
+        "sha256": "d2679024239824c0c445227cdd18d07991ba068e25afe287c2d7d22ea66c5060",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835171",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3231",
+          "mtimeNs": "1793632358056396486",
+          "ctimeNs": "1793632358056396486"
+        }
+      },
+      "result": {
+        "name": "launcher-package-tool-pnpm-candidate-result-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-result-01.json",
+        "bytes": 5593,
+        "sha256": "a5376cda1bf1c41a9e69ac50503f00a271ef2f0f8d5f14755a1018c20759657e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835170",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5593",
+          "mtimeNs": "1793632358048689917",
+          "ctimeNs": "1793632358048689917"
+        }
+      },
+      "dataset": {
+        "name": "launcher-package-tool-pnpm-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-01.json",
+        "bytes": 353381,
+        "sha256": "ce8e64ba3f1dd2cbb0ec48a44210414c8c55dd19b7b83a50014977e4243afd20",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835169",
+          "uid": "501",
+          "mode": "33152",
+          "size": "353381",
+          "mtimeNs": "1793632358037056961",
+          "ctimeNs": "1793632358037056961"
+        }
+      },
+      "counts": {
+        "entries": 1103,
+        "files": 895,
+        "directories": 208,
+        "symlinks": 0,
+        "fileBytes": 36803640
+      },
+      "elapsedMs": 745,
+      "toolExecutionAdmitted": false
+    },
+    {
+      "role": "electron",
+      "accepted": {
+        "name": "launcher-package-tool-electron-candidate-admission-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-admission-01.json",
+        "bytes": 3149,
+        "sha256": "8e29a7c1e68ffbe36424fc9a7557341dea22c2b13e8845d4e8c551a78e4bbfb3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835308",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3149",
+          "mtimeNs": "1793632657855640528",
+          "ctimeNs": "1793632657855640528"
+        }
+      },
+      "terminal": {
+        "name": "launcher-package-tool-electron-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-external-01.json",
+        "bytes": 3295,
+        "sha256": "bced03972ecdb5a30801af207871f30765ba462f4d2a63a3d6f8059130deb8d6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835305",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3295",
+          "mtimeNs": "1793632657715273510",
+          "ctimeNs": "1793632657715273510"
+        }
+      },
+      "result": {
+        "name": "launcher-package-tool-electron-candidate-result-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-result-01.json",
+        "bytes": 5685,
+        "sha256": "2a2f2c0e4f8ec5ef50f75e2d26f9ba5ecf2e3511f4b1f780ed66aff3d0b1e73b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835304",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5685",
+          "mtimeNs": "1793632657708166168",
+          "ctimeNs": "1793632657708166168"
+        }
+      },
+      "dataset": {
+        "name": "launcher-package-tool-electron-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-01.json",
+        "bytes": 207124,
+        "sha256": "06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835303",
+          "uid": "501",
+          "mode": "33152",
+          "size": "207124",
+          "mtimeNs": "1793632657695427817",
+          "ctimeNs": "1793632657695427817"
+        }
+      },
+      "counts": {
+        "entries": 602,
+        "files": 274,
+        "directories": 314,
+        "symlinks": 14,
+        "fileBytes": 301152514
+      },
+      "elapsedMs": 956,
+      "toolExecutionAdmitted": false
+    },
+    {
+      "role": "electron-builder",
+      "accepted": {
+        "name": "launcher-package-tool-electron-builder-candidate-admission-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-admission-01.json",
+        "bytes": 3202,
+        "sha256": "5227ea8a7d387bc28adefd80730753913f45862f0c214b9f3a60cfff5553cf50",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835325",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3202",
+          "mtimeNs": "1793632669038676256",
+          "ctimeNs": "1793632669038676256"
+        }
+      },
+      "terminal": {
+        "name": "launcher-package-tool-electron-builder-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-external-01.json",
+        "bytes": 3363,
+        "sha256": "a605666d73b885282f69399d981a1db4ee9ee0c380847033b70d2583b916feab",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835324",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3363",
+          "mtimeNs": "1793632668901625450",
+          "ctimeNs": "1793632668901625450"
+        }
+      },
+      "result": {
+        "name": "launcher-package-tool-electron-builder-candidate-result-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-result-01.json",
+        "bytes": 5864,
+        "sha256": "0ceb056ffb7fca358d48bbb03653812e6abad40bd9cc9df4cb32fb2a327afac3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835323",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5864",
+          "mtimeNs": "1793632668894572359",
+          "ctimeNs": "1793632668894572359"
+        }
+      },
+      "dataset": {
+        "name": "launcher-package-tool-electron-builder-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-01.json",
+        "bytes": 15622,
+        "sha256": "fcbc1ac0802d584069c07c086add5ea87bb45d13d6ac2ab45129faba68622753",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835322",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15622",
+          "mtimeNs": "1793632668889281802",
+          "ctimeNs": "1793632668889281802"
+        }
+      },
+      "counts": {
+        "entries": 38,
+        "files": 33,
+        "directories": 5,
+        "symlinks": 0,
+        "fileBytes": 91730
+      },
+      "elapsedMs": 126,
+      "toolExecutionAdmitted": false
+    }
+  ],
+  "codePins": [
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    },
+    {
+      "name": "launcher-build-sealed-json-array-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521784128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793593211409221673",
+        "ctimeNs": "1793593211409221673"
+      }
+    },
+    {
+      "name": "launcher-package-link-resolver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.mjs",
+      "bytes": 3759,
+      "sha256": "cf5372a035066c5ac641ac9692c4734ba088ae5f14d7dc6a1218f120afbc64eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3759",
+        "mtimeNs": "1793620127337359225",
+        "ctimeNs": "1793620127337359225"
+      }
+    }
+  ],
+  "selectedEncodedNamesBytes": 156761,
+  "encodedNamesLimit": 4194304,
+  "noTotalHeapBoundClaim": true,
+  "observations": [
+    {
+      "role": "pnpm",
+      "source": {
+        "name": "launcher-package-tool-pnpm-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-01.json",
+        "bytes": 353381,
+        "sha256": "ce8e64ba3f1dd2cbb0ec48a44210414c8c55dd19b7b83a50014977e4243afd20",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835169",
+          "uid": "501",
+          "mode": "33152",
+          "size": "353381",
+          "mtimeNs": "1793632358037056961",
+          "ctimeNs": "1793632358037056961"
+        }
+      },
+      "externalTerminal": {
+        "name": "launcher-package-tool-pnpm-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-external-01.json",
+        "bytes": 3231,
+        "sha256": "d2679024239824c0c445227cdd18d07991ba068e25afe287c2d7d22ea66c5060",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835171",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3231",
+          "mtimeNs": "1793632358056396486",
+          "ctimeNs": "1793632358056396486"
+        }
+      },
+      "package": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/package.json",
+        "bytes": 2349,
+        "sha256": "d0ffe394c8507f627cca00d09c690467efd8138e78474330631c3b200aa2c56f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482729698",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2349",
+          "mtimeNs": "1788208892384732419",
+          "ctimeNs": "1792706568153567137"
+        }
+      },
+      "base": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482665269",
+          "uid": "501",
+          "mode": "16877",
+          "size": "96",
+          "mtimeNs": "1792706568232614134",
+          "ctimeNs": "1792706568232614134"
+        }
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726118",
+          "uid": "501",
+          "mode": "16877",
+          "size": "320",
+          "mtimeNs": "1793240498421242403",
+          "ctimeNs": "1793240498421242403"
+        }
+      },
+      "counts": {
+        "entries": 1103,
+        "files": 895,
+        "directories": 208,
+        "symlinks": 0,
+        "fileBytes": 36803640
+      },
+      "sourceSeal": {
+        "rows": 1103,
+        "bytes": 353381,
+        "sha256": "ce8e64ba3f1dd2cbb0ec48a44210414c8c55dd19b7b83a50014977e4243afd20",
+        "complete": true
+      },
+      "recordsRowsSha256": "10d42542171e7234313a99ec7962eec0c2c33af22183e7d36ac4483326b69c34",
+      "allParentsTrueDirectories": true,
+      "links": [],
+      "allCapturedLinksResolveInsideExistingCapturedNamespace": true,
+      "declaredDependencyGraphAdmitted": false,
+      "toolExecutionAdmitted": false
+    },
+    {
+      "role": "electron",
+      "source": {
+        "name": "launcher-package-tool-electron-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-01.json",
+        "bytes": 207124,
+        "sha256": "06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835303",
+          "uid": "501",
+          "mode": "33152",
+          "size": "207124",
+          "mtimeNs": "1793632657695427817",
+          "ctimeNs": "1793632657695427817"
+        }
+      },
+      "externalTerminal": {
+        "name": "launcher-package-tool-electron-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-external-01.json",
+        "bytes": 3295,
+        "sha256": "bced03972ecdb5a30801af207871f30765ba462f4d2a63a3d6f8059130deb8d6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835305",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3295",
+          "mtimeNs": "1793632657715273510",
+          "ctimeNs": "1793632657715273510"
+        }
+      },
+      "package": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/package.json",
+        "bytes": 725,
+        "sha256": "75391e54038ce5fd1006aa602057d09cc8fcef670b81e406c8e98cd3bea35bee",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726088",
+          "uid": "501",
+          "mode": "33188",
+          "size": "725",
+          "mtimeNs": "1788208891885777737",
+          "ctimeNs": "1792706567953619889"
+        }
+      },
+      "base": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482665270",
+          "uid": "501",
+          "mode": "16877",
+          "size": "192",
+          "mtimeNs": "1792706567954813466",
+          "ctimeNs": "1792706567954813466"
+        }
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726066",
+          "uid": "501",
+          "mode": "16877",
+          "size": "448",
+          "mtimeNs": "1792706620203103492",
+          "ctimeNs": "1792706620203103492"
+        }
+      },
+      "counts": {
+        "entries": 602,
+        "files": 274,
+        "directories": 314,
+        "symlinks": 14,
+        "fileBytes": 301152514
+      },
+      "sourceSeal": {
+        "rows": 602,
+        "bytes": 207124,
+        "sha256": "06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f",
+        "complete": true
+      },
+      "recordsRowsSha256": "08d3235bc76aecd6a8958ee3025aebbe33db25959e1a12ccd0a7c59a005cd73d",
+      "allParentsTrueDirectories": true,
+      "links": [
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Electron Framework",
+          "literalTarget": "Versions/Current/Electron Framework",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+          "targetKind": "file",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Helpers",
+          "literalTarget": "Versions/Current/Helpers",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers",
+          "targetKind": "directory",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Libraries",
+          "literalTarget": "Versions/Current/Libraries",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries",
+          "targetKind": "directory",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Resources",
+          "literalTarget": "Versions/Current/Resources",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources",
+          "targetKind": "directory",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current",
+          "literalTarget": "A",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A",
+          "targetKind": "directory",
+          "expansions": 0
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Mantle.framework/Mantle",
+          "literalTarget": "Versions/Current/Mantle",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Mantle.framework/Versions/A/Mantle",
+          "targetKind": "file",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Mantle.framework/Resources",
+          "literalTarget": "Versions/Current/Resources",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Mantle.framework/Versions/A/Resources",
+          "targetKind": "directory",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Mantle.framework/Versions/Current",
+          "literalTarget": "A",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Mantle.framework/Versions/A",
+          "targetKind": "directory",
+          "expansions": 0
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/ReactiveObjC.framework/ReactiveObjC",
+          "literalTarget": "Versions/Current/ReactiveObjC",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC",
+          "targetKind": "file",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/ReactiveObjC.framework/Resources",
+          "literalTarget": "Versions/Current/Resources",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/ReactiveObjC.framework/Versions/A/Resources",
+          "targetKind": "directory",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/ReactiveObjC.framework/Versions/Current",
+          "literalTarget": "A",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/ReactiveObjC.framework/Versions/A",
+          "targetKind": "directory",
+          "expansions": 0
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Squirrel.framework/Resources",
+          "literalTarget": "Versions/Current/Resources",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Squirrel.framework/Versions/A/Resources",
+          "targetKind": "directory",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Squirrel.framework/Squirrel",
+          "literalTarget": "Versions/Current/Squirrel",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel",
+          "targetKind": "file",
+          "expansions": 1
+        },
+        {
+          "path": "electron/dist/Electron.app/Contents/Frameworks/Squirrel.framework/Versions/Current",
+          "literalTarget": "A",
+          "finalTarget": "electron/dist/Electron.app/Contents/Frameworks/Squirrel.framework/Versions/A",
+          "targetKind": "directory",
+          "expansions": 0
+        }
+      ],
+      "allCapturedLinksResolveInsideExistingCapturedNamespace": true,
+      "declaredDependencyGraphAdmitted": false,
+      "toolExecutionAdmitted": false
+    },
+    {
+      "role": "electron-builder",
+      "source": {
+        "name": "launcher-package-tool-electron-builder-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-01.json",
+        "bytes": 15622,
+        "sha256": "fcbc1ac0802d584069c07c086add5ea87bb45d13d6ac2ab45129faba68622753",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835322",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15622",
+          "mtimeNs": "1793632668889281802",
+          "ctimeNs": "1793632668889281802"
+        }
+      },
+      "externalTerminal": {
+        "name": "launcher-package-tool-electron-builder-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-external-01.json",
+        "bytes": 3363,
+        "sha256": "a605666d73b885282f69399d981a1db4ee9ee0c380847033b70d2583b916feab",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835324",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3363",
+          "mtimeNs": "1793632668901625450",
+          "ctimeNs": "1793632668901625450"
+        }
+      },
+      "package": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/package.json",
+        "bytes": 1653,
+        "sha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726187",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1653",
+          "mtimeNs": "1788208891363039125",
+          "ctimeNs": "1792706567959995914"
+        }
+      },
+      "base": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482665263",
+          "uid": "501",
+          "mode": "16877",
+          "size": "416",
+          "mtimeNs": "1792706567963192176",
+          "ctimeNs": "1792706567963192176"
+        }
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726081",
+          "uid": "501",
+          "mode": "16877",
+          "size": "256",
+          "mtimeNs": "1793240498413056240",
+          "ctimeNs": "1793240498413056240"
+        }
+      },
+      "counts": {
+        "entries": 38,
+        "files": 33,
+        "directories": 5,
+        "symlinks": 0,
+        "fileBytes": 91730
+      },
+      "sourceSeal": {
+        "rows": 38,
+        "bytes": 15622,
+        "sha256": "fcbc1ac0802d584069c07c086add5ea87bb45d13d6ac2ab45129faba68622753",
+        "complete": true
+      },
+      "recordsRowsSha256": "07a25abc7da0209ab408ddeaa668c3825c46a40a0a037dea75bec06c83a36b77",
+      "allParentsTrueDirectories": true,
+      "links": [],
+      "allCapturedLinksResolveInsideExistingCapturedNamespace": true,
+      "declaredDependencyGraphAdmitted": false,
+      "toolExecutionAdmitted": false
+    }
+  ],
+  "scope": "Saved package-root inventories only; no actual package payload rereads or filesystem link following",
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "noPackageOwnerGoAcquisitionBuilderSigningAppNativeInstalledEffects": true,
+  "wholeGoalComplete": false
+}

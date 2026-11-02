@@ -1,0 +1,100 @@
+{
+  "schema": "launcher-package-readonly-candidate-admission/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "consumer": {
+    "name": "launcher-package-tool-pnpm-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-01.mjs",
+    "bytes": 14005,
+    "sha256": "09edf5062c3080be9d27290d68928966e2e6a44591ba60afaf161d5837dc91c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521834857",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14005",
+      "mtimeNs": "1793631756173183263",
+      "ctimeNs": "1793631756173183263"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "review": {
+    "name": "launcher-package-tool-pnpm-capture-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-review-01.json",
+    "bytes": 1715,
+    "sha256": "76bcd6b049beb2842fe730eba7344b714fb9066f505fddff387ac38d60b345a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835164",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1715",
+      "mtimeNs": "1793632357130198989",
+      "ctimeNs": "1793632357130198989"
+    }
+  },
+  "syntax": {
+    "name": "launcher-package-tool-pnpm-capture-syntax-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-syntax-01.json",
+    "bytes": 1160,
+    "sha256": "e4c4da456203fbd3d54f162fc24a1529806b1844e866bb39d5bc3b25e0d847e4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835165",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1160",
+      "mtimeNs": "1793632357159422354",
+      "ctimeNs": "1793632357159422354"
+    }
+  },
+  "prime": {
+    "name": "beads-prime-package-candidate-23.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/beads-prime-package-candidate-23.txt",
+    "bytes": 61063,
+    "sha256": "430295842a555587e1e30c29a60a800cc8935f601d55f4f92c2f9de2a90815d3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835149",
+      "uid": "501",
+      "mode": "33152",
+      "size": "61063",
+      "mtimeNs": "1793632332283559164",
+      "ctimeNs": "1793632332283559164"
+    }
+  },
+  "role": "pnpm",
+  "root": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm",
+  "readOnly": true,
+  "caller": {
+    "argv": [
+      "--input-type=module"
+    ],
+    "stdinSource": true,
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    },
+    "timeoutMs": 600000,
+    "maxBuffer": 16384,
+    "noChildrenInWorker": true
+  },
+  "packageOwnerOrGo": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

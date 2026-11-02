@@ -1,0 +1,29 @@
+{
+  "schema": "launcher-package-tool-saved-analysis-review/v1",
+  "consumer": {
+    "name": "launcher-package-tool-saved-candidate-analysis-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-02.mjs",
+    "bytes": 15905,
+    "sha256": "b49261c2ae32ae41770146ad84abcfac9cb8d3448e573e094d9059f42275ff30",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15905",
+      "mtimeNs": "1793632893540993446",
+      "ctimeNs": "1793632893540993446"
+    }
+  },
+  "reviewer": "/root/saved_link_graph_review",
+  "confirmedFindings": 0,
+  "allThreeReferences": true,
+  "method": "Final02 actual source, pinned helpers, small capture receipts and dataset SHA values read; no consumer/capture/test execution.",
+  "eligibility": "One externally bounded clean-environment saved-metadata analysis run with Root source/Node/head/terminal/output checks.",
+  "scope": "Saved package-root captures only; not current targets, usability, dependency closure or package/tool execution.",
+  "draft01Inert": true,
+  "noDescendantProcessPath": true,
+  "noTotalHeapBoundClaim": true,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

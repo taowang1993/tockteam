@@ -1,0 +1,172 @@
+{
+  "schema": "launcher-package-tool-candidate-result/v1",
+  "state": "Provisional Until Observed Successful External Terminal",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "role": "pnpm",
+  "dataset": {
+    "name": "launcher-package-tool-pnpm-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-01.json",
+    "bytes": 353381,
+    "sha256": "ce8e64ba3f1dd2cbb0ec48a44210414c8c55dd19b7b83a50014977e4243afd20",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835169",
+      "uid": "501",
+      "mode": "33152",
+      "size": "353381",
+      "mtimeNs": "1793632358037056961",
+      "ctimeNs": "1793632358037056961"
+    }
+  },
+  "sourceRoot": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482726118",
+      "uid": "501",
+      "mode": "16877",
+      "size": "320",
+      "mtimeNs": "1793240498421242403",
+      "ctimeNs": "1793240498421242403"
+    }
+  },
+  "base": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482665269",
+      "uid": "501",
+      "mode": "16877",
+      "size": "96",
+      "mtimeNs": "1792706568232614134",
+      "ctimeNs": "1792706568232614134"
+    }
+  },
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/package.json",
+    "bytes": 2349,
+    "sha256": "d0ffe394c8507f627cca00d09c690467efd8138e78474330631c3b200aa2c56f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482729698",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2349",
+      "mtimeNs": "1788208892384732419",
+      "ctimeNs": "1792706568153567137"
+    }
+  },
+  "sourceMetadata": {
+    "name": "launcher-mac-package-local-tool-metadata-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-mac-package-local-tool-metadata-01.json",
+    "bytes": 4866,
+    "sha256": "19abffb6ef302033550cffbb450ef68a6d9600884a7568345954c8c3d7251012",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521811466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4866",
+      "mtimeNs": "1793614521825979707",
+      "ctimeNs": "1793614521825979707"
+    }
+  },
+  "sourceLayout": {
+    "name": "launcher-package-tool-candidate-layout-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-candidate-layout-01.json",
+    "bytes": 20478,
+    "sha256": "d23005b1e8cc699dd5fa33e69f9887e3bce4a7f17f6dbf07d5acd50e707fe737",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521833535",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20478",
+      "mtimeNs": "1793629660262287977",
+      "ctimeNs": "1793629660262287977"
+    }
+  },
+  "codePins": [
+    {
+      "name": "launcher-package-capture-tree-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs",
+      "bytes": 7180,
+      "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7180",
+        "mtimeNs": "1793630183709529755",
+        "ctimeNs": "1793630183709529755"
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      }
+    },
+    {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs"
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "limits": {
+    "selectedRecordsJsonBytes": 3932160,
+    "maxSingleFileBytes": 536870912,
+    "maxTotalPayloadHashBytes": 2147483648,
+    "externalWallMs": 600000
+  },
+  "counts": {
+    "entries": 1103,
+    "files": 895,
+    "directories": 208,
+    "symlinks": 0,
+    "fileBytes": 36803640
+  },
+  "metadataSha256": "3a3c0526f2f397db4b73aa17d546e49a32415a9115f0c88d0c38380ca7ef52a1",
+  "retainedRecordsJsonBytes": 349427,
+  "payloadHashBytes": 73607280,
+  "payloadHashCalls": 1790,
+  "allKnownAndCapturedIdentitiesStableAfterWrite": true,
+  "snapshotComplete": true,
+  "toolExecutionAdmitted": false,
+  "noToolOrPackageOwnerGoAcquisitionBuilderSigningAppInstalledEffects": true,
+  "wholeGoalComplete": false
+}

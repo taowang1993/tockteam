@@ -1,0 +1,925 @@
+{
+  "schema": "launcher-package-tool-candidates-checkpoint-root-admission/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "artifacts": [
+    {
+      "name": "launcher-package-tool-pnpm-candidate-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-admission-01.json",
+      "bytes": 3116,
+      "sha256": "32fdc363b782d8d51c284632951ed713868e8d79e412350b12c43dcdc1d8fed3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835172",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3116",
+        "mtimeNs": "1793632358193944187",
+        "ctimeNs": "1793632358193944187"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-capture-external-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-external-01.json",
+      "bytes": 3231,
+      "sha256": "d2679024239824c0c445227cdd18d07991ba068e25afe287c2d7d22ea66c5060",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835171",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3231",
+        "mtimeNs": "1793632358056396486",
+        "ctimeNs": "1793632358056396486"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-candidate-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-result-01.json",
+      "bytes": 5593,
+      "sha256": "a5376cda1bf1c41a9e69ac50503f00a271ef2f0f8d5f14755a1018c20759657e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835170",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5593",
+        "mtimeNs": "1793632358048689917",
+        "ctimeNs": "1793632358048689917"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-01.json",
+      "bytes": 353381,
+      "sha256": "ce8e64ba3f1dd2cbb0ec48a44210414c8c55dd19b7b83a50014977e4243afd20",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835169",
+        "uid": "501",
+        "mode": "33152",
+        "size": "353381",
+        "mtimeNs": "1793632358037056961",
+        "ctimeNs": "1793632358037056961"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-capture-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-admission-01.json",
+      "bytes": 3166,
+      "sha256": "a6771a0b778ada5b5794a8b353f81255ed2c2468821bfccc4be26d28c1425e9a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835166",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3166",
+        "mtimeNs": "1793632357307533083",
+        "ctimeNs": "1793632357307533083"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-capture-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-review-01.json",
+      "bytes": 1715,
+      "sha256": "76bcd6b049beb2842fe730eba7344b714fb9066f505fddff387ac38d60b345a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835164",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1715",
+        "mtimeNs": "1793632357130198989",
+        "ctimeNs": "1793632357130198989"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-capture-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-syntax-01.json",
+      "bytes": 1160,
+      "sha256": "e4c4da456203fbd3d54f162fc24a1529806b1844e866bb39d5bc3b25e0d847e4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835165",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1160",
+        "mtimeNs": "1793632357159422354",
+        "ctimeNs": "1793632357159422354"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-capture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-01.mjs",
+      "bytes": 14005,
+      "sha256": "09edf5062c3080be9d27290d68928966e2e6a44591ba60afaf161d5837dc91c6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521834857",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14005",
+        "mtimeNs": "1793631756173183263",
+        "ctimeNs": "1793631756173183263"
+      }
+    },
+    {
+      "name": "launcher-package-capture-tree-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs",
+      "bytes": 7180,
+      "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7180",
+        "mtimeNs": "1793630183709529755",
+        "ctimeNs": "1793630183709529755"
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      }
+    },
+    {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-candidate-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-admission-01.json",
+      "bytes": 3149,
+      "sha256": "8e29a7c1e68ffbe36424fc9a7557341dea22c2b13e8845d4e8c551a78e4bbfb3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835308",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3149",
+        "mtimeNs": "1793632657855640528",
+        "ctimeNs": "1793632657855640528"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-capture-external-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-external-01.json",
+      "bytes": 3295,
+      "sha256": "bced03972ecdb5a30801af207871f30765ba462f4d2a63a3d6f8059130deb8d6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835305",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3295",
+        "mtimeNs": "1793632657715273510",
+        "ctimeNs": "1793632657715273510"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-candidate-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-result-01.json",
+      "bytes": 5685,
+      "sha256": "2a2f2c0e4f8ec5ef50f75e2d26f9ba5ecf2e3511f4b1f780ed66aff3d0b1e73b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835304",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5685",
+        "mtimeNs": "1793632657708166168",
+        "ctimeNs": "1793632657708166168"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-01.json",
+      "bytes": 207124,
+      "sha256": "06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835303",
+        "uid": "501",
+        "mode": "33152",
+        "size": "207124",
+        "mtimeNs": "1793632657695427817",
+        "ctimeNs": "1793632657695427817"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-capture-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-admission-01.json",
+      "bytes": 3222,
+      "sha256": "c113bb85b9c343944d6170f334349b553116044ddaabcbd2a6f527a31dd99ee5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835300",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3222",
+        "mtimeNs": "1793632656756049207",
+        "ctimeNs": "1793632656756049207"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-capture-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-review-01.json",
+      "bytes": 1301,
+      "sha256": "e7e6dd3efc6cb6f287850f10a8d4ccd0400566711570f2ac6c2c3b3f33f2baea",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835298",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1301",
+        "mtimeNs": "1793632656588609146",
+        "ctimeNs": "1793632656588609146"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-capture-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-syntax-01.json",
+      "bytes": 1168,
+      "sha256": "2d6b9294dd0461aa412444527d74a8a57c122cb4c8f47daa24423c468d6102cf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835299",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1168",
+        "mtimeNs": "1793632656616488782",
+        "ctimeNs": "1793632656616488782"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-capture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-01.mjs",
+      "bytes": 14009,
+      "sha256": "1c8ece9cabb73e02dbbb3240bbb5eca8f82506509cd5d17c19305f8af3be6412",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835208",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14009",
+        "mtimeNs": "1793632451153982189",
+        "ctimeNs": "1793632451153982189"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-candidate-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-admission-01.json",
+      "bytes": 3202,
+      "sha256": "5227ea8a7d387bc28adefd80730753913f45862f0c214b9f3a60cfff5553cf50",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835325",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3202",
+        "mtimeNs": "1793632669038676256",
+        "ctimeNs": "1793632669038676256"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-capture-external-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-external-01.json",
+      "bytes": 3363,
+      "sha256": "a605666d73b885282f69399d981a1db4ee9ee0c380847033b70d2583b916feab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835324",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3363",
+        "mtimeNs": "1793632668901625450",
+        "ctimeNs": "1793632668901625450"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-candidate-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-result-01.json",
+      "bytes": 5864,
+      "sha256": "0ceb056ffb7fca358d48bbb03653812e6abad40bd9cc9df4cb32fb2a327afac3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835323",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5864",
+        "mtimeNs": "1793632668894572359",
+        "ctimeNs": "1793632668894572359"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-01.json",
+      "bytes": 15622,
+      "sha256": "fcbc1ac0802d584069c07c086add5ea87bb45d13d6ac2ab45129faba68622753",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835322",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15622",
+        "mtimeNs": "1793632668889281802",
+        "ctimeNs": "1793632668889281802"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-capture-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-admission-01.json",
+      "bytes": 3337,
+      "sha256": "badaaf889f5910fafd38da515401801a817b22000ad0e2f3e402becff5fd8e17",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835321",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3337",
+        "mtimeNs": "1793632668772285965",
+        "ctimeNs": "1793632668772285965"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-capture-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-review-01.json",
+      "bytes": 1325,
+      "sha256": "3192c989c31e222f33e77d5f5f2be9b7f706445e67bc626de443e07c037511d6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835319",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1325",
+        "mtimeNs": "1793632668606157900",
+        "ctimeNs": "1793632668606157900"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-capture-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-syntax-01.json",
+      "bytes": 1184,
+      "sha256": "cf9b0eb2b31e3373439d92f472dad006da3b0115bc9c3f67488bd8642ae75c3d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835320",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1184",
+        "mtimeNs": "1793632668633054843",
+        "ctimeNs": "1793632668633054843"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-capture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-01.mjs",
+      "bytes": 14017,
+      "sha256": "9a023d736d9737eaa8b43515eaae1e0616f8938d6edf4da75011f521521d73f4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835209",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14017",
+        "mtimeNs": "1793632451154236015",
+        "ctimeNs": "1793632451154236015"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-root-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-root-admission-01.json",
+      "bytes": 3226,
+      "sha256": "eccbb918633e82749cca9b14d1063b7c45a97dcf83b124d3b5ccd5c3d1602945",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835522",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3226",
+        "mtimeNs": "1793633166930490528",
+        "ctimeNs": "1793633166930490528"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-external-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-external-01.json",
+      "bytes": 2914,
+      "sha256": "9eef3ee16c6c7a37ab1a9d5ab0ebf1cdd607672d1e34be475b3f5f96de344cf8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835521",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2914",
+        "mtimeNs": "1793633166792729109",
+        "ctimeNs": "1793633166792729109"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-01.json",
+      "bytes": 25265,
+      "sha256": "7964bd472ed6a87e4ca3ebd90d699366e0369d0b2984bb57de168991e5c5fb81",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835520",
+        "uid": "501",
+        "mode": "33152",
+        "size": "25265",
+        "mtimeNs": "1793633166785073817",
+        "ctimeNs": "1793633166785073817"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-admission-01.json",
+      "bytes": 2541,
+      "sha256": "801d047e03cbf953bd1bf80dfa675e156fecdb321b66667f62666251fdbea8ec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835519",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2541",
+        "mtimeNs": "1793633166571238884",
+        "ctimeNs": "1793633166571238884"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-02.mjs",
+      "bytes": 15905,
+      "sha256": "b49261c2ae32ae41770146ad84abcfac9cb8d3448e573e094d9059f42275ff30",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835422",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15905",
+        "mtimeNs": "1793632893540993446",
+        "ctimeNs": "1793632893540993446"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-review-01.json",
+      "bytes": 1265,
+      "sha256": "255674f5f138ca9052c8bf738c14abd0ddc980f8e4a4ede8b70a92f4a26b815c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835517",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1265",
+        "mtimeNs": "1793633166406468575",
+        "ctimeNs": "1793633166406468575"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-syntax-01.json",
+      "bytes": 1132,
+      "sha256": "51fddafb0c73777f88e054f550d933cf88f83ac349d0bd33e744aa7fc8a195d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835518",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1132",
+        "mtimeNs": "1793633166433417008",
+        "ctimeNs": "1793633166433417008"
+      }
+    },
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      }
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      }
+    },
+    {
+      "name": "launcher-build-sealed-json-array-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521784128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793593211409221673",
+        "ctimeNs": "1793593211409221673"
+      }
+    },
+    {
+      "name": "launcher-package-link-resolver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-link-resolver-01.mjs",
+      "bytes": 3759,
+      "sha256": "cf5372a035066c5ac641ac9692c4734ba088ae5f14d7dc6a1218f120afbc64eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521816555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3759",
+        "mtimeNs": "1793620127337359225",
+        "ctimeNs": "1793620127337359225"
+      }
+    },
+    {
+      "name": "launcher-package-tool-pnpm-capture-caller-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-caller-01.mjs",
+      "bytes": 13329,
+      "sha256": "b630b10a7dc66108a652a9fd5099796d7e47ff61afe3d2d321d08e198865183c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835162",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13329",
+        "mtimeNs": "1793632356824353351",
+        "ctimeNs": "1793632356824353351"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-capture-caller-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-caller-01.mjs",
+      "bytes": 11975,
+      "sha256": "74e06ff19207172da0919cd8136360f651d6c89e08b4253d8bb2f259a00f205d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835296",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11975",
+        "mtimeNs": "1793632656363569739",
+        "ctimeNs": "1793632656363569739"
+      }
+    },
+    {
+      "name": "launcher-package-tool-electron-builder-capture-caller-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-caller-01.mjs",
+      "bytes": 12058,
+      "sha256": "add3209873d625d1db44e4da4e5ce3a0bd3e6eaf09ac5d275807d65975d829ef",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835317",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12058",
+        "mtimeNs": "1793632668389492855",
+        "ctimeNs": "1793632668389492855"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-caller-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-caller-01.mjs",
+      "bytes": 11897,
+      "sha256": "21ba8cbb65eb1828d6c764e1e75e2201c50de5142066a81d67bc950eeb496449",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835515",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11897",
+        "mtimeNs": "1793633166182648080",
+        "ctimeNs": "1793633166182648080"
+      }
+    },
+    {
+      "name": "launcher-package-tool-saved-candidate-analysis-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-01.mjs",
+      "bytes": 17474,
+      "sha256": "5e80379fcc21db8d65bb2e07f4870dd0909354b2806c53030ae4eb7ab4b8cb62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835379",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17474",
+        "mtimeNs": "1793632750672273047",
+        "ctimeNs": "1793632750672273047"
+      }
+    },
+    {
+      "name": "launcher-package-tool-root-declarations-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-root-declarations-01.json",
+      "bytes": 8724,
+      "sha256": "74076a6c145dbf0fd67f2b2beaa039b29f8d3ae8d6694abd92aa15a86253c050",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835466",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8724",
+        "mtimeNs": "1793633006342003603",
+        "ctimeNs": "1793633006342003603"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    {
+      "name": "launcher-package-tool-captures-original-tool-returns-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-captures-original-tool-returns-01.json",
+      "bytes": 16760,
+      "sha256": "d0585ed6c5c7dac2770d85d4c3d5a5bd9da855c4ebcd0da773f1e46c7d14b267",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521857155",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16760",
+        "mtimeNs": "1793661538525507049",
+        "ctimeNs": "1793661538525507049"
+      }
+    }
+  ],
+  "originalToolReturns": {
+    "name": "launcher-package-tool-captures-original-tool-returns-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-captures-original-tool-returns-01.json",
+    "bytes": 16760,
+    "sha256": "d0585ed6c5c7dac2770d85d4c3d5a5bd9da855c4ebcd0da773f1e46c7d14b267",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521857155",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16760",
+      "mtimeNs": "1793661538525507049",
+      "ctimeNs": "1793661538525507049"
+    }
+  },
+  "captures": [
+    {
+      "dataset": {
+        "name": "launcher-package-tool-pnpm-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-candidate-01.json",
+        "bytes": 353381,
+        "sha256": "ce8e64ba3f1dd2cbb0ec48a44210414c8c55dd19b7b83a50014977e4243afd20",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835169",
+          "uid": "501",
+          "mode": "33152",
+          "size": "353381",
+          "mtimeNs": "1793632358037056961",
+          "ctimeNs": "1793632358037056961"
+        }
+      },
+      "externalTerminal": {
+        "name": "launcher-package-tool-pnpm-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-external-01.json",
+        "bytes": 3231,
+        "sha256": "d2679024239824c0c445227cdd18d07991ba068e25afe287c2d7d22ea66c5060",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835171",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3231",
+          "mtimeNs": "1793632358056396486",
+          "ctimeNs": "1793632358056396486"
+        }
+      },
+      "counts": {
+        "entries": 1103,
+        "files": 895,
+        "directories": 208,
+        "symlinks": 0,
+        "fileBytes": 36803640
+      },
+      "observedOuterTerminal": 0
+    },
+    {
+      "dataset": {
+        "name": "launcher-package-tool-electron-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-01.json",
+        "bytes": 207124,
+        "sha256": "06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835303",
+          "uid": "501",
+          "mode": "33152",
+          "size": "207124",
+          "mtimeNs": "1793632657695427817",
+          "ctimeNs": "1793632657695427817"
+        }
+      },
+      "externalTerminal": {
+        "name": "launcher-package-tool-electron-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-external-01.json",
+        "bytes": 3295,
+        "sha256": "bced03972ecdb5a30801af207871f30765ba462f4d2a63a3d6f8059130deb8d6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835305",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3295",
+          "mtimeNs": "1793632657715273510",
+          "ctimeNs": "1793632657715273510"
+        }
+      },
+      "counts": {
+        "entries": 602,
+        "files": 274,
+        "directories": 314,
+        "symlinks": 14,
+        "fileBytes": 301152514
+      },
+      "observedOuterTerminal": 0
+    },
+    {
+      "dataset": {
+        "name": "launcher-package-tool-electron-builder-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-01.json",
+        "bytes": 15622,
+        "sha256": "fcbc1ac0802d584069c07c086add5ea87bb45d13d6ac2ab45129faba68622753",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835322",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15622",
+          "mtimeNs": "1793632668889281802",
+          "ctimeNs": "1793632668889281802"
+        }
+      },
+      "externalTerminal": {
+        "name": "launcher-package-tool-electron-builder-capture-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-external-01.json",
+        "bytes": 3363,
+        "sha256": "a605666d73b885282f69399d981a1db4ee9ee0c380847033b70d2583b916feab",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521835324",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3363",
+          "mtimeNs": "1793632668901625450",
+          "ctimeNs": "1793632668901625450"
+        }
+      },
+      "counts": {
+        "entries": 38,
+        "files": 33,
+        "directories": 5,
+        "symlinks": 0,
+        "fileBytes": 91730
+      },
+      "observedOuterTerminal": 0
+    }
+  ],
+  "savedAnalysis": {
+    "accepted": {
+      "name": "launcher-package-tool-saved-candidate-analysis-root-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-root-admission-01.json",
+      "bytes": 3226,
+      "sha256": "eccbb918633e82749cca9b14d1063b7c45a97dcf83b124d3b5ccd5c3d1602945",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835522",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3226",
+        "mtimeNs": "1793633166930490528",
+        "ctimeNs": "1793633166930490528"
+      }
+    },
+    "terminal": {
+      "name": "launcher-package-tool-saved-candidate-analysis-external-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-external-01.json",
+      "bytes": 2914,
+      "sha256": "9eef3ee16c6c7a37ab1a9d5ab0ebf1cdd607672d1e34be475b3f5f96de344cf8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835521",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2914",
+        "mtimeNs": "1793633166792729109",
+        "ctimeNs": "1793633166792729109"
+      }
+    },
+    "result": {
+      "name": "launcher-package-tool-saved-candidate-analysis-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-01.json",
+      "bytes": 25265,
+      "sha256": "7964bd472ed6a87e4ca3ebd90d699366e0369d0b2984bb57de168991e5c5fb81",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835520",
+        "uid": "501",
+        "mode": "33152",
+        "size": "25265",
+        "mtimeNs": "1793633166785073817",
+        "ctimeNs": "1793633166785073817"
+      }
+    },
+    "observations": [
+      {
+        "role": "pnpm",
+        "counts": {
+          "entries": 1103,
+          "files": 895,
+          "directories": 208,
+          "symlinks": 0,
+          "fileBytes": 36803640
+        },
+        "linksResolved": 0
+      },
+      {
+        "role": "electron",
+        "counts": {
+          "entries": 602,
+          "files": 274,
+          "directories": 314,
+          "symlinks": 14,
+          "fileBytes": 301152514
+        },
+        "linksResolved": 14
+      },
+      {
+        "role": "electron-builder",
+        "counts": {
+          "entries": 38,
+          "files": 33,
+          "directories": 5,
+          "symlinks": 0,
+          "fileBytes": 91730
+        },
+        "linksResolved": 0
+      }
+    ],
+    "elapsedMs": 218
+  },
+  "allThreeReadOnlyCapturesTerminal0": true,
+  "all14ElectronLinksResolveToExistingSavedTargets": true,
+  "encodedNamesBytes": 156761,
+  "noTotalHeapBoundClaim": true,
+  "source01AnalysisDraftNeverExecuted": true,
+  "actualPackageOwnerOrGo": false,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

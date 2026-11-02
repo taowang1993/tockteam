@@ -1,0 +1,40 @@
+{
+  "schema": "launcher-package-tool-candidate-pre-execution-review/v1",
+  "role": "pnpm",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "consumer": {
+    "name": "launcher-package-tool-pnpm-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-pnpm-capture-01.mjs",
+    "bytes": 14005,
+    "sha256": "09edf5062c3080be9d27290d68928966e2e6a44591ba60afaf161d5837dc91c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521834857",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14005",
+      "mtimeNs": "1793631756173183263",
+      "ctimeNs": "1793631756173183263"
+    }
+  },
+  "reviewer": "/root/saved_link_graph_review",
+  "reviewMethod": "Actual source and pinned custody helper, capture helper, independent verifier and Node filesystem ports reviewed as data; all three review references; no payload capture or execution.",
+  "confirmedFindings": 0,
+  "disposition": "Eligible for one bounded read-only package-root candidate capture under the pinned caller; not tool execution or package approval.",
+  "callerRequirements": {
+    "sourcePin": true,
+    "nodeFullPin": true,
+    "stdinModule": true,
+    "cleanEnvironment": true,
+    "externalWallMs": 600000,
+    "maxBuffer": 16384,
+    "observedTerminalAndOutputPins": true
+  },
+  "limitations": [
+    "Exact package root only; raw links do not prove containment or full dependency closure.",
+    "Two payload hash passes and original full identity postchecks are not an atomic filesystem snapshot.",
+    "All actual package, offline protocol, full-stage cost and native acceptance gates remain open."
+  ],
+  "noPackageOwnerGoOrToolExecution": true,
+  "wholeGoalComplete": false
+}

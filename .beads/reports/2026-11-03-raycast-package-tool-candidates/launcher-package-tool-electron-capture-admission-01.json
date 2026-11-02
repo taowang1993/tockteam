@@ -1,0 +1,100 @@
+{
+  "schema": "launcher-package-readonly-candidate-admission/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "role": "electron",
+  "consumer": {
+    "name": "launcher-package-tool-electron-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-01.mjs",
+    "bytes": 14009,
+    "sha256": "1c8ece9cabb73e02dbbb3240bbb5eca8f82506509cd5d17c19305f8af3be6412",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835208",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14009",
+      "mtimeNs": "1793632451153982189",
+      "ctimeNs": "1793632451153982189"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "review": {
+    "name": "launcher-package-tool-electron-capture-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-review-01.json",
+    "bytes": 1301,
+    "sha256": "e7e6dd3efc6cb6f287850f10a8d4ccd0400566711570f2ac6c2c3b3f33f2baea",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835298",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1301",
+      "mtimeNs": "1793632656588609146",
+      "ctimeNs": "1793632656588609146"
+    }
+  },
+  "syntax": {
+    "name": "launcher-package-tool-electron-capture-syntax-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-syntax-01.json",
+    "bytes": 1168,
+    "sha256": "2d6b9294dd0461aa412444527d74a8a57c122cb4c8f47daa24423c468d6102cf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835299",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1168",
+      "mtimeNs": "1793632656616488782",
+      "ctimeNs": "1793632656616488782"
+    }
+  },
+  "prime": {
+    "name": "beads-prime-package-candidate-23.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/beads-prime-package-candidate-23.txt",
+    "bytes": 61063,
+    "sha256": "430295842a555587e1e30c29a60a800cc8935f601d55f4f92c2f9de2a90815d3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835149",
+      "uid": "501",
+      "mode": "33152",
+      "size": "61063",
+      "mtimeNs": "1793632332283559164",
+      "ctimeNs": "1793632332283559164"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron",
+  "readOnly": true,
+  "caller": {
+    "argv": [
+      "--input-type=module"
+    ],
+    "stdinSource": true,
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    },
+    "timeoutMs": 600000,
+    "maxBuffer": 16384,
+    "noChildrenInWorker": true
+  },
+  "packageOwnerOrGo": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

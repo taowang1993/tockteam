@@ -1,0 +1,80 @@
+{
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "consumer": {
+    "name": "launcher-package-tool-saved-candidate-analysis-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-02.mjs",
+    "bytes": 15905,
+    "sha256": "b49261c2ae32ae41770146ad84abcfac9cb8d3448e573e094d9059f42275ff30",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15905",
+      "mtimeNs": "1793632893540993446",
+      "ctimeNs": "1793632893540993446"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "review": {
+    "name": "launcher-package-tool-saved-candidate-analysis-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-review-01.json",
+    "bytes": 1265,
+    "sha256": "255674f5f138ca9052c8bf738c14abd0ddc980f8e4a4ede8b70a92f4a26b815c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835517",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1265",
+      "mtimeNs": "1793633166406468575",
+      "ctimeNs": "1793633166406468575"
+    }
+  },
+  "syntax": {
+    "name": "launcher-package-tool-saved-candidate-analysis-syntax-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-saved-candidate-analysis-syntax-01.json",
+    "bytes": 1132,
+    "sha256": "51fddafb0c73777f88e054f550d933cf88f83ac349d0bd33e744aa7fc8a195d4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835518",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1132",
+      "mtimeNs": "1793633166433417008",
+      "ctimeNs": "1793633166433417008"
+    }
+  },
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1"
+  },
+  "argv": [
+    "--input-type=module"
+  ],
+  "stdinSource": true,
+  "externalWallMs": 600000,
+  "maxBuffer": 16384,
+  "workerHasNoDescendantSpawns": true,
+  "savedMetadataOnly": true,
+  "packageOwnerOrGo": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "launcher-package-tool-candidate-pre-execution-review/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "role": "electron",
+  "consumer": {
+    "name": "launcher-package-tool-electron-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-capture-01.mjs",
+    "bytes": 14009,
+    "sha256": "1c8ece9cabb73e02dbbb3240bbb5eca8f82506509cd5d17c19305f8af3be6412",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835208",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14009",
+      "mtimeNs": "1793632451153982189",
+      "ctimeNs": "1793632451153982189"
+    }
+  },
+  "reviewer": "/root/saved_link_graph_review",
+  "method": "Both actual variant sources, original pnpm source and pinned metadata/layout; exact role-only diffs, all three review references, static only",
+  "confirmedFindings": 0,
+  "rootIndependentWholeSourceEquality": true,
+  "disposition": "Eligible for one bounded read-only candidate capture under exact-source and Node pins, clean environment, external timeout and observed terminal/output pins.",
+  "limitsMayRejectCapture": true,
+  "rawLinksOnly": true,
+  "notAtomicSnapshot": true,
+  "toolExecutionAdmitted": false,
+  "packageOwnerOrGo": false,
+  "wholeGoalComplete": false
+}

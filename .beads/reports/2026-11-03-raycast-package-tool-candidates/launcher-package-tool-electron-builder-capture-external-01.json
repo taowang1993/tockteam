@@ -1,0 +1,61 @@
+{
+  "schema": "launcher-package-readonly-candidate-external-terminal/v1",
+  "head": "33f6b93cee29563b2f03fb3b114d109cc6cc9eb9",
+  "role": "electron-builder",
+  "consumer": {
+    "name": "launcher-package-tool-electron-builder-capture-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-01.mjs",
+    "bytes": 14017,
+    "sha256": "9a023d736d9737eaa8b43515eaae1e0616f8938d6edf4da75011f521521d73f4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835209",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14017",
+      "mtimeNs": "1793632451154236015",
+      "ctimeNs": "1793632451154236015"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "admission": {
+    "name": "launcher-package-tool-electron-builder-capture-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-capture-admission-01.json",
+    "bytes": 3337,
+    "sha256": "badaaf889f5910fafd38da515401801a817b22000ad0e2f3e402becff5fd8e17",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521835321",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3337",
+      "mtimeNs": "1793632668772285965",
+      "ctimeNs": "1793632668772285965"
+    }
+  },
+  "startedAtMs": 1793632668775,
+  "observedAtMs": 1793632668901,
+  "elapsedMs": 126,
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"result\":{\"name\":\"launcher-package-tool-electron-builder-candidate-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-result-01.json\",\"bytes\":5864,\"sha256\":\"0ceb056ffb7fca358d48bbb03653812e6abad40bd9cc9df4cb32fb2a327afac3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521835323\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5864\",\"mtimeNs\":\"1793632668894572359\",\"ctimeNs\":\"1793632668894572359\"}},\"dataset\":{\"name\":\"launcher-package-tool-electron-builder-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-builder-candidate-01.json\",\"bytes\":15622,\"sha256\":\"fcbc1ac0802d584069c07c086add5ea87bb45d13d6ac2ab45129faba68622753\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521835322\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"15622\",\"mtimeNs\":\"1793632668889281802\",\"ctimeNs\":\"1793632668889281802\"}},\"counts\":{\"entries\":38,\"files\":33,\"directories\":5,\"symlinks\":0,\"fileBytes\":91730},\"executionAdmitted\":false}\n",
+  "stderr": "{\"phase\":\"electron-builder\",\"status\":\"capturing\",\"readOnlyCandidate\":true}\n{\"phase\":\"electron-builder\",\"status\":\"candidate-saved\",\"counts\":{\"entries\":38,\"files\":33,\"directories\":5,\"symlinks\":0,\"fileBytes\":91730},\"executionAdmitted\":false}\n",
+  "observedSynchronousTerminal": true,
+  "workerHasNoDescendantSpawns": true,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}
