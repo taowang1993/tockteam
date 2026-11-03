@@ -1,0 +1,516 @@
+{
+  "schema": "private-app-manifest-payload-hashes-raw/v1",
+  "head": "a9579981271207986082141d0fb3dfaef7b04548",
+  "inputs": {
+    "scope": {
+      "name": "launcher-package-private-app-manifest-payload-hash-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hash-scope-01.json",
+      "bytes": 4114,
+      "sha256": "8dcfedd97a51947f9a70a343426e1824023175adaeb72038bcaab4dc37d832ec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969996",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4114",
+        "mtimeNs": "1793748573915128247",
+        "ctimeNs": "1793748573915128247"
+      }
+    },
+    "authority": {
+      "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "bytes": 17121,
+      "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17121",
+        "mtimeNs": "1793748271738551793",
+        "ctimeNs": "1793748271738551793"
+      }
+    },
+    "shapes": {
+      "name": "launcher-package-private-app-manifest-path-shapes-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-path-shapes-01.json",
+      "bytes": 8798,
+      "sha256": "35c41629e8988c86deb1b693965c31fb099d5b508e2263aaed4185d4d827e6ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521968171",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8798",
+        "mtimeNs": "1793747902545892253",
+        "ctimeNs": "1793747902545892253"
+      }
+    },
+    "head": "a9579981271207986082141d0fb3dfaef7b04548"
+  },
+  "results": [
+    {
+      "path": "bin/tockteam",
+      "absolutePath": "/Users/taowang/projects/tockteam/bin/tockteam",
+      "expectedBytes": 859,
+      "expectedSha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+      "expectedMode": 33261,
+      "authorityKind": "unchanged-admitted-source-git-blob",
+      "readBytes": 859,
+      "eofComplete": true,
+      "sha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "1959502",
+        "uid": "501",
+        "mode": "33261",
+        "size": "859",
+        "mtimeNs": "1788196337885469725",
+        "ctimeNs": "1792706571943431080"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "1959502",
+        "uid": "501",
+        "mode": "33261",
+        "size": "859",
+        "mtimeNs": "1788196337885469725",
+        "ctimeNs": "1792706571943431080"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "1959502",
+        "uid": "501",
+        "mode": "33261",
+        "size": "859",
+        "mtimeNs": "1788196337885469725",
+        "ctimeNs": "1792706571943431080"
+      },
+      "errors": []
+    },
+    {
+      "path": "client.d.ts",
+      "absolutePath": "/Users/taowang/projects/tockteam/client.d.ts",
+      "expectedBytes": 3197,
+      "expectedSha256": "cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe",
+      "expectedMode": 33188,
+      "authorityKind": "unchanged-admitted-source-git-blob",
+      "readBytes": 3197,
+      "eofComplete": true,
+      "sha256": "cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "235488312",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3197",
+        "mtimeNs": "1791439540590149206",
+        "ctimeNs": "1791439540590149206"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "235488312",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3197",
+        "mtimeNs": "1791439540590149206",
+        "ctimeNs": "1791439540590149206"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "235488312",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3197",
+        "mtimeNs": "1791439540590149206",
+        "ctimeNs": "1791439540590149206"
+      },
+      "errors": []
+    },
+    {
+      "path": "dist/client-api.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/dist/client-api.js",
+      "expectedBytes": 1785,
+      "expectedSha256": "8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e",
+      "expectedMode": 33188,
+      "authorityKind": "admitted-cpu-dist-output-row",
+      "readBytes": 1785,
+      "eofComplete": true,
+      "sha256": "8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "521796105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1785",
+        "mtimeNs": "1793598832936979986",
+        "ctimeNs": "1793598832936979986"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "521796105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1785",
+        "mtimeNs": "1793598832936979986",
+        "ctimeNs": "1793598832936979986"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "521796105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1785",
+        "mtimeNs": "1793598832936979986",
+        "ctimeNs": "1793598832936979986"
+      },
+      "errors": []
+    },
+    {
+      "path": "dist/client.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/dist/client.js",
+      "expectedBytes": 669587,
+      "expectedSha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+      "expectedMode": 33188,
+      "authorityKind": "admitted-cpu-dist-output-row",
+      "readBytes": 669587,
+      "eofComplete": true,
+      "sha256": "192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "521796172",
+        "uid": "501",
+        "mode": "33188",
+        "size": "669587",
+        "mtimeNs": "1793598833533836288",
+        "ctimeNs": "1793598833533836288"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "521796172",
+        "uid": "501",
+        "mode": "33188",
+        "size": "669587",
+        "mtimeNs": "1793598833533836288",
+        "ctimeNs": "1793598833533836288"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "521796172",
+        "uid": "501",
+        "mode": "33188",
+        "size": "669587",
+        "mtimeNs": "1793598833533836288",
+        "ctimeNs": "1793598833533836288"
+      },
+      "errors": []
+    },
+    {
+      "path": "dist/cordis.patch.yml",
+      "absolutePath": "/Users/taowang/projects/tockteam/dist/cordis.patch.yml",
+      "expectedBytes": 1706,
+      "expectedSha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+      "expectedMode": 33188,
+      "authorityKind": "admitted-cpu-dist-output-row",
+      "readBytes": 1706,
+      "eofComplete": true,
+      "sha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "521796247",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1706",
+        "mtimeNs": "1793598833895781653",
+        "ctimeNs": "1793598833895781653"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "521796247",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1706",
+        "mtimeNs": "1793598833895781653",
+        "ctimeNs": "1793598833895781653"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "521796247",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1706",
+        "mtimeNs": "1793598833895781653",
+        "ctimeNs": "1793598833895781653"
+      },
+      "errors": []
+    },
+    {
+      "path": "dist/host.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/dist/host.js",
+      "expectedBytes": 6448,
+      "expectedSha256": "7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9",
+      "expectedMode": 33188,
+      "authorityKind": "admitted-cpu-dist-output-row",
+      "readBytes": 6448,
+      "eofComplete": true,
+      "sha256": "7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "521796107",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6448",
+        "mtimeNs": "1793598832938563761",
+        "ctimeNs": "1793598832938563761"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "521796107",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6448",
+        "mtimeNs": "1793598832938563761",
+        "ctimeNs": "1793598832938563761"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "521796107",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6448",
+        "mtimeNs": "1793598832938563761",
+        "ctimeNs": "1793598832938563761"
+      },
+      "errors": []
+    },
+    {
+      "path": "dist/main.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/dist/main.js",
+      "expectedBytes": 4456417,
+      "expectedSha256": "63b799873d93d01d34536f708fe43fef8e33af6a03e68b11f7e3b67347e1e052",
+      "expectedMode": 33188,
+      "authorityKind": "admitted-cpu-dist-output-row",
+      "readBytes": 4456417,
+      "eofComplete": true,
+      "sha256": "63b799873d93d01d34536f708fe43fef8e33af6a03e68b11f7e3b67347e1e052",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "521796163",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4456417",
+        "mtimeNs": "1793598833470888316",
+        "ctimeNs": "1793598833470888316"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "521796163",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4456417",
+        "mtimeNs": "1793598833470888316",
+        "ctimeNs": "1793598833470888316"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "521796163",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4456417",
+        "mtimeNs": "1793598833470888316",
+        "ctimeNs": "1793598833470888316"
+      },
+      "errors": []
+    },
+    {
+      "path": "dist/plugin.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/dist/plugin.js",
+      "expectedBytes": 67471,
+      "expectedSha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+      "expectedMode": 33188,
+      "authorityKind": "admitted-cpu-dist-output-row",
+      "readBytes": 67471,
+      "eofComplete": true,
+      "sha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "521796141",
+        "uid": "501",
+        "mode": "33188",
+        "size": "67471",
+        "mtimeNs": "1793598832963234785",
+        "ctimeNs": "1793598832963234785"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "521796141",
+        "uid": "501",
+        "mode": "33188",
+        "size": "67471",
+        "mtimeNs": "1793598832963234785",
+        "ctimeNs": "1793598832963234785"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "521796141",
+        "uid": "501",
+        "mode": "33188",
+        "size": "67471",
+        "mtimeNs": "1793598832963234785",
+        "ctimeNs": "1793598832963234785"
+      },
+      "errors": []
+    },
+    {
+      "path": "host.d.ts",
+      "absolutePath": "/Users/taowang/projects/tockteam/host.d.ts",
+      "expectedBytes": 22236,
+      "expectedSha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+      "expectedMode": 33188,
+      "authorityKind": "admitted-cpu-host-declaration",
+      "readBytes": 22236,
+      "eofComplete": true,
+      "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "235488313",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22236",
+        "mtimeNs": "1793598833893611993",
+        "ctimeNs": "1793598833893611993"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "235488313",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22236",
+        "mtimeNs": "1793598833893611993",
+        "ctimeNs": "1793598833893611993"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "235488313",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22236",
+        "mtimeNs": "1793598833893611993",
+        "ctimeNs": "1793598833893611993"
+      },
+      "errors": []
+    },
+    {
+      "path": "package.json",
+      "absolutePath": "/Users/taowang/projects/tockteam/package.json",
+      "expectedBytes": 12397,
+      "expectedSha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "expectedMode": 33188,
+      "authorityKind": "unchanged-admitted-source-git-blob",
+      "readBytes": 12397,
+      "eofComplete": true,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "hashMatchesExpected": true,
+      "sourceClosed": true,
+      "pathAndDescriptorChecksPassed": true,
+      "before": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      },
+      "after": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      },
+      "afterClose": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      },
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "totalReadBytes": 5242103,
+  "expectedTotalBytes": 5242103,
+  "expectedFileCount": 10,
+  "completedFileCount": 10,
+  "oneReusedPayloadBufferBytes": 65536,
+  "wholePayloadBodiesRetained": false,
+  "bodySourceTextParsedPrintedOrExecuted": false,
+  "sourceDataHashesOnly": true,
+  "noCurrentNodeModulesOrOldOwnersQueried": true,
+  "directoryEntriesEnumerated": false,
+  "noProducerOrFinishedTestsReplayed": true,
+  "normalRetainedFileCap": 65536,
+  "explicitEnvIArguments": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1"
+  },
+  "observedRuntimeEnvironmentKeys": [
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "NODE_DISABLE_COMPILE_CACHE",
+    "PATH",
+    "__CF_USER_TEXT_ENCODING"
+  ],
+  "observedStartupAllowance": {
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "runtimeIdentityChecked": true,
+  "runtimeBodyNotRehashedForThisObservation": true,
+  "rawSavedBeforeFinalOutcomeAndHashAssertions": true,
+  "callerTerminalPending": true,
+  "finiteTenFileObservationOnly": true,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

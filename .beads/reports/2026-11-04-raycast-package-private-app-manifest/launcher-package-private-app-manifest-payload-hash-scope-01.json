@@ -1,0 +1,109 @@
+{
+  "schema": "private-app-manifest-read-only-payload-hash-scope/v1",
+  "head": "a9579981271207986082141d0fb3dfaef7b04548",
+  "authority": {
+    "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+    "bytes": 17121,
+    "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521969818",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17121",
+      "mtimeNs": "1793748271738551793",
+      "ctimeNs": "1793748271738551793"
+    }
+  },
+  "shapes": {
+    "name": "launcher-package-private-app-manifest-path-shapes-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-path-shapes-01.json",
+    "bytes": 8798,
+    "sha256": "35c41629e8988c86deb1b693965c31fb099d5b508e2263aaed4185d4d827e6ac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521968171",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8798",
+      "mtimeNs": "1793747902545892253",
+      "ctimeNs": "1793747902545892253"
+    }
+  },
+  "manifest": {
+    "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+    "bytes": 15041,
+    "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521967887",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15041",
+      "mtimeNs": "1793747646174646275",
+      "ctimeNs": "1793747646174646275"
+    }
+  },
+  "paths": [
+    "bin/tockteam",
+    "client.d.ts",
+    "dist/client-api.js",
+    "dist/client.js",
+    "dist/cordis.patch.yml",
+    "dist/host.js",
+    "dist/main.js",
+    "dist/plugin.js",
+    "host.d.ts",
+    "package.json"
+  ],
+  "exactExpectedTotalBytes": 5242103,
+  "sourceRoot": "/Users/taowang/projects/tockteam",
+  "sourceAncestors": [
+    "/Users/taowang/projects/tockteam",
+    "/Users/taowang/projects/tockteam/bin",
+    "/Users/taowang/projects/tockteam/dist"
+  ],
+  "rootReadOnlyEvidenceScopeDecision": true,
+  "strongMessageOnlyScopeReview": {
+    "agent": "/root/tool_namespace_leaf_review_fresh",
+    "allThreePerspectivesApplied": true,
+    "conditionalApproval": "One read-only observation of these exact ten paths. Bind bytes/hash to accepted CPU/Git evidence; reuse one65536buffer, guard canonicalancestors/regular/nlink1/full7/path/fd before/after/chunks/EOF/close, save rawbeforefinalhashassertions, stopwithoutretry ondrift. No completepayload/provenance/projection/package/owner claim."
+  },
+  "normalRetainedFileCap": 65536,
+  "payloadStreamingBufferBytes": 65536,
+  "reuseOnePayloadBuffer": true,
+  "noWholePayloadBodyRetained": true,
+  "noLargerCheckedFileLimit": true,
+  "notTheLargeMetadataException": true,
+  "noOriginalCpuBuildOrStageOrNativeReplay": true,
+  "noDirectoryEnumeration": true,
+  "noNodeModulesOrOldOwnerQuery": true,
+  "noProjectOrThirdPartyCodeExecution": true,
+  "noNewReusableApiOrTestFramework": true,
+  "sourceDataHashesOnly": true,
+  "sourceReadonlyFileDescriptorsOnly": true,
+  "noCopySigningAppOrInstalledEffects": true,
+  "newWorkReceiptExclusiveCreateOnly": true,
+  "fixedNodePath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "explicitEnvIArguments": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1"
+  },
+  "onlyObservedRuntimeStartupAllowance": {
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "noHostileSameUserAtomicityOrTotalHeapClaim": true,
+  "unresolvedEdge279StillUnresolved": true,
+  "wholeSourceInventoryOrPayloadCoverageApproved": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

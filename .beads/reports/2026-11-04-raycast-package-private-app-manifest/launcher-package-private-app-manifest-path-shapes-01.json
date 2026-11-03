@@ -1,0 +1,287 @@
+{
+  "schema": "private-app-manifest-path-shapes/v1",
+  "head": "a9579981271207986082141d0fb3dfaef7b04548",
+  "manifestCandidate": {
+    "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+    "bytes": 15041,
+    "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521967887",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15041",
+      "mtimeNs": "1793747646174646275",
+      "ctimeNs": "1793747646174646275"
+    }
+  },
+  "ancestors": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      },
+      "eligibleForShapeLookup": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/bin",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959501",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1788196337885490059",
+        "ctimeNs": "1788196337885490059"
+      },
+      "eligibleForShapeLookup": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521794889",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1152",
+        "mtimeNs": "1793598833896028532",
+        "ctimeNs": "1793598833896028532"
+      },
+      "eligibleForShapeLookup": true
+    }
+  ],
+  "rows": [
+    {
+      "relativePath": "bin/tockteam",
+      "path": "/Users/taowang/projects/tockteam/bin/tockteam",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959502",
+        "uid": "501",
+        "mode": "33261",
+        "size": "859",
+        "mtimeNs": "1788196337885469725",
+        "ctimeNs": "1792706571943431080"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": false,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "client.d.ts",
+      "path": "/Users/taowang/projects/tockteam/client.d.ts",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488312",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3197",
+        "mtimeNs": "1791439540590149206",
+        "ctimeNs": "1791439540590149206"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": false,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "dist/client-api.js",
+      "path": "/Users/taowang/projects/tockteam/dist/client-api.js",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1785",
+        "mtimeNs": "1793598832936979986",
+        "ctimeNs": "1793598832936979986"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": false,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "dist/client.js",
+      "path": "/Users/taowang/projects/tockteam/dist/client.js",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796172",
+        "uid": "501",
+        "mode": "33188",
+        "size": "669587",
+        "mtimeNs": "1793598833533836288",
+        "ctimeNs": "1793598833533836288"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": true,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "dist/cordis.patch.yml",
+      "path": "/Users/taowang/projects/tockteam/dist/cordis.patch.yml",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796247",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1706",
+        "mtimeNs": "1793598833895781653",
+        "ctimeNs": "1793598833895781653"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": false,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "dist/host.js",
+      "path": "/Users/taowang/projects/tockteam/dist/host.js",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796107",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6448",
+        "mtimeNs": "1793598832938563761",
+        "ctimeNs": "1793598832938563761"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": false,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "dist/main.js",
+      "path": "/Users/taowang/projects/tockteam/dist/main.js",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796163",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4456417",
+        "mtimeNs": "1793598833470888316",
+        "ctimeNs": "1793598833470888316"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": true,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "dist/plugin.js",
+      "path": "/Users/taowang/projects/tockteam/dist/plugin.js",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796141",
+        "uid": "501",
+        "mode": "33188",
+        "size": "67471",
+        "mtimeNs": "1793598832963234785",
+        "ctimeNs": "1793598832963234785"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": true,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "host.d.ts",
+      "path": "/Users/taowang/projects/tockteam/host.d.ts",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488313",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22236",
+        "mtimeNs": "1793598833893611993",
+        "ctimeNs": "1793598833893611993"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": false,
+      "originalRootManifestIdentityStillMatches": null
+    },
+    {
+      "relativePath": "package.json",
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "kind": "regular-file",
+      "fileLookupAttempted": true,
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      },
+      "nlink": "1",
+      "bodyRead": false,
+      "bodySealEstablished": false,
+      "normalRetainedBodyCapWouldBeExceeded": false,
+      "originalRootManifestIdentityStillMatches": true
+    }
+  ],
+  "counts": {
+    "declaredPaths": 10,
+    "regularFiles": 10,
+    "absent": 0,
+    "otherOrBlocked": 0,
+    "regularFilesOverRetainedCap": 3
+  },
+  "purpose": "New material check of only ten explicit first-party manifest path requirements. Shape-only; no directory listing or application payload body read.",
+  "fixedPathListOnly": true,
+  "directoryEntriesEnumerated": false,
+  "applicationPayloadBodyReads": 0,
+  "symlinkTargetsFollowedOrRead": false,
+  "currentNodeModulesOrOldOwnersQueried": false,
+  "completedProducerOrTestsReplayed": false,
+  "newCurrentTreeAdopted": false,
+  "normalRetainedFileCap": 65536,
+  "allRequiredPathsContentCoverageEstablished": false,
+  "admittedCpuPayloadAuthorityStillNeedsReconciliation": true,
+  "sourceIdentityInventoryComplete": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

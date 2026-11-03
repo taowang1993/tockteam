@@ -1,0 +1,139 @@
+{
+  "schema": "private-app-manifest-payload-hash-root-check/v1",
+  "inputs": {
+    "raw": {
+      "name": "launcher-package-private-app-manifest-payload-hashes-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hashes-raw-01.json",
+      "bytes": 16258,
+      "sha256": "d7401dbb6cf341c6b14934ab6befa7664b19ce9071b82dc4c8f829576d099054",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970291",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16258",
+        "mtimeNs": "1793748828386481795",
+        "ctimeNs": "1793748828386481795"
+      }
+    },
+    "scope": {
+      "name": "launcher-package-private-app-manifest-payload-hash-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hash-scope-01.json",
+      "bytes": 4114,
+      "sha256": "8dcfedd97a51947f9a70a343426e1824023175adaeb72038bcaab4dc37d832ec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969996",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4114",
+        "mtimeNs": "1793748573915128247",
+        "ctimeNs": "1793748573915128247"
+      }
+    },
+    "authority": {
+      "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "bytes": 17121,
+      "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17121",
+        "mtimeNs": "1793748271738551793",
+        "ctimeNs": "1793748271738551793"
+      }
+    },
+    "shapes": {
+      "name": "launcher-package-private-app-manifest-path-shapes-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-path-shapes-01.json",
+      "bytes": 8798,
+      "sha256": "35c41629e8988c86deb1b693965c31fb099d5b508e2263aaed4185d4d827e6ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521968171",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8798",
+        "mtimeNs": "1793747902545892253",
+        "ctimeNs": "1793747902545892253"
+      }
+    },
+    "manifest": {
+      "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+      "bytes": 15041,
+      "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521967887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15041",
+        "mtimeNs": "1793747646174646275",
+        "ctimeNs": "1793747646174646275"
+      }
+    },
+    "source": {
+      "name": "launcher-package-private-app-manifest-payload-hash-observation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hash-observation-01.mjs",
+      "bytes": 13977,
+      "sha256": "c2b95f37e2bc8529ef1277e6d7bbdf83d6a46abee8e642711160a7df9d1578de",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13977",
+        "mtimeNs": "1793748610237405400",
+        "ctimeNs": "1793748610237405400"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-private-app-manifest-payload-hash-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hash-syntax-01.json",
+      "bytes": 752,
+      "sha256": "a4b41414555c172cdd1f9e6f3aa719ff639103f98f499dcd497d736ef37bfce1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970009",
+        "uid": "501",
+        "mode": "33152",
+        "size": "752",
+        "mtimeNs": "1793748610264479810",
+        "ctimeNs": "1793748610264479810"
+      }
+    },
+    "actualOuterReturn": {
+      "chunk_id": "795646",
+      "wall_time_seconds": 0.102158792,
+      "exit_code": 0,
+      "original_token_count": 166,
+      "output": "{\"raw\":{\"name\":\"launcher-package-private-app-manifest-payload-hashes-raw-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hashes-raw-01.json\",\"bytes\":16258,\"sha256\":\"d7401dbb6cf341c6b14934ab6befa7664b19ce9071b82dc4c8f829576d099054\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521970291\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"16258\",\"mtimeNs\":\"1793748828386481795\",\"ctimeNs\":\"1793748828386481795\"}}}\n{\"files\":10,\"bytes\":5242103,\"allTenExpectedHashesMatched\":true,\"allSourceDescriptorsClosed\":true,\"rawSavedBeforeFinalAssertions\":true,\"sourceSpent\":true,\"actualPackageOwnerGo\":false,\"wholeGoalComplete\":false}\n"
+    }
+  },
+  "files": 10,
+  "bytes": 5242103,
+  "allTenRawRowsMatchedFrozenAuthorityAndShapeEvidence": true,
+  "allTenBeforeAfterAndPostcloseFull7Matched": true,
+  "allExpectedHashesBytesModesAndClosedFlagsMatched": true,
+  "unresolved279Retained": true,
+  "programmaticCompleteSavedMetadataVerification": true,
+  "rootOwnedIo": true,
+  "noIndependentFilesystemAuthenticationClaim": true,
+  "actualOuterTerminalZero": true,
+  "historicalRawPendingCallerResolvedOnlyForFiniteTenContentMatches": true,
+  "noPayloadBodyOrSourceObserverReplayForPostcheck": true,
+  "normalRetainedFileCap": 65536,
+  "noFreshNodeBodyDigestClaim": true,
+  "finiteTenFirstPartyContentMatchAccepted": true,
+  "completePayloadOrNamespaceCoverage": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

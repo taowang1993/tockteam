@@ -1,0 +1,194 @@
+{
+  "schema": "private-app-manifest-data-runners/v1",
+  "commonPrelude": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nfunction saveNew(name, content) {\n assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\\n'))\n const bytes=Buffer.from(content),path=join(work,name)\n assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})\n const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]\n let identity\n try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}\n try{closeSync(fd)}catch(error){errors.push(error)}\n if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})\n const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)\n assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)\n return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}\n}\n\nconst gitConfig={\"path\":\"/Users/taowang/projects/tockteam/.git/config\",\"bytes\":1257,\"sha256\":\"75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"330292769\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"1257\",\"mtimeNs\":\"1790957222709405896\",\"ctimeNs\":\"1790957222709473146\"}};\nconst gitEnvironment={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_ATTR_NOSYSTEM:'1',GIT_TERMINAL_PROMPT:'0',GIT_NO_REPLACE_OBJECTS:'1',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'};\nconst gitBase=['--no-pager','--no-optional-locks','--literal-pathspecs','--git-dir='+join(repo,'.git'),'--work-tree='+repo,'-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath=/dev/null','-c','core.attributesFile=/dev/null','-c','core.pager=cat','-c','color.ui=false'];\nfunction checkGitConfig(){const f=checkedFile(gitConfig.path,65536);assert.equal(f.bytes,gitConfig.bytes);assert.equal(f.sha256,gitConfig.sha256);assert.deepEqual(f.identity,gitConfig.identity)}\nfunction git(args,maxBuffer=65536,extraEnv={}){checkGitConfig();const result=execFileSync('/usr/bin/git',[...gitBase,...args],{cwd:repo,env:{...gitEnvironment,...extraEnv},maxBuffer,timeout:30000});checkGitConfig();return result}\n\n",
+  "posixPreludeImportChange": {
+    "from": "import { basename, dirname, join } from 'node:path'",
+    "to": "import { basename, dirname, join, posix } from 'node:path'"
+  },
+  "commandPrefix": "/usr/bin/env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --input-type=module <<'TASK23_NODE'\n",
+  "commandSuffix": "\nTASK23_NODE",
+  "shell": "/bin/sh",
+  "login": false,
+  "runs": [
+    {
+      "role": "manifest-value-projection",
+      "preludeVariant": "posix",
+      "sourceAfterPrelude": "\nconst p={\"source\":{\"name\":\"launcher-package-private-app-root-package-source-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json\",\"bytes\":12397,\"sha256\":\"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521966020\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"12397\",\"mtimeNs\":\"1793746375581193068\",\"ctimeNs\":\"1793746375581193068\"}},\"originalSource\":{\"role\":\"current first-party package manifest\",\"path\":\"/Users/taowang/projects/tockteam/package.json\",\"bytes\":12397,\"sha256\":\"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"443833219\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"12397\",\"mtimeNs\":\"1792803285091196058\",\"ctimeNs\":\"1792803285091196058\"}},\"selectors\":{\"name\":\"launcher-package-private-app-selector-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-candidate-01.json\",\"bytes\":19024,\"sha256\":\"d9077d3cb88695064c78d64570027113113b1ae94416c783c97bfff4d0dbeba8\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521966957\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"19024\",\"mtimeNs\":\"1793747050875691869\",\"ctimeNs\":\"1793747050875691869\"}},\"observationHead\":\"a9579981271207986082141d0fb3dfaef7b04548\"},recommendation=\"Keeping the 16 observed fields and explicitly listing the four omissions is the smallest defensible data-only proposal. Preserve nested exports and dsh verbatim. Derive ten path requirements from main/bin/exports/dsh.bundle.patch, keep DSH injection IDs as configuration, retain unresolved279, and keep payload/source/copy/package/owner flags false. All three review perspectives applied; no additional code/test framework or package authority.\";\nfunction check(pin){const f=checkedFile(pin.path,65536);assert.equal(f.bytes,pin.bytes);assert.equal(f.sha256,pin.sha256);assert.deepEqual(f.identity,pin.identity);return f}\nconst source=JSON.parse(check(p.source).content),selectors=JSON.parse(check(p.selectors).content);\nconst retain=['name','productName','version','description','homepage','author','desktopName','private','license','type','main','bin','exports','dsh','engines','dependencies'],omit=['files','scripts','devDependencies','build'];\nassert.deepEqual(Object.keys(source).sort(),[...retain,...omit].sort());assert.equal(retain.length,16);assert.equal(omit.length,4);\nconst proposedManifest=Object.fromEntries(Object.entries(source).filter(([key])=>retain.includes(key)));\nfor(const key of retain)assert.deepEqual(proposedManifest[key],source[key]);for(const key of omit)assert.equal(Object.hasOwn(proposedManifest,key),false);\nconst deps=Object.entries(source.dependencies).sort(),selected=selectors.plan.selectors.map(row=>[row.dependency,row.specifier]).sort();assert.deepEqual(deps,selected);assert.equal(selected.length,10);\nassert.equal(selectors.plan.unresolvedDeclarations.length,1);assert.equal(selectors.plan.unresolvedDeclarations[0].edgeIndex,279);assert.equal(selectors.plan.unresolvedDeclarations[0].alias.absent,true);\nconst references=[];\nfunction add(path,fieldSegments){assert.equal(typeof path,'string');const relative=path.startsWith('./')?path.slice(2):path;assert.ok(relative.length>0&&Buffer.byteLength(relative)<=4096&&!posix.isAbsolute(relative)&&posix.normalize(relative)===relative&&!relative.includes('\\\\')&&!relative.includes('\\0')&&!relative.split('/').some(x=>!x||x==='.'||x==='..'));references.push({path:relative,fieldSegments,literal:path});}\nadd(source.main,['main']);for(const[command,path]of Object.entries(source.bin))add(path,['bin',command]);\nfunction exportsWalk(value,segments){if(typeof value==='string')add(value,segments);else if(value&&typeof value==='object')for(const[key,item]of Object.entries(value))exportsWalk(item,[...segments,key]);else assert.equal(value,null);}\nexportsWalk(source.exports,['exports']);add(source.dsh.bundle.patch,['dsh','bundle','patch']);\nconst paths=[...new Set(references.map(row=>row.path))].sort();assert.deepEqual(paths,['bin/tockteam','client.d.ts','dist/client-api.js','dist/client.js','dist/cordis.patch.yml','dist/host.js','dist/main.js','dist/plugin.js','host.d.ts','package.json']);\nconst requirements=paths.map(path=>({path,references:references.filter(row=>row.path===path),exactRootNpmFilesLiteralPresent:source.files.includes(path),exactRootBuilderFilesLiteralPresent:source.build.files.includes(path),currentSourceIdentityAndPayloadSealEstablished:false,generatedAppInputCoverageEstablished:false,completeDestinationCoverageEstablished:false}));\nconst exported=new Set(references.filter(row=>['exports','dsh'].includes(row.fieldSegments[0])).map(row=>row.path));const exportedWithoutBuilderLiteral=requirements.filter(row=>exported.has(row.path)&&!row.exactRootBuilderFilesLiteralPresent);assert.equal(exportedWithoutBuilderLiteral.length,7);\nconst data={schema:'private-app-manifest-value-candidate/v1',observationHead:p.observationHead,inputs:p,constructionChoice:'Preserve sixteen exact observed runtime/metadata fields; explicitly omit four tooling/publishing-policy fields from this inert candidate only.',retainedFields:retain,omittedFields:omit,proposedManifest,requiredApplicationRelativePaths:requirements,unresolvedDeclarations:selectors.plan.unresolvedDeclarations,selectorDependencyBindings:selected,separateToolInput:{source:p.source,jsonPointer:'/build',evaluated:false,configurationPolicyUnresolved:true},sourceNpmFilesPolicy:{source:p.source,jsonPointer:'/files',copiedIntoAppManifest:false,notEquivalentToBuilderFiles:true},dshInjectionIdsRetainedAsConfigurationOnly:true,dshInjectionIdsPromotedToTopLevelDependencies:false,rootBinResourceMappingDoesNotProveApplicationRootBinExists:true,exportedOrDshPathsWithoutExactRootBuilderLiteral:exportedWithoutBuilderLiteral.map(row=>row.path),literalPolicyDifferenceDoesNotEstablishGeneratedOutputOmission:true,strongArchitectureRecommendation:{agent:'/root/tool_namespace_leaf_review_fresh',messageOnlyNoIo:true,allThreeReviewPerspectivesApplied:true,recommendation},jsonProjectionOnly:true,noNewReusableEmitterOrTestFramework:true,noActualAppInputPackageJsonCreated:true,noSourcePayloadOrNodeModulesQuery:true,noProjectOrThirdPartyCodeImported:true,sourceAndSelectorFilesReadAsPinnedDataOnly:true,candidateOnly:true,proposalOnly:true,appManifestReadyForConsumption:false,actualSelectorsAdmitted:false,authenticatedInventory:false,sourceIdentitiesAssigned:false,sourceSelectionPolicyApproved:false,actualDependencyResolution:false,dependencyGraphAdmitted:false,toolExecutionAdmitted:false,sourceProjectionAdmitted:false,sourcePayloadProvenanceAttested:false,productionClosureAdmitted:false,copyOrMaterializationAdmitted:false,copyEligible:false,packageExecutionAdmitted:false,actualPackageOwnerGo:false,wholeGoalComplete:false};\ncheck(p.source);check(p.selectors);assert.equal(git(['rev-parse','HEAD']).toString().trim(),p.observationHead);assert.equal(git(['status','--porcelain=v1','-z']).length,0);\nconst pin=saveNew('launcher-package-private-app-manifest-value-candidate-01.json',JSON.stringify(data,null,2)+'\\n');assert.deepEqual(JSON.parse(check(pin).content),data);\nconsole.log(JSON.stringify({pin,retainedFields:16,omittedFields:4,relativePathRequirements:10,unresolvedDeclarations:1,allAdmissionFlagsFalse:true,actualPackageOwnerGo:false,wholeGoalComplete:false}));\n",
+      "actualOuterReturn": {
+        "chunk_id": "9158a6",
+        "wall_time_seconds": 0.000006083,
+        "exit_code": 0,
+        "original_token_count": 157,
+        "output": "{\"pin\":{\"name\":\"launcher-package-private-app-manifest-value-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json\",\"bytes\":15041,\"sha256\":\"41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521967887\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"15041\",\"mtimeNs\":\"1793747646174646275\",\"ctimeNs\":\"1793747646174646275\"}},\"retainedFields\":16,\"omittedFields\":4,\"relativePathRequirements\":10,\"unresolvedDeclarations\":1,\"allAdmissionFlagsFalse\":true,\"actualPackageOwnerGo\":false,\"wholeGoalComplete\":false}\n"
+      },
+      "terminalHandleRetired": true
+    },
+    {
+      "role": "ten-explicit-path-shapes",
+      "preludeVariant": "base",
+      "sourceAfterPrelude": "\nconst p={\"candidate\":{\"name\":\"launcher-package-private-app-manifest-value-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json\",\"bytes\":15041,\"sha256\":\"41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521967887\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"15041\",\"mtimeNs\":\"1793747646174646275\",\"ctimeNs\":\"1793747646174646275\"}},\"head\":\"a9579981271207986082141d0fb3dfaef7b04548\",\"originalManifestSource\":{\"role\":\"current first-party package manifest\",\"path\":\"/Users/taowang/projects/tockteam/package.json\",\"bytes\":12397,\"sha256\":\"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"443833219\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"12397\",\"mtimeNs\":\"1792803285091196058\",\"ctimeNs\":\"1792803285091196058\"}}};\nfunction check(pin){const f=checkedFile(pin.path,65536);assert.equal(f.bytes,pin.bytes);assert.equal(f.sha256,pin.sha256);assert.deepEqual(f.identity,pin.identity);return f}\nconst candidate=JSON.parse(check(p.candidate).content),paths=candidate.requiredApplicationRelativePaths.map(row=>row.path);\nassert.deepEqual(paths,['bin/tockteam','client.d.ts','dist/client-api.js','dist/client.js','dist/cordis.patch.yml','dist/host.js','dist/main.js','dist/plugin.js','host.d.ts','package.json']);\nassert.equal(candidate.proposalOnly,true);assert.equal(candidate.appManifestReadyForConsumption,false);assert.equal(candidate.actualPackageOwnerGo,false);\nassert.equal(git(['rev-parse','HEAD']).toString().trim(),p.head);assert.equal(git(['status','--porcelain=v1','-z']).length,0);\nconst ancestorPaths=[repo,join(repo,'bin'),join(repo,'dist')],ancestors=[];\nfor(const path of ancestorPaths){const stat=lstatSync(path,{bigint:true}),identity=full(stat),eligible=stat.isDirectory()&&!stat.isSymbolicLink()&&stat.uid===BigInt(process.getuid())&&(Number(stat.mode)&0o022)===0;ancestors.push({path,identity,eligibleForShapeLookup:eligible});if(eligible)assert.equal(realpathSync(path),path);}\nconst rows=[];\nfor(const relativePath of paths){\n assert.ok(!relativePath.includes('..')&&!relativePath.startsWith('/')&&!relativePath.includes('\\\\')&&!relativePath.includes('\\0'));\n const path=join(repo,relativePath),requiredAncestors=ancestors.filter(row=>row.path===repo||path.startsWith(row.path+'/'));\n if(requiredAncestors.some(row=>!row.eligibleForShapeLookup)){rows.push({relativePath,path,kind:'blocked-by-ancestor',fileLookupAttempted:false,bodyRead:false});continue;}\n try{const before=lstatSync(path,{bigint:true}),identity=full(before),kind=before.isFile()?'regular-file':before.isDirectory()?'directory':before.isSymbolicLink()?'symlink':'special';\n  assert.deepEqual(full(lstatSync(path,{bigint:true})),identity);\n  rows.push({relativePath,path,kind,fileLookupAttempted:true,identity,nlink:String(before.nlink),bodyRead:false,bodySealEstablished:false,normalRetainedBodyCapWouldBeExceeded:before.isFile()?before.size>65536n:null,originalRootManifestIdentityStillMatches:relativePath==='package.json'?JSON.stringify(identity)===JSON.stringify(p.originalManifestSource.identity):null});\n }catch(error){if(error.code!=='ENOENT')throw error;rows.push({relativePath,path,kind:'absent',fileLookupAttempted:true,bodyRead:false,bodySealEstablished:false});}\n}\nfor(const row of ancestors)assert.deepEqual(full(lstatSync(row.path,{bigint:true})),row.identity);\ncheck(p.candidate);assert.equal(git(['rev-parse','HEAD']).toString().trim(),p.head);assert.equal(git(['status','--porcelain=v1','-z']).length,0);\nconst counts={declaredPaths:rows.length,regularFiles:rows.filter(row=>row.kind==='regular-file').length,absent:rows.filter(row=>row.kind==='absent').length,otherOrBlocked:rows.filter(row=>!['regular-file','absent'].includes(row.kind)).length,regularFilesOverRetainedCap:rows.filter(row=>row.normalRetainedBodyCapWouldBeExceeded===true).length};\nconst data={schema:'private-app-manifest-path-shapes/v1',head:p.head,manifestCandidate:p.candidate,ancestors,rows,counts,purpose:'New material check of only ten explicit first-party manifest path requirements. Shape-only; no directory listing or application payload body read.',fixedPathListOnly:true,directoryEntriesEnumerated:false,applicationPayloadBodyReads:0,symlinkTargetsFollowedOrRead:false,currentNodeModulesOrOldOwnersQueried:false,completedProducerOrTestsReplayed:false,newCurrentTreeAdopted:false,normalRetainedFileCap:65536,allRequiredPathsContentCoverageEstablished:false,admittedCpuPayloadAuthorityStillNeedsReconciliation:true,sourceIdentityInventoryComplete:false,sourcePayloadProvenanceAttested:false,sourceProjectionAdmitted:false,copyEligible:false,packageExecutionAdmitted:false,actualPackageOwnerGo:false,wholeGoalComplete:false};\nconst pin=saveNew('launcher-package-private-app-manifest-path-shapes-01.json',JSON.stringify(data,null,2)+'\\n');assert.deepEqual(JSON.parse(check(pin).content),data);\nconsole.log(JSON.stringify({pin,counts,shapes:rows.map(row=>({relativePath:row.relativePath,kind:row.kind,bytes:row.identity?.size??null,overRetainedCap:row.normalRetainedBodyCapWouldBeExceeded??null})),actualPackageOwnerGo:false,wholeGoalComplete:false}));\n",
+      "actualOuterReturn": {
+        "chunk_id": "4f4c28",
+        "wall_time_seconds": 0.085271834,
+        "exit_code": 0,
+        "original_token_count": 391,
+        "output": "{\"pin\":{\"name\":\"launcher-package-private-app-manifest-path-shapes-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-path-shapes-01.json\",\"bytes\":8798,\"sha256\":\"35c41629e8988c86deb1b693965c31fb099d5b508e2263aaed4185d4d827e6ac\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521968171\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"8798\",\"mtimeNs\":\"1793747902545892253\",\"ctimeNs\":\"1793747902545892253\"}},\"counts\":{\"declaredPaths\":10,\"regularFiles\":10,\"absent\":0,\"otherOrBlocked\":0,\"regularFilesOverRetainedCap\":3},\"shapes\":[{\"relativePath\":\"bin/tockteam\",\"kind\":\"regular-file\",\"bytes\":\"859\",\"overRetainedCap\":false},{\"relativePath\":\"client.d.ts\",\"kind\":\"regular-file\",\"bytes\":\"3197\",\"overRetainedCap\":false},{\"relativePath\":\"dist/client-api.js\",\"kind\":\"regular-file\",\"bytes\":\"1785\",\"overRetainedCap\":false},{\"relativePath\":\"dist/client.js\",\"kind\":\"regular-file\",\"bytes\":\"669587\",\"overRetainedCap\":true},{\"relativePath\":\"dist/cordis.patch.yml\",\"kind\":\"regular-file\",\"bytes\":\"1706\",\"overRetainedCap\":false},{\"relativePath\":\"dist/host.js\",\"kind\":\"regular-file\",\"bytes\":\"6448\",\"overRetainedCap\":false},{\"relativePath\":\"dist/main.js\",\"kind\":\"regular-file\",\"bytes\":\"4456417\",\"overRetainedCap\":true},{\"relativePath\":\"dist/plugin.js\",\"kind\":\"regular-file\",\"bytes\":\"67471\",\"overRetainedCap\":true},{\"relativePath\":\"host.d.ts\",\"kind\":\"regular-file\",\"bytes\":\"22236\",\"overRetainedCap\":false},{\"relativePath\":\"package.json\",\"kind\":\"regular-file\",\"bytes\":\"12397\",\"overRetainedCap\":false}],\"actualPackageOwnerGo\":false,\"wholeGoalComplete\":false}\n"
+      },
+      "terminalHandleRetired": true
+    },
+    {
+      "role": "payload-authority-reconciliation",
+      "preludeVariant": "base",
+      "sourceAfterPrelude": "\nconst p={\"head\":\"a9579981271207986082141d0fb3dfaef7b04548\",\"sourceHead\":\"c707508c362b24f7d9b616bd2560f38ac1a234da\",\"productSource\":\"0745183c1715c27001ffdd3be860ca96c6557bb6\",\"evidenceCommit\":\"b31718ba56b94d6cccb80698af1cd2b66fe9bea6\",\"outputs\":{\"path\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\"bytes\":35153,\"sha256\":\"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796756\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"35153\",\"mtimeNs\":\"1793599665036374608\",\"ctimeNs\":\"1793599665036374608\"}},\"admission\":{\"path\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/data/launcher-next-cpu-build-actual-admission-02.json\",\"bytes\":29201,\"sha256\":\"d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796770\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"29201\",\"mtimeNs\":\"1793599665092299811\",\"ctimeNs\":\"1793599665092299811\"}},\"index\":{\"path\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/archive-index.json\",\"bytes\":51294,\"sha256\":\"570d27d4402575e45029d8164213133a88cdda356d0fb93272cc3f1e403f408b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796818\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"51294\",\"mtimeNs\":\"1793599665319961456\",\"ctimeNs\":\"1793599665319961456\"}},\"shapes\":{\"name\":\"launcher-package-private-app-manifest-path-shapes-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-path-shapes-01.json\",\"bytes\":8798,\"sha256\":\"35c41629e8988c86deb1b693965c31fb099d5b508e2263aaed4185d4d827e6ac\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521968171\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"8798\",\"mtimeNs\":\"1793747902545892253\",\"ctimeNs\":\"1793747902545892253\"}},\"manifest\":{\"name\":\"launcher-package-private-app-manifest-value-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json\",\"bytes\":15041,\"sha256\":\"41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521967887\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"15041\",\"mtimeNs\":\"1793747646174646275\",\"ctimeNs\":\"1793747646174646275\"}},\"cpuReport\":{\"path\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/report.md\",\"bytes\":7421,\"sha256\":\"5e2058f7ac3dce0becb4a33e45e1a3d27a0c26a324b99e56534fdae885de7172\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521796817\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7421\",\"mtimeNs\":\"1793599665254201834\",\"ctimeNs\":\"1793599665254201834\"}}};\nfunction check(pin){const f=checkedFile(pin.path,65536);assert.equal(f.bytes,pin.bytes);assert.equal(f.sha256,pin.sha256);assert.deepEqual(f.identity,pin.identity);return f}\nconst outputs=JSON.parse(check(p.outputs).content),admission=JSON.parse(check(p.admission).content),index=JSON.parse(check(p.index).content),shapes=JSON.parse(check(p.shapes).content),manifest=JSON.parse(check(p.manifest).content);\ncheck(p.cpuReport);assert.equal(outputs.head,p.sourceHead);assert.equal(admission.head,p.sourceHead);assert.equal(admission.source,p.productSource);assert.equal(admission.accepted,true);assert.equal(index.sourceHead,p.sourceHead);assert.equal(index.productSource,p.productSource);\nfor(const [relative,pin]of [['actual/outputs.json',p.outputs],['data/launcher-next-cpu-build-actual-admission-02.json',p.admission]]){\n const matches=index.entries.filter(row=>row.target.relative===relative);assert.equal(matches.length,1);const row=matches[0];\n assert.equal(row.target.bytes,pin.bytes);assert.equal(row.target.sha256,pin.sha256);assert.deepEqual(row.target.identity,pin.identity);assert.equal(row.source.bytes,pin.bytes);assert.equal(row.source.sha256,pin.sha256);\n if(relative==='actual/outputs.json'){const accepted=admission.artifactPins.filter(pin=>pin.path===row.source.path);assert.equal(accepted.length,1);for(const key of ['path','bytes','sha256','identity'])assert.deepEqual(accepted[0][key],row.source[key]);}\n const path=join(repo,'.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build',relative),repoRelative=path.slice(repo.length+1);\n assert.equal(path,pin.path);assert.equal(git(['rev-parse','HEAD:'+repoRelative]).toString().trim(),git(['rev-parse',p.evidenceCommit+':'+repoRelative]).toString().trim());\n}\nassert.deepEqual(outputs.dist,admission.output);assert.equal(outputs.outputs.length,225);assert.equal(outputs.dist.files,207);assert.equal(outputs.dist.directories,18);assert.equal(outputs.dist.symlinks,0);assert.equal(outputs.dist.metadataSha256,'ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6');\nfor(const key of ['current225OutputsHashedAndPostReadVerified','all207OutputFilesLinkCountOne','currentHostShaFull7AndLinkCountOne','hostBytesUnchanged','all3117SourceInputsUnchanged'])assert.equal(admission.checks[key],true);\nassert.deepEqual(outputs.hostDeclaration,admission.host);\nconst expected=[];\nfor(const requirement of manifest.requiredApplicationRelativePaths){\n const path=requirement.path,matches=outputs.outputs.filter(row=>row.path===path);let record;\n if(path.startsWith('dist/')){\n  assert.equal(matches.length,1);const row=matches[0];assert.equal(row.directory,undefined);\n  record={path,bytes:row.bytes,sha256:row.sha256,mode:row.mode,authorityKind:'admitted-cpu-dist-output-row',authority:{file:p.outputs,jsonPointer:'/outputs/'+outputs.outputs.indexOf(row),sourceHead:p.sourceHead}};\n }else if(path==='host.d.ts'){\n  const row=outputs.hostDeclaration;assert.equal(row.path,path);record={path,bytes:row.bytes,sha256:row.sha256,mode:Number(row.identity.mode),authorityKind:'admitted-cpu-host-declaration',authority:{file:p.outputs,jsonPointer:'/hostDeclaration',sourceHead:p.sourceHead},historicalIdentity:row.identity};\n }else{\n  assert.ok(['bin/tockteam','client.d.ts','package.json'].includes(path));assert.equal(matches.length,0);\n  const tree=git(['ls-tree','-z',p.sourceHead,'--',path]).toString();assert.ok(tree.endsWith('\\0'));const match=/^([0-7]{6}) blob ([a-f0-9]{40})\\t([^\\0]+)\\0$/.exec(tree);assert.ok(match);assert.equal(match[3],path);\n  const body=git(['cat-file','blob',match[2]],65536),current=git(['rev-parse','HEAD:'+path]).toString().trim();assert.equal(current,match[2]);\n  record={path,bytes:body.length,sha256:hash(body),mode:parseInt(match[1],8),authorityKind:'unchanged-admitted-source-git-blob',authority:{sourceHead:p.sourceHead,gitBlob:match[2],sameBlobAtObservationHead:true}};\n }\n assert.ok(Number.isSafeInteger(record.bytes)&&record.bytes>=0);assert.match(record.sha256,/^[a-f0-9]{64}$/);\n const observed=shapes.rows.filter(row=>row.relativePath===path);assert.equal(observed.length,1);const row=observed[0];assert.equal(row.kind,'regular-file');assert.equal(row.identity.size,String(record.bytes));assert.equal(row.identity.mode,String(record.mode));assert.equal(row.nlink,'1');\n if(record.historicalIdentity)assert.deepEqual(row.identity,record.historicalIdentity);\n expected.push({...record,observedShapeIdentity:row.identity,observedNlink:row.nlink,shapeBytesAndModeAgree:true,currentPayloadBodyRead:false,currentPayloadShaVerified:false});\n}\nassert.equal(expected.length,10);const kinds=Object.fromEntries(['admitted-cpu-dist-output-row','admitted-cpu-host-declaration','unchanged-admitted-source-git-blob'].map(kind=>[kind,expected.filter(row=>row.authorityKind===kind).length]));assert.deepEqual(Object.values(kinds),[6,1,3]);\nfor(const pin of [p.outputs,p.admission,p.index,p.shapes,p.manifest,p.cpuReport])check(pin);\nassert.equal(git(['rev-parse','HEAD']).toString().trim(),p.head);assert.equal(git(['status','--porcelain=v1','-z']).length,0);\nconst data={schema:'private-app-manifest-payload-authority-candidate/v1',head:p.head,inputs:p,expected,authorityCounts:kinds,totalExpectedBytes:expected.reduce((n,row)=>n+row.bytes,0),cpuOutputSummary:outputs.dist,cpuOutputFileRawSha256:p.outputs.sha256,cpuOutputMetadataDigest:outputs.dist.metadataSha256,rawFileShaAndMetadataDigestKeptDistinct:true,acceptedCpuArchiveIndexSourceAndDestinationPinsMatched:true,originalOutputArtifactPinMatchedAcceptedAdmission:true,versionedArchiveBodiesEqualAdmittedEvidenceCommit:true,noOriginalOldOwnerOpened:true,noOriginalSourceSnapshotStageGzipOrLargeGraphOpened:true,hostHistoricalFull7StillMatchesShapeObservation:true,trackedSourceBlobsMatchOriginalCpuSourceCommitAndCurrentHead:true,sourcePayloadBodyReads:0,noNewCurrentTreeBaselineAdopted:true,notANewWholeCpuOrStageVerification:true,priorCanonical205OutputShorthandSupersededByAccepted225Entries207Files18Directories:true,normalRetainedFileCap:65536,allRequiredCurrentPayloadHashesVerified:false,sourceIdentityInventoryComplete:false,sourcePayloadProvenanceAttested:false,sourceProjectionAdmitted:false,copyEligible:false,packageExecutionAdmitted:false,actualPackageOwnerGo:false,wholeGoalComplete:false};\nconst pin=saveNew('launcher-package-private-app-manifest-payload-authority-candidate-01.json',JSON.stringify(data,null,2)+'\\n');assert.deepEqual(JSON.parse(check(pin).content),data);\nconsole.log(JSON.stringify({pin,authorityCounts:kinds,totalExpectedBytes:data.totalExpectedBytes,currentPayloadBodyReads:0,acceptedCpuOutputFiles:207,actualPackageOwnerGo:false,wholeGoalComplete:false}));\n",
+      "actualOuterReturn": {
+        "chunk_id": "7c00f5",
+        "wall_time_seconds": 0.272821458,
+        "exit_code": 0,
+        "original_token_count": 185,
+        "output": "{\"pin\":{\"name\":\"launcher-package-private-app-manifest-payload-authority-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json\",\"bytes\":17121,\"sha256\":\"aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521969818\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"17121\",\"mtimeNs\":\"1793748271738551793\",\"ctimeNs\":\"1793748271738551793\"}},\"authorityCounts\":{\"admitted-cpu-dist-output-row\":6,\"admitted-cpu-host-declaration\":1,\"unchanged-admitted-source-git-blob\":3},\"totalExpectedBytes\":5242103,\"currentPayloadBodyReads\":0,\"acceptedCpuOutputFiles\":207,\"actualPackageOwnerGo\":false,\"wholeGoalComplete\":false}\n"
+      },
+      "terminalHandleRetired": true
+    }
+  ],
+  "primaryMetadataCopies": [
+    {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json",
+        "bytes": 35153,
+        "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796756",
+          "uid": "501",
+          "mode": "33152",
+          "size": "35153",
+          "mtimeNs": "1793599665036374608",
+          "ctimeNs": "1793599665036374608"
+        }
+      },
+      "snapshot": {
+        "name": "launcher-package-private-app-cpu-outputs-authority-source-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-outputs-authority-source-01.json",
+        "bytes": 35153,
+        "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521970813",
+          "uid": "501",
+          "mode": "33152",
+          "size": "35153",
+          "mtimeNs": "1793749196881541703",
+          "ctimeNs": "1793749196881541703"
+        }
+      },
+      "evidenceCommit": "b31718ba56b94d6cccb80698af1cd2b66fe9bea6",
+      "bodyBytesExactlyMatched": true
+    },
+    {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/data/launcher-next-cpu-build-actual-admission-02.json",
+        "bytes": 29201,
+        "sha256": "d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796770",
+          "uid": "501",
+          "mode": "33152",
+          "size": "29201",
+          "mtimeNs": "1793599665092299811",
+          "ctimeNs": "1793599665092299811"
+        }
+      },
+      "snapshot": {
+        "name": "launcher-package-private-app-cpu-admission-authority-source-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-admission-authority-source-01.json",
+        "bytes": 29201,
+        "sha256": "d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521970814",
+          "uid": "501",
+          "mode": "33152",
+          "size": "29201",
+          "mtimeNs": "1793749196886351975",
+          "ctimeNs": "1793749196886351975"
+        }
+      },
+      "evidenceCommit": "b31718ba56b94d6cccb80698af1cd2b66fe9bea6",
+      "bodyBytesExactlyMatched": true
+    },
+    {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/archive-index.json",
+        "bytes": 51294,
+        "sha256": "570d27d4402575e45029d8164213133a88cdda356d0fb93272cc3f1e403f408b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796818",
+          "uid": "501",
+          "mode": "33152",
+          "size": "51294",
+          "mtimeNs": "1793599665319961456",
+          "ctimeNs": "1793599665319961456"
+        }
+      },
+      "snapshot": {
+        "name": "launcher-package-private-app-cpu-archive-authority-source-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-archive-authority-source-01.json",
+        "bytes": 51294,
+        "sha256": "570d27d4402575e45029d8164213133a88cdda356d0fb93272cc3f1e403f408b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521970815",
+          "uid": "501",
+          "mode": "33152",
+          "size": "51294",
+          "mtimeNs": "1793749196890179593",
+          "ctimeNs": "1793749196890179593"
+        }
+      },
+      "evidenceCommit": "b31718ba56b94d6cccb80698af1cd2b66fe9bea6",
+      "bodyBytesExactlyMatched": true
+    },
+    {
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/report.md",
+        "bytes": 7421,
+        "sha256": "5e2058f7ac3dce0becb4a33e45e1a3d27a0c26a324b99e56534fdae885de7172",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796817",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7421",
+          "mtimeNs": "1793599665254201834",
+          "ctimeNs": "1793599665254201834"
+        }
+      },
+      "snapshot": {
+        "name": "launcher-package-private-app-cpu-report-authority-source-01.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-report-authority-source-01.md",
+        "bytes": 7421,
+        "sha256": "5e2058f7ac3dce0becb4a33e45e1a3d27a0c26a324b99e56534fdae885de7172",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521970816",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7421",
+          "mtimeNs": "1793749196893909504",
+          "ctimeNs": "1793749196893909504"
+        }
+      },
+      "evidenceCommit": "b31718ba56b94d6cccb80698af1cd2b66fe9bea6",
+      "bodyBytesExactlyMatched": true
+    }
+  ],
+  "noNewReusableEmitterOrTestFramework": true,
+  "reversibleJsonProjectionAndReadOnlyAuditOnly": true,
+  "noCompletedProducerOrTestsReplayedForDocumentation": true,
+  "archiveOnly": true,
+  "notReplayAuthorization": true,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
