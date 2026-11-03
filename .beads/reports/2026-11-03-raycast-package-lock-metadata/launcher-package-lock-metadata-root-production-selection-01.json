@@ -1,0 +1,434 @@
+{
+  "schema": "launcher-package-lock-metadata-root-production-selection/v1",
+  "dataset": {
+    "name": "launcher-package-lock-metadata-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-candidate-01.json",
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891472",
+      "uid": "501",
+      "mode": "33152",
+      "size": "645049",
+      "mtimeNs": "1793679916977163735",
+      "ctimeNs": "1793679916977163735"
+    }
+  },
+  "recordSeal": {
+    "rows": 2467,
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "complete": true
+  },
+  "sourceManifest": {
+    "commit": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+    "path": "package.json",
+    "bytes": 12397,
+    "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318"
+  },
+  "sourceLock": {
+    "commit": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+    "path": "pnpm-lock.yaml",
+    "bytes": 579061,
+    "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+  },
+  "retainedRowJsonBytes": 643317,
+  "rootProductionNamesAndSpecifiersMatch": true,
+  "rootProductionCount": 10,
+  "selected": [
+    {
+      "name": "color",
+      "specifier": "4.2.3",
+      "lockEntry": {
+        "specifier": "4.2.3",
+        "version": "4.2.3"
+      },
+      "concatenatedKey": "color@4.2.3",
+      "snapshotPresent": true,
+      "packagePresent": true,
+      "package": {
+        "resolution": {
+          "integrity": "sha512-1rXeuUUiGGrykh+CeBdu5Ie7OJwinCgQY0bc7GCRxy5xVHy+moaqkpL/jqQq0MtQOeYcrqEz4abc5f0KtU7W4A=="
+        },
+        "engines": {
+          "node": ">=12.5.0"
+        }
+      },
+      "snapshot": {
+        "dependencies": {
+          "color-convert": "2.0.1",
+          "color-string": "1.9.1"
+        }
+      }
+    },
+    {
+      "name": "electron-updater",
+      "specifier": "6.8.3",
+      "lockEntry": {
+        "specifier": "6.8.3",
+        "version": "6.8.3(supports-color@7.2.0)"
+      },
+      "concatenatedKey": "electron-updater@6.8.3(supports-color@7.2.0)",
+      "snapshotPresent": true,
+      "packagePresent": false,
+      "snapshot": {
+        "dependencies": {
+          "builder-util-runtime": "9.5.1(supports-color@7.2.0)",
+          "fs-extra": "10.1.0",
+          "js-yaml": "4.3.1",
+          "lazy-val": "1.0.5",
+          "lodash.escaperegexp": "4.1.2",
+          "lodash.isequal": "4.5.0",
+          "semver": "7.7.4",
+          "tiny-typed-emitter": "2.1.0"
+        },
+        "transitivePeerDependencies": [
+          "supports-color"
+        ]
+      }
+    },
+    {
+      "name": "fast-xml-parser",
+      "specifier": "5.7.0",
+      "lockEntry": {
+        "specifier": "5.7.0",
+        "version": "5.7.0"
+      },
+      "concatenatedKey": "fast-xml-parser@5.7.0",
+      "snapshotPresent": true,
+      "packagePresent": true,
+      "package": {
+        "resolution": {
+          "integrity": "sha512-MTcrUoRQ1GSQ9iG3QJzBGquYYYeA7piZaJoIWbPFGbRn6Jj6z7xgoAyi4DrZX4y2ZIQQBF59gc/zmvvejjgoFQ=="
+        },
+        "hasBin": true
+      },
+      "snapshot": {
+        "dependencies": {
+          "@nodable/entities": "2.1.1",
+          "fast-xml-builder": "1.2.0",
+          "path-expression-matcher": "1.5.0",
+          "strnum": "2.2.3"
+        }
+      }
+    },
+    {
+      "name": "fuse.js",
+      "specifier": "7.1.0",
+      "lockEntry": {
+        "specifier": "7.1.0",
+        "version": "7.1.0"
+      },
+      "concatenatedKey": "fuse.js@7.1.0",
+      "snapshotPresent": true,
+      "packagePresent": true,
+      "package": {
+        "resolution": {
+          "integrity": "sha512-trLf4SzuuUxfusZADLINj+dE8clK1frKdmqiJNb1Es75fmI5oY6X2mxLVUciLLjxqw/xr72Dhy+lER6dGd02FQ=="
+        },
+        "engines": {
+          "node": ">=10"
+        }
+      },
+      "snapshot": {}
+    },
+    {
+      "name": "fuzzysort",
+      "specifier": "3.1.0",
+      "lockEntry": {
+        "specifier": "3.1.0",
+        "version": "3.1.0"
+      },
+      "concatenatedKey": "fuzzysort@3.1.0",
+      "snapshotPresent": true,
+      "packagePresent": true,
+      "package": {
+        "resolution": {
+          "integrity": "sha512-sR9BNCjBg6LNgwvxlBd0sBABvQitkLzoVY9MYYROQVX/FvfJ4Mai9LsGhDgd8qYdds0bY77VzYd5iuB+v5rwQQ=="
+        }
+      },
+      "snapshot": {}
+    },
+    {
+      "name": "mathjs",
+      "specifier": "15.2.0",
+      "lockEntry": {
+        "specifier": "15.2.0",
+        "version": "15.2.0"
+      },
+      "concatenatedKey": "mathjs@15.2.0",
+      "snapshotPresent": true,
+      "packagePresent": true,
+      "package": {
+        "resolution": {
+          "integrity": "sha512-UAQzSVob9rNLdGpqcFMYmSu9dkuLYy7Lr2hBEQS5SHQdknA9VppJz3cy2KkpMzTODunad6V6cNv+5kOLsePLow=="
+        },
+        "engines": {
+          "node": ">= 18"
+        },
+        "hasBin": true
+      },
+      "snapshot": {
+        "dependencies": {
+          "@babel/runtime": "7.29.7",
+          "complex.js": "2.4.3",
+          "decimal.js": "10.6.0",
+          "escape-latex": "1.2.0",
+          "fraction.js": "5.3.4",
+          "javascript-natural-sort": "0.7.1",
+          "seedrandom": "3.0.5",
+          "tiny-emitter": "2.1.0",
+          "typed-function": "4.2.2"
+        }
+      }
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "specifier": "2.0.3",
+      "lockEntry": {
+        "specifier": "2.0.3",
+        "version": "2.0.3(supports-color@7.2.0)"
+      },
+      "concatenatedKey": "mdast-util-from-markdown@2.0.3(supports-color@7.2.0)",
+      "snapshotPresent": true,
+      "packagePresent": false,
+      "snapshot": {
+        "dependencies": {
+          "@types/mdast": "4.0.4",
+          "@types/unist": "3.0.3",
+          "decode-named-character-reference": "1.3.0",
+          "devlop": "1.1.0",
+          "mdast-util-to-string": "4.0.0",
+          "micromark": "4.0.2(supports-color@7.2.0)",
+          "micromark-util-decode-numeric-character-reference": "2.0.2",
+          "micromark-util-decode-string": "2.0.1",
+          "micromark-util-normalize-identifier": "2.0.1",
+          "micromark-util-symbol": "2.0.1",
+          "micromark-util-types": "2.0.2",
+          "unist-util-stringify-position": "4.0.0"
+        },
+        "transitivePeerDependencies": [
+          "supports-color"
+        ]
+      }
+    },
+    {
+      "name": "mdast-util-gfm-table",
+      "specifier": "2.0.0",
+      "lockEntry": {
+        "specifier": "2.0.0",
+        "version": "2.0.0(supports-color@7.2.0)"
+      },
+      "concatenatedKey": "mdast-util-gfm-table@2.0.0(supports-color@7.2.0)",
+      "snapshotPresent": true,
+      "packagePresent": false,
+      "snapshot": {
+        "dependencies": {
+          "@types/mdast": "4.0.4",
+          "devlop": "1.1.0",
+          "markdown-table": "3.0.4",
+          "mdast-util-from-markdown": "2.0.3(supports-color@7.2.0)",
+          "mdast-util-to-markdown": "2.1.2"
+        },
+        "transitivePeerDependencies": [
+          "supports-color"
+        ]
+      }
+    },
+    {
+      "name": "micromark-extension-gfm-table",
+      "specifier": "2.1.1",
+      "lockEntry": {
+        "specifier": "2.1.1",
+        "version": "2.1.1"
+      },
+      "concatenatedKey": "micromark-extension-gfm-table@2.1.1",
+      "snapshotPresent": true,
+      "packagePresent": true,
+      "package": {
+        "resolution": {
+          "integrity": "sha512-t2OU/dXXioARrC6yWfJ4hqB7rct14e8f7m0cbI5hUmDyyIlwv5vEtooptH8INkbLzOatzKuVbQmAYcbWoyz6Dg=="
+        }
+      },
+      "snapshot": {
+        "dependencies": {
+          "devlop": "1.1.0",
+          "micromark-factory-space": "2.0.1",
+          "micromark-util-character": "2.1.1",
+          "micromark-util-symbol": "2.0.1",
+          "micromark-util-types": "2.0.2"
+        }
+      }
+    },
+    {
+      "name": "uuid",
+      "specifier": "14.0.0",
+      "lockEntry": {
+        "specifier": "14.0.0",
+        "version": "14.0.0"
+      },
+      "concatenatedKey": "uuid@14.0.0",
+      "snapshotPresent": true,
+      "packagePresent": true,
+      "package": {
+        "resolution": {
+          "integrity": "sha512-Qo+uWgilfSmAhXCMav1uYFynlQO7fMFiMVZsQqZRMIXp0O7rR7qjkj+cPvBHLgBqi960QCoo/PH2/6ZtVqKvrg=="
+        },
+        "hasBin": true
+      },
+      "snapshot": {}
+    }
+  ],
+  "allSnapshotsReferenceCensus": {
+    "references": 3169,
+    "referenceForms": {
+      "numeric": 2055,
+      "numeric-with-context": 1109,
+      "file": 3,
+      "link": 2
+    },
+    "samples": {
+      "numeric": [
+        {
+          "parent": "@alcalzone/ansi-tokenize@0.3.0",
+          "kind": "dependencies",
+          "name": "ansi-styles",
+          "value": "6.2.3"
+        },
+        {
+          "parent": "@alcalzone/ansi-tokenize@0.3.0",
+          "kind": "dependencies",
+          "name": "is-fullwidth-code-point",
+          "value": "5.1.0"
+        },
+        {
+          "parent": "@anthropic-ai/sdk@0.91.1(zod@4.4.3)",
+          "kind": "dependencies",
+          "name": "json-schema-to-ts",
+          "value": "3.1.1"
+        },
+        {
+          "parent": "@anthropic-ai/sdk@0.91.1(zod@4.4.3)",
+          "kind": "optionalDependencies",
+          "name": "zod",
+          "value": "4.4.3"
+        },
+        {
+          "parent": "@aws-crypto/sha256-browser@5.2.0",
+          "kind": "dependencies",
+          "name": "@aws-crypto/sha256-js",
+          "value": "5.2.0"
+        },
+        {
+          "parent": "@aws-crypto/sha256-browser@5.2.0",
+          "kind": "dependencies",
+          "name": "@aws-crypto/supports-web-crypto",
+          "value": "5.2.0"
+        },
+        {
+          "parent": "@aws-crypto/sha256-browser@5.2.0",
+          "kind": "dependencies",
+          "name": "@aws-crypto/util",
+          "value": "5.2.0"
+        },
+        {
+          "parent": "@aws-crypto/sha256-browser@5.2.0",
+          "kind": "dependencies",
+          "name": "@aws-sdk/types",
+          "value": "3.974.5"
+        }
+      ],
+      "numeric-with-context": [
+        {
+          "parent": "@deepseek-ai/cordis-plugin-group@1.0.2(@deepseek-ai/cordis-plugin-loader@1.0.2)(@deepseek-ai/cordis@4.0.1)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis",
+          "value": "4.0.1(@deepseek-ai/cordis-plugin-include@1.0.6)(@deepseek-ai/cordis-plugin-loader@1.0.2)"
+        },
+        {
+          "parent": "@deepseek-ai/cordis-plugin-group@1.0.2(@deepseek-ai/cordis-plugin-loader@1.0.2)(@deepseek-ai/cordis@4.0.1)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis-plugin-loader",
+          "value": "1.0.2(@deepseek-ai/cordis@4.0.1)"
+        },
+        {
+          "parent": "@deepseek-ai/cordis-plugin-include@1.0.6(@deepseek-ai/cordis-plugin-loader@1.0.2)(@deepseek-ai/cordis@4.0.1)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis",
+          "value": "4.0.1(@deepseek-ai/cordis-plugin-include@1.0.6)(@deepseek-ai/cordis-plugin-loader@1.0.2)"
+        },
+        {
+          "parent": "@deepseek-ai/cordis-plugin-include@1.0.6(@deepseek-ai/cordis-plugin-loader@1.0.2)(@deepseek-ai/cordis@4.0.1)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis-plugin-loader",
+          "value": "1.0.2(@deepseek-ai/cordis@4.0.1)"
+        },
+        {
+          "parent": "@deepseek-ai/cordis-plugin-include@1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.1)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis",
+          "value": "4.0.1(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+        },
+        {
+          "parent": "@deepseek-ai/cordis-plugin-include@1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.1)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis-plugin-loader",
+          "value": "1.0.3(@deepseek-ai/cordis@4.0.1)"
+        },
+        {
+          "parent": "@deepseek-ai/cordis-plugin-include@1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis",
+          "value": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+        },
+        {
+          "parent": "@deepseek-ai/cordis-plugin-include@1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)",
+          "kind": "dependencies",
+          "name": "@deepseek-ai/cordis-plugin-loader",
+          "value": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+        }
+      ],
+      "file": [
+        {
+          "parent": "@tockteam/note-vault-tools@file:plugins/tocktutor/packages/tockteam-note-vault-tools(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-tools@0.1.2-rc.1(de5e1ff2d608fbe22667925341ad1dfc))(tockbot-note-runtime@file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault))",
+          "kind": "dependencies",
+          "name": "tockbot-note-runtime",
+          "value": "file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault)"
+        },
+        {
+          "parent": "@tockteam/tocktutor-workbench@file:plugins/tocktutor/packages/tockteam-tocktutor-workbench(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-api-remotes@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))))(@deepseek-ai/dsh-client-ui-slots@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@tockteam/desktop@)(prosemirror-model@1.25.11)(prosemirror-state@1.4.4)(prosemirror-view@1.42.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(tockbot-note-runtime@file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault))(typescript@6.0.3)",
+          "kind": "dependencies",
+          "name": "tockbot-note-runtime",
+          "value": "file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault)"
+        },
+        {
+          "parent": "tockbot-note-runtime@file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault)",
+          "kind": "dependencies",
+          "name": "tockbot-note-vault",
+          "value": "file:plugins/tocktutor/packages/tockbot-note-vault"
+        }
+      ],
+      "link": [
+        {
+          "parent": "@tockteam/tocktutor-workbench@file:plugins/tocktutor/packages/tockteam-tocktutor-workbench(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-api-remotes@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))))(@deepseek-ai/dsh-client-ui-slots@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@tockteam/desktop@)(prosemirror-model@1.25.11)(prosemirror-state@1.4.4)(prosemirror-view@1.42.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(tockbot-note-runtime@file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault))(typescript@6.0.3)",
+          "kind": "dependencies",
+          "name": "@tockteam/desktop",
+          "value": "link:"
+        },
+        {
+          "parent": "@tockteam/tocktutor-workbench@file:plugins/tocktutor/packages/tockteam-tocktutor-workbench(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-api-remotes@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))))(@deepseek-ai/dsh-client-ui-slots@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@tockteam/desktop@)(prosemirror-model@1.25.11)(prosemirror-state@1.4.4)(prosemirror-view@1.42.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(tockbot-note-runtime@file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault))(typescript@6.0.3)",
+          "kind": "dependencies",
+          "name": "@tockteam/ui",
+          "value": "link:plugins/ui"
+        }
+      ]
+    }
+  },
+  "semanticReferenceResolutionAdmitted": false,
+  "installedProjectionAdmitted": false,
+  "productionClosureAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

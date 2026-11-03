@@ -1,0 +1,128 @@
+{
+  "schema": "launcher-package-lock-metadata-result/v1",
+  "head": "e975ad6c2af617fd949c7dfbca3052c1765c5435",
+  "dataset": {
+    "name": "launcher-package-lock-metadata-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-candidate-01.json",
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891472",
+      "uid": "501",
+      "mode": "33152",
+      "size": "645049",
+      "mtimeNs": "1793679916977163735",
+      "ctimeNs": "1793679916977163735"
+    }
+  },
+  "control": {
+    "schema": "launcher-package-lock-metadata-control/v1",
+    "head": "e975ad6c2af617fd949c7dfbca3052c1765c5435",
+    "spec": {
+      "name": "launcher-package-lock-metadata-spec-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+      "bytes": 22926,
+      "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891222",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22926",
+        "mtimeNs": "1793679480585705984",
+        "ctimeNs": "1793679480585705984"
+      }
+    },
+    "preflight": {
+      "name": "launcher-package-lock-metadata-preflight-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-preflight-01.json",
+      "bytes": 4971,
+      "sha256": "d322f5128dd5d7dd4d4afc487a7d939d5b9dc2f8eaa5b42885679486bd8ee8fc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891458",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4971",
+        "mtimeNs": "1793679894717725421",
+        "ctimeNs": "1793679894717725421"
+      }
+    },
+    "lock": {
+      "commit": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+      "path": "pnpm-lock.yaml",
+      "bytes": 579061,
+      "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+    },
+    "topKeys": [
+      "lockfileVersion",
+      "settings",
+      "overrides",
+      "patchedDependencies",
+      "importers",
+      "packages",
+      "snapshots"
+    ],
+    "counts": {
+      "root": 4,
+      "importers": 22,
+      "packages": 1208,
+      "snapshots": 1233
+    },
+    "rowCount": 2467,
+    "encodedRecordsBytes": 643317,
+    "maxObservedRowBytes": 16850,
+    "recordsSha256": "686a2ebaf919a29bddc2be0b3676ab6f5c697eaee0cfb6da7456617af96b7fb9",
+    "actualLibraryLoaded": true,
+    "fixedLockParsed": true,
+    "metadataCandidateOnly": true,
+    "productionClosureAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "packageExecutionAdmitted": false,
+    "wholeGoalComplete": false
+  },
+  "spec": {
+    "name": "launcher-package-lock-metadata-spec-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+    "bytes": 22926,
+    "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891222",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22926",
+      "mtimeNs": "1793679480585705984",
+      "ctimeNs": "1793679480585705984"
+    }
+  },
+  "preflight": {
+    "name": "launcher-package-lock-metadata-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-preflight-01.json",
+    "bytes": 4971,
+    "sha256": "d322f5128dd5d7dd4d4afc487a7d939d5b9dc2f8eaa5b42885679486bd8ee8fc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891458",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4971",
+      "mtimeNs": "1793679894717725421",
+      "ctimeNs": "1793679894717725421"
+    }
+  },
+  "sourceLock": {
+    "commit": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+    "path": "pnpm-lock.yaml",
+    "bytes": 579061,
+    "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+  },
+  "allInputIdentitiesAndHashesStableAfterWrite": true,
+  "actualLibraryLoaded": true,
+  "fixedLockParsed": true,
+  "productionClosureAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

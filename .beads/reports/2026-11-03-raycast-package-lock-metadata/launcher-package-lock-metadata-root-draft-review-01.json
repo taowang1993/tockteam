@@ -1,0 +1,65 @@
+{
+  "schema": "launcher-package-lock-metadata-root-draft-review/v1",
+  "observed": [
+    {
+      "name": "launcher-package-lock-metadata-spec-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+      "bytes": 22926,
+      "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891222",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22926",
+        "mtimeNs": "1793679480585705984",
+        "ctimeNs": "1793679480585705984"
+      }
+    },
+    {
+      "name": "launcher-package-lock-metadata-worker-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-worker-01.mjs",
+      "bytes": 13912,
+      "sha256": "b58aa9adb21489e08d06a6f9f9f4d58e6c8c0c0a1da823c33538637218567f4a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13912",
+        "mtimeNs": "1793679537145772376",
+        "ctimeNs": "1793679537145772376"
+      }
+    },
+    {
+      "name": "launcher-package-lock-metadata-caller-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-01.mjs",
+      "bytes": 17094,
+      "sha256": "4115d5d5670ddb09f18e118720cdeb3afa0e45093e17e1159667d394783f8e24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891302",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17094",
+        "mtimeNs": "1793679599165400277",
+        "ctimeNs": "1793679599165400277"
+      }
+    }
+  ],
+  "head": "e975ad6c2af617fd949c7dfbca3052c1765c5435",
+  "all25OriginalBodyHashesAndFull7Verified": true,
+  "allOutputAndPreflightPathsAbsent": true,
+  "scope": "Fixed in-memory parser of one immutable Git lock blob; entire metadata candidate with sealed rows; no production closure or package execution",
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "review": "Explicit module map, fixed Git blob hash/size, all-source private snapshots before factories, timed actual VM calls, native result guards, bounded rows/stream writes and independent sealed reads are appropriate. Raw worker status is persisted before admission and caller admission remains provisional until actual caller terminal observation. No product or full-stage performance claim.",
+  "findings": [],
+  "separateStrongExecutionReviewStillPending": true,
+  "actualLibraryLoaded": false,
+  "fixedDataParserExecutionAdmitted": false,
+  "packageExecutionAdmitted": false
+}

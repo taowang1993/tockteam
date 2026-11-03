@@ -1,0 +1,96 @@
+{
+  "schema": "launcher-package-lock-metadata-execution-review/v1",
+  "reviewer": "Root",
+  "pins": {
+    "spec": {
+      "name": "launcher-package-lock-metadata-spec-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+      "bytes": 22926,
+      "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891222",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22926",
+        "mtimeNs": "1793679480585705984",
+        "ctimeNs": "1793679480585705984"
+      }
+    },
+    "worker": {
+      "name": "launcher-package-lock-metadata-worker-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-worker-01.mjs",
+      "bytes": 13912,
+      "sha256": "b58aa9adb21489e08d06a6f9f9f4d58e6c8c0c0a1da823c33538637218567f4a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13912",
+        "mtimeNs": "1793679537145772376",
+        "ctimeNs": "1793679537145772376"
+      }
+    },
+    "caller": {
+      "name": "launcher-package-lock-metadata-caller-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-01.mjs",
+      "bytes": 17094,
+      "sha256": "4115d5d5670ddb09f18e118720cdeb3afa0e45093e17e1159667d394783f8e24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891302",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17094",
+        "mtimeNs": "1793679599165400277",
+        "ctimeNs": "1793679599165400277"
+      }
+    }
+  },
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "findings": [],
+  "fresh25ModuleBodyHashesAndOriginalFull7Verified": true,
+  "exactNodeHashAndFull7Verified": true,
+  "sourceLockGitBlobHashAndBytesVerified": true,
+  "gitClean": true,
+  "head": "e975ad6c2af617fd949c7dfbca3052c1765c5435",
+  "initialOutputsAbsent": [
+    "launcher-package-lock-metadata-candidate-01.json",
+    "launcher-package-lock-metadata-result-01.json",
+    "launcher-package-lock-metadata-external-01.json",
+    "launcher-package-lock-metadata-root-admission-01.json",
+    "launcher-package-lock-metadata-worker-stdout-01.txt",
+    "launcher-package-lock-metadata-worker-stderr-01.txt",
+    "launcher-package-lock-metadata-caller-stdout-01.txt",
+    "launcher-package-lock-metadata-caller-stderr-01.txt",
+    "launcher-package-lock-metadata-observed-01.json",
+    "launcher-package-lock-metadata-original-tool-01.json",
+    "launcher-package-lock-metadata-terminal-binding-01.json"
+  ],
+  "strongReview": {
+    "name": "launcher-package-lock-metadata-strong-execution-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-strong-execution-review-01.json",
+    "bytes": 3006,
+    "sha256": "20506198c51fb2746e33185f28cb8d00ce3799576f3b64a9c281bb579750d0ad",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891456",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3006",
+      "mtimeNs": "1793679894707923445",
+      "ctimeNs": "1793679894707923445"
+    }
+  },
+  "narrowGo": "One fixed metadata-parser job with these sources and outputs; no repeat or further library loads, no production graph admission or package/native/app effects",
+  "nestedGit": "Fixed read-only Git commands use bounded output and 30-second individual timeouts. The outer90-second worker timeout is not an all-descendant cleanup guarantee.",
+  "fixedDataParserExecutionAdmitted": true,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

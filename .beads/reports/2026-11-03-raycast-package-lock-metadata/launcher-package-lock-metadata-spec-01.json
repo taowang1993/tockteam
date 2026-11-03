@@ -1,0 +1,692 @@
+{
+  "schema": "launcher-package-lock-metadata-spec/v1",
+  "head": "e975ad6c2af617fd949c7dfbca3052c1765c5435",
+  "helper": {
+    "name": "launcher-package-pinned-yaml-parser-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-01.mjs",
+    "bytes": 6721,
+    "sha256": "4116a8ba8f1137fd36ece36634bd3c5b848a825b72b0866001e4c7fa0ef06fad",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521890029",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6721",
+      "mtimeNs": "1793678374276135422",
+      "ctimeNs": "1793678374276135422"
+    }
+  },
+  "sourceInventory": {
+    "name": "launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+    "bytes": 22005,
+    "sha256": "7f9013f487c423eee714519aa5f08e608e23330a0dc7405919b09497ead0bd46",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521889289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22005",
+      "mtimeNs": "1793677141952403318",
+      "ctimeNs": "1793677141952403318"
+    }
+  },
+  "sourcePayload": {
+    "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-candidate-01.json",
+    "bytes": 16088,
+    "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888964",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16088",
+      "mtimeNs": "1793676825538829790",
+      "ctimeNs": "1793676825538829790"
+    }
+  },
+  "sourceSelection": {
+    "name": "launcher-package-lock-yaml-parser-selection-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-parser-selection-01.json",
+    "bytes": 4235,
+    "sha256": "0551e08e5af4ce99c718bbf6c35e4cda3930c10c0e6f2763cd240f0ed2243227",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888376",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4235",
+      "mtimeNs": "1793676105090362549",
+      "ctimeNs": "1793676105090362549"
+    }
+  },
+  "modules": [
+    {
+      "id": "js-yaml/index.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/index.js",
+      "bytes": 1585,
+      "sha256": "e85d524fcd45466669dfc37618284e0c53ccaaf3f4bef1e23cd25ec6c43120bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740971",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1585",
+        "mtimeNs": "1788131114059748775",
+        "ctimeNs": "1792706569020388058"
+      }
+    },
+    {
+      "id": "js-yaml/lib/common.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/common.js",
+      "bytes": 1094,
+      "sha256": "72216ccee36a52ece3f21f2d58a679c14c1483201ef6cbbfc4a1aa9cb6d34c9c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740953",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1788131114058940438",
+        "ctimeNs": "1792706569018986349"
+      }
+    },
+    {
+      "id": "js-yaml/lib/dumper.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/dumper.js",
+      "bytes": 30967,
+      "sha256": "695c80b3c310ef3f6fbd232bbcd3f82464917a008c24f1e05b560f35c20116a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740961",
+        "uid": "501",
+        "mode": "33188",
+        "size": "30967",
+        "mtimeNs": "1788131114059384232",
+        "ctimeNs": "1792706569019615743"
+      }
+    },
+    {
+      "id": "js-yaml/lib/exception.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/exception.js",
+      "bytes": 1285,
+      "sha256": "9ef16628112beacc7497c3f3d0ab001c66c2db501f9e21fad4c30e7cd21d1d10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740963",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1285",
+        "mtimeNs": "1788131114059473190",
+        "ctimeNs": "1792706569019775123"
+      }
+    },
+    {
+      "id": "js-yaml/lib/loader.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/loader.js",
+      "bytes": 50665,
+      "sha256": "8b6c0d49b3cf2f3e423242b3edf4187a69aa8e35c44aa8d716af500edc6914e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740987",
+        "uid": "501",
+        "mode": "33188",
+        "size": "50665",
+        "mtimeNs": "1788131114060483277",
+        "ctimeNs": "1792706569021457132"
+      }
+    },
+    {
+      "id": "js-yaml/lib/schema/core.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/core.js",
+      "bytes": 284,
+      "sha256": "201ffb119aad04c9397df088452e00910becab9a43a3b3a392370878646c06ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740955",
+        "uid": "501",
+        "mode": "33188",
+        "size": "284",
+        "mtimeNs": "1788131114059070981",
+        "ctimeNs": "1792706569019175813"
+      }
+    },
+    {
+      "id": "js-yaml/lib/schema/default.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/default.js",
+      "bytes": 534,
+      "sha256": "1c4c9573b4c05ce47391c6bcba10401385d8d6a4d596c1c0fd1d6ea664f97ea2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740958",
+        "uid": "501",
+        "mode": "33188",
+        "size": "534",
+        "mtimeNs": "1788131114059191606",
+        "ctimeNs": "1792706569019364736"
+      }
+    },
+    {
+      "id": "js-yaml/lib/schema/failsafe.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/failsafe.js",
+      "bytes": 274,
+      "sha256": "8e109fccabab5c066b66113f5d68bb74372f48bf589de39e44ed26432a98a27a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740967",
+        "uid": "501",
+        "mode": "33188",
+        "size": "274",
+        "mtimeNs": "1788131114059561274",
+        "ctimeNs": "1792706569019953754"
+      }
+    },
+    {
+      "id": "js-yaml/lib/schema/json.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/json.js",
+      "bytes": 519,
+      "sha256": "b08f46efd2c45c46c6d3eaf9b05489356d80391c5f7d5094fb8ec7713e796281",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740985",
+        "uid": "501",
+        "mode": "33188",
+        "size": "519",
+        "mtimeNs": "1788131114060381568",
+        "ctimeNs": "1792706569021323378"
+      }
+    },
+    {
+      "id": "js-yaml/lib/schema.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema.js",
+      "bytes": 3257,
+      "sha256": "dd26a9e56d934099eb53e04f242ed1962660e4e64697c300ff5c4bc1a83165da",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741002",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3257",
+        "mtimeNs": "1788131114061065279",
+        "ctimeNs": "1792706569022355409"
+      }
+    },
+    {
+      "id": "js-yaml/lib/snippet.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/snippet.js",
+      "bytes": 3063,
+      "sha256": "c9180c66091356e16a750c07cbc21ee477d6d07e7c39b6a8622e5882cf85326d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741010",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3063",
+        "mtimeNs": "1788131114061416864",
+        "ctimeNs": "1792706569022894925"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/binary.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/binary.js",
+      "bytes": 2853,
+      "sha256": "9dd6a70eb318a123fdc11a36d613419d79535b6ecf105bd865de3a5cbbb60e7c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740948",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2853",
+        "mtimeNs": "1788131114058690396",
+        "ctimeNs": "1792706569018673965"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/bool.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/bool.js",
+      "bytes": 967,
+      "sha256": "cc0d255ac6c55064421c19bbea312dcb9e22aee49fa9f8461723d9fbf7a0f8b3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740950",
+        "uid": "501",
+        "mode": "33188",
+        "size": "967",
+        "mtimeNs": "1788131114058833021",
+        "ctimeNs": "1792706569018830053"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/float.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/float.js",
+      "bytes": 2485,
+      "sha256": "42b4d238e5d00267fe126996b912f34506d273c39725524d662626bb9e2d4e7e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740969",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2485",
+        "mtimeNs": "1788131114059664941",
+        "ctimeNs": "1792706569020135759"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/int.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/int.js",
+      "bytes": 3318,
+      "sha256": "9d428a6e6de891a52b2b5ebd2bf09f9d1f9506514aaf35c6428f0111ecf86fdb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740974",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3318",
+        "mtimeNs": "1788131114059847317",
+        "ctimeNs": "1792706569020586689"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/map.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/map.js",
+      "bytes": 188,
+      "sha256": "6dd30a02cabaccf71c230464537bda5785093da80cd3319ed3a6481206e2ec7d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740990",
+        "uid": "501",
+        "mode": "33188",
+        "size": "188",
+        "mtimeNs": "1788131114060575278",
+        "ctimeNs": "1792706569021605970"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/merge.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/merge.js",
+      "bytes": 229,
+      "sha256": "4cd0343e63f3c3d7cea620cf122e3dd8f8d1c4c4105d384e8d82d35ae154d1e2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740992",
+        "uid": "501",
+        "mode": "33188",
+        "size": "229",
+        "mtimeNs": "1788131114060668070",
+        "ctimeNs": "1792706569021755724"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/null.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/null.js",
+      "bytes": 791,
+      "sha256": "5eea804da258ba10fa736199ed0cef9d89dbb01eac1c1bd3609a79a132d1885e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740995",
+        "uid": "501",
+        "mode": "33188",
+        "size": "791",
+        "mtimeNs": "1788131114060786028",
+        "ctimeNs": "1792706569021912854"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/omap.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/omap.js",
+      "bytes": 1036,
+      "sha256": "8a865841abeb5f12a30f39f095967b6ac05ef6240e78872573fb23e8c9b5c47f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740997",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1036",
+        "mtimeNs": "1788131114060893987",
+        "ctimeNs": "1792706569022068984"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/pairs.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/pairs.js",
+      "bytes": 1031,
+      "sha256": "f9eb5d2dc3cdbf7dd802e0a62b5aa2d09eedeb0509b71a247ebdad223315d6a5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741000",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1031",
+        "mtimeNs": "1788131114060980696",
+        "ctimeNs": "1792706569022194487"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/seq.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/seq.js",
+      "bytes": 189,
+      "sha256": "3a38b7f3242737c2e21462c42a8da1682325686cb2b30dc3630e515cf9c45522",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741005",
+        "uid": "501",
+        "mode": "33188",
+        "size": "189",
+        "mtimeNs": "1788131114061168946",
+        "ctimeNs": "1792706569022492830"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/set.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/set.js",
+      "bytes": 547,
+      "sha256": "fa5b815c6334def52dae5b58193d3798f8e53558f6c7f48a643898e996333dd7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741007",
+        "uid": "501",
+        "mode": "33188",
+        "size": "547",
+        "mtimeNs": "1788131114061299697",
+        "ctimeNs": "1792706569022650543"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/str.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/str.js",
+      "bytes": 187,
+      "sha256": "1f8725eac2dc7bed4b91610f21796ed3c057cee44b81a1ae8cc9beb9cd6c63ff",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741013",
+        "uid": "501",
+        "mode": "33188",
+        "size": "187",
+        "mtimeNs": "1788131114061551406",
+        "ctimeNs": "1792706569023050013"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type/timestamp.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/timestamp.js",
+      "bytes": 2364,
+      "sha256": "54e2070e0319d7fa3becd426dd5bfdb822b9602bd4a3c366976cbaa2278bdb5c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741017",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2364",
+        "mtimeNs": "1788131114061670657",
+        "ctimeNs": "1792706569028285462"
+      }
+    },
+    {
+      "id": "js-yaml/lib/type.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type.js",
+      "bytes": 1736,
+      "sha256": "a595092ee9fb6901769201ff7e5a485ee5f501bd1519d209af93b37dd2314a32",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741021",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1736",
+        "mtimeNs": "1788131114061807782",
+        "ctimeNs": "1792706569028630180"
+      }
+    }
+  ],
+  "sourceDirectories": [
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665402",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1792706569036325036",
+        "ctimeNs": "1792706569036325036"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740934",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1793240498412843817",
+        "ctimeNs": "1793240498412843817"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/bin",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740938",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706569020732610",
+        "ctimeNs": "1792706569020732610"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740941",
+        "uid": "501",
+        "mode": "16877",
+        "size": "256",
+        "mtimeNs": "1792706569029760006",
+        "ctimeNs": "1792706569029760006"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740936",
+        "uid": "501",
+        "mode": "16877",
+        "size": "384",
+        "mtimeNs": "1792706569029530374",
+        "ctimeNs": "1792706569029530374"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740943",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1792706569021284293",
+        "ctimeNs": "1792706569021284293"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740942",
+        "uid": "501",
+        "mode": "16877",
+        "size": "480",
+        "mtimeNs": "1792706569023163308",
+        "ctimeNs": "1792706569023163308"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "505750013",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1793240498413035365",
+        "ctimeNs": "1793240498413035365"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/node_modules/.bin",
+      "identity": {
+        "dev": "16777234",
+        "ino": "505750017",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1793240498413463253",
+        "ctimeNs": "1793240498413463253"
+      }
+    }
+  ],
+  "readerPins": [
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    },
+    {
+      "name": "launcher-build-sealed-json-array-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521784128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793593211409221673",
+        "ctimeNs": "1793593211409221673"
+      }
+    }
+  ],
+  "parserPins": [
+    {
+      "name": "package.json",
+      "bytes": 551,
+      "sha256": "fd84a394475582d3aca1da89b9d2dbb193ba7952da9f8c01a5a5474505185a29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469489436",
+        "uid": "501",
+        "mode": "33188",
+        "size": "551",
+        "mtimeNs": "1753893905000000000",
+        "ctimeNs": "1792374337369355473"
+      },
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/package.json"
+    },
+    {
+      "name": "jsonparse.js",
+      "bytes": 15570,
+      "sha256": "8fee0da896c802ccc73d8f0db740625ad0dd6b403a7bc5c86f4afdd17ba8941e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469489439",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15570",
+        "mtimeNs": "1753893905000000000",
+        "ctimeNs": "1792374337369711973"
+      },
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js"
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "lock": {
+    "commit": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+    "path": "pnpm-lock.yaml",
+    "bytes": 579061,
+    "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+  },
+  "topKeys": [
+    "lockfileVersion",
+    "settings",
+    "overrides",
+    "patchedDependencies",
+    "importers",
+    "packages",
+    "snapshots"
+  ],
+  "mapSections": [
+    "importers",
+    "packages",
+    "snapshots"
+  ],
+  "limits": {
+    "maxInputBytes": 1048576,
+    "maxModuleBytes": 65536,
+    "maxModuleSourceBytes": 1048576,
+    "maxParsedNodes": 100000,
+    "maxParsedDepth": 64,
+    "maxParsedJsonBytes": 4194304,
+    "maxRows": 20000,
+    "maxRowBytes": 65536,
+    "maxDatasetBytes": 4194304,
+    "factoryTimeoutMs": 1000,
+    "parseTimeoutMs": 5000,
+    "wallMs": 90000
+  },
+  "outputNames": [
+    "launcher-package-lock-metadata-candidate-01.json",
+    "launcher-package-lock-metadata-result-01.json",
+    "launcher-package-lock-metadata-external-01.json",
+    "launcher-package-lock-metadata-root-admission-01.json",
+    "launcher-package-lock-metadata-worker-stdout-01.txt",
+    "launcher-package-lock-metadata-worker-stderr-01.txt"
+  ],
+  "purpose": "Parse one immutable lock Git blob with the reviewed captured js-yaml CJS source map and preserve complete metadata as sealed rows",
+  "candidateOnly": true,
+  "fixedDataParserExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

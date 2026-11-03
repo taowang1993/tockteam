@@ -1,0 +1,135 @@
+{
+  "schema": "launcher-package-lock-yaml-parser-selection/v1",
+  "head": "c0660a494d2f4cf8b460824b7c4b2df7f65239cb",
+  "purpose": "Candidate payload admission for a fixed lockfile data parser; no module evaluation",
+  "source": {
+    "name": "launcher-package-builder-declared-graph-candidate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-02.json",
+    "bytes": 1015608,
+    "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886692",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1015608",
+      "mtimeNs": "1793674887607305026",
+      "ctimeNs": "1793674887607305026"
+    }
+  },
+  "sourceNodes": 262,
+  "sourceRecords": 1497,
+  "sourceRecordSeal": {
+    "rows": 1497,
+    "bytes": 1015608,
+    "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+    "complete": true
+  },
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml",
+    "rootIdentity": {
+      "dev": "16777234",
+      "ino": "482740934",
+      "uid": "501",
+      "mode": "16877",
+      "size": "320",
+      "mtimeNs": "1793240498412843817",
+      "ctimeNs": "1793240498412843817"
+    },
+    "manifest": {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/package.json",
+      "bytes": 2281,
+      "sha256": "82b932c87c5da7901c6a8f984698c57912570146fffd3156dcdc96a6c210d847",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741039",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2281",
+        "mtimeNs": "1788131114061985241",
+        "ctimeNs": "1792706569029982346"
+      }
+    },
+    "declarations": {
+      "name": "js-yaml",
+      "version": "4.3.1",
+      "dependencies": {
+        "argparse": "^2.0.1"
+      }
+    }
+  },
+  "base": {
+    "kind": "directory",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482665402",
+      "uid": "501",
+      "mode": "16877",
+      "size": "128",
+      "mtimeNs": "1792706569036325036",
+      "ctimeNs": "1792706569036325036"
+    }
+  },
+  "knownFiles": [
+    {
+      "name": "package.json",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/package.json",
+      "bytes": 2281,
+      "sha256": "82b932c87c5da7901c6a8f984698c57912570146fffd3156dcdc96a6c210d847",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741039",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2281",
+        "mtimeNs": "1788131114061985241",
+        "ctimeNs": "1792706569029982346"
+      }
+    },
+    {
+      "name": "index.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/index.js",
+      "bytes": 1585,
+      "sha256": "e85d524fcd45466669dfc37618284e0c53ccaaf3f4bef1e23cd25ec6c43120bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740971",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1585",
+        "mtimeNs": "1788131114059748775",
+        "ctimeNs": "1792706569020388058"
+      }
+    },
+    {
+      "name": "loader.js",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/loader.js",
+      "bytes": 50665,
+      "sha256": "8b6c0d49b3cf2f3e423242b3edf4187a69aa8e35c44aa8d716af500edc6914e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740987",
+        "uid": "501",
+        "mode": "33188",
+        "size": "50665",
+        "mtimeNs": "1788131114060483277",
+        "ctimeNs": "1792706569021457132"
+      }
+    }
+  ],
+  "proposedCaptureBounds": {
+    "maxEntries": 512,
+    "maxEncodedRecordsBytes": 262144,
+    "maxSingleFileBytes": 1048576,
+    "maxTotalPayloadHashBytes": 4194304,
+    "maxDatasetBytes": 327680,
+    "wallMs": 90000
+  },
+  "candidateOnly": true,
+  "payloadCaptured": false,
+  "libraryExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

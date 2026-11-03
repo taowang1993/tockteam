@@ -1,0 +1,130 @@
+{
+  "schema": "launcher-package-lock-metadata-observed/v1",
+  "head": "e975ad6c2af617fd949c7dfbca3052c1765c5435",
+  "caller": {
+    "name": "launcher-package-lock-metadata-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-01.mjs",
+    "bytes": 17094,
+    "sha256": "4115d5d5670ddb09f18e118720cdeb3afa0e45093e17e1159667d394783f8e24",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891302",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17094",
+      "mtimeNs": "1793679599165400277",
+      "ctimeNs": "1793679599165400277"
+    }
+  },
+  "worker": {
+    "name": "launcher-package-lock-metadata-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-worker-01.mjs",
+    "bytes": 13912,
+    "sha256": "b58aa9adb21489e08d06a6f9f9f4d58e6c8c0c0a1da823c33538637218567f4a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891283",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13912",
+      "mtimeNs": "1793679537145772376",
+      "ctimeNs": "1793679537145772376"
+    }
+  },
+  "spec": {
+    "name": "launcher-package-lock-metadata-spec-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+    "bytes": 22926,
+    "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891222",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22926",
+      "mtimeNs": "1793679480585705984",
+      "ctimeNs": "1793679480585705984"
+    }
+  },
+  "preflight": {
+    "name": "launcher-package-lock-metadata-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-preflight-01.json",
+    "bytes": 4971,
+    "sha256": "d322f5128dd5d7dd4d4afc487a7d939d5b9dc2f8eaa5b42885679486bd8ee8fc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891458",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4971",
+      "mtimeNs": "1793679894717725421",
+      "ctimeNs": "1793679894717725421"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--input-type=module"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T04:25:16.392Z",
+  "finished": "2026-11-03T04:25:18.185Z",
+  "actualCallerPid": 21301,
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-package-lock-metadata-caller-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-stdout-01.txt",
+    "bytes": 2009,
+    "sha256": "2d43337d1cc5e0c08243b3309e20bea93a267782d9d127fed8880d0328dfb050",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891478",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2009",
+      "mtimeNs": "1793679918178087223",
+      "ctimeNs": "1793679918178087223"
+    }
+  },
+  "stderr": {
+    "name": "launcher-package-lock-metadata-caller-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891479",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793679918182027572",
+      "ctimeNs": "1793679918182063364"
+    }
+  },
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

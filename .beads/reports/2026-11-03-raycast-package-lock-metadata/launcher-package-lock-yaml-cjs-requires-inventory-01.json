@@ -1,0 +1,658 @@
+{
+  "schema": "launcher-package-lock-yaml-cjs-requires-inventory/v1",
+  "inputs": {
+    "candidate": {
+      "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-candidate-01.json",
+      "bytes": 16088,
+      "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521888964",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16088",
+        "mtimeNs": "1793676825538829790",
+        "ctimeNs": "1793676825538829790"
+      }
+    },
+    "selection": {
+      "name": "launcher-package-lock-yaml-parser-selection-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-parser-selection-01.json",
+      "bytes": 4235,
+      "sha256": "0551e08e5af4ce99c718bbf6c35e4cda3930c10c0e6f2763cd240f0ed2243227",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521888376",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4235",
+        "mtimeNs": "1793676105090362549",
+        "ctimeNs": "1793676105090362549"
+      }
+    }
+  },
+  "source": {
+    "role": "js-yaml",
+    "packageRoot": {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740934",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1793240498412843817",
+        "ctimeNs": "1793240498412843817"
+      }
+    },
+    "base": {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665402",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1792706569036325036",
+        "ctimeNs": "1792706569036325036"
+      }
+    },
+    "selectionPackage": {
+      "name": "js-yaml",
+      "version": "4.3.1"
+    },
+    "capturedSnapshot": {
+      "entries": 45,
+      "files": 37,
+      "directories": 8,
+      "symlinks": 0,
+      "bytes": 961561,
+      "metadataSha256": "25629290e8a5532b7d21a464701aed31f33afed5afebffeb650b8aff28d6406e"
+    }
+  },
+  "modules": [
+    {
+      "moduleLogicalPath": "js-yaml/index.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/index.js",
+      "bytes": 1585,
+      "sha256": "e85d524fcd45466669dfc37618284e0c53ccaaf3f4bef1e23cd25ec6c43120bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740971",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1585",
+        "mtimeNs": "1788131114059748775",
+        "ctimeNs": "1792706569020388058"
+      },
+      "literalRequires": [
+        "./lib/loader",
+        "./lib/dumper",
+        "./lib/type",
+        "./lib/schema",
+        "./lib/schema/failsafe",
+        "./lib/schema/json",
+        "./lib/schema/core",
+        "./lib/schema/default",
+        "./lib/exception",
+        "./lib/type/binary",
+        "./lib/type/float",
+        "./lib/type/map",
+        "./lib/type/null",
+        "./lib/type/pairs",
+        "./lib/type/set",
+        "./lib/type/timestamp",
+        "./lib/type/bool",
+        "./lib/type/int",
+        "./lib/type/merge",
+        "./lib/type/omap",
+        "./lib/type/seq",
+        "./lib/type/str"
+      ],
+      "rawRequireOccurrenceCount": 22,
+      "literalRequireCount": 22,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/common.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/common.js",
+      "bytes": 1094,
+      "sha256": "72216ccee36a52ece3f21f2d58a679c14c1483201ef6cbbfc4a1aa9cb6d34c9c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740953",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1788131114058940438",
+        "ctimeNs": "1792706569018986349"
+      },
+      "literalRequires": [],
+      "rawRequireOccurrenceCount": 0,
+      "literalRequireCount": 0,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/dumper.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/dumper.js",
+      "bytes": 30967,
+      "sha256": "695c80b3c310ef3f6fbd232bbcd3f82464917a008c24f1e05b560f35c20116a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740961",
+        "uid": "501",
+        "mode": "33188",
+        "size": "30967",
+        "mtimeNs": "1788131114059384232",
+        "ctimeNs": "1792706569019615743"
+      },
+      "literalRequires": [
+        "./common",
+        "./exception",
+        "./schema/default"
+      ],
+      "rawRequireOccurrenceCount": 3,
+      "literalRequireCount": 3,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/exception.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/exception.js",
+      "bytes": 1285,
+      "sha256": "9ef16628112beacc7497c3f3d0ab001c66c2db501f9e21fad4c30e7cd21d1d10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740963",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1285",
+        "mtimeNs": "1788131114059473190",
+        "ctimeNs": "1792706569019775123"
+      },
+      "literalRequires": [],
+      "rawRequireOccurrenceCount": 0,
+      "literalRequireCount": 0,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/loader.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/loader.js",
+      "bytes": 50665,
+      "sha256": "8b6c0d49b3cf2f3e423242b3edf4187a69aa8e35c44aa8d716af500edc6914e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740987",
+        "uid": "501",
+        "mode": "33188",
+        "size": "50665",
+        "mtimeNs": "1788131114060483277",
+        "ctimeNs": "1792706569021457132"
+      },
+      "literalRequires": [
+        "./common",
+        "./exception",
+        "./snippet",
+        "./schema/default"
+      ],
+      "rawRequireOccurrenceCount": 4,
+      "literalRequireCount": 4,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/schema/core.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/core.js",
+      "bytes": 284,
+      "sha256": "201ffb119aad04c9397df088452e00910becab9a43a3b3a392370878646c06ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740955",
+        "uid": "501",
+        "mode": "33188",
+        "size": "284",
+        "mtimeNs": "1788131114059070981",
+        "ctimeNs": "1792706569019175813"
+      },
+      "literalRequires": [
+        "./json"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/schema/default.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/default.js",
+      "bytes": 534,
+      "sha256": "1c4c9573b4c05ce47391c6bcba10401385d8d6a4d596c1c0fd1d6ea664f97ea2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740958",
+        "uid": "501",
+        "mode": "33188",
+        "size": "534",
+        "mtimeNs": "1788131114059191606",
+        "ctimeNs": "1792706569019364736"
+      },
+      "literalRequires": [
+        "./core",
+        "../type/timestamp",
+        "../type/merge",
+        "../type/binary",
+        "../type/omap",
+        "../type/pairs",
+        "../type/set"
+      ],
+      "rawRequireOccurrenceCount": 7,
+      "literalRequireCount": 7,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/schema/failsafe.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/failsafe.js",
+      "bytes": 274,
+      "sha256": "8e109fccabab5c066b66113f5d68bb74372f48bf589de39e44ed26432a98a27a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740967",
+        "uid": "501",
+        "mode": "33188",
+        "size": "274",
+        "mtimeNs": "1788131114059561274",
+        "ctimeNs": "1792706569019953754"
+      },
+      "literalRequires": [
+        "../schema",
+        "../type/str",
+        "../type/seq",
+        "../type/map"
+      ],
+      "rawRequireOccurrenceCount": 4,
+      "literalRequireCount": 4,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/schema/json.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema/json.js",
+      "bytes": 519,
+      "sha256": "b08f46efd2c45c46c6d3eaf9b05489356d80391c5f7d5094fb8ec7713e796281",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740985",
+        "uid": "501",
+        "mode": "33188",
+        "size": "519",
+        "mtimeNs": "1788131114060381568",
+        "ctimeNs": "1792706569021323378"
+      },
+      "literalRequires": [
+        "./failsafe",
+        "../type/null",
+        "../type/bool",
+        "../type/int",
+        "../type/float"
+      ],
+      "rawRequireOccurrenceCount": 5,
+      "literalRequireCount": 5,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/schema.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/schema.js",
+      "bytes": 3257,
+      "sha256": "dd26a9e56d934099eb53e04f242ed1962660e4e64697c300ff5c4bc1a83165da",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741002",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3257",
+        "mtimeNs": "1788131114061065279",
+        "ctimeNs": "1792706569022355409"
+      },
+      "literalRequires": [
+        "./exception",
+        "./type"
+      ],
+      "rawRequireOccurrenceCount": 2,
+      "literalRequireCount": 2,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/snippet.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/snippet.js",
+      "bytes": 3063,
+      "sha256": "c9180c66091356e16a750c07cbc21ee477d6d07e7c39b6a8622e5882cf85326d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741010",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3063",
+        "mtimeNs": "1788131114061416864",
+        "ctimeNs": "1792706569022894925"
+      },
+      "literalRequires": [
+        "./common"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/binary.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/binary.js",
+      "bytes": 2853,
+      "sha256": "9dd6a70eb318a123fdc11a36d613419d79535b6ecf105bd865de3a5cbbb60e7c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740948",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2853",
+        "mtimeNs": "1788131114058690396",
+        "ctimeNs": "1792706569018673965"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/bool.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/bool.js",
+      "bytes": 967,
+      "sha256": "cc0d255ac6c55064421c19bbea312dcb9e22aee49fa9f8461723d9fbf7a0f8b3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740950",
+        "uid": "501",
+        "mode": "33188",
+        "size": "967",
+        "mtimeNs": "1788131114058833021",
+        "ctimeNs": "1792706569018830053"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/float.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/float.js",
+      "bytes": 2485,
+      "sha256": "42b4d238e5d00267fe126996b912f34506d273c39725524d662626bb9e2d4e7e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740969",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2485",
+        "mtimeNs": "1788131114059664941",
+        "ctimeNs": "1792706569020135759"
+      },
+      "literalRequires": [
+        "../common",
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 2,
+      "literalRequireCount": 2,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/int.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/int.js",
+      "bytes": 3318,
+      "sha256": "9d428a6e6de891a52b2b5ebd2bf09f9d1f9506514aaf35c6428f0111ecf86fdb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740974",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3318",
+        "mtimeNs": "1788131114059847317",
+        "ctimeNs": "1792706569020586689"
+      },
+      "literalRequires": [
+        "../common",
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 2,
+      "literalRequireCount": 2,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/map.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/map.js",
+      "bytes": 188,
+      "sha256": "6dd30a02cabaccf71c230464537bda5785093da80cd3319ed3a6481206e2ec7d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740990",
+        "uid": "501",
+        "mode": "33188",
+        "size": "188",
+        "mtimeNs": "1788131114060575278",
+        "ctimeNs": "1792706569021605970"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/merge.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/merge.js",
+      "bytes": 229,
+      "sha256": "4cd0343e63f3c3d7cea620cf122e3dd8f8d1c4c4105d384e8d82d35ae154d1e2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740992",
+        "uid": "501",
+        "mode": "33188",
+        "size": "229",
+        "mtimeNs": "1788131114060668070",
+        "ctimeNs": "1792706569021755724"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/null.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/null.js",
+      "bytes": 791,
+      "sha256": "5eea804da258ba10fa736199ed0cef9d89dbb01eac1c1bd3609a79a132d1885e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740995",
+        "uid": "501",
+        "mode": "33188",
+        "size": "791",
+        "mtimeNs": "1788131114060786028",
+        "ctimeNs": "1792706569021912854"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/omap.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/omap.js",
+      "bytes": 1036,
+      "sha256": "8a865841abeb5f12a30f39f095967b6ac05ef6240e78872573fb23e8c9b5c47f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740997",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1036",
+        "mtimeNs": "1788131114060893987",
+        "ctimeNs": "1792706569022068984"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/pairs.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/pairs.js",
+      "bytes": 1031,
+      "sha256": "f9eb5d2dc3cdbf7dd802e0a62b5aa2d09eedeb0509b71a247ebdad223315d6a5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741000",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1031",
+        "mtimeNs": "1788131114060980696",
+        "ctimeNs": "1792706569022194487"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/seq.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/seq.js",
+      "bytes": 189,
+      "sha256": "3a38b7f3242737c2e21462c42a8da1682325686cb2b30dc3630e515cf9c45522",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741005",
+        "uid": "501",
+        "mode": "33188",
+        "size": "189",
+        "mtimeNs": "1788131114061168946",
+        "ctimeNs": "1792706569022492830"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/set.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/set.js",
+      "bytes": 547,
+      "sha256": "fa5b815c6334def52dae5b58193d3798f8e53558f6c7f48a643898e996333dd7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741007",
+        "uid": "501",
+        "mode": "33188",
+        "size": "547",
+        "mtimeNs": "1788131114061299697",
+        "ctimeNs": "1792706569022650543"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/str.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/str.js",
+      "bytes": 187,
+      "sha256": "1f8725eac2dc7bed4b91610f21796ed3c057cee44b81a1ae8cc9beb9cd6c63ff",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741013",
+        "uid": "501",
+        "mode": "33188",
+        "size": "187",
+        "mtimeNs": "1788131114061551406",
+        "ctimeNs": "1792706569023050013"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type/timestamp.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type/timestamp.js",
+      "bytes": 2364,
+      "sha256": "54e2070e0319d7fa3becd426dd5bfdb822b9602bd4a3c366976cbaa2278bdb5c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741017",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2364",
+        "mtimeNs": "1788131114061670657",
+        "ctimeNs": "1792706569028285462"
+      },
+      "literalRequires": [
+        "../type"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    },
+    {
+      "moduleLogicalPath": "js-yaml/lib/type.js",
+      "absolutePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml/lib/type.js",
+      "bytes": 1736,
+      "sha256": "a595092ee9fb6901769201ff7e5a485ee5f501bd1519d209af93b37dd2314a32",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482741021",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1736",
+        "mtimeNs": "1788131114061807782",
+        "ctimeNs": "1792706569028630180"
+      },
+      "literalRequires": [
+        "./exception"
+      ],
+      "rawRequireOccurrenceCount": 1,
+      "literalRequireCount": 1,
+      "unmatchedRawRequireOccurrences": 0
+    }
+  ],
+  "counts": {
+    "moduleFiles": 25,
+    "moduleSourceBytes": 111448,
+    "rawRequireOccurrences": 65,
+    "literalRequireCount": 65,
+    "unmatchedRawRequireOccurrences": 0
+  },
+  "limitations": {
+    "selection": "Only captured js-yaml/index.js and js-yaml/lib/*.js file rows were inspected.",
+    "literalRequires": "Regex over source text; occurrence counts can include comments or strings and do not parse JavaScript syntax. Escaped literal contents are retained as source text.",
+    "computedCalls": "Unmatched require-call occurrences are counted only as a lexical difference; this is not a complete static call analysis.",
+    "closure": "This inventory does not establish dependency closure, package resolution, runtime reachability, or code safety.",
+    "exclusions": "No bin/ or dist/ files, other package files, or dependencies were inspected."
+  },
+  "effectExecution": false,
+  "libraryExecutionAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualDependencyResolution": false,
+  "wholeGoalComplete": false
+}

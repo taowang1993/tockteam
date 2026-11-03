@@ -1,0 +1,60 @@
+{
+  "schema": "launcher-package-lock-metadata-execution-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "pins": {
+    "spec": {
+      "name": "launcher-package-lock-metadata-spec-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+      "bytes": 22926,
+      "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891222",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22926",
+        "mtimeNs": "1793679480585705984",
+        "ctimeNs": "1793679480585705984"
+      }
+    },
+    "worker": {
+      "name": "launcher-package-lock-metadata-worker-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-worker-01.mjs",
+      "bytes": 13912,
+      "sha256": "b58aa9adb21489e08d06a6f9f9f4d58e6c8c0c0a1da823c33538637218567f4a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13912",
+        "mtimeNs": "1793679537145772376",
+        "ctimeNs": "1793679537145772376"
+      }
+    },
+    "caller": {
+      "name": "launcher-package-lock-metadata-caller-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-01.mjs",
+      "bytes": 17094,
+      "sha256": "4115d5d5670ddb09f18e118720cdeb3afa0e45093e17e1159667d394783f8e24",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891302",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17094",
+        "mtimeNs": "1793679599165400277",
+        "ctimeNs": "1793679599165400277"
+      }
+    }
+  },
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "text": "Confirmed findings: 0. I reviewed the pinned spec, worker, caller, and prior static-library review under all three review references. Their pins match. I did not run or import anything.\n\nConditional GO: the one fixed metadata parse is suitable after a fresh preflight binds these exact sources, Node, Git lock blob, output names, clean HEAD, and initial output absence. The caller records raw worker output and terminal status before validating the candidate, then makes two independent sealed passes over controls and records. The worker's nested Git commands are fixed, read-only, and individually timed; the 90-second caller timeout does not promise cleanup of every descendant, but that is not a blocker for this scope.\n\nThis does not authorize any further library loading or YAML parsing beyond that single job, nor package installation, build, signing, app, native, or installed-tool work. The VM remains a trusted-code boundary, encoded-byte limits are not a heap bound, and full package and goal gates remain open.",
+  "findings": [],
+  "conditionalFixedOneJobGo": true,
+  "packageExecutionAdmitted": false
+}

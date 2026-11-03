@@ -1,0 +1,242 @@
+{
+  "schema": "launcher-package-lock-metadata-terminal-binding/v1",
+  "head": "e975ad6c2af617fd949c7dfbca3052c1765c5435",
+  "originalTool": {
+    "name": "launcher-package-lock-metadata-original-tool-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-original-tool-01.json",
+    "bytes": 4761,
+    "sha256": "685a75f61d5e7d6ad21096210671d21fb82c1a79fde425e9298765a02c683bbe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891493",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4761",
+      "mtimeNs": "1793679949138730644",
+      "ctimeNs": "1793679949138730644"
+    }
+  },
+  "observed": {
+    "name": "launcher-package-lock-metadata-observed-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-observed-01.json",
+    "bytes": 4232,
+    "sha256": "2cae3923f979bf32b42f448a465d61a7c1c0ff4ba292063a4d146ef1d4158e3d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891480",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4232",
+      "mtimeNs": "1793679918186028130",
+      "ctimeNs": "1793679918186028130"
+    }
+  },
+  "external": {
+    "name": "launcher-package-lock-metadata-external-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-external-01.json",
+    "bytes": 3438,
+    "sha256": "533587ab8a761688d988346326db94e487b0bf386f13e8d3190e7585ccbf81ad",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891476",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3438",
+      "mtimeNs": "1793679917170041989",
+      "ctimeNs": "1793679917170041989"
+    }
+  },
+  "admission": {
+    "name": "launcher-package-lock-metadata-root-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-root-admission-01.json",
+    "bytes": 5787,
+    "sha256": "80a3569185dbe96c8a601fbf5568cc10ca4bf367e5227fdcd29211dafc644b38",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891477",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5787",
+      "mtimeNs": "1793679918084273822",
+      "ctimeNs": "1793679918084273822"
+    }
+  },
+  "spec": {
+    "name": "launcher-package-lock-metadata-spec-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+    "bytes": 22926,
+    "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891222",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22926",
+      "mtimeNs": "1793679480585705984",
+      "ctimeNs": "1793679480585705984"
+    }
+  },
+  "preflight": {
+    "name": "launcher-package-lock-metadata-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-preflight-01.json",
+    "bytes": 4971,
+    "sha256": "d322f5128dd5d7dd4d4afc487a7d939d5b9dc2f8eaa5b42885679486bd8ee8fc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891458",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4971",
+      "mtimeNs": "1793679894717725421",
+      "ctimeNs": "1793679894717725421"
+    }
+  },
+  "worker": {
+    "name": "launcher-package-lock-metadata-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-worker-01.mjs",
+    "bytes": 13912,
+    "sha256": "b58aa9adb21489e08d06a6f9f9f4d58e6c8c0c0a1da823c33538637218567f4a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891283",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13912",
+      "mtimeNs": "1793679537145772376",
+      "ctimeNs": "1793679537145772376"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-lock-metadata-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-01.mjs",
+    "bytes": 17094,
+    "sha256": "4115d5d5670ddb09f18e118720cdeb3afa0e45093e17e1159667d394783f8e24",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891302",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17094",
+      "mtimeNs": "1793679599165400277",
+      "ctimeNs": "1793679599165400277"
+    }
+  },
+  "dataset": {
+    "name": "launcher-package-lock-metadata-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-candidate-01.json",
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891472",
+      "uid": "501",
+      "mode": "33152",
+      "size": "645049",
+      "mtimeNs": "1793679916977163735",
+      "ctimeNs": "1793679916977163735"
+    }
+  },
+  "result": {
+    "name": "launcher-package-lock-metadata-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-result-01.json",
+    "bytes": 4280,
+    "sha256": "edeb07fa1c48fdfb05e558d9079a7be65f07e53fda14c3cd3da6b41916272b6f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891473",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4280",
+      "mtimeNs": "1793679917069166110",
+      "ctimeNs": "1793679917069166110"
+    }
+  },
+  "rawCallerStdout": {
+    "name": "launcher-package-lock-metadata-caller-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-stdout-01.txt",
+    "bytes": 2009,
+    "sha256": "2d43337d1cc5e0c08243b3309e20bea93a267782d9d127fed8880d0328dfb050",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891478",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2009",
+      "mtimeNs": "1793679918178087223",
+      "ctimeNs": "1793679918178087223"
+    }
+  },
+  "rawCallerStderr": {
+    "name": "launcher-package-lock-metadata-caller-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-caller-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891479",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793679918182027572",
+      "ctimeNs": "1793679918182063364"
+    }
+  },
+  "rawWorkerStdout": {
+    "name": "launcher-package-lock-metadata-worker-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-worker-stdout-01.txt",
+    "bytes": 1211,
+    "sha256": "84c92a93b23af39c528d474f00d06b659ad7759d3b16ca7bcba0b5c9b772f6e0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891474",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1211",
+      "mtimeNs": "1793679917162320043",
+      "ctimeNs": "1793679917162320043"
+    }
+  },
+  "rawWorkerStderr": {
+    "name": "launcher-package-lock-metadata-worker-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-worker-stderr-01.txt",
+    "bytes": 256,
+    "sha256": "89bb254d4bcfdc894d22a4f1d85bea77d030dae9ea1c68e84b7cf1f59de5c68b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891475",
+      "uid": "501",
+      "mode": "33152",
+      "size": "256",
+      "mtimeNs": "1793679917166047347",
+      "ctimeNs": "1793679917166047347"
+    }
+  },
+  "actualCallerPid": 21301,
+  "actualWorkerPid": 21311,
+  "callerTerminalStatus": 0,
+  "workerTerminalStatus": 0,
+  "actualToolExitStatus": 0,
+  "callerElapsedMs": 1793,
+  "workerElapsedMs": 603,
+  "counts": {
+    "root": 4,
+    "importers": 22,
+    "packages": 1208,
+    "snapshots": 1233
+  },
+  "rowCount": 2467,
+  "recordsSha256": "686a2ebaf919a29bddc2be0b3676ab6f5c697eaee0cfb6da7456617af96b7fb9",
+  "encodedRecordsBytes": 643317,
+  "maxObservedRowBytes": 16850,
+  "bothIndependentRecordAndControlReadsSealed": true,
+  "allActualTerminalAndRawBindingsVerified": true,
+  "allSourceBodiesAndOriginalIdentitiesStillMatch": true,
+  "actualLibraryLoadedOnce": true,
+  "fixedLockParsedOnce": true,
+  "spentDoNotReplayOrQueryRetiredPids": true,
+  "metadataCandidateOnly": true,
+  "productionClosureAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}
