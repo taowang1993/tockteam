@@ -1,0 +1,146 @@
+{
+  "schema": "launcher-package-production-namespace-supervisor-observed/v1",
+  "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+  "preflight": {
+    "name": "launcher-package-production-namespace-preflight-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-preflight-02.json",
+    "bytes": 12678,
+    "sha256": "7c87a67394422af8a80e65441088daf06424b65538f1481e9219e32b59970772",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909584",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12678",
+      "mtimeNs": "1793694663783997684",
+      "ctimeNs": "1793694663783997684"
+    }
+  },
+  "inner": {
+    "name": "launcher-package-production-namespace-inner-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inner-launch-02.mjs",
+    "bytes": 6206,
+    "sha256": "d340455cd5600884ffaa4eb445843dd65eefd7f1eab43f7e9c9218a6200dc30e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909614",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6206",
+      "mtimeNs": "1793694728326416073",
+      "ctimeNs": "1793694728326416073"
+    }
+  },
+  "watchdog": {
+    "name": "launcher-package-node-group-watchdog-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+    "bytes": 5444,
+    "sha256": "1d470f1ea0fdbb339aa931836983392ed11548159beacb1b181877ecc84da8ac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521907919",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5444",
+      "mtimeNs": "1793692416971604750",
+      "ctimeNs": "1793692416971604750"
+    }
+  },
+  "nodePin": {
+    "name": "node",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "options": {
+    "timeoutMs": 180000,
+    "drainMs": 5000,
+    "maxOutputBytes": 32768
+  },
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1"
+  },
+  "nodeArgs": [
+    "--input-type=module"
+  ],
+  "runtimeEnvironment": {
+    "providedEnvironmentValidated": true,
+    "nativeTextEncodingObserved": true
+  },
+  "actualSupervisorPid": 34907,
+  "actualCallerPid": 34916,
+  "started": "2026-11-03T08:41:49.633Z",
+  "finished": "2026-11-03T08:41:51.826Z",
+  "status": {
+    "spawned": true,
+    "actualPid": 34916,
+    "closed": true,
+    "terminalConfirmed": true,
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "rawComplete": true,
+    "receivedBytes": {
+      "stdout": 5546,
+      "stderr": 0
+    },
+    "retainedBytes": {
+      "stdout": 5546,
+      "stderr": 0
+    },
+    "errors": [],
+    "killAttempts": [],
+    "elapsedMs": 2184.5198339999997,
+    "hardDeadlineMs": 180000,
+    "drainDeadlineMs": 5000,
+    "outputCapPerStream": 32768
+  },
+  "stdout": {
+    "name": "launcher-package-production-namespace-caller-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-stdout-01.txt",
+    "bytes": 5546,
+    "sha256": "aa8e04fbafef91fa4dfcae1f91e3a153961aae6b0e427bc773475b75c0ff9f9e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521910353",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5546",
+      "mtimeNs": "1793695311819019613",
+      "ctimeNs": "1793695311819019613"
+    }
+  },
+  "stderr": {
+    "name": "launcher-package-production-namespace-caller-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521910354",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793695311822693299",
+      "ctimeNs": "1793695311822904672"
+    }
+  },
+  "actualSupervisorTerminalPendingTool": true,
+  "finiteNamespaceMetadataAccepted": false,
+  "fullPayloadCaptureGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

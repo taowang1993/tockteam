@@ -1,0 +1,201 @@
+{
+  "schema": "launcher-package-production-namespace-final-launch-review/v2",
+  "decision": "approved_for_one_bounded_read_only_namespace_census",
+  "oneQueryOnly": true,
+  "actualNamespaceCensusRunByReviewer": false,
+  "findings": {
+    "total": 0,
+    "items": []
+  },
+  "reviewReferences": {
+    "allThreeApplied": true,
+    "paths": [
+      "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    ]
+  },
+  "priorAttempt": {
+    "outer01WasPreCensusAbort": true,
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-attempt-01-original-tool.json",
+      "bytes": 13254,
+      "sha256": "752b4dd769868c33bb520dcefde9bf46509fed259d8dbb7f6a6f30c3ccd14bf2",
+      "exitCode": 1
+    },
+    "noQueryProof": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-attempt-01-no-query.json",
+      "bytes": 3435,
+      "sha256": "77189f1bf8070d178147b1534ea24d745a3a43a57ae57a62c4a31efdaa58031a"
+    },
+    "failure": "Outer01's exact environment assertion observed __CF_USER_TEXT_ENCODING=0x1F5:0x0:0x52 before preflight parsing, watchdog invocation, or caller/reader creation.",
+    "outputsStillAbsent": true,
+    "censusPermissionConsumed": false,
+    "oldPacketPreservedAndNotReplayed": true
+  },
+  "environmentGuard": {
+    "helper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-01.mjs",
+      "bytes": 1506,
+      "sha256": "3dd812eb1ea424b12bc57b8afa9a0d624a23955fc2a9638b365356c383bd083e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521909187",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1506",
+        "mtimeNs": "1793694385171252627",
+        "ctimeNs": "1793694385171252627"
+      }
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-01.test.mjs",
+      "bytes": 1557,
+      "sha256": "6f037c0534ec64fc9408f2b15d26587aa8a02e46f376915531e64a732dc08a96"
+    },
+    "redReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-red-01.json",
+      "sha256": "8e52de75266316d516de1da9c390eec3b7468b81328438c54da46e9129f43bc3",
+      "status": 1
+    },
+    "greenReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-green-01.json",
+      "sha256": "6ca318e73b2704b5d72dd22bb8abfc7e8120741b95d5de1918f8f60bc3e23b33",
+      "status": 0
+    },
+    "rootReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-root-review-01.json",
+      "bytes": 3568,
+      "sha256": "7f73fb0416332a33a1adc6bc7e5b84c6d68536c80a4196eebb529e3fdd77bc17"
+    },
+    "optionalObservedRuntimeField": {
+      "name": "__CF_USER_TEXT_ENCODING",
+      "value": "0x1F5:0x0:0x52"
+    },
+    "behaviorReviewed": "Accepts exactly the five supplied environment fields, optionally the exact observed native field; rejects missing or altered required values, extra keys including NODE_OPTIONS and NODE_PATH, symbols, non-enumerable fields, and accessors without invoking their getters. It only validates a copied environment object and never mutates process.env."
+  },
+  "repository": {
+    "path": "/Users/taowang/projects/tockteam",
+    "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+    "cleanAtReview": true
+  },
+  "packet02Pins": {
+    "preflight": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-preflight-02.json",
+      "bytes": 12678,
+      "sha256": "7c87a67394422af8a80e65441088daf06424b65538f1481e9219e32b59970772",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521909584",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12678",
+        "mtimeNs": "1793694663783997684",
+        "ctimeNs": "1793694663783997684"
+      }
+    },
+    "inner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inner-launch-02.mjs",
+      "bytes": 6206,
+      "sha256": "d340455cd5600884ffaa4eb445843dd65eefd7f1eab43f7e9c9218a6200dc30e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521909614",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6206",
+        "mtimeNs": "1793694728326416073",
+        "ctimeNs": "1793694728326416073"
+      }
+    },
+    "outer": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-launch-02.mjs",
+      "bytes": 12114,
+      "sha256": "76f86d45014b24ec12d054bc8258c0c8dce969692495e766851aa9b22dd45ca7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521909633",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12114",
+        "mtimeNs": "1793694746123841431",
+        "ctimeNs": "1793694746123841431"
+      }
+    },
+    "outerBinding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-binding-02.json",
+      "bytes": 18312,
+      "sha256": "220f5a58f48f857175c2a41f737b6ac052b82d42074d540c84ac4998dda6b99b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521909912",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18312",
+        "mtimeNs": "1793694812995682045",
+        "ctimeNs": "1793694812995682045"
+      }
+    },
+    "rootReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-final-root-review-02.json",
+      "bytes": 4456,
+      "sha256": "156a59e25f15566e1f6f2e7e7eddb3a63a9a4ae5c2317de20ed38780461a8fd3"
+    },
+    "environmentRootReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-root-review-01.json",
+      "bytes": 3568,
+      "sha256": "7f73fb0416332a33a1adc6bc7e5b84c6d68536c80a4196eebb529e3fdd77bc17"
+    },
+    "unchangedAcceptedInputsAndCode": [
+      {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-session-01.mjs","bytes":9482,"sha256":"c77c25dd335a1c609d93b032b736ee142b218ab5aef95b83b79c9e801f2ffaed"},
+      {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs","bytes":9268,"sha256":"2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964"},
+      {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs","bytes":7904,"sha256":"1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206"},
+      {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs","bytes":9495,"sha256":"57791946ef6121e2f8ba9cabab19991de8b43e7ca6a21de46b1a324c0756e67d"},
+      {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-01.mjs","bytes":17143,"sha256":"ae9b2cdeaf6c8a93a26aad553a046b06f58e8d1bdf1d3ae393aaed7961a10717"},
+      {"path":"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node","bytes":121911744,"sha256":"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"}
+    ]
+  },
+  "verified": {
+    "outer02CommandEmbeddedInBindingExactlyMatchesOuterSource": true,
+    "environmentBindingMatchesPreflight": true,
+    "shell": "/bin/zsh",
+    "login": false,
+    "workdir": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    },
+    "nodeArgs": ["--input-type=module"],
+    "innerSyntaxStatus": 0,
+    "outerSyntaxStatus": 0,
+    "headMatchesAndWorktreeClean": true,
+    "allEightCensusOutputsAbsentByLstat": true,
+    "preflightAndRootReviewAgreeOnExactPins": true
+  },
+  "reviewPerspectives": {
+    "codeSimplification": "The only source change is the fixed environment validation and recording its result; the namespace traversal logic and limits are unchanged.",
+    "securityAndHardening": "The copied runtime environment is checked against the five pinned values plus only the exact observed __CF_USER_TEXT_ENCODING value. No process.env mutation, package manager process, or target module load is added. The environment guard is itself pinned and checked before preflight parsing or supervisor/caller/reader launch.",
+    "performanceOptimization": "Validation inspects a small environment map. Existing 85-root walk limits, two-million aggregate metadata-port-call cap, 60-second cooperative stage deadline, 180-second watchdog, five-second drain, and 32-KiB per-stream caps are unchanged."
+  },
+  "authorizedScope": {
+    "action": "Run packet02 exactly once for the first read-only metadata namespace census; packet01 aborted before invoking any data producer, so this is not a replay of a completed producer.",
+    "namespace": "Selected 85 roots; metadata and literal symlink targets only.",
+    "adoptionCondition": "Require actual outer tool terminal status 0; complete raw streams; watchdog closed/code 0/signal null/reason null, no errors and no kill attempts; reader terminal 0; all caller postchecks and independent two-pass comparisons pass; source/input/runtime/head pins hold; then save a fresh terminal binding.",
+    "failurePolicy": "Preserve raw status and outputs. Never retry or adopt a partial candidate after any worker or reader starts."
+  },
+  "limits": {
+    "atomicSnapshot": false,
+    "contentHashed": false,
+    "manifestPayloadRehashed": false,
+    "sourceProjectionAdmitted": false,
+    "sourcePayloadProvenanceAttested": false,
+    "productionClosureAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "packageExecutionAdmitted": false,
+    "wholeGoalComplete": false,
+    "watchdogLimitation": "The reviewed asynchronous watchdog supervises the launched child group after spawn returns; it does not claim to interrupt a blocked native spawn or provide universal OS-level scheduling guarantees."
+  }
+}

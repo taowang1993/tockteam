@@ -1,0 +1,114 @@
+{
+  "schema": "launcher-package-production-namespace-root-admission/v1",
+  "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+  "preflight": {
+    "name": "launcher-package-production-namespace-preflight-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-preflight-02.json",
+    "bytes": 12678,
+    "sha256": "7c87a67394422af8a80e65441088daf06424b65538f1481e9219e32b59970772",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909584",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12678",
+      "mtimeNs": "1793694663783997684",
+      "ctimeNs": "1793694663783997684"
+    }
+  },
+  "reader": {
+    "name": "launcher-package-production-namespace-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs",
+    "bytes": 9495,
+    "sha256": "57791946ef6121e2f8ba9cabab19991de8b43e7ca6a21de46b1a324c0756e67d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9495",
+      "mtimeNs": "1793691322416813314",
+      "ctimeNs": "1793691322416813314"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-production-namespace-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-01.mjs",
+    "bytes": 17143,
+    "sha256": "ae9b2cdeaf6c8a93a26aad553a046b06f58e8d1bdf1d3ae393aaed7961a10717",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906398",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17143",
+      "mtimeNs": "1793691339222545309",
+      "ctimeNs": "1793691339222545309"
+    }
+  },
+  "candidate": {
+    "name": "launcher-package-production-namespace-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-candidate-01.json",
+    "bytes": 13630,
+    "sha256": "bafa2976f968f65ec4ce51766d269aa97a3c03f7e49f0c8287aa61a1f351ee96",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521910347",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13630",
+      "mtimeNs": "1793695310943224680",
+      "ctimeNs": "1793695310943224680"
+    }
+  },
+  "observed": {
+    "name": "launcher-package-production-namespace-observed-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-observed-01.json",
+    "bytes": 7766,
+    "sha256": "0900844b334cdb9361ebd08ec58d984b997ee7fb20ea0bf759546f5e9b8848a4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521910350",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7766",
+      "mtimeNs": "1793695310964610920",
+      "ctimeNs": "1793695310964610920"
+    }
+  },
+  "actualReaderPid": 34927,
+  "readerStatus": 0,
+  "readerSignal": null,
+  "independentCallerTwoPassSummaryMatched": true,
+  "rowsSha256": "bf13313de9dbfff44920c3b18f3d514f39642b14dfe38791acb18baa2b5d01e2",
+  "totals": {
+    "roots": 85,
+    "entries": 4559,
+    "files": 4163,
+    "directories": 396,
+    "symlinks": 0,
+    "logicalFileBytes": 17053929,
+    "maxFileBytes": 3099728,
+    "metadataBytesPerPassSum": 1039205,
+    "legacyCaptureRecordsJsonBytesSum": 1444199,
+    "maxLegacyCaptureRecordsJsonBytes": 893043,
+    "portCalls": 95046
+  },
+  "independentObservedElapsedMs": 736.4851250000002,
+  "originalRootParentManifestPinsVerified": true,
+  "perRootTotalObservedPasses": 4,
+  "combinedPortCalls": 190092,
+  "combinedPortCallCap": 4000000,
+  "candidatePendingActualCallerTerminal": true,
+  "finiteNamespaceMetadataAccepted": false,
+  "atomicSnapshot": false,
+  "contentHashed": false,
+  "manifestPayloadRehashed": false,
+  "symlinkContainmentAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

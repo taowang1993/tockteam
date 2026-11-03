@@ -1,0 +1,106 @@
+{
+  "schema": "launcher-package-production-namespace-final-root-review/v1",
+  "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+  "preflight": {
+    "name": "launcher-package-production-namespace-preflight-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-preflight-02.json",
+    "bytes": 12678,
+    "sha256": "7c87a67394422af8a80e65441088daf06424b65538f1481e9219e32b59970772",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909584",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12678",
+      "mtimeNs": "1793694663783997684",
+      "ctimeNs": "1793694663783997684"
+    }
+  },
+  "binding": {
+    "name": "launcher-package-production-namespace-outer-binding-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-binding-02.json",
+    "bytes": 18312,
+    "sha256": "220f5a58f48f857175c2a41f737b6ac052b82d42074d540c84ac4998dda6b99b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909912",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18312",
+      "mtimeNs": "1793694812995682045",
+      "ctimeNs": "1793694812995682045"
+    }
+  },
+  "inner": {
+    "name": "launcher-package-production-namespace-inner-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inner-launch-02.mjs",
+    "bytes": 6206,
+    "sha256": "d340455cd5600884ffaa4eb445843dd65eefd7f1eab43f7e9c9218a6200dc30e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909614",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6206",
+      "mtimeNs": "1793694728326416073",
+      "ctimeNs": "1793694728326416073"
+    }
+  },
+  "outer": {
+    "name": "launcher-package-production-namespace-outer-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-launch-02.mjs",
+    "bytes": 12114,
+    "sha256": "76f86d45014b24ec12d054bc8258c0c8dce969692495e766851aa9b22dd45ca7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909633",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12114",
+      "mtimeNs": "1793694746123841431",
+      "ctimeNs": "1793694746123841431"
+    }
+  },
+  "references": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "allThreeReferencesApplied": true,
+  "currentFindings": [],
+  "exactStoredToolCommandMatchesPinnedOuterSource": true,
+  "cleanHeadAndAllEightOutputsAbsent": true,
+  "innerAndOuterSyntaxPassed": true,
+  "watchdogScopeClarificationApplied": true,
+  "environmentGuard": {
+    "name": "launcher-package-namespace-environment-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-01.mjs",
+    "bytes": 1506,
+    "sha256": "3dd812eb1ea424b12bc57b8afa9a0d624a23955fc2a9638b365356c383bd083e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909187",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1506",
+      "mtimeNs": "1793694385171252627",
+      "ctimeNs": "1793694385171252627"
+    }
+  },
+  "allowedOptionalRuntimeFields": {
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "previousAbortProvedNoCallerReaderOrCensus": true,
+  "outerChildControl": "Pinned5444-byte asynchronous watchdog supervises actualfreshcallerPID/group with180000ms deadline/5000msdrain/32768-byte streamcaps; actualexecsession retained toterminal. No extra watchdog chain or universalnative-I/O bound.",
+  "adoptionGate": "Persist raw outputs/status before checks; require actualcallerclose0/noerrors/kills/incompleteoutput, matchreaderterminal0/independent2pass85rows andallcode/input/headpins. Finite metadata acceptance waitsforactualoutertoolterminal0 andRootbinding.",
+  "oneReadOnlyNamespaceCensusRootGo": true,
+  "requiredBeforeInvocation": "Independent final review of this exact preflight/inner/outer/binding must have zero unresolved findings.",
+  "actualNamespaceCensusRun": false,
+  "fullPayloadCaptureGo": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "wholeGoalComplete": false
+}

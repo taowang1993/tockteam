@@ -1,0 +1,200 @@
+{
+  "schema": "launcher-package-production-namespace-root-execution-review/v1",
+  "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+  "reader": {
+    "name": "launcher-package-production-namespace-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs",
+    "bytes": 10874,
+    "sha256": "3c3c8c474b94f37b93aaf823b36aba3fee212d5b2422c0c59b345c32bb7cd76a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10874",
+      "mtimeNs": "1793690636904267754",
+      "ctimeNs": "1793690636904267754"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-production-namespace-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-01.mjs",
+    "bytes": 17145,
+    "sha256": "c77c623600076ad3563bb4f74a382dd6be745c0cc6d3d1ff132be72d9fe94e38",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906398",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17145",
+      "mtimeNs": "1793690670940117814",
+      "ctimeNs": "1793690670940117814"
+    }
+  },
+  "codePins": [
+    {
+      "name": "launcher-package-production-namespace-session-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-session-01.mjs",
+      "bytes": 9482,
+      "sha256": "c77c25dd335a1c609d93b032b736ee142b218ab5aef95b83b79c9e801f2ffaed",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521906341",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9482",
+        "mtimeNs": "1793690547122515876",
+        "ctimeNs": "1793690547122515876"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+      "bytes": 9268,
+      "sha256": "2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905142",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9268",
+        "mtimeNs": "1793690313048862394",
+        "ctimeNs": "1793690313048862394"
+      }
+    },
+    {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      }
+    }
+  ],
+  "config": {
+    "inputs": {
+      "name": "launcher-package-production-namespace-inputs-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inputs-candidate-01.json",
+      "bytes": 34934,
+      "sha256": "502a7f1a439570566bdbf327fa830b56185d038a02cd34d4ac4c56e5cb24e6e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521906075",
+        "uid": "501",
+        "mode": "33152",
+        "size": "34934",
+        "mtimeNs": "1793690031215883026",
+        "ctimeNs": "1793690031215883026"
+      }
+    },
+    "roots": {
+      "name": "launcher-package-production-source-roots-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json",
+      "bytes": 39861,
+      "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901820",
+        "uid": "501",
+        "mode": "33152",
+        "size": "39861",
+        "mtimeNs": "1793686059040193061",
+        "ctimeNs": "1793686059040193061"
+      }
+    },
+    "namespace": {
+      "name": "launcher-package-namespace-summary-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+      "bytes": 9268,
+      "sha256": "2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905142",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9268",
+        "mtimeNs": "1793690313048862394",
+        "ctimeNs": "1793690313048862394"
+      }
+    },
+    "ports": {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      }
+    },
+    "maxTotalPortCalls": 2000000,
+    "deadlineMs": 60000
+  },
+  "references": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "allThreeReferencesApplied": true,
+  "currentFindings": [],
+  "scope": "One actual read-only metadata census job of exactly85 fixed production candidate namespaces; two reader passes and two independent caller passes per root",
+  "savedInputsIndependentlyRecomputed": {
+    "rootMappings": 85,
+    "originalDirectories": 177,
+    "forestRecords": 506,
+    "builderRecords": 1497,
+    "checkSha256": "01450ab1dc1f36277259b249f6481092725176223e05eb50e457dec6dad18ae5"
+  },
+  "trustBoundary": "Pinned saved candidates and trusted first-party filesystem ports into raw metadata summaries; no builder/PNPM/source payload evaluation",
+  "controls": [
+    "Full7 and SHA/EOF/close seals on bounded first-party/input files; known Node runtime streamed under exact121911744-byte authority.",
+    "Original177parentdirectories and85root/manifestfull7 identities checked before/after traversal, eachroot and candidate/admission writes; source files are not opened.",
+    "Only stat/names/readLink references cross into namespace helper; raw links are not followed and their byte lengths are checked.",
+    "Perroot2pass shared1mportcalls; all85roots stageaggregate2m; independent callerstage2m; combined4m. Entry/depth/path/names/metadata/size caps remain independent.",
+    "Cooperative60s deadline before/after each port call and original-guard stage; childreader hard90s spawnSync timeout/SIGKILL against the actual child,32Koutput cap. No universal native-I/O or total heap bound claimed.",
+    "Single-use caller requires exactpreflight/config/codepins/cleanHEAD/unusedoutputnames, saves stdout/stderr/observed before checking status and prohibits replay.",
+    "Caller independently reproduces all85two-pass rows/digests/counts after childterminal; admission remains pending actualcallerterminal and Rootbinding.",
+    "Final metadata acceptance is finite per-root observations, not a global atomic snapshot, content integrity, symlink containment, Node resolution, provenance, production closure or package admission."
+  ],
+  "verification": {
+    "helperBehaviorChecks": 28,
+    "finalHelperAtomicFlagOnlyDiffVerified": true,
+    "sessionSyntax": 0,
+    "readerSyntax": 0,
+    "callerSyntax": 0,
+    "actualNamespaceCensusRun": false
+  },
+  "outputNames": [
+    "launcher-package-production-namespace-candidate-01.json",
+    "launcher-package-production-namespace-stdout-01.txt",
+    "launcher-package-production-namespace-stderr-01.txt",
+    "launcher-package-production-namespace-observed-01.json",
+    "launcher-package-production-namespace-root-admission-01.json"
+  ],
+  "rootReadOnlyScopePrepared": true,
+  "actualLaunchAuthorized": false,
+  "requiredBeforeLaunch": [
+    "Independent strong all-three-reference acceptance of exactsource pins.",
+    "Frozen preflight binding currentcleanHEAD and all reviews/config/pins/outputs.",
+    "Exact outer env-i invocation bound before initial Node execution, with no NODE_OPTIONS/NODE_PATH/preloads."
+  ],
+  "fullPayloadCaptureGo": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "wholeGoalComplete": false
+}

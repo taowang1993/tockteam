@@ -1,0 +1,51 @@
+{
+  "schema": "launcher-package-namespace-reader-dead-git-removal/v1",
+  "original": {
+    "name": "launcher-package-production-namespace-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs",
+    "bytes": 10874,
+    "sha256": "3c3c8c474b94f37b93aaf823b36aba3fee212d5b2422c0c59b345c32bb7cd76a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10874",
+      "mtimeNs": "1793690636904267754",
+      "ctimeNs": "1793690636904267754"
+    }
+  },
+  "preserved": {
+    "name": "launcher-package-production-namespace-reader-before-dead-git-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-before-dead-git-01.mjs",
+    "bytes": 10874,
+    "sha256": "3c3c8c474b94f37b93aaf823b36aba3fee212d5b2422c0c59b345c32bb7cd76a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521907405",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10874",
+      "mtimeNs": "1793691322412760040",
+      "ctimeNs": "1793691322412760040"
+    }
+  },
+  "reader": {
+    "name": "launcher-package-production-namespace-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs",
+    "bytes": 9495,
+    "sha256": "57791946ef6121e2f8ba9cabab19991de8b43e7ca6a21de46b1a324c0756e67d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9495",
+      "mtimeNs": "1793691322416813314",
+      "ctimeNs": "1793691322416813314"
+    }
+  },
+  "removedOnlyUnusedGitDefinitionsAndExecFileSyncImport": true,
+  "censusBehaviorUnchanged": true,
+  "actualNamespaceCensusRun": false
+}

@@ -1,0 +1,383 @@
+{
+  "schema": "codex.read-only-review.v1",
+  "subject": "One bounded production namespace metadata census",
+  "reviewedAt": "2026-11-03",
+  "references": [
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "applied": true,
+      "assessment": "The three-file session/reader/caller split has named responsibilities: root planning, one supervised metadata child, and independent post-terminal verification. The earlier dead Git subprocess block in the reader was removed before this review."
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "applied": true,
+      "assessment": "Reviewed path and full7 checks, no-follow bounded reads for pinned inputs, fixed source paths, minimized child environment, exact output names, no-follow literal-link handling, fail-closed status checks, and explicit false admission/provenance fields."
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "applied": true,
+      "assessment": "The job has per-root and stage-wide port-call caps, a cooperative 60-second stage deadline, a 90-second reader-child timeout, bounded logs/results, and no retained namespace row bodies. The caller itself still needs an external hard watchdog because synchronous filesystem operations cannot be interrupted by its cooperative deadline."
+    }
+  ],
+  "scope": {
+    "reviewType": "static source, saved-input, and saved-syntax-evidence review",
+    "sourceExecutedByReviewer": false,
+    "testsExecutedByReviewer": false,
+    "namespaceEnumeratedByReviewer": false,
+    "productionPayloadOpenedOrHashedByReviewer": false,
+    "packageManagerOrBuilderLoaded": false,
+    "actualQueryRunAtReview": false,
+    "preflightPresentAtReview": false,
+    "outputsPresentAtReview": false,
+    "onlyAuthorizedWrite": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-strong-execution-review-01.json"
+  },
+  "reviewedPins": {
+    "sources": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-session-01.mjs",
+        "bytes": 9482,
+        "sha256": "c77c25dd335a1c609d93b032b736ee142b218ab5aef95b83b79c9e801f2ffaed",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521906341",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9482",
+          "mtimeNs": "1793690547122515876",
+          "ctimeNs": "1793690547122515876"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs",
+        "bytes": 9495,
+        "sha256": "57791946ef6121e2f8ba9cabab19991de8b43e7ca6a21de46b1a324c0756e67d",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521906382",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9495",
+          "mtimeNs": "1793691322416813314",
+          "ctimeNs": "1793691322416813314"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-01.mjs",
+        "bytes": 17143,
+        "sha256": "ae9b2cdeaf6c8a93a26aad553a046b06f58e8d1bdf1d3ae393aaed7961a10717",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521906398",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17143",
+          "mtimeNs": "1793691339222545309",
+          "ctimeNs": "1793691339222545309"
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inputs-candidate-01.json",
+        "bytes": 34934,
+        "sha256": "502a7f1a439570566bdbf327fa830b56185d038a02cd34d4ac4c56e5cb24e6e5",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521906075",
+          "uid": "501",
+          "mode": "33152",
+          "size": "34934",
+          "mtimeNs": "1793690031215883026",
+          "ctimeNs": "1793690031215883026"
+        },
+        "claims": {
+          "schema": "launcher-package-production-namespace-inputs-candidate/v1",
+          "sourcePrefix": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+          "roots": 85,
+          "parentDirectories": 177,
+          "candidateOnly": true,
+          "namespaceObserved": false,
+          "payloadHashed": false,
+          "packageExecutionAdmitted": false,
+          "wholeGoalComplete": false
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json",
+        "bytes": 39861,
+        "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521901820",
+          "uid": "501",
+          "mode": "33152",
+          "size": "39861",
+          "mtimeNs": "1793686059040193061",
+          "ctimeNs": "1793686059040193061"
+        },
+        "claims": {
+          "schema": "launcher-package-production-source-roots-candidate/v1",
+          "rows": 85,
+          "candidateOnly": true,
+          "sourceProjectionAdmitted": false,
+          "sourcePayloadProvenanceAttested": false,
+          "productionClosureAdmitted": false,
+          "packageExecutionAdmitted": false,
+          "wholeGoalComplete": false
+        }
+      }
+    ],
+    "firstPartyHelpers": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+        "bytes": 9268,
+        "sha256": "2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521905142",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9268",
+          "mtimeNs": "1793690313048862394",
+          "ctimeNs": "1793690313048862394"
+        },
+        "contract": "Two agreeing metadata-only passes; raw symlink literals; atomicSnapshot:false; maxPortCalls defaults to 1000000 across both passes; no heap bound claim."
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs",
+        "bytes": 7904,
+        "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521778917",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7904",
+          "mtimeNs": "1793590588486366197",
+          "ctimeNs": "1793590588486366197"
+        },
+        "contract": "The session passes only stat, names, and readLink; it does not call the port's hashFile operation."
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+        "bytes": 12476,
+        "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521498467",
+          "uid": "501",
+          "mode": "33188",
+          "size": "12476",
+          "mtimeNs": "1793488642937336115",
+          "ctimeNs": "1793488642937336115"
+        },
+        "contract": "Reader/caller import checkedFile and directoryPin only. Its main routine is behind a file-entry-point guard; imports provide bounded pin/read/write helpers and do not run that routine."
+      }
+    ],
+    "runtime": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "full7": {
+        "dev": "16777234",
+        "ino": "469485738",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1787733929000000000",
+        "ctimeNs": "1792374337724547415"
+      },
+      "assertedRuntime": "Node v24.20.0, modules 137, V8 13.6.233.17-node.53"
+    },
+    "gitConfig": {
+      "path": "/Users/taowang/projects/tockteam/.git/config",
+      "bytes": 1257,
+      "sha256": "75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab",
+      "full7": {
+        "dev": "16777234",
+        "ino": "330292769",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1257",
+        "mtimeNs": "1790957222709405896",
+        "ctimeNs": "1790957222709473146"
+      },
+      "use": "Caller checks this pin around bounded read-only Git HEAD/status commands."
+    },
+    "savedStructureChecks": [
+      {
+        "path": "launcher-package-production-namespace-inputs-root-check-01.json",
+        "bytes": 3307,
+        "sha256": "01450ab1dc1f36277259b249f6481092725176223e05eb50e457dec6dad18ae5",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521906150",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3307",
+          "mtimeNs": "1793690153052497289",
+          "ctimeNs": "1793690153052497289"
+        },
+        "meaning": "Saved independent check of 85 roots and 177 parent-directory rows."
+      },
+      {
+        "path": "launcher-package-production-source-roots-root-check-01.json",
+        "bytes": 1489,
+        "sha256": "bf9e04c6c7b294604b44286f7588d5bb08839a7f12fddd032af6e574b6957363",
+        "full7": {
+          "dev": "16777234",
+          "ino": "521901884",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1489",
+          "mtimeNs": "1793686200295625698",
+          "ctimeNs": "1793686200295625698"
+        },
+        "meaning": "Saved root-source check: 85 unique source/manifest paths, comprising 83 forest rows and 2 extra evidence rows, with zero ambiguity problems."
+      }
+    ],
+    "syntaxOnlyReceipts": [
+      {
+        "path": "launcher-package-production-namespace-session-syntax-01.json",
+        "bytes": 1474,
+        "sha256": "f2d73306c5f33f3ecf6cc9dde560d08bf485e9b12edb24163a1dc6f383998bc8",
+        "status": 0,
+        "full7": {
+          "dev": "16777234",
+          "ino": "521906481",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1474",
+          "mtimeNs": "1793690717599404794",
+          "ctimeNs": "1793690717599404794"
+        }
+      },
+      {
+        "path": "launcher-package-production-namespace-reader-syntax-02.json",
+        "bytes": 1471,
+        "sha256": "46cf0c3baddacdf8fd7cbbda87e94a6f43b1e32afaf521cab851b9787b84f1a4",
+        "status": 0,
+        "full7": {
+          "dev": "16777234",
+          "ino": "521907431",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1471",
+          "mtimeNs": "1793691356581628782",
+          "ctimeNs": "1793691356581628782"
+        }
+      },
+      {
+        "path": "launcher-package-production-namespace-caller-syntax-02.json",
+        "bytes": 1473,
+        "sha256": "70c74cf5064fc8f24ae39b9768f98c3d7b7a7734b027ddb833ba3342f9a3597e",
+        "status": 0,
+        "full7": {
+          "dev": "16777234",
+          "ino": "521907432",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1473",
+          "mtimeNs": "1793691356607404822",
+          "ctimeNs": "1793691356607404822"
+        }
+      }
+    ],
+    "rootReview": {
+      "path": "launcher-package-production-namespace-root-execution-review-02.json",
+      "bytes": 8937,
+      "sha256": "3bc9feb04172c5bf8d1c8a505079f68e0251c5ebcf578f7fe9ca47c715f2a037",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521907440",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8937",
+        "mtimeNs": "1793691364421176268",
+        "ctimeNs": "1793691364421176268"
+      },
+      "actualLaunchAuthorized": false
+    }
+  },
+  "reviewedDesign": {
+    "scope": "One read-only metadata census over 85 previously pinned production roots under the exact saved .pnpm prefix.",
+    "inputAndSourceChecks": [
+      "The session requires 85 input roots, 85 source-root rows, and 177 unique original parent-directory paths.",
+      "Each selected source path is tied to the saved source-root row and a known parent-directory identity chain before traversal.",
+      "Pinned source/root/config/helper/runtime bytes are rechecked; parent directories, selected roots, and package.json identities are guarded before and after the census and after the candidate write.",
+      "The session opens no package.json or other target payload; it uses lstat/realpath/name-listing/literal-readlink metadata operations only."
+    ],
+    "budgets": {
+      "perRootPasses": 2,
+      "perRootPortCallsAcrossBothPasses": 1000000,
+      "perStageAggregatePortCalls": 2000000,
+      "callerPlusReaderAggregatePortCalls": 4000000,
+      "encodedMetadataBytesPerRootPerPass": 67108864,
+      "entriesPerRootPerPass": 300000,
+      "namespaceDepth": 64,
+      "activeNameBytesPerRootTraversal": 16777216,
+      "cooperativeDeadlinePerStageMs": 60000,
+      "readerChildTimeoutMs": 90000,
+      "readerChildKillSignal": "SIGKILL",
+      "readerChildMaxBufferBytes": 32768,
+      "candidateAndEachRawLogMaxBytes": 65536
+    },
+    "childAndOutputHandling": [
+      "Reader is fed from the caller's already-checked source bytes to the pinned absolute Node binary with a minimal explicit environment.",
+      "The reader saves candidate and raw stdout/stderr exclusively before the caller adopts success; caller requires observed child status 0, null signal, and no spawn error.",
+      "The caller independently repeats two passes after the reader has terminated, compares rows, totals, and digest, writes a separate admission record, and performs final source/Git checks.",
+      "All operation errors fail closed. The one-shot caller preserves partial evidence and has no retry path."
+    ],
+    "honestClaims": {
+      "candidateOnly": true,
+      "atomicSnapshot": false,
+      "contentHashed": false,
+      "manifestPayloadRehashed": false,
+      "rawLiteralLinksOnly": true,
+      "noTotalHeapBoundClaim": true,
+      "sourceProjectionAdmitted": false,
+      "symlinkContainmentAdmitted": false,
+      "actualDependencyResolution": false,
+      "sourcePayloadProvenanceAttested": false,
+      "productionClosureAdmitted": false,
+      "packageExecutionAdmitted": false,
+      "wholeGoalComplete": false
+    }
+  },
+  "findings": {
+    "currentCount": 0,
+    "current": [],
+    "resolvedHistory": [
+      {
+        "severity": "P3",
+        "status": "fixed before any census execution",
+        "issue": "The first reader source carried an unused execFileSync import and dormant Git helper that were outside its metadata-reading responsibility.",
+        "resolution": "The current reader removes the child_process import and entire dead Git helper block. Current source hash is pinned above; caller pin was updated to this reader. Both final source syntax receipts returned status 0.",
+        "historicalSource": {
+          "path": "launcher-package-production-namespace-reader-before-dead-git-01.mjs",
+          "bytes": 10874,
+          "sha256": "3c3c8c474b94f37b93aaf823b36aba3fee212d5b2422c0c59b345c32bb7cd76a"
+        }
+      }
+    ]
+  },
+  "launchConditions": [
+    "Create and independently review a fresh preflight that binds these current session/reader/caller/helper/input/runtime pins, clean HEAD, exact environment/command, and absence of all five caller output paths. The root's preliminary review states actualLaunchAuthorized:false and is not that preflight.",
+    "The outer launcher must run the caller with the asserted Node version, process.argv, process.execArgv, and import.meta.url semantics; the caller expects to be imported from its pinned file URL while process.execArgv is exactly ['--input-type=module'].",
+    "Apply a hard external watchdog to the caller process itself and retain its actual terminal/status. The session's 60-second deadline is cooperative around synchronous filesystem calls; only the nested reader child has the reviewed 90-second spawnSync timeout. Save the outer terminal evidence before accepting the candidate.",
+    "Permit only this one 85-root metadata census. On timeout, error, pin mismatch, limit breach, or status failure, preserve all outputs and do not retry or adopt the candidate.",
+    "Keep the result classified as a metadata-only candidate. Do not infer payload provenance, dependency resolution/closure, atomic snapshot, package-manager execution, build, or package-owner approval."
+  ],
+  "limitations": [
+    "Reviewer did not execute the session, reader, caller, or tests and did not enumerate any installed tree. The three saved syntax receipts are status 0 only and do not establish runtime behavior on the 85 roots.",
+    "The per-stage and combined port-call caps bound requested metadata operations, not heap usage. The helper explicitly makes no total heap-bound claim.",
+    "Two matching metadata traversals are not an atomic filesystem snapshot. Source identity rechecks reduce ordinary drift risk but are not an OS sandbox against arbitrary same-account mutation.",
+    "The namespace query only checks metadata under the previously selected package roots; it does not read file payload bytes or establish package-manager/runtime resolution."
+  ],
+  "disposition": {
+    "reviewResult": "0 current blocking findings",
+    "sourceReview": "Conditionally acceptable for the single bounded read-only namespace metadata census described above.",
+    "launchAuthorization": "Not granted by this review; requires a fresh bound preflight and externally supervised caller launch.",
+    "packageExecutionOrGoalAcceptance": false
+  }
+}
