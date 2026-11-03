@@ -1,0 +1,539 @@
+{
+  "schema": "launcher-package-source-observation-coverage-join-strong-review/v1",
+  "reviewedAtUtc": "2026-11-03T19:39:13.569Z",
+  "decision": {
+    "currentSourceMaterialBlockerCount": 0,
+    "currentSourceFindingCount": 0,
+    "sourceScopeOnly": true,
+    "sourceLaunchOrPackageGo": false,
+    "utilityWasExecuted": false,
+    "testsWereRun": false,
+    "targetFilesystemQueried": false,
+    "retiredPidOrSessionQueried": false,
+    "gitOrBeadsCommandsRunByReviewer": false
+  },
+  "currentSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-join-02.mjs",
+    "bytes": "32273",
+    "sha256": "158afe372676a47611919f02fad9b345e8ae4742062d6307537ce9af1e14aa6a",
+    "f7": {
+      "dev": "16777234",
+      "ino": "521947846",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32273",
+      "mtimeNs": "1793734475390594306",
+      "ctimeNs": "1793734475390594306"
+    },
+    "executed": false,
+    "syntaxCheckedByThisReview": false,
+    "outputsExpectedAbsent": [
+      "launcher-package-source-observation-coverage-shard-01-01.json",
+      "launcher-package-source-observation-coverage-shard-01-02.json",
+      "launcher-package-source-observation-coverage-shard-01-03.json",
+      "launcher-package-source-observation-coverage-shard-01-04.json",
+      "launcher-package-source-observation-coverage-shard-01-05.json",
+      "launcher-package-source-observation-coverage-shard-01-06.json",
+      "launcher-package-source-observation-coverage-candidate-01.json",
+      "launcher-package-source-observation-coverage-root-check-01.json"
+    ]
+  },
+  "correctedPriorVersion": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-join-01.mjs",
+    "bytes": "32314",
+    "sha256": "a14a14eca1bdeeef9fd87667f07679f318052d6066ba2b3724b387ec14646ec7",
+    "f7": {
+      "dev": "16777234",
+      "ino": "521947741",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32314",
+      "mtimeNs": "1793734294392829205",
+      "ctimeNs": "1793734294392829205"
+    },
+    "originalIssue": "The 01 evidence-group label named an unverified root-index field in the large current tool dataset, which this join does not open.",
+    "narrowCorrection": {
+      "removedExactSuffix": "; dataset.rootSummaries[].sourceNodeIndex",
+      "removedBytes": 41,
+      "currentVerifiedLabel": "result.control.verification.sourceRootIndexes",
+      "exactOnlyTextChange": true,
+      "correctionMadeBeforeFirstUtilityExecution": true,
+      "original01Preserved": true
+    }
+  },
+  "findings": [],
+  "historicalP3Correction": {
+    "description": "The unverified dataset-summary field label in source 01 was narrowed in source 02 before execution.",
+    "currentImpact": "Resolved; source 02 names only the small pinned result field the join actually checks.",
+    "noJoinLogicOrOutputBehaviorChanged": true
+  },
+  "verifiedSavedInputs": {
+    "sourceInputPinCount": 23,
+    "totalBoundedInputBytesRead": 452403,
+    "maximumSingleFileReadBytes": 65536,
+    "everyInputWasWithinWorkDirectoryAndAtMost65536Bytes": true,
+    "pins": [
+      {
+        "label": "production85",
+        "name": "launcher-package-production-source-roots-candidate-01.json",
+        "bytes": "39861",
+        "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521901820",
+          "uid": "501",
+          "mode": "33152",
+          "size": "39861",
+          "mtimeNs": "1793686059040193061",
+          "ctimeNs": "1793686059040193061"
+        }
+      },
+      {
+        "label": "builderIndex",
+        "name": "launcher-package-tool-payload-root-inputs-candidate-01.json",
+        "bytes": "8805",
+        "sha256": "da858e545bdfe99f5520c3ee907fc758c1ecbb4c1a96892b2d168036cc3458ec",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918530",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8805",
+          "mtimeNs": "1793705675935122923",
+          "ctimeNs": "1793705675935122923"
+        }
+      },
+      {
+        "label": "builderShard1",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-01.json",
+        "bytes": "28452",
+        "sha256": "ded98c2a19244d2312d53a0923b0f0b6c8724d1616cade730fd5f0094375aeca",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918173",
+          "uid": "501",
+          "mode": "33152",
+          "size": "28452",
+          "mtimeNs": "1793705276332293934",
+          "ctimeNs": "1793705276332293934"
+        }
+      },
+      {
+        "label": "builderShard2",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-02.json",
+        "bytes": "24652",
+        "sha256": "165fa433aef4ebd94d257546741392ce6825a999a5529761be8d5f4ac7198e2a",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918174",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24652",
+          "mtimeNs": "1793705276337013532",
+          "ctimeNs": "1793705276337013532"
+        }
+      },
+      {
+        "label": "builderShard3",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-03.json",
+        "bytes": "24622",
+        "sha256": "7da720a818fb0e8d38deea18db8a90792c53649fde568d2815d74812c78a55e0",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918175",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24622",
+          "mtimeNs": "1793705276340725621",
+          "ctimeNs": "1793705276340725621"
+        }
+      },
+      {
+        "label": "builderShard4",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-04.json",
+        "bytes": "25623",
+        "sha256": "c0c4f663715a7d8f340597ca9a91fb51a0311e3d2606c8ed09066213b23b8d74",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918176",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25623",
+          "mtimeNs": "1793705276344710493",
+          "ctimeNs": "1793705276344710493"
+        }
+      },
+      {
+        "label": "builderShard5",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-05.json",
+        "bytes": "24417",
+        "sha256": "510076464cc506e43e3582801ed82a01fa80e0d86951b7a39ae735f96e177a78",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918177",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24417",
+          "mtimeNs": "1793705276348815111",
+          "ctimeNs": "1793705276348815111"
+        }
+      },
+      {
+        "label": "builderShard6",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-06.json",
+        "bytes": "25304",
+        "sha256": "b3a4c2e217f25c18c52d6b842de4b51f7ac73b58e088fbbfec98cc3f68188459",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918178",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25304",
+          "mtimeNs": "1793705276352781359",
+          "ctimeNs": "1793705276352781359"
+        }
+      },
+      {
+        "label": "builderShard7",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-07.json",
+        "bytes": "25070",
+        "sha256": "8294d07254855c243340adf4a741139ae6b7290f6aadae44c8cbb4819b3254b6",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918179",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25070",
+          "mtimeNs": "1793705276356666276",
+          "ctimeNs": "1793705276356666276"
+        }
+      },
+      {
+        "label": "builderShard8",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-08.json",
+        "bytes": "24525",
+        "sha256": "a7aa0f01687365f48f61f61297dde260d70fc1bf34168fd6cc2678ce651c635e",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918180",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24525",
+          "mtimeNs": "1793705276359684387",
+          "ctimeNs": "1793705276359684387"
+        }
+      },
+      {
+        "label": "builderShard9",
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-09.json",
+        "bytes": "6171",
+        "sha256": "938482e6e74a907d510e86eceb72506d7e145b8388a4d38a396178c86e521bbf",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918181",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6171",
+          "mtimeNs": "1793705276362740081",
+          "ctimeNs": "1793705276362740081"
+        }
+      },
+      {
+        "label": "overlapInventory",
+        "name": "launcher-package-tool-payload-production-overlap-inventory-01.json",
+        "bytes": "27925",
+        "sha256": "7d0f177fa001e7495927bbdd6934b2c1af76ba163a30e58765aa4f0cd83cda78",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940788",
+          "uid": "501",
+          "mode": "33152",
+          "size": "27925",
+          "mtimeNs": "1793733259867947924",
+          "ctimeNs": "1793733259867947924"
+        }
+      },
+      {
+        "label": "productionTerminal",
+        "name": "launcher-package-production-payload-terminal-binding-01.json",
+        "bytes": "8118",
+        "sha256": "5f57b27b636db8b30d91b67aafe216008340b71c76a7ebd10ff112b147e57634",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918314",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8118",
+          "mtimeNs": "1793705524049538380",
+          "ctimeNs": "1793705524049538380"
+        }
+      },
+      {
+        "label": "productionResult",
+        "name": "launcher-package-production-payload-result-01.json",
+        "bytes": "41199",
+        "sha256": "81c60d8257c1f0f1b7e359b9d2d5bb77850ba5c114634f3553e68d1d157ab2eb",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521918235",
+          "uid": "501",
+          "mode": "33152",
+          "size": "41199",
+          "mtimeNs": "1793705399670322016",
+          "ctimeNs": "1793705399670322016"
+        }
+      },
+      {
+        "label": "productionSelector",
+        "name": "launcher-package-production-payload-inputs-candidate-01.json",
+        "bytes": "21462",
+        "sha256": "2f0a8052f82f86be882cb19cc91a1347ba440f9408d4ef4a21afac3e394edb5d",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521912130",
+          "uid": "501",
+          "mode": "33152",
+          "size": "21462",
+          "mtimeNs": "1793697240698495776",
+          "ctimeNs": "1793697240698495776"
+        }
+      },
+      {
+        "label": "yamlTerminal",
+        "name": "launcher-package-lock-yaml-payload-terminal-binding-01.json",
+        "bytes": "6193",
+        "sha256": "c7ae292968b752ed8c1221bdfe3b006a87e66ce89828682adf2f60856ef4f383",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521889076",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6193",
+          "mtimeNs": "1793676977250707484",
+          "ctimeNs": "1793676977250707484"
+        }
+      },
+      {
+        "label": "yamlDataset",
+        "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+        "bytes": "16088",
+        "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521888964",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16088",
+          "mtimeNs": "1793676825538829790",
+          "ctimeNs": "1793676825538829790"
+        }
+      },
+      {
+        "label": "yamlResult",
+        "name": "launcher-package-lock-yaml-payload-result-01.json",
+        "bytes": "4607",
+        "sha256": "3bb2d8fcf1f2d6a52e667ca7850328bdba6e66ef794f55b4d05b9bbdfde7bd36",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521888965",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4607",
+          "mtimeNs": "1793676825543947950",
+          "ctimeNs": "1793676825543947950"
+        }
+      },
+      {
+        "label": "yamlReuse",
+        "name": "launcher-package-production-namespace-yaml-reuse-candidate-01.json",
+        "bytes": "28955",
+        "sha256": "aef7a8c5de23ec9240e6640415fe572431fa13cbb3bd52614f3245a03768fe39",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521910859",
+          "uid": "501",
+          "mode": "33152",
+          "size": "28955",
+          "mtimeNs": "1793695933938256687",
+          "ctimeNs": "1793695933938256687"
+        }
+      },
+      {
+        "label": "yamlReuseRootCheck",
+        "name": "launcher-package-production-namespace-yaml-reuse-root-check-01.json",
+        "bytes": "4747",
+        "sha256": "d83e8861d842a27bd72382e60e34b6bbf41c0e5139ec362f099e239671be8d3f",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521911098",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4747",
+          "mtimeNs": "1793696247266982376",
+          "ctimeNs": "1793696247266982376"
+        }
+      },
+      {
+        "label": "yamlRawTool",
+        "name": "launcher-package-lock-yaml-payload-original-tool-return-01.json",
+        "bytes": "4294",
+        "sha256": "5766394b30af895bd3b8e1c3371355a12cf833fa81d447163a8ab951e4fc03bd",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521889075",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4294",
+          "mtimeNs": "1793676977246945458",
+          "ctimeNs": "1793676977246945458"
+        }
+      },
+      {
+        "label": "toolTerminal",
+        "name": "launcher-package-tool-payload-terminal-binding-02.json",
+        "bytes": "12830",
+        "sha256": "cb26363599c7b004a5a3c20851e7994e2069f0535bc060d1bac1d700951c3d19",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940164",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12830",
+          "mtimeNs": "1793732284020650787",
+          "ctimeNs": "1793732284020650787"
+        }
+      },
+      {
+        "label": "toolResult",
+        "name": "launcher-package-tool-payload-result-02.json",
+        "bytes": "18483",
+        "sha256": "00024509d0f1970dba9bc13065dcf84d3c874fa6d25f7bfd0e6d4688cbc22549",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940058",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18483",
+          "mtimeNs": "1793732056374415998",
+          "ctimeNs": "1793732056374415998"
+        }
+      }
+    ],
+    "noLargePayloadDatasetOpened": true,
+    "noOld1MiBGraphOpened": true,
+    "noNodeModulesSourceTreeOpened": true,
+    "noUnknownProductionSourceReview01Or02Opened": true
+  },
+  "mappingReview": {
+    "inputs": {
+      "builderRows": 262,
+      "productionSourceRows": 85,
+      "previousProductionObservationRows": 84,
+      "previousYamlObservationRoots": 1,
+      "previousToolObservationRoots": 245,
+      "previousToolRecordRows": 7529,
+      "previousToolSummaryRows": 245
+    },
+    "join": {
+      "exactSharedRoots": 17,
+      "exactSharedRootAndManifestTupleMismatches": 0,
+      "toolOnlyBuilderRoots": 245,
+      "currentToolVerifiedRootIndexes": 245,
+      "currentToolIndexField": "result.control.verification.sourceRootIndexes",
+      "sourceProductionRowsCovered": 85,
+      "builderRowsCovered": 262,
+      "allBuilderAndProductionRootIndexesCoveredExactlyOnce": true
+    },
+    "rootIndexFields": {
+      "production84": "productionResult.control.rootSummaries[].sourceRootIndex",
+      "yaml1": "yamlDataset.controls[0] plus yamlDataset.records[].row.path",
+      "tool245": "result.control.verification.sourceRootIndexes"
+    },
+    "evidenceGroupsObservedAtDifferentTimes": true,
+    "atomicSnapshot": false,
+    "outputTotals": {
+      "roots": 330,
+      "entries": 12088,
+      "files": 10790,
+      "directories": 1298,
+      "symlinks": 0,
+      "logicalFileBytes": 86031275
+    },
+    "expectedShardRows": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      10
+    ],
+    "expectedShardCount": 6,
+    "extraOutputs": 2,
+    "allEightExpectedOutputsCurrentlyAbsent": true
+  },
+  "evidenceChecks": {
+    "production84": {
+      "summaries": 84,
+      "sourceRootIndexSet": "0 through 84 except 9",
+      "summaryDigestBoundToSavedTerminal": true,
+      "commonNamespaceFieldsCompared": 9,
+      "commonNamespaceFieldMismatchCount": 0,
+      "fieldScopeNote": "The selector also has portCallsForTwoPasses at row[10]. This is a namespace-phase estimate; the saved payload summary exposes capture-phase portCalls. Those counters differ for all 84 roots and are intentionally not equated. Port-call counts are not emitted or aggregated by this root-set join."
+    },
+    "yaml1": {
+      "datasetRows": 45,
+      "savedPayloadHashAuthorityRows": 37,
+      "recordsMatchSavedYamlInventoryExactly": true,
+      "payloadRehashedByThisJoin": false,
+      "currentPathOrTargetQueried": false
+    },
+    "tool245": {
+      "exactRootIndexesComparedToToolResult": true,
+      "datasetPathOpened": false,
+      "datasetBytesFromPinnedTerminalDescriptor": "2493329",
+      "datasetSha256FromPinnedTerminalDescriptor": "07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d",
+      "recordRowsRevalidatedByThisJoin": false
+    }
+  },
+  "scopeLimits": {
+    "joinsSavedRootSetMetadataOnly": true,
+    "revalidatesEveryPayloadRecord": false,
+    "sourcePayloadProvenanceAttested": false,
+    "sourceProjectionAdmitted": false,
+    "actualDependencyResolution": false,
+    "productionClosureAdmitted": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false,
+    "candidateOnly": true,
+    "archiveOnly": true,
+    "notReplayAuthorization": true
+  },
+  "safetyAndExecutionBoundary": {
+    "sourceReadsWereAsDataOnly": true,
+    "currentUtilityNotImportedOrExecuted": true,
+    "spentReadersCallersSessionsAndRowVerifierNotReplayed": true,
+    "savedToolTerminalAndRetiredActorsNotQueried": true,
+    "targetPathsWereNotOpenedOrStatChecked": true,
+    "largeDatasetAndGraphWereNotOpened": true,
+    "outputFilesWereNotCreatedByThisReview": true,
+    "rootOwnsAnyFutureUtilityExecution": true
+  },
+  "reviewReferences": [
+    {
+      "name": "code-simplification",
+      "findings": 0,
+      "assessment": "The current source is a narrow saved-metadata join; the 01 wording correction was limited to the unsupported field label."
+    },
+    {
+      "name": "security-and-hardening",
+      "findings": 0,
+      "assessment": "Pinned bounded saved inputs, validated relative paths, exact tuple comparisons, absent-only wx0600 outputs, and false provenance/closure claims remain within the declared boundary."
+    },
+    {
+      "name": "performance-optimization",
+      "findings": 0,
+      "assessment": "All reviewed inputs are small and bounded; the utility does not open either large dataset or the old graph and makes no performance claim."
+    }
+  ]
+}
