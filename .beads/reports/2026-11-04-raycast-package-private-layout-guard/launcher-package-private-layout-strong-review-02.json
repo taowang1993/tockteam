@@ -1,0 +1,66 @@
+{
+  "schema": "launcher-package-private-layout-strong-review-metadata-correction/v1",
+  "createdAtUtc": "2026-11-03T21:32:40.973Z",
+  "correctionOnly": true,
+  "originalReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-strong-review-01.json",
+    "bytes": 8217,
+    "sha256": "94c25ae281b55416830b38407a8eea127de240e2a30aba22e998d6950bb1368b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521953004",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8217",
+      "mtimeNs": "1793741498606453236",
+      "ctimeNs": "1793741498606453236"
+    }
+  },
+  "correction": {
+    "field": "testReview.rootReportedResult.rawToolReturnPin",
+    "unsupportedPriorPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-test-raw-01.json",
+    "issue": "That filename was guessed because the parent task supplied the raw return size, SHA, and inode but not its filename. Do not adopt the guessed path.",
+    "exactRootProvidedPin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-final-tests-01.json",
+      "bytes": 4020,
+      "sha256": "689c552bbda8c6baf93f2128f6270eee68c98755a7fcec7f05477c62beb155c7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521952960",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4020",
+        "mtimeNs": "1793741421244459466",
+        "ctimeNs": "1793741421244459466"
+      }
+    },
+    "statusEvidence": {
+      "source": "Authoritative pin and status supplied by Root; reviewer did not reread the raw file.",
+      "topLevelTestsPassed": 7,
+      "skipped": 0,
+      "cancelled": 0,
+      "outerExitCode": 0,
+      "independentlyRevalidatedByReviewer": false
+    }
+  },
+  "reviewScope": {
+    "sourceOrTestReread": false,
+    "sourceOrTestExecutedOrImported": false,
+    "testsRerun": false,
+    "previousReviewFileModified": false
+  },
+  "substantiveReview": {
+    "sourceAndTestPinsUnchangedPerRootContext": true,
+    "materialFindingCount": 0,
+    "materialFindings": [],
+    "previousNonBlockingContractLimitsRemain": true,
+    "previousThreeReferenceAssessmentRemains": true,
+    "verdictChange": false,
+    "scope": "Caller-authenticated normalized JSON path skeleton only; no authenticated inventory, source identity, source selection policy, copy eligibility, owner, package, or whole-goal authority."
+  },
+  "authority": {
+    "actualPackageOwnerGo": false,
+    "copyEligible": false,
+    "wholeGoalComplete": false
+  }
+}

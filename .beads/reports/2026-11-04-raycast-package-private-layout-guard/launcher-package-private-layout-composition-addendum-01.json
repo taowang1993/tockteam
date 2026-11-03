@@ -1,0 +1,153 @@
+{
+  "schema": "launcher-package-private-layout-composition-addendum/v1",
+  "createdAtUtc": "2026-11-03T21:17:56.982Z",
+  "addendumTo": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-composition-scope-01.json",
+    "bytes": 19646,
+    "sha256": "7ee9776deb69b613a099216cb5ad8c144b2fd90fb8b456ce3493e7e90d1e7384",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521952179",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19646",
+      "mtimeNs": "1793740483231422636",
+      "ctimeNs": "1793740483231422636"
+    },
+    "relation": "clarifies the prior recommendation; does not replace it or authorize implementation/copy"
+  },
+  "reviewScope": {
+    "sourceOnly": true,
+    "inspectedExistingTreeVerifierAsData": true,
+    "executedOrImportedProjectSource": false,
+    "copiedOrQueriedTargetTree": false,
+    "readLargeGraphOrPayload": false,
+    "wroteNoSourceOrRepoFiles": true
+  },
+  "relevantPrimitivePins": {
+    "nodeCopyPorts": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+      "bytes": 13853,
+      "sha256": "d82c4a267eb151d853feaa0a48b17feb4e0b2440b96fb58cd0696857ce41c77c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829992",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13853",
+        "mtimeNs": "1793626666342593784",
+        "ctimeNs": "1793626666342593784"
+      }
+    },
+    "copyingTreeBridge": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-copy-foundation-b2e61c0e/source-bridge/launcher-package-copying-tree-01.mjs",
+      "bytes": 2563,
+      "sha256": "8aa545db6025a9897be48e55b1b398713c9762a1e5d3ef5bd4b3d731a200067b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521815265",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2563",
+        "mtimeNs": "1793618815688555982",
+        "ctimeNs": "1793618815688555982"
+      }
+    },
+    "inventoryTreeVerifier": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-copy-foundation-b2e61c0e/source-bridge/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521815268",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793618815699560853",
+        "ctimeNs": "1793618815699560853"
+      }
+    }
+  },
+  "clarificationOneOuterSourceRootIdentity": {
+    "proposedCopyRoot": "node_modules",
+    "requiredIdentity": "createNodeTreeCopyPorts requires a captured sourceRootIdentity matching the actual source path <repository>/node_modules.",
+    "currentEvidence": "The accepted 330-root tuples identify package directories and manifests below node_modules/.pnpm; they do not include the outer node_modules root identity.",
+    "status": "missing prerequisite; must be freshly captured and guarded before any source inventory or copy. It is not implied by the 330 package roots.",
+    "otherUncapturedStructuralIdentities": [
+      "The source node_modules/.pnpm directory.",
+      "The snapshot-level node_modules parents containing package roots and dependency aliases.",
+      "Every other structural directory needed to form the planned node_modules tree."
+    ],
+    "destinationCounterpart": "A new owner destinationBase and exact node_modules creation/ancestor identities must be separately established; no owner exists in this scope."
+  },
+  "clarificationTwoProjectionIsNotPhysicalCompleteness": {
+    "selectedProjection": {
+      "packageMountDescriptors": 330,
+      "aliasDescriptors": 549,
+      "presentAliases": 548,
+      "unresolvedAliases": 1,
+      "sharedRootProvenanceRows": 17,
+      "sharedAliasProvenanceRows": 10,
+      "directSelectorEvidence": "missing"
+    },
+    "sourceVerifierContract": {
+      "pin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-copy-foundation-b2e61c0e/source-bridge/launcher-package-tree-verifier-01.mjs",
+        "bytes": 14360,
+        "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521815268",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14360",
+          "mtimeNs": "1793618815699560853",
+          "ctimeNs": "1793618815699560853"
+        }
+      },
+      "facts": [
+        "names(path) must return complete:true only after reaching directory EOF; truncation is rejected.",
+        "For every directory, names are sorted and the next expected row must exactly match each returned child path.",
+        "finish requires exact counts and no remaining child path.",
+        "verifyPostRead re-enumerates each directory and compares the complete name digest and child metadata.",
+        "The verifier describes the namespace exposed by its trusted names port; it is not a filesystem sandbox and cannot prove that a port did not silently filter physical children."
+      ]
+    },
+    "consequence": "The 330-root projection is not the complete physical source node_modules tree. A filtered names callback cannot silently hide unselected .pnpm snapshots, top-level links, .bin entries, .modules.yaml, or any other physical names. Those names must be enumerated to EOF and either included or handled by an explicit reviewed selection/exclusion policy.",
+    "requiredNewProjectionContract": [
+      "Define the logical selected namespace separately from the physical source root.",
+      "Authenticate the explicit inclusion set (330 package roots, 548 present aliases, and any separately evidenced selectors) and a closed exclusion policy for all other observed names.",
+      "Enumerate physical directory names to EOF and bind each selected/excluded child to that policy; reject unknown or newly appearing names instead of returning a filtered prefix.",
+      "Map each selected path to its fresh source identity and payload rows; keep excluded physical children outside the destination projection without calling the result a complete copy of physical node_modules.",
+      "Repeat the policy-bound name and identity checks after source reads. The existing exact inventory verifier can verify the resulting declared namespace only after this separately reviewed projection adapter establishes its completeness."
+    ],
+    "directSelectors": "Keep the explicit root-level selector table as a separate missing input. Do not synthesize it from the 10 seed roots or hide unselected top-level entries."
+  },
+  "skeletonOnlyBoundary": {
+    "allowedNextOutput": [
+      "330 package mount descriptors using saved relativeRoot/union indices and preserving the 17 shared-root provenance witnesses.",
+      "549 alias descriptors with 548 present paths, one preserved unresolved edge, and the 10 exact shared-alias provenance witnesses.",
+      "Synthetic structural path requirements and collision decisions only; do not assign modes, file bytes, full identities, directory-name seals, or current-source claims.",
+      "A separate missing direct-selector evidence section."
+    ],
+    "explicitlyNotAnAuthenticatedInventory": true,
+    "notConsumableByCreateInventoryTreeVerifierOrCreateCopyingTreeVerifier": true,
+    "missingBeforeCopy": [
+      "The outer source node_modules full identity and all required structural parent identities.",
+      "Complete selected package payload rows for every directory, file, and symlink, with file hashes and literal link text.",
+      "A reviewed physical-name inclusion/exclusion policy that proves the selected projection and does not silently filter names.",
+      "A complete source seal and post-read check.",
+      "A separate full destination inventory comparison after any future copy."
+    ]
+  },
+  "authority": {
+    "sourceReviewOnly": true,
+    "layoutPlanIsCandidateOnly": true,
+    "sourceProjectionAdmitted": false,
+    "copyOrMaterializationAdmitted": false,
+    "ownerCreated": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}

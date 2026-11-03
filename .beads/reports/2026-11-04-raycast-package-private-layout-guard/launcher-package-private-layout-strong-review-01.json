@@ -1,0 +1,158 @@
+{
+  "schema": "launcher-package-private-layout-strong-review/v1",
+  "createdAtUtc": "2026-11-03T21:31:38.605Z",
+  "reviewedPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-01.mjs",
+      "bytes": 7029,
+      "sha256": "f153530362bfcdbbbf72a00c7e3232952e00ba47eee8a8847dfbd01515caa0e0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521952607",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7029",
+        "mtimeNs": "1793741115163643474",
+        "ctimeNs": "1793741115163643474"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-01.test.mjs",
+      "bytes": 3079,
+      "sha256": "4ff98ed79f09958578de1d5249c01890a58674c35bc6b4dcd2b6eaf2473efb53",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521952622",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3079",
+        "mtimeNs": "1793740850509794569",
+        "ctimeNs": "1793740850509794569"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-boundaries-01.test.mjs",
+      "bytes": 4709,
+      "sha256": "e71b86e11daec730909f602c5fc327e03347da83942f935d91f9c9ead080f2f1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521952726",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4709",
+        "mtimeNs": "1793741016542664470",
+        "ctimeNs": "1793741016542664470"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-json-budget-01.test.mjs",
+      "bytes": 5018,
+      "sha256": "cd7a60498a5907e599566b95903bbeda1df55280c45a22da3871ff828548a83a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521952862",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5018",
+        "mtimeNs": "1793741348796153439",
+        "ctimeNs": "1793741348796153439"
+      }
+    }
+  ],
+  "reviewScope": {
+    "sourceAndTestFilesReadAsData": true,
+    "allThreeReviewReferencesApplied": [
+      "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    ],
+    "sourceOrTestExecutedOrImportedByThisReview": false,
+    "testsReplayedByThisReview": false,
+    "targetTreeOrLargeGraphRead": false,
+    "copyOrPackageAction": false
+  },
+  "intentAndContract": {
+    "purpose": "Build a deterministic, copy-ineligible relative path skeleton from caller-authenticated prejoined root and alias descriptors.",
+    "inputPrecondition": "Native normalized JSON.parse-style data, authenticated by the caller; roots and unique physical aliases have already been joined and deduplicated.",
+    "effectBoundary": "Pure function using node:path; emits descriptors and missing prerequisites only, with no filesystem, process, registry, or copy I/O."
+  },
+  "sourceReview": {
+    "implementationSummary": [
+      "Exact own data-field shape checks for records; own indexed data-property checks and sparse-array rejection.",
+      "Bounded root/alias counts and path text; POSIX normalization, drive/absolute/backslash checks, package-name and scoped-path checks.",
+      "Root index/alias id uniqueness; parent/target map agreement; literal target resolution against the mapped destination.",
+      "Case-folded path reservation catches duplicate roots, duplicate alias paths, root/link conflicts, and unsafe prefix collisions while permitting shared structural ancestors.",
+      "Missing aliases require null targets and remain unresolved; no link is emitted for them.",
+      "Output includes structural paths and explicit false inventory/identity/copy/owner/goal flags."
+    ],
+    "materialFindings": [],
+    "overallVerdict": "No material correctness, security, simplification, or performance finding within the documented caller-authenticated normalized-JSON precondition."
+  },
+  "testReview": {
+    "currentTopLevelTests": 7,
+    "rootReportedResult": {
+      "passed": 7,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "rawToolReturnPin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-test-raw-01.json",
+        "bytes": 4020,
+        "sha256": "689c552bbda8c6baf93f2128f6270eee68c98755a7fcec7f05477c62beb155c7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521952960",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4020",
+          "mtimeNs": "1793741421244459466",
+          "ctimeNs": "1793741421244459466"
+        }
+      },
+      "independentlyRevalidatedByThisReview": false
+    },
+    "coverage": {
+      "primary": "Sorted mounts, preserved literal target and provenance, present/missing semantics, structural paths, expected counts, and false authority flags.",
+      "boundary": "30 mutations for unsafe/non-normalized paths, name/layout mismatch, duplicate indices/paths/IDs, case collisions, unmapped references, bad literal targets, status/missing-target errors, alias/root conflicts, malformed provenance, and count/path caps; plus scoped-package geometry.",
+      "jsonAndBudget": "No-alias and unresolved fixtures, input purity, non-JSON shape, sparse array, record and indexed-array accessor rejection without getter invocation, negative provenance index, aggregate descriptor budget, and backslash/NUL/late-dot literal targets."
+    },
+    "executionEvidence": {
+      "currentTestsWereExecutedByRoot": true,
+      "thisReviewDidNotRunOrReplayTests": true,
+      "twoReportedRedGreenCycles": true,
+      "implementationBytesUnchangedAcrossReportedPasses": true
+    }
+  },
+  "nonBlockingContractLimits": [
+    {
+      "topic": "Plain JSON boundary",
+      "detail": "The guard rejects ordinary non-plain records and accessor descriptors, and the added tests confirm record/indexed-array getters are not invoked. It is still not a sanitizer for arbitrary JavaScript objects: a Proxy can run traps, and unusual array prototypes or overridden iteration/map methods are outside the JSON.parse input contract. Keep caller authentication/normalization mandatory; do not describe this export as a hostile-object boundary."
+    },
+    {
+      "topic": "Mutable candidate output",
+      "detail": "Returned descriptors and arrays are mutable. They remain a candidate skeleton with all authority flags false; downstream must not reuse them as a sealed inventory without serialization/pinning or revalidation."
+    },
+    {
+      "topic": "Encoded budget",
+      "detail": "The 1 MiB cap applies to encoded descriptor rows only. It is distinct from the 65 KiB retained-file cap and is not a total heap or memory bound. A saved candidate must be sharded below the normal file cap and is not consumable as copy inventory."
+    },
+    {
+      "topic": "Structural paths",
+      "detail": "structuralPaths includes shared prefixes and terminal mount/link/missing destinations, as the tests expect; it is not a mode-bearing directory inventory."
+    }
+  ],
+  "threeReferenceAssessment": {
+    "simplification": "The 7 KB pure module is a clear boundary around path synthesis; it adds no copy logic or external dependency. No material simplification would preserve the caller-authenticated prejoin and collision checks more directly.",
+    "securityAndHardening": "It validates path geometry, mapped targets, collisions, and missing-target shape without granting I/O authority. Caller authentication is essential because the module does not authenticate provenance or saved-row truth.",
+    "performanceOptimization": "Work is bounded by 512 roots, 1,024 aliases, 4,096-byte paths, and 1 MiB of descriptor rows. It makes no measured performance claim and explicitly disclaims total-heap bounds."
+  },
+  "authority": {
+    "candidateSkeletonOnly": true,
+    "authenticatedInventory": false,
+    "sourceIdentitiesAssigned": false,
+    "sourceSelectionPolicyApproved": false,
+    "copyEligible": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}

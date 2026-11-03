@@ -1,0 +1,395 @@
+{
+  "schema": "launcher-package-private-layout-composition-scope/v1",
+  "createdAtUtc": "2026-11-03T21:14:43.230Z",
+  "purpose": "Bounded preparation recommendation for composing the accepted 330-root saved union and 549 saved alias paths with existing private tree-copy primitives.",
+  "reviewScope": {
+    "kind": "read-only saved-data architecture recommendation",
+    "codeExecutedOrImported": false,
+    "testsOrProducersReplayed": false,
+    "packageOrTargetTreesRead": false,
+    "originalLargeGraphOrLockBodyRead": false,
+    "copyAttempted": false,
+    "ownerCreated": false,
+    "outputIsAnImplementationOrCopyAuthorization": false
+  },
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-copy-reuse-inventory-01.json",
+      "bytes": 5518,
+      "sha256": "bf64827c460ec9774c420c74822ab7137516808c74fa2d97a6e41f72ee5ebae7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521949868",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5518",
+        "mtimeNs": "1793736945136013675",
+        "ctimeNs": "1793736945136013675"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-preparation-protocol-01.json",
+      "bytes": 9966,
+      "sha256": "3a5daee8a5022ebb7dd6c63bf8d2a800e249e6cd9867254d653823458414cce3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833413",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9966",
+        "mtimeNs": "1793629436982244243",
+        "ctimeNs": "1793629436982244243"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+      "bytes": 13853,
+      "sha256": "d82c4a267eb151d853feaa0a48b17feb4e0b2440b96fb58cd0696857ce41c77c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521829992",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13853",
+        "mtimeNs": "1793626666342593784",
+        "ctimeNs": "1793626666342593784"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-copy-foundation-b2e61c0e/source-bridge/launcher-package-copying-tree-01.mjs",
+      "bytes": 2563,
+      "sha256": "8aa545db6025a9897be48e55b1b398713c9762a1e5d3ef5bd4b3d731a200067b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521815265",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2563",
+        "mtimeNs": "1793618815688555982",
+        "ctimeNs": "1793618815688555982"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-alias-root-coverage-candidate-01.json",
+      "bytes": 19218,
+      "sha256": "dc22c21f3586ed67b4a690ae39bd395ced8e5c6c95f30cc007152e9a4c933621",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521951715",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19218",
+        "mtimeNs": "1793739545879798534",
+        "ctimeNs": "1793739545879798534"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-alias-root-coverage-post-root-review-01.json",
+      "bytes": 22134,
+      "sha256": "ba957df786fbedc3caff627d9323d56c90b4110d619c0f2bb74252ba23c26a9d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521951863",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22134",
+        "mtimeNs": "1793739883016173589",
+        "ctimeNs": "1793739883016173589"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-candidate-01.json",
+      "bytes": 22880,
+      "sha256": "834eed7d83aafc351b4c1f3b5de9740ed79cc1513b892ca7593c28291a184ce4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948288",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22880",
+        "mtimeNs": "1793734914478599854",
+        "ctimeNs": "1793734914478599854"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-alias-coverage-candidate-01.json",
+      "bytes": 13046,
+      "sha256": "72e38ac43ded98fa01aecc1ac2e445ff99e4694092244a67b85a4580ad7fd152",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950029",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13046",
+        "mtimeNs": "1793737252037702810",
+        "ctimeNs": "1793737252037702810"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-01.json",
+      "bytes": 22870,
+      "sha256": "aab1704a5f402ba94779f36462d36b4b160e33709bb721613a8eb1ab03d3626c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948282",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22870",
+        "mtimeNs": "1793734914454704434",
+        "ctimeNs": "1793734914454704434"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-alias-coverage-shard-01-01.json",
+      "bytes": 39530,
+      "sha256": "167a9b990a53daa58d539ccc25e5d6387aefaff867bfde361be09328a8fc7dfe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950022",
+        "uid": "501",
+        "mode": "33152",
+        "size": "39530",
+        "mtimeNs": "1793737251744380914",
+        "ctimeNs": "1793737251744380914"
+      }
+    }
+  ],
+  "savedJoin": {
+    "candidatePin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-alias-root-coverage-candidate-01.json",
+      "bytes": 19218,
+      "sha256": "dc22c21f3586ed67b4a690ae39bd395ced8e5c6c95f30cc007152e9a4c933621",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521951715",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19218",
+        "mtimeNs": "1793739545879798534",
+        "ctimeNs": "1793739545879798534"
+      }
+    },
+    "acceptedPostRootReviewPin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-alias-root-coverage-post-root-review-01.json",
+      "bytes": 22134,
+      "sha256": "ba957df786fbedc3caff627d9323d56c90b4110d619c0f2bb74252ba23c26a9d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521951863",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22134",
+        "mtimeNs": "1793739883016173589",
+        "ctimeNs": "1793739883016173589"
+      }
+    },
+    "candidateSavedHead": "6ed3f552078d885bda16dbd340232d76b166b030",
+    "observationsAtDifferentTimes": true,
+    "atomicSnapshot": false,
+    "roots": {
+      "productionRoots": 85,
+      "builderRoots": 262,
+      "exactSharedRoots": 17,
+      "distinctUnionRoots": 330,
+      "exactSharedRootsMustMaterializeOnce": true
+    },
+    "aliases": {
+      "builderRows": 402,
+      "productionMembershipRows": 157,
+      "exactSharedAliasOverlaps": 10,
+      "distinctPhysicalAliasPathsIncludingMissing": 549,
+      "presentPhysicalAliasPaths": 548,
+      "missingPhysicalAliasPaths": 1,
+      "logicalParentDependencyPairs": 549
+    },
+    "unresolvedAlias": {
+      "edgeIndex": 279,
+      "parentUnionIndex": 183,
+      "dependency": "@electron/windows-sign",
+      "declarationKind": "optionalDependencies",
+      "specifier": "^1.1.2",
+      "savedStatus": "absent",
+      "handling": "retain as unresolved and block a complete materialization plan; do not create a symlink, placeholder, platform exception, or silent omission"
+    },
+    "savedJoinAcceptanceIsNot": [
+      "a same-time filesystem snapshot",
+      "dependency resolution or semver satisfaction",
+      "payload provenance",
+      "complete package closure",
+      "copy or materialization acceptance"
+    ]
+  },
+  "recommendedRelativeLayout": {
+    "privateOwnerIsUncreated": true,
+    "relativePayloadRoot": "payload",
+    "relativeTreeRoot": "payload/node_modules",
+    "exactTreeRootSegment": "node_modules",
+    "copierBinding": {
+      "sourceBase": "<authenticated source repository root>",
+      "destinationBase": "<fresh private owner>/payload",
+      "root": "node_modules",
+      "rationale": "One bounded root lets the existing literal-link resolver validate both links within .pnpm and future top-level selectors within node_modules. The saved records are transformed into one selected projection inventory; they do not prove the current source tree is still identical."
+    },
+    "packageRootTransform": {
+      "sourcePrefix": "/Users/taowang/projects/tockteam/node_modules/.pnpm/",
+      "savedField": "relativeRoot",
+      "destinationPattern": "payload/node_modules/.pnpm/<relativeRoot>",
+      "example": "payload/node_modules/.pnpm/color@4.2.3/node_modules/color"
+    },
+    "aliasTransform": {
+      "sourcePrefix": "/Users/taowang/projects/tockteam/node_modules/.pnpm/",
+      "savedField": "relativeAliasPath",
+      "destinationPattern": "payload/node_modules/.pnpm/<relativeAliasPath>",
+      "targetField": "literalTarget",
+      "targetTransform": "preserve literalTarget byte-for-byte; package-snapshot relative geometry is unchanged beneath the same .pnpm tree",
+      "targetBoundary": "Each present alias target must resolve through the planned selected tree within the node_modules root and map to its authenticated targetUnionIndex/relativeTargetRoot."
+    },
+    "directRootSelectors": {
+      "destinationPattern": "payload/node_modules/<selector-name>",
+      "proposedLiteralTargetPattern": ".pnpm/<target-relativeRoot>",
+      "evidenceStatus": "not present in the current 330-root/549-alias join",
+      "requiredEvidence": "A separately authenticated explicit selector-to-seed-root table from the production manifest and lock inputs; do not infer selectors only from package names or snapshot keys.",
+      "otherOutputs": "No .bin shims or generated launch links are evidenced by this join."
+    }
+  },
+  "collisionPolicy": {
+    "deduplicateOnly": [
+      "The 17 already-joined shared roots when relativeRoot, package/version tuple, full root identity, and manifest bytes/SHA agree.",
+      "The 10 already-joined builder/production alias overlaps when alias path, link kind, literal target, target relativeRoot/union index, and full saved link/target identities agree. Keep both provenance rows while materializing one physical link."
+    ],
+    "structuralParentReuse": "A shared directory prefix may appear once in the merged tree only when the fresh complete source inventory proves the same directory kind and identity for that capture.",
+    "reject": [
+      "A root directory and symlink competing for the same destination path.",
+      "The same alias path with differing literal target, status, target root/identity, mode, or saved evidence tuple.",
+      "The same root path with differing package/version, root identity, or manifest bytes/SHA.",
+      "Unmapped parent/target union indices, target paths outside node_modules, unsafe or non-normalized path segments, case/normalization collisions under the actual destination filesystem semantics, or any unexpected extra destination entry."
+    ],
+    "noGeneralOverlapWaiver": true
+  },
+  "existingPrimitiveCapabilities": [
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-copy-01.mjs",
+        "bytes": 13853,
+        "sha256": "d82c4a267eb151d853feaa0a48b17feb4e0b2440b96fb58cd0696857ce41c77c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521829992",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13853",
+          "mtimeNs": "1793626666342593784",
+          "ctimeNs": "1793626666342593784"
+        }
+      },
+      "exportedApi": "createNodeTreeCopyPorts",
+      "provides": [
+        "A fixed one-segment root under guarded source and destination bases.",
+        "Owned directory creation with exact modes and active-ancestor identity checks.",
+        "Bounded copyPinnedFile composition.",
+        "Literal symlink verification and bounded in-root resolution through a supplied lookup.",
+        "Sticky fail-stop behavior that preserves provisional output and does not retry or remove it."
+      ],
+      "constraints": [
+        "All rows must be authenticated before consumption; source and destination roots must be nonoverlapping.",
+        "Paths are normalized, bounded, sorted by sibling name, and below the helper’s fixed depth/path/entry limits.",
+        "The adapter itself does not join 330 independent package roots or infer selectors."
+      ]
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-copy-foundation-b2e61c0e/source-bridge/launcher-package-copying-tree-01.mjs",
+        "bytes": 2563,
+        "sha256": "8aa545db6025a9897be48e55b1b398713c9762a1e5d3ef5bd4b3d731a200067b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521815265",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2563",
+          "mtimeNs": "1793618815688555982",
+          "ctimeNs": "1793618815688555982"
+        }
+      },
+      "exportedApi": "createCopyingTreeVerifier",
+      "provides": [
+        "A synchronous bridge from a complete source inventory verifier to copy callbacks.",
+        "File hashing integrated with copying, with finish and post-read guarded by the caller."
+      ],
+      "constraints": [
+        "Source rows must be authenticated before consumption.",
+        "Finish and post-read remain provisional; the caller must seal source reads and separately verify the complete destination tree."
+      ]
+    }
+  ],
+  "minimalNewPurePlanApi": {
+    "suggestedName": "createPrivateNodeModulesLayoutPlan",
+    "input": [
+      "The authenticated 330-row root union and its 17 exact shared-root witnesses.",
+      "The 549-row combined physical/logical alias table, preserving 10 overlap witnesses and the unresolved row.",
+      "An explicit direct-selector table if separately evidenced; otherwise emit a required-but-missing selector evidence section.",
+      "A declared relative owner layout only; no paths, handles, or filesystem callbacks."
+    ],
+    "output": [
+      "One deterministic ordered projection inventory rooted at node_modules, grouping each package tree under node_modules/.pnpm/<relativeRoot> and each present link under node_modules/.pnpm/<relativeAliasPath>.",
+      "An explicit selector-link list under node_modules only for authenticated selector rows.",
+      "A retained unresolved-edge list, dedup/provenance table, counts, and canonical plan digest."
+    ],
+    "checks": [
+      "Require the 330 union indices and 85 production root/manifest tuples to be unique and internally consistent.",
+      "Verify every alias parent/target index against the root map, and require relativeTargetRoot to equal the target root row.",
+      "Require literal targets to resolve inside the planned node_modules tree to the mapped target root.",
+      "Check normalized paths, complete parent directories, one kind per path, duplicate-link agreement, deterministic depth-first ordering, and bounded row/encoded output sizes.",
+      "Recompute expected 549 path/logical-pair totals; report 548 present links and the one absent edge without rewriting its meaning.",
+      "Keep direct selectors, package dependency declarations, and saved alias rows as separate evidence kinds."
+    ],
+    "rejectOrRemainBlockedWhen": [
+      "A direct selector has no pinned manifest/lock source or no unique target seed root.",
+      "Any alias target is missing, out of the selected root union, or disagrees with its saved literal target.",
+      "The optional windows-sign alias remains absent without a separately reviewed policy/evidence change.",
+      "Saved observations disagree or cannot be reconciled without inferring resolution or silently widening the root set."
+    ],
+    "nonGoals": [
+      "No filesystem I/O, copy, registry access, package execution, current tree revalidation, or owner creation.",
+      "No claim that a structurally complete selected projection is the complete Electron builder/runtime closure."
+    ]
+  },
+  "sourceSealAndDestinationAcceptance": {
+    "sourceSealRequiredBeforeAcceptingCopy": [
+      "A fresh, complete bounded inventory for every selected package tree plus alias parents, the node_modules/.pnpm root, and separately evidenced direct selectors.",
+      "Every directory, regular file, and symlink in the selected projection with normalized path, type/mode, full captured identity, file byte count/hash, and literal link text.",
+      "Authenticate the complete source rows before copy callbacks; read files to EOF with hashes and close checks; then post-read the protected source identities before accepting source completion.",
+      "Any drift, missing row, unexplained extra, or source/manifest mismatch stops and preserves provisional output."
+    ],
+    "destinationInventoryRequiredAfterCopy": [
+      "Independently enumerate and hash the entire new payload/node_modules tree, including all names, modes, file bytes/hashes, and literal symlink targets.",
+      "Compare against a creation-time expected inventory; reject any missing, extra, type-conflicting, or changed entry.",
+      "Recheck private owner markers and ancestor guards before accepting; the copy helper finish result alone is provisional."
+    ],
+    "performanceBoundary": "The pure plan is small and may be emitted in bounded shards. Full selected payload size and full-stage copy cost are not measured here; do not extrapolate from small copy fixtures or assert a total-heap bound."
+  },
+  "unavailableCompositionFacts": [
+    "Electron 42.3.0 distribution payload and its complete reachable toolchain/resolution links are not admitted by the root/alias join.",
+    "The 3,117-row core snapshot is not fully rehashed; prior authority says only 18 selected current bodies were joined.",
+    "The 292,383-entry Stage payload, all native helper files, and complete Stage copy cost remain outside this join and unverified.",
+    "The exact top-level production selector links, complete production closure, deployment lock behavior, and .bin layout are not established by the current tables.",
+    "The absent optional windows-sign alias remains unresolved; optional declaration alone does not grant omission or platform treatment."
+  ],
+  "nextMaterialPreparationSlice": {
+    "recommendation": "Build and independently review one pure deterministic node_modules layout-plan candidate from the accepted root union and combined alias rows, adding only explicitly pinned direct-selector evidence where available.",
+    "expectedResult": "A bounded ordered selected-projection plan rooted at node_modules, with exact 330-root/549-alias accounting, 17/10 dedup witnesses, one preserved unresolved edge, and an explicit list of missing selector/source-seal evidence.",
+    "stopCondition": "Keep the plan candidate-only and copy-ineligible while selectors, the missing alias, complete source seals, and separate destination inventory requirements remain open."
+  },
+  "authority": {
+    "sourceObservationJoinAccepted": true,
+    "currentFilesystemOrAtomicSnapshotAccepted": false,
+    "dependencyResolutionAccepted": false,
+    "sourceProjectionAdmitted": false,
+    "sourcePayloadProvenanceAttested": false,
+    "productionClosureAdmitted": false,
+    "copyOrMaterializationAdmitted": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}
