@@ -1,0 +1,977 @@
+{
+  "schema": "launcher-package-lock-yaml-payload-publication-checks/v1",
+  "head": "c0660a494d2f4cf8b460824b7c4b2df7f65239cb",
+  "scope": "Read-only fixed lockfile-parser package inventory and lexical source-data evidence",
+  "root": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload",
+  "files": [
+    {
+      "name": "launcher-package-lock-yaml-payload-worker-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-worker-01.mjs",
+      "bytes": 12710,
+      "sha256": "cd720dd5b3be4360533be72f13105420a12c88e166aa96f570dda7c2a55052ef",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889533",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12710",
+        "mtimeNs": "1793677587083235795",
+        "ctimeNs": "1793677587083235795"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-worker-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-worker-01.mjs",
+        "bytes": 12710,
+        "sha256": "cd720dd5b3be4360533be72f13105420a12c88e166aa96f570dda7c2a55052ef",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888581",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12710",
+          "mtimeNs": "1793676227156877526",
+          "ctimeNs": "1793676227156877526"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-caller-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-caller-01.mjs",
+      "bytes": 21421,
+      "sha256": "533b16867e3a92b640460187a5b4eacefe5600d0c0214d51ee777698300ab0a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889534",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21421",
+        "mtimeNs": "1793677587091886891",
+        "ctimeNs": "1793677587091886891"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-caller-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-01.mjs",
+        "bytes": 21421,
+        "sha256": "533b16867e3a92b640460187a5b4eacefe5600d0c0214d51ee777698300ab0a0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888643",
+          "uid": "501",
+          "mode": "33152",
+          "size": "21421",
+          "mtimeNs": "1793676449144515348",
+          "ctimeNs": "1793676449144515348"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-parser-selection-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-parser-selection-01.json",
+      "bytes": 4235,
+      "sha256": "0551e08e5af4ce99c718bbf6c35e4cda3930c10c0e6f2763cd240f0ed2243227",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889535",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4235",
+        "mtimeNs": "1793677587095951686",
+        "ctimeNs": "1793677587095951686"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-parser-selection-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-parser-selection-01.json",
+        "bytes": 4235,
+        "sha256": "0551e08e5af4ce99c718bbf6c35e4cda3930c10c0e6f2763cd240f0ed2243227",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888376",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4235",
+          "mtimeNs": "1793676105090362549",
+          "ctimeNs": "1793676105090362549"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-caller-before-final-stat-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-caller-before-final-stat-01.mjs",
+      "bytes": 21155,
+      "sha256": "34ac44dd6571d186a7e0b1ffa03dc9128edbf59a082fef4acf670a4c8e1820be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889536",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21155",
+        "mtimeNs": "1793677587100109482",
+        "ctimeNs": "1793677587100109482"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-caller-before-final-stat-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-before-final-stat-01.mjs",
+        "bytes": 21155,
+        "sha256": "34ac44dd6571d186a7e0b1ffa03dc9128edbf59a082fef4acf670a4c8e1820be",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888661",
+          "uid": "501",
+          "mode": "33152",
+          "size": "21155",
+          "mtimeNs": "1793676449139111769",
+          "ctimeNs": "1793676449139111769"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-capture-tree-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-capture-tree-01.mjs",
+      "bytes": 7180,
+      "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889537",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7180",
+        "mtimeNs": "1793677587103753272",
+        "ctimeNs": "1793677587103753272"
+      },
+      "source": {
+        "name": "launcher-package-capture-tree-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs",
+        "bytes": 7180,
+        "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521833727",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7180",
+          "mtimeNs": "1793630183709529755",
+          "ctimeNs": "1793630183709529755"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889538",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793677587107878901",
+        "ctimeNs": "1793677587107878901"
+      },
+      "source": {
+        "name": "launcher-package-tree-verifier-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs",
+        "bytes": 14360,
+        "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521812408",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14360",
+          "mtimeNs": "1793616418298784799",
+          "ctimeNs": "1793616418298784799"
+        }
+      }
+    },
+    {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889539",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793677587111895071",
+        "ctimeNs": "1793677587111895071"
+      },
+      "source": {
+        "name": "launcher-build-tree-node-ports-01.mjs",
+        "bytes": 7904,
+        "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521778917",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7904",
+          "mtimeNs": "1793590588486366197",
+          "ctimeNs": "1793590588486366197"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs"
+      }
+    },
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889540",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793677587115645571",
+        "ctimeNs": "1793677587115645571"
+      },
+      "source": {
+        "name": "launcher-build-json-parser-loader-01.mjs",
+        "bytes": 2672,
+        "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521775008",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2672",
+          "mtimeNs": "1793585294243749705",
+          "ctimeNs": "1793585294243749705"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+      }
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889541",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793677587119662074",
+        "ctimeNs": "1793677587119662074"
+      },
+      "source": {
+        "name": "launcher-build-inventory-projector-01.mjs",
+        "bytes": 11023,
+        "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521775006",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11023",
+          "mtimeNs": "1793586097442201191",
+          "ctimeNs": "1793586097442201191"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+      }
+    },
+    {
+      "name": "launcher-build-sealed-json-array-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889542",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793677587123726411",
+        "ctimeNs": "1793677587123726411"
+      },
+      "source": {
+        "name": "launcher-build-sealed-json-array-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+        "bytes": 4997,
+        "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521784128",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4997",
+          "mtimeNs": "1793593211409221673",
+          "ctimeNs": "1793593211409221673"
+        }
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889543",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793677587127624162",
+        "ctimeNs": "1793677587127624162"
+      },
+      "source": {
+        "name": "saved-menu-snapshot-custody-prepare.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+        "bytes": 12476,
+        "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521498467",
+          "uid": "501",
+          "mode": "33188",
+          "size": "12476",
+          "mtimeNs": "1793488642937336115",
+          "ctimeNs": "1793488642937336115"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-preflight-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-preflight-01.json",
+      "bytes": 8931,
+      "sha256": "47f2fdc626a83e8b4f4f5f15c04253b650f581ddab788f30ffd2a006829a4ddd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889544",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8931",
+        "mtimeNs": "1793677587131743875",
+        "ctimeNs": "1793677587131743875"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-preflight-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-preflight-01.json",
+        "bytes": 8931,
+        "sha256": "47f2fdc626a83e8b4f4f5f15c04253b650f581ddab788f30ffd2a006829a4ddd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888950",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8931",
+          "mtimeNs": "1793676788766639985",
+          "ctimeNs": "1793676788766639985"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-root-scope-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-root-scope-review-01.json",
+      "bytes": 8863,
+      "sha256": "25769de23b02cc44f049fc490785bde1e970f9a339fa95ddafb7e447fedbd736",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889545",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8863",
+        "mtimeNs": "1793677587135962088",
+        "ctimeNs": "1793677587135962088"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-root-scope-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-root-scope-review-01.json",
+        "bytes": 8863,
+        "sha256": "25769de23b02cc44f049fc490785bde1e970f9a339fa95ddafb7e447fedbd736",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888730",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8863",
+          "mtimeNs": "1793676596782000354",
+          "ctimeNs": "1793676596782000354"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-strong-scope-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-strong-scope-review-01.json",
+      "bytes": 2372,
+      "sha256": "d67acca88fa007e09a8f859fefdc65ecb142e32b8e3fc3f005d74f2cd8d633a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889546",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2372",
+        "mtimeNs": "1793677587139556920",
+        "ctimeNs": "1793677587139556920"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-strong-scope-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-strong-scope-review-01.json",
+        "bytes": 2372,
+        "sha256": "d67acca88fa007e09a8f859fefdc65ecb142e32b8e3fc3f005d74f2cd8d633a8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888949",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2372",
+          "mtimeNs": "1793676788760954737",
+          "ctimeNs": "1793676788760954737"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-syntax-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-syntax-01.json",
+      "bytes": 2517,
+      "sha256": "4d1b8bde0fcf1e48fb248b07d3f7ba13f9a813221670174cc809d140a2334dae",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889547",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2517",
+        "mtimeNs": "1793677587143436004",
+        "ctimeNs": "1793677587143436004"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-syntax-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-syntax-01.json",
+        "bytes": 2517,
+        "sha256": "4d1b8bde0fcf1e48fb248b07d3f7ba13f9a813221670174cc809d140a2334dae",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888670",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2517",
+          "mtimeNs": "1793676470592443689",
+          "ctimeNs": "1793676470592443689"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-candidate-01.json",
+      "bytes": 16088,
+      "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889548",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16088",
+        "mtimeNs": "1793677587147562134",
+        "ctimeNs": "1793677587147562134"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-candidate-01.json",
+        "bytes": 16088,
+        "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888964",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16088",
+          "mtimeNs": "1793676825538829790",
+          "ctimeNs": "1793676825538829790"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-result-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-result-01.json",
+      "bytes": 4607,
+      "sha256": "3bb2d8fcf1f2d6a52e667ca7850328bdba6e66ef794f55b4d05b9bbdfde7bd36",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889549",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4607",
+        "mtimeNs": "1793677587151505344",
+        "ctimeNs": "1793677587151505344"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-result-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-result-01.json",
+        "bytes": 4607,
+        "sha256": "3bb2d8fcf1f2d6a52e667ca7850328bdba6e66ef794f55b4d05b9bbdfde7bd36",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888965",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4607",
+          "mtimeNs": "1793676825543947950",
+          "ctimeNs": "1793676825543947950"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-external-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-external-01.json",
+      "bytes": 3104,
+      "sha256": "2dd54ac7c8cb3460fa7c88c774e9f5b1b48fd974980a9dc822e97864228ec623",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889550",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3104",
+        "mtimeNs": "1793677587155687474",
+        "ctimeNs": "1793677587155687474"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-external-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-external-01.json",
+        "bytes": 3104,
+        "sha256": "2dd54ac7c8cb3460fa7c88c774e9f5b1b48fd974980a9dc822e97864228ec623",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888968",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3104",
+          "mtimeNs": "1793676825558577386",
+          "ctimeNs": "1793676825558577386"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-root-admission-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-root-admission-01.json",
+      "bytes": 10309,
+      "sha256": "7d827b9eb07384307f935d35117e7d2b9d522577fd613e0cabe4357ef6050575",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889551",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10309",
+        "mtimeNs": "1793677587159474599",
+        "ctimeNs": "1793677587159474599"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-root-admission-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-root-admission-01.json",
+        "bytes": 10309,
+        "sha256": "7d827b9eb07384307f935d35117e7d2b9d522577fd613e0cabe4357ef6050575",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888969",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10309",
+          "mtimeNs": "1793676825863970556",
+          "ctimeNs": "1793676825863970556"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-caller-observed-terminal-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-caller-observed-terminal-01.json",
+      "bytes": 3405,
+      "sha256": "e921c752334c70e9eb87c2928750447832d6a420d381cb2219077537a0987473",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889552",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3405",
+        "mtimeNs": "1793677587163618437",
+        "ctimeNs": "1793677587163618437"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-caller-observed-terminal-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-observed-terminal-01.json",
+        "bytes": 3405,
+        "sha256": "e921c752334c70e9eb87c2928750447832d6a420d381cb2219077537a0987473",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888972",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3405",
+          "mtimeNs": "1793676825962939080",
+          "ctimeNs": "1793676825962939080"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-original-tool-return-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-original-tool-return-01.json",
+      "bytes": 4294,
+      "sha256": "5766394b30af895bd3b8e1c3371355a12cf833fa81d447163a8ab951e4fc03bd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889553",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4294",
+        "mtimeNs": "1793677587167471021",
+        "ctimeNs": "1793677587167471021"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-original-tool-return-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-original-tool-return-01.json",
+        "bytes": 4294,
+        "sha256": "5766394b30af895bd3b8e1c3371355a12cf833fa81d447163a8ab951e4fc03bd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521889075",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4294",
+          "mtimeNs": "1793676977246945458",
+          "ctimeNs": "1793676977246945458"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-terminal-binding-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-terminal-binding-01.json",
+      "bytes": 6193,
+      "sha256": "c7ae292968b752ed8c1221bdfe3b006a87e66ce89828682adf2f60856ef4f383",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889554",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6193",
+        "mtimeNs": "1793677587171551275",
+        "ctimeNs": "1793677587171551275"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-terminal-binding-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-terminal-binding-01.json",
+        "bytes": 6193,
+        "sha256": "c7ae292968b752ed8c1221bdfe3b006a87e66ce89828682adf2f60856ef4f383",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521889076",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6193",
+          "mtimeNs": "1793676977250707484",
+          "ctimeNs": "1793676977250707484"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-caller-stdout-01.txt",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-caller-stdout-01.txt",
+      "bytes": 1996,
+      "sha256": "2df46c9b53ebec5eb033415df7ab4aabd0d8d6535b4361c676371fc143e4cef3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889555",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1996",
+        "mtimeNs": "1793677587175771905",
+        "ctimeNs": "1793677587175771905"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-caller-stdout-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-stdout-01.txt",
+        "bytes": 1996,
+        "sha256": "2df46c9b53ebec5eb033415df7ab4aabd0d8d6535b4361c676371fc143e4cef3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888970",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1996",
+          "mtimeNs": "1793676825955214526",
+          "ctimeNs": "1793676825955214526"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-caller-stderr-01.txt",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-caller-stderr-01.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889556",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1793677587179394653",
+        "ctimeNs": "1793677587179411695"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-caller-stderr-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-stderr-01.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888971",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1793676825959037802",
+          "ctimeNs": "1793676825959068428"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-worker-stdout-01.txt",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-worker-stdout-01.txt",
+      "bytes": 1249,
+      "sha256": "c2240e67b04651417dc5aace0433ac84dcc5579ade18d65c0b6fb2402b8164c6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889557",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1249",
+        "mtimeNs": "1793677587183440490",
+        "ctimeNs": "1793677587183440490"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-worker-stdout-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-worker-stdout-01.txt",
+        "bytes": 1249,
+        "sha256": "c2240e67b04651417dc5aace0433ac84dcc5579ade18d65c0b6fb2402b8164c6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888966",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1249",
+          "mtimeNs": "1793676825551078208",
+          "ctimeNs": "1793676825551078208"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-worker-stderr-01.txt",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-worker-stderr-01.txt",
+      "bytes": 178,
+      "sha256": "624681b9e0e61bb22923d156a6c6be5d4181873ae29fb3eb0e30bb27378a6774",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889558",
+        "uid": "501",
+        "mode": "33152",
+        "size": "178",
+        "mtimeNs": "1793677587187586953",
+        "ctimeNs": "1793677587187586953"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-worker-stderr-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-worker-stderr-01.txt",
+        "bytes": 178,
+        "sha256": "624681b9e0e61bb22923d156a6c6be5d4181873ae29fb3eb0e30bb27378a6774",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521888967",
+          "uid": "501",
+          "mode": "33152",
+          "size": "178",
+          "mtimeNs": "1793676825554495649",
+          "ctimeNs": "1793676825554495649"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+      "bytes": 22005,
+      "sha256": "7f9013f487c423eee714519aa5f08e608e23330a0dc7405919b09497ead0bd46",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889559",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22005",
+        "mtimeNs": "1793677587191577747",
+        "ctimeNs": "1793677587191577747"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+        "bytes": 22005,
+        "sha256": "7f9013f487c423eee714519aa5f08e608e23330a0dc7405919b09497ead0bd46",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521889289",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22005",
+          "mtimeNs": "1793677141952403318",
+          "ctimeNs": "1793677141952403318"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-cjs-inventory-root-check-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-cjs-inventory-root-check-01.json",
+      "bytes": 1967,
+      "sha256": "3ac3a37ec070859413c35f385c0d90335fe621ad853d8a8b95c99db8135e3ac0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889560",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1967",
+        "mtimeNs": "1793677587196482051",
+        "ctimeNs": "1793677587196482051"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-cjs-inventory-root-check-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-cjs-inventory-root-check-01.json",
+        "bytes": 1967,
+        "sha256": "3ac3a37ec070859413c35f385c0d90335fe621ad853d8a8b95c99db8135e3ac0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521889410",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1967",
+          "mtimeNs": "1793677332283274118",
+          "ctimeNs": "1793677332283274118"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-final-state-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-final-state-01.json",
+      "bytes": 12581,
+      "sha256": "fb412de42e003a246967ecb650ca4de6918af4b371b0c63d6b82b1ccca0aa92d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889561",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12581",
+        "mtimeNs": "1793677587200511471",
+        "ctimeNs": "1793677587200511471"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-final-state-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-final-state-01.json",
+        "bytes": 12581,
+        "sha256": "fb412de42e003a246967ecb650ca4de6918af4b371b0c63d6b82b1ccca0aa92d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521889469",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12581",
+          "mtimeNs": "1793677542127133631",
+          "ctimeNs": "1793677542127133631"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-lock-yaml-payload-final-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/launcher-package-lock-yaml-payload-final-review-01.json",
+      "bytes": 3630,
+      "sha256": "18b6f3a439465a29a23ffd5a0abddcb8c8cf1d164e136b01aa29f6792bba189a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889562",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3630",
+        "mtimeNs": "1793677587204499974",
+        "ctimeNs": "1793677587204499974"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-final-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-final-review-01.json",
+        "bytes": 3630,
+        "sha256": "18b6f3a439465a29a23ffd5a0abddcb8c8cf1d164e136b01aa29f6792bba189a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521889470",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3630",
+          "mtimeNs": "1793677542131764974",
+          "ctimeNs": "1793677542131764974"
+        }
+      }
+    },
+    {
+      "name": "report.md",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-lock-yaml-payload/report.md",
+      "bytes": 3320,
+      "sha256": "0418a74af595f02b6772db33e42991f39c8f81df0c0967231a3b9b147338e74d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521889563",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3320",
+        "mtimeNs": "1793677587208627145",
+        "ctimeNs": "1793677587208627145"
+      },
+      "source": {
+        "name": "launcher-package-lock-yaml-payload-report-01.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-report-01.md",
+        "bytes": 3320,
+        "sha256": "0418a74af595f02b6772db33e42991f39c8f81df0c0967231a3b9b147338e74d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521889471",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3320",
+          "mtimeNs": "1793677542135647684",
+          "ctimeNs": "1793677542135647684"
+        }
+      }
+    }
+  ],
+  "expectedNames": [
+    "checks.json",
+    "launcher-build-inventory-projector-01.mjs",
+    "launcher-build-json-parser-loader-01.mjs",
+    "launcher-build-sealed-json-array-01.mjs",
+    "launcher-build-tree-node-ports-01.mjs",
+    "launcher-package-capture-tree-01.mjs",
+    "launcher-package-lock-yaml-cjs-inventory-root-check-01.json",
+    "launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+    "launcher-package-lock-yaml-parser-selection-01.json",
+    "launcher-package-lock-yaml-payload-caller-01.mjs",
+    "launcher-package-lock-yaml-payload-caller-before-final-stat-01.mjs",
+    "launcher-package-lock-yaml-payload-caller-observed-terminal-01.json",
+    "launcher-package-lock-yaml-payload-caller-stderr-01.txt",
+    "launcher-package-lock-yaml-payload-caller-stdout-01.txt",
+    "launcher-package-lock-yaml-payload-candidate-01.json",
+    "launcher-package-lock-yaml-payload-external-01.json",
+    "launcher-package-lock-yaml-payload-final-review-01.json",
+    "launcher-package-lock-yaml-payload-final-state-01.json",
+    "launcher-package-lock-yaml-payload-original-tool-return-01.json",
+    "launcher-package-lock-yaml-payload-preflight-01.json",
+    "launcher-package-lock-yaml-payload-result-01.json",
+    "launcher-package-lock-yaml-payload-root-admission-01.json",
+    "launcher-package-lock-yaml-payload-root-scope-review-01.json",
+    "launcher-package-lock-yaml-payload-strong-scope-review-01.json",
+    "launcher-package-lock-yaml-payload-syntax-01.json",
+    "launcher-package-lock-yaml-payload-terminal-binding-01.json",
+    "launcher-package-lock-yaml-payload-worker-01.mjs",
+    "launcher-package-lock-yaml-payload-worker-stderr-01.txt",
+    "launcher-package-lock-yaml-payload-worker-stdout-01.txt",
+    "launcher-package-tree-verifier-01.mjs",
+    "report.md",
+    "saved-menu-snapshot-custody-prepare.mjs"
+  ],
+  "sourceFilesVerified": true,
+  "copiedBodiesVerified": true,
+  "noActualPackagingOrToolExecution": true,
+  "dependencyGraphAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "launcher-package-lock-yaml-payload-strong-scope-review/v1",
+  "head": "c0660a494d2f4cf8b460824b7c4b2df7f65239cb",
+  "reviewer": "/root/saved_link_graph_review",
+  "worker": {
+    "name": "launcher-package-lock-yaml-payload-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-worker-01.mjs",
+    "bytes": 12710,
+    "sha256": "cd720dd5b3be4360533be72f13105420a12c88e166aa96f570dda7c2a55052ef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888581",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12710",
+      "mtimeNs": "1793676227156877526",
+      "ctimeNs": "1793676227156877526"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-lock-yaml-payload-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-01.mjs",
+    "bytes": 21421,
+    "sha256": "533b16867e3a92b640460187a5b4eacefe5600d0c0214d51ee777698300ab0a0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888643",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21421",
+      "mtimeNs": "1793676449144515348",
+      "ctimeNs": "1793676449144515348"
+    }
+  },
+  "selection": {
+    "name": "launcher-package-lock-yaml-parser-selection-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-parser-selection-01.json",
+    "bytes": 4235,
+    "sha256": "0551e08e5af4ce99c718bbf6c35e4cda3930c10c0e6f2763cd240f0ed2243227",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888376",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4235",
+      "mtimeNs": "1793676105090362549",
+      "ctimeNs": "1793676105090362549"
+    }
+  },
+  "allThreeReferencesApplied": true,
+  "confirmedFindings": [],
+  "remainingConfirmedFindings": 0,
+  "conditionalOneBoundedReadOnlyDataCaptureEligible": true,
+  "condition": "Fresh preflight must bind the exact reviewed source and runtime pins, current HEAD, limits and all six output names.",
+  "scope": "Initial literal-link and file-hash candidate capture of js-yaml@4.3.1 only; no package module loading",
+  "libraryExecutionAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "noTargetExecutionDuringReview": true,
+  "noTotalHeapOrSandboxClaim": true,
+  "wholeGoalComplete": false
+}

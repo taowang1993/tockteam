@@ -1,0 +1,175 @@
+{
+  "schema": "launcher-package-lock-yaml-payload-terminal-binding/v1",
+  "head": "c0660a494d2f4cf8b460824b7c4b2df7f65239cb",
+  "observed": {
+    "name": "launcher-package-lock-yaml-payload-caller-observed-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-observed-terminal-01.json",
+    "bytes": 3405,
+    "sha256": "e921c752334c70e9eb87c2928750447832d6a420d381cb2219077537a0987473",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888972",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3405",
+      "mtimeNs": "1793676825962939080",
+      "ctimeNs": "1793676825962939080"
+    }
+  },
+  "originalToolReturn": {
+    "name": "launcher-package-lock-yaml-payload-original-tool-return-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-original-tool-return-01.json",
+    "bytes": 4294,
+    "sha256": "5766394b30af895bd3b8e1c3371355a12cf833fa81d447163a8ab951e4fc03bd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521889075",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4294",
+      "mtimeNs": "1793676977246945458",
+      "ctimeNs": "1793676977246945458"
+    }
+  },
+  "callerStdout": {
+    "name": "launcher-package-lock-yaml-payload-caller-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-stdout-01.txt",
+    "bytes": 1996,
+    "sha256": "2df46c9b53ebec5eb033415df7ab4aabd0d8d6535b4361c676371fc143e4cef3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888970",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1996",
+      "mtimeNs": "1793676825955214526",
+      "ctimeNs": "1793676825955214526"
+    }
+  },
+  "callerStderr": {
+    "name": "launcher-package-lock-yaml-payload-caller-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-caller-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888971",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793676825959037802",
+      "ctimeNs": "1793676825959068428"
+    }
+  },
+  "external": {
+    "name": "launcher-package-lock-yaml-payload-external-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-external-01.json",
+    "bytes": 3104,
+    "sha256": "2dd54ac7c8cb3460fa7c88c774e9f5b1b48fd974980a9dc822e97864228ec623",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888968",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3104",
+      "mtimeNs": "1793676825558577386",
+      "ctimeNs": "1793676825558577386"
+    }
+  },
+  "workerStdout": {
+    "name": "launcher-package-lock-yaml-payload-worker-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-worker-stdout-01.txt",
+    "bytes": 1249,
+    "sha256": "c2240e67b04651417dc5aace0433ac84dcc5579ade18d65c0b6fb2402b8164c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888966",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1249",
+      "mtimeNs": "1793676825551078208",
+      "ctimeNs": "1793676825551078208"
+    }
+  },
+  "workerStderr": {
+    "name": "launcher-package-lock-yaml-payload-worker-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-worker-stderr-01.txt",
+    "bytes": 178,
+    "sha256": "624681b9e0e61bb22923d156a6c6be5d4181873ae29fb3eb0e30bb27378a6774",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888967",
+      "uid": "501",
+      "mode": "33152",
+      "size": "178",
+      "mtimeNs": "1793676825554495649",
+      "ctimeNs": "1793676825554495649"
+    }
+  },
+  "admission": {
+    "name": "launcher-package-lock-yaml-payload-root-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-root-admission-01.json",
+    "bytes": 10309,
+    "sha256": "7d827b9eb07384307f935d35117e7d2b9d522577fd613e0cabe4357ef6050575",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888969",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10309",
+      "mtimeNs": "1793676825863970556",
+      "ctimeNs": "1793676825863970556"
+    }
+  },
+  "dataset": {
+    "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-candidate-01.json",
+    "bytes": 16088,
+    "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888964",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16088",
+      "mtimeNs": "1793676825538829790",
+      "ctimeNs": "1793676825538829790"
+    }
+  },
+  "result": {
+    "name": "launcher-package-lock-yaml-payload-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-result-01.json",
+    "bytes": 4607,
+    "sha256": "3bb2d8fcf1f2d6a52e667ca7850328bdba6e66ef794f55b4d05b9bbdfde7bd36",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888965",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4607",
+      "mtimeNs": "1793676825543947950",
+      "ctimeNs": "1793676825543947950"
+    }
+  },
+  "counts": {
+    "entries": 45,
+    "files": 37,
+    "directories": 8,
+    "symlinks": 0,
+    "fileBytes": 961561
+  },
+  "sourceMetadataSha256": "25629290e8a5532b7d21a464701aed31f33afed5afebffeb650b8aff28d6406e",
+  "actualCallerStatus": 0,
+  "actualWorkerStatus": 0,
+  "actualCallerPidRetired": 18154,
+  "actualWorkerPidRetired": 18163,
+  "neverQueryRetiredPids": true,
+  "workerAndCallerOriginalIdNamespaceHashPostreadsVerified": true,
+  "combinedPayloadHashBytes": 3846244,
+  "combinedHashMaxBytes": 8388608,
+  "producerReplayed": false,
+  "libraryExecutionAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,1 @@
+{"phase":"capturing-fixed-lock-parser-payload-as-data","root":"/Users/taowang/projects/tockteam/node_modules/.pnpm/js-yaml@4.3.1/node_modules/js-yaml","executionAdmitted":false}
