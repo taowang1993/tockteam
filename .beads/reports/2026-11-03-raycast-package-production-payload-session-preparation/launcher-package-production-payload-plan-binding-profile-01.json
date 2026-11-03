@@ -1,0 +1,184 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "production-payload-plan-binding-profile",
+  "head": "47c77d8447b5fd61f093b399b2f0594bf0685077",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-plan-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-plan-boundaries-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T09:42:06.182Z",
+  "finished": "2026-11-03T09:42:06.352Z",
+  "pins": [
+    {
+      "name": "launcher-package-production-payload-session-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-session-01.mjs",
+      "bytes": 15754,
+      "sha256": "a00b89fcfd9251a84806597c6fd88f1a47f13d31b42229e4810b386747d9fae4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521913283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15754",
+        "mtimeNs": "1793698883519194434",
+        "ctimeNs": "1793698883519194434"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-plan-fixtures-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-plan-fixtures-01.mjs",
+      "bytes": 2535,
+      "sha256": "c96daa0ae0873639e57c91f133cb09fa1aad8981c4389f2b738f5dabeb0f2987",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521913284",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2535",
+        "mtimeNs": "1793698545778351421",
+        "ctimeNs": "1793698545778351421"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-plan-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-plan-01.test.mjs",
+      "bytes": 1476,
+      "sha256": "95714082a01ed37d663195ca6d56a9e5b7d8a7faa54ded4129872b0342fd1ac1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521913285",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1476",
+        "mtimeNs": "1793698545781997843",
+        "ctimeNs": "1793698545781997843"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-inputs-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-inputs-candidate-01.json",
+      "bytes": 21462,
+      "sha256": "2f0a8052f82f86be882cb19cc91a1347ba440f9408d4ef4a21afac3e394edb5d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521912130",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21462",
+        "mtimeNs": "1793697240698495776",
+        "ctimeNs": "1793697240698495776"
+      }
+    },
+    {
+      "name": "launcher-package-production-namespace-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-candidate-01.json",
+      "bytes": 13630,
+      "sha256": "bafa2976f968f65ec4ce51766d269aa97a3c03f7e49f0c8287aa61a1f351ee96",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521910347",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13630",
+        "mtimeNs": "1793695310943224680",
+        "ctimeNs": "1793695310943224680"
+      }
+    },
+    {
+      "name": "launcher-package-production-namespace-inputs-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inputs-candidate-01.json",
+      "bytes": 34934,
+      "sha256": "502a7f1a439570566bdbf327fa830b56185d038a02cd34d4ac4c56e5cb24e6e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521906075",
+        "uid": "501",
+        "mode": "33152",
+        "size": "34934",
+        "mtimeNs": "1793690031215883026",
+        "ctimeNs": "1793690031215883026"
+      }
+    },
+    {
+      "name": "launcher-package-production-source-roots-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json",
+      "bytes": 39861,
+      "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901820",
+        "uid": "501",
+        "mode": "33152",
+        "size": "39861",
+        "mtimeNs": "1793686059040193061",
+        "ctimeNs": "1793686059040193061"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-plan-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-plan-boundaries-01.test.mjs",
+      "bytes": 3757,
+      "sha256": "aa1b64e04af0ec409adc0d7a83fad72ed7baa9911d60c4970efb9fd3fa557618",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521913432",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3757",
+        "mtimeNs": "1793698788522155245",
+        "ctimeNs": "1793698788522155245"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: binds all 84 payload requests to their saved source rows, original parents and census rows\nok 1 - binds all 84 payload requests to their saved source rows, original parents and census rows\n  ---\n  duration_ms: 5.067875\n  type: 'test'\n  ...\n# Subtest: rejects a YAML root namespace row relabeled as index eight\nok 2 - rejects a YAML root namespace row relabeled as index eight\n  ---\n  duration_ms: 4.819083\n  type: 'test'\n  ...\n# Subtest: rejects a namespace row index detached from its source root index\nok 3 - rejects a namespace row index detached from its source root index\n  ---\n  duration_ms: 2.080292\n  type: 'test'\n  ...\n# Subtest: rejects index eight mapped to index nine base and root while its saved source tuple remains unchanged\nok 4 - rejects index eight mapped to index nine base and root while its saved source tuple remains unchanged\n  ---\n  duration_ms: 1.081292\n  type: 'test'\n  ...\n# Subtest: rejects an escaping relative root component\nok 5 - rejects an escaping relative root component\n  ---\n  duration_ms: 0.913917\n  type: 'test'\n  ...\n# Subtest: rejects a root base-directory index that points to a different parent\nok 6 - rejects a root base-directory index that points to a different parent\n  ---\n  duration_ms: 0.736875\n  type: 'test'\n  ...\n# Subtest: rejects a missing saved parent directory\nok 7 - rejects a missing saved parent directory\n  ---\n  duration_ms: 0.579667\n  type: 'test'\n  ...\n# Subtest: rejects a duplicate saved parent directory row\nok 8 - rejects a duplicate saved parent directory row\n  ---\n  duration_ms: 0.643542\n  type: 'test'\n  ...\n# Subtest: rejects duplicate, reordered, or YAML-index selections\nok 9 - rejects duplicate, reordered, or YAML-index selections\n  ---\n  duration_ms: 4.032791\n  type: 'test'\n  ...\n# Subtest: rejects an invalid saved directory owner, type, or seven-field shape\nok 10 - rejects an invalid saved directory owner, type, or seven-field shape\n  ---\n  duration_ms: 3.869042\n  type: 'test'\n  ...\n# Subtest: rejects manifest bytes that disagree with the saved manifest identity size\nok 11 - rejects manifest bytes that disagree with the saved manifest identity size\n  ---\n  duration_ms: 0.923958\n  type: 'test'\n  ...\n# Subtest: rejects a reordered identity field declaration\nok 12 - rejects a reordered identity field declaration\n  ---\n  duration_ms: 0.539042\n  type: 'test'\n  ...\n# Subtest: rejects forged derived payload totals\nok 13 - rejects forged derived payload totals\n  ---\n  duration_ms: 1.285209\n  type: 'test'\n  ...\n# Subtest: keeps returned requests detached and frozen after saved metadata objects change\nok 14 - keeps returned requests detached and frozen after saved metadata objects change\n  ---\n  duration_ms: 1.386333\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.125583\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

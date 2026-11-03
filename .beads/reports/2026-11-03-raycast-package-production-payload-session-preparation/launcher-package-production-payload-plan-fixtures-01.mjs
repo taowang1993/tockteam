@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict'
+import { checkedFile } from './saved-menu-snapshot-custody-prepare.mjs'
+const pins=[{"name":"launcher-package-production-payload-inputs-candidate-01.json","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-inputs-candidate-01.json","bytes":21462,"sha256":"2f0a8052f82f86be882cb19cc91a1347ba440f9408d4ef4a21afac3e394edb5d","identity":{"dev":"16777234","ino":"521912130","uid":"501","mode":"33152","size":"21462","mtimeNs":"1793697240698495776","ctimeNs":"1793697240698495776"}},{"name":"launcher-package-production-namespace-candidate-01.json","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-candidate-01.json","bytes":13630,"sha256":"bafa2976f968f65ec4ce51766d269aa97a3c03f7e49f0c8287aa61a1f351ee96","identity":{"dev":"16777234","ino":"521910347","uid":"501","mode":"33152","size":"13630","mtimeNs":"1793695310943224680","ctimeNs":"1793695310943224680"}},{"name":"launcher-package-production-namespace-inputs-candidate-01.json","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inputs-candidate-01.json","bytes":34934,"sha256":"502a7f1a439570566bdbf327fa830b56185d038a02cd34d4ac4c56e5cb24e6e5","identity":{"dev":"16777234","ino":"521906075","uid":"501","mode":"33152","size":"34934","mtimeNs":"1793690031215883026","ctimeNs":"1793690031215883026"}},{"name":"launcher-package-production-source-roots-candidate-01.json","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json","bytes":39861,"sha256":"68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e","identity":{"dev":"16777234","ino":"521901820","uid":"501","mode":"33152","size":"39861","mtimeNs":"1793686059040193061","ctimeNs":"1793686059040193061"}}]
+export function readPayloadPlanFixture() {
+  const values=new Map()
+  for(const p of pins) {
+    const file=checkedFile(p.path,65536)
+    assert.equal(file.bytes,p.bytes);assert.equal(file.sha256,p.sha256);assert.deepEqual(file.identity,p.identity)
+    values.set(p.name,JSON.parse(file.content.toString()))
+  }
+  return {selection:values.get('launcher-package-production-payload-inputs-candidate-01.json'),namespace:values.get('launcher-package-production-namespace-candidate-01.json'),sourceRoots:values.get('launcher-package-production-source-roots-candidate-01.json'),namespaceInputs:values.get('launcher-package-production-namespace-inputs-candidate-01.json')}
+}
