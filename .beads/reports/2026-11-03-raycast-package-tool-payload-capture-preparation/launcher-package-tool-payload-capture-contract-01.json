@@ -1,0 +1,59 @@
+{
+  "schema": "launcher-package-tool-payload-capture-contract/v1",
+  "scope": "Preparation of a new pure capture primitive and later separately reviewed 245-tool-root job",
+  "sourceNamespace": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-candidate-01.json",
+    "bytes": 91997,
+    "sha256": "ad2e8d08df9866521060ce4f03ae6017e1eb613349711ab4ea321178bad47674"
+  },
+  "observed": {
+    "roots": 245,
+    "builderIndexMin": 0,
+    "builderIndexMax": 261,
+    "files": 6627,
+    "entries": 7529,
+    "directories": 902,
+    "internalSymlinks": 0,
+    "logicalFileBytes": 68977346,
+    "maxFileBytes": 8589312
+  },
+  "newPurePrimitive": {
+    "name": "launcher-package-tool-payload-capture-01.mjs",
+    "export": "createToolPayloadCaptureSession",
+    "maxCompletedRoots": 245,
+    "maxSourceRootIndex": 261,
+    "sourceRootIndex9IsValid": true,
+    "maxHashBytes": 137954692,
+    "maxPortCalls": 4000000,
+    "maxDeadlineMs": 180000,
+    "hashPassesPerActor": 2
+  },
+  "possibleLaterJob": {
+    "actorCount": 2,
+    "hashPassesCombined": 4,
+    "expectedHashBytesPerActor": 137954692,
+    "expectedHashBytesCombined": 275909384,
+    "authenticatedSavedPlanMembershipRequired": true,
+    "newIntegrationRequired": true,
+    "newRootAndStrongExactLaunchReviewRequired": true,
+    "actualReadOnlyPayloadHashGo": false
+  },
+  "preservedBounds": {
+    "checkedFileRetainedBytes": 65536,
+    "saveNewBytes": 65536,
+    "maxNativeRowBytes": 65536,
+    "maxEncodedRecordsPerRoot": 4194304,
+    "maxDatasetBytes": 4194304,
+    "old84PayloadHelperUnchanged": true,
+    "oldSpentPacketsImmutable": true
+  },
+  "testSlice": "One synthetic 245-root positive scenario first; parent authenticates exact new code and pure dependencies and preserves raw RED/GREEN results before assertions. No real target ports.",
+  "atomicSnapshot": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

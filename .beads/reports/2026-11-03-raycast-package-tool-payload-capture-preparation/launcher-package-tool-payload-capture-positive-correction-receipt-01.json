@@ -1,0 +1,69 @@
+{
+  "action": "positive fixture/test correction",
+  "preservedOriginals": true,
+  "testsExecuted": false,
+  "syntaxChecks": [
+    "node --check work/launcher-package-tool-payload-capture-positive-01.test.mjs",
+    "node --check work/launcher-package-tool-payload-capture-fixture-01.mjs"
+  ],
+  "corrections": [
+    "return fake ports in fixture cases",
+    "use BigInt nanosecond literals before decimal-string conversion",
+    "assert the public capture result fields and complete namespace",
+    "assert summary port calls are positive safe integers within the configured limit"
+  ],
+  "pins": [
+    {
+      "path": "work/launcher-package-tool-payload-capture-positive-01.test.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521927985",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2251",
+        "mtimeNs": "1793717259832298916",
+        "ctimeNs": "1793717259832298916"
+      },
+      "sha256": "42b40914ad1746a2539713d2cbefbac2c6f312fbfd629b2777276bf038d8040d"
+    },
+    {
+      "path": "work/launcher-package-tool-payload-capture-fixture-01.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521927984",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4961",
+        "mtimeNs": "1793717259829778180",
+        "ctimeNs": "1793717259829778180"
+      },
+      "sha256": "e28a174ed340621a776c155a87f03c3533cc8872926e2fb758403f05901623cf"
+    },
+    {
+      "path": "work/launcher-package-tool-payload-capture-positive-before-correction-01.test.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521928039",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2018",
+        "mtimeNs": "1793717140756493879",
+        "ctimeNs": "1793717250166727173"
+      },
+      "sha256": "9cc5b2464ef1683f6818bbf14efce47a01ac94f75fdbaf46fb8951c77effa157"
+    },
+    {
+      "path": "work/launcher-package-tool-payload-capture-fixture-before-positive-correction-01.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521928038",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4968",
+        "mtimeNs": "1793717140756165548",
+        "ctimeNs": "1793717250164598935"
+      },
+      "sha256": "5df805946923f69461cbcaf71d5b89301348bb6e7adf04e4e752ab449eb103f7"
+    }
+  ]
+}

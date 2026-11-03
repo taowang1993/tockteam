@@ -1,0 +1,32 @@
+{
+  "reason": "Each invalid-index case now gets an independent session; the previous session became sticky after the first rejection, so the second index was not independently validated.",
+  "testsExecuted": false,
+  "pins": [
+    {
+      "path": "work/launcher-package-tool-payload-capture-boundary-01.test.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521928451",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10930",
+        "mtimeNs": "1793717801001681444",
+        "ctimeNs": "1793717801001681444"
+      },
+      "sha256": "4eb003d94e5c03aea8f50d6102eaf3058d116f049550e9f81c1953f226cb4928"
+    },
+    {
+      "path": "work/launcher-package-tool-payload-capture-boundary-before-index-isolation-01.test.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521928518",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10924",
+        "mtimeNs": "1793717650429147717",
+        "ctimeNs": "1793717795323565760"
+      },
+      "sha256": "23a56fc32104df33dac21701e8b15d3fd5c84d4172f12fc99030584ed7d6a365"
+    }
+  ]
+}
