@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "red-01-isolated-seed",
+  "head": "3cd74b3655cde8c460d4e578233ef96be8e661b3",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-02T23:38:23.151Z",
+  "finished": "2026-11-02T23:38:23.303Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 123,
+      "sha256": "e440891158991ffdb6b8d2330441b6371916b016f95c8434d21204db89b540e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "123",
+        "mtimeNs": "1793662664168277745",
+        "ctimeNs": "1793662664168277745"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs",
+      "bytes": 1260,
+      "sha256": "4b36b08b42ae173f48ac61d6e5d8fdd5858588934bbabc8f4141c0551fb9e8fd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867194",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1260",
+        "mtimeNs": "1793662664172741914",
+        "ctimeNs": "1793662664172741914"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: records an isolated seed as a sealed read-only declaration candidate\nnot ok 1 - records an isolated seed as a sealed read-only declaration candidate\n  ---\n  duration_ms: 0.3905\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs:9:1'\n  failureType: 'testCodeFailure'\n  error: 'Declared sibling graph collection is not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    collectDeclaredSiblingGraph (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs:2:8)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs:10:15)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.239459\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

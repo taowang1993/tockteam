@@ -1,0 +1,55 @@
+{
+  "schema": "launcher-package-declared-graph-checkpoint-review/v1",
+  "head": "0a9ff5e0ccb66ab128594daad5122be29283024e",
+  "reviewer": "/root/saved_link_graph_review",
+  "allThreeReferences": true,
+  "confirmedNewDefects": 0,
+  "legacyDeployP1Gate": "Open",
+  "consumer": {
+    "name": "launcher-package-declared-graph-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+    "bytes": 3678,
+    "sha256": "26cfe9d77daae13bc181ca8d4963d51633a8438788a120200f1da4e12e72eb8e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521867193",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3678",
+      "mtimeNs": "1793664514260962946",
+      "ctimeNs": "1793664514260962946"
+    }
+  },
+  "aggregate": {
+    "name": "launcher-package-declared-graph-aggregate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-aggregate-02.json",
+    "bytes": 11135,
+    "sha256": "4843ed6213a068413375fe3030dc7bf1d3736c8900a3a9b52ade74a35a588f84",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521874673",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11135",
+      "mtimeNs": "1793665130237113533",
+      "ctimeNs": "1793665130237113533"
+    }
+  },
+  "testFiles": 8,
+  "testCases": 20,
+  "pairedCycles": 7,
+  "snapshotTestsAlreadyImplemented": true,
+  "noGenuineEighthCycleClaim": true,
+  "accounting": "Retained nodes/edges JSON only; wrapper, records and commas; private JSON snapshots keep the measured data stable; no total heap bound.",
+  "scope": "Pure one-seed ordinary dependency candidates only, no actual dependency filesystem query.",
+  "remaining": [
+    "Source port input size and schema validation before serialization/enumeration.",
+    "Dependency name/specifier validation before path use.",
+    "Filesystem identity and alias authentication and complete source sealing.",
+    "Synchronous/async port handling and further queue cases.",
+    "Optional/peer declarations, missing aliases, multi-seed support."
+  ],
+  "actualFilesystemQueryEligible": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

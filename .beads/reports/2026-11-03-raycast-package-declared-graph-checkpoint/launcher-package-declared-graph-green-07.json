@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "green-07-encoded-budget",
+  "head": "0a9ff5e0ccb66ab128594daad5122be29283024e",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-limit-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:08:34.490Z",
+  "finished": "2026-11-03T00:08:34.630Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 3678,
+      "sha256": "26cfe9d77daae13bc181ca8d4963d51633a8438788a120200f1da4e12e72eb8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3678",
+        "mtimeNs": "1793664514260962946",
+        "ctimeNs": "1793664514260962946"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-encoded-limit-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-limit-01.test.mjs",
+      "bytes": 3650,
+      "sha256": "fc0e438b03d663b29771c14d555f4b317d2cd2b5b0b7292f4876443bbe5e03a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521873662",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3650",
+        "mtimeNs": "1793664153446879266",
+        "ctimeNs": "1793664153446879266"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects an edge that exceeds the encoded graph budget before reading the leaf\nok 1 - rejects an edge that exceeds the encoded graph budget before reading the leaf\n  ---\n  duration_ms: 1.050166\n  type: 'test'\n  ...\n# Subtest: accepts an inclusive exact encoded graph budget and reports retained JSON bytes\nok 2 - accepts an inclusive exact encoded graph budget and reports retained JSON bytes\n  ---\n  duration_ms: 0.176291\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 32.759\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

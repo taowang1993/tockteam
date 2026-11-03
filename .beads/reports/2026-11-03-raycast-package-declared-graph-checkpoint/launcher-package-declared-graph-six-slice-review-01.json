@@ -1,0 +1,63 @@
+{
+  "schema": "launcher-package-declared-graph-six-slice-review/v1",
+  "consumer": {
+    "name": "launcher-package-declared-graph-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+    "bytes": 2715,
+    "sha256": "594a9b5508358c92cf7266234f191b8034add2a16fe56155dac6806a6af140aa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521867193",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2715",
+      "mtimeNs": "1793663814942812831",
+      "ctimeNs": "1793663814942812831"
+    }
+  },
+  "green": {
+    "name": "launcher-package-declared-graph-green-06.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-06.json",
+    "bytes": 8838,
+    "sha256": "6df8f551da8831e84f72f7815d080ce8cfe95b19c8b6dbc7ea15046ff069d9ca",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521872922",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8838",
+      "mtimeNs": "1793663815347975446",
+      "ctimeNs": "1793663815347975446"
+    }
+  },
+  "red": {
+    "name": "launcher-package-declared-graph-red-06.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-06.json",
+    "bytes": 9527,
+    "sha256": "22e0f0a4be90fb512a84c1225ec9300e4c070c0bb3848e4b91fd94a02e8d467d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521872909",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9527",
+      "mtimeNs": "1793663789959164886",
+      "ctimeNs": "1793663789959164886"
+    }
+  },
+  "reviewer": "/root/saved_link_graph_review",
+  "allThreeReferences": true,
+  "confirmedClaimedSliceDefects": 0,
+  "scope": "16 pure cases, one seed and ordinary dependencies only; no actual filesystem consumer or execution admission.",
+  "remaining": [
+    "Bound metadata before dependency-key materialization and sorting.",
+    "Validate dependency names before filesystem paths.",
+    "Authenticate aliases, source root/manifest identities and complete postread seal.",
+    "Encoding budget, input schema and synchronous ports.",
+    "Optional and peer declarations, multi-seed behavior and direct cycle/duplicate tests."
+  ],
+  "legacyDeployP1Gate": "Open",
+  "actualFilesystemQueryEligible": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,647 @@
+{
+  "schema": "launcher-package-declared-graph-checkpoint-root-admission/v1",
+  "head": "0a9ff5e0ccb66ab128594daad5122be29283024e",
+  "files": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 3678,
+      "sha256": "26cfe9d77daae13bc181ca8d4963d51633a8438788a120200f1da4e12e72eb8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3678",
+        "mtimeNs": "1793664514260962946",
+        "ctimeNs": "1793664514260962946"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs",
+      "bytes": 1260,
+      "sha256": "4b36b08b42ae173f48ac61d6e5d8fdd5858588934bbabc8f4141c0551fb9e8fd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867194",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1260",
+        "mtimeNs": "1793662664172741914",
+        "ctimeNs": "1793662664172741914"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-edge-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-01.test.mjs",
+      "bytes": 2784,
+      "sha256": "bca531bc49e68e5df6c6cfcbb825001ad2589eef016e94dff94539d1e25daf6c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867351",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2784",
+        "mtimeNs": "1793662856476072478",
+        "ctimeNs": "1793662856476072478"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-limit-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-limit-01.test.mjs",
+      "bytes": 2556,
+      "sha256": "c2559a0a30c9faf8fe1a0fa0d4194b990af370aa2af415f61b000776b0a38441",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867846",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2556",
+        "mtimeNs": "1793663164426162773",
+        "ctimeNs": "1793663164426162773"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-normalized-path-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-normalized-path-01.test.mjs",
+      "bytes": 1308,
+      "sha256": "7cc8ebf62ed33faa0e6c8dc70755e3d9d896378b5b132356edb5a874c36d30d3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521868189",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1308",
+        "mtimeNs": "1793663432496380417",
+        "ctimeNs": "1793663432496380417"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-path-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-path-boundaries-01.test.mjs",
+      "bytes": 4038,
+      "sha256": "62e21a9945ab9afca340ca3d3775712b6cd53a70abfec65254d2a633543b1df2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872695",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4038",
+        "mtimeNs": "1793663618150418595",
+        "ctimeNs": "1793663618150418595"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-edge-limit-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-limit-01.test.mjs",
+      "bytes": 2559,
+      "sha256": "95276c74bafa2d735cfe7dac6c81b81180131f1fbc38dc939cf6b9395e463c64",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872869",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2559",
+        "mtimeNs": "1793663733157879364",
+        "ctimeNs": "1793663733157879364"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-encoded-limit-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-limit-01.test.mjs",
+      "bytes": 3650,
+      "sha256": "fc0e438b03d663b29771c14d555f4b317d2cd2b5b0b7292f4876443bbe5e03a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521873662",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3650",
+        "mtimeNs": "1793664153446879266",
+        "ctimeNs": "1793664153446879266"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-snapshot-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-snapshot-01.test.mjs",
+      "bytes": 4024,
+      "sha256": "a8ea2120fba6f3b1b20d74464087af2dac00a373733ab39b00a203843a39bc5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874576",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4024",
+        "mtimeNs": "1793664911159569260",
+        "ctimeNs": "1793664911159569260"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-stub-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-stub-01.mjs",
+      "bytes": 123,
+      "sha256": "e440891158991ffdb6b8d2330441b6371916b016f95c8434d21204db89b540e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867243",
+        "uid": "501",
+        "mode": "33152",
+        "size": "123",
+        "mtimeNs": "1793662730435743987",
+        "ctimeNs": "1793662730435743987"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-isolated-first-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-isolated-first-implementation-01.mjs",
+      "bytes": 967,
+      "sha256": "a2573fcccea6012b81662664e802e35336b171c47c4408afebd7aeeef465bcee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867813",
+        "uid": "501",
+        "mode": "33152",
+        "size": "967",
+        "mtimeNs": "1793663128225909219",
+        "ctimeNs": "1793663128225909219"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-first-edge-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-first-edge-implementation-01.mjs",
+      "bytes": 1713,
+      "sha256": "ca7084745d3139e602240deeb6ac5678db0dea958d36a21b4d612eeb98018798",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867892",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1713",
+        "mtimeNs": "1793663221993941833",
+        "ctimeNs": "1793663221993941833"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-bounded-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-bounded-implementation-01.mjs",
+      "bytes": 1917,
+      "sha256": "9af5b5506f2926c7a9e19f4c1bfc3fb400d3017ae3c34852c512b8bc7cce1e31",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521868243",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1917",
+        "mtimeNs": "1793663495238050627",
+        "ctimeNs": "1793663495238050627"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-normalized-first-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-normalized-first-implementation-01.mjs",
+      "bytes": 2028,
+      "sha256": "7eea81d2bbe8362ee7dd8f8015ca925f9ee3dac60b3f13e984052086ee915d66",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872847",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2028",
+        "mtimeNs": "1793663711616303739",
+        "ctimeNs": "1793663711616303739"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-bounded-paths-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-bounded-paths-implementation-01.mjs",
+      "bytes": 2515,
+      "sha256": "8c8c13c2753fab007367013075764d885638b57f43e65fad9cbf462e5f8aa7b3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872920",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2515",
+        "mtimeNs": "1793663814938707185",
+        "ctimeNs": "1793663814938707185"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-edge-bounded-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-bounded-implementation-01.mjs",
+      "bytes": 2715,
+      "sha256": "594a9b5508358c92cf7266234f191b8034add2a16fe56155dac6806a6af140aa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521873995",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2715",
+        "mtimeNs": "1793664221135170757",
+        "ctimeNs": "1793664221135170757"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-01.json",
+      "bytes": 3521,
+      "sha256": "0d3d57b4ab308c18b4f77baac6c054b3d5f8c3492e9bbadf4cf3d8351e6b1cb3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867223",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3521",
+        "mtimeNs": "1793662703304020118",
+        "ctimeNs": "1793662703304020118"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-01.json",
+      "bytes": 2750,
+      "sha256": "fc558aea182b3557583d397ea1c9e6d38acd1d582253f82a301b32861dfd5e5c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867245",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2750",
+        "mtimeNs": "1793662730822350845",
+        "ctimeNs": "1793662730822350845"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-red-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-02.json",
+      "bytes": 4528,
+      "sha256": "5d8275b2c5225715db204a6dc7bc25a67908cddeda193aaab3c7ce645f9cbef3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867799",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4528",
+        "mtimeNs": "1793663108440570281",
+        "ctimeNs": "1793663108440570281"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-green-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-02.json",
+      "bytes": 3647,
+      "sha256": "3270fa3edb1d571946fb6b7a0b7b5184f4750e66ce410edce15e00b083b2de88",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867816",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3647",
+        "mtimeNs": "1793663128608951733",
+        "ctimeNs": "1793663128608951733"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-red-03.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-03.json",
+      "bytes": 5222,
+      "sha256": "ed8ce431341f36a81d8fb880ab45c4db137de67b19169457ac834653b41e5ddb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5222",
+        "mtimeNs": "1793663209368806016",
+        "ctimeNs": "1793663209368806016"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-green-03.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-03.json",
+      "bytes": 4530,
+      "sha256": "6fe609a163b0f83946af2ff08441a8d4844d1b30cc719cdc8af144baaa13057a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867894",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4530",
+        "mtimeNs": "1793663222387908256",
+        "ctimeNs": "1793663222387908256"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-red-04.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-04.json",
+      "bytes": 6131,
+      "sha256": "3a3d0de86d7a74c26c3c097542bdb964a00702e22b19308b357180c197070c78",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521868229",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6131",
+        "mtimeNs": "1793663476699159107",
+        "ctimeNs": "1793663476699159107"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-green-04.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-04.json",
+      "bytes": 5428,
+      "sha256": "33e5b4b0143a37e42e6d9c848572661d9d57870e9cf719745162212754c53abe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521868245",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5428",
+        "mtimeNs": "1793663495625557387",
+        "ctimeNs": "1793663495625557387"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-red-05.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-05.json",
+      "bytes": 16066,
+      "sha256": "756fc20a423873a8e34ca5952e282615ac8924add10a621cff5aa05a508b3232",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872785",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16066",
+        "mtimeNs": "1793663668173247554",
+        "ctimeNs": "1793663668173247554"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-green-05.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-05.json",
+      "bytes": 7963,
+      "sha256": "638ea9a35eaa7b2ef070ecd75a8c81e371aadbafc8e5503f1b224b0b0c145a43",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872851",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7963",
+        "mtimeNs": "1793663712030557256",
+        "ctimeNs": "1793663712030557256"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-red-06.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-06.json",
+      "bytes": 9527,
+      "sha256": "22e0f0a4be90fb512a84c1225ec9300e4c070c0bb3848e4b91fd94a02e8d467d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872909",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9527",
+        "mtimeNs": "1793663789959164886",
+        "ctimeNs": "1793663789959164886"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-green-06.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-06.json",
+      "bytes": 8838,
+      "sha256": "6df8f551da8831e84f72f7815d080ce8cfe95b19c8b6dbc7ea15046ff069d9ca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872922",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8838",
+        "mtimeNs": "1793663815347975446",
+        "ctimeNs": "1793663815347975446"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-history-inputs-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-history-inputs-01.json",
+      "bytes": 12035,
+      "sha256": "f0b298e4ef4be288973e3182205161b8c655931f8d73465733eeb8b3e8b09305",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521873996",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12035",
+        "mtimeNs": "1793664221139983060",
+        "ctimeNs": "1793664221139983060"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-tdd-history-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-tdd-history-01.json",
+      "bytes": 42518,
+      "sha256": "00aa2244d0e58058d4de625eab7b49c38525108872dfb129bd6dd8dcf43d383e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874138",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42518",
+        "mtimeNs": "1793664314555100181",
+        "ctimeNs": "1793664314555100181"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-red-07.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-red-07.json",
+      "bytes": 4673,
+      "sha256": "3f201e91189896e5c0e6d2c6db800dd5ce1aee841ae4c68c31dcbfe32470bd79",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874211",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4673",
+        "mtimeNs": "1793664466626499436",
+        "ctimeNs": "1793664466626499436"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-green-07.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-green-07.json",
+      "bytes": 3045,
+      "sha256": "790560b9a47ee3a6e8a90c87efb0ec858b7df0873e5e57c15e63fa513af5b936",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874245",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3045",
+        "mtimeNs": "1793664514633069406",
+        "ctimeNs": "1793664514633069406"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-aggregate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-aggregate-01.json",
+      "bytes": 9980,
+      "sha256": "1baeab4908ef21f9b90da383481ec267591cda56bef9aded719e2cb22014ea4a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874256",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9980",
+        "mtimeNs": "1793664535343080498",
+        "ctimeNs": "1793664535343080498"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-aggregate-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-aggregate-02.json",
+      "bytes": 11135,
+      "sha256": "4843ed6213a068413375fe3030dc7bf1d3736c8900a3a9b52ade74a35a588f84",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874673",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11135",
+        "mtimeNs": "1793665130237113533",
+        "ctimeNs": "1793665130237113533"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-snapshot-regressions-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-snapshot-regressions-01.json",
+      "bytes": 3058,
+      "sha256": "5e58b40d1ca8de1cd97fa21eb89369462ba46bad8bd565b54d33c2c39e502375",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874671",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3058",
+        "mtimeNs": "1793665129857289214",
+        "ctimeNs": "1793665129857289214"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-seven-slice-root-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-seven-slice-root-admission-01.json",
+      "bytes": 3853,
+      "sha256": "a16f4a3c6535418bb550ce72e141be9dc0536f027b55f19edcd11c4c894d8a3f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874385",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3853",
+        "mtimeNs": "1793664789754922899",
+        "ctimeNs": "1793664789754922899"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-six-slice-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-six-slice-review-01.json",
+      "bytes": 2359,
+      "sha256": "1f0c7376d2e6781c2e317429dd1fdeb268d769edafc5646c0adfc20cbf1cd5e0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2359",
+        "mtimeNs": "1793664302246644978",
+        "ctimeNs": "1793664302246644978"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-encoded-bounded-implementation-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-bounded-implementation-01.mjs",
+      "bytes": 3678,
+      "sha256": "26cfe9d77daae13bc181ca8d4963d51633a8438788a120200f1da4e12e72eb8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874786",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3678",
+        "mtimeNs": "1793665363969272730",
+        "ctimeNs": "1793665363969272730"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-checkpoint-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-checkpoint-review-01.json",
+      "bytes": 2177,
+      "sha256": "759655406dc6086501a9b3c93dce0a30b72a1090e58b913adc6c73cb9d52b548",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874787",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2177",
+        "mtimeNs": "1793665363973352104",
+        "ctimeNs": "1793665363973352104"
+      }
+    }
+  ],
+  "review": {
+    "name": "launcher-package-declared-graph-checkpoint-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-checkpoint-review-01.json",
+    "bytes": 2177,
+    "sha256": "759655406dc6086501a9b3c93dce0a30b72a1090e58b913adc6c73cb9d52b548",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521874787",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2177",
+      "mtimeNs": "1793665363973352104",
+      "ctimeNs": "1793665363973352104"
+    }
+  },
+  "earlierAdmission": {
+    "name": "launcher-package-declared-graph-seven-slice-root-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-seven-slice-root-admission-01.json",
+    "bytes": 3853,
+    "sha256": "a16f4a3c6535418bb550ce72e141be9dc0536f027b55f19edcd11c4c894d8a3f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521874385",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3853",
+      "mtimeNs": "1793664789754922899",
+      "ctimeNs": "1793664789754922899"
+    }
+  },
+  "finalAggregate": {
+    "name": "launcher-package-declared-graph-aggregate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-aggregate-02.json",
+    "bytes": 11135,
+    "sha256": "4843ed6213a068413375fe3030dc7bf1d3736c8900a3a9b52ade74a35a588f84",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521874673",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11135",
+      "mtimeNs": "1793665130237113533",
+      "ctimeNs": "1793665130237113533"
+    }
+  },
+  "finalTests": 20,
+  "finalTestFiles": 8,
+  "genuinePairedCycles": 7,
+  "snapshotRegressionsExistingBehavior": true,
+  "currentAndHistoricalBytesAndTestPinsRootVerified": true,
+  "retainedJsonBudgetNotHeapBound": true,
+  "sourcePortInputCapsStillRequired": true,
+  "actualFilesystemGraphQueryEligible": false,
+  "noPackageOwnerGoAcquisitionBuilderSigningAppNativeInstalledEffects": true,
+  "legacyDeployP1Gate": "Open",
+  "wholeGoalComplete": false
+}
