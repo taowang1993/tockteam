@@ -1,0 +1,356 @@
+{
+  "schema": "launcher-package-tool-payload-row-verifier-strong-review/v1",
+  "reviewedAt": "2026-11-04",
+  "repositoryHeadAtPrivateRuns": "a7b9efec2f30535d0b23e988d1e47282130456de",
+  "verdict": {
+    "materialBlockers": 0,
+    "boundedPureMetadataVerifierAccepted": true,
+    "actualTargetQueryAuthorized": false,
+    "actualPackageExecutionAuthorized": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  },
+  "scope": {
+    "reviewed": "Pure payload-row verifier source, its native fixture, and saved positive/boundary run evidence.",
+    "excluded": "No implementation source was executed or imported by this reviewer; no target filesystem, payload query, package execution, PID query, or actual entry launch was performed.",
+    "actualReaderAndCallerReviewComplete": false,
+    "completeColdEntryGraphReviewComplete": false,
+    "actualQueryGo": false
+  },
+  "reviewGuides": [
+    {
+      "name": "code-simplification",
+      "result": "No material simplification issue found in the bounded pure validator."
+    },
+    {
+      "name": "security-and-hardening",
+      "result": "The validator enforces exact enumerable schemas, path containment, identity shape, row order, manifest binding, metadata totals, and counter bounds under its authenticated native-JSON caller precondition."
+    },
+    {
+      "name": "performance-optimization",
+      "result": "The helper is a linear bounded scan with per-row and aggregate encoded limits; those logical limits do not bound the caller’s preallocated object graph or total heap."
+    }
+  ],
+  "findings": [],
+  "callerObligations": [
+    "The caller must supply the already authenticated plan and rows normalized from bounded sealed JSON. This helper does not sanitize arbitrary JavaScript objects, proxies, getters, or total heap use.",
+    "File row SHA-256 values are syntax-checked and included in the records seal, but this helper does not rehash non-manifest file content. The positive boundary accepts a changed valid non-manifest digest and confirms that the records seal changes.",
+    "The treeMetadataSha256 field is checked for digest syntax, not recomputed from rows; it is a distinct digest domain from the namespace per-entry metadata digest. The caller must compare each complete root summary and every record with its independent capture.",
+    "postcheckPasses accepts 0, 1, or 2 and originalGuardCalls accepts 0 through 20,000. The helper can return verified:true before any postcheck; the staged caller must enforce its authenticated stage-specific values.",
+    "For the planned caller stages, require originalGuardCalls 4516 at postcheckPasses 0, 6530 at pass 1, and 8544 at pass 2. The helper itself does not enforce these caller-stage combinations.",
+    "No source payload provenance, live filesystem result, independent capture identity, dependency resolution, production closure, package decision, actual query GO, or whole-goal completion follows from verified:true."
+  ],
+  "reviewedBehavior": {
+    "pureApi": "verifyToolPayloadRows takes one prepared plan plus normalized record and summary arrays and opens no paths.",
+    "limits": {
+      "plannedRoots": 245,
+      "payloadRecords": 20000,
+      "encodedRecordBytesEach": 65536,
+      "encodedRecordsBytes": 4194304,
+      "encodedRootSummariesBytes": 4194304,
+      "elapsedMsMaximum": 60000,
+      "hashCallsPerActorMaximum": 13254,
+      "hashBytesPerActorMaximum": 137954692,
+      "aggregatePortCallsMaximum": 2000000,
+      "originalGuardCallsMaximum": 20000,
+      "capturedIdentityPostchecksMaximum": 20000
+    },
+    "validation": "Checks ordered source root grouping, unique paths, path containment, file/directory schemas and modes, root and manifest identities, manifest digest, per-root and aggregate metadata and legacy widths, hash statistics, postcheck totals, and complete flat records/root-summary seals.",
+    "returnScope": "The verified flag means the supplied metadata is internally consistent with the authenticated plan and supplied statistics; it does not certify file content digests or the provenance of JavaScript objects."
+  },
+  "privateEvidence": {
+    "currentPasses": {
+      "positive": {
+        "count": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "boundary": {
+        "count": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    "positiveRed": {
+      "stage": "after fixture correction, against the 105-byte not-implemented stub",
+      "status": 1,
+      "failedTests": 1,
+      "genuineImplementationRed": true,
+      "stubInputPin": {
+        "name": "launcher-package-tool-payload-row-verifier-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-01.mjs",
+        "bytes": 105,
+        "sha256": "27209e6b44822d304d9f49d5c26ff49e4fc8b4ccaa73971a09cea2673458bdc4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521933491",
+          "uid": "501",
+          "mode": "33152",
+          "size": "105",
+          "mtimeNs": "1793723726050765669",
+          "ctimeNs": "1793723726050765669"
+        }
+      }
+    },
+    "setupHistory": {
+      "initialPositiveAttempt": "The first intended RED ended in a fixture ReferenceError (sourceRootIndex), not in the verifier assertion. The fixture index shorthand was corrected afterward; this setup attempt is excluded from genuine implementation RED counts.",
+      "boundaryAttempt": "The boundary test harness was corrected before any boundary execution; the current 7,491-byte test source ran once.",
+      "globalGenuineCycleCountReportedByRoot": 41
+    },
+    "currentSourceUnchangedAcrossGreenAndBoundary": true,
+    "syntheticOnly": true,
+    "actualTargetFilesystemOrPayloadQuery": false,
+    "rawSavedBeforeAssertions": true
+  },
+  "currentSourcePins": [
+    {
+      "name": "launcher-package-tool-payload-row-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-01.mjs",
+      "bytes": 9785,
+      "sha256": "a2f2a5afffc0647ace09e7e36d7493529cef370a69c9be3e516151177eb69433",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933491",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9785",
+        "mtimeNs": "1793723782529730104",
+        "ctimeNs": "1793723782529730104"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-boundary-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-boundary-01.test.mjs",
+      "bytes": 7491,
+      "sha256": "c0d38080b4ec5f6bd9fd6d26c75837d8ec6eac1119f33b5a49b78f986a2e17bf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933650",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7491",
+        "mtimeNs": "1793724124504651434",
+        "ctimeNs": "1793724124504651434"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-fixture-01.mjs",
+      "bytes": 5817,
+      "sha256": "8d74619bd187275d7bce3804b4a8d8ab111b8fda075bb07cd0fc9b7570335f49",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933231",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5817",
+        "mtimeNs": "1793723768258252974",
+        "ctimeNs": "1793723768258252974"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-positive-01.test.mjs",
+      "bytes": 2428,
+      "sha256": "d8314055478a3256126a0a5468a3d9a6f37350d7927fa576987c702f159d9a5e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933232",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2428",
+        "mtimeNs": "1793723536312878711",
+        "ctimeNs": "1793723546886492633"
+      }
+    }
+  ],
+  "setupHistoryPins": [
+    {
+      "name": "launcher-package-tool-payload-row-verifier-fixture-index-name-fix-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-fixture-index-name-fix-01.json",
+      "bytes": 1676,
+      "sha256": "b72f5b69ddbb78be8abbc3973a99373e63183690c01d22665f9016c77323de33",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933533",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1676",
+        "mtimeNs": "1793723768262264203",
+        "ctimeNs": "1793723768262264203"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-fixture-before-index-name-fix-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-fixture-before-index-name-fix-01.mjs",
+      "bytes": 5800,
+      "sha256": "670fffd4a898b7cd39ede07419ec8ca7736535832ee8be48f0babfdb3d7b3a9a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933532",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5800",
+        "mtimeNs": "1793723768253998951",
+        "ctimeNs": "1793723768253998951"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-positive-red-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-positive-red-raw-01.json",
+      "bytes": 3818,
+      "sha256": "cdaf373dbe19f122d33d1acdfade21444fcb8d58010faaab59773ca4e1f16772",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933501",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3818",
+        "mtimeNs": "1793723734712151301",
+        "ctimeNs": "1793723734712151301"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-boundary-setup-fix-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-boundary-setup-fix-01.json",
+      "bytes": 1305,
+      "sha256": "c259849a08abf210a1493e08db5ab2346dcb408665dc580be873b0b2b60469f7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521934010",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1305",
+        "mtimeNs": "1793724124508470379",
+        "ctimeNs": "1793724124508470379"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-boundary-before-setup-fix-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-boundary-before-setup-fix-01.test.mjs",
+      "bytes": 6644,
+      "sha256": "ad95f81547eb5d31a2ce8476f4d25675231a744265eb8e8f02f68bd2329868b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521934009",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6644",
+        "mtimeNs": "1793724124500693083",
+        "ctimeNs": "1793724124500693083"
+      }
+    }
+  ],
+  "evidencePins": [
+    {
+      "name": "launcher-package-tool-payload-row-verifier-positive-red-after-fixture-fix-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-positive-red-after-fixture-fix-01.json",
+      "bytes": 956,
+      "sha256": "aca59eaff501d79c9c5c67651164cb653c672f64cda81b86b5f8c3590cba43f3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933543",
+        "uid": "501",
+        "mode": "33152",
+        "size": "956",
+        "mtimeNs": "1793723774564411100",
+        "ctimeNs": "1793723774564411100"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-positive-red-after-fixture-fix-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-positive-red-after-fixture-fix-raw-01.json",
+      "bytes": 3654,
+      "sha256": "039f735a38eaa52a592891788d064172b0ed0a66de24149d9069079a17f1e182",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933542",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3654",
+        "mtimeNs": "1793723774475397283",
+        "ctimeNs": "1793723774475397283"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-positive-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-positive-green-01.json",
+      "bytes": 926,
+      "sha256": "23593b162650cced84fcbe650fd02f60d075bdf4b03287cc5828199ed10839dd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933563",
+        "uid": "501",
+        "mode": "33152",
+        "size": "926",
+        "mtimeNs": "1793723790092975472",
+        "ctimeNs": "1793723790092975472"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-positive-green-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-positive-green-raw-01.json",
+      "bytes": 2839,
+      "sha256": "08b7174f3daffdeb72a68ba9650e78531180a7adf6fdd4516af84b15cc5e4330",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521933562",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2839",
+        "mtimeNs": "1793723790006377924",
+        "ctimeNs": "1793723790006377924"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-boundary-first-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-boundary-first-01.json",
+      "bytes": 926,
+      "sha256": "1b2e968fb07e5218ab0b31aac668300aaab0e14c0b90ca8dddc445d0e2154b3e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521934032",
+        "uid": "501",
+        "mode": "33152",
+        "size": "926",
+        "mtimeNs": "1793724162619739711",
+        "ctimeNs": "1793724162619739711"
+      }
+    },
+    {
+      "name": "launcher-package-tool-payload-row-verifier-boundary-first-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-boundary-first-raw-01.json",
+      "bytes": 7597,
+      "sha256": "1317e8ca43656289bc64c7e4a078351b44bd5778b2bad5771f849d4cdf2d8f82",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521934031",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7597",
+        "mtimeNs": "1793724162526677291",
+        "ctimeNs": "1793724162526677291"
+      }
+    }
+  ],
+  "runtimeNodePin": {
+    "name": "node",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "bodyRehashedInThisReview": false
+  }
+}
