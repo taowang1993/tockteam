@@ -1,0 +1,175 @@
+{
+  "schema": "launcher-package-builder-reached-declarations-terminal-binding/v2",
+  "head": "2d8cbed2f018d7c7575a6c4b672f61bdb4e117f7",
+  "originalToolReturn": {
+    "name": "launcher-package-builder-declared-graph-02-original-tool-return-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-02-original-tool-return-01.json",
+    "bytes": 4347,
+    "sha256": "40ee5fb238e404ff8360ac5b6b63e423287ca2c32c9bb65944dc2e2cc0034bfa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886768",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4347",
+      "mtimeNs": "1793674959376991067",
+      "ctimeNs": "1793674959376991067"
+    }
+  },
+  "observed": {
+    "name": "launcher-package-builder-declared-graph-caller-02-observed-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-caller-02-observed-terminal-01.json",
+    "bytes": 3441,
+    "sha256": "5b101b1db0b4be9d10d0f7efe056fab7f98c7925b5897801b02c00d13906bd9f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886707",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3441",
+      "mtimeNs": "1793674891903236590",
+      "ctimeNs": "1793674891903236590"
+    }
+  },
+  "callerStdout": {
+    "name": "launcher-package-builder-declared-graph-caller-stdout-02.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-caller-stdout-02.txt",
+    "bytes": 2062,
+    "sha256": "91f260fe4af348b5d0cedd5481b7b5d4fb9899e98185de28e9b76ec53a62ecd6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886705",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2062",
+      "mtimeNs": "1793674891895368157",
+      "ctimeNs": "1793674891895368157"
+    }
+  },
+  "callerStderr": {
+    "name": "launcher-package-builder-declared-graph-caller-stderr-02.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-caller-stderr-02.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886706",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793674891899334395",
+      "ctimeNs": "1793674891899372812"
+    }
+  },
+  "external": {
+    "name": "launcher-package-builder-declared-graph-external-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-external-02.json",
+    "bytes": 3210,
+    "sha256": "0b67a8ec07e4f5cb032fbc267f7f982d43e760d9106c748cba4c6559b6c1f52b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886695",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3210",
+      "mtimeNs": "1793674887752186083",
+      "ctimeNs": "1793674887752186083"
+    }
+  },
+  "workerStdout": {
+    "name": "launcher-package-builder-declared-graph-worker-stdout-02.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-worker-stdout-02.txt",
+    "bytes": 1261,
+    "sha256": "54400e92381fe96dc595b99fda8819f4cc9ee82089c8e3d4b39433d9592c5cf2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886693",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1261",
+      "mtimeNs": "1793674887744529695",
+      "ctimeNs": "1793674887744529695"
+    }
+  },
+  "workerStderr": {
+    "name": "launcher-package-builder-declared-graph-worker-stderr-02.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-worker-stderr-02.txt",
+    "bytes": 366,
+    "sha256": "5ffb89c86ed074ee281756047fbae2bc880ad77fb7fb362aa8188a5b73f03166",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886694",
+      "uid": "501",
+      "mode": "33152",
+      "size": "366",
+      "mtimeNs": "1793674887748291679",
+      "ctimeNs": "1793674887748291679"
+    }
+  },
+  "admission": {
+    "name": "launcher-package-builder-declared-graph-root-admission-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-root-admission-02.json",
+    "bytes": 14743,
+    "sha256": "d3bad2035916b02a714987d9f3659a14379f48d82579c51f92e769fb375c5c34",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886701",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14743",
+      "mtimeNs": "1793674890487608460",
+      "ctimeNs": "1793674890487608460"
+    }
+  },
+  "result": {
+    "name": "launcher-package-builder-declared-graph-candidate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-02.json",
+    "bytes": 1015608,
+    "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886692",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1015608",
+      "mtimeNs": "1793674887607305026",
+      "ctimeNs": "1793674887607305026"
+    }
+  },
+  "stats": {
+    "nodeCount": 262,
+    "edgeCount": 402,
+    "witnessRows": 1497,
+    "witnessCounts": {
+      "directory": 833,
+      "manifest": 262,
+      "alias": 401,
+      "absent-alias": 1
+    },
+    "unresolvedEdges": 1,
+    "retainedGraphJsonBytes": 537803,
+    "retainedWitnessJsonBytes": 467290,
+    "declarationWalkComplete": true,
+    "allDeclaredAliasesPresent": false,
+    "traversalComplete": false,
+    "actualDependencyResolution": false,
+    "dependencyGraphAdmitted": false,
+    "toolExecutionAdmitted": false,
+    "uniqueMissingAliases": 1,
+    "missingAliasPathsBytes": 138,
+    "missingAliasPathsSha256": "b611794ffe62d6109d2a3bb9c6093d779a964eb924cc2acc69b6c958be1ed528"
+  },
+  "actualCallerStatus": 0,
+  "actualWorkerStatus": 0,
+  "allExactSourceResultAndRawLogPinsVerified": true,
+  "actualCallerObservedAfterAdmission": true,
+  "rootToolObservedStatus": 0,
+  "old1006CapturedRowsRetainedAndStable": true,
+  "actualCallerPidRetired": 16012,
+  "actualWorkerPidRetired": 16021,
+  "neverQueryRetiredPids": true,
+  "producerReplayed": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

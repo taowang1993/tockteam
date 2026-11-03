@@ -1,0 +1,90 @@
+{
+  "schema": "launcher-package-builder-reached-declarations-strong-scope-review/v2",
+  "head": "2d8cbed2f018d7c7575a6c4b672f61bdb4e117f7",
+  "reviewer": "/root/saved_link_graph_review",
+  "worker": {
+    "name": "launcher-package-builder-declared-graph-worker-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-worker-02.mjs",
+    "bytes": 20716,
+    "sha256": "9d5bae35b80151409bc6b9d4c5b78841ed3d6ae4de017c1fc11dd8badc23cd7a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521885125",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20716",
+      "mtimeNs": "1793674622769600854",
+      "ctimeNs": "1793674622769600854"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-builder-declared-graph-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-caller-02.mjs",
+    "bytes": 30511,
+    "sha256": "f00d267fb28d9f48ce18d9f8c42059937a968905b1fc82821ba4837725d24bb3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521885188",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30511",
+      "mtimeNs": "1793674622773347129",
+      "ctimeNs": "1793674622773347129"
+    }
+  },
+  "allThreeReferencesApplied": true,
+  "confirmedFindings": [],
+  "remainingConfirmedFindings": 0,
+  "fixedFindings": [
+    {
+      "priority": "P3",
+      "title": "Remove unused worker Git subprocess scaffold",
+      "status": "fixed before execution",
+      "workerBytesRemoved": 2350
+    }
+  ],
+  "outputNames": [
+    "launcher-package-builder-declared-graph-candidate-02.json",
+    "launcher-package-builder-declared-graph-external-02.json",
+    "launcher-package-builder-declared-graph-root-admission-02.json",
+    "launcher-package-builder-declared-graph-worker-stdout-02.txt",
+    "launcher-package-builder-declared-graph-worker-stderr-02.txt"
+  ],
+  "outputBinding": {
+    "name": "launcher-package-builder-declared-graph-02-output-name-binding-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-02-output-name-binding-01.json",
+    "bytes": 1965,
+    "sha256": "64b964cf2e9f19a30f998099223252df487aa86366064303caee2a6c3d55b50c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886321",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1965",
+      "mtimeNs": "1793674758913933629",
+      "ctimeNs": "1793674758913933629"
+    }
+  },
+  "syntax": {
+    "name": "launcher-package-builder-declared-graph-02-syntax-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-02-syntax-03.json",
+    "bytes": 2533,
+    "sha256": "cab9b67548daf02e96d70b291ebceded77c6d24b7d1803223c1f830576c973b9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886026",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2533",
+      "mtimeNs": "1793674648300370544",
+      "ctimeNs": "1793674648300370544"
+    }
+  },
+  "conditionalOneBoundedReadOnlyQueryEligible": true,
+  "condition": "Fresh preflight must bind the exact reviewed pins, runtime, HEAD, limits and all five output names.",
+  "actualQueryObserved": false,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "noTargetExecutionDuringReview": true,
+  "wholeGoalComplete": false
+}

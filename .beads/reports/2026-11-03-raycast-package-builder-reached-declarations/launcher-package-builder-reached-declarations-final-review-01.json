@@ -1,0 +1,100 @@
+{
+  "schema": "launcher-package-builder-reached-declarations-final-independent-review/v2",
+  "head": "2d8cbed2f018d7c7575a6c4b672f61bdb4e117f7",
+  "reviewer": "/root/saved_link_graph_review",
+  "worker": {
+    "name": "launcher-package-builder-declared-graph-worker-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-worker-02.mjs",
+    "bytes": 20716,
+    "sha256": "9d5bae35b80151409bc6b9d4c5b78841ed3d6ae4de017c1fc11dd8badc23cd7a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521885125",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20716",
+      "mtimeNs": "1793674622769600854",
+      "ctimeNs": "1793674622769600854"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-builder-declared-graph-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-caller-02.mjs",
+    "bytes": 30511,
+    "sha256": "f00d267fb28d9f48ce18d9f8c42059937a968905b1fc82821ba4837725d24bb3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521885188",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30511",
+      "mtimeNs": "1793674622773347129",
+      "ctimeNs": "1793674622773347129"
+    }
+  },
+  "candidate": {
+    "name": "launcher-package-builder-declared-graph-candidate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-02.json",
+    "bytes": 1015608,
+    "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886692",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1015608",
+      "mtimeNs": "1793674887607305026",
+      "ctimeNs": "1793674887607305026"
+    }
+  },
+  "terminalBinding": {
+    "name": "launcher-package-builder-declared-graph-02-terminal-binding-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-02-terminal-binding-01.json",
+    "bytes": 6274,
+    "sha256": "f610564c1ae8d7815a4471f3bb53c93d64981daf4ea51c30e97d413da4c27c11",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886769",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6274",
+      "mtimeNs": "1793674959381195392",
+      "ctimeNs": "1793674959381195392"
+    }
+  },
+  "admission": {
+    "name": "launcher-package-builder-declared-graph-root-admission-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-root-admission-02.json",
+    "bytes": 14743,
+    "sha256": "d3bad2035916b02a714987d9f3659a14379f48d82579c51f92e769fb375c5c34",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886701",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14743",
+      "mtimeNs": "1793674890487608460",
+      "ctimeNs": "1793674890487608460"
+    }
+  },
+  "allThreeReferencesApplied": true,
+  "confirmedFindings": [],
+  "remainingConfirmedFindings": 0,
+  "independentlyVerifiedCandidateSha256": true,
+  "independentlyStreamedRootArrayCounts": {
+    "nodes": 262,
+    "edges": 402,
+    "records": 1497,
+    "controls": 1
+  },
+  "encodedGraphBytes": 537803,
+  "encodedWitnessBytes": 467290,
+  "original1006RowsRetainedIdentically": true,
+  "actualCallerStatus": 0,
+  "actualWorkerStatus": 0,
+  "method": "Data-only review of bounded receipts/raw logs and streamed candidate array counts; no full-buffer candidate read, target import, producer replay or PID query.",
+  "residual": "Reached declarations only. One missing alias leaves traversal incomplete. Mac reachability, Node resolution, payload closure, frozen-lockfile route and package gates remain open.",
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

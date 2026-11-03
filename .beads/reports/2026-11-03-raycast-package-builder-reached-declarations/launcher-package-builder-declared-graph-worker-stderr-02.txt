@@ -1,0 +1,2 @@
+{"phase":"enumerating-reached-builder-declarations-with-unresolved-aliases","seed":"/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder"}
+{"phase":"reached-declarations-candidate-saved","nodes":262,"edges":402,"witnesses":1497,"unresolvedEdges":1}
