@@ -1,0 +1,57 @@
+{
+  "schema": "launcher-package-tool-payload-final-launch-strong-review-addendum/v1",
+  "createdAtUtc": "2026-11-03T18:50:58.830Z",
+  "kind": "documentary wording correction only",
+  "supersedes": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-final-launch-strong-review-03.json",
+    "bytes": "41740",
+    "sha256": "e68126ceb59d7750689417a323cd3ffbce8a17bc24176c2425b165a973e65097",
+    "f7": {
+      "dev": "16777234",
+      "ino": "521939732",
+      "uid": "501",
+      "mode": "33152",
+      "size": "41740",
+      "mtimeNs": "1793731692670609768",
+      "ctimeNs": "1793731692670624268"
+    }
+  },
+  "boundLaunchPacket": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-exact-tool-packet-03.json",
+    "bytes": "14634",
+    "sha256": "657c9c7fceb27696151a7664c1da3d42f2451156c97d1db1996b5e8f45fe0d88",
+    "f7": {
+      "dev": "16777234",
+      "ino": "521939191",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14634",
+      "mtimeNs": "1793731136186781677",
+      "ctimeNs": "1793731136186781677"
+    }
+  },
+  "corrections": [
+    {
+      "field": "sourceAndLaunchReview.launchChain[1]",
+      "correction": "The tool shell starts the command. /usr/bin/env -i constructs the fixed Node environment. In the fresh Node process, argv and execArgv are checked first; the custody helper is bounded-authenticated and imported; then the complete source graph is authenticated. The runtime environment-validator is imported and checked later, before the outer module import."
+    },
+    {
+      "field": "sourceAndLaunchReview.launchChain[4]",
+      "correction": "The watchdog starts a detached fresh Node process with the pinned inner source on stdin. The caller authenticates the pinned reader bytes, then spawnSync supplies those bytes on stdin to a separate fresh Node process; the caller does not import the reader as an ES module."
+    }
+  ],
+  "unchanged": {
+    "sourceFiles": true,
+    "packet": true,
+    "allPins": true,
+    "budgets": true,
+    "technicalFindings": true,
+    "materialBlockerCount": 0,
+    "technicalRecommendation": "conditional-technical-approval-for-one-exact-launch",
+    "actualToolLaunchGo": false,
+    "actualPayloadQueryRun": false,
+    "thisAddendumAuthorizesInvocation": false,
+    "separateRootFinalGoStillRequired": true
+  },
+  "scope": "No source or packet changed. No producer, test, launch, target query, or PID query was run. FINAL03 remains immutable and authoritative except for these two corrected chain descriptions."
+}

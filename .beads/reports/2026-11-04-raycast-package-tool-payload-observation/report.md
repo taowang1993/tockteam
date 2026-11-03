@@ -1,0 +1,42 @@
+# Bounded Tool Payload Observation
+
+The fixed generation02 reader and caller completed one authorized, read-only observation at source checkpoint `b1ea68937ef77e491ee70f082998f1b4f6621ac2`. Both independently matched every one of **7,529 records and 245 root summaries**. The separately saved actual tool return reached exit 0, and the supervisor, caller, and reader were observed terminal and retired. All launch packets, actors, and tool handles are spent; none may be replayed or queried.
+
+Acceptance is limited to this finite observation. Source provenance, source projection, dependency resolution, production closure, package execution, package ownership, and the full Raycast goal remain unaccepted. The full scope remains 37 groups, 131 clauses, exactly three exclusions, and the approved extra launcher controls. Build, signing, app, native, installed, provider, visual, and human acceptance remain open. The saved-menu pause of 735.324 ms is unresolved.
+
+## Observation and Terminal Evidence
+
+[Terminal binding](launcher-package-tool-payload-terminal-binding-02.json) correlates the [first actual tool return](launcher-package-tool-payload-actual-tool-return-03.json), [terminal actual tool return](launcher-package-tool-payload-actual-tool-return-04.json), final actor outputs, raw stream completeness, seals, and source pins. Both raw returns were saved before status assertions. The binding accepts only the finite observation; earlier static or pending fields remain immutable and do not override that later decision.
+
+Each actor performed two payload hash passes: 13,254 hash calls and 137,954,692 bytes per actor, **275,909,384 bytes combined**, exactly the planned combined hash limit. Final logical port calls were 156,582 per actor and 313,164 combined, within the 4,000,000-call limit. Two captured-identity postchecks per actor covered all records. The caller admission stores statistics before its second guard; the final caller stdout confirms the final counters. Captures covered 6,627 files, 902 directories, zero internal symlinks, and 68,977,346 logical file bytes. The 762 original directories include 245 roots and 517 parents.
+
+The supervisor watchdog recorded 8,834.389834 ms, complete output streams, confirmed closure, no errors, and no kill attempts. This is the duration of this bounded observation. It provides no full-stage, build, native-menu, or general performance result. Filesystem checks establish repeated finite tuple observations; they provide no atomic snapshot, sandbox, heap bound, or escaped-descendant census.
+
+[Root postvalidation source and actual returns](launcher-package-tool-payload-terminal-binding-runner-evidence-02.json) preserve the verifier as data. It streamed the three sealed arrays with the pinned reader, validated one complete native JSON row at a time under 65,536 bytes, and matched the row counts, seals, and encoded widths. It rechecked 59 small input pins and the known namespace metadata without requerying the original payload paths. [Independent post-observation review](launcher-package-tool-payload-observation-strong-review-02.json) found **zero material findings** across simplification, security and hardening, and performance. It streamed the dataset hash without parsing or retaining the dataset.
+
+## Bounded Dataset Archive
+
+The original saved dataset is **2,493,329 bytes**, SHA-256 `07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d`. Its record array has 7,529 rows, flat SHA-256 `e7f832cd6a012e095704c6901ccdd7c93777a4c0f11da90a365706de2d942397`, and 2,372,422 encoded bytes. Its 245 summaries have flat SHA-256 `b9b0798df0f9af50e48a3d3f1fb569f86bb9e52f85e2a54aa69db2c32cc9dbac` and 103,320 encoded bytes. The control array has one row.
+
+[Archive index](launcher-package-tool-payload-candidate-02-gzip-index-01.json) lists **nine binary parts**, each at most 60,000 bytes, in order. Their concatenation is one complete gzip member of 485,670 bytes, SHA-256 `788bb1c43a0e9d0dea06006e10ddbf34c8bdf31d4a8284de4b8916378f73eee3`. Resolve the index's part names beside this report; its absolute paths and identities describe the original work artifacts. Every published part is separately byte-checked against that original pin.
+
+[Roundtrip verification](launcher-package-tool-payload-candidate-02-gzip-roundtrip-01.json) confirms complete gunzip, trailer CRC and size checks, and the exact reconstructed raw length and SHA-256. The archive utility reads only the already sealed dataset in 65,536-byte chunks, retains at most one bounded part at each read, and never buffers the whole dataset or gzip member. The normal retained-file and copy cap remains **65,536 bytes**. This archive is stored evidence; it grants no permission to replay the original capture or launch code. The utility and its raw return are preserved in the [runner archive](launcher-package-tool-payload-observation-runner-archive-01.json). [Independent archive verification](launcher-package-tool-payload-saved-dataset-archive-independent-01.json) checks each part and independently reconstructs the same byte length and digest. Its [verifier source](launcher-package-tool-payload-saved-dataset-archive-independent-verifier-02.mjs) is stored as data.
+
+Confirmed verification setup findings: **three fixed, zero remaining**. These affect the independent archive verifier and are separate from the zero material findings in the finite-observation review.
+
+1. **[P3] Environment assertion omitted the exact permitted macOS field.** The verifier stopped before opening the index, roundtrip metadata, or any part. The corrected assertion permits only the five fixed environment fields plus the exact optional `__CF_USER_TEXT_ENCODING=0x1F5:0x0:0x52`. The original [startup failure](launcher-package-tool-payload-saved-dataset-archive-independent-startup-failure-01.json) is preserved.
+2. **[P3] Schema assertion used an incorrect archive label.** The verifier authenticated the two small metadata files, then stopped before opening or streaming a gzip part. The assertion now uses their exact authenticated schema labels. The original [schema failure](launcher-package-tool-payload-saved-dataset-archive-independent-schema-failure-01.json) is preserved.
+
+3. **[P3] Verifier treated the roundtrip index pin as a string.** Root caught this in [unexecuted verifier 01](launcher-package-tool-payload-saved-dataset-archive-independent-verifier-01.mjs) before its first part stream. Verifier 02 checks the full index pin object and part/source equality, stops reads at each pinned length with an explicit EOF probe, bounds gunzip to 30 seconds, and performs complete receipt writes. Root authenticated and reviewed the corrected source and passed its syntax-only check before the independent run.
+
+The two failed attempts retain their captured error text and hashes; their nested tool status objects were not retained, so those statuses are not inferred. The final successful independent invocation has a separate [actual tool-return record](launcher-package-tool-payload-saved-dataset-archive-independent-tool-return-01.json).
+
+These are verification setup corrections, not TDD cycles or repeated payload captures.
+
+Exactly two published zero-byte artifacts are admitted: `launcher-package-tool-payload-worker-stderr-02.txt` and `launcher-package-tool-payload-caller-stderr-02.txt`, each with the standard empty SHA-256. This exception applies only to these successful stderr artifacts. All other publication inputs are nonempty and bounded.
+
+## Scope and Continued Work
+
+This checkpoint changes evidence only. The manifest-path fix, genuine RED-to-GREEN cycle, 29 distinct current private cases, and entry syntax checks remain preserved in the [source preparation report](/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-tool-payload-manifest-path-preparation-b1ea6893/report.md). The first failed actual attempt remains preserved in its [failure report](/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-tool-payload-failed-attempt-e1b0218e/report.md). No completed capture, producer, test, build, stage, native run, or human action was replayed for this archive or publication.
+
+Next work remains preparation only: join the finite observed payload to the remaining source, alias, Electron, staged-dependency, and closure requirements, retain unresolved owner conditions, and prepare a separately reviewable package-owner decision. This report grants no package-owner, build, app, native, GUI, or installed action.

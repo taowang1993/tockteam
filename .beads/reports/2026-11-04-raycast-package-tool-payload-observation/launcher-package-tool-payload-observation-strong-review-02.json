@@ -1,0 +1,896 @@
+{
+  "schema": "launcher-package-tool-payload-observation-strong-review/v1",
+  "reviewedAtUtc": "2026-11-03T19:06:56.125Z",
+  "decision": {
+    "materialFindingCount": 0,
+    "finitePayloadObservationAccepted": true,
+    "acceptanceScope": "This exact, single-use, bounded read-only payload-hash observation only.",
+    "actualToolLaunchGo": true,
+    "actualToolLaunchGoSource": "Separate pinned Root GO bound to exact L03 before invocation.",
+    "exactLaunchSpent": true,
+    "replayAuthorized": false,
+    "retiredToolOrActorHandlesMayBeQueried": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  },
+  "exactLaunchAndTerminalBinding": {
+    "head": "b1ea68937ef77e491ee70f082998f1b4f6621ac2",
+    "gitCleanInTerminalBinding": true,
+    "launchGeneration": 3,
+    "readerCallerGeneration": 2,
+    "authorizedInvocationCount": 1,
+    "exactPacket": {
+      "label": "exactL03",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-exact-tool-packet-03.json",
+      "bytes": "14634",
+      "sha256": "657c9c7fceb27696151a7664c1da3d42f2451156c97d1db1996b5e8f45fe0d88",
+      "f7": {
+        "dev": "16777234",
+        "ino": "521939191",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14634",
+        "mtimeNs": "1793731136186781677",
+        "ctimeNs": "1793731136186781677"
+      },
+      "bodyRead": true,
+      "method": "bounded full read",
+      "readBytes": 14634
+    },
+    "rootGo": {
+      "label": "rootGO",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-final-launch-root-go-03.json",
+      "bytes": "33611",
+      "sha256": "6a8db28286ad142b6cbc1f17dc2c600729063c0b642a36fbb245837c9b235b3e",
+      "f7": {
+        "dev": "16777234",
+        "ino": "521940045",
+        "uid": "501",
+        "mode": "33152",
+        "size": "33611",
+        "mtimeNs": "1793732019694793961",
+        "ctimeNs": "1793732019694793961"
+      },
+      "bodyRead": true,
+      "method": "bounded full read",
+      "readBytes": 33611
+    },
+    "terminalBinding": {
+      "label": "terminalBinding",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-terminal-binding-02.json",
+      "bytes": "12830",
+      "sha256": "cb26363599c7b004a5a3c20851e7994e2069f0535bc060d1bac1d700951c3d19",
+      "f7": {
+        "dev": "16777234",
+        "ino": "521940164",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12830",
+        "mtimeNs": "1793732284020650787",
+        "ctimeNs": "1793732284020650787"
+      },
+      "bodyRead": true,
+      "method": "bounded full read",
+      "readBytes": 12830
+    },
+    "actualToolReturns": [
+      {
+        "label": "rawToolReturn03",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-actual-tool-return-03.json",
+        "bytes": "2342",
+        "sha256": "916f22e1a3065713631bcfec42b4d951ad8a78b413385c073ef23810ef19b41c",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940077",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2342",
+          "mtimeNs": "1793732083537017764",
+          "ctimeNs": "1793732083537017764"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 2342
+      },
+      {
+        "label": "rawToolReturn04",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-actual-tool-return-04.json",
+        "bytes": "8178",
+        "sha256": "9f6b66703a1e7818ebd36f9155f6fac72bc10a2d963080e5ba857777921d5e8f",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940087",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8178",
+          "mtimeNs": "1793732097555088508",
+          "ctimeNs": "1793732097555088508"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 8178
+      }
+    ],
+    "rootDecisionRecordedOneExactInvocation": true,
+    "actualToolTerminalStatus": 0,
+    "actualToolHandleRetired": true,
+    "spentDoNotReplay": true,
+    "actualToolReturnsRawSavedBeforeAssertions": true,
+    "rawReturnSequence": {
+      "firstReturnHadContinuationHandle": true,
+      "terminalReturnExitCode": 0,
+      "meansOneLaunchWithTerminalCollectionNotReplay": true
+    }
+  },
+  "actorLifecycle": {
+    "supervisor": {
+      "terminalStatus": 0,
+      "retired": true
+    },
+    "caller": {
+      "terminalStatus": 0,
+      "closed": true,
+      "terminalConfirmed": true,
+      "retired": true
+    },
+    "reader": {
+      "terminalStatus": 0,
+      "retired": true
+    },
+    "workerObservedStatus": 0,
+    "allRequiredActorsTerminalZeroAndRetired": true,
+    "callerClosedAndTerminalConfirmed": true,
+    "allLogsComplete": true,
+    "noKillAttempts": true,
+    "watchdogElapsedMs": 8834.389834,
+    "watchdogLimits": {
+      "timeoutMs": 180000,
+      "drainMs": 5000,
+      "retainedBytesPerStream": 32768
+    },
+    "watchdogScope": "Fresh owned process group only; no saved PID was queried or signalled, no signal followed observed leader exit, and no escaped-descendant census is claimed.",
+    "sourceOfFinalAcceptance": "Outer outputs correctly remained pending while the external tool terminal was unknown; the bound tool terminal and retired actor statuses resolve that gate."
+  },
+  "finiteDataAndSealChecks": {
+    "dataset": {
+      "bytes": "2493329",
+      "sha256": "07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d",
+      "method": "64KiB streaming hash; not parsed or retained",
+      "bytesWithin4MiBLimit": true,
+      "readMode": "64 KiB streaming SHA only; no parse, whole-file buffer, or retained dataset content."
+    },
+    "controlSeal": {
+      "rows": 1,
+      "bytes": 2493329,
+      "sha256": "07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d",
+      "complete": true
+    },
+    "rootSummarySeal": {
+      "rows": 245,
+      "bytes": 2493329,
+      "sha256": "07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d",
+      "complete": true
+    },
+    "recordSeal": {
+      "rows": 7529,
+      "bytes": 2493329,
+      "sha256": "07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d",
+      "complete": true
+    },
+    "independentlyValidatedNativeArrays": {
+      "records": "e7f832cd6a012e095704c6901ccdd7c93777a4c0f11da90a365706de2d942397",
+      "rootSummaries": "b9b0798df0f9af50e48a3d3f1fb569f86bb9e52f85e2a54aa69db2c32cc9dbac",
+      "recordArrayBytes": 2372422,
+      "rootSummaryArrayBytes": 103320,
+      "completeNativeRowCap": 65536,
+      "streamChunkCap": 65536,
+      "wholeDatasetBuffered": false,
+      "rowsRetainedByThisPostcheck": false,
+      "onlyKnownSealedDatasetRead": true
+    },
+    "independentAll7529RecordsAnd245SummariesMatched": true,
+    "controlRows": 1,
+    "rootSummaryRows": 245,
+    "recordRows": 7529,
+    "maxEncodedNativeRowBytes": 65536,
+    "wholeDatasetBuffered": false,
+    "rowsRetainedByThisReview": false,
+    "actualRootPostcheckUsedPinnedParserAndSealedReader": true
+  },
+  "totalsAndBudgets": {
+    "observedTotals": {
+      "roots": 245,
+      "entries": 7529,
+      "files": 6627,
+      "directories": 902,
+      "symlinks": 0,
+      "logicalFileBytes": 68977346,
+      "maxFileBytes": 8589312,
+      "metadataBytesPerPassSum": 1561634,
+      "legacyCaptureRecordsJsonBytesSum": 2212550,
+      "maxLegacyCaptureRecordsJsonBytes": 308720,
+      "hashCallsPerActor": 13254,
+      "hashBytesPerActor": 137954692,
+      "hashBytesCombined": 275909384,
+      "originalDirectories": 762,
+      "rootManifests": 245
+    },
+    "hashCallsPerActor": 13254,
+    "hashBytesPerActor": 137954692,
+    "combinedHashBytes": 275909384,
+    "combinedHashByteLimit": 275909384,
+    "combinedHashBytesAtLimit": true,
+    "finalLogicalPortCallsCombined": 313164,
+    "combinedLogicalPortCallLimit": 4000000,
+    "capturedIdentityPostcheckPassesPerActor": 2,
+    "capturedIdentityPostcheckCallsPerActor": 15058,
+    "allInternalCapturedIdentitiesRestatted": true,
+    "workerFinalStatistics": {
+      "failed": false,
+      "elapsedMs": 3302.3518329999997,
+      "portCalls": 156582,
+      "capturePortCalls": 141524,
+      "hashCalls": 13254,
+      "hashBytes": 137954692,
+      "completedRoots": 245,
+      "originalGuardCalls": 8544,
+      "capturedIdentityPostcheckCalls": 15058,
+      "encodedRecordsBytes": 2372422
+    },
+    "callerPreSecondGuardStatistics": {
+      "failed": false,
+      "elapsedMs": 2184.0228749999997,
+      "portCalls": 149053,
+      "capturePortCalls": 141524,
+      "hashCalls": 13254,
+      "hashBytes": 137954692,
+      "completedRoots": 245,
+      "originalGuardCalls": 6530,
+      "capturedIdentityPostcheckCalls": 7529,
+      "encodedRecordsBytes": 2372422
+    },
+    "callerFinalStatistics": {
+      "failed": false,
+      "elapsedMs": 2405.210250000001,
+      "portCalls": 156582,
+      "capturePortCalls": 141524,
+      "hashCalls": 13254,
+      "hashBytes": 137954692,
+      "completedRoots": 245,
+      "originalGuardCalls": 8544,
+      "capturedIdentityPostcheckCalls": 15058,
+      "encodedRecordsBytes": 2372422
+    },
+    "originalDirectoryCount": 762,
+    "originalParentDirectoryCount": 517,
+    "rootManifestCount": 245,
+    "scope": "Finite source-tree observation only; no atomic snapshot, provenance, or full stage performance claim."
+  },
+  "outputsAndDiagnostics": {
+    "outputPins": [
+      {
+        "label": "output:launcher-package-tool-payload-candidate-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-candidate-02.json",
+        "bytes": "2493329",
+        "sha256": "07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940057",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2493329",
+          "mtimeNs": "1793732056241559747",
+          "ctimeNs": "1793732056241559747"
+        },
+        "bodyRead": true,
+        "method": "64KiB streaming SHA; no retained contents",
+        "readBytes": 2493329
+      },
+      {
+        "label": "output:launcher-package-tool-payload-result-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-result-02.json",
+        "bytes": "18483",
+        "sha256": "00024509d0f1970dba9bc13065dcf84d3c874fa6d25f7bfd0e6d4688cbc22549",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940058",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18483",
+          "mtimeNs": "1793732056374415998",
+          "ctimeNs": "1793732056374415998"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 18483
+      },
+      {
+        "label": "output:launcher-package-tool-payload-root-admission-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-admission-02.json",
+        "bytes": "7983",
+        "sha256": "5fc498ab90737fe1a05b1ea8ce3d64c3fa4af175735289b5d77812cbc25fafb3",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940064",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7983",
+          "mtimeNs": "1793732061434643892",
+          "ctimeNs": "1793732061434643892"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 7983
+      },
+      {
+        "label": "output:launcher-package-tool-payload-worker-observed-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-worker-observed-02.json",
+        "bytes": "3209",
+        "sha256": "468f7e5ee83174a7820abcbaa8a6798c48e6cbb59eb39f804fc77b821aafc496",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940061",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3209",
+          "mtimeNs": "1793732056518215436",
+          "ctimeNs": "1793732056518215436"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 3209
+      },
+      {
+        "label": "output:launcher-package-tool-payload-worker-stdout-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-worker-stdout-02.txt",
+        "bytes": "3476",
+        "sha256": "510e07001a10cedebdde052da8434d5b2ec3fee0a6f851f6f2ee9941e9a6a68b",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940059",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3476",
+          "mtimeNs": "1793732056510543384",
+          "ctimeNs": "1793732056510543384"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 3476
+      },
+      {
+        "label": "output:launcher-package-tool-payload-worker-stderr-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-worker-stderr-02.txt",
+        "bytes": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940060",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1793732056514196113",
+          "ctimeNs": "1793732056514411827"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 0
+      },
+      {
+        "label": "output:launcher-package-tool-payload-supervisor-observed-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-supervisor-observed-02.json",
+        "bytes": "3764",
+        "sha256": "9cd7f4a4c7e9cf05284f8629929e1aa7f0a9bce1a9faa7060131b2c548ecea5f",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940067",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3764",
+          "mtimeNs": "1793732061668205767",
+          "ctimeNs": "1793732061668205767"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 3764
+      },
+      {
+        "label": "output:launcher-package-tool-payload-caller-stdout-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-caller-stdout-02.txt",
+        "bytes": "4634",
+        "sha256": "4ab209d0fbf2766b69a2c4d9061156d12036a315d66eb8379259d138c39e65c2",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940065",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4634",
+          "mtimeNs": "1793732061660449170",
+          "ctimeNs": "1793732061660449170"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 4634
+      },
+      {
+        "label": "output:launcher-package-tool-payload-caller-stderr-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-caller-stderr-02.txt",
+        "bytes": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940066",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1793732061664183902",
+          "ctimeNs": "1793732061664207653"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 0
+      }
+    ],
+    "exactZeroStderrFiles": [
+      "launcher-package-tool-payload-worker-stderr-02.txt",
+      "launcher-package-tool-payload-caller-stderr-02.txt"
+    ],
+    "zeroStderrExceptionCount": 2,
+    "emptyStderrHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workerObservedError": null,
+    "supervisorTerminal": {
+      "code": 0,
+      "signal": null,
+      "closed": true,
+      "terminalConfirmed": true,
+      "rawComplete": true,
+      "errors": 0,
+      "killAttempts": 0
+    },
+    "rawOutputsWereComplete": true,
+    "actualToolAndProcessIdsWereNotQueriedAfterRetirement": true,
+    "targetFilesystemWasNotRequeriedDuringPostcheck": true
+  },
+  "savedEvidenceChecks": {
+    "verifiedPins": [
+      {
+        "label": "terminalBinding",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-terminal-binding-02.json",
+        "bytes": "12830",
+        "sha256": "cb26363599c7b004a5a3c20851e7994e2069f0535bc060d1bac1d700951c3d19",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940164",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12830",
+          "mtimeNs": "1793732284020650787",
+          "ctimeNs": "1793732284020650787"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 12830
+      },
+      {
+        "label": "rawToolReturn03",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-actual-tool-return-03.json",
+        "bytes": "2342",
+        "sha256": "916f22e1a3065713631bcfec42b4d951ad8a78b413385c073ef23810ef19b41c",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940077",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2342",
+          "mtimeNs": "1793732083537017764",
+          "ctimeNs": "1793732083537017764"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 2342
+      },
+      {
+        "label": "rawToolReturn04",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-actual-tool-return-04.json",
+        "bytes": "8178",
+        "sha256": "9f6b66703a1e7818ebd36f9155f6fac72bc10a2d963080e5ba857777921d5e8f",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940087",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8178",
+          "mtimeNs": "1793732097555088508",
+          "ctimeNs": "1793732097555088508"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 8178
+      },
+      {
+        "label": "terminalBindingRunnerEvidence",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-terminal-binding-runner-evidence-02.json",
+        "bytes": "35620",
+        "sha256": "bcfbf0ff09ed4207c9b226039ccf7aec9a76e274a7ac160e2de7bd2dc1904d3d",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940212",
+          "uid": "501",
+          "mode": "33152",
+          "size": "35620",
+          "mtimeNs": "1793732395336391862",
+          "ctimeNs": "1793732395336391862"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 35620
+      },
+      {
+        "label": "rootGO",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-final-launch-root-go-03.json",
+        "bytes": "33611",
+        "sha256": "6a8db28286ad142b6cbc1f17dc2c600729063c0b642a36fbb245837c9b235b3e",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940045",
+          "uid": "501",
+          "mode": "33152",
+          "size": "33611",
+          "mtimeNs": "1793732019694793961",
+          "ctimeNs": "1793732019694793961"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 33611
+      },
+      {
+        "label": "finalLaunchReview",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-final-launch-strong-review-03.json",
+        "bytes": "41740",
+        "sha256": "e68126ceb59d7750689417a323cd3ffbce8a17bc24176c2425b165a973e65097",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521939732",
+          "uid": "501",
+          "mode": "33152",
+          "size": "41740",
+          "mtimeNs": "1793731692670609768",
+          "ctimeNs": "1793731692670624268"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 41740
+      },
+      {
+        "label": "finalLaunchWordingAddendum",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-final-launch-strong-review-03-addendum-01.json",
+        "bytes": "2579",
+        "sha256": "80a10849d71254919f6c8a9748443064f4f910abe45965003eca53cd9b31d075",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521939791",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2579",
+          "mtimeNs": "1793731858831102281",
+          "ctimeNs": "1793731858831114823"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 2579
+      },
+      {
+        "label": "exactL03",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-exact-tool-packet-03.json",
+        "bytes": "14634",
+        "sha256": "657c9c7fceb27696151a7664c1da3d42f2451156c97d1db1996b5e8f45fe0d88",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521939191",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14634",
+          "mtimeNs": "1793731136186781677",
+          "ctimeNs": "1793731136186781677"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 14634
+      },
+      {
+        "label": "P02",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-preflight-02.json",
+        "bytes": "20715",
+        "sha256": "5ea3cafcbe03ec6863c13a133e3667fbd9ae976b698365608544012b3b9085ee",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521939108",
+          "uid": "501",
+          "mode": "33152",
+          "size": "20715",
+          "mtimeNs": "1793731013073581392",
+          "ctimeNs": "1793731013073581392"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 20715
+      },
+      {
+        "label": "I03",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-inner-launch-03.mjs",
+        "bytes": "7315",
+        "sha256": "bb76ddbd0d267523de5f9a7b6ab7e6e103d2cd483b16c864d9abe1978bb1d0f4",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521939151",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7315",
+          "mtimeNs": "1793731075573053249",
+          "ctimeNs": "1793731075573053249"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 7315
+      },
+      {
+        "label": "O03",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-outer-launch-03.mjs",
+        "bytes": "18785",
+        "sha256": "281681c02035e9295017957c4a232e75616ed038144e84a58a6699dc240c179b",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521939160",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18785",
+          "mtimeNs": "1793731084154258680",
+          "ctimeNs": "1793731084154258680"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 18785
+      },
+      {
+        "label": "output:launcher-package-tool-payload-candidate-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-candidate-02.json",
+        "bytes": "2493329",
+        "sha256": "07732216ad6bf5aa031dc6cc7837c07ca761d54afb9ebc7aeaebeead2395b47d",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940057",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2493329",
+          "mtimeNs": "1793732056241559747",
+          "ctimeNs": "1793732056241559747"
+        },
+        "bodyRead": true,
+        "method": "64KiB streaming SHA; no retained contents",
+        "readBytes": 2493329
+      },
+      {
+        "label": "output:launcher-package-tool-payload-result-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-result-02.json",
+        "bytes": "18483",
+        "sha256": "00024509d0f1970dba9bc13065dcf84d3c874fa6d25f7bfd0e6d4688cbc22549",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940058",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18483",
+          "mtimeNs": "1793732056374415998",
+          "ctimeNs": "1793732056374415998"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 18483
+      },
+      {
+        "label": "output:launcher-package-tool-payload-root-admission-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-admission-02.json",
+        "bytes": "7983",
+        "sha256": "5fc498ab90737fe1a05b1ea8ce3d64c3fa4af175735289b5d77812cbc25fafb3",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940064",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7983",
+          "mtimeNs": "1793732061434643892",
+          "ctimeNs": "1793732061434643892"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 7983
+      },
+      {
+        "label": "output:launcher-package-tool-payload-worker-observed-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-worker-observed-02.json",
+        "bytes": "3209",
+        "sha256": "468f7e5ee83174a7820abcbaa8a6798c48e6cbb59eb39f804fc77b821aafc496",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940061",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3209",
+          "mtimeNs": "1793732056518215436",
+          "ctimeNs": "1793732056518215436"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 3209
+      },
+      {
+        "label": "output:launcher-package-tool-payload-worker-stdout-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-worker-stdout-02.txt",
+        "bytes": "3476",
+        "sha256": "510e07001a10cedebdde052da8434d5b2ec3fee0a6f851f6f2ee9941e9a6a68b",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940059",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3476",
+          "mtimeNs": "1793732056510543384",
+          "ctimeNs": "1793732056510543384"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 3476
+      },
+      {
+        "label": "output:launcher-package-tool-payload-worker-stderr-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-worker-stderr-02.txt",
+        "bytes": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940060",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1793732056514196113",
+          "ctimeNs": "1793732056514411827"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 0
+      },
+      {
+        "label": "output:launcher-package-tool-payload-supervisor-observed-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-supervisor-observed-02.json",
+        "bytes": "3764",
+        "sha256": "9cd7f4a4c7e9cf05284f8629929e1aa7f0a9bce1a9faa7060131b2c548ecea5f",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940067",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3764",
+          "mtimeNs": "1793732061668205767",
+          "ctimeNs": "1793732061668205767"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 3764
+      },
+      {
+        "label": "output:launcher-package-tool-payload-caller-stdout-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-caller-stdout-02.txt",
+        "bytes": "4634",
+        "sha256": "4ab209d0fbf2766b69a2c4d9061156d12036a315d66eb8379259d138c39e65c2",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940065",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4634",
+          "mtimeNs": "1793732061660449170",
+          "ctimeNs": "1793732061660449170"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 4634
+      },
+      {
+        "label": "output:launcher-package-tool-payload-caller-stderr-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-caller-stderr-02.txt",
+        "bytes": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "f7": {
+          "dev": "16777234",
+          "ino": "521940066",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1793732061664183902",
+          "ctimeNs": "1793732061664207653"
+        },
+        "bodyRead": true,
+        "method": "bounded full read",
+        "readBytes": 0
+      }
+    ],
+    "verifiedPinCount": 20,
+    "totalBytesReadIncludingStreamedDataset": 2733227,
+    "maxRetainedReadBufferBytes": 65536,
+    "runnerEvidenceSourceTextBytes": 32534,
+    "runnerEvidenceSourceTextSha256": "d0d5b741d81b408e43cb1e18ff5ab53f58975c6ccab6ed66fcc87c7998dd346d",
+    "runnerEvidenceMarkedArchiveOnlyAndNotReplayAuthorization": true,
+    "terminalBindingRecords59SmallPinRechecks": true,
+    "terminalBindingRecordsNodeAndSystemShellIdentityMatched": true,
+    "finalLaunchReviewPin": {
+      "label": "finalLaunchReview",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-final-launch-strong-review-03.json",
+      "bytes": "41740",
+      "sha256": "e68126ceb59d7750689417a323cd3ffbce8a17bc24176c2425b165a973e65097",
+      "f7": {
+        "dev": "16777234",
+        "ino": "521939732",
+        "uid": "501",
+        "mode": "33152",
+        "size": "41740",
+        "mtimeNs": "1793731692670609768",
+        "ctimeNs": "1793731692670624268"
+      },
+      "bodyRead": true,
+      "method": "bounded full read",
+      "readBytes": 41740
+    },
+    "wordingAddendumPin": {
+      "label": "finalLaunchWordingAddendum",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-final-launch-strong-review-03-addendum-01.json",
+      "bytes": "2579",
+      "sha256": "80a10849d71254919f6c8a9748443064f4f910abe45965003eca53cd9b31d075",
+      "f7": {
+        "dev": "16777234",
+        "ino": "521939791",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2579",
+        "mtimeNs": "1793731858831102281",
+        "ctimeNs": "1793731858831114823"
+      },
+      "bodyRead": true,
+      "method": "bounded full read",
+      "readBytes": 2579
+    },
+    "rawToolReturnFilesMatchedTheirBoundRootGo": true,
+    "currentEntryAndPreflightSourcesRemainSpentAndImmutable": true
+  },
+  "reviewReferences": [
+    {
+      "name": "code-simplification",
+      "findings": 0
+    },
+    {
+      "name": "security-and-hardening",
+      "findings": 0
+    },
+    {
+      "name": "performance-optimization",
+      "findings": 0
+    }
+  ],
+  "scopeAndLimitations": {
+    "actualTargetFilesystemQueriesByThisReview": false,
+    "retiredPidQueriesByThisReview": false,
+    "sourceImportsOrExecutionByThisReview": false,
+    "testsOrProducerReplaysByThisReview": false,
+    "gitOrBeadsCommandsByThisReview": false,
+    "atomicSnapshot": false,
+    "sourcePayloadProvenanceAttested": false,
+    "sourceProjectionAdmitted": false,
+    "actualDependencyResolution": false,
+    "productionClosureAdmitted": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false,
+    "performanceClaim": "The 8.834 s watchdog duration and actor timings describe this bounded observation only; they are not a full build, staging, native menu-pause, or general performance benchmark."
+  },
+  "findings": []
+}
