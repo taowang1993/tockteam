@@ -1,0 +1,248 @@
+{
+  "schema": "launcher-package-builder-query-recovery-state/v1",
+  "head": "0c7cd2c0134cea19066a9de3d500271fcb703b99",
+  "actualQuerySpent": true,
+  "doNotReplayProducer": true,
+  "originalCaller": {
+    "name": "launcher-package-builder-declared-graph-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-caller-01.mjs",
+    "bytes": 22844,
+    "sha256": "8c65b5055b9cc81fc8ef1af35629880994dd9a1e5de8ebe4cd06790158b1fccb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521878937",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22844",
+      "mtimeNs": "1793668145804969835",
+      "ctimeNs": "1793668145804969835"
+    }
+  },
+  "worker": {
+    "name": "launcher-package-builder-declared-graph-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-worker-01.mjs",
+    "bytes": 12761,
+    "sha256": "da35c408e67d5f1e455ef6bf200b0ccdf56ce0b2694d89b4d051684cc3bd64e2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521878900",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12761",
+      "mtimeNs": "1793668049766608689",
+      "ctimeNs": "1793668049766608689"
+    }
+  },
+  "preflight": {
+    "name": "launcher-package-builder-declared-graph-read-only-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-read-only-preflight-01.json",
+    "bytes": 8716,
+    "sha256": "1699dd673b2f22b34f52afb8122e3fdb2b60352eedc0f888e57cd7f25c89975d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879159",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8716",
+      "mtimeNs": "1793668404119529886",
+      "ctimeNs": "1793668404119529886"
+    }
+  },
+  "external": {
+    "name": "launcher-package-builder-declared-graph-external-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-external-01.json",
+    "bytes": 3620,
+    "sha256": "bfb9a49bc67d3bc689acd28898400b7ac070c28c4528b0a5804076f46d80c881",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879171",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3620",
+      "mtimeNs": "1793668448254186563",
+      "ctimeNs": "1793668448254186563"
+    }
+  },
+  "candidate": {
+    "name": "launcher-package-builder-declared-graph-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-01.json",
+    "bytes": 314634,
+    "sha256": "c2f5f3bdfd0e9c620941d6386ee121008231ab154c1bc2bea5acfec7e026e42f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879170",
+      "uid": "501",
+      "mode": "33152",
+      "size": "314634",
+      "mtimeNs": "1793668448232422535",
+      "ctimeNs": "1793668448232422535"
+    }
+  },
+  "summary": {
+    "result": {
+      "name": "launcher-package-builder-declared-graph-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-01.json",
+      "bytes": 314634,
+      "sha256": "c2f5f3bdfd0e9c620941d6386ee121008231ab154c1bc2bea5acfec7e026e42f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879170",
+        "uid": "501",
+        "mode": "33152",
+        "size": "314634",
+        "mtimeNs": "1793668448232422535",
+        "ctimeNs": "1793668448232422535"
+      }
+    },
+    "traversalComplete": false,
+    "nodes": null,
+    "edges": null,
+    "missingAliases": [
+      "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign"
+    ],
+    "witnessRows": 1006,
+    "retainedWitnessJsonBytes": 310403,
+    "retainedGraphJsonBytes": 0,
+    "sourceSealed": true,
+    "allOriginalBaselineAndInputsStableAfterWrite": true,
+    "noChildProcesses": true,
+    "toolExecutionAdmitted": false
+  },
+  "originalToolFailure": {
+    "name": "launcher-package-builder-declared-graph-original-tool-return-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-original-tool-return-01.json",
+    "bytes": 1556,
+    "sha256": "0cb2e2091edda738fc693a1cbbf3c1871ac5bced5571f4d4a198a5445d125da8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879235",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1556",
+      "mtimeNs": "1793668524874300894",
+      "ctimeNs": "1793668524874300894"
+    }
+  },
+  "correctedBindingTranscript": {
+    "name": "launcher-package-builder-declared-graph-query-binding-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-query-binding-review-02.json",
+    "bytes": 2259,
+    "sha256": "620fbf632a4603448c52ba086440a2b7ebb08d3f8a529b8f4d58e7fa07a175ab",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879236",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2259",
+      "mtimeNs": "1793668524878957154",
+      "ctimeNs": "1793668524878957154"
+    }
+  },
+  "capturedIdentityHelper": {
+    "name": "launcher-package-captured-identity-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.mjs",
+    "bytes": 419,
+    "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879293",
+      "uid": "501",
+      "mode": "33152",
+      "size": "419",
+      "mtimeNs": "1793668634695328181",
+      "ctimeNs": "1793668634695328181"
+    }
+  },
+  "strictPrototypeBefore": {
+    "name": "launcher-package-captured-identity-prototype-strict-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-prototype-strict-01.mjs",
+    "bytes": 138,
+    "sha256": "309287e06c9839922c2d76f2062830929afaf227accb0750918c520ca69c5f2c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879305",
+      "uid": "501",
+      "mode": "33152",
+      "size": "138",
+      "mtimeNs": "1793668634691646363",
+      "ctimeNs": "1793668634691646363"
+    }
+  },
+  "regressionTest": {
+    "name": "launcher-package-captured-identity-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.test.mjs",
+    "bytes": 898,
+    "sha256": "59d21c7c2d48655dad915e27f43bf984ce872877d72484ef614181e1387d08e3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879294",
+      "uid": "501",
+      "mode": "33152",
+      "size": "898",
+      "mtimeNs": "1793668607499177312",
+      "ctimeNs": "1793668607499177312"
+    }
+  },
+  "red": {
+    "name": "launcher-package-captured-identity-red-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-red-01.json",
+    "bytes": 4578,
+    "sha256": "42ce457f6350c34196f5e01257934f381aafbd0e3203fcf801c5f26e5958ba6a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879300",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4578",
+      "mtimeNs": "1793668619397414287",
+      "ctimeNs": "1793668619397414287"
+    }
+  },
+  "green": {
+    "name": "launcher-package-captured-identity-green-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-green-01.json",
+    "bytes": 3162,
+    "sha256": "08abc0251d0ff6360240f891236c3700cad679566aff356803a15debc3c2d156",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879308",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3162",
+      "mtimeNs": "1793668642518565074",
+      "ctimeNs": "1793668642518565074"
+    }
+  },
+  "noRootAdmissionYet": true,
+  "next": "Create new SAVED-result consumer using assertCapturedIdentity, retain original caller/proofs. Review then consume existing candidate/external only; never invoke producer/caller again.",
+  "confirmedToolingFindings": [
+    {
+      "priority": "P2",
+      "issue": "Parser VM object prototypes caused strict full7 equality to reject identical field values.",
+      "status": "Helper fixed with genuine RED1fail/2pass→GREEN3; saved consumer integration pending."
+    },
+    {
+      "priority": "P3",
+      "issue": "Binding-review01 transcript was serialized as object+newline, 16B plain text.",
+      "status": "Original preserved; corrected02 JSON created. Good reviewed8716B preflight was the actual scope input."
+    }
+  ],
+  "noEvidenceOfPhysicalSourceDrift": true,
+  "noProductFinding": true,
+  "wholeGoalComplete": false,
+  "badBinding": {
+    "name": "launcher-package-builder-declared-graph-query-binding-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-query-binding-review-01.json",
+    "bytes": 16,
+    "sha256": "1ab13faf339990f514dbf36562ad296692be80608d9010591b46e11f7d93a3f2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879168",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16",
+      "mtimeNs": "1793668447860216453",
+      "ctimeNs": "1793668447860216453"
+    }
+  }
+}

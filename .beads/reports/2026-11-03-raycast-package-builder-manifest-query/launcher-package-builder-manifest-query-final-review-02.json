@@ -1,0 +1,86 @@
+{
+  "schema": "launcher-package-builder-manifest-query-final-review/v1",
+  "reviewer": "saved_link_graph_review",
+  "allThreeReferencesApplied": true,
+  "confirmedRemainingNewFindings": 0,
+  "fixedToolingFindings": 2,
+  "inheritedOpenArchitectureGate": 1,
+  "savedConsumer": {
+    "name": "launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "bytes": 26195,
+    "sha256": "8334cace28bd4fba576790e8364d2e56acf8da45110e56cb83c1dcce3225113c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879371",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26195",
+      "mtimeNs": "1793668871461017481",
+      "ctimeNs": "1793668871461017481"
+    }
+  },
+  "savedAdmission": {
+    "name": "launcher-package-builder-declared-graph-root-admission-saved-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-root-admission-saved-01.json",
+    "bytes": 7487,
+    "sha256": "182f68a0c58a95c9ffa679ea4c80495bb90f7b06156daa87e4827637a5c77f48",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879603",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7487",
+      "mtimeNs": "1793668965563266926",
+      "ctimeNs": "1793668965563266926"
+    }
+  },
+  "observedSavedTerminal": {
+    "name": "launcher-package-builder-declared-graph-saved-consumer-observed-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-observed-terminal-01.json",
+    "bytes": 5322,
+    "sha256": "c4c7d05cfb67ba719605032d35b4d97b238ac55190216a31fd20f930a0a39799",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879631",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5322",
+      "mtimeNs": "1793669063768162021",
+      "ctimeNs": "1793669063768162021"
+    }
+  },
+  "classification": {
+    "name": "launcher-package-builder-missing-alias-classification-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-missing-alias-classification-01.json",
+    "bytes": 5130,
+    "sha256": "41dc63f062ca1f6485b237f7078708485e437b9982a985ee02e707e86b7bf466",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879647",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5130",
+      "mtimeNs": "1793669116935297702",
+      "ctimeNs": "1793669116935297702"
+    }
+  },
+  "summary": "Observed saved consumer0; 1006 sealed rows615dirs111manifests279aliases1absent. Candidate/external unchanged. Optional @electron/windows-sign ^1.1.2 declaration captured from one pinned electron-winstaller5.4.0 manifest; no os field, main lib/index.js. Mac reachability unverified. Original producer/caller not replayed. P2cross-realm and P3serialization fixed; legacy frozen-lockfile P1 open.",
+  "classifierTerminalNote": "The classifier's observed status0, source and result are bound by the completed terminal receipt.",
+  "classifierTerminal": {
+    "name": "launcher-package-builder-missing-alias-classification-observed-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-missing-alias-classification-observed-terminal-01.json",
+    "bytes": 2289,
+    "sha256": "30082d3ae86070788896aa24e0c88ae62e5999e80cfc61c18b1d1eee1f6a404b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879800",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2289",
+      "mtimeNs": "1793669430241779756",
+      "ctimeNs": "1793669430241779756"
+    }
+  },
+  "publicationReview": "Independent final report review found0material findings. Publication cleanup refreshes this note and directly binds all P3 evidence in state02; no behavior or query changed."
+}

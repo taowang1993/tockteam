@@ -1,0 +1,100 @@
+{
+  "schema": "launcher-package-builder-saved-consumer-review/v1",
+  "reviewer": "saved_link_graph_review",
+  "confirmedRemainingFindings": 0,
+  "allThreeReviewReferencesApplied": true,
+  "source": {
+    "name": "launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "bytes": 26195,
+    "sha256": "8334cace28bd4fba576790e8364d2e56acf8da45110e56cb83c1dcce3225113c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879371",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26195",
+      "mtimeNs": "1793668871461017481",
+      "ctimeNs": "1793668871461017481"
+    }
+  },
+  "identityHelper": {
+    "name": "launcher-package-captured-identity-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.mjs",
+    "bytes": 419,
+    "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879293",
+      "uid": "501",
+      "mode": "33152",
+      "size": "419",
+      "mtimeNs": "1793668634695328181",
+      "ctimeNs": "1793668634695328181"
+    }
+  },
+  "syntax": {
+    "name": "launcher-package-builder-declared-graph-saved-consumer-syntax-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-syntax-02.json",
+    "bytes": 580,
+    "sha256": "87dbd25c26aeaa722e885fe15b31e780969669eaf9890003815f4504d36e2005",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879573",
+      "uid": "501",
+      "mode": "33152",
+      "size": "580",
+      "mtimeNs": "1793668888450534282",
+      "ctimeNs": "1793668888450534282"
+    }
+  },
+  "regression": {
+    "test": {
+      "name": "launcher-package-captured-identity-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.test.mjs",
+      "bytes": 898,
+      "sha256": "59d21c7c2d48655dad915e27f43bf984ce872877d72484ef614181e1387d08e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879294",
+        "uid": "501",
+        "mode": "33152",
+        "size": "898",
+        "mtimeNs": "1793668607499177312",
+        "ctimeNs": "1793668607499177312"
+      }
+    },
+    "red": {
+      "name": "launcher-package-captured-identity-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-red-01.json",
+      "bytes": 4578,
+      "sha256": "42ce457f6350c34196f5e01257934f381aafbd0e3203fcf801c5f26e5958ba6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879300",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4578",
+        "mtimeNs": "1793668619397414287",
+        "ctimeNs": "1793668619397414287"
+      }
+    },
+    "green": {
+      "name": "launcher-package-captured-identity-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-green-01.json",
+      "bytes": 3162,
+      "sha256": "08abc0251d0ff6360240f891236c3700cad679566aff356803a15debc3c2d156",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879308",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3162",
+        "mtimeNs": "1793668642518565074",
+        "ctimeNs": "1793668642518565074"
+      }
+    }
+  },
+  "confirmedFixedFinding": "P2: cross-realm identity comparisons in saved-result consumer. All five parser VM row.identity comparisons now use the strict own-field comparator; native JSON baseline comparisons remain unchanged.",
+  "limits": "Consumes existing captured candidate/external only; no producer/caller import or execution, no semantic graph/tool admission. Reviewer did not run the consumer."
+}

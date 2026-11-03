@@ -1,0 +1,97 @@
+{
+  "schema": "launcher-package-builder-declared-graph-saved-consumer-observed-terminal/v1",
+  "source": {
+    "name": "launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "bytes": 26195,
+    "sha256": "8334cace28bd4fba576790e8364d2e56acf8da45110e56cb83c1dcce3225113c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879371",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26195",
+      "mtimeNs": "1793668871461017481",
+      "ctimeNs": "1793668871461017481"
+    }
+  },
+  "actualToolReturn": {
+    "chunk_id": "2a7122",
+    "wall_time_seconds": 0.672088833,
+    "exit_code": 0,
+    "original_token_count": 445,
+    "output": "{\"admission\":{\"name\":\"launcher-package-builder-declared-graph-root-admission-saved-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-root-admission-saved-01.json\",\"bytes\":7487,\"sha256\":\"182f68a0c58a95c9ffa679ea4c80495bb90f7b06156daa87e4827637a5c77f48\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521879603\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7487\",\"mtimeNs\":\"1793668965563266926\",\"ctimeNs\":\"1793668965563266926\"}},\"externalTerminal\":{\"name\":\"launcher-package-builder-declared-graph-external-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-external-01.json\",\"bytes\":3620,\"sha256\":\"bfb9a49bc67d3bc689acd28898400b7ac070c28c4528b0a5804076f46d80c881\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521879171\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3620\",\"mtimeNs\":\"1793668448254186563\",\"ctimeNs\":\"1793668448254186563\"}},\"result\":{\"name\":\"launcher-package-builder-declared-graph-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-01.json\",\"bytes\":314634,\"sha256\":\"c2f5f3bdfd0e9c620941d6386ee121008231ab154c1bc2bea5acfec7e026e42f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521879170\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"314634\",\"mtimeNs\":\"1793668448232422535\",\"ctimeNs\":\"1793668448232422535\"}},\"traversalComplete\":false,\"nodes\":null,\"edges\":null,\"witnessRows\":1006,\"readSetCounts\":{\"directory\":615,\"manifest\":111,\"alias\":279,\"absent-alias\":1},\"missingAliases\":[\"/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign\"],\"allPostchecksPassed\":true,\"onlySavedResultConsumed\":true,\"actualProducerReplayed\":false,\"toolExecutionAdmitted\":false}\n"
+  },
+  "summary": {
+    "admission": {
+      "name": "launcher-package-builder-declared-graph-root-admission-saved-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-root-admission-saved-01.json",
+      "bytes": 7487,
+      "sha256": "182f68a0c58a95c9ffa679ea4c80495bb90f7b06156daa87e4827637a5c77f48",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879603",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7487",
+        "mtimeNs": "1793668965563266926",
+        "ctimeNs": "1793668965563266926"
+      }
+    },
+    "externalTerminal": {
+      "name": "launcher-package-builder-declared-graph-external-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-external-01.json",
+      "bytes": 3620,
+      "sha256": "bfb9a49bc67d3bc689acd28898400b7ac070c28c4528b0a5804076f46d80c881",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879171",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3620",
+        "mtimeNs": "1793668448254186563",
+        "ctimeNs": "1793668448254186563"
+      }
+    },
+    "result": {
+      "name": "launcher-package-builder-declared-graph-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-01.json",
+      "bytes": 314634,
+      "sha256": "c2f5f3bdfd0e9c620941d6386ee121008231ab154c1bc2bea5acfec7e026e42f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879170",
+        "uid": "501",
+        "mode": "33152",
+        "size": "314634",
+        "mtimeNs": "1793668448232422535",
+        "ctimeNs": "1793668448232422535"
+      }
+    },
+    "traversalComplete": false,
+    "nodes": null,
+    "edges": null,
+    "witnessRows": 1006,
+    "readSetCounts": {
+      "directory": 615,
+      "manifest": 111,
+      "alias": 279,
+      "absent-alias": 1
+    },
+    "missingAliases": [
+      "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign"
+    ],
+    "allPostchecksPassed": true,
+    "onlySavedResultConsumed": true,
+    "actualProducerReplayed": false,
+    "toolExecutionAdmitted": false
+  },
+  "observedStatus": 0,
+  "allPostchecksPassed": true,
+  "originalCallerFailurePreserved": true,
+  "actualProducerReplayed": false,
+  "capturedReadSetIndependentlyAdmitted": true,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

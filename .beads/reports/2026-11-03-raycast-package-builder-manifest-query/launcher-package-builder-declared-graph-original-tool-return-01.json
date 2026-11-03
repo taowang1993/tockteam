@@ -1,0 +1,7 @@
+{
+  "chunk_id": "396ebd",
+  "wall_time_seconds": 0.324453333,
+  "exit_code": 1,
+  "original_token_count": 346,
+  "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:\n\n{\n  ctimeNs: '1793240498802647719',\n  dev: '16777234',\n  ino: '482664120',\n  mode: '16877',\n  mtimeNs: '1793240498802647719',\n  size: '36096',\n  uid: '501'\n}\n\n    at verifyPhysicalRow (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:165:10)\n    at onRow (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:185:78)\n    at readPinnedJsonArray (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs:79:60)\n    at readAndVerifySet (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:183:19)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:194:19\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: {\n    dev: '16777234',\n    ino: '482664120',\n    uid: '501',\n    mode: '16877',\n    size: '36096',\n    mtimeNs: '1793240498802647719',\n    ctimeNs: '1793240498802647719'\n  },\n  expected: {\n    dev: '16777234',\n    ino: '482664120',\n    uid: '501',\n    mode: '16877',\n    size: '36096',\n    mtimeNs: '1793240498802647719',\n    ctimeNs: '1793240498802647719'\n  },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+}

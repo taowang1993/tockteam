@@ -1,0 +1,149 @@
+{
+  "schema": "launcher-package-builder-missing-alias-classification/v1",
+  "head": "0c7cd2c0134cea19066a9de3d500271fcb703b99",
+  "savedCandidate": {
+    "name": "launcher-package-builder-declared-graph-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-01.json",
+    "bytes": 314634,
+    "sha256": "c2f5f3bdfd0e9c620941d6386ee121008231ab154c1bc2bea5acfec7e026e42f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879170",
+      "uid": "501",
+      "mode": "33152",
+      "size": "314634",
+      "mtimeNs": "1793668448232422535",
+      "ctimeNs": "1793668448232422535"
+    }
+  },
+  "savedAdmission": {
+    "name": "launcher-package-builder-declared-graph-root-admission-saved-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-root-admission-saved-01.json",
+    "bytes": 7487,
+    "sha256": "182f68a0c58a95c9ffa679ea4c80495bb90f7b06156daa87e4827637a5c77f48",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879603",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7487",
+      "mtimeNs": "1793668965563266926",
+      "ctimeNs": "1793668965563266926"
+    }
+  },
+  "observedTerminal": {
+    "name": "launcher-package-builder-declared-graph-saved-consumer-observed-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-observed-terminal-01.json",
+    "bytes": 5322,
+    "sha256": "c4c7d05cfb67ba719605032d35b4d97b238ac55190216a31fd20f930a0a39799",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879631",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5322",
+      "mtimeNs": "1793669063768162021",
+      "ctimeNs": "1793669063768162021"
+    }
+  },
+  "metadataSeal": {
+    "rows": 1006,
+    "bytes": 314634,
+    "sha256": "c2f5f3bdfd0e9c620941d6386ee121008231ab154c1bc2bea5acfec7e026e42f",
+    "complete": true
+  },
+  "selectedManifest": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller/package.json",
+    "bytes": 1584,
+    "sha256": "00208e3bf724e68bdc13f72339daff74f8a411a8d3e416cb2b324cf14ed89ec7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "505750284",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1584",
+      "mtimeNs": "1788208894007114606",
+      "ctimeNs": "1793240498480108127"
+    }
+  },
+  "selectedCapturedRows": {
+    "manifest": {
+      "kind": "manifest",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller/package.json",
+      "bytes": 1584,
+      "sha256": "00208e3bf724e68bdc13f72339daff74f8a411a8d3e416cb2b324cf14ed89ec7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "505750284",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1584",
+        "mtimeNs": "1788208894007114606",
+        "ctimeNs": "1793240498480108127"
+      }
+    },
+    "root": {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller",
+      "identity": {
+        "dev": "16777234",
+        "ino": "505750157",
+        "uid": "501",
+        "mode": "16877",
+        "size": "352",
+        "mtimeNs": "1793240498480590058",
+        "ctimeNs": "1793240498480724354"
+      }
+    },
+    "missingParent": {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482669332",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706542606002863",
+        "ctimeNs": "1792706542606002863"
+      }
+    },
+    "absence": {
+      "kind": "absent-alias",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign"
+    }
+  },
+  "dependency": "@electron/windows-sign",
+  "missingAlias": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign",
+  "declarations": [
+    {
+      "kind": "optionalDependencies",
+      "specifier": "^1.1.2"
+    }
+  ],
+  "manifestData": {
+    "name": "electron-winstaller",
+    "version": "5.4.0",
+    "main": "lib/index.js",
+    "engines": {
+      "node": ">=8.0.0"
+    },
+    "dependencies": {
+      "@electron/asar": "^3.2.1",
+      "debug": "^4.1.1",
+      "fs-extra": "^7.0.1",
+      "lodash": "^4.17.21",
+      "temp": "^0.9.0"
+    },
+    "optionalDependencies": {
+      "@electron/windows-sign": "^1.1.2"
+    }
+  },
+  "capturedIdentityAndShaMatchedBeforeAndAfter": true,
+  "noQueryReplayed": true,
+  "staticDeclarationsOnly": true,
+  "macRouteReachabilityProven": false,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

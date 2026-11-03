@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "GREEN captured full7 identity across parser context",
+  "head": "0c7cd2c0134cea19066a9de3d500271fcb703b99",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T01:17:22.374Z",
+  "finished": "2026-11-03T01:17:22.518Z",
+  "pins": [
+    {
+      "name": "launcher-package-captured-identity-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.mjs",
+      "bytes": 419,
+      "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879293",
+        "uid": "501",
+        "mode": "33152",
+        "size": "419",
+        "mtimeNs": "1793668634695328181",
+        "ctimeNs": "1793668634695328181"
+      }
+    },
+    {
+      "name": "launcher-package-captured-identity-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.test.mjs",
+      "bytes": 898,
+      "sha256": "59d21c7c2d48655dad915e27f43bf984ce872877d72484ef614181e1387d08e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879294",
+        "uid": "501",
+        "mode": "33152",
+        "size": "898",
+        "mtimeNs": "1793668607499177312",
+        "ctimeNs": "1793668607499177312"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: accepts the same captured full identity from the parser context\nok 1 - accepts the same captured full identity from the parser context\n  ---\n  duration_ms: 1.073083\n  type: 'test'\n  ...\n# Subtest: rejects a changed captured identity field across contexts\nok 2 - rejects a changed captured identity field across contexts\n  ---\n  duration_ms: 1.264792\n  type: 'test'\n  ...\n# Subtest: rejects an extra captured identity field across contexts\nok 3 - rejects an extra captured identity field across contexts\n  ---\n  duration_ms: 0.443083\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.353917\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

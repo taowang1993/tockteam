@@ -1,0 +1,45 @@
+{
+  "schema": "launcher-package-builder-missing-alias-classification-observed-terminal/v1",
+  "source": {
+    "name": "launcher-package-builder-missing-alias-classification-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-missing-alias-classification-01.mjs",
+    "bytes": 13655,
+    "sha256": "189c0b103b94883ae7d22cfc61c4f639c1ce9108fb2b6a50dea95a57908a39cd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879645",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13655",
+      "mtimeNs": "1793669116524360250",
+      "ctimeNs": "1793669116524360250"
+    }
+  },
+  "result": {
+    "name": "launcher-package-builder-missing-alias-classification-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-missing-alias-classification-01.json",
+    "bytes": 5130,
+    "sha256": "41dc63f062ca1f6485b237f7078708485e437b9982a985ee02e707e86b7bf466",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879647",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5130",
+      "mtimeNs": "1793669116935297702",
+      "ctimeNs": "1793669116935297702"
+    }
+  },
+  "actualToolReturn": {
+    "chunk_id": "db8433",
+    "wall_time_seconds": 0.319665084,
+    "exit_code": 0,
+    "original_token_count": 175,
+    "output": "{\"result\":{\"name\":\"launcher-package-builder-missing-alias-classification-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-missing-alias-classification-01.json\",\"bytes\":5130,\"sha256\":\"41dc63f062ca1f6485b237f7078708485e437b9982a985ee02e707e86b7bf466\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521879647\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5130\",\"mtimeNs\":\"1793669116935297702\",\"ctimeNs\":\"1793669116935297702\"}},\"package\":\"electron-winstaller\",\"version\":\"5.4.0\",\"dependency\":\"@electron/windows-sign\",\"declarations\":[{\"kind\":\"optionalDependencies\",\"specifier\":\"^1.1.2\"}],\"os\":null,\"main\":\"lib/index.js\",\"macRouteReachabilityProven\":false,\"noQueryReplayed\":true}\n"
+  },
+  "observedStatus": 0,
+  "noQueryReplayed": true,
+  "onlySelectedCapturedManifestRead": true,
+  "macRouteReachabilityProven": false,
+  "toolExecutionAdmitted": false
+}

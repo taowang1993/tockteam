@@ -1,0 +1,53 @@
+{
+  "schema": "launcher-package-builder-manifest-query-binding-review/v1",
+  "reviewer": "saved_link_graph_review",
+  "confirmedBindingMismatches": 0,
+  "preflight": {
+    "name": "launcher-package-builder-declared-graph-read-only-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-read-only-preflight-01.json",
+    "bytes": 8716,
+    "sha256": "1699dd673b2f22b34f52afb8122e3fdb2b60352eedc0f888e57cd7f25c89975d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879159",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8716",
+      "mtimeNs": "1793668404119529886",
+      "ctimeNs": "1793668404119529886"
+    }
+  },
+  "worker": {
+    "name": "launcher-package-builder-declared-graph-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-worker-01.mjs",
+    "bytes": 12761,
+    "sha256": "da35c408e67d5f1e455ef6bf200b0ccdf56ce0b2694d89b4d051684cc3bd64e2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521878900",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12761",
+      "mtimeNs": "1793668049766608689",
+      "ctimeNs": "1793668049766608689"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-builder-declared-graph-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-caller-01.mjs",
+    "bytes": 22844,
+    "sha256": "8c65b5055b9cc81fc8ef1af35629880994dd9a1e5de8ebe4cd06790158b1fccb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521878937",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22844",
+      "mtimeNs": "1793668145804969835",
+      "ctimeNs": "1793668145804969835"
+    }
+  },
+  "head": "0c7cd2c0134cea19066a9de3d500271fcb703b99",
+  "summary": "All final source/runtime/reader/parser pins, output paths and limits matched the reviewed code. Read-only query only; package execution and owner GO false. Reviewer performed data-only check before actual run.",
+  "serializationDiagnostic": "Original01 leaf was incorrectly serialized as [object Object] plus newline; it is preserved unmodified. This02 is the corrected JSON transcript; it grants no new execution."
+}
