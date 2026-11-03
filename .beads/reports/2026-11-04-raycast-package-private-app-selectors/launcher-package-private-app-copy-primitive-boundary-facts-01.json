@@ -1,0 +1,49 @@
+{
+  "schema": "private-app-copy-primitive-boundary-facts/v1",
+  "source": {
+    "name": "launcher-package-file-copy-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+    "bytes": 9360,
+    "sha256": "86c7e83f1bc51bec0385a9bc2e0a51c45d0d3dfedd736ac76ab20902c192d74a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521813881",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9360",
+      "mtimeNs": "1793617478953391683",
+      "ctimeNs": "1793617478953391683"
+    }
+  },
+  "sourceReadAsDataOnly": true,
+  "noCopyOrFixtureExecuted": true,
+  "existingPrimitive": "copyPinnedFile",
+  "chunkBytes": 65536,
+  "wholeSourceBodyRetained": false,
+  "sourceByteLimitRule": "Authenticated exact source.bytes is a nonnegative safe integer <= Number.MAX_SAFE_INTEGER-1; the 65536 constant is the streaming buffer size, not a whole-file byte limit.",
+  "requiredCallerEvidence": [
+    "Exact absolute canonical source path, full7 identity, exact byte count and SHA-256.",
+    "User-owned regular source file with nlink=1; original source metadata alone is not current identity evidence.",
+    "An already existing authenticated destination parent and synchronous source/destination ancestor/owner guards.",
+    "Authenticated source mode preserved exactly in a new exclusive destination inode.",
+    "Complete independently checked source/tree seals and complete destination readback/tree inventory before any builder consumes output."
+  ],
+  "observedFileLevelChecks": [
+    "source/destination ancestor and full identity guards around reads/writes",
+    "exact source byte bound plus EOF and source SHA-256 while streaming",
+    "short writes completed with progress checks",
+    "file fsync, source/destination close status, destination byte-count and final identity checks"
+  ],
+  "returnedOutputIsProvisional": true,
+  "destinationBodyHashOrWholeTreeAcceptanceIsNotEstablishedByPrimitive": true,
+  "destinationBytesVerifiedReceiptRemainsFalse": true,
+  "wholeTreeCopiesStructuralCreationLinkSelectionSigningAndCleanupAreCallerResponsibilities": true,
+  "normalRetainedFileCapStill65536": true,
+  "normalCopyStreamingChunkUnchanged65536": true,
+  "notAuthorizationToCopyLargeFiles": true,
+  "currentSourcePayloadAndDestinationInventoryStillMissing": true,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

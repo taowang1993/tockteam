@@ -1,0 +1,167 @@
+{
+  "schema": "launcher-package-private-app-selectors-launch-review-addendum/v1",
+  "createdAt": "2026-11-03T23:03:04.392Z",
+  "supersedes": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-source-review-01.json",
+    "pin": {
+      "bytes": 9449,
+      "sha256": "7e6aed77c744e31239afa279210ec6728e9f749be31cd686bff38c5e1af2bf75",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966656",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9449",
+        "mtimeNs": "1793746485089841922",
+        "ctimeNs": "1793746485089841922"
+      }
+    },
+    "scope": "clarifies only the external Node process-environment condition; original selector source/test review and zero-material-finding assessment remain unchanged"
+  },
+  "reviewReferencesApplied": [
+    "references/code-simplification.md",
+    "references/security-and-hardening.md",
+    "references/performance-optimization.md"
+  ],
+  "evidence": {
+    "history": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-launch-environment-history-01.json",
+      "bytes": 15461,
+      "sha256": "eb4080f98e051ccc38e774ceb260fc4477cca4f9f474086cdb3995928d4b279e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15461",
+        "mtimeNs": "1793746623114873657",
+        "ctimeNs": "1793746623114873657"
+      }
+    },
+    "preflightClassification": {
+      "outerAttempted": true,
+      "childSpawnReached": false,
+      "preparationSourceEvaluated": false,
+      "outputCreated": false,
+      "nodeBodyStreamingReached": false,
+      "reason": "Unexpected __CF_USER_TEXT_ENCODING observed after clean env-i launch; exact-five runtime-key assertion rejected before checkRuntime/spawn. Not a producer or TDD RED. Previous generic spent-on-outer-exit flag corrected from source/stack evidence.",
+      "counts": {
+        "global": 46,
+        "private": 33
+      }
+    },
+    "failedOuterExitCode": 1,
+    "readOnlyControlReturns": [
+      {
+        "role": "system-env-five-explicit-arguments",
+        "chunk_id": "a02732",
+        "wall_time_seconds": 0.000006125,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "HOME=/Users/taowang\nPATH=/usr/bin:/bin\nLANG=C\nLC_ALL=C\nNODE_DISABLE_COMPILE_CACHE=1\n"
+      },
+      {
+        "role": "fixed-node-immediate-environment-no-project-import",
+        "chunk_id": "7118de",
+        "wall_time_seconds": 0.000005708,
+        "exit_code": 0,
+        "original_token_count": 93,
+        "output": "{\"execPath\":\"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\"version\":\"v24.20.0\",\"argv\":[\"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\"],\"execArgv\":[\"--input-type=module\"],\"environment\":{\"HOME\":\"/Users/taowang\",\"PATH\":\"/usr/bin:/bin\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"NODE_DISABLE_COMPILE_CACHE\":\"1\",\"__CF_USER_TEXT_ENCODING\":\"0x1F5:0x0:0x52\"}}\n"
+      }
+    ],
+    "preparationSource10875Evaluated": false,
+    "childSpawnReached": false,
+    "candidateOutputCreated": false,
+    "source8473AndTestsUnchanged": true,
+    "testsReplayed": false
+  },
+  "environmentObservation": {
+    "explicitEnvIArguments": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    },
+    "explicitEnvArgumentCount": 5,
+    "explicitEnvControlMatchedExactly": true,
+    "fixedNodeProcessEnvironment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+    },
+    "observedRuntimeEnvironmentKeyCount": 6,
+    "additionalObservedRuntimeKey": "__CF_USER_TEXT_ENCODING",
+    "additionalObservedRuntimeValue": "0x1F5:0x0:0x52",
+    "observationWasBeforeProjectImports": true,
+    "nativeOriginInspected": false,
+    "hostileHookHistoryProven": false
+  },
+  "reviewedNodePinForRootPreflight": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "bodyStreamedDuringFailedAttempt": false
+  },
+  "safetyJudgment": {
+    "exactMeasuredRuntimeAllowanceIsAcceptableForThisOneBoundedPreparationPreflight": true,
+    "explicitEnvIStillMustContainExactlyFiveSuppliedEntries": true,
+    "processEnvironmentMustEqualExactlyThoseFivePlusTheSingleObservedKeyValue": true,
+    "rejectAnyOtherKeyOrValue": true,
+    "rejectNODE_OPTIONS": true,
+    "rejectNODE_PATH": true,
+    "requireFixedNodePathAndVersion": true,
+    "requireExecArgvExactly": [
+      "--input-type=module"
+    ],
+    "requireFreshNoPreloadOrLoaderLaunch": true,
+    "requireNodeBodyStreamHashAndEOFBeforeAnyPreparationChildSpawn": true,
+    "requireRecheckingSourceInputHeadAndOutputAbsenceBeforeSpawn": true,
+    "allowanceIsNotANativeProvenanceOrHostileRuntimeProof": true
+  },
+  "findings": [
+    {
+      "severity": "P3",
+      "status": "preflight-only configuration correction needed",
+      "summary": "The prior outer gate compared process.env to only the five explicit env-i arguments and failed closed on the exact locally observed startup key before hashing Node or spawning the preparation source. Permit only the measured six-key runtime map while keeping the explicit env-i command at five entries; do not broaden the allowlist."
+    }
+  ],
+  "priorWriterMetadata": {
+    "earlierSelectorReviewWriter": {
+      "rawNestedChunkAndWallTimeRetained": false,
+      "completeFailedReturnClaimed": false,
+      "knownError": "A pre-write assertion expected unresolved dependency windows-sign; the saved normalized row is @electron/windows-sign."
+    },
+    "addendumWriterAttempt1": {
+      "artifactCreated": false,
+      "chunkId": "7e858b",
+      "wallTimeSeconds": 0.000006542,
+      "exitCode": 1,
+      "originalTokenCount": 233,
+      "error": "saved control/failed-return status differs; actual history key is actualReadOnlyControlReturns",
+      "sourcePreservedUnderUniqueStoreKey": true,
+      "sourceCharacters": 8216
+    }
+  },
+  "authority": {
+    "thisAddendumExecutesNothing": true,
+    "preparationInvocationAuthorizedByThisReview": false,
+    "actualSelectorsAdmitted": false,
+    "copyOrMaterializationAuthorized": false,
+    "packageExecutionAuthorized": false,
+    "packageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}

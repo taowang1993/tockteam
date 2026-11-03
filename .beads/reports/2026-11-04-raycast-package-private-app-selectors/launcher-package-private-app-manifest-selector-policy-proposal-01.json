@@ -1,0 +1,1134 @@
+{
+  "schema": "launcher-package-private-app-manifest-selector-policy-proposal/v1",
+  "reviewStatus": "proposal-only; Root architecture review required",
+  "scope": {
+    "onlyBoundedSavedDataAndSmallFirstPartyManifestOrchestrationSourcesRead": true,
+    "oversizedLauncherPackagedSmokeRead": false,
+    "projectCodeImportedOrExecuted": false,
+    "testsProducersOriginalNodeModulesLargeGraphsLocksOrPayloadsQueried": false,
+    "currentFilesystemProjectionOrSelectorAdmission": false
+  },
+  "evidencePins": [
+    {
+      "role": "saved root-manifest to seed correlation",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-root-manifest-saved-seed-correlation-01.json",
+      "bytes": 4788,
+      "sha256": "5934cb04ef359eaba07f16f39d24264f99f5c17121bf69101c69bf7243476f66",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521963787",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4788",
+        "mtimeNs": "1793743413522020673",
+        "ctimeNs": "1793743413522020673"
+      }
+    },
+    {
+      "role": "private layout candidate summary",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-skeleton-candidate-01.json",
+      "bytes": 31744,
+      "sha256": "6b2436bcbd5fc1782bbcdf4a97ee6f5dc3f1067b299cc633a5d9712f06027369",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521954145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "31744",
+        "mtimeNs": "1793742803699883651",
+        "ctimeNs": "1793742803699883651"
+      }
+    },
+    {
+      "role": "saved production lock reachability candidate",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reachability-candidate-01.json",
+      "bytes": 26397,
+      "sha256": "9ea3f725f7a595e6759e2467704cbfc7d7e9031a134412d7314fe28ad1edb89f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521900928",
+        "uid": "501",
+        "mode": "33152",
+        "size": "26397",
+        "mtimeNs": "1793685184134978377",
+        "ctimeNs": "1793685184134978377"
+      }
+    },
+    {
+      "role": "source observation coverage candidate",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-candidate-01.json",
+      "bytes": 22880,
+      "sha256": "834eed7d83aafc351b4c1f3b5de9740ed79cc1513b892ca7593c28291a184ce4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948288",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22880",
+        "mtimeNs": "1793734914478599854",
+        "ctimeNs": "1793734914478599854"
+      }
+    },
+    {
+      "role": "coverage shard 01",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-01.json",
+      "bytes": 22870,
+      "sha256": "aab1704a5f402ba94779f36462d36b4b160e33709bb721613a8eb1ab03d3626c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948282",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22870",
+        "mtimeNs": "1793734914454704434",
+        "ctimeNs": "1793734914454704434"
+      }
+    },
+    {
+      "role": "coverage shard 02",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-02.json",
+      "bytes": 23362,
+      "sha256": "0a77a249f76c4c3982201525a0617938143576fb67919469f1e8d639b9463f1c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23362",
+        "mtimeNs": "1793734914458343844",
+        "ctimeNs": "1793734914458343844"
+      }
+    },
+    {
+      "role": "coverage shard 03",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-03.json",
+      "bytes": 22322,
+      "sha256": "6e2058ad1b5f898dd0af05db96195c9e255b6a9dd2b984bc775aa1802e77d53d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948284",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22322",
+        "mtimeNs": "1793734914462410346",
+        "ctimeNs": "1793734914462410346"
+      }
+    },
+    {
+      "role": "coverage shard 04",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-04.json",
+      "bytes": 22237,
+      "sha256": "022a99fdbefd7c9624bbfc1603e5f05858c8049bcffa0bd9721dd7091baead72",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948285",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22237",
+        "mtimeNs": "1793734914466248177",
+        "ctimeNs": "1793734914466248177"
+      }
+    },
+    {
+      "role": "coverage shard 05",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-05.json",
+      "bytes": 22282,
+      "sha256": "a161ff37b843517f5a7431b14712e509ce6cba94ca6d0946a833daa1bed132d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948286",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22282",
+        "mtimeNs": "1793734914470258928",
+        "ctimeNs": "1793734914470258928"
+      }
+    },
+    {
+      "role": "coverage shard 06",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-06.json",
+      "bytes": 4089,
+      "sha256": "506d79d18596b8ea7ecd23a3c5cab458b8cbbe57551b0020f4c3d29555a48a37",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948287",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4089",
+        "mtimeNs": "1793734914474088259",
+        "ctimeNs": "1793734914474088259"
+      }
+    },
+    {
+      "role": "current first-party package manifest",
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      }
+    },
+    {
+      "role": "existing private Mac package script",
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+      "bytes": 6738,
+      "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752",
+      "identity": {
+        "dev": "16777234",
+        "ino": "498790448",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6738",
+        "mtimeNs": "1793317968365124689",
+        "ctimeNs": "1793317968365124689"
+      }
+    },
+    {
+      "role": "existing compiled package dependency stage helper",
+      "path": "/Users/taowang/projects/tockteam/scripts/stage-package-dependencies.mjs",
+      "bytes": 4799,
+      "sha256": "533fed4dd04bf3a4e63a4f30f333b4d51b797f90c4956879e77c176d0c45553f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "43481702",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4799",
+        "mtimeNs": "1792803386816756334",
+        "ctimeNs": "1792803386816756334"
+      }
+    }
+  ],
+  "observedFacts": {
+    "sourceHeads": {
+      "rootManifestCorrelation": "e6da62250ca5f70fbc06faa5f79ed5b91fc1cbbe",
+      "privateLayoutCandidate": "e6da62250ca5f70fbc06faa5f79ed5b91fc1cbbe",
+      "sourceObservationCoverageCandidate": "2fee5b648f4b0e1519594769c5ac29689071b25f",
+      "note": "These are saved observations from different times; they do not establish one atomic current filesystem state."
+    },
+    "packageManifest": {
+      "name": "@tockteam/desktop",
+      "version": "0.1.14",
+      "private": true,
+      "type": "module",
+      "main": "dist/main.js",
+      "productName": "TockTeam Desktop",
+      "bin": {
+        "tockteam": "bin/tockteam"
+      },
+      "engines": {
+        "node": ">=24"
+      },
+      "dependencies": {
+        "color": "4.2.3",
+        "electron-updater": "6.8.3",
+        "fast-xml-parser": "5.7.0",
+        "fuse.js": "7.1.0",
+        "fuzzysort": "3.1.0",
+        "mathjs": "15.2.0",
+        "mdast-util-from-markdown": "2.0.3",
+        "mdast-util-gfm-table": "2.0.0",
+        "micromark-extension-gfm-table": "2.1.1",
+        "uuid": "14.0.0"
+      },
+      "optionalDependenciesFieldPresent": false,
+      "peerDependenciesFieldPresent": false,
+      "lifecycleScriptsPresent": false,
+      "otherFieldsPresentButNotResolvedByThisProposal": [
+        "exports",
+        "dsh",
+        "files",
+        "build",
+        "devDependencies",
+        "scripts"
+      ]
+    },
+    "rootSeedCorrelation": {
+      "schema": "root-manifest-saved-seed-correlation/v1",
+      "allTenRootManifestDependencyPairsMatchSavedSeeds": true,
+      "generatedPrivateAppManifestObserved": false,
+      "generatedPrivateAppManifestSelectorsEstablished": false,
+      "rootManifestCorrelationIsNotAnAppSelectorPolicy": true,
+      "exactTopLevelSelectorLinksNotObserved": true,
+      "dependencyBinShimsNotEstablished": true,
+      "optionalDependenciesFieldPresent": false,
+      "peerDependenciesFieldPresent": false,
+      "rootManifestBin": {
+        "tockteam": "bin/tockteam"
+      }
+    },
+    "productionReachability": {
+      "rootCount": 10,
+      "reachedSnapshots": 85,
+      "dependencyEntries": 155,
+      "optionalDependencyEntries": 2,
+      "edges": 157,
+      "unresolvedCases": 0,
+      "actualDependencyResolution": false,
+      "productionClosureAdmitted": false
+    },
+    "joinedCoverage": {
+      "productionRoots": 85,
+      "builderRoots": 262,
+      "exactSharedRoots": 17,
+      "toolOnlyRoots": 245,
+      "distinctUnionRoots": 330,
+      "atomicSnapshot": false,
+      "observationsAtDifferentTimes": true,
+      "payloadRecordsRevalidatedByThisJoin": false,
+      "sourceProjectionAdmitted": false
+    },
+    "privateLayoutSkeleton": {
+      "roots": 330,
+      "presentAliases": 548,
+      "unresolvedAliases": 1,
+      "sharedRoots": 17,
+      "sharedAliases": 10,
+      "unresolvedDeclaration": {
+        "edgeIndex": 279,
+        "dependency": "@electron/windows-sign",
+        "kind": "optionalDependencies",
+        "specifier": "^1.1.2",
+        "status": "missing",
+        "platformExemption": false
+      },
+      "missingPrerequisites": [
+        "outer-source-root-identity",
+        "structural-directory-identities",
+        "complete-selected-payload-seals",
+        "reviewed-source-selection-policy",
+        "direct-selector-evidence",
+        "complete-destination-inventory",
+        "unresolved-declaration-aliases"
+      ]
+    }
+  },
+  "proposal": {
+    "question": "Could a new explicit private app-input model avoid the oversized stock helper?",
+    "answer": "Potentially for manifest-and-selector planning, but it does not preserve the complete packaging pipeline by itself.",
+    "privateAppManifestContract": {
+      "exactCoreFieldsFromRootManifest": {
+        "name": "@tockteam/desktop",
+        "version": "0.1.14",
+        "private": true,
+        "type": "module",
+        "main": "dist/main.js",
+        "productName": "TockTeam Desktop",
+        "bin": {
+          "tockteam": "bin/tockteam"
+        },
+        "dependencies": {
+          "color": "4.2.3",
+          "electron-updater": "6.8.3",
+          "fast-xml-parser": "5.7.0",
+          "fuse.js": "7.1.0",
+          "fuzzysort": "3.1.0",
+          "mathjs": "15.2.0",
+          "mdast-util-from-markdown": "2.0.3",
+          "mdast-util-gfm-table": "2.0.0",
+          "micromark-extension-gfm-table": "2.1.1",
+          "uuid": "14.0.0"
+        }
+      },
+      "exactMetadataPassThroughCandidates": {
+        "description": "TockTeam: installable Desktop, Web, and TUI surfaces over its DSH runtime",
+        "homepage": "https://github.com/taowang1993/tockteam",
+        "author": "dsh-external",
+        "desktopName": "tockteam-desktop.desktop",
+        "license": "UNLICENSED",
+        "engines": {
+          "node": ">=24"
+        }
+      },
+      "fieldPolicy": {
+        "productionDependencySelectorsComeOnlyFromDependencies": true,
+        "doNotPromotePeerContextToTopLevelDependency": true,
+        "noOptionalOrPeerTopLevelFieldsAreSynthesized": true,
+        "omitDevDependenciesAndBuildScriptsFromAppRuntimeManifest": "proposal only; preserve as package-tool inputs outside the app manifest",
+        "exportsAndDsh": "Do not silently omit or copy; first prove all referenced payload paths and runtime expectations.",
+        "filesAndBuild": "Keep npm files and electron-builder build.files/config as distinct policies; pass builder configuration separately only after review.",
+        "packageManagerOrWorkspaceMetadata": "Do not invent; the app-input helper's current workspace behavior is unknown."
+      }
+    },
+    "topLevelSelectorPolicy": {
+      "formula": "For dependency d, proposed link path is node_modules/d. The literal target is path.posix.relative(dirname(linkPath), 'node_modules/.pnpm/' + the exact matched coverage relativeRoot).",
+      "observedSelectorEvidence": false,
+      "targetIdentityIsSavedHistoricalEvidenceOnly": true,
+      "rows": [
+        {
+          "name": "color",
+          "specifier": "4.2.3",
+          "seedIndex": 0,
+          "snapshotKey": "color@4.2.3",
+          "expectedSnapshotKey": "color@4.2.3",
+          "unionIndex": 0,
+          "productionRootIndex": 0,
+          "relativeRoot": "color@4.2.3/node_modules/color",
+          "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+          "rootIdentity": [
+            "16777234",
+            "482725423",
+            "501",
+            "16877",
+            "192",
+            "1792706567906705357",
+            "1792706567907217497"
+          ],
+          "manifestBytes": 896,
+          "manifestSha256": "d53949e5e17ef2fb51ba0a6221c5e71c9feae36854d6c81e8a35863f7407fd02",
+          "manifestIdentity": [
+            "16777234",
+            "482725441",
+            "501",
+            "33188",
+            "896",
+            "1788208891356407674",
+            "1792706567906756400"
+          ],
+          "proposedLinkPath": "node_modules/color",
+          "proposedLiteralTarget": ".pnpm/color@4.2.3/node_modules/color",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "electron-updater",
+          "specifier": "6.8.3",
+          "seedIndex": 1,
+          "snapshotKey": "electron-updater@6.8.3",
+          "expectedSnapshotKey": "electron-updater@6.8.3(supports-color@7.2.0)",
+          "unionIndex": 6,
+          "productionRootIndex": 6,
+          "relativeRoot": "electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+          "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+          "rootIdentity": [
+            "16777234",
+            "482725426",
+            "501",
+            "16877",
+            "224",
+            "1792706571930681239",
+            "1792706571930681239"
+          ],
+          "manifestBytes": 1111,
+          "manifestSha256": "0c2b8e2b7a81902332cb13cb683730a4f4955b836acf8d157d46411f4afffa53",
+          "manifestIdentity": [
+            "16777234",
+            "482725725",
+            "501",
+            "33188",
+            "1111",
+            "1788208891382725142",
+            "1792706567925392792"
+          ],
+          "proposedLinkPath": "node_modules/electron-updater",
+          "proposedLiteralTarget": ".pnpm/electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "fast-xml-parser",
+          "specifier": "5.7.0",
+          "seedIndex": 2,
+          "snapshotKey": "fast-xml-parser@5.7.0",
+          "expectedSnapshotKey": "fast-xml-parser@5.7.0",
+          "unionIndex": 24,
+          "productionRootIndex": 24,
+          "relativeRoot": "fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+          "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+          "rootIdentity": [
+            "16777234",
+            "482725424",
+            "501",
+            "16877",
+            "288",
+            "1793240498405912234",
+            "1793240498405912234"
+          ],
+          "manifestBytes": 2399,
+          "manifestSha256": "780db54d3f5d0719c17c97fb1f2f4e14770179b38421ef3eeb4446bc140e21dc",
+          "manifestIdentity": [
+            "16777234",
+            "482725602",
+            "501",
+            "33188",
+            "2399",
+            "1788208891409231818",
+            "1792706567917398886"
+          ],
+          "proposedLinkPath": "node_modules/fast-xml-parser",
+          "proposedLiteralTarget": ".pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "fuse.js",
+          "specifier": "7.1.0",
+          "seedIndex": 3,
+          "snapshotKey": "fuse.js@7.1.0",
+          "expectedSnapshotKey": "fuse.js@7.1.0",
+          "unionIndex": 30,
+          "productionRootIndex": 30,
+          "relativeRoot": "fuse.js@7.1.0/node_modules/fuse.js",
+          "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+          "rootIdentity": [
+            "16777234",
+            "482725429",
+            "501",
+            "16877",
+            "192",
+            "1792706567909232683",
+            "1792706567909681779"
+          ],
+          "manifestBytes": 3542,
+          "manifestSha256": "ef3ec2fe3e9badd40169f528b0718d0f9089b4b62494ae107b9f5f4472081243",
+          "manifestIdentity": [
+            "16777234",
+            "482725487",
+            "501",
+            "33188",
+            "3542",
+            "1788208891362242834",
+            "1792706567909282184"
+          ],
+          "proposedLinkPath": "node_modules/fuse.js",
+          "proposedLiteralTarget": ".pnpm/fuse.js@7.1.0/node_modules/fuse.js",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "fuzzysort",
+          "specifier": "3.1.0",
+          "seedIndex": 4,
+          "snapshotKey": "fuzzysort@3.1.0",
+          "expectedSnapshotKey": "fuzzysort@3.1.0",
+          "unionIndex": 31,
+          "productionRootIndex": 31,
+          "relativeRoot": "fuzzysort@3.1.0/node_modules/fuzzysort",
+          "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+          "rootIdentity": [
+            "16777234",
+            "482725493",
+            "501",
+            "16877",
+            "256",
+            "1792706567910928983",
+            "1792706567911347871"
+          ],
+          "manifestBytes": 774,
+          "manifestSha256": "bf40b7bf4b6e59ca1b113ccaf87f3724527e7fc1ab683c6b713ca0e189eaf633",
+          "manifestIdentity": [
+            "16777234",
+            "482725509",
+            "501",
+            "33188",
+            "774",
+            "1788208891358434672",
+            "1792706567910983610"
+          ],
+          "proposedLinkPath": "node_modules/fuzzysort",
+          "proposedLiteralTarget": ".pnpm/fuzzysort@3.1.0/node_modules/fuzzysort",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "mathjs",
+          "specifier": "15.2.0",
+          "seedIndex": 5,
+          "snapshotKey": "mathjs@15.2.0",
+          "expectedSnapshotKey": "mathjs@15.2.0",
+          "unionIndex": 32,
+          "productionRootIndex": 32,
+          "relativeRoot": "mathjs@15.2.0/node_modules/mathjs",
+          "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+          "rootIdentity": [
+            "16777234",
+            "482727683",
+            "501",
+            "16877",
+            "384",
+            "1793240498391181001",
+            "1793240498391181001"
+          ],
+          "manifestBytes": 5465,
+          "manifestSha256": "f642d607732be885dff89005d596eb4b24bc37bb33ad6b94f1bd12a36556682a",
+          "manifestIdentity": [
+            "16777234",
+            "482737067",
+            "501",
+            "33188",
+            "5465",
+            "1788208892110830003",
+            "1792706568583912631"
+          ],
+          "proposedLinkPath": "node_modules/mathjs",
+          "proposedLiteralTarget": ".pnpm/mathjs@15.2.0/node_modules/mathjs",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "mdast-util-from-markdown",
+          "specifier": "2.0.3",
+          "seedIndex": 6,
+          "snapshotKey": "mdast-util-from-markdown@2.0.3",
+          "expectedSnapshotKey": "mdast-util-from-markdown@2.0.3(supports-color@7.2.0)",
+          "unionIndex": 42,
+          "productionRootIndex": 42,
+          "relativeRoot": "mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+          "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+          "rootIdentity": [
+            "16777234",
+            "482725528",
+            "501",
+            "16877",
+            "288",
+            "1792706567916376105",
+            "1792706567916816660"
+          ],
+          "manifestBytes": 2839,
+          "manifestSha256": "4f7c4700c78d6781af46eb12b2f908b0503d8beefa8b2cea0fbfe9de8444e438",
+          "manifestIdentity": [
+            "16777234",
+            "482725592",
+            "501",
+            "33188",
+            "2839",
+            "1788208948722315547",
+            "1792706567916424606"
+          ],
+          "proposedLinkPath": "node_modules/mdast-util-from-markdown",
+          "proposedLiteralTarget": ".pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "mdast-util-gfm-table",
+          "specifier": "2.0.0",
+          "seedIndex": 7,
+          "snapshotKey": "mdast-util-gfm-table@2.0.0",
+          "expectedSnapshotKey": "mdast-util-gfm-table@2.0.0(supports-color@7.2.0)",
+          "unionIndex": 74,
+          "productionRootIndex": 74,
+          "relativeRoot": "mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+          "shard": "launcher-package-source-observation-coverage-shard-01-02.json",
+          "rootIdentity": [
+            "16777234",
+            "482725541",
+            "501",
+            "16877",
+            "256",
+            "1792706567915172652",
+            "1792706567915687418"
+          ],
+          "manifestBytes": 2537,
+          "manifestSha256": "8ab7c1402602e721347f377b537374d4f2dfdef7794f4c7b0711ad1f39e2239f",
+          "manifestIdentity": [
+            "16777234",
+            "482725572",
+            "501",
+            "33188",
+            "2537",
+            "1788208948832454706",
+            "1792706567915200820"
+          ],
+          "proposedLinkPath": "node_modules/mdast-util-gfm-table",
+          "proposedLiteralTarget": ".pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "micromark-extension-gfm-table",
+          "specifier": "2.1.1",
+          "seedIndex": 8,
+          "snapshotKey": "micromark-extension-gfm-table@2.1.1",
+          "expectedSnapshotKey": "micromark-extension-gfm-table@2.1.1",
+          "unionIndex": 83,
+          "productionRootIndex": 83,
+          "relativeRoot": "micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+          "shard": "launcher-package-source-observation-coverage-shard-01-02.json",
+          "rootIdentity": [
+            "16777234",
+            "482725609",
+            "501",
+            "16877",
+            "288",
+            "1792706567923942457",
+            "1792706567924402638"
+          ],
+          "manifestBytes": 3205,
+          "manifestSha256": "77614bfc3e826a49007c78569df530d2a0832188cce1b54dd4fe81b056540dc2",
+          "manifestIdentity": [
+            "16777234",
+            "482725699",
+            "501",
+            "33188",
+            "3205",
+            "1788208948854868095",
+            "1792706567923972041"
+          ],
+          "proposedLinkPath": "node_modules/micromark-extension-gfm-table",
+          "proposedLiteralTarget": ".pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        },
+        {
+          "name": "uuid",
+          "specifier": "14.0.0",
+          "seedIndex": 9,
+          "snapshotKey": "uuid@14.0.0",
+          "expectedSnapshotKey": "uuid@14.0.0",
+          "unionIndex": 84,
+          "productionRootIndex": 84,
+          "relativeRoot": "uuid@14.0.0/node_modules/uuid",
+          "shard": "launcher-package-source-observation-coverage-shard-01-02.json",
+          "rootIdentity": [
+            "16777234",
+            "482725629",
+            "501",
+            "16877",
+            "256",
+            "1793240498392710505",
+            "1793240498392710505"
+          ],
+          "manifestBytes": 3453,
+          "manifestSha256": "732c7c55a61c0058109a05e05a4784264725ea376cacf0dff5dfa084594ef50d",
+          "manifestIdentity": [
+            "16777234",
+            "482725804",
+            "501",
+            "33188",
+            "3453",
+            "1788208891367716786",
+            "1792706567932798931"
+          ],
+          "proposedLinkPath": "node_modules/uuid",
+          "proposedLiteralTarget": ".pnpm/uuid@14.0.0/node_modules/uuid",
+          "status": "proposed-from-saved-root-tuple; not observed"
+        }
+      ],
+      "peerContextNote": "The supports-color@7.2.0 suffix appears in expected lock snapshot keys and three relativeRoot paths; the root manifest has no supports-color dependency, optionalDependencies, or peerDependencies field. Do not add a top-level supports-color selector from the suffix alone."
+    },
+    "executablePolicy": {
+      "applicationBinDeclaration": {
+        "manifestBin": {
+          "tockteam": "bin/tockteam"
+        },
+        "packagingScriptAlsoSelectsBinResource": true,
+        "dependencyBinShimsEstablished": false,
+        "proposedRule": "Keep the application bin declaration distinct from node_modules/.bin. Generate dependency executable links only from separately pinned package-manifest bin fields, verified executable targets/modes, and an explicit collision policy."
+      },
+      "sourceHelperObservation": "stage-package-dependencies.mjs copies compiled package directories without nested node_modules, recursively links manifest dependencies, skips optional @tockteam/desktop, and restores spawn-helper mode. This is a distinct compiled-package staging behavior, not evidence of the Electron app-input selector policy."
+    },
+    "buildConfigurationPolicy": {
+      "currentPackageHasSeparateBuildConfiguration": true,
+      "existingPackagingScriptPassesConfigSeparately": true,
+      "existingBuildFilesAndExtraResourcesNeedSeparatePreservation": true,
+      "resourceCategoriesObserved": [
+        ".stage runtime resources",
+        "desktop icon",
+        "dist/tockteam.js and release-package metadata",
+        "bin entries"
+      ],
+      "currentConfigHelperReviewedHere": false,
+      "currentAppInputGeneratorReviewedHere": false,
+      "noClaimExistingPrivateAppInputManifestWasObserved": true
+    },
+    "existingStockHelperBoundary": {
+      "raycastScriptImportsFromOversizedLauncherPackagedSmoke": [
+        "currentTarget",
+        "createPackageInput",
+        "packagedBuilderConfig",
+        "inspectPackage",
+        "findPackagedExecutable"
+      ],
+      "helperBodyRead": false,
+      "replacingOnlyCreatePackageInputCallWouldStillImportHelper": true,
+      "independentPipelineRequirement": "Use a separate entry or a separately reviewed decomposition that replaces the entire helper import and supplies its own bounded manifest planner, selector planner, builder config, target selection, and package inspection logic."
+    }
+  },
+  "proposedTopLevelSelectorRows": [
+    {
+      "name": "color",
+      "specifier": "4.2.3",
+      "seedIndex": 0,
+      "snapshotKey": "color@4.2.3",
+      "expectedSnapshotKey": "color@4.2.3",
+      "unionIndex": 0,
+      "productionRootIndex": 0,
+      "relativeRoot": "color@4.2.3/node_modules/color",
+      "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+      "rootIdentity": [
+        "16777234",
+        "482725423",
+        "501",
+        "16877",
+        "192",
+        "1792706567906705357",
+        "1792706567907217497"
+      ],
+      "manifestBytes": 896,
+      "manifestSha256": "d53949e5e17ef2fb51ba0a6221c5e71c9feae36854d6c81e8a35863f7407fd02",
+      "manifestIdentity": [
+        "16777234",
+        "482725441",
+        "501",
+        "33188",
+        "896",
+        "1788208891356407674",
+        "1792706567906756400"
+      ],
+      "proposedLinkPath": "node_modules/color",
+      "proposedLiteralTarget": ".pnpm/color@4.2.3/node_modules/color",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "electron-updater",
+      "specifier": "6.8.3",
+      "seedIndex": 1,
+      "snapshotKey": "electron-updater@6.8.3",
+      "expectedSnapshotKey": "electron-updater@6.8.3(supports-color@7.2.0)",
+      "unionIndex": 6,
+      "productionRootIndex": 6,
+      "relativeRoot": "electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+      "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+      "rootIdentity": [
+        "16777234",
+        "482725426",
+        "501",
+        "16877",
+        "224",
+        "1792706571930681239",
+        "1792706571930681239"
+      ],
+      "manifestBytes": 1111,
+      "manifestSha256": "0c2b8e2b7a81902332cb13cb683730a4f4955b836acf8d157d46411f4afffa53",
+      "manifestIdentity": [
+        "16777234",
+        "482725725",
+        "501",
+        "33188",
+        "1111",
+        "1788208891382725142",
+        "1792706567925392792"
+      ],
+      "proposedLinkPath": "node_modules/electron-updater",
+      "proposedLiteralTarget": ".pnpm/electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "fast-xml-parser",
+      "specifier": "5.7.0",
+      "seedIndex": 2,
+      "snapshotKey": "fast-xml-parser@5.7.0",
+      "expectedSnapshotKey": "fast-xml-parser@5.7.0",
+      "unionIndex": 24,
+      "productionRootIndex": 24,
+      "relativeRoot": "fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+      "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+      "rootIdentity": [
+        "16777234",
+        "482725424",
+        "501",
+        "16877",
+        "288",
+        "1793240498405912234",
+        "1793240498405912234"
+      ],
+      "manifestBytes": 2399,
+      "manifestSha256": "780db54d3f5d0719c17c97fb1f2f4e14770179b38421ef3eeb4446bc140e21dc",
+      "manifestIdentity": [
+        "16777234",
+        "482725602",
+        "501",
+        "33188",
+        "2399",
+        "1788208891409231818",
+        "1792706567917398886"
+      ],
+      "proposedLinkPath": "node_modules/fast-xml-parser",
+      "proposedLiteralTarget": ".pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "fuse.js",
+      "specifier": "7.1.0",
+      "seedIndex": 3,
+      "snapshotKey": "fuse.js@7.1.0",
+      "expectedSnapshotKey": "fuse.js@7.1.0",
+      "unionIndex": 30,
+      "productionRootIndex": 30,
+      "relativeRoot": "fuse.js@7.1.0/node_modules/fuse.js",
+      "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+      "rootIdentity": [
+        "16777234",
+        "482725429",
+        "501",
+        "16877",
+        "192",
+        "1792706567909232683",
+        "1792706567909681779"
+      ],
+      "manifestBytes": 3542,
+      "manifestSha256": "ef3ec2fe3e9badd40169f528b0718d0f9089b4b62494ae107b9f5f4472081243",
+      "manifestIdentity": [
+        "16777234",
+        "482725487",
+        "501",
+        "33188",
+        "3542",
+        "1788208891362242834",
+        "1792706567909282184"
+      ],
+      "proposedLinkPath": "node_modules/fuse.js",
+      "proposedLiteralTarget": ".pnpm/fuse.js@7.1.0/node_modules/fuse.js",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "fuzzysort",
+      "specifier": "3.1.0",
+      "seedIndex": 4,
+      "snapshotKey": "fuzzysort@3.1.0",
+      "expectedSnapshotKey": "fuzzysort@3.1.0",
+      "unionIndex": 31,
+      "productionRootIndex": 31,
+      "relativeRoot": "fuzzysort@3.1.0/node_modules/fuzzysort",
+      "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+      "rootIdentity": [
+        "16777234",
+        "482725493",
+        "501",
+        "16877",
+        "256",
+        "1792706567910928983",
+        "1792706567911347871"
+      ],
+      "manifestBytes": 774,
+      "manifestSha256": "bf40b7bf4b6e59ca1b113ccaf87f3724527e7fc1ab683c6b713ca0e189eaf633",
+      "manifestIdentity": [
+        "16777234",
+        "482725509",
+        "501",
+        "33188",
+        "774",
+        "1788208891358434672",
+        "1792706567910983610"
+      ],
+      "proposedLinkPath": "node_modules/fuzzysort",
+      "proposedLiteralTarget": ".pnpm/fuzzysort@3.1.0/node_modules/fuzzysort",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "mathjs",
+      "specifier": "15.2.0",
+      "seedIndex": 5,
+      "snapshotKey": "mathjs@15.2.0",
+      "expectedSnapshotKey": "mathjs@15.2.0",
+      "unionIndex": 32,
+      "productionRootIndex": 32,
+      "relativeRoot": "mathjs@15.2.0/node_modules/mathjs",
+      "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+      "rootIdentity": [
+        "16777234",
+        "482727683",
+        "501",
+        "16877",
+        "384",
+        "1793240498391181001",
+        "1793240498391181001"
+      ],
+      "manifestBytes": 5465,
+      "manifestSha256": "f642d607732be885dff89005d596eb4b24bc37bb33ad6b94f1bd12a36556682a",
+      "manifestIdentity": [
+        "16777234",
+        "482737067",
+        "501",
+        "33188",
+        "5465",
+        "1788208892110830003",
+        "1792706568583912631"
+      ],
+      "proposedLinkPath": "node_modules/mathjs",
+      "proposedLiteralTarget": ".pnpm/mathjs@15.2.0/node_modules/mathjs",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "specifier": "2.0.3",
+      "seedIndex": 6,
+      "snapshotKey": "mdast-util-from-markdown@2.0.3",
+      "expectedSnapshotKey": "mdast-util-from-markdown@2.0.3(supports-color@7.2.0)",
+      "unionIndex": 42,
+      "productionRootIndex": 42,
+      "relativeRoot": "mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+      "shard": "launcher-package-source-observation-coverage-shard-01-01.json",
+      "rootIdentity": [
+        "16777234",
+        "482725528",
+        "501",
+        "16877",
+        "288",
+        "1792706567916376105",
+        "1792706567916816660"
+      ],
+      "manifestBytes": 2839,
+      "manifestSha256": "4f7c4700c78d6781af46eb12b2f908b0503d8beefa8b2cea0fbfe9de8444e438",
+      "manifestIdentity": [
+        "16777234",
+        "482725592",
+        "501",
+        "33188",
+        "2839",
+        "1788208948722315547",
+        "1792706567916424606"
+      ],
+      "proposedLinkPath": "node_modules/mdast-util-from-markdown",
+      "proposedLiteralTarget": ".pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "mdast-util-gfm-table",
+      "specifier": "2.0.0",
+      "seedIndex": 7,
+      "snapshotKey": "mdast-util-gfm-table@2.0.0",
+      "expectedSnapshotKey": "mdast-util-gfm-table@2.0.0(supports-color@7.2.0)",
+      "unionIndex": 74,
+      "productionRootIndex": 74,
+      "relativeRoot": "mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+      "shard": "launcher-package-source-observation-coverage-shard-01-02.json",
+      "rootIdentity": [
+        "16777234",
+        "482725541",
+        "501",
+        "16877",
+        "256",
+        "1792706567915172652",
+        "1792706567915687418"
+      ],
+      "manifestBytes": 2537,
+      "manifestSha256": "8ab7c1402602e721347f377b537374d4f2dfdef7794f4c7b0711ad1f39e2239f",
+      "manifestIdentity": [
+        "16777234",
+        "482725572",
+        "501",
+        "33188",
+        "2537",
+        "1788208948832454706",
+        "1792706567915200820"
+      ],
+      "proposedLinkPath": "node_modules/mdast-util-gfm-table",
+      "proposedLiteralTarget": ".pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "micromark-extension-gfm-table",
+      "specifier": "2.1.1",
+      "seedIndex": 8,
+      "snapshotKey": "micromark-extension-gfm-table@2.1.1",
+      "expectedSnapshotKey": "micromark-extension-gfm-table@2.1.1",
+      "unionIndex": 83,
+      "productionRootIndex": 83,
+      "relativeRoot": "micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+      "shard": "launcher-package-source-observation-coverage-shard-01-02.json",
+      "rootIdentity": [
+        "16777234",
+        "482725609",
+        "501",
+        "16877",
+        "288",
+        "1792706567923942457",
+        "1792706567924402638"
+      ],
+      "manifestBytes": 3205,
+      "manifestSha256": "77614bfc3e826a49007c78569df530d2a0832188cce1b54dd4fe81b056540dc2",
+      "manifestIdentity": [
+        "16777234",
+        "482725699",
+        "501",
+        "33188",
+        "3205",
+        "1788208948854868095",
+        "1792706567923972041"
+      ],
+      "proposedLinkPath": "node_modules/micromark-extension-gfm-table",
+      "proposedLiteralTarget": ".pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    },
+    {
+      "name": "uuid",
+      "specifier": "14.0.0",
+      "seedIndex": 9,
+      "snapshotKey": "uuid@14.0.0",
+      "expectedSnapshotKey": "uuid@14.0.0",
+      "unionIndex": 84,
+      "productionRootIndex": 84,
+      "relativeRoot": "uuid@14.0.0/node_modules/uuid",
+      "shard": "launcher-package-source-observation-coverage-shard-01-02.json",
+      "rootIdentity": [
+        "16777234",
+        "482725629",
+        "501",
+        "16877",
+        "256",
+        "1793240498392710505",
+        "1793240498392710505"
+      ],
+      "manifestBytes": 3453,
+      "manifestSha256": "732c7c55a61c0058109a05e05a4784264725ea376cacf0dff5dfa084594ef50d",
+      "manifestIdentity": [
+        "16777234",
+        "482725804",
+        "501",
+        "33188",
+        "3453",
+        "1788208891367716786",
+        "1792706567932798931"
+      ],
+      "proposedLinkPath": "node_modules/uuid",
+      "proposedLiteralTarget": ".pnpm/uuid@14.0.0/node_modules/uuid",
+      "status": "proposed-from-saved-root-tuple; not observed"
+    }
+  ],
+  "nextPreparationSlice": {
+    "kind": "pure plan plus focused fixture tests",
+    "apiSketch": "preparePrivateAppInputPlan({sourceManifest, seedCorrelation, reachabilitySeeds, selectedRootRows, privateLayoutCandidate})",
+    "outputs": [
+      "an exact allowlisted private app manifest value",
+      "ten proposal-only top-level selector descriptors with source seed and union-root references",
+      "the unresolved optional alias 279 carried unchanged"
+    ],
+    "requiredChecks": [
+      "one-to-one exact dependency-name/specifier to seed and root-tuple mapping",
+      "snapshot-key and root-relative-path consistency, including peer-context suffixes",
+      "relative symlink targets stay under the proposed app-input node_modules root",
+      "reject duplicate names, ambiguous roots, mismatched versions, missing roots, and unapproved extra selectors",
+      "do not infer or materialize dependency .bin links",
+      "retain windows-sign missing state without an exemption",
+      "all generated fields remain proposals; all admission flags remain false"
+    ],
+    "stopBefore": [
+      "current source node_modules census or source projection",
+      "copy/materialization",
+      "Electron-builder invocation",
+      "package-owner or installed-app verification"
+    ]
+  },
+  "requiredSeparateReadOnlyEvidenceBeforeAnyCopy": [
+    "Current outer source node_modules identity and complete immediate-entry policy; current selected root and structural-directory identities.",
+    "Current top-level selector lstat/readlink facts if they are being compared to the proposed links.",
+    "Bounded selected-package manifest facts needed for dependencies, exports, dsh runtime behavior, and bin declarations; full selected payload seals for all required files.",
+    "An explicit source-selection policy for unselected .pnpm entries and links, including preservation or rejection of the unresolved windows-sign edge 279.",
+    "A complete, separately hashed destination inventory and reviewed Electron-builder file/resource configuration.",
+    "A replacement for the oversized helper's entire static import boundary, or a bounded reviewed split of its required exports."
+  ],
+  "authority": {
+    "proposalOnly": true,
+    "actualSelectorsAdmitted": false,
+    "authenticatedInventory": false,
+    "sourceSelectionPolicyApproved": false,
+    "sourceProjectionAdmitted": false,
+    "sourcePayloadProvenanceAttested": false,
+    "dependencyGraphAdmitted": false,
+    "productionClosureAdmitted": false,
+    "copyEligible": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  },
+  "overallConclusion": "A new pure plan can name the ten direct app dependencies and their saved root tuples without importing the oversized helper. It cannot claim current selector links, full payload selection, build compatibility, or materialization readiness. Preserve the unresolved optional edge and keep the next step pure."
+}

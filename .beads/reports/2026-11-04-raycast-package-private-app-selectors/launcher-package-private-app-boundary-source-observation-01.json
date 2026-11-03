@@ -1,0 +1,50 @@
+{
+  "schema": "private-app-boundary-source-observation/v1",
+  "head": "c551fcbf45e51cd8ad372554b8b3e5e89104edc6",
+  "scope": "Bounded first-party source read as DATA for new independent helper/config/manifest policy. No helper import, code execution or stock pipeline adoption.",
+  "observations": [
+    {
+      "relativePath": "scripts/raycast-private-mac-package.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+      "bytes": 6738,
+      "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752",
+      "identity": {
+        "dev": "16777234",
+        "ino": "498790448",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6738",
+        "mtimeNs": "1793317968365124689",
+        "ctimeNs": "1793317968365124689"
+      },
+      "gitBlob": "618922633ef8d400e80bae8d585089801c708a9d",
+      "text": "// Current local payload -> a disposable, uninstalled ad-hoc Mac directory app.\nimport assert from 'node:assert/strict'\nimport { execFileSync } from 'node:child_process'\nimport { constants, lstatSync, readFileSync, readdirSync, realpathSync } from 'node:fs'\nimport { cp, mkdir, mkdtemp, writeFile } from 'node:fs/promises'\nimport { createHash } from 'node:crypto'\nimport { createRequire } from 'node:module'\nimport { dirname, isAbsolute, join, relative, resolve } from 'node:path'\nimport { currentTarget, createPackageInput, packagedBuilderConfig, inspectPackage, findPackagedExecutable } from './launcher-packaged-smoke.mjs'\nimport { fingerprintMacBundle } from './raycast-private-bundle.mjs'\n\nconst repo = resolve(import.meta.dirname, '..')\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst pin = path => { const bytes = readFileSync(path); return { path, bytes: bytes.length, sha256: hash(bytes) } }\nconst save = (path, value) => writeFile(path, JSON.stringify(value, null, 2) + '\\n', { mode: 0o600, flag: 'wx' })\n\nexport function privateMacPackageConfig(work) {\n  assert.ok(isAbsolute(work) && dirname(work) === join(repo, '.cache') && /^raycast-private-mac-package\\.noindex-[A-Za-z0-9]+$/u.test(work.split('/').at(-1)), 'Require an owned private package directory')\n  const config = packagedBuilderConfig(join(work, 'output'), currentTarget(), join(work, 'app-input'))\n  config.extraResources = config.extraResources.map(item => item.from === join(repo, '.stage') ? { ...item, from: join(work, 'stage') } : item)\n  config.electronDist = join(repo, 'node_modules/electron/dist')\n  config.electronVersion = JSON.parse(readFileSync(join(repo, 'node_modules/electron/package.json'))).version\n  config.forceCodeSigning = false\n  config.mac.identity = null\n  config.mac.notarize = false\n  return config\n}\n\nexport function assertPrivateRuntimeLinks(root) {\n  const base = realpathSync(root)\n  let symlinks = 0\n  const visit = path => {\n    const stat = lstatSync(path)\n    if (stat.isSymbolicLink()) {\n      const actual = realpathSync(path), rel = relative(base, actual)\n      assert.ok(rel !== '..' && !rel.startsWith('../') && !isAbsolute(rel), 'Private runtime link escapes the copied runtime')\n      symlinks++\n    } else if (stat.isDirectory()) for (const name of readdirSync(path)) visit(join(path, name))\n    else assert.ok(stat.isFile(), 'Private runtime contains a special file')\n  }\n  visit(base)\n  return { allTargetsStayInsidePrivateRuntime: true, symlinks }\n}\n\nasync function main() {\n  assert.equal(process.platform, 'darwin'); assert.equal(process.arch, 'arm64')\n  assert.equal(execFileSync('git', ['status', '--porcelain'], { cwd: repo, encoding: 'utf8' }), '', 'Commit the owned source checkpoint before packaging')\n  const home = process.env.HOME\n  assert.ok(home && isAbsolute(home), 'Preserve the existing HOME')\n  Object.assign(process.env, { DSH_DESKTOP_SIGN_IDENTITY: '-', CSC_IDENTITY_AUTO_DISCOVERY: 'false', PNPM_CONFIG_IGNORE_SCRIPTS: 'true', PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS: 'false', PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: 'false', pnpm_config_verify_deps_before_run: 'false', PNPM_CONFIG_IGNORE_PNPMFILE: 'true', PNPM_CONFIG_UPDATE_NOTIFIER: 'false', COPYFILE_DISABLE: '1' })\n  const work = realpathSync(await mkdtemp(join(repo, '.cache/raycast-private-mac-package.noindex-')))\n  await mkdir(join(work, 'tmp'), { mode: 0o700 })\n  const config = privateMacPackageConfig(work), inputs = ['package.json', 'pnpm-lock.yaml', 'dsh-source.json', 'scripts/after-pack.cjs', 'scripts/launcher-packaged-smoke.mjs', 'scripts/raycast-private-bundle.mjs', import.meta.filename].map(path => pin(resolve(repo, path)))\n  await save(join(work, 'inputs.json'), { revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), inputs, node: pin(process.execPath), homePreserved: true, config })\n  console.log(JSON.stringify({ phase: 'copying-private-runtime', work }))\n  await cp(join(repo, '.stage'), join(work, 'stage'), { recursive: true, verbatimSymlinks: true, mode: constants.COPYFILE_FICLONE })\n  const links = assertPrivateRuntimeLinks(join(work, 'stage'))\n  for (const path of ['node-runtime/bin/node', 'dsh-runtime/package.json']) {\n    const original = lstatSync(join(repo, '.stage', path)), copy = lstatSync(join(work, 'stage', path))\n    assert.notEqual(`${original.dev}:${original.ino}`, `${copy.dev}:${copy.ino}`, 'Private copy must not hard-link shared runtime inputs')\n  }\n  await save(join(work, 'runtime-links.json'), links)\n  process.env.ELECTRON_BUILDER_CACHE = join(work, 'cache/electron-builder')\n  process.env.ELECTRON_CACHE = join(work, 'cache/electron')\n  console.log(JSON.stringify({ phase: 'preparing-private-package-input', work }))\n  // Public registry metadata may be read; locked archives and scripts remain pinned.\n  const offline = process.env.PNPM_CONFIG_OFFLINE\n  process.env.PNPM_CONFIG_OFFLINE = 'false'\n  try { await createPackageInput(join(work, 'app-input')) }\n  finally { if (offline === undefined) delete process.env.PNPM_CONFIG_OFFLINE; else process.env.PNPM_CONFIG_OFFLINE = offline }\n  await writeFile(join(work, 'app-input/pnpm-workspace.yaml'), 'packages:\\n  - .\\n', { mode: 0o600, flag: 'wx' })\n  await mkdir(join(work, 'output'), { mode: 0o700 })\n  assert.equal(process.env.HOME, home)\n  for (const file of inputs) assert.equal(pin(file.path).sha256, file.sha256)\n  const { build } = createRequire(join(repo, 'package.json'))('electron-builder')\n  console.log(JSON.stringify({ phase: 'packaging-and-ad-hoc-signing', work }))\n  await build({ projectDir: join(work, 'app-input'), targets: currentTarget().builder.createTarget(['dir'], currentTarget().architecture), config, publish: 'never' })\n  const inspection = await inspectPackage(join(work, 'output'), currentTarget(), { staticOnly: true })\n  const executable = await findPackagedExecutable(join(work, 'output'), currentTarget())\n  const privateApp = dirname(dirname(dirname(executable)))\n  assert.ok(privateApp.endsWith('.app') && privateApp.startsWith(work + '/'))\n  execFileSync('/usr/bin/codesign', ['--verify', '--deep', '--strict', privateApp], { timeout: 60000 })\n  for (const file of inputs) assert.equal(pin(file.path).sha256, file.sha256)\n  const bundle = fingerprintMacBundle(privateApp)\n  await save(join(work, 'result.json'), { built: true, launched: false, installed: false, work, executable, privateApp, inspection, bundle, homePreserved: process.env.HOME === home, adHoc: true, notarized: false })\n  console.log(JSON.stringify({ phase: 'package-ready', work, result: join(work, 'result.json'), executable }))\n}\n\nif (resolve(process.argv[1] ?? '') === import.meta.filename) main().catch(error => { console.error(error); process.exitCode = 1 })\n"
+    },
+    {
+      "relativePath": "scripts/after-pack.cjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/after-pack.cjs",
+      "bytes": 822,
+      "sha256": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960483",
+        "uid": "501",
+        "mode": "33188",
+        "size": "822",
+        "mtimeNs": "1788196337958825344",
+        "ctimeNs": "1788196337958825344"
+      },
+      "gitBlob": "2b9172c772660e43cac10f97b5c389965f10740e",
+      "text": "const { spawnSync } = require('node:child_process')\nconst { join } = require('node:path')\n\n/** Ad-hoc sign local macOS test builds before DMG/ZIP targets consume them. */\nmodule.exports = async function afterPack(context) {\n  if (context.electronPlatformName !== 'darwin') return\n  const appPath = join(\n    context.appOutDir,\n    `${context.packager.appInfo.productFilename}.app`,\n  )\n  const identity = process.env.DSH_DESKTOP_SIGN_IDENTITY || '-'\n  const args = ['--force', '--deep', '--sign', identity]\n  if (identity === '-') args.push('--timestamp=none')\n  args.push(appPath)\n  const result = spawnSync('/usr/bin/codesign', args, { stdio: 'inherit' })\n  if (result.error !== undefined) throw result.error\n  if (result.status !== 0) {\n    throw new Error(`codesign failed with status ${String(result.status)}`)\n  }\n}\n"
+    }
+  ],
+  "allBodiesEqualCurrentCommittedGitBytes": true,
+  "normalRetainedFileCap": 65536,
+  "oversizedLauncherPackagedSmokeOpened": false,
+  "projectOrThirdPartyCodeImported": false,
+  "sourceSelectionPolicyApproved": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,666 @@
+{
+  "schema": "private-app-selector-candidate/v1",
+  "sourceHead": "c551fcbf45e51cd8ad372554b8b3e5e89104edc6",
+  "inputs": {
+    "head": "c551fcbf45e51cd8ad372554b8b3e5e89104edc6",
+    "module": {
+      "name": "launcher-package-private-app-selectors-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-01.mjs",
+      "bytes": 8473,
+      "sha256": "0c003abe881bd2672cf144da3fd33933bbf750a1e6df963b56987096c3d12e2b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965456",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8473",
+        "mtimeNs": "1793745785305224283",
+        "ctimeNs": "1793745785305224283"
+      }
+    },
+    "input": {
+      "name": "launcher-package-private-app-selector-saved-input-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-saved-input-01.json",
+      "bytes": 9123,
+      "sha256": "09bd262bf4cadaba5150c29b066911e95db5af46d5daad074a9937facb1f171c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965405",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9123",
+        "mtimeNs": "1793745607572982510",
+        "ctimeNs": "1793745607572982510"
+      }
+    },
+    "scope": {
+      "name": "launcher-package-private-app-selector-root-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-root-scope-01.json",
+      "bytes": 8047,
+      "sha256": "30d342322c0778cc021e18cc6c300f24b15e1c67d3ac74449f43134ef426461f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965404",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8047",
+        "mtimeNs": "1793745607568966778",
+        "ctimeNs": "1793745607568966778"
+      }
+    },
+    "proposal": {
+      "name": "launcher-package-private-app-manifest-selector-policy-proposal-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-selector-policy-proposal-01.json",
+      "bytes": 42407,
+      "sha256": "0cd4803ef20f96f380abb6b7c339943ec7c77e2ffdfc3905f4aa40697811dd4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965029",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42407",
+        "mtimeNs": "1793745157299660209",
+        "ctimeNs": "1793745157299660209"
+      }
+    }
+  },
+  "plan": {
+    "schema": "private-app-selector-plan/v1",
+    "proposalOnly": true,
+    "snapshotSegmentOpaque": true,
+    "selectors": [
+      {
+        "dependency": "color",
+        "specifier": "4.2.3",
+        "destination": "node_modules/color",
+        "literalTarget": ".pnpm/color@4.2.3/node_modules/color",
+        "targetDestination": "node_modules/.pnpm/color@4.2.3/node_modules/color",
+        "seed": [
+          0,
+          "color",
+          "4.2.3",
+          "color@4.2.3",
+          "color@4.2.3"
+        ],
+        "seedRootMapping": [
+          0,
+          "color@4.2.3",
+          0,
+          0
+        ],
+        "root": [
+          0,
+          "color@4.2.3/node_modules/color",
+          "color",
+          "4.2.3",
+          0,
+          null,
+          0,
+          0,
+          [
+            "16777234",
+            "482725423",
+            "501",
+            "16877",
+            "192",
+            "1792706567906705357",
+            "1792706567907217497"
+          ],
+          896,
+          "d53949e5e17ef2fb51ba0a6221c5e71c9feae36854d6c81e8a35863f7407fd02",
+          [
+            "16777234",
+            "482725441",
+            "501",
+            "33188",
+            "896",
+            "1788208891356407674",
+            "1792706567906756400"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "electron-updater",
+        "specifier": "6.8.3",
+        "destination": "node_modules/electron-updater",
+        "literalTarget": ".pnpm/electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+        "targetDestination": "node_modules/.pnpm/electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+        "seed": [
+          1,
+          "electron-updater",
+          "6.8.3",
+          "electron-updater@6.8.3",
+          "electron-updater@6.8.3(supports-color@7.2.0)"
+        ],
+        "seedRootMapping": [
+          1,
+          "electron-updater@6.8.3(supports-color@7.2.0)",
+          6,
+          6
+        ],
+        "root": [
+          6,
+          "electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+          "electron-updater",
+          "6.8.3",
+          6,
+          null,
+          0,
+          6,
+          [
+            "16777234",
+            "482725426",
+            "501",
+            "16877",
+            "224",
+            "1792706571930681239",
+            "1792706571930681239"
+          ],
+          1111,
+          "0c2b8e2b7a81902332cb13cb683730a4f4955b836acf8d157d46411f4afffa53",
+          [
+            "16777234",
+            "482725725",
+            "501",
+            "33188",
+            "1111",
+            "1788208891382725142",
+            "1792706567925392792"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "fast-xml-parser",
+        "specifier": "5.7.0",
+        "destination": "node_modules/fast-xml-parser",
+        "literalTarget": ".pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+        "targetDestination": "node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+        "seed": [
+          2,
+          "fast-xml-parser",
+          "5.7.0",
+          "fast-xml-parser@5.7.0",
+          "fast-xml-parser@5.7.0"
+        ],
+        "seedRootMapping": [
+          2,
+          "fast-xml-parser@5.7.0",
+          24,
+          24
+        ],
+        "root": [
+          24,
+          "fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+          "fast-xml-parser",
+          "5.7.0",
+          24,
+          null,
+          0,
+          24,
+          [
+            "16777234",
+            "482725424",
+            "501",
+            "16877",
+            "288",
+            "1793240498405912234",
+            "1793240498405912234"
+          ],
+          2399,
+          "780db54d3f5d0719c17c97fb1f2f4e14770179b38421ef3eeb4446bc140e21dc",
+          [
+            "16777234",
+            "482725602",
+            "501",
+            "33188",
+            "2399",
+            "1788208891409231818",
+            "1792706567917398886"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "fuse.js",
+        "specifier": "7.1.0",
+        "destination": "node_modules/fuse.js",
+        "literalTarget": ".pnpm/fuse.js@7.1.0/node_modules/fuse.js",
+        "targetDestination": "node_modules/.pnpm/fuse.js@7.1.0/node_modules/fuse.js",
+        "seed": [
+          3,
+          "fuse.js",
+          "7.1.0",
+          "fuse.js@7.1.0",
+          "fuse.js@7.1.0"
+        ],
+        "seedRootMapping": [
+          3,
+          "fuse.js@7.1.0",
+          30,
+          30
+        ],
+        "root": [
+          30,
+          "fuse.js@7.1.0/node_modules/fuse.js",
+          "fuse.js",
+          "7.1.0",
+          30,
+          null,
+          0,
+          30,
+          [
+            "16777234",
+            "482725429",
+            "501",
+            "16877",
+            "192",
+            "1792706567909232683",
+            "1792706567909681779"
+          ],
+          3542,
+          "ef3ec2fe3e9badd40169f528b0718d0f9089b4b62494ae107b9f5f4472081243",
+          [
+            "16777234",
+            "482725487",
+            "501",
+            "33188",
+            "3542",
+            "1788208891362242834",
+            "1792706567909282184"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "fuzzysort",
+        "specifier": "3.1.0",
+        "destination": "node_modules/fuzzysort",
+        "literalTarget": ".pnpm/fuzzysort@3.1.0/node_modules/fuzzysort",
+        "targetDestination": "node_modules/.pnpm/fuzzysort@3.1.0/node_modules/fuzzysort",
+        "seed": [
+          4,
+          "fuzzysort",
+          "3.1.0",
+          "fuzzysort@3.1.0",
+          "fuzzysort@3.1.0"
+        ],
+        "seedRootMapping": [
+          4,
+          "fuzzysort@3.1.0",
+          31,
+          31
+        ],
+        "root": [
+          31,
+          "fuzzysort@3.1.0/node_modules/fuzzysort",
+          "fuzzysort",
+          "3.1.0",
+          31,
+          null,
+          0,
+          31,
+          [
+            "16777234",
+            "482725493",
+            "501",
+            "16877",
+            "256",
+            "1792706567910928983",
+            "1792706567911347871"
+          ],
+          774,
+          "bf40b7bf4b6e59ca1b113ccaf87f3724527e7fc1ab683c6b713ca0e189eaf633",
+          [
+            "16777234",
+            "482725509",
+            "501",
+            "33188",
+            "774",
+            "1788208891358434672",
+            "1792706567910983610"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "mathjs",
+        "specifier": "15.2.0",
+        "destination": "node_modules/mathjs",
+        "literalTarget": ".pnpm/mathjs@15.2.0/node_modules/mathjs",
+        "targetDestination": "node_modules/.pnpm/mathjs@15.2.0/node_modules/mathjs",
+        "seed": [
+          5,
+          "mathjs",
+          "15.2.0",
+          "mathjs@15.2.0",
+          "mathjs@15.2.0"
+        ],
+        "seedRootMapping": [
+          5,
+          "mathjs@15.2.0",
+          32,
+          32
+        ],
+        "root": [
+          32,
+          "mathjs@15.2.0/node_modules/mathjs",
+          "mathjs",
+          "15.2.0",
+          32,
+          null,
+          0,
+          32,
+          [
+            "16777234",
+            "482727683",
+            "501",
+            "16877",
+            "384",
+            "1793240498391181001",
+            "1793240498391181001"
+          ],
+          5465,
+          "f642d607732be885dff89005d596eb4b24bc37bb33ad6b94f1bd12a36556682a",
+          [
+            "16777234",
+            "482737067",
+            "501",
+            "33188",
+            "5465",
+            "1788208892110830003",
+            "1792706568583912631"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "mdast-util-from-markdown",
+        "specifier": "2.0.3",
+        "destination": "node_modules/mdast-util-from-markdown",
+        "literalTarget": ".pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+        "targetDestination": "node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+        "seed": [
+          6,
+          "mdast-util-from-markdown",
+          "2.0.3",
+          "mdast-util-from-markdown@2.0.3",
+          "mdast-util-from-markdown@2.0.3(supports-color@7.2.0)"
+        ],
+        "seedRootMapping": [
+          6,
+          "mdast-util-from-markdown@2.0.3(supports-color@7.2.0)",
+          42,
+          42
+        ],
+        "root": [
+          42,
+          "mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+          "mdast-util-from-markdown",
+          "2.0.3",
+          42,
+          null,
+          0,
+          42,
+          [
+            "16777234",
+            "482725528",
+            "501",
+            "16877",
+            "288",
+            "1792706567916376105",
+            "1792706567916816660"
+          ],
+          2839,
+          "4f7c4700c78d6781af46eb12b2f908b0503d8beefa8b2cea0fbfe9de8444e438",
+          [
+            "16777234",
+            "482725592",
+            "501",
+            "33188",
+            "2839",
+            "1788208948722315547",
+            "1792706567916424606"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "mdast-util-gfm-table",
+        "specifier": "2.0.0",
+        "destination": "node_modules/mdast-util-gfm-table",
+        "literalTarget": ".pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+        "targetDestination": "node_modules/.pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+        "seed": [
+          7,
+          "mdast-util-gfm-table",
+          "2.0.0",
+          "mdast-util-gfm-table@2.0.0",
+          "mdast-util-gfm-table@2.0.0(supports-color@7.2.0)"
+        ],
+        "seedRootMapping": [
+          7,
+          "mdast-util-gfm-table@2.0.0(supports-color@7.2.0)",
+          74,
+          74
+        ],
+        "root": [
+          74,
+          "mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+          "mdast-util-gfm-table",
+          "2.0.0",
+          74,
+          null,
+          0,
+          74,
+          [
+            "16777234",
+            "482725541",
+            "501",
+            "16877",
+            "256",
+            "1792706567915172652",
+            "1792706567915687418"
+          ],
+          2537,
+          "8ab7c1402602e721347f377b537374d4f2dfdef7794f4c7b0711ad1f39e2239f",
+          [
+            "16777234",
+            "482725572",
+            "501",
+            "33188",
+            "2537",
+            "1788208948832454706",
+            "1792706567915200820"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "micromark-extension-gfm-table",
+        "specifier": "2.1.1",
+        "destination": "node_modules/micromark-extension-gfm-table",
+        "literalTarget": ".pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+        "targetDestination": "node_modules/.pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+        "seed": [
+          8,
+          "micromark-extension-gfm-table",
+          "2.1.1",
+          "micromark-extension-gfm-table@2.1.1",
+          "micromark-extension-gfm-table@2.1.1"
+        ],
+        "seedRootMapping": [
+          8,
+          "micromark-extension-gfm-table@2.1.1",
+          83,
+          83
+        ],
+        "root": [
+          83,
+          "micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+          "micromark-extension-gfm-table",
+          "2.1.1",
+          83,
+          null,
+          0,
+          83,
+          [
+            "16777234",
+            "482725609",
+            "501",
+            "16877",
+            "288",
+            "1792706567923942457",
+            "1792706567924402638"
+          ],
+          3205,
+          "77614bfc3e826a49007c78569df530d2a0832188cce1b54dd4fe81b056540dc2",
+          [
+            "16777234",
+            "482725699",
+            "501",
+            "33188",
+            "3205",
+            "1788208948854868095",
+            "1792706567923972041"
+          ]
+        ],
+        "observed": false
+      },
+      {
+        "dependency": "uuid",
+        "specifier": "14.0.0",
+        "destination": "node_modules/uuid",
+        "literalTarget": ".pnpm/uuid@14.0.0/node_modules/uuid",
+        "targetDestination": "node_modules/.pnpm/uuid@14.0.0/node_modules/uuid",
+        "seed": [
+          9,
+          "uuid",
+          "14.0.0",
+          "uuid@14.0.0",
+          "uuid@14.0.0"
+        ],
+        "seedRootMapping": [
+          9,
+          "uuid@14.0.0",
+          84,
+          84
+        ],
+        "root": [
+          84,
+          "uuid@14.0.0/node_modules/uuid",
+          "uuid",
+          "14.0.0",
+          84,
+          null,
+          0,
+          84,
+          [
+            "16777234",
+            "482725629",
+            "501",
+            "16877",
+            "256",
+            "1793240498392710505",
+            "1793240498392710505"
+          ],
+          3453,
+          "732c7c55a61c0058109a05e05a4784264725ea376cacf0dff5dfa084594ef50d",
+          [
+            "16777234",
+            "482725804",
+            "501",
+            "33188",
+            "3453",
+            "1788208891367716786",
+            "1792706567932798931"
+          ]
+        ],
+        "observed": false
+      }
+    ],
+    "unresolvedDeclarations": [
+      {
+        "edgeIndex": 279,
+        "parentBuilderIndex": 110,
+        "parentUnionIndex": 183,
+        "parent": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller",
+        "dependency": "@electron/windows-sign",
+        "declarations": [
+          {
+            "kind": "optionalDependencies",
+            "specifier": "^1.1.2"
+          }
+        ],
+        "alias": {
+          "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign",
+          "absent": true
+        }
+      }
+    ],
+    "counts": {
+      "selectors": 10,
+      "unresolvedDeclarations": 1
+    },
+    "missingPrerequisites": [
+      "outer-source-root-identity",
+      "structural-directory-identities",
+      "complete-selected-payload-seals",
+      "reviewed-source-selection-policy",
+      "current-selector-evidence",
+      "reviewed-app-manifest-policy",
+      "complete-destination-inventory",
+      "unresolved-declaration-aliases"
+    ],
+    "flags": {
+      "actualSelectorsAdmitted": false,
+      "authenticatedInventory": false,
+      "sourceIdentitiesAssigned": false,
+      "sourceSelectionPolicyApproved": false,
+      "actualDependencyResolution": false,
+      "dependencyGraphAdmitted": false,
+      "toolExecutionAdmitted": false,
+      "sourceProjectionAdmitted": false,
+      "sourcePayloadProvenanceAttested": false,
+      "productionClosureAdmitted": false,
+      "copyOrMaterializationAdmitted": false,
+      "copyEligible": false,
+      "packageExecutionAdmitted": false,
+      "actualPackageOwnerGo": false,
+      "wholeGoalComplete": false
+    },
+    "limits": {
+      "maxSelectors": 128,
+      "maxUnresolvedDeclarations": 1024,
+      "maxInputPathBytes": 4096,
+      "maxEncodedOutputBytes": 65536,
+      "noTotalHeapBoundClaim": true
+    }
+  },
+  "allTenRowsMatchedReviewedProposalAndSavedMappings": true,
+  "normalRetainedFileCap": 65536,
+  "noAppManifestEmitted": true,
+  "noDependencyBinLinksEmitted": true,
+  "noOriginalSourceTreeQueried": true,
+  "noCompletedProducerOrTestsReplayed": true,
+  "candidateOnly": true,
+  "savedMetadataOnly": true,
+  "observationsAtDifferentTimes": true,
+  "candidatePendingActualCallerTerminal": true,
+  "actualSelectorsAdmitted": false,
+  "authenticatedInventory": false,
+  "sourceIdentitiesAssigned": false,
+  "sourceSelectionPolicyApproved": false,
+  "actualDependencyResolution": false,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

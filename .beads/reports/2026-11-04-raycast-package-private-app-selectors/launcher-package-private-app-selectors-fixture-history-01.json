@@ -1,0 +1,48 @@
+{
+  "schema": "private-app-selector-unexecuted-fixture-history/v1",
+  "originalDraft": {
+    "agent": "/root/selector_budget_fixture",
+    "source": "import assert from 'node:assert/strict';\nimport test from 'node:test';\nimport { createPrivateAppSelectorPlan } from './launcher-package-private-app-selectors-01.mjs';\nimport { selectorFixture } from './launcher-package-private-app-selectors-fixture-01.mjs';\n\nconst input = () => structuredClone(selectorFixture());\nconst invalid = (value, pattern = /Invalid private app selectors:/) =>\n  assert.throws(() => createPrivateAppSelectorPlan(value), pattern);\n\ntest('accepts the 128-row dependency boundary and rejects 129 rows', () => {\n  const value = input();\n  const row = value.dependencies[0];\n  value.dependencies = Array.from({ length: 128 }, (_, i) => [`pkg-${i}`, row[1]]);\n  assert.doesNotThrow(() => createPrivateAppSelectorPlan(value));\n  value.dependencies.push(['pkg-128', row[1]]);\n  invalid(value);\n});\n\ntest('rejects over-limit seed, selected-root, mapping, and unresolved collections', () => {\n  for (const key of ['seeds', 'selectedRoots', 'seedRootMappings']) {\n    const value = input();\n    const row = value[key][0];\n    value[key] = Array.from({ length: 129 }, () => structuredClone(row));\n    invalid(value);\n  }\n\n  const value = input();\n  const row = value.unresolvedDeclarations[0];\n  value.unresolvedDeclarations = Array.from({ length: 1025 }, (_, i) => ({\n    ...structuredClone(row),\n    edgeIndex: i,\n  }));\n  invalid(value);\n});\n\ntest('rejects malformed and sparse rows, including accessor-backed rows', () => {\n  const sparse = input();\n  sparse.dependencies[0] = new Array(2);\n  sparse.dependencies[0][1] = '1.0.0';\n  invalid(sparse);\n\n  const accessor = input();\n  Object.defineProperty(accessor.dependencies[0], '0', {\n    get() { return 'leaf'; },\n    enumerable: true,\n  });\n  invalid(accessor);\n\n  const wrongShape = input();\n  wrongShape.seeds[0] = [...wrongShape.seeds[0], 'extra'];\n  invalid(wrongShape);\n});\n\ntest('accepts a 4096-byte input path and rejects a longer path', () => {\n  const value = input();\n  const prefix = 'node_modules/.pnpm/';\n  const longest = prefix + 'x'.repeat(4096 - Buffer.byteLength(prefix));\n  value.unresolvedDeclarations[0].parent = longest;\n  assert.doesNotThrow(() => createPrivateAppSelectorPlan(value));\n\n  value.unresolvedDeclarations[0].parent += 'x';\n  invalid(value);\n});\n\ntest('rejects when distinct bounded unresolved rows exceed the encoded output budget', () => {\n  const value = input();\n  const template = value.unresolvedDeclarations[0];\n  value.unresolvedDeclarations = Array.from({ length: 24 }, (_, i) => {\n    const row = structuredClone(template);\n    row.edgeIndex = 1000 + i;\n    row.parentBuilderIndex = 2000 + i;\n    row.parentUnionIndex = 3000 + i;\n    row.parent = `/saved/node_modules/.pnpm/${String(i).padStart(2, '0')}-${'p'.repeat(3800)}`;\n    row.alias.path = `/saved/node_modules/.pnpm/${String(i).padStart(2, '0')}-${'a'.repeat(3800)}`;\n    return row;\n  });\n  invalid(value, /encoded output budget/);\n});\n",
+    "neverWrittenAsExecutedTest": true,
+    "neverExecuted": true
+  },
+  "rootReview": {
+    "agent": "/root/selector_budget_fixture",
+    "unexecuted": true,
+    "noGenuineRed": true,
+    "issues": [
+      "128-row acceptance modified only dependencies and also ignored separate output budget",
+      "path acceptance changed a parent to a relative path and did not update alias",
+      "encoded-budget aliases disagreed with their parent/dependency"
+    ],
+    "rootCorrection": "No 128-row joint-acceptance promise; independent129/1025 cap checks, coherent exact4096 composed target and4097 input checks, coherent24 unique long unresolved records; corrected before first execution."
+  },
+  "correctedBeforeFirstExecution": {
+    "name": "launcher-package-private-app-selectors-budget-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-budget-01.test.mjs",
+    "bytes": 3297,
+    "sha256": "c6e4bdc9f2b090fa2e488f66e716ad19be90bd0c60b50b50b32ca8c8a3ed3217",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521965637",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3297",
+      "mtimeNs": "1793745880514786144",
+      "ctimeNs": "1793745880514786144"
+    }
+  },
+  "actualFirstExecution": {
+    "chunk_id": "5b443c",
+    "wall_time_seconds": 0.000006208,
+    "exit_code": 0,
+    "original_token_count": 481,
+    "output": "{\"raw\":{\"name\":\"launcher-package-private-app-selectors-final-tests-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-final-tests-01.json\",\"bytes\":4507,\"sha256\":\"65cedc98e9f8b9f238e8a49016728fba76ae3efbc7340e00b1ec472844807257\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521965654\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4507\",\"mtimeNs\":\"1793745915617869189\",\"ctimeNs\":\"1793745915617869189\"}},\"preimage\":null}\nTAP version 13\n# Subtest: plans direct selectors from explicit historical mappings without granting copy authority\nok 1 - plans direct selectors from explicit historical mappings without granting copy authority\n  ---\n  duration_ms: 1.757417\n  type: 'test'\n  ...\n# Subtest: rejects incomplete, ambiguous, unsafe, or changed selector evidence\nok 2 - rejects incomplete, ambiguous, unsafe, or changed selector evidence\n  ---\n  duration_ms: 2.882959\n  type: 'test'\n  ...\n# Subtest: rejects each collection beyond its independent row limit\nok 3 - rejects each collection beyond its independent row limit\n  ---\n  duration_ms: 2.976542\n  type: 'test'\n  ...\n# Subtest: rejects malformed records, sparse or accessor-backed rows, and invalid identity atoms\nok 4 - rejects malformed records, sparse or accessor-backed rows, and invalid identity atoms\n  ---\n  duration_ms: 0.444208\n  type: 'test'\n  ...\n# Subtest: bounds the complete composed destination and the original input path separately\nok 5 - bounds the complete composed destination and the original input path separately\n  ---\n  duration_ms: 0.547542\n  type: 'test'\n  ...\n# Subtest: rejects distinct valid unresolved evidence when its encoded output exceeds 65536 bytes\nok 6 - rejects distinct valid unresolved evidence when its encoded output exceeds 65536 bytes\n  ---\n  duration_ms: 1.747166\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.686709\n\n"
+  },
+  "countsUnaffected": {
+    "global": 46,
+    "private": 33
+  },
+  "archiveOnly": true,
+  "notReplayAuthorization": true
+}

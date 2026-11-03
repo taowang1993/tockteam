@@ -1,0 +1,256 @@
+{
+  "schema": "private-app-selector-root-scope/v1",
+  "proposal": {
+    "name": "launcher-package-private-app-manifest-selector-policy-proposal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-selector-policy-proposal-01.json",
+    "bytes": 42407,
+    "sha256": "0cd4803ef20f96f380abb6b7c339943ec7c77e2ffdfc3905f4aa40697811dd4f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521965029",
+      "uid": "501",
+      "mode": "33152",
+      "size": "42407",
+      "mtimeNs": "1793745157299660209",
+      "ctimeNs": "1793745157299660209"
+    }
+  },
+  "inputEvidencePins": [
+    {
+      "role": "saved production lock reachability candidate",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reachability-candidate-01.json",
+      "bytes": 26397,
+      "sha256": "9ea3f725f7a595e6759e2467704cbfc7d7e9031a134412d7314fe28ad1edb89f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521900928",
+        "uid": "501",
+        "mode": "33152",
+        "size": "26397",
+        "mtimeNs": "1793685184134978377",
+        "ctimeNs": "1793685184134978377"
+      }
+    },
+    {
+      "role": "source observation coverage candidate",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-candidate-01.json",
+      "bytes": 22880,
+      "sha256": "834eed7d83aafc351b4c1f3b5de9740ed79cc1513b892ca7593c28291a184ce4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948288",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22880",
+        "mtimeNs": "1793734914478599854",
+        "ctimeNs": "1793734914478599854"
+      }
+    },
+    {
+      "role": "coverage shard 01",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-01.json",
+      "bytes": 22870,
+      "sha256": "aab1704a5f402ba94779f36462d36b4b160e33709bb721613a8eb1ab03d3626c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948282",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22870",
+        "mtimeNs": "1793734914454704434",
+        "ctimeNs": "1793734914454704434"
+      }
+    },
+    {
+      "role": "coverage shard 02",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-observation-coverage-shard-01-02.json",
+      "bytes": 23362,
+      "sha256": "0a77a249f76c4c3982201525a0617938143576fb67919469f1e8d639b9463f1c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23362",
+        "mtimeNs": "1793734914458343844",
+        "ctimeNs": "1793734914458343844"
+      }
+    },
+    {
+      "role": "current first-party package manifest",
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      }
+    }
+  ],
+  "unresolvedEvidencePin": {
+    "name": "launcher-package-private-layout-skeleton-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-skeleton-candidate-01.json",
+    "bytes": 31744,
+    "sha256": "6b2436bcbd5fc1782bbcdf4a97ee6f5dc3f1067b299cc633a5d9712f06027369",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521954145",
+      "uid": "501",
+      "mode": "33152",
+      "size": "31744",
+      "mtimeNs": "1793742803699883651",
+      "ctimeNs": "1793742803699883651"
+    }
+  },
+  "sourceHead": "c551fcbf45e51cd8ad372554b8b3e5e89104edc6",
+  "rootDecision": "Implement only a pure proposal-only top-level selector planner using explicit caller-authenticated seed-to-root mappings. Do not emit a private application manifest yet.",
+  "scopeAdjustment": "exports/dsh/bin/payload/config and all five oversized-helper import contracts remain unresolved. Suggested manifest fields are not adopted.",
+  "snapshotRule": "Use exact expectedSnapshotKey plus explicit union/production mapping. Treat physical snapshot directory segment as opaque; do not encode or decode a pnpm key.",
+  "independentSavedDataComparisons": [
+    {
+      "seedIndex": 0,
+      "name": "color",
+      "productionRowIndex": 0,
+      "unionIndex": 0,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 1,
+      "name": "electron-updater",
+      "productionRowIndex": 6,
+      "unionIndex": 6,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 2,
+      "name": "fast-xml-parser",
+      "productionRowIndex": 24,
+      "unionIndex": 24,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 3,
+      "name": "fuse.js",
+      "productionRowIndex": 30,
+      "unionIndex": 30,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 4,
+      "name": "fuzzysort",
+      "productionRowIndex": 31,
+      "unionIndex": 31,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 5,
+      "name": "mathjs",
+      "productionRowIndex": 32,
+      "unionIndex": 32,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 6,
+      "name": "mdast-util-from-markdown",
+      "productionRowIndex": 42,
+      "unionIndex": 42,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 7,
+      "name": "mdast-util-gfm-table",
+      "productionRowIndex": 74,
+      "unionIndex": 74,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 8,
+      "name": "micromark-extension-gfm-table",
+      "productionRowIndex": 83,
+      "unionIndex": 83,
+      "allComparedSavedFieldsMatched": true
+    },
+    {
+      "seedIndex": 9,
+      "name": "uuid",
+      "productionRowIndex": 84,
+      "unionIndex": 84,
+      "allComparedSavedFieldsMatched": true
+    }
+  ],
+  "dependencyPairs": [
+    [
+      "color",
+      "4.2.3"
+    ],
+    [
+      "electron-updater",
+      "6.8.3"
+    ],
+    [
+      "fast-xml-parser",
+      "5.7.0"
+    ],
+    [
+      "fuse.js",
+      "7.1.0"
+    ],
+    [
+      "fuzzysort",
+      "3.1.0"
+    ],
+    [
+      "mathjs",
+      "15.2.0"
+    ],
+    [
+      "mdast-util-from-markdown",
+      "2.0.3"
+    ],
+    [
+      "mdast-util-gfm-table",
+      "2.0.0"
+    ],
+    [
+      "micromark-extension-gfm-table",
+      "2.1.1"
+    ],
+    [
+      "uuid",
+      "14.0.0"
+    ]
+  ],
+  "unresolvedDeclarationCount": 1,
+  "allTenProposalRowsMatchedIndependentSavedManifestSeedNodeCoverageJoin": true,
+  "noTopLevelSupportsColorFromPeerSuffix": true,
+  "normalRetainedFileCap": 65536,
+  "proposedLimits": {
+    "maxSelectors": 128,
+    "maxSelectedRootRows": 128,
+    "maxUnresolvedDeclarations": 1024,
+    "maxInputPathBytes": 4096,
+    "maxEncodedOutputBytes": 65536
+  },
+  "callerBoundary": "Only caller-authenticated normalized plain JSON. F7/hash facts are historical source evidence, not current filesystem identity or inventory. No hostile Proxy/custom-prototype isolation or total-heap claim.",
+  "implementation": "New standalone builtins-only pure module; no import of existing oversized helper or project packaging pipeline.",
+  "allAdmissionFlagsFalse": true,
+  "sourceSelectionPolicyApproved": false,
+  "actualSelectorsAdmitted": false,
+  "authenticatedInventory": false,
+  "sourceProjectionAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "peerContractReview": {
+    "agent": "/root/tool_namespace_leaf_review_fresh",
+    "noFileOrProcessIo": true,
+    "correctionAdopted": "Explicit seed-to-coverage mapping, opaque physical snapshot directory name, no inferred encoding or semantic version range resolution."
+  },
+  "noOwnerCopyPackageBuildOrInstalledEffects": true
+}

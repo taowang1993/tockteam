@@ -1,0 +1,97 @@
+{
+  "schema": "private-app-independent-pipeline-boundary-facts/v1",
+  "sourceObservation": {
+    "name": "launcher-package-private-app-boundary-source-observation-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-boundary-source-observation-01.json",
+    "bytes": 9462,
+    "sha256": "b4ef8e24d2d26f61a82ce3784db07070477a00ef8155eadbc0f3c3a9fbd8575a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521965839",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9462",
+      "mtimeNs": "1793746234827733592",
+      "ctimeNs": "1793746234827733592"
+    }
+  },
+  "manifestPolicyFacts": {
+    "name": "launcher-package-private-app-manifest-referenced-path-facts-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-referenced-path-facts-01.json",
+    "bytes": 5115,
+    "sha256": "9fe49ead31a789b62f2adacd5ea06b2bbd579baebccaf339598fb09a22156657",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521965820",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5115",
+      "mtimeNs": "1793746174452573189",
+      "ctimeNs": "1793746174452573189"
+    }
+  },
+  "sourceCodeReadAsDataOnly": true,
+  "staticHelperImports": [
+    "currentTarget",
+    "createPackageInput",
+    "packagedBuilderConfig",
+    "inspectPackage",
+    "findPackagedExecutable"
+  ],
+  "mustReplaceWholeStaticImportBoundary": true,
+  "customAfterPackHook": {
+    "source": {
+      "path": "/Users/taowang/projects/tockteam/scripts/after-pack.cjs",
+      "bytes": 822,
+      "sha256": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960483",
+        "uid": "501",
+        "mode": "33188",
+        "size": "822",
+        "mtimeNs": "1788196337958825344",
+        "ctimeNs": "1788196337958825344"
+      },
+      "gitBlob": "2b9172c772660e43cac10f97b5c389965f10740e"
+    },
+    "darwinOnly": true,
+    "processCommand": "/usr/bin/codesign",
+    "arguments": [
+      "--force",
+      "--deep",
+      "--sign",
+      "DSH_DESKTOP_SIGN_IDENTITY or -",
+      "--timestamp=none only for -",
+      "context app output path"
+    ],
+    "explicitTimeoutPresent": false,
+    "ownedOutputPathIdentityGuardPresent": false,
+    "registeredInRootBuildConfig": true,
+    "bodyWouldSignIfCalledRegardlessOfWrapperMacIdentitySetting": true,
+    "retentionByUninspectedPackagedBuilderConfigEstablished": false
+  },
+  "newPipelineRequirements": [
+    "Supply independent reviewed target, manifest/input, configuration, inspection and executable-lookup contracts without loading the oversized helper.",
+    "Account for custom afterPack signing as a distinct potential effect. The root config registers this hook, and its body would sign when called on darwin regardless of mac.identity=null. Whether the uninspected packagedBuilderConfig retains it is not established.",
+    "Keep any eventual signing behind the separately reviewed owner, path/inventory/environment/process supervision and phase conditions. Do not invoke the current hook in preparation.",
+    "Keep root npm files, builder files, exports/dsh payload references and extraResources as distinct closed policies.",
+    "Do not read current Electron distribution or builder executable paths until separately reviewed bounded evidence scope."
+  ],
+  "notAnElectronBuilderApiConfigurationRecommendation": true,
+  "noHookOrPipelineCodeImportedOrExecuted": true,
+  "sourceSelectionPolicyApproved": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "stockPrivateWrapperStaticEffectPaths": [
+    "creates its own private owner",
+    "copies shared .stage recursively",
+    "reads current node_modules Electron distribution/version",
+    "temporarily enables registry metadata access",
+    "calls Electron-builder build",
+    "performs codesign verification",
+    "fingerprints app bundle"
+  ]
+}

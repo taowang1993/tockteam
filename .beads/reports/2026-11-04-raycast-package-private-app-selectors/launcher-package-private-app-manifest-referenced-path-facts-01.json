@@ -1,0 +1,181 @@
+{
+  "schema": "private-app-manifest-referenced-path-policy-facts/v1",
+  "source": {
+    "role": "current first-party package manifest",
+    "path": "/Users/taowang/projects/tockteam/package.json",
+    "bytes": 12397,
+    "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+    "identity": {
+      "dev": "16777234",
+      "ino": "443833219",
+      "uid": "501",
+      "mode": "33188",
+      "size": "12397",
+      "mtimeNs": "1792803285091196058",
+      "ctimeNs": "1792803285091196058"
+    }
+  },
+  "onlySavedRootManifestValueInspected": true,
+  "currentFilesystemPayloadOrGeneratorNotQueried": true,
+  "referenceRows": [
+    {
+      "fieldSegments": [
+        "exports",
+        ".",
+        "default"
+      ],
+      "literal": "./dist/plugin.js",
+      "path": "dist/plugin.js"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./client",
+        "types"
+      ],
+      "literal": "./client.d.ts",
+      "path": "client.d.ts"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./client",
+        "node"
+      ],
+      "literal": "./dist/client-api.js",
+      "path": "dist/client-api.js"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./client",
+        "browser"
+      ],
+      "literal": "./dist/client-api.js",
+      "path": "dist/client-api.js"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./client",
+        "default"
+      ],
+      "literal": "./dist/client.js",
+      "path": "dist/client.js"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./host",
+        "types"
+      ],
+      "literal": "./host.d.ts",
+      "path": "host.d.ts"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./host",
+        "node"
+      ],
+      "literal": "./dist/host.js",
+      "path": "dist/host.js"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./host",
+        "default"
+      ],
+      "literal": "./dist/host.js",
+      "path": "dist/host.js"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./cordis.patch.yml"
+      ],
+      "literal": "./dist/cordis.patch.yml",
+      "path": "dist/cordis.patch.yml"
+    },
+    {
+      "fieldSegments": [
+        "exports",
+        "./package.json"
+      ],
+      "literal": "./package.json",
+      "path": "package.json"
+    },
+    {
+      "fieldSegments": [
+        "dsh",
+        "bundle",
+        "patch"
+      ],
+      "literal": "./dist/cordis.patch.yml",
+      "path": "dist/cordis.patch.yml"
+    }
+  ],
+  "distinctReferencedPaths": [
+    {
+      "path": "client.d.ts",
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    },
+    {
+      "path": "dist/client-api.js",
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    },
+    {
+      "path": "dist/client.js",
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    },
+    {
+      "path": "dist/cordis.patch.yml",
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    },
+    {
+      "path": "dist/host.js",
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    },
+    {
+      "path": "dist/plugin.js",
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    },
+    {
+      "path": "host.d.ts",
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    },
+    {
+      "path": "package.json",
+      "exactRootNpmFilesLiteralPresent": false,
+      "exactRootBuilderFilesLiteralPresent": true,
+      "generatedPrivateAppConfigurationCoverageEstablished": false
+    }
+  ],
+  "rootMain": "dist/main.js",
+  "rootBuilderMainLiteralPresent": true,
+  "conclusion": "The saved root exports/dsh maps name application payload paths that have no matching exact literal in the root build.files array. This is a difference between literal policies, not proof that generated private app configuration or current filesystem payloads omit them. A new manifest model must retain these fields with separately proved payload/config coverage or deliberately omit them after runtime-reference review.",
+  "rootNpmFilesAndBuilderFilesMustRemainDistinct": true,
+  "existingGeneratedManifestOrPackagedBuilderConfigNotObserved": true,
+  "noNewManifestFieldPolicyApproved": true,
+  "allAdmissionFlagsFalse": true,
+  "sourceSelectionPolicyApproved": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

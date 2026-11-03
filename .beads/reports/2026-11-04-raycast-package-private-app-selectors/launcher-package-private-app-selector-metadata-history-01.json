@@ -1,0 +1,93 @@
+{
+  "schema": "private-app-selector-metadata-clarification-history/v1",
+  "configurationFacts": {
+    "unadoptedPreimage": {
+      "name": "launcher-package-private-app-pipeline-boundary-facts-unadopted-before-clarification-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-pipeline-boundary-facts-unadopted-before-clarification-01.json",
+      "bytes": 3837,
+      "sha256": "6132583a359be93f6416fffdf7ed67f91185cfa83668667ea845f6e802fc9a89",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965878",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3837",
+        "mtimeNs": "1793746285104740668",
+        "ctimeNs": "1793746285104740668"
+      }
+    },
+    "exactPreimageText": "{\n  \"schema\": \"private-app-independent-pipeline-boundary-facts/v1\",\n  \"sourceObservation\": {\n    \"name\": \"launcher-package-private-app-boundary-source-observation-01.json\",\n    \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-boundary-source-observation-01.json\",\n    \"bytes\": 9462,\n    \"sha256\": \"b4ef8e24d2d26f61a82ce3784db07070477a00ef8155eadbc0f3c3a9fbd8575a\",\n    \"identity\": {\n      \"dev\": \"16777234\",\n      \"ino\": \"521965839\",\n      \"uid\": \"501\",\n      \"mode\": \"33152\",\n      \"size\": \"9462\",\n      \"mtimeNs\": \"1793746234827733592\",\n      \"ctimeNs\": \"1793746234827733592\"\n    }\n  },\n  \"manifestPolicyFacts\": {\n    \"name\": \"launcher-package-private-app-manifest-referenced-path-facts-01.json\",\n    \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-referenced-path-facts-01.json\",\n    \"bytes\": 5115,\n    \"sha256\": \"9fe49ead31a789b62f2adacd5ea06b2bbd579baebccaf339598fb09a22156657\",\n    \"identity\": {\n      \"dev\": \"16777234\",\n      \"ino\": \"521965820\",\n      \"uid\": \"501\",\n      \"mode\": \"33152\",\n      \"size\": \"5115\",\n      \"mtimeNs\": \"1793746174452573189\",\n      \"ctimeNs\": \"1793746174452573189\"\n    }\n  },\n  \"sourceCodeReadAsDataOnly\": true,\n  \"staticHelperImports\": [\n    \"currentTarget\",\n    \"createPackageInput\",\n    \"packagedBuilderConfig\",\n    \"inspectPackage\",\n    \"findPackagedExecutable\"\n  ],\n  \"mustReplaceWholeStaticImportBoundary\": true,\n  \"stockPrivateWrapperEffectsObserved\": [\n    \"creates its own private owner\",\n    \"copies shared .stage recursively\",\n    \"reads current node_modules Electron distribution/version\",\n    \"temporarily enables registry metadata access\",\n    \"calls Electron-builder build\",\n    \"performs codesign verification\",\n    \"fingerprints app bundle\"\n  ],\n  \"customAfterPackHook\": {\n    \"source\": {\n      \"path\": \"/Users/taowang/projects/tockteam/scripts/after-pack.cjs\",\n      \"bytes\": 822,\n      \"sha256\": \"f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585\",\n      \"identity\": {\n        \"dev\": \"16777234\",\n        \"ino\": \"1960483\",\n        \"uid\": \"501\",\n        \"mode\": \"33188\",\n        \"size\": \"822\",\n        \"mtimeNs\": \"1788196337958825344\",\n        \"ctimeNs\": \"1788196337958825344\"\n      },\n      \"gitBlob\": \"2b9172c772660e43cac10f97b5c389965f10740e\"\n    },\n    \"darwinOnly\": true,\n    \"processCommand\": \"/usr/bin/codesign\",\n    \"arguments\": [\n      \"--force\",\n      \"--deep\",\n      \"--sign\",\n      \"DSH_DESKTOP_SIGN_IDENTITY or -\",\n      \"--timestamp=none only for -\",\n      \"context app output path\"\n    ],\n    \"invokesSigningEvenThoughWrapperMacIdentityIsNull\": true,\n    \"explicitTimeoutPresent\": false,\n    \"ownedOutputPathIdentityGuardPresent\": false,\n    \"registeredInRootBuildConfig\": true\n  },\n  \"newPipelineRequirements\": [\n    \"Supply independent reviewed target, manifest/input, configuration, inspection and executable-lookup contracts without loading the oversized helper.\",\n    \"Account for custom afterPack signing as its own effect. Root mac.identity=null and forceCodeSigning=false do not remove this hook from a copied root build configuration.\",\n    \"Keep any eventual signing behind the separately reviewed owner, path/inventory/environment/process supervision and phase conditions. Do not invoke the current hook in preparation.\",\n    \"Keep root npm files, builder files, exports/dsh payload references and extraResources as distinct closed policies.\",\n    \"Do not read current Electron distribution or builder executable paths until separately reviewed bounded evidence scope.\"\n  ],\n  \"notAnElectronBuilderApiConfigurationRecommendation\": true,\n  \"noHookOrPipelineCodeImportedOrExecuted\": true,\n  \"sourceSelectionPolicyApproved\": false,\n  \"copyEligible\": false,\n  \"packageExecutionAdmitted\": false,\n  \"actualPackageOwnerGo\": false,\n  \"wholeGoalComplete\": false\n}\n",
+    "corrected": {
+      "name": "launcher-package-private-app-pipeline-boundary-facts-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-pipeline-boundary-facts-01.json",
+      "bytes": 4010,
+      "sha256": "38af91858d551af59838724233565060d30ab1572b269c13fd728a23221792db",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965868",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4010",
+        "mtimeNs": "1793746285109214018",
+        "ctimeNs": "1793746285109214018"
+      }
+    },
+    "actualClarificationReturn": {
+      "chunk_id": "e201b9",
+      "wall_time_seconds": 0.000006,
+      "exit_code": 0,
+      "original_token_count": 257,
+      "output": "{\"preimage\":{\"name\":\"launcher-package-private-app-pipeline-boundary-facts-unadopted-before-clarification-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-pipeline-boundary-facts-unadopted-before-clarification-01.json\",\"bytes\":3837,\"sha256\":\"6132583a359be93f6416fffdf7ed67f91185cfa83668667ea845f6e802fc9a89\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521965878\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3837\",\"mtimeNs\":\"1793746285104740668\",\"ctimeNs\":\"1793746285104740668\"}},\"corrected\":{\"name\":\"launcher-package-private-app-pipeline-boundary-facts-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-pipeline-boundary-facts-01.json\",\"bytes\":4010,\"sha256\":\"38af91858d551af59838724233565060d30ab1572b269c13fd728a23221792db\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521965868\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4010\",\"mtimeNs\":\"1793746285109214018\",\"ctimeNs\":\"1793746285109214018\"}},\"metadataClarificationBeforeAnyAdoption\":true,\"notGenuineRed\":true}\n"
+    },
+    "reason": "Clarified a conditional static hook-body effect versus unestablished generated-config wiring; no hook or pipeline executed.",
+    "unadoptedPreimageIsArchiveOnly": true
+  },
+  "strongReview": {
+    "acceptedReview": {
+      "name": "launcher-package-private-app-selectors-source-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-source-review-01.json",
+      "bytes": 9449,
+      "sha256": "7e6aed77c744e31239afa279210ec6728e9f749be31cd686bff38c5e1af2bf75",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966656",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9449",
+        "mtimeNs": "1793746485089841922",
+        "ctimeNs": "1793746485089841922"
+      }
+    },
+    "successfulWriterReturnForwardedByAgent": {
+      "chunk_id": "248994",
+      "wall_time_seconds": 0.006,
+      "exit_code": 0,
+      "original_token_count": 130,
+      "output": "{\"actualWriterReturn\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-source-review-01.json\",\"bytes\":9449,\"sha256\":\"7e6aed77c744e31239afa279210ec6728e9f749be31cd686bff38c5e1af2bf75\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521966656\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"9449\",\"mtimeNs\":\"1793746485089841922\",\"ctimeNs\":\"1793746485089841922\"},\"modeOctal\":\"600\",\"readbackMatched\":true,\"reviewDirectoryIdentity\":{\"dev\":\"16777234\",\"ino\":\"520230562\",\"uid\":\"501\",\"mode\":\"16877\"}}}"
+    },
+    "failedAttemptKnownData": {
+      "reportedArtifactCreated": false,
+      "reportedFailurePhase": "pre-write shape assertion",
+      "knownBadPredicate": "savedInput.unresolvedDeclarations[0]?.dependency!=='windows-sign'",
+      "actualAuthenticatedDependency": "@electron/windows-sign",
+      "reportedRenderedError": "Error: unresolved edge 279 changed",
+      "reportedRuntime": "Node.js v24.20.0",
+      "completeFailedNestedReturnMetadataAvailable": false,
+      "completeFailedInlineSourceExported": false,
+      "reason": "Reviewer overwrote its return store key with the successful writer return before forwarding the failed nested metadata. Exact failed chunk/wall fields are unavailable and are not invented.",
+      "reviewReportRecordsCorrection": true,
+      "notSourceFinding": true,
+      "notTddRed": true
+    },
+    "completeFailedReturnMetadataUnavailableExplicitly": true
+  },
+  "notTddRed": true,
+  "genuineCycles": {
+    "global": 46,
+    "private": 33
+  },
+  "archiveOnly": true,
+  "notReplayAuthorization": true,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

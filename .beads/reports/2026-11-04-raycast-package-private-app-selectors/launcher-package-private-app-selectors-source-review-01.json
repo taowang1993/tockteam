@@ -1,0 +1,222 @@
+{
+  "schema": "launcher-package-private-app-selectors-source-review/v1",
+  "createdAt": "2026-11-03T22:54:45.088Z",
+  "reviewMethod": {
+    "kind": "bounded static AS-DATA source and test review",
+    "executedReviewedSources": false,
+    "executedTests": false,
+    "performedFilesystemSelectorQuery": false,
+    "performedCopyOrPackageAction": false,
+    "allThreeReferencesApplied": [
+      "references/code-simplification.md",
+      "references/security-and-hardening.md",
+      "references/performance-optimization.md"
+    ]
+  },
+  "reviewedFiles": [
+    {
+      "role": "selectorModule",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-01.mjs",
+      "bytes": 8473,
+      "sha256": "0c003abe881bd2672cf144da3fd33933bbf750a1e6df963b56987096c3d12e2b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965456",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8473",
+        "mtimeNs": "1793745785305224283",
+        "ctimeNs": "1793745785305224283"
+      }
+    },
+    {
+      "role": "mainTest",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-01.test.mjs",
+      "bytes": 3083,
+      "sha256": "0282c5f5a640618632d9e4a5bec4f6f9937acc51948f51430e796f1c82fa232f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965455",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3083",
+        "mtimeNs": "1793745660279324393",
+        "ctimeNs": "1793745660279324393"
+      }
+    },
+    {
+      "role": "fixture",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-fixture-01.mjs",
+      "bytes": 1197,
+      "sha256": "88f211d6782bf129cf3c5b922ba8054066435b4772c947b442123bd91b13e6bd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965454",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1197",
+        "mtimeNs": "1793745660274790944",
+        "ctimeNs": "1793745660274790944"
+      }
+    },
+    {
+      "role": "boundaryTest",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-boundaries-01.test.mjs",
+      "bytes": 3583,
+      "sha256": "b91b946ced43fce82cfb5688cebfb80297c9df8c785a81e4ab32cbe1bd494c5c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965510",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3583",
+        "mtimeNs": "1793745724898121665",
+        "ctimeNs": "1793745724898121665"
+      }
+    },
+    {
+      "role": "budgetTest",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selectors-budget-01.test.mjs",
+      "bytes": 3297,
+      "sha256": "c6e4bdc9f2b090fa2e488f66e716ad19be90bd0c60b50b50b32ca8c8a3ed3217",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965637",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3297",
+        "mtimeNs": "1793745880514786144",
+        "ctimeNs": "1793745880514786144"
+      }
+    },
+    {
+      "role": "rootScope",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-root-scope-01.json",
+      "bytes": 8047,
+      "sha256": "30d342322c0778cc021e18cc6c300f24b15e1c67d3ac74449f43134ef426461f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965404",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8047",
+        "mtimeNs": "1793745607568966778",
+        "ctimeNs": "1793745607568966778"
+      }
+    },
+    {
+      "role": "savedInput",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-saved-input-01.json",
+      "bytes": 9123,
+      "sha256": "09bd262bf4cadaba5150c29b066911e95db5af46d5daad074a9937facb1f171c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965405",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9123",
+        "mtimeNs": "1793745607572982510",
+        "ctimeNs": "1793745607572982510"
+      }
+    },
+    {
+      "role": "preparationScript",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-prepare-01.mjs",
+      "bytes": 10875,
+      "sha256": "31dc89fff8f67470560cf22f6f5b87af68d480000d7f8d0272d7344bb03ed44a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965672",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10875",
+        "mtimeNs": "1793745961233874035",
+        "ctimeNs": "1793745961233874035"
+      }
+    }
+  ],
+  "reviewedInputShape": {
+    "directDependencies": 10,
+    "seeds": 10,
+    "selectedRoots": 10,
+    "explicitSeedRootMappings": 10,
+    "unresolvedRows": 1,
+    "unresolvedEdgeIndex": 279,
+    "unresolvedDependency": "@electron/windows-sign",
+    "unresolvedKind": "optionalDependencies",
+    "unresolvedSpecifier": "^1.1.2"
+  },
+  "testEvidence": {
+    "reviewedTestFiles": [
+      "mainTest",
+      "fixture",
+      "boundaryTest",
+      "budgetTest"
+    ],
+    "rootReportedAggregate": {
+      "passed": 6,
+      "skipped": 0,
+      "cancelled": 0,
+      "executedOnUnchangedSelectorModule": true
+    },
+    "independentlyExecutedByReviewer": false,
+    "syntaxOnlyPreparationScriptStatusReportedByRoot": 0
+  },
+  "findings": [],
+  "disposition": {
+    "materialFindingCount": 0,
+    "selectorModule": "acceptable for the current bounded proposal-only selector planning slice under the caller-authenticated normalized-JSON precondition",
+    "preparationScript": "statically suitable for one bounded saved-metadata candidate preparation after Root rechecks exact source/input pins, clean head, output absence, and the required launch envelope",
+    "actualPreparationExecuted": false,
+    "actualSelectorsAdmitted": false,
+    "copyOrMaterializationAuthorized": false,
+    "packageExecutionAuthorized": false,
+    "ownerGo": false,
+    "wholeGoalComplete": false
+  },
+  "reviewedBehavior": {
+    "selectorRowsAreDeterministicAndOneToOne": true,
+    "mappingIsExplicitAndSnapshotSegmentOpaque": true,
+    "packageAndPathValidationIsBounded": true,
+    "outputIsDetachedFromCallerInput": true,
+    "unresolvedDeclarationsPreservedExactly": true,
+    "manifestEmitted": false,
+    "dependencyBinLinksEmitted": false,
+    "allAdmissionFlagsFalse": true,
+    "testCoverageReviewed": [
+      "happy-path plan and scoped-package literal target",
+      "input immutability and deterministic ordering",
+      "duplicate/missing/extra mappings and row disagreement rejection",
+      "unsafe package names and paths",
+      "unresolved alias and declaration preservation",
+      "per-collection, path and encoded-output limits"
+    ]
+  },
+  "nonblockingConditionsAndLimits": [
+    "This helper consumes caller-authenticated normalized plain JSON; it does not authenticate the provenance or truth of mappings and does not claim hostile Proxy, atomicity, sandbox, or total-heap protection.",
+    "The current ten-row slice uses exact literal dependency specifiers. This is not a general semver, workspace, file-specifier, alias, or pnpm snapshot-key resolver; the snapshot segment is intentionally opaque.",
+    "The current saved input keeps edge 279 (@electron/windows-sign optionalDependencies ^1.1.2) unresolved and unexempted. The function does not admit a selector, graph, inventory, source projection, payload provenance, copy, or package execution.",
+    "The preparation script pins its inputs and pure helper, checks fixed Node arguments/version and saved Git head/cleanliness, rechecks inputs, and creates a new bounded candidate with exclusive creation and file fsync/readback. It does not query the current node_modules tree or emit an app manifest or bin links.",
+    "The preparation script cannot cleanse Node startup hooks before its own process starts. Its use requires Root’s separate fresh env-i launch with only HOME, PATH, LANG, LC_ALL, and NODE_DISABLE_COMPILE_CACHE; NODE_OPTIONS, NODE_PATH, preloads, loaders, and inherited hooks must be absent. This is a launch condition, not a hostile-runtime proof.",
+    "Treat reviewed source and input pins as frozen for the one-shot preparation; path-check/import/write guards are not a same-UID atomicity or concurrent-writer guarantee.",
+    "The 7 exports/dsh literal paths reported by Root as absent from the saved root build.files list remain a separate manifest-policy prerequisite. This review did not inspect generated configuration or infer that those exports or payload files are actually omitted.",
+    "Top-level executable selectors, full app-manifest field policy, complete source-root identity and selection policy, complete selected payload seals, and complete destination inventory remain unresolved prerequisites."
+  ],
+  "authority": {
+    "oneBoundedSavedMetadataPreparationOnly": true,
+    "actualCurrentFilesystemQuery": false,
+    "actualCopy": false,
+    "actualPackageRun": false,
+    "packageOwnerApproval": false,
+    "completeGoalApproval": false
+  },
+  "writerCorrectionHistory": [
+    {
+      "attempt": 1,
+      "artifactCreated": false,
+      "phase": "pre-write validation",
+      "exactFailure": "saved unresolved row dependency was checked as windows-sign; authenticated row is @electron/windows-sign",
+      "classification": "review-writer assertion setup error; not a source finding, test failure, or producer RED"
+    }
+  ]
+}
