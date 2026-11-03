@@ -1,0 +1,100 @@
+{
+  "schema": "launcher-package-namespace-summary-owned-change/v1",
+  "original": {
+    "name": "launcher-package-namespace-summary-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 124,
+    "sha256": "2edaa6a87fdc9bc585b768b2149c192a78c2d77e1e4801b179f4b40fdbd0957c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "124",
+      "mtimeNs": "1793688988741286409",
+      "ctimeNs": "1793688988741286409"
+    }
+  },
+  "preservedStub": {
+    "name": "launcher-package-namespace-summary-before-implementation-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-before-implementation-01.mjs",
+    "bytes": 124,
+    "sha256": "2edaa6a87fdc9bc585b768b2149c192a78c2d77e1e4801b179f4b40fdbd0957c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905560",
+      "uid": "501",
+      "mode": "33152",
+      "size": "124",
+      "mtimeNs": "1793689629444730751",
+      "ctimeNs": "1793689629444730751"
+    }
+  },
+  "implementation": {
+    "name": "launcher-package-namespace-summary-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 8868,
+    "sha256": "3d62215abc64c6d50689e06b9d7dc26152543cce98fcda06e482617e318b9bdc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8868",
+      "mtimeNs": "1793689629448968503",
+      "ctimeNs": "1793689629448968503"
+    }
+  },
+  "guardPin": {
+    "name": "launcher-package-namespace-summary-guards-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-guards-01.test.mjs",
+    "bytes": 6307,
+    "sha256": "4e216bc4115e6625b9b1749b4c7949668d25036f42bbb41c12e680e016cbe0a8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905145",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6307",
+      "mtimeNs": "1793689285180845004",
+      "ctimeNs": "1793689285180845004"
+    }
+  },
+  "guardUnchanged": true,
+  "guardContainsEscapedNulCase": true,
+  "failureTool": {
+    "name": "launcher-package-namespace-summary-implementation-tool-failure-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-implementation-tool-failure-01.json",
+    "bytes": 652,
+    "sha256": "29229d929570c0fcae34686a790aee54f8ccccd790238dadd47002495d5793a7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905601",
+      "uid": "501",
+      "mode": "33152",
+      "size": "652",
+      "mtimeNs": "1793689655375130029",
+      "ctimeNs": "1793689655375130029"
+    }
+  },
+  "failureSource": {
+    "name": "launcher-package-namespace-summary-implementation-source-failure-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-implementation-source-failure-01.mjs",
+    "bytes": 17588,
+    "sha256": "c61a31a89fad340bf9308ec3b8ac393fb4b9c48c73346479b9886c2eeaa8cf6f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905602",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17588",
+      "mtimeNs": "1793689655380140905",
+      "ctimeNs": "1793689655380140905"
+    }
+  },
+  "partialMutationRecoveredWithoutReplay": true,
+  "reason": "The implementation replacement completed before an unnecessary fixture-source needle assertion failed. The existing escaped NUL test was already correct. No test or producer ran in this step.",
+  "positiveTestUnchanged": true,
+  "actualNamespaceCensusRun": false,
+  "payloadOpened": false
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "launcher-package-namespace-summary-test-run/v1",
+  "phase": "namespace-summary-guards-and-boundaries",
+  "head": "f0cf5dab9c7cd2ed670a7743f70a2590b3b65069",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-guards-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-boundaries-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T07:08:24.817Z",
+  "finished": "2026-11-03T07:08:25.044Z",
+  "pins": [
+    {
+      "name": "launcher-package-namespace-summary-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+      "bytes": 8868,
+      "sha256": "3d62215abc64c6d50689e06b9d7dc26152543cce98fcda06e482617e318b9bdc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905142",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8868",
+        "mtimeNs": "1793689629448968503",
+        "ctimeNs": "1793689629448968503"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-fixture-01.mjs",
+      "bytes": 3169,
+      "sha256": "41e5741572d10200c4e88fa1141dedb94b13f777da56450019101dad558a988e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905143",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3169",
+        "mtimeNs": "1793689285164910880",
+        "ctimeNs": "1793689285164910880"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-positive-01.test.mjs",
+      "bytes": 1164,
+      "sha256": "87a723983cf03a0ac59d0a3438161a0bb0d60bef9b28170fb285cf8ea4eef6e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905144",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1164",
+        "mtimeNs": "1793689285172192248",
+        "ctimeNs": "1793689285172192248"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-guards-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-guards-01.test.mjs",
+      "bytes": 6307,
+      "sha256": "4e216bc4115e6625b9b1749b4c7949668d25036f42bbb41c12e680e016cbe0a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6307",
+        "mtimeNs": "1793689285180845004",
+        "ctimeNs": "1793689285180845004"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-boundaries-01.test.mjs",
+      "bytes": 6586,
+      "sha256": "c9c5eddc1468acd0bcbfad2d2549f5d543bcca7170634bece7a94b16541bb61f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905563",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6586",
+        "mtimeNs": "1793689699493371352",
+        "ctimeNs": "1793689699493371352"
+      }
+    }
+  ],
+  "nodePin": {
+    "name": "node",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects invalid roots and option bounds before any port call\nok 1 - rejects invalid roots and option bounds before any port call\n  ---\n  duration_ms: 1.715708\n  type: 'test'\n  ...\n# Subtest: requires seven own string data fields and rejects identity accessors without reading them\nok 2 - requires seven own string data fields and rejects identity accessors without reading them\n  ---\n  duration_ms: 0.229416\n  type: 'test'\n  ...\n# Subtest: snapshots options, identity, and port references before the first I/O\nok 3 - snapshots options, identity, and port references before the first I/O\n  ---\n  duration_ms: 1.147958\n  type: 'test'\n  ...\n# Subtest: rejects accessor and symbol fields returned by stat without invoking getters\nok 4 - rejects accessor and symbol fields returned by stat without invoking getters\n  ---\n  duration_ms: 0.205708\n  type: 'test'\n  ...\n# Subtest: enforces path byte and depth limits while allowing the exact depth boundary\nok 5 - enforces path byte and depth limits while allowing the exact depth boundary\n  ---\n  duration_ms: 31.686917\n  type: 'test'\n  ...\n# Subtest: rejects unsafe size integers and aggregate payload bytes above one tebibyte\nok 6 - rejects unsafe size integers and aggregate payload bytes above one tebibyte\n  ---\n  duration_ms: 0.655209\n  type: 'test'\n  ...\n# Subtest: rejects a returned rejecting promise, drains it, and never invokes arbitrary then\nok 7 - rejects a returned rejecting promise, drains it, and never invokes arbitrary then\n  ---\n  duration_ms: 2.44525\n  type: 'test'\n  ...\n# Subtest: reports legacy capture row JSON width without reading or hashing file contents\nok 8 - reports legacy capture row JSON width without reading or hashing file contents\n  ---\n  duration_ms: 0.371083\n  type: 'test'\n  ...\n# Subtest: rejects missing, extra, and type-changed full7 identity fields before enumeration\nok 9 - rejects missing, extra, and type-changed full7 identity fields before enumeration\n  ---\n  duration_ms: 1.42575\n  type: 'test'\n  ...\n# Subtest: checks the pinned root identity before requesting names\nok 10 - checks the pinned root identity before requesting names\n  ---\n  duration_ms: 0.91125\n  type: 'test'\n  ...\n# Subtest: rechecks the root pin before the second pass enumeration\nok 11 - rechecks the root pin before the second pass enumeration\n  ---\n  duration_ms: 0.466125\n  type: 'test'\n  ...\n# Subtest: detects metadata changes between complete passes\nok 12 - detects metadata changes between complete passes\n  ---\n  duration_ms: 0.620125\n  type: 'test'\n  ...\n# Subtest: enforces entry and encoded metadata byte budgets\nok 13 - enforces entry and encoded metadata byte budgets\n  ---\n  duration_ms: 0.251125\n  type: 'test'\n  ...\n# Subtest: rejects malformed, duplicate, and incomplete name listings\nok 14 - rejects malformed, duplicate, and incomplete name listings\n  ---\n  duration_ms: 0.578333\n  type: 'test'\n  ...\n# Subtest: rejects invalid ownership, directory mode, and entry type\nok 15 - rejects invalid ownership, directory mode, and entry type\n  ---\n  duration_ms: 0.344083\n  type: 'test'\n  ...\n# Subtest: preflights native async ports without invoking or rejecting their promises\nok 16 - preflights native async ports without invoking or rejecting their promises\n  ---\n  duration_ms: 0.301292\n  type: 'test'\n  ...\n# Subtest: rejects a returned thenable without calling its then method\nok 17 - rejects a returned thenable without calling its then method\n  ---\n  duration_ms: 0.153833\n  type: 'test'\n  ...\n# Subtest: uses indexed names and ignores a custom array iterator\nok 18 - uses indexed names and ignores a custom array iterator\n  ---\n  duration_ms: 0.790584\n  type: 'test'\n  ...\n# Subtest: accepts a foreign-realm plain full7 identity record\nok 19 - accepts a foreign-realm plain full7 identity record\n  ---\n  duration_ms: 0.813875\n  type: 'test'\n  ...\n# Subtest: retains literal link text without following it\nok 20 - retains literal link text without following it\n  ---\n  duration_ms: 0.596292\n  type: 'test'\n  ...\n# Subtest: rejects an extra field returned by a stat port\nok 21 - rejects an extra field returned by a stat port\n  ---\n  duration_ms: 0.144875\n  type: 'test'\n  ...\n# Subtest: rejects a returned native promise and drains its rejection\nok 22 - rejects a returned native promise and drains its rejection\n  ---\n  duration_ms: 2.295834\n  type: 'test'\n  ...\n# Subtest: enforces valid exact entry and metadata-byte bounds\nok 23 - enforces valid exact entry and metadata-byte bounds\n  ---\n  duration_ms: 0.858791\n  type: 'test'\n  ...\n# Subtest: rejects empty or malformed literal links\nok 24 - rejects empty or malformed literal links\n  ---\n  duration_ms: 0.340416\n  type: 'test'\n  ...\n1..24\n# tests 24\n# suites 0\n# pass 24\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.644375\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

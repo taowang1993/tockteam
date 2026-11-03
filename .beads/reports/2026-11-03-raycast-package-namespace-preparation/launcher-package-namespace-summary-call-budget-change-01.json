@@ -1,0 +1,66 @@
+{
+  "schema": "launcher-package-namespace-call-budget-change/v1",
+  "original": {
+    "name": "launcher-package-namespace-summary-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 8868,
+    "sha256": "3d62215abc64c6d50689e06b9d7dc26152543cce98fcda06e482617e318b9bdc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8868",
+      "mtimeNs": "1793689629448968503",
+      "ctimeNs": "1793689629448968503"
+    }
+  },
+  "preserved": {
+    "name": "launcher-package-namespace-summary-before-call-budget-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-before-call-budget-01.mjs",
+    "bytes": 8868,
+    "sha256": "3d62215abc64c6d50689e06b9d7dc26152543cce98fcda06e482617e318b9bdc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906059",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8868",
+      "mtimeNs": "1793690012226343004",
+      "ctimeNs": "1793690012226343004"
+    }
+  },
+  "implementation": {
+    "name": "launcher-package-namespace-summary-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 9247,
+    "sha256": "db5ff917ada6a72b83b972757ddf5770743b263fc9984222e3a21d32e4d5003a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9247",
+      "mtimeNs": "1793690012230786328",
+      "ctimeNs": "1793690012230786328"
+    }
+  },
+  "regressionTest": {
+    "name": "launcher-package-namespace-summary-call-budget-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs",
+    "bytes": 1446,
+    "sha256": "720e81901d68b6b8ba1d78abe91981024195bbb206d9e0f179eb697f11002383",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906031",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1446",
+      "mtimeNs": "1793689978186862945",
+      "ctimeNs": "1793689978186862945"
+    }
+  },
+  "allTestsUnchanged": true,
+  "reason": "Retain complete ancestor checks and additionally cap all stat/names/readLink calls across both passes at one million. Independent entry/depth caps do not promise every combination succeeds.",
+  "actualNamespaceCensusRun": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "launcher-package-namespace-summary-claim-clarification/v1",
+  "original": {
+    "name": "launcher-package-namespace-summary-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 9247,
+    "sha256": "db5ff917ada6a72b83b972757ddf5770743b263fc9984222e3a21d32e4d5003a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9247",
+      "mtimeNs": "1793690012230786328",
+      "ctimeNs": "1793690012230786328"
+    }
+  },
+  "preserved": {
+    "name": "launcher-package-namespace-summary-before-atomic-claim-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-before-atomic-claim-01.mjs",
+    "bytes": 9247,
+    "sha256": "db5ff917ada6a72b83b972757ddf5770743b263fc9984222e3a21d32e4d5003a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906225",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9247",
+      "mtimeNs": "1793690313044819410",
+      "ctimeNs": "1793690313044819410"
+    }
+  },
+  "implementation": {
+    "name": "launcher-package-namespace-summary-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 9268,
+    "sha256": "2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9268",
+      "mtimeNs": "1793690313048862394",
+      "ctimeNs": "1793690313048862394"
+    }
+  },
+  "onlyChange": "Add atomicSnapshot:false to the result. Existing snapshotComplete describes two completed agreeing traversals.",
+  "behavioralCodeUnchanged": true,
+  "priorBehavioralTests": 28,
+  "allTestsUnchanged": true,
+  "actualNamespaceCensusRun": false
+}

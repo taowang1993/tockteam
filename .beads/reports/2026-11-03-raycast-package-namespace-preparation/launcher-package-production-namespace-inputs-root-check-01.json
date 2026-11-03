@@ -1,0 +1,94 @@
+{
+  "schema": "launcher-package-production-namespace-inputs-root-check/v1",
+  "input": {
+    "name": "launcher-package-production-namespace-inputs-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inputs-candidate-01.json",
+    "bytes": 34934,
+    "sha256": "502a7f1a439570566bdbf327fa830b56185d038a02cd34d4ac4c56e5cb24e6e5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906075",
+      "uid": "501",
+      "mode": "33152",
+      "size": "34934",
+      "mtimeNs": "1793690031215883026",
+      "ctimeNs": "1793690031215883026"
+    }
+  },
+  "rootCandidate": {
+    "name": "launcher-package-production-source-roots-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json",
+    "bytes": 39861,
+    "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901820",
+      "uid": "501",
+      "mode": "33152",
+      "size": "39861",
+      "mtimeNs": "1793686059040193061",
+      "ctimeNs": "1793686059040193061"
+    }
+  },
+  "originalSources": [
+    {
+      "name": "launcher-package-production-declared-graph-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-candidate-01.json",
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521899625",
+        "uid": "501",
+        "mode": "33152",
+        "size": "388843",
+        "mtimeNs": "1793683680779575217",
+        "ctimeNs": "1793683680779575217"
+      }
+    },
+    {
+      "name": "launcher-package-builder-declared-graph-candidate-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-02.json",
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521886692",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1015608",
+        "mtimeNs": "1793674887607305026",
+        "ctimeNs": "1793674887607305026"
+      }
+    }
+  ],
+  "arraySeals": {
+    "forest": {
+      "rows": 506,
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "complete": true
+    },
+    "builder": {
+      "rows": 1497,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    }
+  },
+  "recomputedEveryRootAndDirectory": true,
+  "rootMappings": 85,
+  "originalDirectoryPaths": 177,
+  "originalDirectoryReferences": 210,
+  "forestPreferred": 173,
+  "builderFallback": 4,
+  "rootRowsSha256": "97a74b5e55dd4e12ed328b57a55d783167a5de34755e5bd6f94251a59b3f61e6",
+  "directoryRowsSha256": "2f9cee45d1d44a07b38fd8d2a3de01e0e8f862d7bf95db2710cbaee4f554fd68",
+  "completeAncestorCoverage": true,
+  "actualNamespaceObserved": false,
+  "payloadHashed": false,
+  "sourceProjectionAdmitted": false,
+  "originalProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

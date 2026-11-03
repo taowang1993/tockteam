@@ -1,0 +1,139 @@
+{
+  "schema": "launcher-package-namespace-summary-test-run/v1",
+  "phase": "namespace-summary-port-budget-RED",
+  "head": "f0cf5dab9c7cd2ed670a7743f70a2590b3b65069",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T07:13:12.654Z",
+  "finished": "2026-11-03T07:13:12.798Z",
+  "pins": [
+    {
+      "name": "launcher-package-namespace-summary-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+      "bytes": 8868,
+      "sha256": "3d62215abc64c6d50689e06b9d7dc26152543cce98fcda06e482617e318b9bdc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905142",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8868",
+        "mtimeNs": "1793689629448968503",
+        "ctimeNs": "1793689629448968503"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-fixture-01.mjs",
+      "bytes": 3169,
+      "sha256": "41e5741572d10200c4e88fa1141dedb94b13f777da56450019101dad558a988e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905143",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3169",
+        "mtimeNs": "1793689285164910880",
+        "ctimeNs": "1793689285164910880"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-positive-01.test.mjs",
+      "bytes": 1164,
+      "sha256": "87a723983cf03a0ac59d0a3438161a0bb0d60bef9b28170fb285cf8ea4eef6e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905144",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1164",
+        "mtimeNs": "1793689285172192248",
+        "ctimeNs": "1793689285172192248"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-guards-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-guards-01.test.mjs",
+      "bytes": 6307,
+      "sha256": "4e216bc4115e6625b9b1749b4c7949668d25036f42bbb41c12e680e016cbe0a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6307",
+        "mtimeNs": "1793689285180845004",
+        "ctimeNs": "1793689285180845004"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-boundaries-01.test.mjs",
+      "bytes": 6586,
+      "sha256": "c9c5eddc1468acd0bcbfad2d2549f5d543bcca7170634bece7a94b16541bb61f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905563",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6586",
+        "mtimeNs": "1793689699493371352",
+        "ctimeNs": "1793689699493371352"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-call-budget-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs",
+      "bytes": 1446,
+      "sha256": "720e81901d68b6b8ba1d78abe91981024195bbb206d9e0f179eb697f11002383",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521906031",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1446",
+        "mtimeNs": "1793689978186862945",
+        "ctimeNs": "1793689978186862945"
+      }
+    }
+  ],
+  "nodePin": {
+    "name": "node",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: refuses before exceeding the shared two-pass port-call cap\nnot ok 1 - refuses before exceeding the shared two-pass port-call cap\n  ---\n  duration_ms: 2.202375\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs:9:9)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n# Subtest: captures exact total port-call use and shares the cap across both passes\nnot ok 2 - captures exact total port-call use and shares the cap across both passes\n  ---\n  duration_ms: 0.435625\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs:12:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    undefined !== 68\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 68\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs:14:9)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n# Subtest: validates port-call bounds before I/O\nnot ok 3 - validates port-call bounds before I/O\n  ---\n  duration_ms: 0.304125\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs:23:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs:26:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 0\n# fail 3\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.765167\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

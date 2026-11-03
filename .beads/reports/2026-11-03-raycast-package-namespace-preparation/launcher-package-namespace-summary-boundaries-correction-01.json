@@ -1,0 +1,56 @@
+{
+  "schema": "launcher-package-namespace-boundary-fixture-correction/v1",
+  "original": {
+    "name": "launcher-package-namespace-summary-boundaries-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-boundaries-01.test.mjs",
+    "bytes": 6442,
+    "sha256": "31abd75c3a098f8b4bc108645890368f6601d0c83bffc4f4fa2eb83035fa2638",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905563",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6442",
+      "mtimeNs": "1793689639666414251",
+      "ctimeNs": "1793689639666414251"
+    }
+  },
+  "preserved": {
+    "name": "launcher-package-namespace-summary-boundaries-before-schema-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-boundaries-before-schema-01.test.mjs",
+    "bytes": 6442,
+    "sha256": "31abd75c3a098f8b4bc108645890368f6601d0c83bffc4f4fa2eb83035fa2638",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905637",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6442",
+      "mtimeNs": "1793689699488904153",
+      "ctimeNs": "1793689699488904153"
+    }
+  },
+  "corrected": {
+    "name": "launcher-package-namespace-summary-boundaries-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-boundaries-01.test.mjs",
+    "bytes": 6586,
+    "sha256": "c9c5eddc1468acd0bcbfad2d2549f5d543bcca7170634bece7a94b16541bb61f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905563",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6586",
+      "mtimeNs": "1793689699493371352",
+      "ctimeNs": "1793689699493371352"
+    }
+  },
+  "reasons": [
+    "Root is depth one, so maximum 64 components means root plus 63 child directories.",
+    "The exact retained-record width includes the root row, giving six records.",
+    "Mutate the original expected identity in place as well as replacing it to test defensive copying."
+  ],
+  "testsOfThisFileHaveRun": false,
+  "implementationUnchanged": true,
+  "positiveTestUnchanged": true
+}

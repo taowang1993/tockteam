@@ -1,0 +1,7 @@
+{
+  "chunk_id": "95acbf",
+  "wall_time_seconds": 0.238626083,
+  "exit_code": 0,
+  "original_token_count": 135,
+  "output": "{\"receipt\":{\"name\":\"launcher-package-production-namespace-inputs-root-check-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inputs-root-check-01.json\",\"bytes\":3307,\"sha256\":\"01450ab1dc1f36277259b249f6481092725176223e05eb50e457dec6dad18ae5\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521906150\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3307\",\"mtimeNs\":\"1793690153052497289\",\"ctimeNs\":\"1793690153052497289\"}},\"rootMappings\":85,\"originalDirectories\":177,\"forestPreferred\":173,\"builderFallback\":4}\n"
+}

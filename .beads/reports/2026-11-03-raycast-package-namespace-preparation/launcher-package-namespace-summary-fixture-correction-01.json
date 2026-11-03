@@ -1,0 +1,101 @@
+{
+  "schema": "launcher-package-namespace-summary-fixture-correction/v1",
+  "preserved": [
+    {
+      "name": "launcher-package-namespace-summary-fixture-before-schema-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-fixture-before-schema-01.mjs",
+      "bytes": 3063,
+      "sha256": "76e2e6ce022328d4a7e8e61c9d697bd2e108027787b3665ee59331d28090795e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905314",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3063",
+        "mtimeNs": "1793689285159937495",
+        "ctimeNs": "1793689285159937495"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-positive-before-schema-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-positive-before-schema-01.test.mjs",
+      "bytes": 1164,
+      "sha256": "dd61a642ac24d96c76f8fa72c164b4c2d73eb88e23912da7f991e4ae9f9d4cee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905315",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1164",
+        "mtimeNs": "1793689285168298332",
+        "ctimeNs": "1793689285168298332"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-guards-before-schema-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-guards-before-schema-01.test.mjs",
+      "bytes": 5032,
+      "sha256": "f3a441f6f9e2c54ade288f16d067394700f97f2f3b940f467be48b87e5994d7b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905316",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5032",
+        "mtimeNs": "1793689285176295040",
+        "ctimeNs": "1793689285176295040"
+      }
+    }
+  ],
+  "updated": [
+    {
+      "name": "launcher-package-namespace-summary-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-fixture-01.mjs",
+      "bytes": 3169,
+      "sha256": "41e5741572d10200c4e88fa1141dedb94b13f777da56450019101dad558a988e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905143",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3169",
+        "mtimeNs": "1793689285164910880",
+        "ctimeNs": "1793689285164910880"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-positive-01.test.mjs",
+      "bytes": 1164,
+      "sha256": "87a723983cf03a0ac59d0a3438161a0bb0d60bef9b28170fb285cf8ea4eef6e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905144",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1164",
+        "mtimeNs": "1793689285172192248",
+        "ctimeNs": "1793689285172192248"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-summary-guards-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-guards-01.test.mjs",
+      "bytes": 6307,
+      "sha256": "4e216bc4115e6625b9b1749b4c7949668d25036f42bbb41c12e680e016cbe0a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521905145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6307",
+        "mtimeNs": "1793689285180845004",
+        "ctimeNs": "1793689285180845004"
+      }
+    }
+  ],
+  "reason": "Before any test, Root corrected absolute fixture root to the specified relative component, removed non-identity stat methods, corrected six actual nodes/two directories, used mode bits for unsupported types, escaped a source NUL, and strengthened payload-access, async, and real budget guards. The same valid positive will be used for genuine RED/GREEN.",
+  "noTestsHaveRun": true,
+  "assertionsNotWeakened": true,
+  "actualNamespaceCensusRun": false
+}

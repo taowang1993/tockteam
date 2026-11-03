@@ -1,0 +1,80 @@
+{
+  "schema": "launcher-package-namespace-summary-root-review/v1",
+  "scope": "First-party metadata-only summary and saved original-parent census inputs; no actual source namespace census",
+  "helper": {
+    "name": "launcher-package-namespace-summary-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 9268,
+    "sha256": "2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9268",
+      "mtimeNs": "1793690313048862394",
+      "ctimeNs": "1793690313048862394"
+    }
+  },
+  "references": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "allThreeReferencesApplied": true,
+  "currentFindings": [],
+  "history": [
+    {
+      "priority": "P2",
+      "status": "fixed",
+      "issue": "Entry and depth limits permitted high ancestor-stat amplification",
+      "remedy": "One shared1..1000000 port-call budget checked before invoking stat/names/readLink across both passes; ancestors still checked; counters compared per pass.",
+      "unchangedTestRed": 3,
+      "unchangedTestGreen": 3
+    },
+    {
+      "status": "clarified",
+      "issue": "snapshotComplete is compatibility terminology for completed traversals, not an atomic filesystem snapshot",
+      "remedy": "Exact21-byte added atomicSnapshot:false field; no behavioral code changed after28passing checks."
+    },
+    {
+      "status": "preserved-tooling-failure",
+      "issue": "An unnecessary escaped-NUL fixture-source needle assertion failed after helper replacement",
+      "remedy": "Recovered exact existing new helper and preserved stub; fixture already correct and untouched; failure/source/receipt saved. No producer/test was run then."
+    }
+  ],
+  "verification": {
+    "positiveSameAssertionRed": 1,
+    "positiveSameAssertionGreen": 1,
+    "guardsAndBoundaries": 24,
+    "operationBudgetSameAssertionsRed": 3,
+    "operationBudgetSameAssertionsGreen": 3,
+    "existingBehaviorAfterBudgetChange": 25,
+    "skipped": 0,
+    "cancelled": 0,
+    "behavioralPin": "db5ff917ada6a72b83b972757ddf5770743b263fc9984222e3a21d32e4d5003a",
+    "finalClaimOnlyDiffVerified": true,
+    "historicalGenuineCycles": 24,
+    "savedRootMappingsIndependentlyRecomputed": 85,
+    "savedParentDirectoriesIndependentlyRecomputed": 177
+  },
+  "threatModel": {
+    "boundary": "Filesystem metadata and raw link strings from preflighted trusted synchronous ports into bounded candidate summaries",
+    "asset": "Truthful metadata candidates, original identity pins, read-only source state and package-admission boundary",
+    "abuseCase": "Duplicate/incomplete/overlong/async/mutated directory or identity input could produce omitted or redirected entries, unhandled rejection or excessive work",
+    "controls": "Exact seven own data fields, copied options/functions, indexed name snapshots, EOF seal, path/type/owner/mode/size/metadata/call bounds, raw link size/literal checks, full7 ancestor/root/postchecks and two matching passes; rejecting native promises drained through native then primitive."
+  },
+  "architecture": "A separate streaming metadata summary avoids fabricated file digests and unbounded full-record retention; the spent payload capture helper remains immutable.",
+  "limitations": [
+    "Trusted ports are not a JavaScript/filesystem sandbox.",
+    "One million port calls does not bound every underlying syscall or wall time; caller aggregate and watchdog remain required.",
+    "No actual dependency namespace census or new worker/preflight/GO has run.",
+    "Metadata agreement is not atomicity, payload integrity, symlink containment, dependency resolution, production closure or execution admission."
+  ],
+  "actualNamespaceCensusGo": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

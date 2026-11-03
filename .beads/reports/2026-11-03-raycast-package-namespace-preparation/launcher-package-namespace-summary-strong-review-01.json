@@ -1,0 +1,258 @@
+{
+  "schema": "codex.read-only-review.v1",
+  "subject": "launcher-package-namespace-summary-01.mjs",
+  "reviewedAt": "2026-11-03",
+  "references": [
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "applied": true,
+      "result": "No unnecessary abstraction or scope expansion found in this bounded metadata helper."
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "applied": true,
+      "result": "Input, identity, ownership, EOF, symlink, synchronous-port, and resource-limit checks were reviewed; the trusted-port boundary and non-atomic result are explicit."
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "applied": true,
+      "result": "Repeated ancestor checks are now bounded by a shared per-invocation port-call cap. Callers still need an aggregate cap and watchdog for multiple roots."
+    }
+  ],
+  "scope": {
+    "reviewType": "static source and saved-evidence review",
+    "sourceExecutedByReviewer": false,
+    "testsExecutedByReviewer": false,
+    "namespaceEnumerated": false,
+    "actualFilesystemCandidateObserved": false,
+    "filesWrittenByReviewer": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-strong-review-01.json"
+    ],
+    "prohibitedClaims": [
+      "atomic filesystem snapshot",
+      "namespace containment",
+      "dependency resolution or closure",
+      "payload content hashing or provenance",
+      "tool execution admission"
+    ]
+  },
+  "reviewedSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+    "bytes": 9268,
+    "sha256": "2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964",
+    "full7": {
+      "dev": "16777234",
+      "ino": "521905142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9268",
+      "mtimeNs": "1793690313048862394",
+      "ctimeNs": "1793690313048862394"
+    },
+    "reviewedBehavior": [
+      "Validates normalized single-component root, owner, exact seven-field identity data, safe numeric bounds, and supported file types/modes.",
+      "Snapshots the three synchronous port functions; rejects native async functions and drains a returned native Promise rejection before refusing it, while never invoking an arbitrary thenable.",
+      "Requires complete directory-name EOF seals; copies indexed names, validates names and bounds, sorts them, and does not consume caller-provided iterators.",
+      "Uses lstat-style metadata ports and literal readLink only; it does not follow symlinks or invoke the unused hashFile port.",
+      "Rechecks root, ancestors, and entries during two complete passes, then requires equal counts, metadata digest, byte totals, legacy-width estimate, and per-pass port-call counts.",
+      "Counts metadata bytes and estimates the legacy capture record JSON width without reading or hashing file contents."
+    ],
+    "resourceLimits": {
+      "entriesPerPass": 300000,
+      "depth": 64,
+      "pathBytes": 4096,
+      "nameBytes": 1024,
+      "activeNameBytes": 16777216,
+      "encodedMetadataBytesPerPass": 67108864,
+      "fileBytesAggregate": 1099511627776,
+      "portCallsDefaultAcrossBothPasses": 1000000,
+      "portCallsMaximumAcrossBothPasses": 1000000,
+      "rowBytes": 65536
+    },
+    "finalClaimFields": {
+      "snapshotComplete": true,
+      "atomicSnapshot": false,
+      "contentHashed": false,
+      "toolExecutionAdmitted": false,
+      "rawLiteralLinksOnly": true,
+      "noTotalHeapBoundClaim": true,
+      "passes": 2
+    }
+  },
+  "reviewedDependenciesAndFixtures": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      },
+      "use": "Reviewed as data. The summarizer receives stat/names/readLink only; the port also exposes hashFile, which this helper does not call."
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-fixture-01.mjs",
+      "bytes": 3169,
+      "sha256": "41e5741572d10200c4e88fa1141dedb94b13f777da56450019101dad558a988e",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521905143",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3169",
+        "mtimeNs": "1793689285164910880",
+        "ctimeNs": "1793689285164910880"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-positive-01.test.mjs",
+      "bytes": 1164,
+      "sha256": "87a723983cf03a0ac59d0a3438161a0bb0d60bef9b28170fb285cf8ea4eef6e1",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521905144",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1164",
+        "mtimeNs": "1793689285172192248",
+        "ctimeNs": "1793689285172192248"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-guards-01.test.mjs",
+      "bytes": 6307,
+      "sha256": "4e216bc4115e6625b9b1749b4c7949668d25036f42bbb41c12e680e016cbe0a8",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521905145",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6307",
+        "mtimeNs": "1793689285180845004",
+        "ctimeNs": "1793689285180845004"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-boundaries-01.test.mjs",
+      "bytes": 6586,
+      "sha256": "c9c5eddc1468acd0bcbfad2d2549f5d543bcca7170634bece7a94b16541bb61f",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521905563",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6586",
+        "mtimeNs": "1793689699493371352",
+        "ctimeNs": "1793689699493371352"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-call-budget-01.test.mjs",
+      "bytes": 1446,
+      "sha256": "720e81901d68b6b8ba1d78abe91981024195bbb206d9e0f179eb697f11002383",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521906031",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1446",
+        "mtimeNs": "1793689978186862945",
+        "ctimeNs": "1793689978186862945"
+      }
+    }
+  ],
+  "savedTestEvidence": [
+    {
+      "path": "launcher-package-namespace-summary-positive-red-01.json",
+      "bytes": 4699,
+      "sha256": "1b890dc90ce5ab6002804ca629131df440dfb54505b877f8394e1dbd04f663b7",
+      "status": 1,
+      "meaning": "The positive test failed against the preserved NotImplemented stub as intended."
+    },
+    {
+      "path": "launcher-package-namespace-summary-positive-green-01.json",
+      "bytes": 3919,
+      "sha256": "197f0f2f76a234b6ab5fbb8bb27f5388133c59acea570a087751ba26dad9c384",
+      "status": 0,
+      "meaning": "The same positive test passed after implementation."
+    },
+    {
+      "path": "launcher-package-namespace-summary-guards-01.json",
+      "bytes": 9219,
+      "sha256": "4701918dfd125c14b19e7008a19ad5160305f75daad004ee72735c19b912bd38",
+      "status": 0,
+      "meaning": "Saved guards/boundary run: 24 passed, zero failed, skipped, or cancelled."
+    },
+    {
+      "path": "launcher-package-namespace-summary-regression-01.json",
+      "bytes": 10127,
+      "sha256": "5efb1900b0521b2b41657ea8fd954e129d3a11f848decf34aedd5f725543895e",
+      "status": 0,
+      "meaning": "Saved regression run against the 9247-byte pre-claim helper: 25 passed, zero failed, skipped, or cancelled."
+    },
+    {
+      "path": "launcher-package-namespace-summary-call-budget-red-01.json",
+      "bytes": 7804,
+      "sha256": "7f3d2daa59e1a1798be32beb27b3a8d8c5867301b47af9314ea800d9c68334a3",
+      "status": 1,
+      "meaning": "The three port-call budget regressions failed against the pre-fix implementation as intended."
+    },
+    {
+      "path": "launcher-package-namespace-summary-call-budget-green-01.json",
+      "bytes": 5391,
+      "sha256": "d0372d6e84ef5b6cef65fbe7424b32fb106694d691597ccb632a96f119061187",
+      "status": 0,
+      "meaning": "The same three port-call budget regressions passed after the cap was added."
+    },
+    {
+      "path": "launcher-package-namespace-summary-call-budget-change-01.json",
+      "bytes": 2451,
+      "sha256": "b7e6b9316beb45f36da7a8e6ea0a49d82102fc2a131aebefdf65316a2583772b",
+      "meaning": "Saved source-change record for the shared port-call cap; the earlier helper version is preserved."
+    },
+    {
+      "path": "launcher-package-namespace-summary-atomic-claim-01.json",
+      "bytes": 1905,
+      "sha256": "9c30be02b91c5523d716a55cb7ef75946bac4bac2b2e03063f6d043517120864",
+      "meaning": "Saved claim clarification: added atomicSnapshot:false only; no behavior changed."
+    }
+  ],
+  "findings": {
+    "currentCount": 0,
+    "current": [],
+    "history": [
+      {
+        "severity": "P2",
+        "status": "resolved in current source",
+        "issue": "The initial visitor repeated ancestor validation for each entry, so an unusually deep, leaf-heavy tree could multiply port calls by depth.",
+        "resolution": "The current helper validates maxPortCalls (default and maximum 1000000), increments before each stat/names/readLink call, and refuses before exceeding it. The cap is shared across both passes; per-pass use is compared and returned.",
+        "evidence": {
+          "currentSourceLines": [62, 74, 75, 170, 177],
+          "redGreenTest": "launcher-package-namespace-summary-call-budget-01.test.mjs",
+          "redStatus": 1,
+          "greenStatus": 0,
+          "greenCases": 3
+        },
+        "remainingCallerRequirement": "For multiple namespace summaries, add a separate aggregate call budget and an external watchdog; the per-invocation limit does not cap the sum across roots."
+      }
+    ],
+    "claimClarification": "The final 9268-byte source adds atomicSnapshot:false to the return object. It otherwise matches the 9247-byte predecessor; no behavior test was rerun for this 21-byte claim-only change."
+  },
+  "limitations": [
+    "The 64 MiB metadata limit is an encoded metadata-stream byte budget, not a heap-memory bound. The helper explicitly reports no total heap bound.",
+    "The entry, depth, name, byte, and port-call ceilings are independent; a valid tree can fail closed when any one limit is reached.",
+    "The two matching traversals do not make an atomic filesystem snapshot. The implementation states atomicSnapshot:false.",
+    "The helper relies on the first-party Node ports for canonical owned parent/descriptor checks. This review does not establish an OS sandbox against arbitrary same-account code.",
+    "No actual 85-root namespace query, payload read/hash, dependency resolution, provenance check, or package/tool execution admission was reviewed or authorized here."
+  ],
+  "disposition": {
+    "reviewResult": "0 current findings",
+    "boundedSingleInvocationHelper": "Acceptable as a metadata-only candidate within its declared port-call and encoded-byte caps.",
+    "actualNamespaceEnumeration": "Not reviewed or authorized by this review. A separate caller must bind source identity, aggregate work, and a watchdog before any future query."
+  }
+}
