@@ -1,0 +1,208 @@
+{
+  "schema": "launcher-package-tool-payload-session-cold-loader-contract/v1",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "preparationOnly": true,
+  "baseContract": {
+    "name": "launcher-package-tool-payload-session-contract-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-session-contract-01.json",
+    "bytes": 12495,
+    "sha256": "1f57e0c2e3fe0daf370bfff8b3d1ebd923e7a11f5427d07a49388f79b0272f6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521930645",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12495",
+      "mtimeNs": "1793720244690204923",
+      "ctimeNs": "1793720244690204923"
+    }
+  },
+  "session": {
+    "name": "launcher-package-tool-payload-session-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-session-01.mjs",
+    "bytes": 25418,
+    "sha256": "1be92d936d80a603da277104746bb608610a9c66b949667acb01f81bcf9b41d5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521931649",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25418",
+      "mtimeNs": "1793721784999229488",
+      "ctimeNs": "1793721784999229488"
+    }
+  },
+  "rowVerifier": {
+    "name": "launcher-package-tool-payload-row-verifier-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-02.mjs",
+    "bytes": 9960,
+    "sha256": "73d83891be0ceee569751b1abfeb8209da99054257498d037419610d39cae90d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521937852",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9960",
+      "mtimeNs": "1793729366592111874",
+      "ctimeNs": "1793729366592111874"
+    }
+  },
+  "clarification": "The session and pure row verifier run only inside a separately authenticated fresh-process caller scope. Path pins before and after import detect ordinary drift under frozen first-party ownership; they do not authenticate arbitrary earlier cached or transformed code and do not make same-user replacement atomic.",
+  "requiredProductionCallerPreconditions": {
+    "distinctFreshReaderAndIndependentCallerProcesses": true,
+    "executable": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485738",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1787733929000000000",
+        "ctimeNs": "1792374337724547415"
+      }
+    },
+    "execArgv": [
+      "--input-type=module"
+    ],
+    "argvLength": 1,
+    "preservedHome": "/Users/taowang",
+    "workingDirectory": "/Users/taowang/projects/tockteam",
+    "environment": "Exact isolated env-i allowlist plus only the documented optional macOS runtime field; NODE_OPTIONS and NODE_PATH absent.",
+    "entry": "Authenticate frozen first-party bootstrap, reader and caller bytes and exact tool arguments before creating either actor.",
+    "loaderState": "No --import, --loader, --experimental-loader, --require, preloads, module.register or module.registerHooks. Review the entire executed first-party bootstrap/import graph before any target path query.",
+    "cacheState": "No earlier unreviewed import at any component URL. Authenticate reviewed bytes and full identity before first import; repeated imports may reuse only that previously authenticated code.",
+    "custodyBootstrap": {
+      "key": "custodyHelper",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    "custodyMainBranch": "The custody bootstrap's command-line main branch is inert with argv length 1. Its complete source and exact invocation must be reviewed.",
+    "scope": "Refuse before target I/O if the complete fresh-process graph and environment cannot be established."
+  },
+  "boundedOutputContract": {
+    "maximumDatasetBytes": 4194304,
+    "maximumStreamChunkBytes": 65536,
+    "maximumCompleteNativeRowBytes": 65536,
+    "arrays": {
+      "controls": 1,
+      "rootSummaries": 245,
+      "records": 7529
+    },
+    "neverEmbedAllRootSummariesInSingleControl": true,
+    "separatePreReadHashAndSecondReadHashRequired": true,
+    "eofAndAllDescriptorClosesRequired": true,
+    "readWholeDatasetIntoSingleBuffer": false,
+    "independentEveryRecordAndRootSummaryComparisonRequired": true,
+    "retainedCapturedIdentities": 7529,
+    "postPersistenceCapturedGuardPassesPerActor": 2,
+    "capturedIdentityPostcheckCallsPerActor": 15058,
+    "aggregatePortsIncludePostchecks": true,
+    "maximumPortCallsPerActor": 2000000,
+    "maximumCombinedLogicalPortCalls": 4000000,
+    "hashPassesPerActor": 2,
+    "hashCallsPerActor": 13254,
+    "hashBytesPerActor": 137954692,
+    "maximumCombinedPayloadHashBytes": 275909384,
+    "cooperativeDeadlineMsPerActor": 60000,
+    "requiredExternalWatchdog": true
+  },
+  "pureVerifierBoundary": "Authenticated bounded JSON and native rows are caller preconditions. Namespace metadata verifies identities and counts; valid non-manifest file digests and tree summary digests remain observations whose origin requires independent real capture and exact comparison. Logical encoded caps are not total-heap bounds.",
+  "requiredLaterReview": "Fresh independent all-three-reference reader/caller/bootstrap/preflight/import-wrapper/watchdog/exact-tool review must establish the complete cold graph and authorize exactly one bounded read-only 245-root payload observation. This preparation contract alone grants no actual query.",
+  "coldProductionCallerVerified": false,
+  "oneReadOnlyToolPayloadCaptureGo": false,
+  "actualTargetFilesystemQueried": false,
+  "actualPayloadCaptured": false,
+  "atomicSnapshot": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "generation": 2,
+  "supersedesSpentContract": {
+    "name": "launcher-package-tool-payload-session-cold-loader-contract-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-session-cold-loader-contract-01.json",
+    "bytes": 6437,
+    "sha256": "8613b2b54c81b62b98513a2ed9e4c92d83fc1bc7637e59c18093b0a749452b39",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521934070",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6437",
+      "mtimeNs": "1793724270271555742",
+      "ctimeNs": "1793724270271555742"
+    }
+  },
+  "preservedFailedObservation": {
+    "name": "launcher-package-tool-payload-failed-terminal-binding-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-failed-terminal-binding-01.json",
+    "bytes": 9586,
+    "sha256": "a4b4b65259f963fac5388047badddae15886081e3558641d789028ef57234959",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521937551",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9586",
+      "mtimeNs": "1793728980237871705",
+      "ctimeNs": "1793728980237871705"
+    }
+  },
+  "rowVerifierSourceFix": {
+    "root": {
+      "name": "launcher-package-tool-payload-manifest-path-root-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-manifest-path-root-review-01.json",
+      "bytes": 16095,
+      "sha256": "90abf1b50e3ac72deba2e0839ef7eb7ad363b9308908dcfb33e1eada96596854",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521938210",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16095",
+        "mtimeNs": "1793729723029977870",
+        "ctimeNs": "1793729723029977870"
+      }
+    },
+    "strong": {
+      "name": "launcher-package-tool-payload-manifest-path-strong-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-manifest-path-strong-review-01.json",
+      "bytes": 19608,
+      "sha256": "f41f3544a568395f866999c136fdb9e793785973ee5470e90a96c76e6b006c46",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521938189",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19608",
+        "mtimeNs": "1793729661488556329",
+        "ctimeNs": "1793729661488556329"
+      }
+    },
+    "currentPrivateCases": 29,
+    "globalGenuineCycleCount": 42
+  },
+  "pathDomainContract": {
+    "planManifestPath": "Original absolute sourcePackageRoot + /package.json",
+    "capturedManifestLabel": "Root-relative root + /package.json",
+    "manifestIdentityBytesAndShaMustMatch": true,
+    "authenticatedFirstPartyPlanRequired": true,
+    "neitherPathIsNormalizedOrOpenedByPureVerifier": true
+  }
+}
