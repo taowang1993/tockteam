@@ -1,0 +1,136 @@
+{
+  "schema": "launcher-package-declared-graph-read-set-root-review/v1",
+  "head": "112c3d38f7e2f747cd81c1e3e6524b863d793508",
+  "implementation": {
+    "name": "launcher-package-declared-graph-read-set-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-01.mjs",
+    "bytes": 9881,
+    "sha256": "7f2731bf0646c99c661b2452dea1d2cbe186420f950739853fa61f1f2c4f69d8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521883338",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9881",
+      "mtimeNs": "1793673525887933310",
+      "ctimeNs": "1793673525887933310"
+    }
+  },
+  "proofs": [
+    {
+      "name": "launcher-package-declared-graph-read-set-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-red-01.json",
+      "bytes": 5792,
+      "sha256": "5edc4469f92747aa0d3e827c730af027863990c2b0e6731a10214b29566be81b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883381",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5792",
+        "mtimeNs": "1793673370992324394",
+        "ctimeNs": "1793673370992324394"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-green-01.json",
+      "bytes": 6091,
+      "sha256": "eb6906c5217d84aeb34175b350fc972d18381c78ca2220b70892c966897370e8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883426",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6091",
+        "mtimeNs": "1793673433621725582",
+        "ctimeNs": "1793673433621725582"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-green-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-green-02.json",
+      "bytes": 4967,
+      "sha256": "153634a730d588495f229576c51b8e2ee4d178768b6115dd2c56b2316ed1421f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883449",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4967",
+        "mtimeNs": "1793673452061900457",
+        "ctimeNs": "1793673452061900457"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-aggregate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-aggregate-01.json",
+      "bytes": 15813,
+      "sha256": "ddee1b2778c6fd9d8dccc58ec021d7f2b70a75acd59b6ec637288ce468d6ed8a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883858",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15813",
+        "mtimeNs": "1793673551145108902",
+        "ctimeNs": "1793673551145108902"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-aggregate-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-aggregate-02.json",
+      "bytes": 14548,
+      "sha256": "79be528fd6d41b30dbb66a9739aed4094bec447561844b39f8db478ed8924ed2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521884237",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14548",
+        "mtimeNs": "1793673568686488471",
+        "ctimeNs": "1793673568686488471"
+      }
+    }
+  ],
+  "allThreeReferencesApplied": true,
+  "confirmedFindingsCount": 1,
+  "confirmedFindings": [
+    {
+      "priority": "P2",
+      "title": "Foreign parser arrays kept the wrong prototype during declaration comparison",
+      "affectedPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-01.mjs",
+      "status": "fixed",
+      "impact": "The intended parser-row input failed even when declaration values were equal.",
+      "fix": "Array.from constructs the native comparison array while retaining strict descriptor field and value checks.",
+      "samePositiveTestRedGreenVerified": true
+    }
+  ],
+  "remainingConfirmedFindings": 0,
+  "physicalAndMetadataAggregateTests": 32,
+  "pass": 32,
+  "skip": 0,
+  "cancel": 0,
+  "pureNoFilesystemOrToolExecution": true,
+  "nodeEdgeRecordBounds": [
+    512,
+    4096,
+    8192
+  ],
+  "encodedGraphAndWitnessCapsEach": 1572864,
+  "perRecordCap": 65536,
+  "noTotalHeapOrSpeedClaim": true,
+  "sharedMissingAliasCaseIsSyntheticMetadataOnly": true,
+  "initialSyntheticDirectoryAliasCollisionCorrectedWithoutChangingAssertions": true,
+  "allFailedReceiptsAndBeforeSourcesPreserved": true,
+  "callerContract": [
+    "authenticate and seal each root array",
+    "physically verify all witness rows",
+    "bind each node declaration projection to authenticated manifest bytes",
+    "enforce total selected metadata 4 MiB and control bounds",
+    "check old1006witnesses and original12dirs11manifests10aliases pre/post"
+  ],
+  "noWorkerCallerOrQuery02Created": true,
+  "noActualPackagingAppNativeOrInstalledActions": true,
+  "wholeGoalComplete": false
+}

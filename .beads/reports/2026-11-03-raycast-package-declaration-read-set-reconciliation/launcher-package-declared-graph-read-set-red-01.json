@@ -1,0 +1,138 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "declared-graph-read-set-genuine-red",
+  "head": "112c3d38f7e2f747cd81c1e3e6524b863d793508",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-positive-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T02:36:10.829Z",
+  "finished": "2026-11-03T02:36:10.991Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-read-set-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-positive-01.test.mjs",
+      "bytes": 2288,
+      "sha256": "6556e139443fc35acbf122d0bbc96964ab272964af6629f4eef90803accf723e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883350",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2288",
+        "mtimeNs": "1793673353932935080",
+        "ctimeNs": "1793673353932935080"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-01.mjs",
+      "bytes": 130,
+      "sha256": "092157fd6ef761e1172fb122a1dcdc0bdc53edc52c6a7edd369b37a4d12435cb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883338",
+        "uid": "501",
+        "mode": "33152",
+        "size": "130",
+        "mtimeNs": "1793673331146450157",
+        "ctimeNs": "1793673331146450157"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02.mjs",
+      "bytes": 5435,
+      "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521880709",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5435",
+        "mtimeNs": "1793670182128013810",
+        "ctimeNs": "1793670182128013810"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-fixture-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-fixture-02.mjs",
+      "bytes": 8502,
+      "sha256": "aa3c8b30cbe30d73b1b2677c504932284e83c1ce31cbbfa6775110d9c0bbaf8c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521881510",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8502",
+        "mtimeNs": "1793671401346115037",
+        "ctimeNs": "1793671401346115037"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793667336134171807",
+        "ctimeNs": "1793667336134171807"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: reconciles a mixed graph and its captured read set across JSON realms\nnot ok 1 - reconciles a mixed graph and its captured read set across JSON realms\n  ---\n  duration_ms: 10.029166\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-positive-01.test.mjs:8:1'\n  failureType: 'testCodeFailure'\n  error: 'Declared graph read-set reconciliation is not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    reconcileDeclaredGraphReadSet (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-01.mjs:2:8)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-positive-01.test.mjs:22:20)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.80375\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

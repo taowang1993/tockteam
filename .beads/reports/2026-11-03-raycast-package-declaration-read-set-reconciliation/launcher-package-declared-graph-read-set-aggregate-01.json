@@ -1,0 +1,232 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "declared-graph-read-set-and-physical-verifier-aggregate",
+  "head": "112c3d38f7e2f747cd81c1e3e6524b863d793508",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-positive-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-guards-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T02:39:10.917Z",
+  "finished": "2026-11-03T02:39:11.144Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-read-set-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-positive-01.test.mjs",
+      "bytes": 2288,
+      "sha256": "6556e139443fc35acbf122d0bbc96964ab272964af6629f4eef90803accf723e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883350",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2288",
+        "mtimeNs": "1793673353932935080",
+        "ctimeNs": "1793673353932935080"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-01.mjs",
+      "bytes": 9881,
+      "sha256": "7f2731bf0646c99c661b2452dea1d2cbe186420f950739853fa61f1f2c4f69d8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883338",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9881",
+        "mtimeNs": "1793673525887933310",
+        "ctimeNs": "1793673525887933310"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02.mjs",
+      "bytes": 5435,
+      "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521880709",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5435",
+        "mtimeNs": "1793670182128013810",
+        "ctimeNs": "1793670182128013810"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-fixture-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-fixture-02.mjs",
+      "bytes": 8502,
+      "sha256": "aa3c8b30cbe30d73b1b2677c504932284e83c1ce31cbbfa6775110d9c0bbaf8c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521881510",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8502",
+        "mtimeNs": "1793671401346115037",
+        "ctimeNs": "1793671401346115037"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793667336134171807",
+        "ctimeNs": "1793667336134171807"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-guards-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-guards-01.test.mjs",
+      "bytes": 5522,
+      "sha256": "aa54514eb94c000239d60576992f7ff52f99713511518ac3406aba460c640aa2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521883498",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5522",
+        "mtimeNs": "1793673525883977679",
+        "ctimeNs": "1793673525883977679"
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-01.mjs",
+      "bytes": 3239,
+      "sha256": "4a73c2bd86ba8d84ac6a8907cc88126670a2a73a50727c3cb9f8a01920ed7215",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882463",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3239",
+        "mtimeNs": "1793672801621381724",
+        "ctimeNs": "1793672801621381724"
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+      "bytes": 1737,
+      "sha256": "a671ab457f01d025030ceb1e01a8e94ed2339011f3fb6272c7cc664a9190325b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882670",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1737",
+        "mtimeNs": "1793672758880704402",
+        "ctimeNs": "1793672758880704402"
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+      "bytes": 3773,
+      "sha256": "062a9d085d29714d99d5abe9808aa846417443f4363b2e6ddf22361bb71305e4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882743",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3773",
+        "mtimeNs": "1793672823550321725",
+        "ctimeNs": "1793672823550321725"
+      }
+    },
+    {
+      "name": "launcher-package-captured-identity-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.mjs",
+      "bytes": 419,
+      "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879293",
+        "uid": "501",
+        "mode": "33152",
+        "size": "419",
+        "mtimeNs": "1793668634695328181",
+        "ctimeNs": "1793668634695328181"
+      }
+    },
+    {
+      "name": "launcher-package-captured-identity-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.test.mjs",
+      "bytes": 898,
+      "sha256": "59d21c7c2d48655dad915e27f43bf984ce872877d72484ef614181e1387d08e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879294",
+        "uid": "501",
+        "mode": "33152",
+        "size": "898",
+        "mtimeNs": "1793668607499177312",
+        "ctimeNs": "1793668607499177312"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: accepts the same captured full identity from the parser context\nok 1 - accepts the same captured full identity from the parser context\n  ---\n  duration_ms: 1.321875\n  type: 'test'\n  ...\n# Subtest: rejects a changed captured identity field across contexts\nok 2 - rejects a changed captured identity field across contexts\n  ---\n  duration_ms: 1.468083\n  type: 'test'\n  ...\n# Subtest: rejects an extra captured identity field across contexts\nok 3 - rejects an extra captured identity field across contexts\n  ---\n  duration_ms: 0.558666\n  type: 'test'\n  ...\n# Subtest: constructs without filesystem reads and rejects invalid or outside lexical scopes\nok 4 - constructs without filesystem reads and rejects invalid or outside lexical scopes\n  ---\n  duration_ms: 3.796625\n  type: 'test'\n  ...\n# Subtest: rejects captured identity changes, missing fields, extra fields and wrong types\nok 5 - rejects captured identity changes, missing fields, extra fields and wrong types\n  ---\n  duration_ms: 12.159291\n  type: 'test'\n  ...\n# Subtest: rejects manifest byte, digest and identity mismatches\nok 6 - rejects manifest byte, digest and identity mismatches\n  ---\n  duration_ms: 5.430458\n  type: 'test'\n  ...\n# Subtest: rejects changed alias literals and a false absence claim\nok 7 - rejects changed alias literals and a false absence claim\n  ---\n  duration_ms: 4.368875\n  type: 'test'\n  ...\n# Subtest: detects an actual manifest mutation against the sealed prior witness\nok 8 - detects an actual manifest mutation against the sealed prior witness\n  ---\n  duration_ms: 3.610542\n  type: 'test'\n  ...\n# Subtest: detects an actual alias replacement against the sealed prior witness\nok 9 - detects an actual alias replacement against the sealed prior witness\n  ---\n  duration_ms: 3.082542\n  type: 'test'\n  ...\n# Subtest: detects an actual directory mode change against the sealed prior witness\nok 10 - detects an actual directory mode change against the sealed prior witness\n  ---\n  duration_ms: 3.192209\n  type: 'test'\n  ...\n# Subtest: accepts every sealed read-set row from a foreign-prototype JSON realm\nok 11 - accepts every sealed read-set row from a foreign-prototype JSON realm\n  ---\n  duration_ms: 15.476833\n  type: 'test'\n  ...\n# Subtest: rejects an omitted missing declaration\nok 12 - rejects an omitted missing declaration\n  ---\n  duration_ms: 12.480042\n  type: 'test'\n  ...\n# Subtest: rejects a changed declaration specifier\nok 13 - rejects a changed declaration specifier\n  ---\n  duration_ms: 5.01525\n  type: 'test'\n  ...\n# Subtest: rejects a present target omitted from nodes\nok 14 - rejects a present target omitted from nodes\n  ---\n  duration_ms: 3.699583\n  type: 'test'\n  ...\n# Subtest: rejects a node manifest digest differing from its witness\nok 15 - rejects a node manifest digest differing from its witness\n  ---\n  duration_ms: 3.051833\n  type: 'test'\n  ...\n# Subtest: rejects a node identity differing from its witness\nok 16 - rejects a node identity differing from its witness\n  ---\n  duration_ms: 3.11375\n  type: 'test'\n  ...\n# Subtest: rejects a target identity differing from its witness\nok 17 - rejects a target identity differing from its witness\n  ---\n  duration_ms: 3.179583\n  type: 'test'\n  ...\n# Subtest: rejects an unrelated absence witness\nok 18 - rejects an unrelated absence witness\n  ---\n  duration_ms: 2.8025\n  type: 'test'\n  ...\n# Subtest: rejects a duplicate witness path\nok 19 - rejects a duplicate witness path\n  ---\n  duration_ms: 2.84175\n  type: 'test'\n  ...\n# Subtest: rejects a duplicate declared edge\nok 20 - rejects a duplicate declared edge\n  ---\n  duration_ms: 3.08\n  type: 'test'\n  ...\n# Subtest: rejects an omitted ancestor directory witness\nok 21 - rejects an omitted ancestor directory witness\n  ---\n  duration_ms: 2.556125\n  type: 'test'\n  ...\n# Subtest: rejects an unrelated directory witness\nok 22 - rejects an unrelated directory witness\n  ---\n  duration_ms: 2.44625\n  type: 'test'\n  ...\n# Subtest: rejects a false missing status for a captured present alias\nok 23 - rejects a false missing status for a captured present alias\n  ---\n  duration_ms: 3.345083\n  type: 'test'\n  ...\n# Subtest: rejects an alias target outside the selected prefix\nok 24 - rejects an alias target outside the selected prefix\n  ---\n  duration_ms: 2.158791\n  type: 'test'\n  ...\n# Subtest: rejects an unexpected alias field\nok 25 - rejects an unexpected alias field\n  ---\n  duration_ms: 2.537541\n  type: 'test'\n  ...\n# Subtest: rejects an unexpected node declaration field\nok 26 - rejects an unexpected node declaration field\n  ---\n  duration_ms: 1.97775\n  type: 'test'\n  ...\n# Subtest: rejects an unreferenced reached node\nok 27 - rejects an unreferenced reached node\n  ---\n  duration_ms: 2.141542\n  type: 'test'\n  ...\n# Subtest: accepts a fully present tiny graph while keeping execution admission false\nok 28 - accepts a fully present tiny graph while keeping execution admission false\n  ---\n  duration_ms: 2.082\n  type: 'test'\n  ...\n# Subtest: enforces count limits before processing oversized metadata arrays\nok 29 - enforces count limits before processing oversized metadata arrays\n  ---\n  duration_ms: 2.16375\n  type: 'test'\n  ...\n# Subtest: enforces per-record and cumulative encoded witness budgets\nok 30 - enforces per-record and cumulative encoded witness budgets\n  ---\n  duration_ms: 3.468125\n  type: 'test'\n  ...\n# Subtest: counts shared unresolved alias metadata once while retaining both declaration edges\nnot ok 31 - counts shared unresolved alias metadata once while retaining both declaration edges\n  ---\n  duration_ms: 2.242875\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-guards-01.test.mjs:53:1'\n  failureType: 'testCodeFailure'\n  error: 'Duplicate witness path'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    reconcileDeclaredGraphReadSet (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-01.mjs:60:10)\n    file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-guards-01.test.mjs:62:15\n    withGraph (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-guards-01.test.mjs:12:3)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-guards-01.test.mjs:53:96)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n# Subtest: reconciles a mixed graph and its captured read set across JSON realms\nok 32 - reconciles a mixed graph and its captured read set across JSON realms\n  ---\n  duration_ms: 12.147708\n  type: 'test'\n  ...\n1..32\n# tests 32\n# suites 0\n# pass 31\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 108.31125\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "launcher-package-declaration-read-set-reconciliation-independent-review/v1",
+  "head": "112c3d38f7e2f747cd81c1e3e6524b863d793508",
+  "reviewer": "/root/saved_link_graph_review",
+  "implementation": {
+    "name": "launcher-package-declared-graph-read-set-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-01.mjs",
+    "bytes": 9881,
+    "sha256": "7f2731bf0646c99c661b2452dea1d2cbe186420f950739853fa61f1f2c4f69d8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521883338",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9881",
+      "mtimeNs": "1793673525887933310",
+      "ctimeNs": "1793673525887933310"
+    }
+  },
+  "allThreeReferencesApplied": true,
+  "remainingConfirmedFindings": 0,
+  "confirmedFindings": [],
+  "actualAggregate": {
+    "name": "launcher-package-declared-graph-read-set-aggregate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-aggregate-02.json",
+    "bytes": 14548,
+    "sha256": "79be528fd6d41b30dbb66a9739aed4094bec447561844b39f8db478ed8924ed2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521884237",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14548",
+      "mtimeNs": "1793673568686488471",
+      "ctimeNs": "1793673568686488471"
+    }
+  },
+  "message": "The pure reconciler checks graph edges against declared descriptors, matches nodes, aliases, manifests and directories to unique witnesses, rejects unmatched or duplicate rows, and marks traversal incomplete when aliases are missing. The parser-realm array regression is handled by Array.from. Current source is pinned by the actual 32/32 aggregate across five files, with no skips or cancellations. The corrected synthetic shared-alias fixture changes only its synthetic leaf path; assertions are unchanged.",
+  "residual": "The caller must physically verify every witness and independently match node declarations to authenticated manifest bytes. This does not prove Node resolution, payload closure or execution safety. Planned worker/caller/query02 are outside this review.",
+  "noTargetExecutionOrPathLease": true,
+  "wholeGoalComplete": false
+}
