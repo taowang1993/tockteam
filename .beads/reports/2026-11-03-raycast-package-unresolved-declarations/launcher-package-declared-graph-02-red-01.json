@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "RED version02 retained missing declaration",
+  "head": "ee8b2154340813b3a102c29890b398637281c6df",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-missing-02.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T01:41:49.082Z",
+  "finished": "2026-11-03T01:41:49.219Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02.mjs",
+      "bytes": 4947,
+      "sha256": "fd931ac2721ede1dc7f8169a2e699f648c600f0b5b31c7ff19858a000dad5042",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521880709",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4947",
+        "mtimeNs": "1793670043531131077",
+        "ctimeNs": "1793670043531131077"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-missing-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-missing-02.test.mjs",
+      "bytes": 2809,
+      "sha256": "8ecc38daa686bd85c62239569f63870c8375437e9c1e0f6f82c7cdccf1b73c46",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521880722",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2809",
+        "mtimeNs": "1793670053694697759",
+        "ctimeNs": "1793670053694697759"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: retains an unresolved optional declaration without reading a target or admitting execution\nnot ok 1 - retains an unresolved optional declaration without reading a target or admitting execution\n  ---\n  duration_ms: 1.132542\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-missing-02.test.mjs:31:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Missing aliases are not implemented\n    + actual - expected\n    \n    + 'missing'\n    - 'present'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'present'\n  actual: 'missing'\n  operator: 'strictEqual'\n  stack: |-\n    collectDeclaredSiblingGraph (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02.mjs:67:11)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-missing-02.test.mjs:48:18)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.040667\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

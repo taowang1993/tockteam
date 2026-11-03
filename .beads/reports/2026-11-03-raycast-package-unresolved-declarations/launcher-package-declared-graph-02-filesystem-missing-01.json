@@ -1,0 +1,108 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "version02 real private missing-ordinary alias regression",
+  "head": "ee8b2154340813b3a102c29890b398637281c6df",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-missing-02.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T01:50:58.280Z",
+  "finished": "2026-11-03T01:50:58.436Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02.mjs",
+      "bytes": 5435,
+      "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521880709",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5435",
+        "mtimeNs": "1793670182128013810",
+        "ctimeNs": "1793670182128013810"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793667336134171807",
+        "ctimeNs": "1793667336134171807"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-fixture-01.mjs",
+      "bytes": 8443,
+      "sha256": "ba9fe2b46f8bad79f7c2a06c40ecfe67087bfa20765f54cd3da793450ca567f9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876348",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8443",
+        "mtimeNs": "1793667185724843753",
+        "ctimeNs": "1793667185724843753"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-missing-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-missing-02.test.mjs",
+      "bytes": 1745,
+      "sha256": "1063b4d39cadc9726689869aab5aadd989e99fca07c4543a4154510c92f81b2c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521880938",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1745",
+        "mtimeNs": "1793670584733218296",
+        "ctimeNs": "1793670584733218296"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: seals a missing ordinary alias as unresolved data in a private filesystem fixture\nok 1 - seals a missing ordinary alias as unresolved data in a private filesystem fixture\n  ---\n  duration_ms: 3.944666\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.297042\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

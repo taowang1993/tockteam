@@ -1,0 +1,74 @@
+{
+  "schema": "launcher-package-declared-graph-v02-root-checks/v1",
+  "head": "ee8b2154340813b3a102c29890b398637281c6df",
+  "red": {
+    "name": "launcher-package-declared-graph-02-red-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02-red-01.json",
+    "bytes": 3788,
+    "sha256": "c550d251a9655c2d431c8bcadfa2ae4e94fa41f29ab976b839849ab08be66a12",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521880754",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3788",
+      "mtimeNs": "1793670109219534165",
+      "ctimeNs": "1793670109219534165"
+    }
+  },
+  "green": {
+    "name": "launcher-package-declared-graph-02-green-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02-green-01.json",
+    "bytes": 2840,
+    "sha256": "b2211ddb6bc87ebeae0f4578345545f843691ae60e0766ded2a0bdd82dc9a4d6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521880782",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2840",
+      "mtimeNs": "1793670204706567965",
+      "ctimeNs": "1793670204706567965"
+    }
+  },
+  "aggregate": {
+    "name": "launcher-package-declared-graph-02-aggregate-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02-aggregate-03.json",
+    "bytes": 27869,
+    "sha256": "19a2497f046dfceda9e7ca995cb6ef05070387620b5c090d822a3a042ba12a8f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521881595",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27869",
+      "mtimeNs": "1793671495129515478",
+      "ctimeNs": "1793671495129515478"
+    }
+  },
+  "sameCommandTestAndRuntimePinsWithinPair": true,
+  "intendedRedVerified": true,
+  "genuineNewCycles": 1,
+  "finalTests": 60,
+  "testFiles": 18,
+  "allCurrentSourceAndTestFull7ShaMatched": true,
+  "original01": {
+    "name": "launcher-package-declared-graph-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+    "bytes": 4947,
+    "sha256": "fd931ac2721ede1dc7f8169a2e699f648c600f0b5b31c7ff19858a000dad5042",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521867193",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4947",
+      "mtimeNs": "1793666680698058693",
+      "ctimeNs": "1793666680698058693"
+    }
+  },
+  "original01PhysicalPinUnchanged": true,
+  "noActualVersion02InstalledQuery": true,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

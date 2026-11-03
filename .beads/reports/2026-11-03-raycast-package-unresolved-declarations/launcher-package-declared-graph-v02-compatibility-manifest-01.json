@@ -1,0 +1,506 @@
+{
+  "schema": "launcher-package-declared-graph-v02-compatibility-manifest/v1",
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-v02-compatibility-inputs-01.json",
+    "bytes": 9807,
+    "sha256": "84ac754afe622a114a2d2e0b45622cde9995a2f541eb198e8f5c215fe7085714",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521880822",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9807",
+      "mtimeNs": "1793670305942741519",
+      "ctimeNs": "1793670305942741519"
+    }
+  },
+  "replaceFrom": "from './launcher-package-declared-graph-01.mjs'",
+  "replaceTo": "from './launcher-package-declared-graph-02.mjs'",
+  "pairs": [
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs",
+        "bytes": 1260,
+        "sha256": "4b36b08b42ae173f48ac61d6e5d8fdd5858588934bbabc8f4141c0551fb9e8fd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521867194",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1260",
+          "mtimeNs": "1793662664172741914",
+          "ctimeNs": "1793662664172741914"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-v02.test.mjs",
+        "bytes": 1260,
+        "sha256": "ea091b0000b99285e9f9602adc505b1521bdf48dd65643ea02b1ec9fc38fafb8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880827",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1260",
+          "mtimeNs": "1793670342299169156",
+          "ctimeNs": "1793670342299169156"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-edge-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-01.test.mjs",
+        "bytes": 2784,
+        "sha256": "bca531bc49e68e5df6c6cfcbb825001ad2589eef016e94dff94539d1e25daf6c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521867351",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2784",
+          "mtimeNs": "1793662856476072478",
+          "ctimeNs": "1793662856476072478"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-edge-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-v02.test.mjs",
+        "bytes": 2784,
+        "sha256": "74d1309a486f775b24313b155050b53561e57e8eb3c2747065384130e88769f1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880828",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2784",
+          "mtimeNs": "1793670342299329994",
+          "ctimeNs": "1793670342299329994"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-node-limit-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-limit-01.test.mjs",
+        "bytes": 2556,
+        "sha256": "c2559a0a30c9faf8fe1a0fa0d4194b990af370aa2af415f61b000776b0a38441",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521867846",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2556",
+          "mtimeNs": "1793663164426162773",
+          "ctimeNs": "1793663164426162773"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-node-limit-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-limit-v02.test.mjs",
+        "bytes": 2556,
+        "sha256": "7e8cd67372b24fc29959be590529ef5b896b74f402c6a5dea2eea869cc5bc15f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880829",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2556",
+          "mtimeNs": "1793670342299433122",
+          "ctimeNs": "1793670342299433122"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-normalized-path-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-normalized-path-01.test.mjs",
+        "bytes": 1308,
+        "sha256": "7cc8ebf62ed33faa0e6c8dc70755e3d9d896378b5b132356edb5a874c36d30d3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521868189",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1308",
+          "mtimeNs": "1793663432496380417",
+          "ctimeNs": "1793663432496380417"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-normalized-path-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-normalized-path-v02.test.mjs",
+        "bytes": 1308,
+        "sha256": "8b614c9cf1691a6faa16e46f69ba41d3e14018137dedfba539bf69416d8f8341",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880830",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1308",
+          "mtimeNs": "1793670342299578126",
+          "ctimeNs": "1793670342299578126"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-path-boundaries-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-path-boundaries-01.test.mjs",
+        "bytes": 4038,
+        "sha256": "62e21a9945ab9afca340ca3d3775712b6cd53a70abfec65254d2a633543b1df2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521872695",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4038",
+          "mtimeNs": "1793663618150418595",
+          "ctimeNs": "1793663618150418595"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-path-boundaries-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-path-boundaries-v02.test.mjs",
+        "bytes": 4038,
+        "sha256": "29e01f927e2dc95114698cdf8ce2c9d4a5cee0562ec44531722e87f108764a49",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880831",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4038",
+          "mtimeNs": "1793670342299695505",
+          "ctimeNs": "1793670342299695505"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-edge-limit-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-limit-01.test.mjs",
+        "bytes": 2559,
+        "sha256": "95276c74bafa2d735cfe7dac6c81b81180131f1fbc38dc939cf6b9395e463c64",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521872869",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2559",
+          "mtimeNs": "1793663733157879364",
+          "ctimeNs": "1793663733157879364"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-edge-limit-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-limit-v02.test.mjs",
+        "bytes": 2559,
+        "sha256": "b2d836937106527d470807a2582d7fac25f50ba9414268670eba33162f7a5ca3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880832",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2559",
+          "mtimeNs": "1793670342299802591",
+          "ctimeNs": "1793670342299802591"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-encoded-limit-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-limit-01.test.mjs",
+        "bytes": 3650,
+        "sha256": "fc0e438b03d663b29771c14d555f4b317d2cd2b5b0b7292f4876443bbe5e03a3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521873662",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3650",
+          "mtimeNs": "1793664153446879266",
+          "ctimeNs": "1793664153446879266"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-encoded-limit-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-limit-v02.test.mjs",
+        "bytes": 3650,
+        "sha256": "c98bfd2a233b47a296f88a6b5525ca80cc4d24d8912114bbb458d5d05d988f00",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880833",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3650",
+          "mtimeNs": "1793670342299911345",
+          "ctimeNs": "1793670342299911345"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-snapshot-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-snapshot-01.test.mjs",
+        "bytes": 4024,
+        "sha256": "a8ea2120fba6f3b1b20d74464087af2dac00a373733ab39b00a203843a39bc5a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521874576",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4024",
+          "mtimeNs": "1793664911159569260",
+          "ctimeNs": "1793664911159569260"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-snapshot-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-snapshot-v02.test.mjs",
+        "bytes": 4024,
+        "sha256": "c3735c2fbc613936180d7ba247278e5eba4916b8a7550d20241b970a2ef93c90",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880834",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4024",
+          "mtimeNs": "1793670342300003931",
+          "ctimeNs": "1793670342300003931"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-name-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-01.test.mjs",
+        "bytes": 2428,
+        "sha256": "85d740f4a24b9370d0c78f178ac5d26bb31ef48cfcaa971faa5e41f6d104c0a9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521874748",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2428",
+          "mtimeNs": "1793665280465124534",
+          "ctimeNs": "1793665280465124534"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-name-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-v02.test.mjs",
+        "bytes": 2428,
+        "sha256": "8e09eadd5fef864e54b52ad61f977e11a55f420e063c45e7aaf36afdd4b5f045",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880835",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2428",
+          "mtimeNs": "1793670342300095725",
+          "ctimeNs": "1793670342300095725"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-specifier-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-specifier-01.test.mjs",
+        "bytes": 4611,
+        "sha256": "28b1fcd505734c88617e40e18199516379631feab2fd6ce79607bbe6fd86030f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521875350",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4611",
+          "mtimeNs": "1793665883758098964",
+          "ctimeNs": "1793665883758098964"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-specifier-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-specifier-v02.test.mjs",
+        "bytes": 4611,
+        "sha256": "5824bae902b0c10592b6d299e50d8adf9bbdaaa1e49a8e356488775597d3c678",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880836",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4611",
+          "mtimeNs": "1793670342300302607",
+          "ctimeNs": "1793670342300302607"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-map-schema-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-map-schema-01.test.mjs",
+        "bytes": 2539,
+        "sha256": "b2f1d4f39e01649e0893d093a9cf6710e38a21cdf52c1b5ee307a408e5aa58c3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521875418",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2539",
+          "mtimeNs": "1793665984538623503",
+          "ctimeNs": "1793665984538623503"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-map-schema-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-map-schema-v02.test.mjs",
+        "bytes": 2539,
+        "sha256": "9ffb43a2e6aecdd23287abffaaa50a4fd76ecb666c8ae0254feabbb303e2b59f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880837",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2539",
+          "mtimeNs": "1793670342300422193",
+          "ctimeNs": "1793670342300422193"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-kinds-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-01.test.mjs",
+        "bytes": 3150,
+        "sha256": "842ddf35f55df0e72073ee1a2d5dffc833345d9d82f94b0ca6446789fc35f643",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521875502",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3150",
+          "mtimeNs": "1793666253487141619",
+          "ctimeNs": "1793666253487141619"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-kinds-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-v02.test.mjs",
+        "bytes": 3150,
+        "sha256": "e1330cec83eae79d457c1087445232bad124ca79cb0e6e1f766c9108fc445ce2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880838",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3150",
+          "mtimeNs": "1793670342300522655",
+          "ctimeNs": "1793670342300522655"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-async-functions-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-async-functions-01.test.mjs",
+        "bytes": 3134,
+        "sha256": "5d9995fdda48cf58dc48b755beee40534dc53601c6c6469f4416d39ac1d5697d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521875586",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3134",
+          "mtimeNs": "1793666335636646010",
+          "ctimeNs": "1793666335636646010"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-async-functions-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-async-functions-v02.test.mjs",
+        "bytes": 3134,
+        "sha256": "33fb80919d9160a4d820ba7b6b572f82512f0485dcba6b247fc672178b1a838f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880839",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3134",
+          "mtimeNs": "1793670342300615782",
+          "ctimeNs": "1793670342300615782"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    },
+    {
+      "original": {
+        "name": "launcher-package-declared-graph-thenable-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-thenable-01.test.mjs",
+        "bytes": 3198,
+        "sha256": "336b9b3e03a15a569ff4a6fee5e89a18552d358b364a200e84ed5771f20a3d99",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521876012",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3198",
+          "mtimeNs": "1793666654055485258",
+          "ctimeNs": "1793666654055485258"
+        }
+      },
+      "copy": {
+        "name": "launcher-package-declared-graph-thenable-v02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-thenable-v02.test.mjs",
+        "bytes": 3198,
+        "sha256": "caa6ef3bbc6863bc5bb6e621cd3e19ea3e408c26d61cd5404170910c62f896de",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880840",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3198",
+          "mtimeNs": "1793670342300707743",
+          "ctimeNs": "1793670342300707743"
+        }
+      },
+      "replacementCount": 1,
+      "reconstructedOriginalBytesMatch": true
+    }
+  ],
+  "checks": {
+    "pairCount": 14,
+    "allOriginalPinsMatched": true,
+    "allNewPathsWereAbsentBeforeCreation": true,
+    "eachCopyDiffersOnlyByOneImportReplacement": true,
+    "allCopiesCreatedExclusivelyMode0600AndFsynced": true,
+    "allCopiesReadbackMatched": true,
+    "testsOrTargetModulesExecuted": false
+  }
+}

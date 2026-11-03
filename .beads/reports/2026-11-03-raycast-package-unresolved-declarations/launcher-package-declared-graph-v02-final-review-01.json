@@ -1,0 +1,98 @@
+{
+  "schema": "launcher-package-declared-graph-v02-final-review/v1",
+  "reviewer": "saved_link_graph_review",
+  "allThreeReferencesApplied": true,
+  "confirmedFindings": 0,
+  "source": {
+    "name": "launcher-package-declared-graph-02-missing-implementation-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02-missing-implementation-01.mjs",
+    "bytes": 5435,
+    "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521881160",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5435",
+      "mtimeNs": "1793670903208767163",
+      "ctimeNs": "1793670903208767163"
+    }
+  },
+  "aggregate": {
+    "name": "launcher-package-declared-graph-02-aggregate-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02-aggregate-03.json",
+    "bytes": 27869,
+    "sha256": "19a2497f046dfceda9e7ca995cb6ef05070387620b5c090d822a3a042ba12a8f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521881595",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27869",
+      "mtimeNs": "1793671495129515478",
+      "ctimeNs": "1793671495129515478"
+    }
+  },
+  "compatibilityVerification": {
+    "name": "launcher-package-declared-graph-v02-compatibility-root-checks-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-v02-compatibility-root-checks-01.json",
+    "bytes": 16194,
+    "sha256": "5e29bc9c8265bc8e6d36f363418a03576385ab9865c4f61bcb0c32722a7c257a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521880880",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16194",
+      "mtimeNs": "1793670470521575082",
+      "ctimeNs": "1793670470521575082"
+    }
+  },
+  "mixedFixture": {
+    "name": "launcher-package-declared-graph-node-fixture-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-fixture-02.mjs",
+    "bytes": 8502,
+    "sha256": "aa3c8b30cbe30d73b1b2677c504932284e83c1ce31cbbfa6775110d9c0bbaf8c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521881510",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8502",
+      "mtimeNs": "1793671401346115037",
+      "ctimeNs": "1793671401346115037"
+    }
+  },
+  "mixedTest": {
+    "name": "launcher-package-declared-graph-node-mixed-02.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-mixed-02.test.mjs",
+    "bytes": 2493,
+    "sha256": "1595908cdff89a615bca4f9952cf63f2e750289267b08d744c0ba142daec6265",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521881511",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2493",
+      "mtimeNs": "1793671401346285740",
+      "ctimeNs": "1793671401346285740"
+    }
+  },
+  "mixedReceipt": {
+    "name": "launcher-package-declared-graph-02-filesystem-mixed-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02-filesystem-mixed-01.json",
+    "bytes": 3927,
+    "sha256": "e669d8365b61d93e14a9551c6a888a21cc1bfa5663f31205e0f6228af8210702",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521881564",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3927",
+      "mtimeNs": "1793671486391395045",
+      "ctimeNs": "1793671486391395045"
+    }
+  },
+  "summary": "Missing records remain unresolved data, are byte/edge counted and never queue targets; present targets still walked. Explicit absence/in-prefix/no-target validation, flags and source seals checked. Exact14import-only compatibility copies, genuine same-test red/green, real missing and mixed fixtures, final60/60 exact18files/no skip/cancel. Original01 physical source hashes remain unchanged.",
+  "minimumNextGap": "Separately pinned new worker/caller composition retaining prior baseline checks, reconcile unique unresolved-edge paths with sealed absent witnesses. Declarations behind missing aliases are not covered. No installed v02 query or actual package admission."
+}
