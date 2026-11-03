@@ -1,0 +1,48 @@
+{
+  "schema": "launcher-package-production-source-roots-root-check/v1",
+  "candidate": {
+    "name": "launcher-package-production-source-roots-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json",
+    "bytes": 39861,
+    "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901820",
+      "uid": "501",
+      "mode": "33152",
+      "size": "39861",
+      "mtimeNs": "1793686059040193061",
+      "ctimeNs": "1793686059040193061"
+    }
+  },
+  "independentSeals": {
+    "currentSeal": {
+      "rows": 83,
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "complete": true
+    },
+    "priorSeal": {
+      "rows": 262,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    }
+  },
+  "all85RowsAndEveryFull7FieldRecomputed": true,
+  "counts": {
+    "snapshotKeys": 85,
+    "sourceRows": 85,
+    "productionForestRows": 83,
+    "extraEvidenceRows": 2,
+    "uniqueSourcePaths": 85,
+    "uniqueManifestPaths": 85,
+    "absentOrAmbiguousProblems": 0
+  },
+  "actualFilesystemRewalked": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

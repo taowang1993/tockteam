@@ -1,0 +1,27 @@
+{
+  "schema": "launcher-package-production-optional-alias-probe-caller-syntax/v1",
+  "source": {
+    "name": "launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "bytes": 13589,
+    "sha256": "52ee5d75dadb9b28710670676a44a406b3626070e43e9b33d78526196dfd42a2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901696",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13589",
+      "mtimeNs": "1793685851553527300",
+      "ctimeNs": "1793685851553527300"
+    }
+  },
+  "actualSyntaxPid": 26884,
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "",
+  "stderr": "",
+  "sourceWasNotEvaluated": true,
+  "physicalProbeHasRun": false,
+  "retiredAfterTerminal": true
+}

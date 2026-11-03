@@ -1,0 +1,76 @@
+{
+  "schema": "launcher-package-production-optional-alias-probe-strong-execution-review/v1",
+  "head": "c86c34ee47b7e6ce8f6e80912684fd195292a915",
+  "reader": {
+    "name": "launcher-package-production-optional-alias-probe-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-reader-01.mjs",
+    "bytes": 12592,
+    "sha256": "1e82eee4c69698c7618f81e396a7913b1872ed98854da8b6c1f13b3710254026",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901645",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12592",
+      "mtimeNs": "1793685731409808164",
+      "ctimeNs": "1793685731409808164"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "bytes": 13589,
+    "sha256": "52ee5d75dadb9b28710670676a44a406b3626070e43e9b33d78526196dfd42a2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901696",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13589",
+      "mtimeNs": "1793685851553527300",
+      "ctimeNs": "1793685851553527300"
+    }
+  },
+  "inputs": {
+    "name": "launcher-package-production-optional-alias-probe-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-inputs-01.json",
+    "bytes": 18595,
+    "sha256": "b080f2b279666f26b599b2e4c85f4db2d2f112c2286617ceaaaa2abb141a5240",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18595",
+      "mtimeNs": "1793685470031916484",
+      "ctimeNs": "1793685470031916484"
+    }
+  },
+  "root": {
+    "name": "launcher-package-production-optional-alias-probe-root-execution-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-root-execution-review-01.json",
+    "bytes": 5146,
+    "sha256": "157ca8d8b5335ac20f44ee04cb72c2cf6f6cdb42a60878e6ed0b0abace40d3f6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901771",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5146",
+      "mtimeNs": "1793685949845386668",
+      "ctimeNs": "1793685949845386668"
+    }
+  },
+  "allThreeReviewReferencesApplied": true,
+  "findings": [],
+  "response": "Review result: 0 confirmed findings. The reader, input record, root-check, caller, and syntax receipt match their supplied pins. The seven-directory/two-manifest baseline includes the exact parent directory of the proposed alias, and the saved checks confirm that the alias itself has no prior witness. The reader is limited to rechecking those nine baseline rows, reading the two known manifests, and using lstat/bounded readlink on one sibling alias. It does not call readEdge or follow the alias. A missing leaf is recorded only under the pinned parent; unexpected types, targets, or drift fail closed. The caller saves raw output before checking worker status, requires terminal status 0, and performs the planned row and manifest checks around admission. The sources are eligible for one bounded read-only alias probe, conditional on a fresh reviewed preflight binding the current HEAD, exact source pins, and all five initially absent outputs. This review did not run the probe or inspect the installed alias. The result would remain metadata evidence only; it grants no dependency-resolution, closure, package-execution, or package-GO claim. Applied the code-simplification, security-and-hardening, and performance-optimization perspectives.",
+  "conditionalOnFreshReviewedPreflightAndFiveAbsentOutputs": true,
+  "oneReadOnlyAliasProbeGo": true,
+  "fullGraphQueryGo": false,
+  "actualPackageOwnerGo": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

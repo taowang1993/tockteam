@@ -1,0 +1,57 @@
+{
+  "schema": "launcher-package-production-lock-reachability-strong-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "candidate": {
+    "name": "launcher-package-production-lock-reachability-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reachability-candidate-01.json",
+    "bytes": 26397,
+    "sha256": "9ea3f725f7a595e6759e2467704cbfc7d7e9031a134412d7314fe28ad1edb89f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900928",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26397",
+      "mtimeNs": "1793685184134978377",
+      "ctimeNs": "1793685184134978377"
+    }
+  },
+  "extraEvidence": {
+    "name": "launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "bytes": 12520,
+    "sha256": "e83a5c57049db68e6cb5b68b95e68c573f66ee11eb06c4e0a839c52c79479dc7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900918",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12520",
+      "mtimeNs": "1793685135278443263",
+      "ctimeNs": "1793685135278443263"
+    }
+  },
+  "rootCheck": {
+    "name": "launcher-package-production-lock-reachability-root-check-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reachability-root-check-01.json",
+    "bytes": 2780,
+    "sha256": "38f29d9dd56566f12d1badfd14b2e06c752bc3ba7e82156f33e688ecba486abe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901343",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2780",
+      "mtimeNs": "1793685321762851565",
+      "ctimeNs": "1793685321762851565"
+    }
+  },
+  "allThreeReviewReferencesApplied": true,
+  "findings": [],
+  "response": "0 confirmed findings. Independently checked 85 present snapshot keys, 157 entries (155 dependencies and two optional dependencies), every edge parent/raw/target/root-index membership and counts against Root check. Two extra lock entries are debug -> optional supports-color7.2.0 and supports-color -> has-flag4.0.0. Extra evidence covers three nodes/eight witnesses, including actual saved supports-color -> has-flag, and zero captured debug -> supports-color edges. The 83 census correlations plus two census-absent nodes are accounted for. Call this lock-snapshot reachability; it is not runtime resolution, physical link or production-closure proof. Applied all three references, no installed filesystem rewalk, module load, producer replay or writes.",
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

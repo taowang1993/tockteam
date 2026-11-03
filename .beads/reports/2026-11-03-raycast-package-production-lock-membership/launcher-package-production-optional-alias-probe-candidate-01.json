@@ -1,0 +1,366 @@
+{
+  "schema": "launcher-package-production-optional-alias-probe-candidate/v1",
+  "head": "c86c34ee47b7e6ce8f6e80912684fd195292a915",
+  "started": "2026-11-03T06:13:31.243Z",
+  "finishedBeforeSave": "2026-11-03T06:13:31.252Z",
+  "input": {
+    "name": "launcher-package-production-optional-alias-probe-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-inputs-01.json",
+    "bytes": 18595,
+    "sha256": "b080f2b279666f26b599b2e4c85f4db2d2f112c2286617ceaaaa2abb141a5240",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18595",
+      "mtimeNs": "1793685470031916484",
+      "ctimeNs": "1793685470031916484"
+    }
+  },
+  "codePins": [
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793667336134171807",
+        "ctimeNs": "1793667336134171807"
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-01.mjs",
+      "bytes": 3239,
+      "sha256": "4a73c2bd86ba8d84ac6a8907cc88126670a2a73a50727c3cb9f8a01920ed7215",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882463",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3239",
+        "mtimeNs": "1793672801621381724",
+        "ctimeNs": "1793672801621381724"
+      }
+    },
+    {
+      "name": "launcher-package-captured-identity-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.mjs",
+      "bytes": 419,
+      "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879293",
+        "uid": "501",
+        "mode": "33152",
+        "size": "419",
+        "mtimeNs": "1793668634695328181",
+        "ctimeNs": "1793668634695328181"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "limits": {
+    "inputBytes": 65536,
+    "metadataSourceBytes": 4194304,
+    "manifestBytes": 65536,
+    "aliasBytes": 4096,
+    "nodeCount": 2,
+    "baselineRows": 9,
+    "totalRows": 10,
+    "outputBytes": 65536,
+    "wallMs": 90000
+  },
+  "scope": "Two previously captured package nodes/manifests, their original canonical directory chains, and one first-captured optional sibling alias leaf; no traversal of alias target.",
+  "lockReference": {
+    "index": 21,
+    "row": [
+      15,
+      [
+        1,
+        6,
+        7
+      ],
+      "optionalDependencies",
+      "supports-color",
+      "7.2.0",
+      "supports-color@7.2.0",
+      22,
+      "reached"
+    ],
+    "parentSnapshotKey": "debug@4.4.3(supports-color@7.2.0)",
+    "targetSnapshotKey": "supports-color@7.2.0"
+  },
+  "manifestNodes": [
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/debug",
+      "rootIdentity": {
+        "dev": "16777234",
+        "ino": "482753055",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1792706569917124917",
+        "ctimeNs": "1792706569917449760"
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/debug/package.json",
+        "bytes": 1479,
+        "sha256": "ea8e33d63fe5f3a4c36609b6c3df8e2ef1f8b8ba2fc3a2e1e53cb27291f384af",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482753081",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1479",
+          "mtimeNs": "1788121672906850851",
+          "ctimeNs": "1792706569917170002"
+        }
+      },
+      "declarations": {
+        "name": "debug",
+        "version": "4.4.3",
+        "dependencies": {
+          "ms": "^2.1.3"
+        },
+        "peerDependenciesMeta": {
+          "supports-color": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color",
+      "rootIdentity": {
+        "dev": "16777234",
+        "ino": "482749119",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1792706569631001376",
+        "ctimeNs": "1792706569632561173"
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color/package.json",
+        "bytes": 817,
+        "sha256": "d410a772f9f64b224482ec13815a4bbf1837c533e1be04b3687755c48b2efa1f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482749138",
+          "uid": "501",
+          "mode": "33188",
+          "size": "817",
+          "mtimeNs": "1788131114230346013",
+          "ctimeNs": "1792706569631115671"
+        }
+      },
+      "declarations": {
+        "name": "supports-color",
+        "version": "7.2.0",
+        "dependencies": {
+          "has-flag": "^4.0.0"
+        }
+      }
+    }
+  ],
+  "originalBaselineRows": 9,
+  "records": [
+    {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664120",
+        "uid": "501",
+        "mode": "16877",
+        "size": "36096",
+        "mtimeNs": "1793240498802647719",
+        "ctimeNs": "1793240498802647719"
+      }
+    },
+    {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664510",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706542288753553",
+        "ctimeNs": "1792706542288753553"
+      }
+    },
+    {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665632",
+        "uid": "501",
+        "mode": "16877",
+        "size": "160",
+        "mtimeNs": "1792706569918062487",
+        "ctimeNs": "1792706569918062487"
+      }
+    },
+    {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/debug",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753055",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1792706569917124917",
+        "ctimeNs": "1792706569917449760"
+      }
+    },
+    {
+      "kind": "manifest",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/debug/package.json",
+      "bytes": 1479,
+      "sha256": "ea8e33d63fe5f3a4c36609b6c3df8e2ef1f8b8ba2fc3a2e1e53cb27291f384af",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753081",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1479",
+        "mtimeNs": "1788121672906850851",
+        "ctimeNs": "1792706569917170002"
+      }
+    },
+    {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664434",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706542284580469",
+        "ctimeNs": "1792706542284580469"
+      }
+    },
+    {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665557",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1792706569632967644",
+        "ctimeNs": "1792706569632967644"
+      }
+    },
+    {
+      "kind": "directory",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749119",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1792706569631001376",
+        "ctimeNs": "1792706569632561173"
+      }
+    },
+    {
+      "kind": "manifest",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color/package.json",
+      "bytes": 817,
+      "sha256": "d410a772f9f64b224482ec13815a4bbf1837c533e1be04b3687755c48b2efa1f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749138",
+        "uid": "501",
+        "mode": "33188",
+        "size": "817",
+        "mtimeNs": "1788131114230346013",
+        "ctimeNs": "1792706569631115671"
+      }
+    },
+    {
+      "kind": "alias",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/supports-color",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482668183",
+        "uid": "501",
+        "mode": "41453",
+        "size": "54",
+        "mtimeNs": "1792706542566172209",
+        "ctimeNs": "1792706542566180168"
+      },
+      "literalTarget": "../../supports-color@7.2.0/node_modules/supports-color"
+    }
+  ],
+  "recordSha256": "4905e45b92f358cc0f72a293d78cb68c449a510f6ce2410951776b996a70ded1",
+  "status": "present",
+  "alias": {
+    "kind": "alias",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/supports-color",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482668183",
+      "uid": "501",
+      "mode": "41453",
+      "size": "54",
+      "mtimeNs": "1792706542566172209",
+      "ctimeNs": "1792706542566180168"
+    },
+    "literalTarget": "../../supports-color@7.2.0/node_modules/supports-color"
+  },
+  "expectedTarget": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color",
+    "rootIdentity": {
+      "dev": "16777234",
+      "ino": "482749119",
+      "uid": "501",
+      "mode": "16877",
+      "size": "224",
+      "mtimeNs": "1792706569631001376",
+      "ctimeNs": "1792706569632561173"
+    }
+  },
+  "sourceWitnessesMatchOriginal": true,
+  "actualManifestNodesMatchSaved": true,
+  "postReadPassesBeforeSave": 1,
+  "aliasIsFirstCapture": true,
+  "aliasTargetLexicallyMatchesSavedTarget": true,
+  "aliasTargetWasFollowed": false,
+  "candidateOnly": true,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

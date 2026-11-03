@@ -1,0 +1,39 @@
+{
+  "schema": "launcher-package-production-extra-lock-pin-label-recovery/v1",
+  "defect": "The source pin for the builder terminal binding had the candidate filename as its display name. Its path, SHA, bytes and identity were already the terminal binding. Correct only that name to its path basename; preserve all data and output 01.",
+  "original": {
+    "name": "launcher-package-production-extra-lock-dependency-saved-evidence-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-extra-lock-dependency-saved-evidence-01.json",
+    "bytes": 12509,
+    "sha256": "8c8e8b351a97395c72584dd9170d51db21876f451bb11dad1249f1bd92f42562",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900755",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12509",
+      "mtimeNs": "1793685000237724049",
+      "ctimeNs": "1793685000237724049"
+    }
+  },
+  "corrected": {
+    "name": "launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "bytes": 12520,
+    "sha256": "e83a5c57049db68e6cb5b68b95e68c573f66ee11eb06c4e0a839c52c79479dc7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900918",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12520",
+      "mtimeNs": "1793685135278443263",
+      "ctimeNs": "1793685135278443263"
+    }
+  },
+  "changedPointer": "/sourcePins/1/name",
+  "beforeName": "launcher-package-builder-declared-graph-candidate-02.json",
+  "afterName": "launcher-package-builder-declared-graph-02-terminal-binding-01.json",
+  "allOtherDataUnchanged": true,
+  "actualProducerReplayed": false
+}

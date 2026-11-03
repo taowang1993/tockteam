@@ -1,0 +1,7 @@
+{
+  "chunk_id": "74c1bd",
+  "wall_time_seconds": 0.258229333,
+  "exit_code": 0,
+  "original_token_count": 150,
+  "output": "{\"check\":{\"name\":\"launcher-package-production-lock-alias-membership-root-check-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-alias-membership-root-check-01.json\",\"bytes\":2098,\"sha256\":\"1be035cefd816eaed22294578d9f2df32798592798fb55062c0518df8a28b013\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521903612\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2098\",\"mtimeNs\":\"1793687355547763500\",\"ctimeNs\":\"1793687355547763500\"}},\"counts\":{\"lockEntries\":157,\"exactAliasMatches\":157,\"forestAliases\":155,\"extraBuilderAliases\":1,\"probeAliases\":1,\"unresolvedConflicts\":0}}\n"
+}

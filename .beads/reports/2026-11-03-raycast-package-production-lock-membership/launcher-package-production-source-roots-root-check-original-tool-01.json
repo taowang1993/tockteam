@@ -1,0 +1,7 @@
+{
+  "chunk_id": "5a9cec",
+  "wall_time_seconds": 0.25702975,
+  "exit_code": 0,
+  "original_token_count": 154,
+  "output": "{\"check\":{\"name\":\"launcher-package-production-source-roots-root-check-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-root-check-01.json\",\"bytes\":1489,\"sha256\":\"bf9e04c6c7b294604b44286f7588d5bb08839a7f12fddd032af6e574b6957363\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521901884\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1489\",\"mtimeNs\":\"1793686200295625698\",\"ctimeNs\":\"1793686200295625698\"}},\"counts\":{\"snapshotKeys\":85,\"sourceRows\":85,\"productionForestRows\":83,\"extraEvidenceRows\":2,\"uniqueSourcePaths\":85,\"uniqueManifestPaths\":85,\"absentOrAmbiguousProblems\":0}}\n"
+}

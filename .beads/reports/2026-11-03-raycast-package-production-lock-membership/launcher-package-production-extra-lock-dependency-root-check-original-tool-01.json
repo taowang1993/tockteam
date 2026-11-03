@@ -1,0 +1,7 @@
+{
+  "chunk_id": "d507c7",
+  "wall_time_seconds": 0.845829333,
+  "exit_code": 0,
+  "original_token_count": 169,
+  "output": "{\"receipt\":{\"name\":\"launcher-package-production-extra-lock-dependency-root-check-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-extra-lock-dependency-root-check-01.json\",\"bytes\":2012,\"sha256\":\"7fe22d690e02f9b7ca5188982a69aa4d2c22a5fd1e94f19af2be6b6c54697ec4\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521900943\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2012\",\"mtimeNs\":\"1793685182671294047\",\"ctimeNs\":\"1793685182671294047\"}},\"counts\":{\"requestedPackages\":3,\"packageRows\":3,\"snapshotRows\":3,\"installedNodeRows\":3,\"outgoingEdges\":2,\"debugSupportsColorEdges\":0,\"savedWitnessRows\":8,\"witnessKinds\":{\"directory\":3,\"manifest\":3,\"alias\":2}}}\n"
+}

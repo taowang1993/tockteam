@@ -1,0 +1,60 @@
+{
+  "schema": "launcher-package-production-optional-alias-post-run-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "binding": {
+    "name": "launcher-package-production-optional-alias-probe-terminal-binding-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-terminal-binding-01.json",
+    "bytes": 7067,
+    "sha256": "b591f1a083bcba128a1f2e5a7dca63a46b1a9b3167a35660d797b816eea295c1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521902156",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7067",
+      "mtimeNs": "1793686477535130864",
+      "ctimeNs": "1793686477535130864"
+    }
+  },
+  "sourceRoots": {
+    "name": "launcher-package-production-source-roots-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json",
+    "bytes": 39861,
+    "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901820",
+      "uid": "501",
+      "mode": "33152",
+      "size": "39861",
+      "mtimeNs": "1793686059040193061",
+      "ctimeNs": "1793686059040193061"
+    }
+  },
+  "rootSourceCheck": {
+    "name": "launcher-package-production-source-roots-root-check-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-root-check-01.json",
+    "bytes": 1489,
+    "sha256": "bf9e04c6c7b294604b44286f7588d5bb08839a7f12fddd032af6e574b6957363",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901884",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1489",
+      "mtimeNs": "1793686200295625698",
+      "ctimeNs": "1793686200295625698"
+    }
+  },
+  "allThreeReviewReferencesApplied": true,
+  "findings": [],
+  "response": "Post-run review: 0 confirmed findings. Saved receipts bind the outer launch to the recorded env-i command; original tool, caller and reader report terminal0. Binding records retired handles and spent reader, matching candidate/raw/observed/admission pins. Nine prior rows plus one present alias have expected literal target; reader2postpasses and caller3passes agree. The alias was not dereferenced; the known canonical target root and manifest were separately checked. Source-root table has85 unique snapshot keys/paths,83 forest+2extra; independent check recomputed every row. Environment-binding condition resolved by the recorded explicit env-i invocation. No producer replay, installed alias read, retired-handle query or files written during review. All three perspectives applied.",
+  "outerEnvironmentConditionResolved": true,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

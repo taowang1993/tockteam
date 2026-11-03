@@ -1,0 +1,182 @@
+{
+  "schema": "launcher-package-production-optional-alias-probe-preflight/v1",
+  "head": "c86c34ee47b7e6ce8f6e80912684fd195292a915",
+  "reader": {
+    "name": "launcher-package-production-optional-alias-probe-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-reader-01.mjs",
+    "bytes": 12592,
+    "sha256": "1e82eee4c69698c7618f81e396a7913b1872ed98854da8b6c1f13b3710254026",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901645",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12592",
+      "mtimeNs": "1793685731409808164",
+      "ctimeNs": "1793685731409808164"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "bytes": 13589,
+    "sha256": "52ee5d75dadb9b28710670676a44a406b3626070e43e9b33d78526196dfd42a2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901696",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13589",
+      "mtimeNs": "1793685851553527300",
+      "ctimeNs": "1793685851553527300"
+    }
+  },
+  "inputs": {
+    "name": "launcher-package-production-optional-alias-probe-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-inputs-01.json",
+    "bytes": 18595,
+    "sha256": "b080f2b279666f26b599b2e4c85f4db2d2f112c2286617ceaaaa2abb141a5240",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18595",
+      "mtimeNs": "1793685470031916484",
+      "ctimeNs": "1793685470031916484"
+    }
+  },
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "codePins": [
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793667336134171807",
+        "ctimeNs": "1793667336134171807"
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-01.mjs",
+      "bytes": 3239,
+      "sha256": "4a73c2bd86ba8d84ac6a8907cc88126670a2a73a50727c3cb9f8a01920ed7215",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882463",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3239",
+        "mtimeNs": "1793672801621381724",
+        "ctimeNs": "1793672801621381724"
+      }
+    },
+    {
+      "name": "launcher-package-captured-identity-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.mjs",
+      "bytes": 419,
+      "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521879293",
+        "uid": "501",
+        "mode": "33152",
+        "size": "419",
+        "mtimeNs": "1793668634695328181",
+        "ctimeNs": "1793668634695328181"
+      }
+    }
+  ],
+  "root": {
+    "name": "launcher-package-production-optional-alias-probe-root-execution-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-root-execution-review-01.json",
+    "bytes": 5146,
+    "sha256": "157ca8d8b5335ac20f44ee04cb72c2cf6f6cdb42a60878e6ed0b0abace40d3f6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901771",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5146",
+      "mtimeNs": "1793685949845386668",
+      "ctimeNs": "1793685949845386668"
+    }
+  },
+  "strong": {
+    "name": "launcher-package-production-optional-alias-probe-strong-execution-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-strong-execution-review-01.json",
+    "bytes": 4046,
+    "sha256": "e2e30d219e599b9b4ac87caa185a4a06db4e25711f6c2fa035c16ca73ac10237",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901812",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4046",
+      "mtimeNs": "1793686043699772567",
+      "ctimeNs": "1793686043699772567"
+    }
+  },
+  "outputNames": [
+    "launcher-package-production-optional-alias-probe-candidate-01.json",
+    "launcher-package-production-optional-alias-probe-stdout-01.txt",
+    "launcher-package-production-optional-alias-probe-stderr-01.txt",
+    "launcher-package-production-optional-alias-probe-observed-01.json",
+    "launcher-package-production-optional-alias-probe-root-admission-01.json"
+  ],
+  "outerOutputNames": [
+    "launcher-package-production-optional-alias-probe-original-tool-01.json",
+    "launcher-package-production-optional-alias-probe-terminal-binding-01.json"
+  ],
+  "limits": {
+    "wallMs": 90000,
+    "rawOutputBytes": 32768,
+    "retainedFileBytes": 65536,
+    "savedMetadataFileBytes": 4194304,
+    "knownRuntimeBinaryBytes": 121911744,
+    "knownPackageNodes": 2,
+    "originalBaselineRows": 9,
+    "totalRows": 10,
+    "newAliasLeafRows": 1
+  },
+  "failurePolicy": {
+    "missingKnownParentOrTarget": "abort-without-candidate",
+    "wrongAliasTypeOrTarget": "abort-without-candidate",
+    "missingAliasLeaf": "record-only-under-original-known-parent",
+    "laterDrift": "reject-terminal-admission-preserve-artifacts",
+    "replay": "never"
+  },
+  "oneReadOnlyAliasProbeGo": true,
+  "allFiveOutputsInitiallyAbsent": true,
+  "currentHeadAndCleanGitRequiredAtLaunch": true,
+  "noReaderChildProcesses": true,
+  "aliasTargetFollowing": false,
+  "fullGraphQueryGo": false,
+  "actualPackageOwnerGo": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "launcher-package-production-optional-alias-preflight-condition/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "preflight": {
+    "name": "launcher-package-production-optional-alias-probe-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-preflight-01.json",
+    "bytes": 6640,
+    "sha256": "249d157924d00aff8941302872255cff458a116ae7ba35b15c1e9e371efa12d6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901815",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6640",
+      "mtimeNs": "1793686043909126283",
+      "ctimeNs": "1793686043909126283"
+    }
+  },
+  "initialFinding": {
+    "priority": "P2",
+    "status": "resolved before physical read",
+    "text": "Outer process.execArgv alone does not rule out a NODE_OPTIONS preload. Use an explicit clean outer environment and bind exact command/environment in the raw launch record."
+  },
+  "resolution": {
+    "binding": {
+      "name": "launcher-package-production-optional-alias-probe-outer-launch-binding-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-outer-launch-binding-01.json",
+      "bytes": 9705,
+      "sha256": "7845380aca9c76ddf701b60d320abc24fd46f682554499145dcff971d75aa2df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901942",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9705",
+        "mtimeNs": "1793686381785586208",
+        "ctimeNs": "1793686381785586208"
+      }
+    },
+    "actualTool": {
+      "name": "launcher-package-production-optional-alias-probe-original-tool-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-original-tool-01.json",
+      "bytes": 23692,
+      "sha256": "7a34fd2f43d29e2dd9b45711c7e9ed32cd8623bed52a64d7e6c375a2b9bf0ae7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901972",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23692",
+        "mtimeNs": "1793686435437940741",
+        "ctimeNs": "1793686435437940741"
+      }
+    },
+    "explicitEnvI": true,
+    "homePreserved": true,
+    "loginShellDisabled": true
+  },
+  "allThreeReviewReferencesApplied": true,
+  "confirmedRemainingFindings": [],
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

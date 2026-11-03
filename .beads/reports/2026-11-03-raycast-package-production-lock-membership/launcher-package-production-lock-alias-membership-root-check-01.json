@@ -1,0 +1,64 @@
+{
+  "schema": "launcher-package-production-lock-alias-membership-root-check/v1",
+  "membership": {
+    "name": "launcher-package-production-lock-alias-membership-candidate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-alias-membership-candidate-02.json",
+    "bytes": 64468,
+    "sha256": "76b32bae2fa083fd5efabdd70b854470d0484b72e3ec894462995ce9f8f1e36c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521903228",
+      "uid": "501",
+      "mode": "33152",
+      "size": "64468",
+      "mtimeNs": "1793687190610728977",
+      "ctimeNs": "1793687190610728977"
+    }
+  },
+  "independentForestNodesSeal": {
+    "rows": 83,
+    "bytes": 388843,
+    "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+    "complete": true
+  },
+  "independentForestEdgesSeal": {
+    "rows": 155,
+    "bytes": 388843,
+    "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+    "complete": true
+  },
+  "independentLockRecordSeal": {
+    "rows": 2467,
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "complete": true
+  },
+  "all157RowsAndEveryAliasFull7Recomputed": true,
+  "allLexicalTargetsAndSavedTargetIdentitiesMatch": true,
+  "actualManifestDeclarationsKeptSeparateFromLockReferences": true,
+  "allRowsCountsAndSourcePinsUnchangedByPolicyClarification": true,
+  "counts": {
+    "lockEntries": 157,
+    "exactAliasMatches": 157,
+    "forestAliases": 155,
+    "extraBuilderAliases": 1,
+    "probeAliases": 1,
+    "unresolvedConflicts": 0
+  },
+  "debugManifestFact": {
+    "snapshotKey": "debug@4.4.3(supports-color@7.2.0)",
+    "declaresSupportsColorDependency": false,
+    "peerDependenciesMeta": {
+      "supports-color": {
+        "optional": true
+      }
+    }
+  },
+  "actualFilesystemRewalked": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

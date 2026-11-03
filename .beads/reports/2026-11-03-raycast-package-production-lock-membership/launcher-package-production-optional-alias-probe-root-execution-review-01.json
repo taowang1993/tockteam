@@ -1,0 +1,125 @@
+{
+  "schema": "launcher-package-production-optional-alias-probe-root-execution-review/v1",
+  "head": "c86c34ee47b7e6ce8f6e80912684fd195292a915",
+  "reader": {
+    "name": "launcher-package-production-optional-alias-probe-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-reader-01.mjs",
+    "bytes": 12592,
+    "sha256": "1e82eee4c69698c7618f81e396a7913b1872ed98854da8b6c1f13b3710254026",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901645",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12592",
+      "mtimeNs": "1793685731409808164",
+      "ctimeNs": "1793685731409808164"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-caller-01.mjs",
+    "bytes": 13589,
+    "sha256": "52ee5d75dadb9b28710670676a44a406b3626070e43e9b33d78526196dfd42a2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901696",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13589",
+      "mtimeNs": "1793685851553527300",
+      "ctimeNs": "1793685851553527300"
+    }
+  },
+  "inputs": {
+    "name": "launcher-package-production-optional-alias-probe-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-inputs-01.json",
+    "bytes": 18595,
+    "sha256": "b080f2b279666f26b599b2e4c85f4db2d2f112c2286617ceaaaa2abb141a5240",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18595",
+      "mtimeNs": "1793685470031916484",
+      "ctimeNs": "1793685470031916484"
+    }
+  },
+  "inputCheck": {
+    "name": "launcher-package-production-optional-alias-probe-inputs-root-check-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-inputs-root-check-01.json",
+    "bytes": 2354,
+    "sha256": "322f46f5a4b83daf1b6f908229d1ab6206d0b86c919d68e077131487dc7ca56a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901461",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2354",
+      "mtimeNs": "1793685557269925101",
+      "ctimeNs": "1793685557269925101"
+    }
+  },
+  "syntax": {
+    "name": "launcher-package-production-optional-alias-probe-syntax-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-syntax-01.json",
+    "bytes": 833,
+    "sha256": "ebff20d000b100c00e646afe90cf4b1e9bf5c50f73583df74c0abcac52e71ba5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901672",
+      "uid": "501",
+      "mode": "33152",
+      "size": "833",
+      "mtimeNs": "1793685803717998102",
+      "ctimeNs": "1793685803717998102"
+    }
+  },
+  "callerSyntax": {
+    "name": "launcher-package-production-optional-alias-probe-caller-syntax-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-caller-syntax-01.json",
+    "bytes": 840,
+    "sha256": "be55766463b5ae9aff550656c47ee64735c3e478b86fba9a7895f134b2cfbb41",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901753",
+      "uid": "501",
+      "mode": "33152",
+      "size": "840",
+      "mtimeNs": "1793685914796247051",
+      "ctimeNs": "1793685914796247051"
+    }
+  },
+  "allThreeReviewReferencesApplied": true,
+  "findings": [],
+  "allowedReadOnlyScope": {
+    "knownPackageNodes": 2,
+    "knownOriginalDirectoryRows": 7,
+    "knownOriginalManifestRows": 2,
+    "newAliasLeafRows": 1,
+    "totalRows": 10,
+    "aliasTargetFollowing": false,
+    "aliasLeafAbsenceIsData": true,
+    "wrongAliasTypeOrTarget": "abort without candidate",
+    "missingKnownParentOrTarget": "abort without candidate",
+    "noReaderChildProcesses": true,
+    "wallMs": 90000,
+    "rawOutputBytes": 32768,
+    "retainedFileBytes": 65536,
+    "knownSavedMetadataFileBytes": 4194304,
+    "knownNodeRuntimeBytes": 121911744
+  },
+  "verification": "Reader validates original nodes and baseline rows, captures only the bounded alias leaf without following it, matches the lexical target if present, and rechecks before and after save. Caller seals the complete ten-row set and independently verifies each physical row and both actual declaration bodies on three passes. Actual terminal return and separate original-tool binding are required; cached candidate/admission files alone have no authority.",
+  "failureHandling": "Preserve raw outputs and candidate/admission if a later check fails. Never replay a started reader. Investigate ownership if original inputs drift; no adoption or relaxation.",
+  "oneReadOnlyAliasProbeGo": true,
+  "strongReviewStillRequired": true,
+  "fullGraphQueryGo": false,
+  "actualPackageOwnerGo": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

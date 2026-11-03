@@ -1,0 +1,84 @@
+{
+  "schema": "launcher-package-production-lock-reachability-root-check/v1",
+  "candidate": {
+    "name": "launcher-package-production-lock-reachability-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reachability-candidate-01.json",
+    "bytes": 26397,
+    "sha256": "9ea3f725f7a595e6759e2467704cbfc7d7e9031a134412d7314fe28ad1edb89f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900928",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26397",
+      "mtimeNs": "1793685184134978377",
+      "ctimeNs": "1793685184134978377"
+    }
+  },
+  "extraEvidence": {
+    "name": "launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "bytes": 12520,
+    "sha256": "e83a5c57049db68e6cb5b68b95e68c573f66ee11eb06c4e0a839c52c79479dc7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900918",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12520",
+      "mtimeNs": "1793685135278443263",
+      "ctimeNs": "1793685135278443263"
+    }
+  },
+  "independentLockRecordSeal": {
+    "rows": 2467,
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "complete": true
+  },
+  "perRootReachabilityAndAllNodeMembershipRecomputed": true,
+  "all157EntriesAndRootIndexSetsRecomputed": true,
+  "all83CensusAndThreeExtraCorrelationsRecomputed": true,
+  "all155ActualDeclaredEdgesAccountedFor": true,
+  "extraLockEdges": [
+    {
+      "parentSnapshot": "debug@4.4.3(supports-color@7.2.0)",
+      "kind": "optionalDependencies",
+      "name": "supports-color",
+      "raw": "7.2.0",
+      "targetSnapshot": "supports-color@7.2.0"
+    },
+    {
+      "parentSnapshot": "supports-color@7.2.0",
+      "kind": "dependencies",
+      "name": "has-flag",
+      "raw": "4.0.0",
+      "targetSnapshot": "has-flag@4.0.0"
+    }
+  ],
+  "counts": {
+    "rootCount": 10,
+    "reachedSnapshots": 85,
+    "dependencyEntries": 155,
+    "optionalDependencyEntries": 2,
+    "edges": 157,
+    "reachableTargets": 157,
+    "unresolvedCases": 0,
+    "missingSnapshotCases": 0,
+    "invalidCases": 0,
+    "linkCases": 0,
+    "unsupportedCases": 0,
+    "missingParentSnapshots": 0,
+    "censusUniqueNodes": 83,
+    "censusAbsentNodes": 2,
+    "censusAmbiguousNodes": 0,
+    "extraEvidenceNodes": 3
+  },
+  "originalPnpmSourcePinReferencedThroughPreviouslyVerifiedExcerptOnly": true,
+  "actualFilesystemRewalked": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "launcher-package-production-optional-alias-inputs-root-check/v1",
+  "inputs": {
+    "name": "launcher-package-production-optional-alias-probe-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-optional-alias-probe-inputs-01.json",
+    "bytes": 18595,
+    "sha256": "b080f2b279666f26b599b2e4c85f4db2d2f112c2286617ceaaaa2abb141a5240",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521901422",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18595",
+      "mtimeNs": "1793685470031916484",
+      "ctimeNs": "1793685470031916484"
+    }
+  },
+  "independentSeals": {
+    "currentNodeSeal": {
+      "rows": 83,
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "complete": true
+    },
+    "currentEdgeSeal": {
+      "rows": 155,
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "complete": true
+    },
+    "nodeSeal": {
+      "rows": 262,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    },
+    "edgeSeal": {
+      "rows": 402,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    },
+    "witnessSeal": {
+      "rows": 1497,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    },
+    "lockSeal": {
+      "rows": 2467,
+      "bytes": 645049,
+      "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+      "complete": true
+    }
+  },
+  "counts": {
+    "selectedPackages": 2,
+    "matchedProductionDebugNodeIndex": 51,
+    "matchedPriorBuilderNodes": 2,
+    "expectedDirectoryWitnesses": 7,
+    "manifestWitnesses": 2,
+    "selectedOutgoingBuilderEdges": 2,
+    "debugSupportsColorBuilderEdges": 0,
+    "savedReachabilityReferences": 1
+  },
+  "allSelectedNodesAndNineBaselineRowsRecomputed": true,
+  "optionalReferenceRecomputed": true,
+  "aliasHasNoCapturedOriginalWitness": true,
+  "actualPhysicalAliasProbe": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "launcher-package-production-lock-alias-membership-policy-clarification/v1",
+  "original": {
+    "name": "launcher-package-production-lock-alias-membership-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-alias-membership-candidate-01.json",
+    "bytes": 64413,
+    "sha256": "b931648ead8c5653889f90593b534aea4fdc6ba3f6d152c45d68b7f900b162c2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521903141",
+      "uid": "501",
+      "mode": "33152",
+      "size": "64413",
+      "mtimeNs": "1793687072923335121",
+      "ctimeNs": "1793687072923335121"
+    }
+  },
+  "corrected": {
+    "name": "launcher-package-production-lock-alias-membership-candidate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-alias-membership-candidate-02.json",
+    "bytes": 64468,
+    "sha256": "76b32bae2fa083fd5efabdd70b854470d0484b72e3ec894462995ce9f8f1e36c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521903228",
+      "uid": "501",
+      "mode": "33152",
+      "size": "64468",
+      "mtimeNs": "1793687190610728977",
+      "ctimeNs": "1793687190610728977"
+    }
+  },
+  "change": "Add candidateOnly:true and sourceProjectionAdmitted:false explicitly. Output01 already kept runtime resolution, payload provenance, production closure and package execution false. Preserve all rows, counts and source pins unchanged; no producer replay.",
+  "allRowsCountsAndSourcePinsUnchanged": true,
+  "actualProducerReplayed": false,
+  "sourceProjectionAdmitted": false,
+  "wholeGoalComplete": false
+}

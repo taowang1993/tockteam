@@ -1,0 +1,7 @@
+{
+  "chunk_id": "7f70a6",
+  "wall_time_seconds": 0.058881291,
+  "exit_code": 0,
+  "original_token_count": 281,
+  "output": "{\"receipt\":{\"name\":\"launcher-package-production-lock-reachability-root-check-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reachability-root-check-01.json\",\"bytes\":2780,\"sha256\":\"38f29d9dd56566f12d1badfd14b2e06c752bc3ba7e82156f33e688ecba486abe\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521901343\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2780\",\"mtimeNs\":\"1793685321762851565\",\"ctimeNs\":\"1793685321762851565\"}},\"counts\":{\"rootCount\":10,\"reachedSnapshots\":85,\"dependencyEntries\":155,\"optionalDependencyEntries\":2,\"edges\":157,\"reachableTargets\":157,\"unresolvedCases\":0,\"missingSnapshotCases\":0,\"invalidCases\":0,\"linkCases\":0,\"unsupportedCases\":0,\"missingParentSnapshots\":0,\"censusUniqueNodes\":83,\"censusAbsentNodes\":2,\"censusAmbiguousNodes\":0,\"extraEvidenceNodes\":3},\"extraLockEdges\":[{\"parentSnapshot\":\"debug@4.4.3(supports-color@7.2.0)\",\"kind\":\"optionalDependencies\",\"name\":\"supports-color\",\"raw\":\"7.2.0\",\"targetSnapshot\":\"supports-color@7.2.0\"},{\"parentSnapshot\":\"supports-color@7.2.0\",\"kind\":\"dependencies\",\"name\":\"has-flag\",\"raw\":\"4.0.0\",\"targetSnapshot\":\"has-flag@4.0.0\"}]}\n"
+}
