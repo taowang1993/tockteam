@@ -1,0 +1,66 @@
+{
+  "schema": "launcher-package-production-extra-lock-dependency-root-check/v1",
+  "evidence": {
+    "name": "launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+    "bytes": 12520,
+    "sha256": "e83a5c57049db68e6cb5b68b95e68c573f66ee11eb06c4e0a839c52c79479dc7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900918",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12520",
+      "mtimeNs": "1793685135278443263",
+      "ctimeNs": "1793685135278443263"
+    }
+  },
+  "independentFullArraySeals": {
+    "nodeSeal": {
+      "rows": 262,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    },
+    "edgeSeal": {
+      "rows": 402,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    },
+    "witnessSeal": {
+      "rows": 1497,
+      "bytes": 1015608,
+      "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+      "complete": true
+    },
+    "lockSeal": {
+      "rows": 2467,
+      "bytes": 645049,
+      "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+      "complete": true
+    }
+  },
+  "allSelectedRowsAndCountsIndependentlyRecomputed": true,
+  "counts": {
+    "requestedPackages": 3,
+    "packageRows": 3,
+    "snapshotRows": 3,
+    "installedNodeRows": 3,
+    "outgoingEdges": 2,
+    "debugSupportsColorEdges": 0,
+    "savedWitnessRows": 8,
+    "witnessKinds": {
+      "directory": 3,
+      "manifest": 3,
+      "alias": 2
+    }
+  },
+  "fullSourcePinBasenamesChecked": true,
+  "actualFilesystemRewalked": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

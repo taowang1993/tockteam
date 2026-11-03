@@ -1,0 +1,892 @@
+{
+  "schema": "launcher-package-production-alias-next-scope/v1",
+  "reviewedAtUtc": "2026-11-03T20:48:00.184Z",
+  "verdict": {
+    "materialFindings": [],
+    "findingCount": 0,
+    "recommendedNextJoin": "Use the existing 157-row lock-alias membership table; map its compact parent/target source-root indexes through the 85-row source-root table to the 330-row root union by full tuple; append parentUnionIndex and targetUnionIndex. No large graph or lockfile body read is needed.",
+    "separate402AliasIntersection": "If comparing those lock edges with the current 402 builder alias rows, compare only when the mapped parent union row has a builderNodeIndex. Mark lock parents outside that builder universe separately; do not call them missing aliases.",
+    "actualQueryAuthority": false,
+    "packageOwnerGo": false,
+    "wholeGoalComplete": false
+  },
+  "scope": {
+    "operation": "bounded saved-metadata reads and in-memory comparisons only",
+    "producerReplayed": false,
+    "testsOrBuildsRun": false,
+    "newTargetQuery": false,
+    "retiredPidOrSessionQueried": false,
+    "targetFilesystemWalk": false,
+    "nativeOrGuiWork": false,
+    "priorAliasUtility02Replayed": false,
+    "savedAliasUtility02Status": 0,
+    "unknownProductionSourceReview01Or02Read": false,
+    "largeGraphOrLockPayloadBodyOpened": false,
+    "largeBodyReferencesOnly": {
+      "builderGraph": {
+        "name": "launcher-package-builder-declared-graph-candidate-02.json",
+        "bytes": 1015608,
+        "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+        "opened": false
+      },
+      "productionGraph": {
+        "name": "launcher-package-production-declared-graph-candidate-01.json",
+        "bytes": 388843,
+        "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+        "opened": false
+      },
+      "lockPayload": {
+        "bytes": 645049,
+        "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+        "opened": false
+      }
+    },
+    "atomicSnapshotClaim": false,
+    "payloadRowsRevalidatedByCoverageJoin": false
+  },
+  "inputPins": [
+    {
+      "path": "work/launcher-package-declared-alias-coverage-join-02.mjs",
+      "bytes": 26273,
+      "sha256": "bcc3bfec65479b418426df033d1afbab375978264fe9d6a90ce08ba71351dc34",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521949753",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "26273",
+        "mtimeNs": "1793736621891773635",
+        "ctimeNs": "1793736621891773635"
+      }
+    },
+    {
+      "path": "work/launcher-package-declared-alias-coverage-join-raw-01.json",
+      "bytes": 4785,
+      "sha256": "5931549bc40dd1562f57ca401475a6b50cebafb7a243416e3868fb0e0dc323dc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950031",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "4785",
+        "mtimeNs": "1793737252049940068",
+        "ctimeNs": "1793737252049940068"
+      }
+    },
+    {
+      "path": "work/launcher-package-declared-alias-coverage-candidate-01.json",
+      "bytes": 13046,
+      "sha256": "72e38ac43ded98fa01aecc1ac2e445ff99e4694092244a67b85a4580ad7fd152",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950029",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "13046",
+        "mtimeNs": "1793737252037702810",
+        "ctimeNs": "1793737252037702810"
+      }
+    },
+    {
+      "path": "work/launcher-package-declared-alias-coverage-root-check-01.json",
+      "bytes": 6537,
+      "sha256": "595e1e9cc5f23d3386e2796804ed9cec12c19e55fe440ba34189941f5cb6df77",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950030",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "6537",
+        "mtimeNs": "1793737252042102843",
+        "ctimeNs": "1793737252042102843"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-source-roots-candidate-01.json",
+      "bytes": 39861,
+      "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901820",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "39861",
+        "mtimeNs": "1793686059040193061",
+        "ctimeNs": "1793686059040193061"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-source-roots-root-check-01.json",
+      "bytes": 1489,
+      "sha256": "bf9e04c6c7b294604b44286f7588d5bb08839a7f12fddd032af6e574b6957363",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901884",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "1489",
+        "mtimeNs": "1793686200295625698",
+        "ctimeNs": "1793686200295625698"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-lock-reachability-candidate-01.json",
+      "bytes": 26397,
+      "sha256": "9ea3f725f7a595e6759e2467704cbfc7d7e9031a134412d7314fe28ad1edb89f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521900928",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "26397",
+        "mtimeNs": "1793685184134978377",
+        "ctimeNs": "1793685184134978377"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-lock-reachability-root-check-01.json",
+      "bytes": 2780,
+      "sha256": "38f29d9dd56566f12d1badfd14b2e06c752bc3ba7e82156f33e688ecba486abe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901343",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "2780",
+        "mtimeNs": "1793685321762851565",
+        "ctimeNs": "1793685321762851565"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-lock-alias-membership-candidate-02.json",
+      "bytes": 64468,
+      "sha256": "76b32bae2fa083fd5efabdd70b854470d0484b72e3ec894462995ce9f8f1e36c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521903228",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "64468",
+        "mtimeNs": "1793687190610728977",
+        "ctimeNs": "1793687190610728977"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-lock-alias-membership-root-check-01.json",
+      "bytes": 2098,
+      "sha256": "1be035cefd816eaed22294578d9f2df32798592798fb55062c0518df8a28b013",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521903612",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "2098",
+        "mtimeNs": "1793687355547763500",
+        "ctimeNs": "1793687355547763500"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-extra-lock-dependency-saved-evidence-02.json",
+      "bytes": 12520,
+      "sha256": "e83a5c57049db68e6cb5b68b95e68c573f66ee11eb06c4e0a839c52c79479dc7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521900918",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "12520",
+        "mtimeNs": "1793685135278443263",
+        "ctimeNs": "1793685135278443263"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-extra-lock-dependency-root-check-01.json",
+      "bytes": 2012,
+      "sha256": "7fe22d690e02f9b7ca5188982a69aa4d2c22a5fd1e94f19af2be6b6c54697ec4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521900943",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "2012",
+        "mtimeNs": "1793685182671294047",
+        "ctimeNs": "1793685182671294047"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-optional-alias-probe-candidate-01.json",
+      "bytes": 11521,
+      "sha256": "6c5938f5a15a9cae39e0a7768e9ff0c0b332181bac15733f4256fa45a5989c17",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901957",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "11521",
+        "mtimeNs": "1793686411252466819",
+        "ctimeNs": "1793686411252466819"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-optional-alias-probe-observed-01.json",
+      "bytes": 3891,
+      "sha256": "a15d3aa541888e62df8d2db7194ffbf40926f5f453e9ce06936d391972b518a6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901960",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "3891",
+        "mtimeNs": "1793686411269141227",
+        "ctimeNs": "1793686411269141227"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-optional-alias-probe-terminal-binding-01.json",
+      "bytes": 7067,
+      "sha256": "b591f1a083bcba128a1f2e5a7dca63a46b1a9b3167a35660d797b816eea295c1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521902156",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "7067",
+        "mtimeNs": "1793686477535130864",
+        "ctimeNs": "1793686477535130864"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-optional-alias-probe-root-admission-01.json",
+      "bytes": 4568,
+      "sha256": "7f41f94ffcf11e5b77abce92104a4f4b45b634f409ce42d4171eadf2524fc983",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901961",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "4568",
+        "mtimeNs": "1793686411275202496",
+        "ctimeNs": "1793686411275202496"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-optional-alias-probe-inputs-root-check-01.json",
+      "bytes": 2354,
+      "sha256": "322f46f5a4b83daf1b6f908229d1ab6206d0b86c919d68e077131487dc7ca56a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901461",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "2354",
+        "mtimeNs": "1793685557269925101",
+        "ctimeNs": "1793685557269925101"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-declared-graph-terminal-binding-01.json",
+      "bytes": 9260,
+      "sha256": "c387829ff53a4910814f43ec4ff35afba47032026363fedb30da16221ffe8df0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521899845",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "9260",
+        "mtimeNs": "1793683763194080688",
+        "ctimeNs": "1793683763194080688"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-declared-graph-root-admission-01.json",
+      "bytes": 10007,
+      "sha256": "3db3200fee3ed0ac973fbeeaa85ed2e654047de0a764647e4244963bccd7dcd3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521899629",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "10007",
+        "mtimeNs": "1793683682596176320",
+        "ctimeNs": "1793683682596176320"
+      }
+    },
+    {
+      "path": "work/launcher-package-production-declared-graph-parent-policy-scope-01.json",
+      "bytes": 3247,
+      "sha256": "2705b828c2479d3edddd0bc35d9806456c5b41a59c750e3a91ae678919999e54",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521899521",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "3247",
+        "mtimeNs": "1793683446441421833",
+        "ctimeNs": "1793683446441421833"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-candidate-01.json",
+      "bytes": 22880,
+      "sha256": "834eed7d83aafc351b4c1f3b5de9740ed79cc1513b892ca7593c28291a184ce4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948288",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "22880",
+        "mtimeNs": "1793734914478599854",
+        "ctimeNs": "1793734914478599854"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-root-check-01.json",
+      "bytes": 14448,
+      "sha256": "9ea9a9bef18a929cb4f1343f834905dcba7ee53fad09637031deba7d4d47b863",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948289",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "14448",
+        "mtimeNs": "1793734914570782212",
+        "ctimeNs": "1793734914570782212"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-shard-01-01.json",
+      "bytes": 22870,
+      "sha256": "aab1704a5f402ba94779f36462d36b4b160e33709bb721613a8eb1ab03d3626c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948282",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "22870",
+        "mtimeNs": "1793734914454704434",
+        "ctimeNs": "1793734914454704434"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-shard-01-02.json",
+      "bytes": 23362,
+      "sha256": "0a77a249f76c4c3982201525a0617938143576fb67919469f1e8d639b9463f1c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948283",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "23362",
+        "mtimeNs": "1793734914458343844",
+        "ctimeNs": "1793734914458343844"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-shard-01-03.json",
+      "bytes": 22322,
+      "sha256": "6e2058ad1b5f898dd0af05db96195c9e255b6a9dd2b984bc775aa1802e77d53d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948284",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "22322",
+        "mtimeNs": "1793734914462410346",
+        "ctimeNs": "1793734914462410346"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-shard-01-04.json",
+      "bytes": 22237,
+      "sha256": "022a99fdbefd7c9624bbfc1603e5f05858c8049bcffa0bd9721dd7091baead72",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948285",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "22237",
+        "mtimeNs": "1793734914466248177",
+        "ctimeNs": "1793734914466248177"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-shard-01-05.json",
+      "bytes": 22282,
+      "sha256": "a161ff37b843517f5a7431b14712e509ce6cba94ca6d0946a833daa1bed132d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948286",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "22282",
+        "mtimeNs": "1793734914470258928",
+        "ctimeNs": "1793734914470258928"
+      }
+    },
+    {
+      "path": "work/launcher-package-source-observation-coverage-shard-01-06.json",
+      "bytes": 4089,
+      "sha256": "506d79d18596b8ea7ecd23a3c5cab458b8cbbe57551b0020f4c3d29555a48a37",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948287",
+        "uid": 501,
+        "gid": 20,
+        "mode": 33152,
+        "size": "4089",
+        "mtimeNs": "1793734914474088259",
+        "ctimeNs": "1793734914474088259"
+      }
+    }
+  ],
+  "savedDataSummary": {
+    "sourceRoots": {
+      "rowFields": [
+        "snapshotKey",
+        "actualDeclaredName",
+        "actualDeclaredVersion",
+        "sourceDataset",
+        "sourceRowIndex",
+        "normalizedRelativeSourceRoot",
+        "rootIdentity[dev,ino,uid,mode,size,mtimeNs,ctimeNs]",
+        "manifestBytes",
+        "manifestSha256",
+        "manifestIdentity[dev,ino,uid,mode,size,mtimeNs,ctimeNs]"
+      ],
+      "counts": {
+        "snapshotKeys": 85,
+        "sourceRows": 85,
+        "productionForestRows": 83,
+        "extraEvidenceRows": 2,
+        "uniqueSourcePaths": 85,
+        "uniqueManifestPaths": 85,
+        "absentOrAmbiguousProblems": 0
+      },
+      "extraRoots": [
+        {
+          "compactSourceRootIndex": 22,
+          "snapshotKey": "supports-color@7.2.0",
+          "name": "supports-color",
+          "version": "7.2.0",
+          "sourceDataset": "extra-lock-evidence-02",
+          "sourceRowIndex": 1
+        },
+        {
+          "compactSourceRootIndex": 23,
+          "snapshotKey": "has-flag@4.0.0",
+          "name": "has-flag",
+          "version": "4.0.0",
+          "sourceDataset": "extra-lock-evidence-02",
+          "sourceRowIndex": 2
+        }
+      ]
+    },
+    "forest": {
+      "seeds": 10,
+      "nodes": 83,
+      "edges": 155,
+      "witnessRows": 506,
+      "witnessCounts": {
+        "directory": 268,
+        "manifest": 83,
+        "alias": 155,
+        "absent-alias": 0
+      },
+      "unresolvedEdges": 0,
+      "declarationWalkComplete": true,
+      "allDeclaredAliasesPresent": true,
+      "actualDependencyResolution": false,
+      "sourcePayloadProvenanceAttested": false,
+      "productionClosureAdmitted": false
+    },
+    "reachability": {
+      "edgeFields": [
+        "parentNodeIndex",
+        "rootIndices",
+        "kind",
+        "dependencyName",
+        "rawReference",
+        "expectedSnapshotKey",
+        "targetNodeIndex",
+        "status"
+      ],
+      "counts": {
+        "rootCount": 10,
+        "reachedSnapshots": 85,
+        "dependencyEntries": 155,
+        "optionalDependencyEntries": 2,
+        "edges": 157,
+        "reachableTargets": 157,
+        "unresolvedCases": 0,
+        "missingSnapshotCases": 0,
+        "invalidCases": 0,
+        "linkCases": 0,
+        "unsupportedCases": 0,
+        "missingParentSnapshots": 0,
+        "censusUniqueNodes": 83,
+        "censusAbsentNodes": 2,
+        "censusAmbiguousNodes": 0,
+        "extraEvidenceNodes": 3
+      },
+      "extraLockEdges": [
+        {
+          "parentSnapshot": "debug@4.4.3(supports-color@7.2.0)",
+          "kind": "optionalDependencies",
+          "name": "supports-color",
+          "raw": "7.2.0",
+          "targetSnapshot": "supports-color@7.2.0"
+        },
+        {
+          "parentSnapshot": "supports-color@7.2.0",
+          "kind": "dependencies",
+          "name": "has-flag",
+          "raw": "4.0.0",
+          "targetSnapshot": "has-flag@4.0.0"
+        }
+      ]
+    },
+    "membership": {
+      "entryFields": [
+        "reachabilityEdgeIndex",
+        "lockKindCode(0=dependencies,1=optionalDependencies)",
+        "dependencyName",
+        "rawLockReference",
+        "parentSourceRootIndex",
+        "targetSourceRootIndex",
+        "sourceDatasetCode",
+        "sourceRowIndex",
+        "relativeAliasPath",
+        "aliasIdentityCsv[fields=identityFields]",
+        "literalTarget",
+        "lexicalTargetRelativePath",
+        "actualManifestEdgeDeclarations",
+        "matchCount"
+      ],
+      "datasetCodes": [
+        "production-forest-edge",
+        "extra-evidence-builder-edge",
+        "probe-alias-record"
+      ],
+      "counts": {
+        "lockEntries": 157,
+        "exactAliasMatches": 157,
+        "forestAliases": 155,
+        "extraBuilderAliases": 1,
+        "probeAliases": 1,
+        "unresolvedConflicts": 0
+      },
+      "sourceCounts": {
+        "production-forest-edge": 155,
+        "probe-alias-record": 1,
+        "extra-evidence-builder-edge": 1
+      },
+      "lockKindCounts": {
+        "dependencies": 155,
+        "optionalDependencies": 2
+      },
+      "rootCheck": {
+        "all157RowsAndEveryAliasFull7Recomputed": true,
+        "allLexicalTargetsAndSavedTargetIdentitiesMatch": true,
+        "actualManifestDeclarationsKeptSeparateFromLockReferences": true,
+        "actualFilesystemRewalked": false
+      },
+      "lockEdgeBindings": 157,
+      "mappedParentTargetEndpoints": 314,
+      "distinctCompactSourceRootIndexesUsed": 82,
+      "distinctUnionIndexesUsed": 82,
+      "unusedRootRows": [
+        {
+          "compactSourceRootIndex": 30,
+          "snapshotKey": "fuse.js@7.1.0",
+          "sourceDataset": "production-forest-01",
+          "sourceRowIndex": 3
+        },
+        {
+          "compactSourceRootIndex": 31,
+          "snapshotKey": "fuzzysort@3.1.0",
+          "sourceDataset": "production-forest-01",
+          "sourceRowIndex": 4
+        },
+        {
+          "compactSourceRootIndex": 84,
+          "snapshotKey": "uuid@14.0.0",
+          "sourceDataset": "production-forest-01",
+          "sourceRowIndex": 9
+        }
+      ]
+    },
+    "coverage": {
+      "counts": {
+        "productionRoots": 85,
+        "builderRoots": 262,
+        "exactSharedRoots": 17,
+        "toolOnlyRoots": 245,
+        "distinctUnionRoots": 330,
+        "representedEntries": 12088
+      },
+      "totals": {
+        "roots": 330,
+        "entries": 12088,
+        "files": 10790,
+        "directories": 1298,
+        "symlinks": 0,
+        "logicalFileBytes": 86031275
+      },
+      "productionRootFullTupleMatches": 85,
+      "productionCoverageRows": 85,
+      "shardCount": 6,
+      "rootCheck": {
+        "individualEvidenceAtDifferentObservedTimes": true,
+        "atomicSnapshot": false,
+        "payloadRecordsRevalidatedByThisJoin": false
+      }
+    },
+    "extraEvidence": {
+      "counts": {
+        "requestedPackages": 3,
+        "packageRows": 3,
+        "snapshotRows": 3,
+        "installedNodeRows": 3,
+        "outgoingEdges": 2,
+        "debugSupportsColorEdges": 0,
+        "savedWitnessRows": 8,
+        "witnessKinds": {
+          "directory": 3,
+          "manifest": 3,
+          "alias": 2
+        }
+      },
+      "extraEvidenceRootCheckPassed": true,
+      "debugPeerDependencies": {
+        "supports-color": "*"
+      },
+      "debugPeerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      },
+      "debugManifestHasSupportsColorDependency": false,
+      "debugManifestHasSupportsColorOptionalDependency": false,
+      "debugSnapshot": {
+        "dependencies": {
+          "ms": "2.1.3"
+        },
+        "optionalDependencies": {
+          "supports-color": "7.2.0"
+        }
+      },
+      "outgoingEdges": [
+        {
+          "index": 139,
+          "parent": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/debug",
+          "dependency": "ms",
+          "literalTarget": "../../ms@2.1.3/node_modules/ms"
+        },
+        {
+          "index": 196,
+          "parent": "/Users/taowang/projects/tockteam/node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color",
+          "dependency": "has-flag",
+          "literalTarget": "../../has-flag@4.0.0/node_modules/has-flag"
+        }
+      ],
+      "debugSupportsColorEdges": []
+    },
+    "optionalPeerProbe": {
+      "membershipRow": {
+        "entryIndex": 21,
+        "reachabilityEdgeIndex": 21,
+        "lockKind": "optionalDependencies",
+        "dependencyName": "supports-color",
+        "rawLockReference": "7.2.0",
+        "parentSourceRootIndex": 15,
+        "targetSourceRootIndex": 22,
+        "sourceDataset": "probe-alias-record",
+        "sourceRowIndex": 9,
+        "actualManifestEdgeDeclarations": null,
+        "matchCount": 1
+      },
+      "aliasIsFirstCapture": true,
+      "aliasTargetWasFollowed": false,
+      "finiteHistoricalObservationAccepted": true,
+      "historicalToolExitCode": 0,
+      "historicalHandlesRetired": true,
+      "initialInputsHadNoCapturedAliasWitness": true,
+      "initialInputProbeFlag": false
+    },
+    "extraBuilderMembershipRow": {
+      "entryIndex": 24,
+      "reachabilityEdgeIndex": 24,
+      "lockKind": "dependencies",
+      "dependencyName": "has-flag",
+      "rawLockReference": "4.0.0",
+      "parentSourceRootIndex": 22,
+      "targetSourceRootIndex": 23,
+      "sourceDataset": "extra-evidence-builder-edge",
+      "sourceRowIndex": 196,
+      "actualManifestEdgeDeclarations": [
+        {
+          "kind": "dependencies",
+          "specifier": "^4.0.0"
+        }
+      ],
+      "matchCount": 1
+    },
+    "currentBuilderAliasCandidate": {
+      "counts": {
+        "edges": 402,
+        "present": 401,
+        "missing": 1,
+        "presentTargetsInObservedRootSet": 401
+      },
+      "rowFields": [
+        "edgeIndex",
+        "parentBuilderIndex",
+        "parentUnionIndex",
+        "dependency",
+        "declarations",
+        "status",
+        "relativeAliasPath",
+        "aliasIdentity",
+        "literalTarget",
+        "targetBuilderIndex",
+        "targetUnionIndex",
+        "relativeTargetRoot",
+        "targetRootIdentity"
+      ],
+      "missingEdge": {
+        "edgeIndex": 279,
+        "dependency": "@electron/windows-sign",
+        "declarations": [
+          {
+            "kind": "optionalDependencies",
+            "specifier": "^1.1.2"
+          }
+        ],
+        "aliasAbsent": true
+      },
+      "aliasTargetsMatchObservedRootIdentities": true,
+      "savedUtilityStatus": 0,
+      "actualDependencyResolution": false,
+      "candidateOnly": true
+    }
+  },
+  "interpretation": {
+    "productionForest": "Saved terminal counts are 10 seeds, 83 nodes, 155 declared-alias edges, and 506 witness rows (268 directory, 83 manifest, 155 alias). The terminal reports a complete declaration walk and all aliases present, while dependency resolution, provenance, and production closure remain false.",
+    "extraRoots": "The 85-row source-root table is 83 production-forest rows plus two extra-evidence roots (supports-color@7.2.0 and has-flag@4.0.0). Extra evidence also includes debug@4.4.3, already in the forest; its two saved builder edges are debug→ms and supports-color→has-flag, with no debug→supports-color builder edge.",
+    "optionalPeer": "The debug lock snapshot includes optionalDependencies.supports-color=7.2.0, but the saved debug manifest has optional peer metadata and no dependencies.supports-color or optionalDependencies.supports-color declaration. Its membership row is a separate probe-alias record with null actualManifestEdgeDeclarations. A later terminal accepts a finite historical alias metadata observation (exit 0, alias present, target not followed, handles retired); it is not a fresh/current filesystem observation and does not make the peer an actual manifest dependency.",
+    "currentMissingAlias": "The separate 402-edge builder candidate has one missing optionalDependencies alias at edge 279: @electron/windows-sign ^1.1.2. Keep it as an unresolved saved alias result; it does not establish a platform exception.",
+    "fieldSeparation": "Lock edge kind/raw reference, manifest declaration kind/specifier, and saved alias evidence are distinct. A lock raw version must not be treated as a package manifest semver range."
+  },
+  "proposedJoin": {
+    "minimumInputs": [
+      "launcher-package-production-lock-reachability-candidate-01.json: 157 lock expectation rows",
+      "launcher-package-production-lock-alias-membership-candidate-02.json: 157 saved exact-alias matches",
+      "launcher-package-production-source-roots-candidate-01.json: 85 compact source-root rows",
+      "launcher-package-source-observation-coverage-candidate-01.json plus six bounded shards: 330 union roots"
+    ],
+    "outputRows": 157,
+    "preserveAll14MembershipFields": true,
+    "appendFields": [
+      "parentUnionIndex",
+      "targetUnionIndex"
+    ],
+    "joinKeys": [
+      "reachabilityEdgeIndex",
+      "compact parentSourceRootIndex",
+      "compact targetSourceRootIndex",
+      "productionRowIndex"
+    ],
+    "tupleFields": [
+      "name",
+      "version",
+      "relativeRoot",
+      "rootIdentity",
+      "manifestBytes",
+      "manifestSha256",
+      "manifestIdentity"
+    ],
+    "recomputedResult": {
+      "sourceRootsMatchedToCoverage": 85,
+      "lockRowsBoundToExpectedEdges": 157,
+      "membershipParentTargetEndpoints": 314,
+      "endpointFullTupleMatches": 314,
+      "distinctUnionRootsUsed": 82,
+      "unusedSourceRootRows": [
+        {
+          "compactSourceRootIndex": 30,
+          "snapshotKey": "fuse.js@7.1.0",
+          "sourceDataset": "production-forest-01",
+          "sourceRowIndex": 3
+        },
+        {
+          "compactSourceRootIndex": 31,
+          "snapshotKey": "fuzzysort@3.1.0",
+          "sourceDataset": "production-forest-01",
+          "sourceRowIndex": 4
+        },
+        {
+          "compactSourceRootIndex": 84,
+          "snapshotKey": "uuid@14.0.0",
+          "sourceDataset": "production-forest-01",
+          "sourceRowIndex": 9
+        }
+      ]
+    },
+    "noNewLargeInputNeeded": true,
+    "noNewFilesystemQueryNeeded": true,
+    "authority": {
+      "actualDependencyResolution": false,
+      "productionClosure": false,
+      "sourceProjection": false,
+      "sourcePayloadProvenance": false,
+      "packageExecution": false,
+      "packageOwnerGo": false,
+      "wholeGoalComplete": false
+    }
+  },
+  "writer": {
+    "reportPath": "work/launcher-package-production-alias-next-scope-01.json",
+    "exclusiveCreate": true,
+    "requestedMode": "0600",
+    "maxBytes": 65536,
+    "directoryGuardFields": [
+      "dev",
+      "ino",
+      "uid",
+      "mode"
+    ],
+    "directoryGuardBefore": {
+      "dev": "16777234",
+      "ino": "520230562",
+      "uid": "501",
+      "mode": "16877"
+    }
+  }
+}
