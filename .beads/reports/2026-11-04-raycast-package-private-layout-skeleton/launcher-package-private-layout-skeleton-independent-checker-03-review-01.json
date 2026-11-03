@@ -1,0 +1,73 @@
+{
+  "schema": "launcher-package-private-layout-skeleton-checker-diff-review/v1",
+  "reviewScope": {
+    "sourcesOnly": true,
+    "checker02AndChecker03ReadAsData": true,
+    "checkerConsumerGuardAndTestsExecuted": false,
+    "savedBundleOrTargetDataRead": false,
+    "packageCopyOrOwnerAuthority": false
+  },
+  "reviewedSources": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-skeleton-independent-checker-02.mjs",
+      "bytes": 32762,
+      "sha256": "22d266951ea1015e430d5a6f78ecdfac8840c23eeae130d4ed6c9e884964180a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521964067",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32762",
+        "mtimeNs": "1793743763024067585",
+        "ctimeNs": "1793743763024067585"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-skeleton-independent-checker-03.mjs",
+      "bytes": 33523,
+      "sha256": "f2e0fff3af9869f8ddb12cc46b7531e5006b81d21317d10757162a9000ce81d9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521964174",
+        "uid": "501",
+        "mode": "33152",
+        "size": "33523",
+        "mtimeNs": "1793744062836659640",
+        "ctimeNs": "1793744062836659640"
+      }
+    }
+  ],
+  "diffAssessment": {
+    "exactDifferenceReviewed": true,
+    "changedHunks": 6,
+    "changes": [
+      "Changed evidenceGroup and evidenceRoot validation from strings to nonnegative safe integer indices, matching the authenticated 330-row input facts.",
+      "Added an exact special case for the sole null production manifest-declaration row: edge 21, kind code 1, supports-color, dataset 2, row index 9, debug parent, supports-color target; all other rows still require declaration arrays.",
+      "Counted null manifest-declaration rows and require exactly one.",
+      "Corrected productionRootToUnion to the declared productionRowToUnion map.",
+      "Added an explicit root-check assertion that completedProducerOrTestsReplayed is false.",
+      "Returned the null-declaration count in checker results."
+    ],
+    "noUnrelatedChanges": true,
+    "source02Preserved": true,
+    "noAuthorityFlagsRelaxed": true
+  },
+  "reviewPerspectives": {
+    "simplification": "The delta is narrowly scoped to input facts, one documented null-row exception, an undefined map reference, and one omitted flag check; it adds no dependencies or I/O.",
+    "security": "The checker remains a pure built-in-only consistency checker. Pins still require Root-owned authentication; candidate, shard, root-check, and returned admission states remain non-authorizing.",
+    "performance": "The added work is constant checks during existing bounded row passes plus one counter; it does not add filesystem reads or unbounded retention."
+  },
+  "verdict": {
+    "materialFindings": 0,
+    "exactDifferenceCorrect": true,
+    "accidentalSemanticWeakening": false,
+    "reviewerExecutedCheckerOrTests": false,
+    "actualDataCheckAccepted": false,
+    "sourceInventoryOrProjectionAccepted": false,
+    "copyEligible": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  },
+  "limitation": "This review establishes only the source delta. It does not authenticate the bundle pins, execute checker03, or accept saved output data."
+}

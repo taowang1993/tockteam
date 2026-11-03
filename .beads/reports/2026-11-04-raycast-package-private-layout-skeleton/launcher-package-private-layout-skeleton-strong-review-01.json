@@ -1,0 +1,123 @@
+{
+  "schema": "launcher-package-private-layout-skeleton-strong-review/v1",
+  "createdAtUtc": "2026-11-03T21:51:33.148Z",
+  "sourcePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-skeleton-prepare-01.mjs",
+    "bytes": 34210,
+    "sha256": "bee8958968a0a103a29b3b6bfe7bd267ae4ea034831a6c4f7a57465f64f8bbf1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521953726",
+      "uid": "501",
+      "mode": "33152",
+      "size": "34210",
+      "mtimeNs": "1793742173406267825",
+      "ctimeNs": "1793742173406267825"
+    }
+  },
+  "syntaxOnlyReceiptAsReportedByRoot": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-layout-skeleton-source-syntax-01.json",
+    "bytes": 672,
+    "sha256": "7632985f784ae6ca5f18d4883e51e724e75105989f0ca3112fa437454ac5695f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521953727",
+      "uid": "501",
+      "mode": "33152",
+      "size": "672",
+      "mtimeNs": "1793742173435436623",
+      "ctimeNs": "1793742173435436623"
+    },
+    "independentlyRereadByThisReview": false,
+    "executionScope": "syntax-only status 0; consumer module not executed"
+  },
+  "reviewScope": {
+    "allThreeReviewReferencesApplied": [
+      "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    ],
+    "sourceReadAsData": true,
+    "consumerOrLayoutGuardImportedOrExecutedByThisReview": false,
+    "testsRunOrReplayedByThisReview": false,
+    "originalPackageTreesOrLargeGraphOrLockBodiesRead": false,
+    "retiredHandlesOrTargetProcessesQueried": false
+  },
+  "boundedInputAuthentication": {
+    "embeddedSmallInputPins": 29,
+    "all29CurrentNamesPathsByteCountsSha256AndFullSevenFieldIdentitiesMatched": true,
+    "largestInput": {
+      "name": "launcher-package-declared-alias-coverage-shard-01-01.json",
+      "bytes": 39530
+    },
+    "maximumReadBytesPerInput": 65536,
+    "inputPinSource": "CONSUMER_PARAMS static JSON object in the reviewed consumer source",
+    "verificationMethod": "Parsed the static JSON pin object as data; bounded-read each listed file, checked full string identity before/after, byte count, and SHA-256.",
+    "largeGraphLockPayloadAndTargetBodiesOpened": false
+  },
+  "intentAndBoundaries": {
+    "purpose": "Read pinned saved metadata, join the accepted 330-root union and 549 alias descriptors, invoke the pinned pure layout guard, and write only bounded sharded candidate metadata.",
+    "sourceObservationsAreAtomic": false,
+    "outputIsAuthenticatedInventory": false,
+    "outputAssignsCurrentSourceOrStructuralIdentities": false,
+    "directSelectorsInferred": false,
+    "sourceSelectionPolicyAdmitted": false,
+    "copyOrMaterializationAdmitted": false,
+    "ownerOrPackageExecutionAdmitted": false
+  },
+  "sourceReview": {
+    "materialFindings": [],
+    "verifiedProperties": [
+      "Only built-in imports precede the pinned custody helper; the helper path, full identity, byte count, and SHA-256 are checked before its dynamic import.",
+      "All 29 input files are checked against full pinned metadata before parsing; JSON is parsed only from bounded checked bodies.",
+      "The input set binds the current root, builder-alias, and production-alias candidate/check/shard bodies plus prior layout review artifacts; source does not follow the large graph or lock/payload body pins.",
+      "Root rows are normalized from six pinned coverage shards; builder aliases are normalized from seven shards; production aliases from three shards. The script checks shard hashes through the custody helper, row fields/order, per-row references, and canonical row seals.",
+      "The saved join requires 330 roots, 549 unique physical/logical aliases, 548 present, one missing, 17 shared roots, and 10 exact shared aliases. The shared alias branch compares the saved alias literal, link/target identities, target root, declarations, and builder/production mapping before merging provenance.",
+      "The missing windows-sign row is preserved as unresolved; no symlink or exception is invented. The pure guard output is checked for false inventory/source-identity/copy/owner/goal flags and required source-selection/outer-root prerequisites.",
+      "Every proposed output path is checked absent before writes; files are created with wx and mode 0600, bounded to 65,536 bytes, read back through the pinned custody helper, and checked against input/directory guards. Failure leaves prior provisional files in place; no cleanup or retry is attempted.",
+      "The candidate and root-check preserve source pins, row seals, shard pins, unresolved declarations, and explicit pending caller/selection/source-seal flags."
+    ],
+    "noMaterialIssueWithinScope": true,
+    "scopeLimitations": [
+      "This review did not rerun the utility or tests; first actual saved-metadata generation remains pending Root authorization.",
+      "The consumer depends on an external clean launch environment. It checks argv, execArgv, executable path, and Node version/ABI, but it does not itself assert process.env, NODE_OPTIONS/NODE_PATH, preload history, or loader hooks.",
+      "The final stdout serializes both candidate and root-check objects; per-file caps do not separately cap combined stdout. The exact outer caller must capture the complete bounded terminal result before accepting any output files.",
+      "The multi-file output set is not transactional. A failure after shard writes can leave provisional files; acceptance requires complete output set, Root checks, and terminal status 0."
+    ],
+    "overallVerdict": "No material source finding for a single saved-metadata skeleton candidate generation under the stated caller-authenticated inputs and external fresh env-i launch condition. This review does not authorize invocation."
+  },
+  "testReview": {
+    "consumerBehaviorTestsPresentInSuppliedPins": false,
+    "consumerSyntaxOnlyStatusAsReportedByRoot": 0,
+    "priorLayoutGuardTestsAsReportedByRoot": {
+      "topLevelTests": 7,
+      "passed": 7,
+      "skipped": 0,
+      "cancelled": 0,
+      "sourceHashUnchanged": true
+    },
+    "sourceReviewDidNotRunOrReplayTests": true,
+    "limitation": "The 7 reported tests exercise the pure layout guard, not this multi-file consumer orchestration. Root must validate this consumer’s complete saved outputs and terminal binding after its first authorized run."
+  },
+  "threeReferenceAssessment": {
+    "simplification": "The consumer reuses the pinned custody helper and pure guard, keeps source parsing/join/output orchestration explicit, and adds no new package dependency. The 29-file fixed input set is verbose but makes the evidence chain reviewable; no lower-complexity alternative is apparent without weakening pin binding.",
+    "securityAndHardening": "The code uses fixed paths and bounded reads, checks input bodies before parsing, checks references and identity rows, writes only exclusive 0600 work artifacts, and keeps all materialization flags false. The external fresh-process wrapper is required to exclude user startup hooks and enforce the clean environment.",
+    "performanceOptimization": "Each input is capped at 65,536 bytes, descriptor rows are capped at 32,768 bytes, the aggregate descriptor budget is 1,048,576 bytes, and outputs are sharded below 50,000 row bytes and then checked against the normal 65,536-byte file cap. No total heap bound or full-stage cost claim is made."
+  },
+  "invocationConditions": {
+    "separatelyRecheckedCurrentHeadAndOutputAbsenceRequired": true,
+    "exactPinnedNodeAndOuterSourceWrapperRequired": true,
+    "envIWithOnlySpecifiedEnvironmentAndNoPreloadsOrHooksRequired": true,
+    "completeRawTerminalCaptureBeforeAssertionsRequired": true,
+    "noPackageOrCopyAuthorityFromThisReview": true
+  },
+  "authority": {
+    "sourceReviewOnly": true,
+    "actualSavedMetadataRunAuthorizedByThisReview": false,
+    "authenticatedInventory": false,
+    "sourceProjectionAdmitted": false,
+    "copyOrMaterializationAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}
