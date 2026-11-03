@@ -1,0 +1,348 @@
+{
+  "schema": "launcher-package-tool-payload-session-contract/v1",
+  "scope": "Preparation of a new authenticated 245-root capture session; no live-query authorization",
+  "publicExport": "runPinnedToolPayloadCapture",
+  "arguments": {
+    "production": 1,
+    "privateFixture": 2,
+    "privateCallbackKeys": [
+      "identity",
+      "createCaptureSession",
+      "ports",
+      "clock"
+    ],
+    "privateCallbacksAreTrustedTooling": true,
+    "realSavedFileAuthenticationNeverSubstituted": true
+  },
+  "components": {
+    "inputs": {
+      "name": "launcher-package-tool-payload-root-inputs-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-candidate-01.json",
+      "bytes": 8805,
+      "sha256": "da858e545bdfe99f5520c3ee907fc758c1ecbb4c1a96892b2d168036cc3458ec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521918530",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8805",
+        "mtimeNs": "1793705675935122923",
+        "ctimeNs": "1793705675935122923"
+      }
+    },
+    "inputRootCheck": {
+      "name": "launcher-package-tool-payload-root-inputs-root-check-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-root-check-01.json",
+      "bytes": 14929,
+      "sha256": "5cb8e663e0cb05336b52e01c68d39da1c43f7ad216387c7d33fc68620261443d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521919557",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14929",
+        "mtimeNs": "1793706326298617171",
+        "ctimeNs": "1793706326298617171"
+      }
+    },
+    "namespaceObservation": {
+      "name": "launcher-package-tool-namespace-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-candidate-01.json",
+      "bytes": 91997,
+      "sha256": "ad2e8d08df9866521060ce4f03ae6017e1eb613349711ab4ea321178bad47674",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521927040",
+        "uid": "501",
+        "mode": "33152",
+        "size": "91997",
+        "mtimeNs": "1793715734096822973",
+        "ctimeNs": "1793715734096822973"
+      }
+    },
+    "namespaceBinding": {
+      "name": "launcher-package-tool-namespace-terminal-binding-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-terminal-binding-01.json",
+      "bytes": 7511,
+      "sha256": "2d88be5aadffb9e003a7c6abd6441acfefabad37caed7e747c4414e4e90b2287",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521927105",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7511",
+        "mtimeNs": "1793715924481157405",
+        "ctimeNs": "1793715924481157405"
+      }
+    },
+    "plan": {
+      "name": "launcher-package-tool-payload-plan-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-plan-01.mjs",
+      "bytes": 8231,
+      "sha256": "9e95bb0478c5e2a30ed774a4a3cab1072b40e5f8d38f600a977ed2883c77ee0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521930192",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8231",
+        "mtimeNs": "1793719589293482506",
+        "ctimeNs": "1793719589293482506"
+      }
+    },
+    "namespacePlan": {
+      "name": "launcher-package-tool-namespace-plan-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-01.mjs",
+      "bytes": 13869,
+      "sha256": "50d815b7dd92465a7ee95456ec6d076d5e0cd09ae23f3d70596b931e17acafb7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521919667",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13869",
+        "mtimeNs": "1793708087138228876",
+        "ctimeNs": "1793708087138228876"
+      }
+    },
+    "capture": {
+      "name": "launcher-package-tool-payload-capture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-capture-01.mjs",
+      "bytes": 9623,
+      "sha256": "081bf4a95ca85006fabf8584beac9e485292cebe8c9c6be286aa1d3d479b9f5f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521928041",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9623",
+        "mtimeNs": "1793718307505365639",
+        "ctimeNs": "1793718307505365639"
+      }
+    },
+    "tree": {
+      "name": "launcher-package-capture-tree-01.mjs",
+      "bytes": 7180,
+      "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7180",
+        "mtimeNs": "1793630183709529755",
+        "ctimeNs": "1793630183709529755"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs"
+    },
+    "verifier": {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs"
+    },
+    "ports": {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs"
+    },
+    "parserLoader": {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    },
+    "projector": {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    },
+    "sealed": {
+      "name": "launcher-build-sealed-json-array-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521784128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793593211409221673",
+        "ctimeNs": "1793593211409221673"
+      }
+    }
+  },
+  "parserPins": [
+    {
+      "name": "package.json",
+      "bytes": 551,
+      "sha256": "fd84a394475582d3aca1da89b9d2dbb193ba7952da9f8c01a5a5474505185a29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469489436",
+        "uid": "501",
+        "mode": "33188",
+        "size": "551",
+        "mtimeNs": "1753893905000000000",
+        "ctimeNs": "1792374337369355473"
+      },
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/package.json"
+    },
+    {
+      "name": "jsonparse.js",
+      "bytes": 15570,
+      "sha256": "8fee0da896c802ccc73d8f0db740625ad0dd6b403a7bc5c86f4afdd17ba8941e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469489439",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15570",
+        "mtimeNs": "1753893905000000000",
+        "ctimeNs": "1792374337369711973"
+      },
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js"
+    }
+  ],
+  "maximumLimits": {
+    "maxTotalPortCalls": 2000000,
+    "maxHashBytes": 137954692,
+    "deadlineMs": 60000,
+    "maxOriginalGuardCalls": 20000,
+    "maxCapturedIdentityPostcheckCalls": 20000,
+    "maxRecordsJsonBytes": 4194304
+  },
+  "expectedTotals": {
+    "roots": 245,
+    "entries": 7529,
+    "files": 6627,
+    "directories": 902,
+    "symlinks": 0,
+    "logicalFileBytes": 68977346,
+    "maxFileBytes": 8589312,
+    "metadataBytesPerPassSum": 1561634,
+    "legacyCaptureRecordsJsonBytesSum": 2212550,
+    "maxLegacyCaptureRecordsJsonBytes": 308720,
+    "hashCallsPerActor": 13254,
+    "hashBytesPerActor": 137954692,
+    "hashBytesCombined": 275909384,
+    "originalDirectories": 762,
+    "rootManifests": 245
+  },
+  "maximumNativeRowBytes": 65536,
+  "maximumDatasetBytes": 4194304,
+  "namespaceMetadataReader": {
+    "knownBytes": 91997,
+    "maximumStreamChunkBytes": 65536,
+    "retainWholeFile": false,
+    "sealedArrays": [
+      "controls",
+      "rows"
+    ],
+    "expectedControlRows": 1,
+    "expectedNamespaceRows": 245,
+    "nativeNormalizeEveryCompleteVmRow": true,
+    "preReadHashAndSecondReadHashRequired": true,
+    "eofAndAllDescriptorClosesRequired": true,
+    "neverOpenHistoricalLargeGraph": true
+  },
+  "authentication": {
+    "allCodeAndSmallInputsAuthenticatedBeforeImportsAndTargetCallbacks": true,
+    "allOriginalShardAndProductionPinsAuthenticated": true,
+    "namespaceBindingMustAcceptFiniteMetadataObservationOnly": true,
+    "namespaceRowsSha256": "7064eb4660dc02f585dd58f8314e61b97c9e8f0b9694bfeadf4b469a6aa1d085",
+    "namespaceRowsJsonBytes": 80274,
+    "allPlanInputsFromAuthenticatedBoundedJsonOrNormalizedVmRows": true,
+    "arbitraryNativeObjectsUnsupported": true,
+    "completeColdEntryGraphMustBeReviewedSeparately": true
+  },
+  "targetIo": {
+    "defaultIdentity": "guarded original absolute parent/root/manifest lstat",
+    "defaultCaptureFactory": "pinned createToolPayloadCaptureSession",
+    "defaultPorts": "pinned createNodeInventoryPorts, four synchronous ports",
+    "originalDirectories": 762,
+    "originalRootsAndManifests": 245,
+    "perRootHashPasses": 2,
+    "expectedFlatRecords": 7529,
+    "expectedHashCallsPerActor": 13254,
+    "expectedHashBytesPerActor": 137954692,
+    "allRecordIdentitiesRetained": true,
+    "perRecordSourceNodeTagRequired": true,
+    "allOriginalBindingsBeforeAndAfterEveryRoot": true,
+    "allOriginalsBeforeAndAfterWholeCapture": true,
+    "returnedCapturedIdentityGuardRestatsEveryRetainedIdentity": true,
+    "postPersistenceCapturedGuardCallsPlanned": 2,
+    "expectedCapturedIdentityCallsForTwoGuards": 15058,
+    "postStatPortsCountAgainstAggregateBudget": true
+  },
+  "failureState": {
+    "firstFailureStickyIncludingFalsy": true,
+    "synchronousPromiseRejectionsDrainedBeforeFirstFailureRethrown": true,
+    "noTargetCallbackAfterFailure": true,
+    "reentrancyRefusedWithoutReleasingOuterGuard": true,
+    "snapshotUsesCachedDataOnly": true,
+    "originalAndCapturedGuardFailuresTaintSession": true
+  },
+  "returnedMethods": [
+    "snapshot",
+    "guardOriginals",
+    "guardCapturedIdentities"
+  ],
+  "remainingRequirements": [
+    "Private positive RED/GREEN and boundary checks",
+    "Source and complete import graph review",
+    "New independent reader and caller",
+    "New sealed output dataset and raw terminal binding",
+    "New external watchdog packet and exact environment",
+    "Fresh Root plus independent actual launch review"
+  ],
+  "noTotalHeapOrKernelBoundClaim": true,
+  "atomicSnapshot": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "actualPayloadHashQueryGo": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

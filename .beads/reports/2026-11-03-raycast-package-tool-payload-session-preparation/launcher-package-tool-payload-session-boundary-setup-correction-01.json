@@ -1,0 +1,32 @@
+{
+  "reason": "Added missing node:test import, corrected the contract SHA to match the positive fixture, and changed grouped falsy-clock cases to start from independent returned handles and assert sticky failure without later callbacks.",
+  "testsExecuted": false,
+  "pins": [
+    {
+      "path": "work/launcher-package-tool-payload-session-boundary-01.test.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521932353",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18885",
+        "mtimeNs": "1793722529514908234",
+        "ctimeNs": "1793722529514908234"
+      },
+      "sha256": "011f25ca62a6628c4fa4496c4fa61c0e0953dbfd225f824cf9d4f3d44d80f6de"
+    },
+    {
+      "path": "work/launcher-package-tool-payload-session-boundary-before-setup-correction-01.test.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521932612",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18146",
+        "mtimeNs": "1793722236460663865",
+        "ctimeNs": "1793722507472653232"
+      },
+      "sha256": "3d7ce9f6397f572bfde45fe31697300e22fbdf5342a8973881d52f679b02f4fc"
+    }
+  ]
+}
