@@ -1,0 +1,574 @@
+{
+  "schema": "launcher-package-captured-read-set-verifier-publication-checks/v1",
+  "head": "b233b917460c98897e99eb10cfb2d767d6ea8966",
+  "scope": "Shared read-only physical witness verification and private fixture checks",
+  "root": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier",
+  "files": [
+    {
+      "name": "launcher-package-captured-read-set-verifier-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-01.mjs",
+      "bytes": 3239,
+      "sha256": "4a73c2bd86ba8d84ac6a8907cc88126670a2a73a50727c3cb9f8a01920ed7215",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882948",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3239",
+        "mtimeNs": "1793673055999104048",
+        "ctimeNs": "1793673055999104048"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-01.mjs",
+        "bytes": 3239,
+        "sha256": "4a73c2bd86ba8d84ac6a8907cc88126670a2a73a50727c3cb9f8a01920ed7215",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882463",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3239",
+          "mtimeNs": "1793672801621381724",
+          "ctimeNs": "1793672801621381724"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-unimplemented-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-unimplemented-01.mjs",
+      "bytes": 158,
+      "sha256": "748b1e62798b88490b8012bc7438f677165cc7a2390e988d6284b3406f96048e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882949",
+        "uid": "501",
+        "mode": "33152",
+        "size": "158",
+        "mtimeNs": "1793673056003909525",
+        "ctimeNs": "1793673056003909525"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-unimplemented-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-unimplemented-01.mjs",
+        "bytes": 158,
+        "sha256": "748b1e62798b88490b8012bc7438f677165cc7a2390e988d6284b3406f96048e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882706",
+          "uid": "501",
+          "mode": "33152",
+          "size": "158",
+          "mtimeNs": "1793672789439747877",
+          "ctimeNs": "1793672789439747877"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+      "bytes": 1737,
+      "sha256": "a671ab457f01d025030ceb1e01a8e94ed2339011f3fb6272c7cc664a9190325b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882950",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1737",
+        "mtimeNs": "1793673056007809725",
+        "ctimeNs": "1793673056007809725"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+        "bytes": 1737,
+        "sha256": "a671ab457f01d025030ceb1e01a8e94ed2339011f3fb6272c7cc664a9190325b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882670",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1737",
+          "mtimeNs": "1793672758880704402",
+          "ctimeNs": "1793672758880704402"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+      "bytes": 3773,
+      "sha256": "062a9d085d29714d99d5abe9808aa846417443f4363b2e6ddf22361bb71305e4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882951",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3773",
+        "mtimeNs": "1793673056011420083",
+        "ctimeNs": "1793673056011420083"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+        "bytes": 3773,
+        "sha256": "062a9d085d29714d99d5abe9808aa846417443f4363b2e6ddf22361bb71305e4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882743",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3773",
+          "mtimeNs": "1793672823550321725",
+          "ctimeNs": "1793672823550321725"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-identity-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-identity-01.mjs",
+      "bytes": 419,
+      "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882952",
+        "uid": "501",
+        "mode": "33152",
+        "size": "419",
+        "mtimeNs": "1793673056015535748",
+        "ctimeNs": "1793673056015535748"
+      },
+      "source": {
+        "name": "launcher-package-captured-identity-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.mjs",
+        "bytes": 419,
+        "sha256": "f9bc2c32c5cbe16f0aec67b69fac49a4bb773cc94a9de77ea3850235a74a9c6d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521879293",
+          "uid": "501",
+          "mode": "33152",
+          "size": "419",
+          "mtimeNs": "1793668634695328181",
+          "ctimeNs": "1793668634695328181"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-identity-01.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-identity-01.test.mjs",
+      "bytes": 898,
+      "sha256": "59d21c7c2d48655dad915e27f43bf984ce872877d72484ef614181e1387d08e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882953",
+        "uid": "501",
+        "mode": "33152",
+        "size": "898",
+        "mtimeNs": "1793673056019925213",
+        "ctimeNs": "1793673056019925213"
+      },
+      "source": {
+        "name": "launcher-package-captured-identity-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-identity-01.test.mjs",
+        "bytes": 898,
+        "sha256": "59d21c7c2d48655dad915e27f43bf984ce872877d72484ef614181e1387d08e3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521879294",
+          "uid": "501",
+          "mode": "33152",
+          "size": "898",
+          "mtimeNs": "1793668607499177312",
+          "ctimeNs": "1793668607499177312"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-02.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-declared-graph-02.mjs",
+      "bytes": 5435,
+      "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882954",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5435",
+        "mtimeNs": "1793673056024710523",
+        "ctimeNs": "1793673056024710523"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-02.mjs",
+        "bytes": 5435,
+        "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521880709",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5435",
+          "mtimeNs": "1793670182128013810",
+          "ctimeNs": "1793670182128013810"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-fixture-02.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-declared-graph-node-fixture-02.mjs",
+      "bytes": 8502,
+      "sha256": "aa3c8b30cbe30d73b1b2677c504932284e83c1ce31cbbfa6775110d9c0bbaf8c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882955",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8502",
+        "mtimeNs": "1793673056028517512",
+        "ctimeNs": "1793673056028517512"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-node-fixture-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-fixture-02.mjs",
+        "bytes": 8502,
+        "sha256": "aa3c8b30cbe30d73b1b2677c504932284e83c1ce31cbbfa6775110d9c0bbaf8c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521881510",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8502",
+          "mtimeNs": "1793671401346115037",
+          "ctimeNs": "1793671401346115037"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882956",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793673056032431671",
+        "ctimeNs": "1793673056032431671"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-node-ports-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+        "bytes": 7833,
+        "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521876086",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7833",
+          "mtimeNs": "1793667336134171807",
+          "ctimeNs": "1793667336134171807"
+        }
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882957",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793673056036458875",
+        "ctimeNs": "1793673056036458875"
+      },
+      "source": {
+        "name": "saved-menu-snapshot-custody-prepare.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+        "bytes": 12476,
+        "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521498467",
+          "uid": "501",
+          "mode": "33188",
+          "size": "12476",
+          "mtimeNs": "1793488642937336115",
+          "ctimeNs": "1793488642937336115"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+      "bytes": 26195,
+      "sha256": "8334cace28bd4fba576790e8364d2e56acf8da45110e56cb83c1dcce3225113c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882958",
+        "uid": "501",
+        "mode": "33152",
+        "size": "26195",
+        "mtimeNs": "1793673056040391868",
+        "ctimeNs": "1793673056040391868"
+      },
+      "source": {
+        "name": "launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+        "bytes": 26195,
+        "sha256": "8334cace28bd4fba576790e8364d2e56acf8da45110e56cb83c1dcce3225113c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521879371",
+          "uid": "501",
+          "mode": "33152",
+          "size": "26195",
+          "mtimeNs": "1793668871461017481",
+          "ctimeNs": "1793668871461017481"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-red-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-red-01.json",
+      "bytes": 5794,
+      "sha256": "f3fc6d8421ccb5c9ad2e2303dfae44d50311ea24695306b48bc8bffc047b70d3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882959",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5794",
+        "mtimeNs": "1793673056044451406",
+        "ctimeNs": "1793673056044451406"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-red-01.json",
+        "bytes": 5794,
+        "sha256": "f3fc6d8421ccb5c9ad2e2303dfae44d50311ea24695306b48bc8bffc047b70d3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882694",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5794",
+          "mtimeNs": "1793672779881628148",
+          "ctimeNs": "1793672779881628148"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-green-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-green-01.json",
+      "bytes": 4988,
+      "sha256": "8c46c7b367227d67708ee6b98e4078a10c36743631debcd66ae45c950c9519ca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882960",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4988",
+        "mtimeNs": "1793673056048636323",
+        "ctimeNs": "1793673056048636323"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-green-01.json",
+        "bytes": 4988,
+        "sha256": "8c46c7b367227d67708ee6b98e4078a10c36743631debcd66ae45c950c9519ca",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882728",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4988",
+          "mtimeNs": "1793672801999977582",
+          "ctimeNs": "1793672801999977582"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-aggregate-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-aggregate-01.json",
+      "bytes": 8398,
+      "sha256": "05c6fdcd61482b4d37bf93c3294fda561a170a61c18fa1543ed5e077e6ea36db",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882961",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8398",
+        "mtimeNs": "1793673056052398436",
+        "ctimeNs": "1793673056052398436"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-aggregate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-aggregate-01.json",
+        "bytes": 8398,
+        "sha256": "05c6fdcd61482b4d37bf93c3294fda561a170a61c18fa1543ed5e077e6ea36db",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882844",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8398",
+          "mtimeNs": "1793672840196827217",
+          "ctimeNs": "1793672840196827217"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-root-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-root-review-01.json",
+      "bytes": 4053,
+      "sha256": "891e6559dbe9d2b84d896b3443e956a802bbc29483fd67c7b721b14a178dd819",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882962",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4053",
+        "mtimeNs": "1793673056056389555",
+        "ctimeNs": "1793673056056389555"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-root-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-root-review-01.json",
+        "bytes": 4053,
+        "sha256": "891e6559dbe9d2b84d896b3443e956a802bbc29483fd67c7b721b14a178dd819",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882871",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4053",
+          "mtimeNs": "1793672917277275718",
+          "ctimeNs": "1793672917277275718"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-independent-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-independent-review-01.json",
+      "bytes": 1561,
+      "sha256": "c5eb648ed3da6d3d5884764200aa2bd7b4c48574aae2e680997622b47f9fe20d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882963",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1561",
+        "mtimeNs": "1793673056060467469",
+        "ctimeNs": "1793673056060467469"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-independent-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-independent-review-01.json",
+        "bytes": 1561,
+        "sha256": "c5eb648ed3da6d3d5884764200aa2bd7b4c48574aae2e680997622b47f9fe20d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882928",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1561",
+          "mtimeNs": "1793673026897700036",
+          "ctimeNs": "1793673026897700036"
+        }
+      }
+    },
+    {
+      "name": "report.md",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/report.md",
+      "bytes": 3189,
+      "sha256": "93f1948dfdc3e0c040cd466098482e476f79aff9e3f672cb9692ebed89a553e8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882964",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3189",
+        "mtimeNs": "1793673056064375544",
+        "ctimeNs": "1793673056064375544"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-report-01.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-report-01.md",
+        "bytes": 3189,
+        "sha256": "93f1948dfdc3e0c040cd466098482e476f79aff9e3f672cb9692ebed89a553e8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882929",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3189",
+          "mtimeNs": "1793673026901627319",
+          "ctimeNs": "1793673026901627319"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-publication-preflight-failure-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-captured-read-set-verifier/launcher-package-captured-read-set-verifier-publication-preflight-failure-01.json",
+      "bytes": 1175,
+      "sha256": "1709441888cb9399bf0f668c4e0a7006ef8b21dac53f877b6544e9e64fcaab8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882965",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1175",
+        "mtimeNs": "1793673056068485917",
+        "ctimeNs": "1793673056068485917"
+      },
+      "source": {
+        "name": "launcher-package-captured-read-set-verifier-publication-preflight-failure-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-publication-preflight-failure-01.json",
+        "bytes": 1175,
+        "sha256": "1709441888cb9399bf0f668c4e0a7006ef8b21dac53f877b6544e9e64fcaab8e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521882944",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1175",
+          "mtimeNs": "1793673055831606281",
+          "ctimeNs": "1793673055831606281"
+        }
+      }
+    }
+  ],
+  "expectedNames": [
+    "checks.json",
+    "launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "launcher-package-captured-identity-01.mjs",
+    "launcher-package-captured-identity-01.test.mjs",
+    "launcher-package-captured-read-set-verifier-01.mjs",
+    "launcher-package-captured-read-set-verifier-aggregate-01.json",
+    "launcher-package-captured-read-set-verifier-green-01.json",
+    "launcher-package-captured-read-set-verifier-guards-01.test.mjs",
+    "launcher-package-captured-read-set-verifier-independent-review-01.json",
+    "launcher-package-captured-read-set-verifier-positive-01.test.mjs",
+    "launcher-package-captured-read-set-verifier-publication-preflight-failure-01.json",
+    "launcher-package-captured-read-set-verifier-red-01.json",
+    "launcher-package-captured-read-set-verifier-root-review-01.json",
+    "launcher-package-captured-read-set-verifier-unimplemented-01.mjs",
+    "launcher-package-declared-graph-02.mjs",
+    "launcher-package-declared-graph-node-fixture-02.mjs",
+    "launcher-package-declared-graph-node-ports-01.mjs",
+    "report.md",
+    "saved-menu-snapshot-custody-prepare.mjs"
+  ],
+  "sourceFilesVerified": true,
+  "copiedBodiesVerified": true,
+  "noActualPackagingOrToolExecution": true,
+  "dependencyGraphAdmitted": false,
+  "wholeGoalComplete": false
+}

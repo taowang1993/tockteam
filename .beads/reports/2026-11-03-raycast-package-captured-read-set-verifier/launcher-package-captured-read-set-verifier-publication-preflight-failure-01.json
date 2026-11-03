@@ -1,0 +1,15 @@
+{
+  "schema": "launcher-package-captured-read-set-verifier-publication-preflight-failure/v1",
+  "head": "b233b917460c98897e99eb10cfb2d767d6ea8966",
+  "toolResult": {
+    "chunk_id": "463e28",
+    "wall_time_seconds": 0.000006792,
+    "exit_code": 1,
+    "original_token_count": 111,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Missing expected exception.\n    at file:///Users/taowang/projects/tockteam/[eval1]:82:98\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: { code: 'ENOENT' },\n  operator: 'throws',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "beforeAnyDirectoryCreationOrCopy": true,
+  "gitCleanAfterFailure": true,
+  "reason": "The publisher destination retained the historical raycast-package-declared-graph-checkpoint path; its required absence check rejected the existing report before writes.",
+  "correction": "Select the distinct initially absent raycast-package-captured-read-set-verifier destination. No historical report or helper change."
+}

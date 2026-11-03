@@ -1,0 +1,107 @@
+{
+  "schema": "launcher-package-captured-read-set-verifier-root-review/v1",
+  "head": "b233b917460c98897e99eb10cfb2d767d6ea8966",
+  "implementation": {
+    "name": "launcher-package-captured-read-set-verifier-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-01.mjs",
+    "bytes": 3239,
+    "sha256": "4a73c2bd86ba8d84ac6a8907cc88126670a2a73a50727c3cb9f8a01920ed7215",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521882463",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3239",
+      "mtimeNs": "1793672801621381724",
+      "ctimeNs": "1793672801621381724"
+    }
+  },
+  "origin": {
+    "name": "launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-saved-consumer-01.mjs",
+    "bytes": 26195,
+    "sha256": "8334cace28bd4fba576790e8364d2e56acf8da45110e56cb83c1dcce3225113c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521879371",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26195",
+      "mtimeNs": "1793668871461017481",
+      "ctimeNs": "1793668871461017481"
+    }
+  },
+  "proofs": [
+    {
+      "name": "launcher-package-captured-read-set-verifier-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-red-01.json",
+      "bytes": 5794,
+      "sha256": "f3fc6d8421ccb5c9ad2e2303dfae44d50311ea24695306b48bc8bffc047b70d3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882694",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5794",
+        "mtimeNs": "1793672779881628148",
+        "ctimeNs": "1793672779881628148"
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-green-01.json",
+      "bytes": 4988,
+      "sha256": "8c46c7b367227d67708ee6b98e4078a10c36743631debcd66ae45c950c9519ca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882728",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4988",
+        "mtimeNs": "1793672801999977582",
+        "ctimeNs": "1793672801999977582"
+      }
+    },
+    {
+      "name": "launcher-package-captured-read-set-verifier-aggregate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-aggregate-01.json",
+      "bytes": 8398,
+      "sha256": "05c6fdcd61482b4d37bf93c3294fda561a170a61c18fa1543ed5e077e6ea36db",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521882844",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8398",
+        "mtimeNs": "1793672840196827217",
+        "ctimeNs": "1793672840196827217"
+      }
+    }
+  ],
+  "allThreeReferencesApplied": true,
+  "confirmedFindings": [],
+  "confirmedFindingsCount": 0,
+  "physicalBodyExtractedExactlyExceptPrefixAndFunctionNamesAndIndentation": true,
+  "crossRealmIdentityComparisons": 5,
+  "sameTestAndCommandGenuineRedGreen": true,
+  "finalTests": 11,
+  "finalPass": 11,
+  "skip": 0,
+  "cancel": 0,
+  "trustBoundary": "Pinned saved JSON metadata and current filesystem paths, constrained to a selected canonical prefix by the full caller read-set protocol",
+  "abuseCasesCovered": [
+    "outside-prefix row",
+    "false absence claim",
+    "identity field alteration",
+    "changed manifest, alias, or directory"
+  ],
+  "canonicalBoundedFileReaderReused": true,
+  "maximumManifestInputBytes": 65536,
+  "maximumAliasLiteralBytes": 4096,
+  "noFilesystemAccessDuringConstruction": true,
+  "standaloneRowCheckIsNotWholeSetAdmission": true,
+  "residual": "Callers must independently seal and reconcile all rows before and after new enumeration; no worker02/caller02/query02 exists yet.",
+  "noNewDependencyOrTotalHeapOrSpeedClaim": true,
+  "noProductBuildPackageAppNativeOrInstalledActions": true,
+  "wholeGoalComplete": false
+}

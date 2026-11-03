@@ -1,0 +1,28 @@
+{
+  "schema": "launcher-package-captured-read-set-verifier-independent-review/v1",
+  "head": "b233b917460c98897e99eb10cfb2d767d6ea8966",
+  "implementation": {
+    "name": "launcher-package-captured-read-set-verifier-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-captured-read-set-verifier-01.mjs",
+    "bytes": 3239,
+    "sha256": "4a73c2bd86ba8d84ac6a8907cc88126670a2a73a50727c3cb9f8a01920ed7215",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521882463",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3239",
+      "mtimeNs": "1793672801621381724",
+      "ctimeNs": "1793672801621381724"
+    }
+  },
+  "reviewer": "/root/saved_link_graph_review",
+  "allThreeReferencesApplied": true,
+  "confirmedFindingsCount": 0,
+  "confirmedFindings": [],
+  "message": "The extracted verifier retains all five captured-identity comparisons and has no behavioral difference in its row checks. The same positive test genuinely failed against the stub and passed against the helper. The aggregate reports 11/11 across three files, with no skips or cancellations. Guards cover foreign-prototype rows of all four kinds, malformed identity and row fields, and actual manifest, alias and directory mutation with fixture cleanup.",
+  "residualScope": "This validates one row. Callers must authenticate and verify the complete set, enforce duplicate/count/encoded-size limits, and reconcile graph edges with sealed witnesses.",
+  "noTestOrProducerReplay": true,
+  "noPathLease": true,
+  "wholeGoalComplete": false
+}
