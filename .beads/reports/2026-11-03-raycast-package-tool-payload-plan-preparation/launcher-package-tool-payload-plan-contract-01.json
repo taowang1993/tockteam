@@ -1,0 +1,74 @@
+{
+  "schema": "launcher-package-tool-payload-plan-contract/v1",
+  "scope": "Pure joining of authenticated saved tool roots and metadata rows; no filesystem or payload query",
+  "inputKeys": [
+    "index",
+    "shards",
+    "productionRoots",
+    "namespaceRows"
+  ],
+  "existingOriginalPlanner": {
+    "name": "launcher-package-tool-namespace-plan-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-01.mjs",
+    "bytes": 13869,
+    "sha256": "50d815b7dd92465a7ee95456ec6d076d5e0cd09ae23f3d70596b931e17acafb7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521919667",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13869",
+      "mtimeNs": "1793708087138228876",
+      "ctimeNs": "1793708087138228876"
+    }
+  },
+  "namespaceSource": {
+    "name": "launcher-package-tool-namespace-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-candidate-01.json",
+    "bytes": 91997,
+    "sha256": "ad2e8d08df9866521060ce4f03ae6017e1eb613349711ab4ea321178bad47674",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521927040",
+      "uid": "501",
+      "mode": "33152",
+      "size": "91997",
+      "mtimeNs": "1793715734096822973",
+      "ctimeNs": "1793715734096822973"
+    }
+  },
+  "namespaceRowsSha256": "7064eb4660dc02f585dd58f8314e61b97c9e8f0b9694bfeadf4b469a6aa1d085",
+  "namespaceRowsJsonBytes": 80274,
+  "expectedTotals": {
+    "roots": 245,
+    "entries": 7529,
+    "files": 6627,
+    "directories": 902,
+    "symlinks": 0,
+    "logicalFileBytes": 68977346,
+    "maxFileBytes": 8589312,
+    "metadataBytesPerPassSum": 1561634,
+    "legacyCaptureRecordsJsonBytesSum": 2212550,
+    "maxLegacyCaptureRecordsJsonBytes": 308720,
+    "hashCallsPerActor": 13254,
+    "hashBytesPerActor": 137954692,
+    "hashBytesCombined": 275909384,
+    "originalDirectories": 762,
+    "rootManifests": 245
+  },
+  "maxNativeRowBytes": 65536,
+  "maxInputAndPlanEncodedBytes": 4194304,
+  "maxNativeDataNodes": 200000,
+  "maxNativeDepth": 64,
+  "sourceIndexOrderMustMatchOriginalPlan": true,
+  "requestTupleDerivedFromSameOriginalIndex": true,
+  "perPassPortCountersExcludedFromCaptureNamespace": true,
+  "nestedOutputFrozen": true,
+  "callerAuthenticatesSavedFileBytesBeforePureCall": true,
+  "newSessionAndColdLaunchReviewRequired": true,
+  "actualTargetFilesystemQueried": false,
+  "actualPayloadHashQueryGo": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

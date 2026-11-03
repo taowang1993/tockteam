@@ -1,0 +1,32 @@
+{
+  "reason": "Hash accounting sums two payload passes: two hash calls per file and twice the logical file bytes per root.",
+  "testsExecuted": false,
+  "pins": [
+    {
+      "path": "work/launcher-package-tool-payload-plan-fixture-01.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521929919",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10119",
+        "mtimeNs": "1793719417061850252",
+        "ctimeNs": "1793719417061850252"
+      },
+      "sha256": "5fea77f26534a9c0399aa3b8a4a5dfb6d8e9c76506c79acae565e05549a1736e"
+    },
+    {
+      "path": "work/launcher-package-tool-payload-plan-fixture-before-hash-totals-correction-01.mjs",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521930162",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10122",
+        "mtimeNs": "1793719255798032516",
+        "ctimeNs": "1793719411887342333"
+      },
+      "sha256": "5903e086eecabdcbff92e8168e348f53e4f2f468f343dcd4b5a18094ac046d15"
+    }
+  ]
+}
