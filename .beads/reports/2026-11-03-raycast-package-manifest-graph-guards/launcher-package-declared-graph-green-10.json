@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "green-10-map-schema",
+  "head": "c35d112b3325c2bc9d66b518aa96b5bc633e1d65",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-map-schema-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:34:56.894Z",
+  "finished": "2026-11-03T00:34:57.036Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 4478,
+      "sha256": "2b8f421e04f4f69e220a71fd3ea6243357c1534579704ec91ff07b91119c761b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4478",
+        "mtimeNs": "1793666096669976385",
+        "ctimeNs": "1793666096669976385"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-map-schema-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-map-schema-01.test.mjs",
+      "bytes": 2539,
+      "sha256": "b2f1d4f39e01649e0893d093a9cf6710e38a21cdf52c1b5ee307a408e5aa58c3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521875418",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2539",
+        "mtimeNs": "1793665984538623503",
+        "ctimeNs": "1793665984538623503"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects null dependencies declaration map before edge access\nok 1 - rejects null dependencies declaration map before edge access\n  ---\n  duration_ms: 1.518042\n  type: 'test'\n  ...\n# Subtest: rejects number dependencies declaration map before edge access\nok 2 - rejects number dependencies declaration map before edge access\n  ---\n  duration_ms: 0.138708\n  type: 'test'\n  ...\n# Subtest: rejects boolean dependencies declaration map before edge access\nok 3 - rejects boolean dependencies declaration map before edge access\n  ---\n  duration_ms: 0.086541\n  type: 'test'\n  ...\n# Subtest: rejects array dependencies declaration map before edge access\nok 4 - rejects array dependencies declaration map before edge access\n  ---\n  duration_ms: 0.081167\n  type: 'test'\n  ...\n# Subtest: rejects string dependencies declaration map before edge access\nok 5 - rejects string dependencies declaration map before edge access\n  ---\n  duration_ms: 0.089334\n  type: 'test'\n  ...\n# Subtest: rejects null optionalDependencies declaration map before edge access\nok 6 - rejects null optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.081917\n  type: 'test'\n  ...\n# Subtest: rejects number optionalDependencies declaration map before edge access\nok 7 - rejects number optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.087291\n  type: 'test'\n  ...\n# Subtest: rejects boolean optionalDependencies declaration map before edge access\nok 8 - rejects boolean optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.063375\n  type: 'test'\n  ...\n# Subtest: rejects array optionalDependencies declaration map before edge access\nok 9 - rejects array optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.080542\n  type: 'test'\n  ...\n# Subtest: rejects string optionalDependencies declaration map before edge access\nok 10 - rejects string optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.120208\n  type: 'test'\n  ...\n# Subtest: rejects null peerDependencies declaration map before edge access\nok 11 - rejects null peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.087166\n  type: 'test'\n  ...\n# Subtest: rejects number peerDependencies declaration map before edge access\nok 12 - rejects number peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.080709\n  type: 'test'\n  ...\n# Subtest: rejects boolean peerDependencies declaration map before edge access\nok 13 - rejects boolean peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.405292\n  type: 'test'\n  ...\n# Subtest: rejects array peerDependencies declaration map before edge access\nok 14 - rejects array peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.122084\n  type: 'test'\n  ...\n# Subtest: rejects string peerDependencies declaration map before edge access\nok 15 - rejects string peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.077\n  type: 'test'\n  ...\n# Subtest: accepts absent dependency declaration maps for an isolated node\nok 16 - accepts absent dependency declaration maps for an isolated node\n  ---\n  duration_ms: 0.115292\n  type: 'test'\n  ...\n1..16\n# tests 16\n# suites 0\n# pass 16\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.550042\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

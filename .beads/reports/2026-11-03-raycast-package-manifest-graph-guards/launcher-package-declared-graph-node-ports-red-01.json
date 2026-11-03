@@ -1,0 +1,93 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "Node ports RED01 tiny filesystem manifest graph",
+  "head": "c35d112b3325c2bc9d66b518aa96b5bc633e1d65",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:48:54.646Z",
+  "finished": "2026-11-03T00:48:54.792Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 4947,
+      "sha256": "fd931ac2721ede1dc7f8169a2e699f648c600f0b5b31c7ff19858a000dad5042",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4947",
+        "mtimeNs": "1793666680698058693",
+        "ctimeNs": "1793666680698058693"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 109,
+      "sha256": "18c4b3e7122585fbc2cffccfac9dd155d5a0b5cad7c63f0ac048c7c4fbc9690e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "109",
+        "mtimeNs": "1793666808713898611",
+        "ctimeNs": "1793666808713898611"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs",
+      "bytes": 8143,
+      "sha256": "ae91752008368153b3321e992117ddaffef7470594a8a0363cbdebb75f241459",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876119",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8143",
+        "mtimeNs": "1793666928429740815",
+        "ctimeNs": "1793666928429740815"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: reads one declared dependency from a private sibling-package fixture\nnot ok 1 - reads one declared dependency from a private sibling-package fixture\n  ---\n  duration_ms: 3.188625\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs:13:1'\n  failureType: 'testCodeFailure'\n  error: 'Node graph ports are not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    createDeclaredSiblingNodePorts (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs:1:58)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs:112:19)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.04125\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "launcher-package-declared-graph-node-adapter-review/v1",
+  "reviewer": "saved_link_graph_review",
+  "confirmedFindings": 0,
+  "allThreeReferencesApplied": true,
+  "scope": "Final sealed7833B adapter, private fixture/tests and raw receipts only; outer worker/query admission separate.",
+  "confirmation": "Final sealed adapter + fixture/raw receipt review has 0 confirmed findings; all three references applied. Aggregate10 is63/63 across16files with no skip/cancel. Current worker draft is separate launch-guard review; no query has run.",
+  "source": {
+    "name": "launcher-package-declared-graph-node-ports-sealed-implementation-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-sealed-implementation-01.mjs",
+    "bytes": 7833,
+    "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521877228",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7833",
+      "mtimeNs": "1793667374752501672",
+      "ctimeNs": "1793667374752501672"
+    }
+  },
+  "aggregate": {
+    "name": "launcher-package-declared-graph-aggregate-10.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-aggregate-10.json",
+    "bytes": 26406,
+    "sha256": "ebedb1079786cf4d3323c7979ac107f717c9967fc086c68e20b44950b4430fa2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521877222",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26406",
+      "mtimeNs": "1793667370009182630",
+      "ctimeNs": "1793667370009182630"
+    }
+  },
+  "remainingGate": "P1 legacy-deploy frozen-lockfile prerequisite remains open."
+}

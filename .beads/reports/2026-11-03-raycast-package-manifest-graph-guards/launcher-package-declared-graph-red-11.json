@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "red-11-declaration-kinds",
+  "head": "c35d112b3325c2bc9d66b518aa96b5bc633e1d65",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:37:33.713Z",
+  "finished": "2026-11-03T00:37:33.854Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 4478,
+      "sha256": "2b8f421e04f4f69e220a71fd3ea6243357c1534579704ec91ff07b91119c761b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4478",
+        "mtimeNs": "1793666096669976385",
+        "ctimeNs": "1793666096669976385"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-kinds-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-01.test.mjs",
+      "bytes": 3150,
+      "sha256": "842ddf35f55df0e72073ee1a2d5dffc833345d9d82f94b0ca6446789fc35f643",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521875502",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3150",
+        "mtimeNs": "1793666253487141619",
+        "ctimeNs": "1793666253487141619"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: merges three declaration kinds for one package into one raw alias lookup\nnot ok 1 - merges three declaration kinds for one package into one raw alias lookup\n  ---\n  duration_ms: 0.750542\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-01.test.mjs:58:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    This declaration kind is not implemented\n    \n    1 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 1\n  operator: 'strictEqual'\n  stack: |-\n    collectDeclaredSiblingGraph (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs:47:72)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-01.test.mjs:75:18)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.5985\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

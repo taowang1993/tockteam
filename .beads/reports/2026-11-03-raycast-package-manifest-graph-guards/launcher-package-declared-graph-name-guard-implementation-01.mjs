@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import { posix } from 'node:path'
+
+// Initial ordinary-dependency slice only. A filesystem adapter, port/identity
+// validation, additional declaration kinds and execution admission are not implemented.
+function normalizedPath(value,label) {
+ const reason='Invalid normalized '+label
+ assert.ok(typeof value==='string'&&value.length>0&&Buffer.byteLength(value)<=4096&&!value.includes('\0')&&Buffer.from(value).toString()===value,reason)
+ assert.ok(posix.isAbsolute(value)&&posix.resolve(value)===value&&value.split('/').filter(Boolean).length<=64,reason)
+ return value
+}
+
+export function collectDeclaredSiblingGraph(ports, options) {
+ const rootPrefix=normalizedPath(options.rootPrefix,'root prefix')
+ assert.ok(rootPrefix.length>1&&!rootPrefix.endsWith('/'),'Invalid normalized root prefix')
+ assert.equal(options.roots.length,1,'Only one seed is implemented')
+ const maxNodes=options.maxNodes??512
+ assert.ok(Number.isSafeInteger(maxNodes)&&maxNodes>=1&&maxNodes<=512,'Invalid node count bound')
+ const maxEdges=options.maxEdges??4096
+ assert.ok(Number.isSafeInteger(maxEdges)&&maxEdges>=0&&maxEdges<=4096,'Invalid edge count bound')
+ const queue=[options.roots[0]],queued=new Set(queue),nodes=[],edges=[]
+ const emptyBytes=Buffer.byteLength(JSON.stringify({nodes:[],edges:[]})),maxEncodedBytes=options.maxEncodedBytes??3932160
+ assert.ok(Number.isSafeInteger(maxEncodedBytes)&&maxEncodedBytes>=emptyBytes&&maxEncodedBytes<=3932160,'Invalid encoded graph budget')
+ let retainedGraphJsonBytes=emptyBytes
+ function retain(list,value) {
+  const text=JSON.stringify(value)
+  assert.equal(typeof text,'string','Graph records must be JSON data')
+  const bytes=Buffer.byteLength(text),cost=bytes+(list.length?1:0)
+  assert.ok(bytes<=65536,'Graph record exceeds its byte bound')
+  assert.ok(retainedGraphJsonBytes+cost<=maxEncodedBytes,'Encoded graph budget exceeded')
+  // Store a private JSON snapshot so later callback changes to their own input
+  // records cannot change the measured retained arrays. This is not a heap cap.
+  list.push(JSON.parse(text));retainedGraphJsonBytes+=cost
+ }
+ for(let at=0;at<queue.length;at++) {
+  const path=normalizedPath(queue[at],'package path')
+  assert.ok(path.startsWith(rootPrefix+'/'),'Package is outside the selected prefix')
+  const node=ports.readNode(path)
+  assert.equal(node.path,path)
+  retain(nodes,node)
+  for(const kind of ['optionalDependencies','peerDependencies'])assert.equal(Object.keys(node.declarations[kind]??{}).length,0,'This declaration kind is not implemented')
+  for(const [name,specifier]of Object.entries(node.declarations.dependencies??{}).sort(([a],[b])=>a.localeCompare(b,'en'))) {
+   assert.ok(typeof name==='string'&&Buffer.byteLength(name)<=1024&&/^(?:@[A-Za-z0-9][A-Za-z0-9._-]*\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name),'Invalid dependency name')
+   assert.ok(edges.length<maxEdges,'Edge count exceeds its bound')
+   const declarations=[{kind:'dependencies',specifier}],edge=ports.readEdge(node,name,declarations)
+   assert.equal(edge.parent,path);assert.equal(edge.dependency,name);assert.deepEqual(edge.declarations,declarations)
+   assert.equal(edge.status,'present','Missing aliases are not implemented')
+   const target=normalizedPath(edge.target.path,'target path')
+   assert.ok(target.startsWith(rootPrefix+'/'),'Target is outside the selected prefix')
+   retain(edges,edge)
+   if(!queued.has(target)){assert.ok(queued.size<maxNodes,'Node count exceeds its bound');queued.add(target);queue.push(target)}
+  }
+ }
+ const sourceSeal=ports.finish()
+ assert.equal(sourceSeal.complete,true,'Source postread is incomplete')
+ return {nodes,edges,sourceSeal,retainedGraphJsonBytes,maxEncodedBytes,noTotalHeapBoundClaim:true,traversalComplete:true,actualDependencyResolution:false,dependencyGraphAdmitted:false,toolExecutionAdmitted:false}
+}

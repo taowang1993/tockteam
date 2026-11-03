@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "red-08-dependency-name",
+  "head": "c35d112b3325c2bc9d66b518aa96b5bc633e1d65",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:27:20.658Z",
+  "finished": "2026-11-03T00:27:20.797Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 3678,
+      "sha256": "26cfe9d77daae13bc181ca8d4963d51633a8438788a120200f1da4e12e72eb8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3678",
+        "mtimeNs": "1793664514260962946",
+        "ctimeNs": "1793664514260962946"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-name-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-01.test.mjs",
+      "bytes": 2428,
+      "sha256": "85d740f4a24b9370d0c78f178ac5d26bb31ef48cfcaa971faa5e41f6d104c0a9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874748",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2428",
+        "mtimeNs": "1793665280465124534",
+        "ctimeNs": "1793665280465124534"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects a traversal-shaped dependency name before edge access or finishing\nnot ok 1 - rejects a traversal-shaped dependency name before edge access or finishing\n  ---\n  duration_ms: 0.800042\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-01.test.mjs:32:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-01.test.mjs:60:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.123791\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

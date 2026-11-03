@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "GREEN12 native async port preflight",
+  "head": "c35d112b3325c2bc9d66b518aa96b5bc633e1d65",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-async-functions-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:43:36.648Z",
+  "finished": "2026-11-03T00:43:36.789Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 4747,
+      "sha256": "29385b209756a905b218340bfd7f136b4503a0bc2ed39555c59c89d0d1e31f0e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4747",
+        "mtimeNs": "1793666608713730125",
+        "ctimeNs": "1793666608713730125"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-async-functions-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-async-functions-01.test.mjs",
+      "bytes": 3134,
+      "sha256": "5d9995fdda48cf58dc48b755beee40534dc53601c6c6469f4416d39ac1d5697d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521875586",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3134",
+        "mtimeNs": "1793666335636646010",
+        "ctimeNs": "1793666335636646010"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: preflights native async readNode before invoking any ports\nok 1 - preflights native async readNode before invoking any ports\n  ---\n  duration_ms: 1.210084\n  type: 'test'\n  ...\n# Subtest: preflights native async readEdge before invoking any ports\nok 2 - preflights native async readEdge before invoking any ports\n  ---\n  duration_ms: 0.13975\n  type: 'test'\n  ...\n# Subtest: preflights native async finish before invoking any ports\nok 3 - preflights native async finish before invoking any ports\n  ---\n  duration_ms: 0.08675\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.170792\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

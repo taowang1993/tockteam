@@ -1,0 +1,124 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "Node ports regression02 immutable shared seal and fresh repeated postreads",
+  "head": "c35d112b3325c2bc9d66b518aa96b5bc633e1d65",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-boundaries-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:56:01.025Z",
+  "finished": "2026-11-03T00:56:01.206Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 4947,
+      "sha256": "fd931ac2721ede1dc7f8169a2e699f648c600f0b5b31c7ff19858a000dad5042",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4947",
+        "mtimeNs": "1793666680698058693",
+        "ctimeNs": "1793666680698058693"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793667336134171807",
+        "ctimeNs": "1793667336134171807"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-fixture-01.mjs",
+      "bytes": 8443,
+      "sha256": "ba9fe2b46f8bad79f7c2a06c40ecfe67087bfa20765f54cd3da793450ca567f9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876348",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8443",
+        "mtimeNs": "1793667185724843753",
+        "ctimeNs": "1793667185724843753"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs",
+      "bytes": 2827,
+      "sha256": "bfa070fd9118afeefaf57726fe51b619c36d1b5ed0f88e059fdd0e20e7785188",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876119",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2827",
+        "mtimeNs": "1793667109476943430",
+        "ctimeNs": "1793667109476943430"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-boundaries-01.test.mjs",
+      "bytes": 3804,
+      "sha256": "f29f947e58b603b4e6d0ee4ace6310644d2d4a736cc202b7e181e6cf44ca630d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876402",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3804",
+        "mtimeNs": "1793667352807674404",
+        "ctimeNs": "1793667352807674404"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: reads one declared dependency from a private sibling-package fixture\nok 1 - reads one declared dependency from a private sibling-package fixture\n  ---\n  duration_ms: 5.264334\n  type: 'test'\n  ...\n# Subtest: captures a two-node dependency cycle without duplicating nodes\nok 2 - captures a two-node dependency cycle without duplicating nodes\n  ---\n  duration_ms: 5.501416\n  type: 'test'\n  ...\n# Subtest: rejects a missing sibling alias\nok 3 - rejects a missing sibling alias\n  ---\n  duration_ms: 3.072333\n  type: 'test'\n  ...\n# Subtest: rejects a sibling alias target outside the selected prefix before target access\nok 4 - rejects a sibling alias target outside the selected prefix before target access\n  ---\n  duration_ms: 2.426333\n  type: 'test'\n  ...\n# Subtest: rejects an oversized manifest before parsing it\nok 5 - rejects an oversized manifest before parsing it\n  ---\n  duration_ms: 1.834666\n  type: 'test'\n  ...\n# Subtest: rejects a symlink where a regular manifest is required\nok 6 - rejects a symlink where a regular manifest is required\n  ---\n  duration_ms: 1.699958\n  type: 'test'\n  ...\n# Subtest: finish rejects a parent manifest changed after its node and edge were read\nok 7 - finish rejects a parent manifest changed after its node and edge were read\n  ---\n  duration_ms: 2.346042\n  type: 'test'\n  ...\n# Subtest: finish rejects an alias literal replaced after its edge was read\nok 8 - finish rejects an alias literal replaced after its edge was read\n  ---\n  duration_ms: 2.428292\n  type: 'test'\n  ...\n# Subtest: finish rejects a parent directory mode changed after its node and edge were read\nok 9 - finish rejects a parent directory mode changed after its node and edge were read\n  ---\n  duration_ms: 1.903791\n  type: 'test'\n  ...\n# Subtest: a repeated finish rechecks manifests after an earlier complete seal\nok 10 - a repeated finish rechecks manifests after an earlier complete seal\n  ---\n  duration_ms: 2.145542\n  type: 'test'\n  ...\n1..10\n# tests 10\n# suites 0\n# pass 10\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.949875\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

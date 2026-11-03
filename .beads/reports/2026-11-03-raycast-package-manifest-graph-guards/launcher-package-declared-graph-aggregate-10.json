@@ -1,0 +1,348 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "aggregate10 pure53 plus real private-fixture10",
+  "head": "c35d112b3325c2bc9d66b518aa96b5bc633e1d65",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-limit-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-normalized-path-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-path-boundaries-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-limit-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-limit-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-snapshot-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-specifier-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-map-schema-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-async-functions-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-thenable-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-boundaries-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T00:56:09.722Z",
+  "finished": "2026-11-03T00:56:10.008Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.mjs",
+      "bytes": 4947,
+      "sha256": "fd931ac2721ede1dc7f8169a2e699f648c600f0b5b31c7ff19858a000dad5042",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4947",
+        "mtimeNs": "1793666680698058693",
+        "ctimeNs": "1793666680698058693"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.mjs",
+      "bytes": 7833,
+      "sha256": "c3174f608d45bed15a63f862fbde07a7e106e597648c8789e25a643ae1a7b7d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7833",
+        "mtimeNs": "1793667336134171807",
+        "ctimeNs": "1793667336134171807"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-fixture-01.mjs",
+      "bytes": 8443,
+      "sha256": "ba9fe2b46f8bad79f7c2a06c40ecfe67087bfa20765f54cd3da793450ca567f9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876348",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8443",
+        "mtimeNs": "1793667185724843753",
+        "ctimeNs": "1793667185724843753"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-01.test.mjs",
+      "bytes": 1260,
+      "sha256": "4b36b08b42ae173f48ac61d6e5d8fdd5858588934bbabc8f4141c0551fb9e8fd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867194",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1260",
+        "mtimeNs": "1793662664172741914",
+        "ctimeNs": "1793662664172741914"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-edge-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-01.test.mjs",
+      "bytes": 2784,
+      "sha256": "bca531bc49e68e5df6c6cfcbb825001ad2589eef016e94dff94539d1e25daf6c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867351",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2784",
+        "mtimeNs": "1793662856476072478",
+        "ctimeNs": "1793662856476072478"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-limit-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-limit-01.test.mjs",
+      "bytes": 2556,
+      "sha256": "c2559a0a30c9faf8fe1a0fa0d4194b990af370aa2af415f61b000776b0a38441",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521867846",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2556",
+        "mtimeNs": "1793663164426162773",
+        "ctimeNs": "1793663164426162773"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-normalized-path-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-normalized-path-01.test.mjs",
+      "bytes": 1308,
+      "sha256": "7cc8ebf62ed33faa0e6c8dc70755e3d9d896378b5b132356edb5a874c36d30d3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521868189",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1308",
+        "mtimeNs": "1793663432496380417",
+        "ctimeNs": "1793663432496380417"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-path-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-path-boundaries-01.test.mjs",
+      "bytes": 4038,
+      "sha256": "62e21a9945ab9afca340ca3d3775712b6cd53a70abfec65254d2a633543b1df2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872695",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4038",
+        "mtimeNs": "1793663618150418595",
+        "ctimeNs": "1793663618150418595"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-edge-limit-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-edge-limit-01.test.mjs",
+      "bytes": 2559,
+      "sha256": "95276c74bafa2d735cfe7dac6c81b81180131f1fbc38dc939cf6b9395e463c64",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521872869",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2559",
+        "mtimeNs": "1793663733157879364",
+        "ctimeNs": "1793663733157879364"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-encoded-limit-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-encoded-limit-01.test.mjs",
+      "bytes": 3650,
+      "sha256": "fc0e438b03d663b29771c14d555f4b317d2cd2b5b0b7292f4876443bbe5e03a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521873662",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3650",
+        "mtimeNs": "1793664153446879266",
+        "ctimeNs": "1793664153446879266"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-snapshot-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-snapshot-01.test.mjs",
+      "bytes": 4024,
+      "sha256": "a8ea2120fba6f3b1b20d74464087af2dac00a373733ab39b00a203843a39bc5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874576",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4024",
+        "mtimeNs": "1793664911159569260",
+        "ctimeNs": "1793664911159569260"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-name-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-name-01.test.mjs",
+      "bytes": 2428,
+      "sha256": "85d740f4a24b9370d0c78f178ac5d26bb31ef48cfcaa971faa5e41f6d104c0a9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521874748",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2428",
+        "mtimeNs": "1793665280465124534",
+        "ctimeNs": "1793665280465124534"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-specifier-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-specifier-01.test.mjs",
+      "bytes": 4611,
+      "sha256": "28b1fcd505734c88617e40e18199516379631feab2fd6ce79607bbe6fd86030f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521875350",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4611",
+        "mtimeNs": "1793665883758098964",
+        "ctimeNs": "1793665883758098964"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-map-schema-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-map-schema-01.test.mjs",
+      "bytes": 2539,
+      "sha256": "b2f1d4f39e01649e0893d093a9cf6710e38a21cdf52c1b5ee307a408e5aa58c3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521875418",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2539",
+        "mtimeNs": "1793665984538623503",
+        "ctimeNs": "1793665984538623503"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-kinds-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-kinds-01.test.mjs",
+      "bytes": 3150,
+      "sha256": "842ddf35f55df0e72073ee1a2d5dffc833345d9d82f94b0ca6446789fc35f643",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521875502",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3150",
+        "mtimeNs": "1793666253487141619",
+        "ctimeNs": "1793666253487141619"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-async-functions-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-async-functions-01.test.mjs",
+      "bytes": 3134,
+      "sha256": "5d9995fdda48cf58dc48b755beee40534dc53601c6c6469f4416d39ac1d5697d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521875586",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3134",
+        "mtimeNs": "1793666335636646010",
+        "ctimeNs": "1793666335636646010"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-thenable-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-thenable-01.test.mjs",
+      "bytes": 3198,
+      "sha256": "336b9b3e03a15a569ff4a6fee5e89a18552d358b364a200e84ed5771f20a3d99",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876012",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3198",
+        "mtimeNs": "1793666654055485258",
+        "ctimeNs": "1793666654055485258"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-01.test.mjs",
+      "bytes": 2827,
+      "sha256": "bfa070fd9118afeefaf57726fe51b619c36d1b5ed0f88e059fdd0e20e7785188",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876119",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2827",
+        "mtimeNs": "1793667109476943430",
+        "ctimeNs": "1793667109476943430"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-node-ports-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-node-ports-boundaries-01.test.mjs",
+      "bytes": 3804,
+      "sha256": "f29f947e58b603b4e6d0ee4ace6310644d2d4a736cc202b7e181e6cf44ca630d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521876402",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3804",
+        "mtimeNs": "1793667352807674404",
+        "ctimeNs": "1793667352807674404"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: records an isolated seed as a sealed read-only declaration candidate\nok 1 - records an isolated seed as a sealed read-only declaration candidate\n  ---\n  duration_ms: 0.868625\n  type: 'test'\n  ...\n# Subtest: preflights native async readNode before invoking any ports\nok 2 - preflights native async readNode before invoking any ports\n  ---\n  duration_ms: 1.522084\n  type: 'test'\n  ...\n# Subtest: preflights native async readEdge before invoking any ports\nok 3 - preflights native async readEdge before invoking any ports\n  ---\n  duration_ms: 0.161041\n  type: 'test'\n  ...\n# Subtest: preflights native async finish before invoking any ports\nok 4 - preflights native async finish before invoking any ports\n  ---\n  duration_ms: 0.118708\n  type: 'test'\n  ...\n# Subtest: collects one declared sibling dependency as a sealed, non-admitted graph candidate\nok 5 - collects one declared sibling dependency as a sealed, non-admitted graph candidate\n  ---\n  duration_ms: 1.33875\n  type: 'test'\n  ...\n# Subtest: rejects an exhausted edge budget before reading an edge or finishing\nok 6 - rejects an exhausted edge budget before reading an edge or finishing\n  ---\n  duration_ms: 1.249916\n  type: 'test'\n  ...\n# Subtest: rejects an edge that exceeds the encoded graph budget before reading the leaf\nok 7 - rejects an edge that exceeds the encoded graph budget before reading the leaf\n  ---\n  duration_ms: 1.671958\n  type: 'test'\n  ...\n# Subtest: accepts an inclusive exact encoded graph budget and reports retained JSON bytes\nok 8 - accepts an inclusive exact encoded graph budget and reports retained JSON bytes\n  ---\n  duration_ms: 0.333833\n  type: 'test'\n  ...\n# Subtest: merges three declaration kinds for one package into one raw alias lookup\nok 9 - merges three declaration kinds for one package into one raw alias lookup\n  ---\n  duration_ms: 1.358\n  type: 'test'\n  ...\n# Subtest: rejects null dependencies declaration map before edge access\nok 10 - rejects null dependencies declaration map before edge access\n  ---\n  duration_ms: 1.338667\n  type: 'test'\n  ...\n# Subtest: rejects number dependencies declaration map before edge access\nok 11 - rejects number dependencies declaration map before edge access\n  ---\n  duration_ms: 0.193208\n  type: 'test'\n  ...\n# Subtest: rejects boolean dependencies declaration map before edge access\nok 12 - rejects boolean dependencies declaration map before edge access\n  ---\n  duration_ms: 0.1025\n  type: 'test'\n  ...\n# Subtest: rejects array dependencies declaration map before edge access\nok 13 - rejects array dependencies declaration map before edge access\n  ---\n  duration_ms: 0.082416\n  type: 'test'\n  ...\n# Subtest: rejects string dependencies declaration map before edge access\nok 14 - rejects string dependencies declaration map before edge access\n  ---\n  duration_ms: 0.091625\n  type: 'test'\n  ...\n# Subtest: rejects null optionalDependencies declaration map before edge access\nok 15 - rejects null optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.141625\n  type: 'test'\n  ...\n# Subtest: rejects number optionalDependencies declaration map before edge access\nok 16 - rejects number optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.157583\n  type: 'test'\n  ...\n# Subtest: rejects boolean optionalDependencies declaration map before edge access\nok 17 - rejects boolean optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.106875\n  type: 'test'\n  ...\n# Subtest: rejects array optionalDependencies declaration map before edge access\nok 18 - rejects array optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.118833\n  type: 'test'\n  ...\n# Subtest: rejects string optionalDependencies declaration map before edge access\nok 19 - rejects string optionalDependencies declaration map before edge access\n  ---\n  duration_ms: 0.202792\n  type: 'test'\n  ...\n# Subtest: rejects null peerDependencies declaration map before edge access\nok 20 - rejects null peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.596209\n  type: 'test'\n  ...\n# Subtest: rejects number peerDependencies declaration map before edge access\nok 21 - rejects number peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.120375\n  type: 'test'\n  ...\n# Subtest: rejects boolean peerDependencies declaration map before edge access\nok 22 - rejects boolean peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.081\n  type: 'test'\n  ...\n# Subtest: rejects array peerDependencies declaration map before edge access\nok 23 - rejects array peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.156084\n  type: 'test'\n  ...\n# Subtest: rejects string peerDependencies declaration map before edge access\nok 24 - rejects string peerDependencies declaration map before edge access\n  ---\n  duration_ms: 0.079125\n  type: 'test'\n  ...\n# Subtest: accepts absent dependency declaration maps for an isolated node\nok 25 - accepts absent dependency declaration maps for an isolated node\n  ---\n  duration_ms: 0.113834\n  type: 'test'\n  ...\n# Subtest: rejects a traversal-shaped dependency name before edge access or finishing\nok 26 - rejects a traversal-shaped dependency name before edge access or finishing\n  ---\n  duration_ms: 1.208292\n  type: 'test'\n  ...\n# Subtest: rejects a node limit before reading the second distinct node or finishing\nok 27 - rejects a node limit before reading the second distinct node or finishing\n  ---\n  duration_ms: 1.299167\n  type: 'test'\n  ...\n# Subtest: reads one declared dependency from a private sibling-package fixture\nok 28 - reads one declared dependency from a private sibling-package fixture\n  ---\n  duration_ms: 6.360416\n  type: 'test'\n  ...\n# Subtest: captures a two-node dependency cycle without duplicating nodes\nok 29 - captures a two-node dependency cycle without duplicating nodes\n  ---\n  duration_ms: 6.282042\n  type: 'test'\n  ...\n# Subtest: rejects a missing sibling alias\nok 30 - rejects a missing sibling alias\n  ---\n  duration_ms: 2.880166\n  type: 'test'\n  ...\n# Subtest: rejects a sibling alias target outside the selected prefix before target access\nok 31 - rejects a sibling alias target outside the selected prefix before target access\n  ---\n  duration_ms: 2.985041\n  type: 'test'\n  ...\n# Subtest: rejects an oversized manifest before parsing it\nok 32 - rejects an oversized manifest before parsing it\n  ---\n  duration_ms: 2.297875\n  type: 'test'\n  ...\n# Subtest: rejects a symlink where a regular manifest is required\nok 33 - rejects a symlink where a regular manifest is required\n  ---\n  duration_ms: 1.999958\n  type: 'test'\n  ...\n# Subtest: finish rejects a parent manifest changed after its node and edge were read\nok 34 - finish rejects a parent manifest changed after its node and edge were read\n  ---\n  duration_ms: 2.938166\n  type: 'test'\n  ...\n# Subtest: finish rejects an alias literal replaced after its edge was read\nok 35 - finish rejects an alias literal replaced after its edge was read\n  ---\n  duration_ms: 3.360833\n  type: 'test'\n  ...\n# Subtest: finish rejects a parent directory mode changed after its node and edge were read\nok 36 - finish rejects a parent directory mode changed after its node and edge were read\n  ---\n  duration_ms: 2.651166\n  type: 'test'\n  ...\n# Subtest: a repeated finish rechecks manifests after an earlier complete seal\nok 37 - a repeated finish rechecks manifests after an earlier complete seal\n  ---\n  duration_ms: 2.804291\n  type: 'test'\n  ...\n# Subtest: rejects a prefix-matching traversal seed before reading or finishing\nok 38 - rejects a prefix-matching traversal seed before reading or finishing\n  ---\n  duration_ms: 0.918958\n  type: 'test'\n  ...\n# Subtest: rejects a relative matching root prefix\nok 39 - rejects a relative matching root prefix\n  ---\n  duration_ms: 0.9865\n  type: 'test'\n  ...\n# Subtest: rejects an empty prefix with an absolute seed\nok 40 - rejects an empty prefix with an absolute seed\n  ---\n  duration_ms: 0.12175\n  type: 'test'\n  ...\n# Subtest: rejects NUL in a matching prefix and seed\nok 41 - rejects NUL in a matching prefix and seed\n  ---\n  duration_ms: 0.1465\n  type: 'test'\n  ...\n# Subtest: rejects an unpaired surrogate in a matching prefix and seed\nok 42 - rejects an unpaired surrogate in a matching prefix and seed\n  ---\n  duration_ms: 0.092834\n  type: 'test'\n  ...\n# Subtest: rejects a prefix longer than 4,096 UTF-8 bytes\nok 43 - rejects a prefix longer than 4,096 UTF-8 bytes\n  ---\n  duration_ms: 0.073833\n  type: 'test'\n  ...\n# Subtest: rejects a prefix with 65 path components\nok 44 - rejects a prefix with 65 path components\n  ---\n  duration_ms: 0.074417\n  type: 'test'\n  ...\n# Subtest: rejects NUL in the seed suffix\nok 45 - rejects NUL in the seed suffix\n  ---\n  duration_ms: 0.07575\n  type: 'test'\n  ...\n# Subtest: rejects an unpaired surrogate in the seed suffix\nok 46 - rejects an unpaired surrogate in the seed suffix\n  ---\n  duration_ms: 0.082917\n  type: 'test'\n  ...\n# Subtest: rejects a seed path exactly 4,097 UTF-8 bytes long\nok 47 - rejects a seed path exactly 4,097 UTF-8 bytes long\n  ---\n  duration_ms: 0.181042\n  type: 'test'\n  ...\n# Subtest: rejects a seed path with 65 components\nok 48 - rejects a seed path with 65 components\n  ---\n  duration_ms: 0.158084\n  type: 'test'\n  ...\n# Subtest: accepts a normalized package path under a valid Unicode prefix\nok 49 - accepts a normalized package path under a valid Unicode prefix\n  ---\n  duration_ms: 0.51775\n  type: 'test'\n  ...\n# Subtest: retains original node and edge snapshots when readEdge mutates its raw parent node\nok 50 - retains original node and edge snapshots when readEdge mutates its raw parent node\n  ---\n  duration_ms: 1.539958\n  type: 'test'\n  ...\n# Subtest: retains original snapshots and exact byte metric when finish mutates its raw edge\nok 51 - retains original snapshots and exact byte metric when finish mutates its raw edge\n  ---\n  duration_ms: 0.32825\n  type: 'test'\n  ...\n# Subtest: rejects an object dependency specifier before edge access\nok 52 - rejects an object dependency specifier before edge access\n  ---\n  duration_ms: 1.896417\n  type: 'test'\n  ...\n# Subtest: rejects a null dependency specifier before edge access\nok 53 - rejects a null dependency specifier before edge access\n  ---\n  duration_ms: 0.213333\n  type: 'test'\n  ...\n# Subtest: rejects a numeric dependency specifier before edge access\nok 54 - rejects a numeric dependency specifier before edge access\n  ---\n  duration_ms: 0.160625\n  type: 'test'\n  ...\n# Subtest: rejects an array dependency specifier before edge access\nok 55 - rejects an array dependency specifier before edge access\n  ---\n  duration_ms: 0.1125\n  type: 'test'\n  ...\n# Subtest: rejects an empty dependency specifier before edge access\nok 56 - rejects an empty dependency specifier before edge access\n  ---\n  duration_ms: 0.103833\n  type: 'test'\n  ...\n# Subtest: rejects NUL in a dependency specifier before edge access\nok 57 - rejects NUL in a dependency specifier before edge access\n  ---\n  duration_ms: 0.11275\n  type: 'test'\n  ...\n# Subtest: rejects an unpaired surrogate dependency specifier before edge access\nok 58 - rejects an unpaired surrogate dependency specifier before edge access\n  ---\n  duration_ms: 0.114833\n  type: 'test'\n  ...\n# Subtest: rejects a dependency specifier longer than 4,096 bytes before edge access\nok 59 - rejects a dependency specifier longer than 4,096 bytes before edge access\n  ---\n  duration_ms: 0.080875\n  type: 'test'\n  ...\n# Subtest: preserves an opaque specifier and scoped dependency name without semver admission\nok 60 - preserves an opaque specifier and scoped dependency name without semver admission\n  ---\n  duration_ms: 0.234709\n  type: 'test'\n  ...\n# Subtest: rejects a thenable readNode result without invoking then or later ports\nok 61 - rejects a thenable readNode result without invoking then or later ports\n  ---\n  duration_ms: 1.299333\n  type: 'test'\n  ...\n# Subtest: rejects a thenable readEdge result without invoking then or later ports\nok 62 - rejects a thenable readEdge result without invoking then or later ports\n  ---\n  duration_ms: 0.19675\n  type: 'test'\n  ...\n# Subtest: rejects a thenable finish result without invoking then\nok 63 - rejects a thenable finish result without invoking then\n  ---\n  duration_ms: 0.17675\n  type: 'test'\n  ...\n1..63\n# tests 63\n# suites 0\n# pass 63\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 168.436667\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}
