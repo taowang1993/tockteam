@@ -1,0 +1,59 @@
+{
+  "schema": "launcher-package-multiple-roots-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "text": "Findings: 0. The indexed-snapshot fix resolves the prior P3 in both helpers. Each reads the seed array's length once, validates the1-10bound, and copies by numeric index, so a custom iterator cannot add roots or bypass reachability checks. I reviewed current sources against preserved prior versions, the two-case regression, its saved RED/GREEN receipts and finalaggregate. The same regression failed0/2 before and passed2/2 after thefix; the final aggregate reports14/14 across7files with no skips or cancellations. All three review references applied; no reruns, actual-filesystem query, installed-package resolution or package-execution admission.",
+  "findings": [],
+  "currentCollector": {
+    "name": "launcher-package-declared-graph-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03.mjs",
+    "bytes": 5927,
+    "sha256": "cac301fc1403956166672cf353f7677a37e87c0f9d2d2dbf305cb0f72a01495a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891576",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5927",
+      "mtimeNs": "1793681329850144132",
+      "ctimeNs": "1793681329850144132"
+    }
+  },
+  "currentReadSet": {
+    "name": "launcher-package-declared-graph-read-set-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02.mjs",
+    "bytes": 10359,
+    "sha256": "2696dd1e093d3bff6b6c8675f2b14fb891fd89dd7e1aeda98dfbd64ef685b6e7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521896669",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10359",
+      "mtimeNs": "1793681329853787977",
+      "ctimeNs": "1793681329853787977"
+    }
+  },
+  "aggregate": {
+    "name": "launcher-package-multi-root-preparation-aggregate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-preparation-aggregate-02.json",
+    "bytes": 10911,
+    "sha256": "219a30c8c3898600804e234d54b82e58a231b7e90ecd44aa44a8c942e3967ac3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521897517",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10911",
+      "mtimeNs": "1793681354282532887",
+      "ctimeNs": "1793681354282532887"
+    }
+  },
+  "actualDataQueryRun": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "launcher-package-multi-root-iterator-fix/v1",
+  "priority": "P3",
+  "finding": "Array.from on the input array could execute a custom iterator and replace or enlarge the validated seed list",
+  "reviewer": "/root/saved_link_graph_review",
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "preservedCollector": {
+    "name": "launcher-package-declared-graph-03-before-indexed-roots-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03-before-indexed-roots-01.mjs",
+    "bytes": 5794,
+    "sha256": "4ab38cf536832f37e14a1816fff3637a569759a156c2d5c5e0ad5f15b0151c65",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521897500",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5794",
+      "mtimeNs": "1793681329842019011",
+      "ctimeNs": "1793681329842019011"
+    }
+  },
+  "preservedReadSet": {
+    "name": "launcher-package-declared-graph-read-set-02-before-indexed-seeds-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02-before-indexed-seeds-01.mjs",
+    "bytes": 10228,
+    "sha256": "680fabe7c0fd7988212286bc79606611bb9daddc0053eb0e1fd4e9f76422fb4c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521897501",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10228",
+      "mtimeNs": "1793681329846115863",
+      "ctimeNs": "1793681329846115863"
+    }
+  },
+  "nextCollector": {
+    "name": "launcher-package-declared-graph-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03.mjs",
+    "bytes": 5927,
+    "sha256": "cac301fc1403956166672cf353f7677a37e87c0f9d2d2dbf305cb0f72a01495a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891576",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5927",
+      "mtimeNs": "1793681329850144132",
+      "ctimeNs": "1793681329850144132"
+    }
+  },
+  "nextReadSet": {
+    "name": "launcher-package-declared-graph-read-set-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02.mjs",
+    "bytes": 10359,
+    "sha256": "2696dd1e093d3bff6b6c8675f2b14fb891fd89dd7e1aeda98dfbd64ef685b6e7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521896669",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10359",
+      "mtimeNs": "1793681329853787977",
+      "ctimeNs": "1793681329853787977"
+    }
+  },
+  "remedy": "Capture and validate count once; snapshot the indexed elements using a fresh non-iterable array-like object",
+  "actualJsonDerivedInputsAffected": false,
+  "noRealDataQueryRun": true
+}

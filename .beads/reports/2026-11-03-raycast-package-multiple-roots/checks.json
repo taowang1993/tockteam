@@ -1,0 +1,977 @@
+{
+  "schema": "launcher-package-multiple-roots-publication-checks/v1",
+  "head": "0f3a7209f1f4ce3435a64891fdea373b17435865",
+  "scope": "Pure multi-root collector and read-set reconciliation; synthetic fixture evidence only",
+  "root": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots",
+  "files": [
+    {
+      "name": "launcher-package-declared-graph-03.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-03.mjs",
+      "bytes": 5927,
+      "sha256": "cac301fc1403956166672cf353f7677a37e87c0f9d2d2dbf305cb0f72a01495a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897707",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5927",
+        "mtimeNs": "1793681569979669865",
+        "ctimeNs": "1793681569979669865"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03.mjs",
+        "bytes": 5927,
+        "sha256": "cac301fc1403956166672cf353f7677a37e87c0f9d2d2dbf305cb0f72a01495a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521891576",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5927",
+          "mtimeNs": "1793681329850144132",
+          "ctimeNs": "1793681329850144132"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-02.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-02.mjs",
+      "bytes": 10359,
+      "sha256": "2696dd1e093d3bff6b6c8675f2b14fb891fd89dd7e1aeda98dfbd64ef685b6e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897708",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10359",
+        "mtimeNs": "1793681569984520895",
+        "ctimeNs": "1793681569984520895"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02.mjs",
+        "bytes": 10359,
+        "sha256": "2696dd1e093d3bff6b6c8675f2b14fb891fd89dd7e1aeda98dfbd64ef685b6e7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896669",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10359",
+          "mtimeNs": "1793681329853787977",
+          "ctimeNs": "1793681329853787977"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-read-set-fixture-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-read-set-fixture-01.mjs",
+      "bytes": 2833,
+      "sha256": "a49593ea84944d60703b3e6e22996d1176783477ebde855a13dd332360b5ae62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897709",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2833",
+        "mtimeNs": "1793681569988326535",
+        "ctimeNs": "1793681569988326535"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-read-set-fixture-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-read-set-fixture-01.mjs",
+        "bytes": 2833,
+        "sha256": "a49593ea84944d60703b3e6e22996d1176783477ebde855a13dd332360b5ae62",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896632",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2833",
+          "mtimeNs": "1793680387139929435",
+          "ctimeNs": "1793680387139929435"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "bytes": 3807,
+      "sha256": "fcd6915680e448cd10fd2d3b092548e61c27b8dd9529a0356ade1e87caf7125c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897710",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3807",
+        "mtimeNs": "1793681569992473222",
+        "ctimeNs": "1793681569992473222"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-multi-roots-03.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-03.test.mjs",
+        "bytes": 3807,
+        "sha256": "fcd6915680e448cd10fd2d3b092548e61c27b8dd9529a0356ade1e87caf7125c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521891425",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3807",
+          "mtimeNs": "1793679858818156169",
+          "ctimeNs": "1793679858818156169"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "bytes": 3974,
+      "sha256": "1a66f94cc0e3a3ececf9a21c9067c9e5e8e7dae3ac81a18ab83b278e5dea4ea2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897711",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3974",
+        "mtimeNs": "1793681569996479865",
+        "ctimeNs": "1793681569996479865"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+        "bytes": 3974,
+        "sha256": "1a66f94cc0e3a3ececf9a21c9067c9e5e8e7dae3ac81a18ab83b278e5dea4ea2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521891598",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3974",
+          "mtimeNs": "1793680122317149598",
+          "ctimeNs": "1793680122317149598"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "bytes": 1097,
+      "sha256": "75ba9a8f32ac5ee809ac5e5bc9978720a4779ba1f71f8cbe946222a2e66d0545",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897712",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1097",
+        "mtimeNs": "1793681570000328880",
+        "ctimeNs": "1793681570000328880"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+        "bytes": 1097,
+        "sha256": "75ba9a8f32ac5ee809ac5e5bc9978720a4779ba1f71f8cbe946222a2e66d0545",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896487",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1097",
+          "mtimeNs": "1793680228026892344",
+          "ctimeNs": "1793680228026892344"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "bytes": 1348,
+      "sha256": "0843bd4b68323ebdbedc74b40ecc4e52d6a8534dfaae0d1b2d70feb8e1b20423",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897713",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1348",
+        "mtimeNs": "1793681570004290148",
+        "ctimeNs": "1793681570004290148"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+        "bytes": 1348,
+        "sha256": "0843bd4b68323ebdbedc74b40ecc4e52d6a8534dfaae0d1b2d70feb8e1b20423",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896633",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1348",
+          "mtimeNs": "1793680387141843331",
+          "ctimeNs": "1793680387141843331"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "bytes": 5094,
+      "sha256": "f19dcddf71f97306128528df0b28163a687eeec4365d52232cbf35bd51319bb9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897714",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5094",
+        "mtimeNs": "1793681570008276457",
+        "ctimeNs": "1793681570008276457"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+        "bytes": 5094,
+        "sha256": "f19dcddf71f97306128528df0b28163a687eeec4365d52232cbf35bd51319bb9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896712",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5094",
+          "mtimeNs": "1793680690478667074",
+          "ctimeNs": "1793680690478667074"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "bytes": 1764,
+      "sha256": "85c9407830200190c85aa8922c642db990596cd9306bc0a7996e7fad3197053f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897715",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1764",
+        "mtimeNs": "1793681570012137931",
+        "ctimeNs": "1793681570012137931"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+        "bytes": 1764,
+        "sha256": "85c9407830200190c85aa8922c642db990596cd9306bc0a7996e7fad3197053f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897264",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1764",
+          "mtimeNs": "1793680902188066854",
+          "ctimeNs": "1793680902188066854"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "bytes": 1466,
+      "sha256": "59d93ac213c55493083c60591c2332b4de217c4af91fc815ce1bbfd3ee5cbd5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897716",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1466",
+        "mtimeNs": "1793681570016224992",
+        "ctimeNs": "1793681570016224992"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+        "bytes": 1466,
+        "sha256": "59d93ac213c55493083c60591c2332b4de217c4af91fc815ce1bbfd3ee5cbd5a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897468",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1466",
+          "mtimeNs": "1793681262700408744",
+          "ctimeNs": "1793681262700408744"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-03-single-seed-before-multi-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-03-single-seed-before-multi-01.mjs",
+      "bytes": 5435,
+      "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897717",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5435",
+        "mtimeNs": "1793681570020161801",
+        "ctimeNs": "1793681570020161801"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-03-single-seed-before-multi-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03-single-seed-before-multi-01.mjs",
+        "bytes": 5435,
+        "sha256": "2d126a64af5b91452a1b800a2ce4856a205a034c4b637cf4b76dc4402e091015",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896451",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5435",
+          "mtimeNs": "1793680176405500312",
+          "ctimeNs": "1793680176405500312"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-02-first-seed-before-forest-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-02-first-seed-before-forest-01.mjs",
+      "bytes": 9903,
+      "sha256": "be23fd3d89ea013de13aa64c071fb6d258a2734a68eb7205e9886f3246906002",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897718",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9903",
+        "mtimeNs": "1793681570024255945",
+        "ctimeNs": "1793681570024255945"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-02-first-seed-before-forest-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02-first-seed-before-forest-01.mjs",
+        "bytes": 9903,
+        "sha256": "be23fd3d89ea013de13aa64c071fb6d258a2734a68eb7205e9886f3246906002",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897245",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9903",
+          "mtimeNs": "1793680866331428048",
+          "ctimeNs": "1793680866331428048"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-guards-before-realm-check-02.test.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-multi-roots-guards-before-realm-check-02.test.mjs",
+      "bytes": 5052,
+      "sha256": "62eaad15d646741d06a3a751622078e51786230aba98e6680574278beb4224b6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897719",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5052",
+        "mtimeNs": "1793681570028167670",
+        "ctimeNs": "1793681570028167670"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-multi-roots-guards-before-realm-check-02.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-guards-before-realm-check-02.test.mjs",
+        "bytes": 5052,
+        "sha256": "62eaad15d646741d06a3a751622078e51786230aba98e6680574278beb4224b6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896856",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5052",
+          "mtimeNs": "1793680690474797199",
+          "ctimeNs": "1793680690474797199"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-03-before-indexed-roots-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-03-before-indexed-roots-01.mjs",
+      "bytes": 5794,
+      "sha256": "4ab38cf536832f37e14a1816fff3637a569759a156c2d5c5e0ad5f15b0151c65",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897720",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5794",
+        "mtimeNs": "1793681570032143062",
+        "ctimeNs": "1793681570032143062"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-03-before-indexed-roots-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03-before-indexed-roots-01.mjs",
+        "bytes": 5794,
+        "sha256": "4ab38cf536832f37e14a1816fff3637a569759a156c2d5c5e0ad5f15b0151c65",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897500",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5794",
+          "mtimeNs": "1793681329842019011",
+          "ctimeNs": "1793681329842019011"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-02-before-indexed-seeds-01.mjs",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-02-before-indexed-seeds-01.mjs",
+      "bytes": 10228,
+      "sha256": "680fabe7c0fd7988212286bc79606611bb9daddc0053eb0e1fd4e9f76422fb4c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897721",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10228",
+        "mtimeNs": "1793681570036155122",
+        "ctimeNs": "1793681570036155122"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-02-before-indexed-seeds-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02-before-indexed-seeds-01.mjs",
+        "bytes": 10228,
+        "sha256": "680fabe7c0fd7988212286bc79606611bb9daddc0053eb0e1fd4e9f76422fb4c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897501",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10228",
+          "mtimeNs": "1793681329846115863",
+          "ctimeNs": "1793681329846115863"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-red-03.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-multi-roots-red-03.json",
+      "bytes": 3709,
+      "sha256": "780f09496400f458621a2c109a0486fc31ba61b201c8a04438867f9da3012848",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897722",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3709",
+        "mtimeNs": "1793681570040173848",
+        "ctimeNs": "1793681570040173848"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-multi-roots-red-03.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-red-03.json",
+        "bytes": 3709,
+        "sha256": "780f09496400f458621a2c109a0486fc31ba61b201c8a04438867f9da3012848",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521891606",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3709",
+          "mtimeNs": "1793680129734016922",
+          "ctimeNs": "1793680129734016922"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-green-03.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-multi-roots-green-03.json",
+      "bytes": 2807,
+      "sha256": "815bb1650f0ae2a810323f441b41b7e5be7e6dc8d467ce38dcc4ae30ea2f7e4d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897723",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2807",
+        "mtimeNs": "1793681570044136991",
+        "ctimeNs": "1793681570044136991"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-multi-roots-green-03.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-green-03.json",
+        "bytes": 2807,
+        "sha256": "815bb1650f0ae2a810323f441b41b7e5be7e6dc8d467ce38dcc4ae30ea2f7e4d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896453",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2807",
+          "mtimeNs": "1793680176854939374",
+          "ctimeNs": "1793680176854939374"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-red-02.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-multi-roots-red-02.json",
+      "bytes": 4355,
+      "sha256": "8eeb7ca645e85563e0de76cd9709cbf9024e2e1956efa17c91dab54452cea58c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897724",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4355",
+        "mtimeNs": "1793681570048062632",
+        "ctimeNs": "1793681570048062632"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-multi-roots-red-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-red-02.json",
+        "bytes": 4355,
+        "sha256": "8eeb7ca645e85563e0de76cd9709cbf9024e2e1956efa17c91dab54452cea58c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897224",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4355",
+          "mtimeNs": "1793680849134423215",
+          "ctimeNs": "1793680849134423215"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-green-02.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-read-set-multi-roots-green-02.json",
+      "bytes": 3407,
+      "sha256": "bfad30439f34240b604e3e5fc2cf2772840d302b14ced0af383c35704db4eefc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897725",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3407",
+        "mtimeNs": "1793681570052231819",
+        "ctimeNs": "1793681570052231819"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-read-set-multi-roots-green-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-green-02.json",
+        "bytes": 3407,
+        "sha256": "bfad30439f34240b604e3e5fc2cf2772840d302b14ced0af383c35704db4eefc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897247",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3407",
+          "mtimeNs": "1793680866704890750",
+          "ctimeNs": "1793680866704890750"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-red-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-iterator-red-01.json",
+      "bytes": 5740,
+      "sha256": "11e7c099acc131ab2598e4d6196eedd1eca1eedd1f308019762adc1d97fb1d55",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897726",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5740",
+        "mtimeNs": "1793681570056153878",
+        "ctimeNs": "1793681570056153878"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-iterator-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-red-01.json",
+        "bytes": 5740,
+        "sha256": "11e7c099acc131ab2598e4d6196eedd1eca1eedd1f308019762adc1d97fb1d55",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897477",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5740",
+          "mtimeNs": "1793681291658008867",
+          "ctimeNs": "1793681291658008867"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-green-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-iterator-green-01.json",
+      "bytes": 4142,
+      "sha256": "69fe9dae9ef0cc9a06d3b04020d79db4b384bdf25574b68e041f9dadbf9b60b6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4142",
+        "mtimeNs": "1793681570060394274",
+        "ctimeNs": "1793681570060394274"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-iterator-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-green-01.json",
+        "bytes": 4142,
+        "sha256": "69fe9dae9ef0cc9a06d3b04020d79db4b384bdf25574b68e041f9dadbf9b60b6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897505",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4142",
+          "mtimeNs": "1793681330336656703",
+          "ctimeNs": "1793681330336656703"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-aggregate-03.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-declared-graph-multi-roots-aggregate-03.json",
+      "bytes": 5021,
+      "sha256": "0b037fd1c3a7ff8fe0a1650e1dd39c8034798a4ab59f766941d7b454cfb6ff79",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897728",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5021",
+        "mtimeNs": "1793681570064150747",
+        "ctimeNs": "1793681570064150747"
+      },
+      "source": {
+        "name": "launcher-package-declared-graph-multi-roots-aggregate-03.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-aggregate-03.json",
+        "bytes": 5021,
+        "sha256": "0b037fd1c3a7ff8fe0a1650e1dd39c8034798a4ab59f766941d7b454cfb6ff79",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521896489",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5021",
+          "mtimeNs": "1793680228388922667",
+          "ctimeNs": "1793680228388922667"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-preparation-aggregate-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-preparation-aggregate-01.json",
+      "bytes": 9777,
+      "sha256": "e7733a774b98018cfc3f77844f39df762a0203b1f4589abd515f2575088efc2a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897729",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9777",
+        "mtimeNs": "1793681570068193973",
+        "ctimeNs": "1793681570068193973"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-preparation-aggregate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-preparation-aggregate-01.json",
+        "bytes": 9777,
+        "sha256": "e7733a774b98018cfc3f77844f39df762a0203b1f4589abd515f2575088efc2a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897266",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9777",
+          "mtimeNs": "1793680902593355604",
+          "ctimeNs": "1793680902593355604"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-preparation-aggregate-02.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-preparation-aggregate-02.json",
+      "bytes": 10911,
+      "sha256": "219a30c8c3898600804e234d54b82e58a231b7e90ecd44aa44a8c942e3967ac3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897730",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10911",
+        "mtimeNs": "1793681570072304243",
+        "ctimeNs": "1793681570072304243"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-preparation-aggregate-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-preparation-aggregate-02.json",
+        "bytes": 10911,
+        "sha256": "219a30c8c3898600804e234d54b82e58a231b7e90ecd44aa44a8c942e3967ac3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897517",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10911",
+          "mtimeNs": "1793681354282532887",
+          "ctimeNs": "1793681354282532887"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-preparation-root-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-preparation-root-review-01.json",
+      "bytes": 7002,
+      "sha256": "deca2592fdf25e0d3fdc53ed91fb496c60149b189967ba7bdde8b423ed9eeede",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897731",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7002",
+        "mtimeNs": "1793681570076286385",
+        "ctimeNs": "1793681570076286385"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-preparation-root-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-preparation-root-review-01.json",
+        "bytes": 7002,
+        "sha256": "deca2592fdf25e0d3fdc53ed91fb496c60149b189967ba7bdde8b423ed9eeede",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897319",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7002",
+          "mtimeNs": "1793681018117538337",
+          "ctimeNs": "1793681018117538337"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-preparation-root-review-02.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-preparation-root-review-02.json",
+      "bytes": 6955,
+      "sha256": "c2665509665948af176a87f9e76dbfcaef839d0a158d75498e0842514075c690",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897732",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6955",
+        "mtimeNs": "1793681570080284278",
+        "ctimeNs": "1793681570080284278"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-preparation-root-review-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-preparation-root-review-02.json",
+        "bytes": 6955,
+        "sha256": "c2665509665948af176a87f9e76dbfcaef839d0a158d75498e0842514075c690",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897543",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6955",
+          "mtimeNs": "1793681423846411651",
+          "ctimeNs": "1793681423846411651"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-finding-and-fix-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-iterator-finding-and-fix-01.json",
+      "bytes": 2735,
+      "sha256": "cdf6af9e57d37614883bfbadb521b1c4b9db4ef8768cfa57000b1e036ebdbbe4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897733",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2735",
+        "mtimeNs": "1793681570084257046",
+        "ctimeNs": "1793681570084257046"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-iterator-finding-and-fix-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-finding-and-fix-01.json",
+        "bytes": 2735,
+        "sha256": "cdf6af9e57d37614883bfbadb521b1c4b9db4ef8768cfa57000b1e036ebdbbe4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897502",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2735",
+          "mtimeNs": "1793681329858789302",
+          "ctimeNs": "1793681329858789302"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-fixture-orchestration-recovery-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multi-root-iterator-fixture-orchestration-recovery-01.json",
+      "bytes": 972,
+      "sha256": "dcf7009a659ea801206b07d2e8ffd0b4dfca3e968be97c73b44699e5dab25085",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897734",
+        "uid": "501",
+        "mode": "33152",
+        "size": "972",
+        "mtimeNs": "1793681570088165812",
+        "ctimeNs": "1793681570088165812"
+      },
+      "source": {
+        "name": "launcher-package-multi-root-iterator-fixture-orchestration-recovery-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-fixture-orchestration-recovery-01.json",
+        "bytes": 972,
+        "sha256": "dcf7009a659ea801206b07d2e8ffd0b4dfca3e968be97c73b44699e5dab25085",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897503",
+          "uid": "501",
+          "mode": "33152",
+          "size": "972",
+          "mtimeNs": "1793681329863618332",
+          "ctimeNs": "1793681329863618332"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multiple-roots-initial-strong-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multiple-roots-initial-strong-review-01.json",
+      "bytes": 1087,
+      "sha256": "54f0c96805d0072208be3715248bf64bc7ce77b09c3e863a1a00e2df3d0fec3d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897735",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1087",
+        "mtimeNs": "1793681570092184331",
+        "ctimeNs": "1793681570092184331"
+      },
+      "source": {
+        "name": "launcher-package-multiple-roots-initial-strong-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multiple-roots-initial-strong-review-01.json",
+        "bytes": 1087,
+        "sha256": "54f0c96805d0072208be3715248bf64bc7ce77b09c3e863a1a00e2df3d0fec3d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897644",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1087",
+          "mtimeNs": "1793681540433115229",
+          "ctimeNs": "1793681540433115229"
+        }
+      }
+    },
+    {
+      "name": "launcher-package-multiple-roots-final-strong-review-01.json",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/launcher-package-multiple-roots-final-strong-review-01.json",
+      "bytes": 2584,
+      "sha256": "0ffcd8b1e416a9cff8e66d984bdd9096498e8202094db81177d46bc4c66c864b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897736",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2584",
+        "mtimeNs": "1793681570096299850",
+        "ctimeNs": "1793681570096299850"
+      },
+      "source": {
+        "name": "launcher-package-multiple-roots-final-strong-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multiple-roots-final-strong-review-01.json",
+        "bytes": 2584,
+        "sha256": "0ffcd8b1e416a9cff8e66d984bdd9096498e8202094db81177d46bc4c66c864b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897645",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2584",
+          "mtimeNs": "1793681540438710146",
+          "ctimeNs": "1793681540438710146"
+        }
+      }
+    },
+    {
+      "name": "report.md",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-03-raycast-package-multiple-roots/report.md",
+      "bytes": 2763,
+      "sha256": "0e2b23b908dd96bbffc08b17b7cb9f0df7cfbbe16a5a22db62997da16f6e02e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897737",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2763",
+        "mtimeNs": "1793681570100157741",
+        "ctimeNs": "1793681570100157741"
+      },
+      "source": {
+        "name": "launcher-package-multiple-roots-report-01.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multiple-roots-report-01.md",
+        "bytes": 2763,
+        "sha256": "0e2b23b908dd96bbffc08b17b7cb9f0df7cfbbe16a5a22db62997da16f6e02e3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521897646",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2763",
+          "mtimeNs": "1793681540442649204",
+          "ctimeNs": "1793681540442649204"
+        }
+      }
+    }
+  ],
+  "expectedNames": [
+    "checks.json",
+    "launcher-package-declared-graph-03-before-indexed-roots-01.mjs",
+    "launcher-package-declared-graph-03-single-seed-before-multi-01.mjs",
+    "launcher-package-declared-graph-03.mjs",
+    "launcher-package-declared-graph-multi-roots-03.test.mjs",
+    "launcher-package-declared-graph-multi-roots-aggregate-03.json",
+    "launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+    "launcher-package-declared-graph-multi-roots-green-03.json",
+    "launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+    "launcher-package-declared-graph-multi-roots-red-03.json",
+    "launcher-package-declared-graph-read-set-02-before-indexed-seeds-01.mjs",
+    "launcher-package-declared-graph-read-set-02-first-seed-before-forest-01.mjs",
+    "launcher-package-declared-graph-read-set-02.mjs",
+    "launcher-package-declared-graph-read-set-multi-roots-green-02.json",
+    "launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+    "launcher-package-declared-graph-read-set-multi-roots-guards-before-realm-check-02.test.mjs",
+    "launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+    "launcher-package-declared-graph-read-set-multi-roots-red-02.json",
+    "launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+    "launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+    "launcher-package-multi-root-iterator-finding-and-fix-01.json",
+    "launcher-package-multi-root-iterator-fixture-orchestration-recovery-01.json",
+    "launcher-package-multi-root-iterator-green-01.json",
+    "launcher-package-multi-root-iterator-red-01.json",
+    "launcher-package-multi-root-preparation-aggregate-01.json",
+    "launcher-package-multi-root-preparation-aggregate-02.json",
+    "launcher-package-multi-root-preparation-root-review-01.json",
+    "launcher-package-multi-root-preparation-root-review-02.json",
+    "launcher-package-multi-root-read-set-fixture-01.mjs",
+    "launcher-package-multiple-roots-final-strong-review-01.json",
+    "launcher-package-multiple-roots-initial-strong-review-01.json",
+    "report.md"
+  ],
+  "sourceFilesVerified": true,
+  "copiedBodiesVerified": true,
+  "noPackageOrInstalledDataExecution": true,
+  "dependencyGraphAdmitted": false,
+  "wholeGoalComplete": false
+}

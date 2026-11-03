@@ -1,0 +1,108 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "multi-root-custom-iterator-regression-genuine-green",
+  "head": "0f3a7209f1f4ce3435a64891fdea373b17435865",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-boundaries-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T04:48:50.180Z",
+  "finished": "2026-11-03T04:48:50.335Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-03.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03.mjs",
+      "bytes": 5927,
+      "sha256": "cac301fc1403956166672cf353f7677a37e87c0f9d2d2dbf305cb0f72a01495a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891576",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5927",
+        "mtimeNs": "1793681329850144132",
+        "ctimeNs": "1793681329850144132"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02.mjs",
+      "bytes": 10359,
+      "sha256": "2696dd1e093d3bff6b6c8675f2b14fb891fd89dd7e1aeda98dfbd64ef685b6e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896669",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10359",
+        "mtimeNs": "1793681329853787977",
+        "ctimeNs": "1793681329853787977"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-read-set-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-read-set-fixture-01.mjs",
+      "bytes": 2833,
+      "sha256": "a49593ea84944d60703b3e6e22996d1176783477ebde855a13dd332360b5ae62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896632",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2833",
+        "mtimeNs": "1793680387139929435",
+        "ctimeNs": "1793680387139929435"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "bytes": 1466,
+      "sha256": "59d93ac213c55493083c60591c2332b4de217c4af91fc815ce1bbfd3ee5cbd5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897468",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1466",
+        "mtimeNs": "1793681262700408744",
+        "ctimeNs": "1793681262700408744"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: collector reads the listed seed instead of consuming an over-limit custom iterator\nok 1 - collector reads the listed seed instead of consuming an over-limit custom iterator\n  ---\n  duration_ms: 1.179584\n  type: 'test'\n  ...\n# Subtest: reconciler cannot gain additional roots from a custom iterator\nok 2 - reconciler cannot gain additional roots from a custom iterator\n  ---\n  duration_ms: 1.971666\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.047917\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

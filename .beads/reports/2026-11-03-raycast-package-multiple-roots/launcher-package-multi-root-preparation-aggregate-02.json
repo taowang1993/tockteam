@@ -1,0 +1,204 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "multi-root-indexed-collector03-read-set02-final-integration-aggregate",
+  "head": "0f3a7209f1f4ce3435a64891fdea373b17435865",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-boundaries-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T04:49:14.085Z",
+  "finished": "2026-11-03T04:49:14.281Z",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-03.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03.mjs",
+      "bytes": 5927,
+      "sha256": "cac301fc1403956166672cf353f7677a37e87c0f9d2d2dbf305cb0f72a01495a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891576",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5927",
+        "mtimeNs": "1793681329850144132",
+        "ctimeNs": "1793681329850144132"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02.mjs",
+      "bytes": 10359,
+      "sha256": "2696dd1e093d3bff6b6c8675f2b14fb891fd89dd7e1aeda98dfbd64ef685b6e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896669",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10359",
+        "mtimeNs": "1793681329853787977",
+        "ctimeNs": "1793681329853787977"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-read-set-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-read-set-fixture-01.mjs",
+      "bytes": 2833,
+      "sha256": "a49593ea84944d60703b3e6e22996d1176783477ebde855a13dd332360b5ae62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896632",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2833",
+        "mtimeNs": "1793680387139929435",
+        "ctimeNs": "1793680387139929435"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "bytes": 3807,
+      "sha256": "fcd6915680e448cd10fd2d3b092548e61c27b8dd9529a0356ade1e87caf7125c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891425",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3807",
+        "mtimeNs": "1793679858818156169",
+        "ctimeNs": "1793679858818156169"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "bytes": 3974,
+      "sha256": "1a66f94cc0e3a3ececf9a21c9067c9e5e8e7dae3ac81a18ab83b278e5dea4ea2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891598",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3974",
+        "mtimeNs": "1793680122317149598",
+        "ctimeNs": "1793680122317149598"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "bytes": 1097,
+      "sha256": "75ba9a8f32ac5ee809ac5e5bc9978720a4779ba1f71f8cbe946222a2e66d0545",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896487",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1097",
+        "mtimeNs": "1793680228026892344",
+        "ctimeNs": "1793680228026892344"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "bytes": 1348,
+      "sha256": "0843bd4b68323ebdbedc74b40ecc4e52d6a8534dfaae0d1b2d70feb8e1b20423",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896633",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1348",
+        "mtimeNs": "1793680387141843331",
+        "ctimeNs": "1793680387141843331"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "bytes": 5094,
+      "sha256": "f19dcddf71f97306128528df0b28163a687eeec4365d52232cbf35bd51319bb9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896712",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5094",
+        "mtimeNs": "1793680690478667074",
+        "ctimeNs": "1793680690478667074"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "bytes": 1764,
+      "sha256": "85c9407830200190c85aa8922c642db990596cd9306bc0a7996e7fad3197053f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897264",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1764",
+        "mtimeNs": "1793680902188066854",
+        "ctimeNs": "1793680902188066854"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "bytes": 1466,
+      "sha256": "59d93ac213c55493083c60591c2332b4de217c4af91fc815ce1bbfd3ee5cbd5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897468",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1466",
+        "mtimeNs": "1793681262700408744",
+        "ctimeNs": "1793681262700408744"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: walks multiple roots in deterministic order and deduplicates a shared cycle\nok 1 - walks multiple roots in deterministic order and deduplicates a shared cycle\n  ---\n  duration_ms: 1.648292\n  type: 'test'\n  ...\n# Subtest: counts every initial root against the later discovered-node bound\nok 2 - counts every initial root against the later discovered-node bound\n  ---\n  duration_ms: 1.140375\n  type: 'test'\n  ...\n# Subtest: rejects invalid seed collections and paths before any port call\nok 3 - rejects invalid seed collections and paths before any port call\n  ---\n  duration_ms: 1.953084\n  type: 'test'\n  ...\n# Subtest: accepts ten distinct dependency-free roots in input order\nok 4 - accepts ten distinct dependency-free roots in input order\n  ---\n  duration_ms: 0.453\n  type: 'test'\n  ...\n# Subtest: snapshots the original roots before a port can mutate the caller array\nok 5 - snapshots the original roots before a port can mutate the caller array\n  ---\n  duration_ms: 0.187958\n  type: 'test'\n  ...\n# Subtest: rejects invalid seed counts, duplicates and node-count overflow\nok 6 - rejects invalid seed counts, duplicates and node-count overflow\n  ---\n  duration_ms: 1.939375\n  type: 'test'\n  ...\n# Subtest: requires graph nodes to begin with all seeds in the supplied order\nok 7 - requires graph nodes to begin with all seeds in the supplied order\n  ---\n  duration_ms: 1.96925\n  type: 'test'\n  ...\n# Subtest: rejects nodes unreachable from the supplied seed set\nok 8 - rejects nodes unreachable from the supplied seed set\n  ---\n  duration_ms: 0.67825\n  type: 'test'\n  ...\n# Subtest: accepts foreign-realm seed arrays for the shared multi-root cycle\nok 9 - accepts foreign-realm seed arrays for the shared multi-root cycle\n  ---\n  duration_ms: 1.084792\n  type: 'test'\n  ...\n# Subtest: reconciles ten independent roots with a complete strict directory and manifest read set\nok 10 - reconciles ten independent roots with a complete strict directory and manifest read set\n  ---\n  duration_ms: 1.041042\n  type: 'test'\n  ...\n# Subtest: reconciles a multi-root shared cycle with a complete read set\nok 11 - reconciles a multi-root shared cycle with a complete read set\n  ---\n  duration_ms: 2.10925\n  type: 'test'\n  ...\n# Subtest: reconciles a collected multi-root graph with its complete synthetic witnesses\nok 12 - reconciles a collected multi-root graph with its complete synthetic witnesses\n  ---\n  duration_ms: 2.434166\n  type: 'test'\n  ...\n# Subtest: collector reads the listed seed instead of consuming an over-limit custom iterator\nok 13 - collector reads the listed seed instead of consuming an over-limit custom iterator\n  ---\n  duration_ms: 1.184958\n  type: 'test'\n  ...\n# Subtest: reconciler cannot gain additional roots from a custom iterator\nok 14 - reconciler cannot gain additional roots from a custom iterator\n  ---\n  duration_ms: 2.126041\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.09625\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

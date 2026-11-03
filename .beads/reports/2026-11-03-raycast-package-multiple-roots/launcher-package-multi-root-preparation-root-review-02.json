@@ -1,0 +1,190 @@
+{
+  "schema": "launcher-package-multi-root-preparation-root-review/v1",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-03.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03.mjs",
+      "bytes": 5927,
+      "sha256": "cac301fc1403956166672cf353f7677a37e87c0f9d2d2dbf305cb0f72a01495a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891576",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5927",
+        "mtimeNs": "1793681329850144132",
+        "ctimeNs": "1793681329850144132"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02.mjs",
+      "bytes": 10359,
+      "sha256": "2696dd1e093d3bff6b6c8675f2b14fb891fd89dd7e1aeda98dfbd64ef685b6e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896669",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10359",
+        "mtimeNs": "1793681329853787977",
+        "ctimeNs": "1793681329853787977"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-read-set-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-read-set-fixture-01.mjs",
+      "bytes": 2833,
+      "sha256": "a49593ea84944d60703b3e6e22996d1176783477ebde855a13dd332360b5ae62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896632",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2833",
+        "mtimeNs": "1793680387139929435",
+        "ctimeNs": "1793680387139929435"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "bytes": 3807,
+      "sha256": "fcd6915680e448cd10fd2d3b092548e61c27b8dd9529a0356ade1e87caf7125c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891425",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3807",
+        "mtimeNs": "1793679858818156169",
+        "ctimeNs": "1793679858818156169"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "bytes": 3974,
+      "sha256": "1a66f94cc0e3a3ececf9a21c9067c9e5e8e7dae3ac81a18ab83b278e5dea4ea2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891598",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3974",
+        "mtimeNs": "1793680122317149598",
+        "ctimeNs": "1793680122317149598"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "bytes": 1097,
+      "sha256": "75ba9a8f32ac5ee809ac5e5bc9978720a4779ba1f71f8cbe946222a2e66d0545",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896487",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1097",
+        "mtimeNs": "1793680228026892344",
+        "ctimeNs": "1793680228026892344"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "bytes": 1348,
+      "sha256": "0843bd4b68323ebdbedc74b40ecc4e52d6a8534dfaae0d1b2d70feb8e1b20423",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896633",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1348",
+        "mtimeNs": "1793680387141843331",
+        "ctimeNs": "1793680387141843331"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "bytes": 5094,
+      "sha256": "f19dcddf71f97306128528df0b28163a687eeec4365d52232cbf35bd51319bb9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896712",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5094",
+        "mtimeNs": "1793680690478667074",
+        "ctimeNs": "1793680690478667074"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "bytes": 1764,
+      "sha256": "85c9407830200190c85aa8922c642db990596cd9306bc0a7996e7fad3197053f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897264",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1764",
+        "mtimeNs": "1793680902188066854",
+        "ctimeNs": "1793680902188066854"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-boundaries-01.test.mjs",
+      "bytes": 1466,
+      "sha256": "59d93ac213c55493083c60591c2332b4de217c4af91fc815ce1bbfd3ee5cbd5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897468",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1466",
+        "mtimeNs": "1793681262700408744",
+        "ctimeNs": "1793681262700408744"
+      }
+    }
+  ],
+  "aggregate": {
+    "name": "launcher-package-multi-root-preparation-aggregate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-preparation-aggregate-02.json",
+    "bytes": 10911,
+    "sha256": "219a30c8c3898600804e234d54b82e58a231b7e90ecd44aa44a8c942e3967ac3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521897517",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10911",
+      "mtimeNs": "1793681354282532887",
+      "ctimeNs": "1793681354282532887"
+    }
+  },
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "priorFinding": "P3 custom input iterators could replace or expand the validated roots",
+  "fix": "Capture a safe count once and snapshot by index through a fresh non-iterable array-like object",
+  "threeGenuineUnchangedFixtureRedGreenCycles": true,
+  "historicalGenuineCycles": 22,
+  "finalTests": 14,
+  "pass": 14,
+  "skipped": 0,
+  "cancelled": 0,
+  "findings": [],
+  "strongFinalReviewPending": true,
+  "actualInstalledDataQueryRun": false,
+  "productionClosureAdmitted": false,
+  "dependencyGraphAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

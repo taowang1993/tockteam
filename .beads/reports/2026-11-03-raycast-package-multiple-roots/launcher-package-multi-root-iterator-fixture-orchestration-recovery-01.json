@@ -1,0 +1,14 @@
+{
+  "error": "TypeError: text is not a function",
+  "phase": "After exclusive fixture save, before constructing or running regression tests",
+  "cause": "Local fixture-text binding shadowed functions.exec text output helper",
+  "fileSave": {
+    "chunk_id": "39a036",
+    "wall_time_seconds": 0.000006125,
+    "exit_code": 0,
+    "original_token_count": 111,
+    "output": "{\"test\":{\"name\":\"launcher-package-multi-root-iterator-boundaries-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-iterator-boundaries-01.test.mjs\",\"bytes\":1466,\"sha256\":\"59d93ac213c55493083c60591c2332b4de217c4af91fc815ce1bbfd3ee5cbd5a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521897468\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1466\",\"mtimeNs\":\"1793681262700408744\",\"ctimeNs\":\"1793681262700408744\"}}}\n"
+  },
+  "testsHadNotRun": true,
+  "recovery": "Use existing saved test pin; do not replay file creation"
+}

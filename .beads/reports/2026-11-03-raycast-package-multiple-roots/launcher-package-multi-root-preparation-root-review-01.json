@@ -1,0 +1,174 @@
+{
+  "schema": "launcher-package-multi-root-preparation-root-review/v1",
+  "pins": [
+    {
+      "name": "launcher-package-declared-graph-03.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-03.mjs",
+      "bytes": 5794,
+      "sha256": "4ab38cf536832f37e14a1816fff3637a569759a156c2d5c5e0ad5f15b0151c65",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891576",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5794",
+        "mtimeNs": "1793680176409715814",
+        "ctimeNs": "1793680176409715814"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-02.mjs",
+      "bytes": 10228,
+      "sha256": "680fabe7c0fd7988212286bc79606611bb9daddc0053eb0e1fd4e9f76422fb4c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896669",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10228",
+        "mtimeNs": "1793680866335829179",
+        "ctimeNs": "1793680866335829179"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-read-set-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-read-set-fixture-01.mjs",
+      "bytes": 2833,
+      "sha256": "a49593ea84944d60703b3e6e22996d1176783477ebde855a13dd332360b5ae62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896632",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2833",
+        "mtimeNs": "1793680387139929435",
+        "ctimeNs": "1793680387139929435"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-03.test.mjs",
+      "bytes": 3807,
+      "sha256": "fcd6915680e448cd10fd2d3b092548e61c27b8dd9529a0356ade1e87caf7125c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891425",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3807",
+        "mtimeNs": "1793679858818156169",
+        "ctimeNs": "1793679858818156169"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-guards-03.test.mjs",
+      "bytes": 3974,
+      "sha256": "1a66f94cc0e3a3ececf9a21c9067c9e5e8e7dae3ac81a18ab83b278e5dea4ea2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891598",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3974",
+        "mtimeNs": "1793680122317149598",
+        "ctimeNs": "1793680122317149598"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-multi-roots-child-bound-03.test.mjs",
+      "bytes": 1097,
+      "sha256": "75ba9a8f32ac5ee809ac5e5bc9978720a4779ba1f71f8cbe946222a2e66d0545",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896487",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1097",
+        "mtimeNs": "1793680228026892344",
+        "ctimeNs": "1793680228026892344"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-positive-02.test.mjs",
+      "bytes": 1348,
+      "sha256": "0843bd4b68323ebdbedc74b40ecc4e52d6a8534dfaae0d1b2d70feb8e1b20423",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896633",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1348",
+        "mtimeNs": "1793680387141843331",
+        "ctimeNs": "1793680387141843331"
+      }
+    },
+    {
+      "name": "launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-declared-graph-read-set-multi-roots-guards-02.test.mjs",
+      "bytes": 5094,
+      "sha256": "f19dcddf71f97306128528df0b28163a687eeec4365d52232cbf35bd51319bb9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521896712",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5094",
+        "mtimeNs": "1793680690478667074",
+        "ctimeNs": "1793680690478667074"
+      }
+    },
+    {
+      "name": "launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-collector-read-set-integration-01.test.mjs",
+      "bytes": 1764,
+      "sha256": "85c9407830200190c85aa8922c642db990596cd9306bc0a7996e7fad3197053f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521897264",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1764",
+        "mtimeNs": "1793680902188066854",
+        "ctimeNs": "1793680902188066854"
+      }
+    }
+  ],
+  "aggregate": {
+    "name": "launcher-package-multi-root-preparation-aggregate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-multi-root-preparation-aggregate-01.json",
+    "bytes": 9777,
+    "sha256": "e7733a774b98018cfc3f77844f39df762a0203b1f4589abd515f2575088efc2a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521897266",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9777",
+      "mtimeNs": "1793680902593355604",
+      "ctimeNs": "1793680902593355604"
+    }
+  },
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "findings": [],
+  "twoGenuineUnchangedPositiveRedGreenCycles": true,
+  "historicalCycles": 21,
+  "all12TestsPassedNoSkipOrCancellation": true,
+  "originalSingleSeedAuthoritiesUnchanged": true,
+  "scope": "Pure collector03 and read-set02 forest reconciliation with synthetic ports and witnesses only",
+  "simplification": "Both retain existing declaration/witness loops; the seed list is validated and privately normalized once, then initializes the existing queue/reachability set. Old actual-query source versions are preserved.",
+  "security": "All1..10seeds normalized/unique/bounded; collector checks before callbacks; read-set requires initialnode order and reachability from those exact seeds, retains strict declaration/witness matching. No module execution, payload capture, physical ownership or real dependency resolution is admitted.",
+  "performance": "Original node/edge/record/encoded budgets retained; seed count contributes to node bounds. Encoded sizes do not prove heap or full-stage copy cost.",
+  "actualInstalledDataQueryRun": false,
+  "productionClosureAdmitted": false,
+  "dependencyGraphAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}
