@@ -1,0 +1,110 @@
+{
+  "schema": "launcher-package-lock-yaml-cjs-static-effect-review/v1",
+  "head": "2f47dadedf05ac38fd2eb8c120044d474c4e1441",
+  "reviewer": "/root/saved_link_graph_review",
+  "inventory": {
+    "name": "launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+    "bytes": 22005,
+    "sha256": "7f9013f487c423eee714519aa5f08e608e23330a0dc7405919b09497ead0bd46",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521889289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22005",
+      "mtimeNs": "1793677141952403318",
+      "ctimeNs": "1793677141952403318"
+    }
+  },
+  "rootInventoryCheck": {
+    "name": "launcher-package-lock-yaml-cjs-inventory-root-check-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-cjs-inventory-root-check-01.json",
+    "bytes": 1967,
+    "sha256": "3ac3a37ec070859413c35f385c0d90335fe621ad853d8a8b95c99db8135e3ac0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521889410",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1967",
+      "mtimeNs": "1793677332283274118",
+      "ctimeNs": "1793677332283274118"
+    }
+  },
+  "dataset": {
+    "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-candidate-01.json",
+    "bytes": 16088,
+    "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888964",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16088",
+      "mtimeNs": "1793676825538829790",
+      "ctimeNs": "1793676825538829790"
+    }
+  },
+  "allThreeReferencesApplied": true,
+  "confirmedPackageFindings": [],
+  "remainingConfirmedPackageFindings": 0,
+  "modulesFullyReadAsData": 25,
+  "moduleSourceBytes": 111448,
+  "literalRequireReferences": 65,
+  "unmatchedLexicalRequireCalls": 0,
+  "manualRelativeReferencesAllWithinPinnedModuleMap": true,
+  "noBuiltinExternalOrComputedRequiresFound": true,
+  "noFilesystemNetworkProcessNativeDynamicCodeOrGlobalPrototypeEffectsFound": true,
+  "entry": "js-yaml/index.js",
+  "proposedMethod": "load(primitiveString, {schema: JSON_SCHEMA, maxDepth: 64, filename: 'pnpm-lock.yaml'})",
+  "requiredGuards": [
+    {
+      "guard": "Reject non-finite numbers and unsafe integers before JSON normalization",
+      "sources": [
+        "js-yaml/lib/schema/json.js:10",
+        "js-yaml/lib/type/float.js:6",
+        "js-yaml/lib/type/float.js:38",
+        "js-yaml/lib/type/int.js:89"
+      ]
+    },
+    {
+      "guard": "Reject repeated or cyclic object identity and bound decoded depth, node count and JSON bytes",
+      "sources": [
+        "js-yaml/lib/loader.js:1360"
+      ]
+    },
+    {
+      "guard": "Set maxDepth explicitly and provide no onWarning/listener callbacks",
+      "sources": [
+        "js-yaml/lib/loader.js:142",
+        "js-yaml/lib/loader.js:204"
+      ]
+    },
+    {
+      "guard": "Preserve __proto__ as an own data property when producing native objects",
+      "sources": [
+        "js-yaml/lib/loader.js:119"
+      ]
+    },
+    {
+      "guard": "Time the actual load call inside runInContext, not a host-side call to an exported function",
+      "reference": "https://nodejs.org/download/release/v24.20.0/docs/api/vm.html#scriptrunincontextcontextifiedobject-options"
+    },
+    {
+      "guard": "Use only authenticated private source snapshots and normalized relative module IDs present in the exact admitted map",
+      "entryInitializationIncludes": "dumper and all exported type/schema modules"
+    },
+    {
+      "guard": "Treat the library as trusted reviewed local code; VM is not a hostile-code sandbox",
+      "reference": "https://nodejs.org/download/release/v24.20.0/docs/api/vm.html"
+    }
+  ],
+  "nodeVmVersionedDocumentationCheckedByRoot": true,
+  "scope": "Static source evidence supporting narrowly scoped implementation and fixture verification only. No CLI/bin/dist/argparse execution or library parse approved.",
+  "libraryExecutionAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

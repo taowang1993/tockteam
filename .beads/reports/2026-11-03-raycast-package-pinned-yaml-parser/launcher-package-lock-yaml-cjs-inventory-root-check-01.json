@@ -1,0 +1,56 @@
+{
+  "schema": "launcher-package-lock-yaml-cjs-inventory-root-check/v1",
+  "inventory": {
+    "name": "launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-cjs-requires-inventory-01.json",
+    "bytes": 22005,
+    "sha256": "7f9013f487c423eee714519aa5f08e608e23330a0dc7405919b09497ead0bd46",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521889289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22005",
+      "mtimeNs": "1793677141952403318",
+      "ctimeNs": "1793677141952403318"
+    }
+  },
+  "dataset": {
+    "name": "launcher-package-lock-yaml-payload-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-payload-candidate-01.json",
+    "bytes": 16088,
+    "sha256": "bc016acf7b611cf4f6c0c4f0384dcf8ca1b1a81415cd3d066ed5152bf0ef44a4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888964",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16088",
+      "mtimeNs": "1793676825538829790",
+      "ctimeNs": "1793676825538829790"
+    }
+  },
+  "selection": {
+    "name": "launcher-package-lock-yaml-parser-selection-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-yaml-parser-selection-01.json",
+    "bytes": 4235,
+    "sha256": "0551e08e5af4ce99c718bbf6c35e4cda3930c10c0e6f2763cd240f0ed2243227",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521888376",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4235",
+      "mtimeNs": "1793676105090362549",
+      "ctimeNs": "1793676105090362549"
+    }
+  },
+  "moduleCount": 25,
+  "sourceBytes": 111448,
+  "rawRequireOccurrences": 65,
+  "literalRequireOccurrences": 65,
+  "allEligibleCapturedModulePinsAndLexicalResultsRecomputed": true,
+  "onlySourceDataRead": true,
+  "noRuntimeClosureOrLibraryExecutionApproval": true,
+  "wholeGoalComplete": false
+}

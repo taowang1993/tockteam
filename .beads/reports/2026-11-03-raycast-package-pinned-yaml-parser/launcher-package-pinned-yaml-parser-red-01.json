@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "pinned-yaml-first-party-fixture-genuine-red",
+  "head": "2f47dadedf05ac38fd2eb8c120044d474c4e1441",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-positive-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T03:57:12.993Z",
+  "finished": "2026-11-03T03:57:13.135Z",
+  "pins": [
+    {
+      "name": "launcher-package-pinned-yaml-parser-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-01.mjs",
+      "bytes": 110,
+      "sha256": "5b318096b0713180cff0c8bca788c8748a650c274187a8c5553c16b7d6c8a11a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521890029",
+        "uid": "501",
+        "mode": "33152",
+        "size": "110",
+        "mtimeNs": "1793678097774951448",
+        "ctimeNs": "1793678097774951448"
+      }
+    },
+    {
+      "name": "launcher-package-pinned-yaml-parser-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-positive-01.test.mjs",
+      "bytes": 1522,
+      "sha256": "65076a5af67b6c0841a3b95cf40145fde53f9938d75964ca6f5c9ab86b0a55c8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521890059",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1522",
+        "mtimeNs": "1793678166710282176",
+        "ctimeNs": "1793678166710282176"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: parses trusted first-party JSON fixtures and returns fresh native results\nnot ok 1 - parses trusted first-party JSON fixtures and returns fresh native results\n  ---\n  duration_ms: 0.466625\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-positive-01.test.mjs:29:1'\n  failureType: 'testCodeFailure'\n  error: 'Pinned YAML parser loader is not implemented'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    createPinnedYamlParser (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-01.mjs:2:8)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-positive-01.test.mjs:30:18)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.685084\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

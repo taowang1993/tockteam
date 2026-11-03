@@ -1,0 +1,94 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "pinned-yaml-first-party-fixture-guard-aggregate",
+  "head": "2f47dadedf05ac38fd2eb8c120044d474c4e1441",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-positive-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-guards-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T04:08:03.516Z",
+  "finished": "2026-11-03T04:08:09.699Z",
+  "pins": [
+    {
+      "name": "launcher-package-pinned-yaml-parser-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-01.mjs",
+      "bytes": 6721,
+      "sha256": "4116a8ba8f1137fd36ece36634bd3c5b848a825b72b0866001e4c7fa0ef06fad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521890029",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6721",
+        "mtimeNs": "1793678374276135422",
+        "ctimeNs": "1793678374276135422"
+      }
+    },
+    {
+      "name": "launcher-package-pinned-yaml-parser-positive-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-positive-01.test.mjs",
+      "bytes": 1522,
+      "sha256": "65076a5af67b6c0841a3b95cf40145fde53f9938d75964ca6f5c9ab86b0a55c8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521890059",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1522",
+        "mtimeNs": "1793678166710282176",
+        "ctimeNs": "1793678166710282176"
+      }
+    },
+    {
+      "name": "launcher-package-pinned-yaml-parser-guards-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-yaml-parser-guards-01.test.mjs",
+      "bytes": 7143,
+      "sha256": "0620eaeec27a3df39ad01cebc7bc6f1a855a5db285c5c245321fc97562411533",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521890291",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7143",
+        "mtimeNs": "1793678860614154981",
+        "ctimeNs": "1793678860614154981"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: authenticates every module before executing the entry factory\nok 1 - authenticates every module before executing the entry factory\n  ---\n  duration_ms: 1.402166\n  type: 'test'\n  ...\n# Subtest: rejects builtin, external, escaping and unlisted requires\nok 2 - rejects builtin, external, escaping and unlisted requires\n  ---\n  duration_ms: 3.111625\n  type: 'test'\n  ...\n# Subtest: rejects malformed module maps and source bytes\nok 3 - rejects malformed module maps and source bytes\n  ---\n  duration_ms: 1.676042\n  type: 'test'\n  ...\n# Subtest: snapshots source buffers and caches CommonJS modules only within each instance\nok 4 - snapshots source buffers and caches CommonJS modules only within each instance\n  ---\n  duration_ms: 1.406125\n  type: 'test'\n  ...\n# Subtest: rejects invalid parser input strings\nok 5 - rejects invalid parser input strings\n  ---\n  duration_ms: 1.197292\n  type: 'test'\n  ...\n# Subtest: rejects non-finite, unsafe integer and negative-zero results before JSON normalization\nok 6 - rejects non-finite, unsafe integer and negative-zero results before JSON normalization\n  ---\n  duration_ms: 2.043167\n  type: 'test'\n  ...\n# Subtest: accepts finite fractions and ordinary native JSON values\nok 7 - accepts finite fractions and ordinary native JSON values\n  ---\n  duration_ms: 0.4075\n  type: 'test'\n  ...\n# Subtest: rejects non-JSON result types\nok 8 - rejects non-JSON result types\n  ---\n  duration_ms: 2.035\n  type: 'test'\n  ...\n# Subtest: rejects accessors, hidden and symbol fields, maps, and malformed arrays without running getters\nok 9 - rejects accessors, hidden and symbol fields, maps, and malformed arrays without running getters\n  ---\n  duration_ms: 1.754459\n  type: 'test'\n  ...\n# Subtest: rejects repeated object references and cycles\nok 10 - rejects repeated object references and cycles\n  ---\n  duration_ms: 0.761583\n  type: 'test'\n  ...\n# Subtest: enforces the nesting boundary at 64 levels\nok 11 - enforces the nesting boundary at 64 levels\n  ---\n  duration_ms: 0.83875\n  type: 'test'\n  ...\n# Subtest: enforces array node and encoded JSON byte bounds\nok 12 - enforces array node and encoded JSON byte bounds\n  ---\n  duration_ms: 11.070375\n  type: 'test'\n  ...\n# Subtest: preserves own dangerous-looking keys without changing native prototypes\nok 13 - preserves own dangerous-looking keys without changing native prototypes\n  ---\n  duration_ms: 0.429584\n  type: 'test'\n  ...\n# Subtest: retires an instance after result validation fails\nok 14 - retires an instance after result validation fails\n  ---\n  duration_ms: 0.470125\n  type: 'test'\n  ...\n# Subtest: times out a synchronous factory loop\nok 15 - times out a synchronous factory loop\n  ---\n  duration_ms: 1001.137625\n  type: 'test'\n  ...\n# Subtest: times out a synchronous parse loop\nok 16 - times out a synchronous parse loop\n  ---\n  duration_ms: 5002.818042\n  type: 'test'\n  ...\n# Subtest: parses trusted first-party JSON fixtures and returns fresh native results\nok 17 - parses trusted first-party JSON fixtures and returns fresh native results\n  ---\n  duration_ms: 1.751125\n  type: 'test'\n  ...\n1..17\n# tests 17\n# suites 0\n# pass 17\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 6068.319292\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}
