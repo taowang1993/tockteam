@@ -1,0 +1,382 @@
+{
+  "schema": "launcher-package-declared-alias-coverage-independent-check/v1",
+  "scope": "saved metadata cross-join only; the earlier graph, current source namespace, and symlink targets were not reopened",
+  "pins": {
+    "candidate": {
+      "name": "launcher-package-declared-alias-coverage-candidate-01.json",
+      "bytes": 13046,
+      "sha256": "72e38ac43ded98fa01aecc1ac2e445ff99e4694092244a67b85a4580ad7fd152",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950029",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13046",
+        "mtimeNs": "1793737252037702810",
+        "ctimeNs": "1793737252037702810"
+      }
+    },
+    "rootCheck": {
+      "name": "launcher-package-declared-alias-coverage-root-check-01.json",
+      "bytes": 6537,
+      "sha256": "595e1e9cc5f23d3386e2796804ed9cec12c19e55fe440ba34189941f5cb6df77",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950030",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6537",
+        "mtimeNs": "1793737252042102843",
+        "ctimeNs": "1793737252042102843"
+      }
+    },
+    "rawReturn": {
+      "name": "launcher-package-declared-alias-coverage-join-raw-01.json",
+      "bytes": 4785,
+      "sha256": "5931549bc40dd1562f57ca401475a6b50cebafb7a243416e3868fb0e0dc323dc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521950031",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4785",
+        "mtimeNs": "1793737252049940068",
+        "ctimeNs": "1793737252049940068"
+      },
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stderr": ""
+    },
+    "coverage": {
+      "name": "launcher-package-source-observation-coverage-candidate-01.json",
+      "bytes": 22880,
+      "sha256": "834eed7d83aafc351b4c1f3b5de9740ed79cc1513b892ca7593c28291a184ce4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521948288",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22880",
+        "mtimeNs": "1793734914478599854",
+        "ctimeNs": "1793734914478599854"
+      }
+    },
+    "aliasShards": [
+      {
+        "name": "launcher-package-declared-alias-coverage-shard-01-01.json",
+        "bytes": 39530,
+        "sha256": "167a9b990a53daa58d539ccc25e5d6387aefaff867bfde361be09328a8fc7dfe",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521950022",
+          "uid": "501",
+          "mode": "33152",
+          "size": "39530",
+          "mtimeNs": "1793737251744380914",
+          "ctimeNs": "1793737251744380914"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-declared-alias-coverage-shard-01-02.json",
+        "bytes": 34887,
+        "sha256": "60861d21aac3d49e236f278cde2e17bd01661ad0f9dd7e78d85b8caa445e5ac2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521950023",
+          "uid": "501",
+          "mode": "33152",
+          "size": "34887",
+          "mtimeNs": "1793737251749784580",
+          "ctimeNs": "1793737251749784580"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-declared-alias-coverage-shard-01-03.json",
+        "bytes": 33892,
+        "sha256": "d41294d6a80ac4f724663201f079082f2b05ce52889669a6cc1958ef46e58045",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521950024",
+          "uid": "501",
+          "mode": "33152",
+          "size": "33892",
+          "mtimeNs": "1793737251771110655",
+          "ctimeNs": "1793737251771110655"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-declared-alias-coverage-shard-01-04.json",
+        "bytes": 33483,
+        "sha256": "d6a265670415f124442f3a9a46415393ad1fd3f8dd0d8bebc41cdf6c18fb308d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521950025",
+          "uid": "501",
+          "mode": "33152",
+          "size": "33483",
+          "mtimeNs": "1793737251793133695",
+          "ctimeNs": "1793737251793133695"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-declared-alias-coverage-shard-01-05.json",
+        "bytes": 33140,
+        "sha256": "791d14a66f3ae4e067904f99dc1828339bfb0d66d15c5fc92376533ea7cb80fc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521950026",
+          "uid": "501",
+          "mode": "33152",
+          "size": "33140",
+          "mtimeNs": "1793737251814100351",
+          "ctimeNs": "1793737251814100351"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-declared-alias-coverage-shard-01-06.json",
+        "bytes": 33872,
+        "sha256": "04c53569cec9d98b9d3f9dd961e8a740043dcac39aa5fa78b7ae7f31958c9370",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521950027",
+          "uid": "501",
+          "mode": "33152",
+          "size": "33872",
+          "mtimeNs": "1793737251834704338",
+          "ctimeNs": "1793737251834704338"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-declared-alias-coverage-shard-01-07.json",
+        "bytes": 10086,
+        "sha256": "ce988622a0078a928c20a94d2b036be02284a13e18d8f83dc36da27ba3aafc41",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521950028",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10086",
+          "mtimeNs": "1793737251947179052",
+          "ctimeNs": "1793737251947179052"
+        },
+        "rows": 18
+      }
+    ],
+    "coverageShards": [
+      {
+        "name": "launcher-package-source-observation-coverage-shard-01-01.json",
+        "bytes": 22870,
+        "sha256": "aab1704a5f402ba94779f36462d36b4b160e33709bb721613a8eb1ab03d3626c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521948282",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22870",
+          "mtimeNs": "1793734914454704434",
+          "ctimeNs": "1793734914454704434"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-source-observation-coverage-shard-01-02.json",
+        "bytes": 23362,
+        "sha256": "0a77a249f76c4c3982201525a0617938143576fb67919469f1e8d639b9463f1c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521948283",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23362",
+          "mtimeNs": "1793734914458343844",
+          "ctimeNs": "1793734914458343844"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-source-observation-coverage-shard-01-03.json",
+        "bytes": 22322,
+        "sha256": "6e2058ad1b5f898dd0af05db96195c9e255b6a9dd2b984bc775aa1802e77d53d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521948284",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22322",
+          "mtimeNs": "1793734914462410346",
+          "ctimeNs": "1793734914462410346"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-source-observation-coverage-shard-01-04.json",
+        "bytes": 22237,
+        "sha256": "022a99fdbefd7c9624bbfc1603e5f05858c8049bcffa0bd9721dd7091baead72",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521948285",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22237",
+          "mtimeNs": "1793734914466248177",
+          "ctimeNs": "1793734914466248177"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-source-observation-coverage-shard-01-05.json",
+        "bytes": 22282,
+        "sha256": "a161ff37b843517f5a7431b14712e509ce6cba94ca6d0946a833daa1bed132d2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521948286",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22282",
+          "mtimeNs": "1793734914470258928",
+          "ctimeNs": "1793734914470258928"
+        },
+        "rows": 64
+      },
+      {
+        "name": "launcher-package-source-observation-coverage-shard-01-06.json",
+        "bytes": 4089,
+        "sha256": "506d79d18596b8ea7ecd23a3c5cab458b8cbbe57551b0020f4c3d29555a48a37",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521948287",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4089",
+          "mtimeNs": "1793734914474088259",
+          "ctimeNs": "1793734914474088259"
+        },
+        "rows": 10
+      }
+    ]
+  },
+  "directoryGuardFields": [
+    "dev",
+    "ino",
+    "uid",
+    "mode"
+  ],
+  "directoryGuard": {
+    "dev": "16777234",
+    "ino": "520230562",
+    "uid": "501",
+    "mode": "16877"
+  },
+  "assertions": {
+    "storedRawReturnPreservedBeforeStatusChecks": true,
+    "outerInvocation": {
+      "id": "dcbd2e",
+      "status": 0,
+      "sessionPresent": false,
+      "reportedByTask": true
+    },
+    "childRawReturnStatus": 0,
+    "childRawReturnSignal": null,
+    "childRawReturnError": null,
+    "childRawReturnStderr": "",
+    "rootCheckCandidatePinMatched": true,
+    "rootCheckShardPinsMatched": true,
+    "rootCheckRawPinsAndCountsMatched": true,
+    "aliasShardRows": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      18
+    ],
+    "aliasRowFields": [
+      "edgeIndex",
+      "parentBuilderIndex",
+      "parentUnionIndex",
+      "dependency",
+      "declarations",
+      "status",
+      "relativeAliasPath",
+      "aliasIdentity",
+      "literalTarget",
+      "targetBuilderIndex",
+      "targetUnionIndex",
+      "relativeTargetRoot",
+      "targetRootIdentity"
+    ],
+    "edgeRows": 402,
+    "edgeIdsSequential": true,
+    "edgeIdsFirst": 0,
+    "edgeIdsLast": 401,
+    "parentBuilderAndUnionMappingsChecked": 402,
+    "parentMappingMismatchCount": 0,
+    "parentAliasPathMismatchCount": 0,
+    "presentTargetBuilderAndUnionMappingsChecked": 401,
+    "targetMappingMismatchCount": 0,
+    "literalPathResolutionsChecked": 401,
+    "literalPathResolutionMismatchCount": 0,
+    "symlinkF7GrammarAndByteSizesChecked": 401,
+    "symlinkF7MismatchCount": 0,
+    "symlinkModeDecimal": "41453",
+    "declarationRowsChecked": 402,
+    "declarationShapeMismatchCount": 0,
+    "declarationKindCounts": {
+      "dependencies": 395,
+      "peerDependencies": 3,
+      "optionalDependencies": 4
+    },
+    "flatRowsSha256": "a103587912fcb37279a71a76e858de9592f8fb74152eb4844d84ad24a3c8a894",
+    "flatRowsEncodedBytes": 214572,
+    "expectedDeclarationProjectionShape": [
+      "parentAbsolutePath",
+      "dependency",
+      "declarations"
+    ],
+    "expectedDeclarationProjectionSha256": "a04eab068d2fdad4315d230e9c33ab8b90a7f40f044c51b6e02c7e68e92382fa",
+    "expectedDeclarationEncodedBytes": 86500,
+    "missingAlias": {
+      "edgeIndex": 279,
+      "parentBuilderIndex": 110,
+      "parentUnionIndex": 183,
+      "parentRelativeRoot": "electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller",
+      "dependency": "@electron/windows-sign",
+      "declarations": [
+        {
+          "kind": "optionalDependencies",
+          "specifier": "^1.1.2"
+        }
+      ],
+      "relativeAliasPath": "electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign",
+      "absent": true,
+      "platformExemptionApplied": false
+    },
+    "platformExemptionApplied": false,
+    "rawRowsAndCountsMatch": true,
+    "rootCheckFlags": {
+      "allPresentTargetsJoinedToObservedRootSet": true,
+      "allNodeRootManifestIdentitiesMatched": true,
+      "allExpectedDeclarationEdgesConsumedExactlyOnce": true
+    }
+  },
+  "candidateOnly": true,
+  "savedMetadataOnly": true,
+  "observationsAtDifferentTimes": true,
+  "aliasesNotObservedByThisCheck": true,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "dependencyGraphAdmitted": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
