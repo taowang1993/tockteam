@@ -1,0 +1,22 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/package.json'
+- 'electron-builder/package.json'
+
+    at verifyToolPayloadRows (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-row-verifier-01.mjs:58:95)
+    at file:///Users/taowang/projects/tockteam/[eval1]:115:20
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/package.json',
+  expected: 'electron-builder/package.json',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
