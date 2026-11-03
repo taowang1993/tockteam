@@ -1,0 +1,64 @@
+{
+  "schema": "launcher-package-production-root-lock-pairs-root-check/v1",
+  "pairs": {
+    "name": "launcher-package-production-root-lock-pairs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-lock-pairs-01.json",
+    "bytes": 33085,
+    "sha256": "e20f31eb0e6aef8cf328eb6a473a8f7590f8a4793ff75a8266915da42d2046f0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521899397",
+      "uid": "501",
+      "mode": "33152",
+      "size": "33085",
+      "mtimeNs": "1793683212180346305",
+      "ctimeNs": "1793683212180346305"
+    }
+  },
+  "sourceRootSelection": {
+    "name": "launcher-package-production-root-selection-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-01.json",
+    "bytes": 18251,
+    "sha256": "25de893309b8d4e4ef15e9e9c92f958e46f6f6f7309c215cf450fb2e8aa77f7f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898431",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18251",
+      "mtimeNs": "1793682444095638379",
+      "ctimeNs": "1793682444095638379"
+    }
+  },
+  "sourceLockMetadata": {
+    "name": "launcher-package-lock-metadata-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-candidate-01.json",
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891472",
+      "uid": "501",
+      "mode": "33152",
+      "size": "645049",
+      "mtimeNs": "1793679916977163735",
+      "ctimeNs": "1793679916977163735"
+    }
+  },
+  "independentRecordSeal": {
+    "rows": 2467,
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "complete": true
+  },
+  "all20ExactPackageAndSnapshotMetadataRowsMatched": true,
+  "all10InstalledRootRecordsMatched": true,
+  "peerQualifiedRoots": 3,
+  "all10StoredDirectoryStringsMatchTransformCandidate": true,
+  "actualInstalledFilesystemRewalked": false,
+  "productionClosureAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

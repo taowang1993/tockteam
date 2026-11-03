@@ -1,0 +1,49 @@
+{
+  "schema": "launcher-package-production-lock-comparison-root-review/v1",
+  "comparison": {
+    "name": "launcher-package-production-lock-reference-comparison-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reference-comparison-02.json",
+    "bytes": 40968,
+    "sha256": "a5764beb9f26a86f06b77e25f6bd20bec06589295f18fe089deca73cecee03d7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900529",
+      "uid": "501",
+      "mode": "33152",
+      "size": "40968",
+      "mtimeNs": "1793684604672383383",
+      "ctimeNs": "1793684604672383383"
+    }
+  },
+  "check": {
+    "name": "launcher-package-production-lock-reference-root-check-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reference-root-check-01.json",
+    "bytes": 4105,
+    "sha256": "c68cb43d6375d7ef9f27e3d81b59278881fe33b523f30a3a2b5abecf73eb4d00",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900667",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4105",
+      "mtimeNs": "1793684801346477355",
+      "ctimeNs": "1793684801346477355"
+    }
+  },
+  "allThreeReviewReferencesApplied": true,
+  "findings": [],
+  "acceptance": "Accept the finite saved-data comparison including its explicit differences; no production closure or package authorization follows.",
+  "limitations": [
+    "Literal unhashed store-directory candidates are correlations only.",
+    "Installed debug manifest omits the supports-color peer declaration present in the lock package; its optional peer metadata remains.",
+    "The selected debug lock snapshot contains optional supports-color 7.2.0 without an actual edge in the declared-only forest.",
+    "General Node resolution and source payload provenance have not been established.",
+    "Absent scoped parent handling remains unsupported; the completed metadata query had no such case."
+  ],
+  "next": "Investigate the unmatched lock entry from saved evidence, then establish the complete production payload/link membership and remaining guarded preparation before any separate package GO.",
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

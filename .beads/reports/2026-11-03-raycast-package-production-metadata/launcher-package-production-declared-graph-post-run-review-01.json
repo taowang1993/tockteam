@@ -1,0 +1,30 @@
+{
+  "schema": "launcher-package-production-declared-graph-post-run-review/v1",
+  "reviewer": "/root/saved_link_graph_review",
+  "binding": {
+    "name": "launcher-package-production-declared-graph-terminal-binding-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-terminal-binding-01.json",
+    "bytes": 9260,
+    "sha256": "c387829ff53a4910814f43ec4ff35afba47032026363fedb30da16221ffe8df0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521899845",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9260",
+      "mtimeNs": "1793683763194080688",
+      "ctimeNs": "1793683763194080688"
+    }
+  },
+  "actualResultReviewed": true,
+  "allThreeReviewReferencesApplied": true,
+  "findings": [],
+  "response": "Findings: 0. The terminal binding, raw tool return, observed receipt, and root admission agree on successful completion and the candidate’s 388,843-byte SHA-256. The candidate contains 10 roots, 83 nodes, 155 edges, and 506 witnesses. All three caller passes report identical seals and stats; the receipts confirm every row was physically verified, all 83 manifest declarations matched on each pass, and all 10 root selections matched. No unsupported parent or target case occurred. The previously documented limitation remains; this run does not establish support for missing parent directories. Node dependency resolution, production closure, graph admission, and package execution remain false. This post-run review grants no new authorization. All three review references were applied; I did not replay the job or query retired PIDs.",
+  "noProducerReplay": true,
+  "noRetiredHandleQueries": true,
+  "noNewAuthorization": true,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

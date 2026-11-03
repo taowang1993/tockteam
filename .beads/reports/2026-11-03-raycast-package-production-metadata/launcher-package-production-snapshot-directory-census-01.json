@@ -1,0 +1,1043 @@
+{
+  "schema": "launcher-package-production-snapshot-directory-census/v1",
+  "sourcePins": {
+    "spec": {
+      "name": "launcher-package-lock-metadata-spec-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-spec-01.json",
+      "bytes": 22926,
+      "sha256": "fab1af0053e1c943c8f2329da5d0c2ecbae971e4894644433cd99ae9b9d7fc22",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891222",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22926",
+        "mtimeNs": "1793679480585705984",
+        "ctimeNs": "1793679480585705984"
+      }
+    },
+    "forest": {
+      "name": "launcher-package-production-declared-graph-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-candidate-01.json",
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521899625",
+        "uid": "501",
+        "mode": "33152",
+        "size": "388843",
+        "mtimeNs": "1793683680779575217",
+        "ctimeNs": "1793683680779575217"
+      }
+    },
+    "lockMetadata": {
+      "name": "launcher-package-lock-metadata-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-candidate-01.json",
+      "bytes": 645049,
+      "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521891472",
+        "uid": "501",
+        "mode": "33152",
+        "size": "645049",
+        "mtimeNs": "1793679916977163735",
+        "ctimeNs": "1793679916977163735"
+      }
+    },
+    "productionRootSelection": {
+      "name": "launcher-package-production-root-selection-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-01.json",
+      "bytes": 18251,
+      "sha256": "25de893309b8d4e4ef15e9e9c92f958e46f6f6f7309c215cf450fb2e8aa77f7f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521898431",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18251",
+        "mtimeNs": "1793682444095638379",
+        "ctimeNs": "1793682444095638379"
+      }
+    },
+    "readerPins": [
+      {
+        "name": "launcher-build-json-parser-loader-01.mjs",
+        "bytes": 2672,
+        "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521775008",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2672",
+          "mtimeNs": "1793585294243749705",
+          "ctimeNs": "1793585294243749705"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+      },
+      {
+        "name": "launcher-build-inventory-projector-01.mjs",
+        "bytes": 11023,
+        "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521775006",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11023",
+          "mtimeNs": "1793586097442201191",
+          "ctimeNs": "1793586097442201191"
+        },
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+      },
+      {
+        "name": "launcher-build-sealed-json-array-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+        "bytes": 4997,
+        "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521784128",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4997",
+          "mtimeNs": "1793593211409221673",
+          "ctimeNs": "1793593211409221673"
+        }
+      }
+    ],
+    "parserPins": [
+      {
+        "name": "package.json",
+        "bytes": 551,
+        "sha256": "fd84a394475582d3aca1da89b9d2dbb193ba7952da9f8c01a5a5474505185a29",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469489436",
+          "uid": "501",
+          "mode": "33188",
+          "size": "551",
+          "mtimeNs": "1753893905000000000",
+          "ctimeNs": "1792374337369355473"
+        },
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/package.json"
+      },
+      {
+        "name": "jsonparse.js",
+        "bytes": 15570,
+        "sha256": "8fee0da896c802ccc73d8f0db740625ad0dd6b403a7bc5c86f4afdd17ba8941e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469489439",
+          "uid": "501",
+          "mode": "33188",
+          "size": "15570",
+          "mtimeNs": "1753893905000000000",
+          "ctimeNs": "1792374337369711973"
+        },
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js"
+      }
+    ],
+    "nodePin": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485738",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1787733929000000000",
+        "ctimeNs": "1792374337724547415"
+      }
+    }
+  },
+  "recordSeals": {
+    "forestNodes": {
+      "rows": 83,
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "complete": true
+    },
+    "lockMetadataRecords": {
+      "rows": 2467,
+      "bytes": 645049,
+      "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+      "complete": true
+    }
+  },
+  "sourcePrefix": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482664120",
+      "uid": "501",
+      "mode": "16877",
+      "size": "36096",
+      "mtimeNs": "1793240498802647719",
+      "ctimeNs": "1793240498802647719"
+    }
+  },
+  "snapshotKeyCount": 1233,
+  "rows": [
+    {
+      "relativeNodePath": "color@4.2.3/node_modules/color",
+      "storeComponent": "color@4.2.3",
+      "declaredName": "color",
+      "declaredVersion": "4.2.3",
+      "snapshotCandidates": [
+        "color@4.2.3"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+      "storeComponent": "electron-updater@6.8.3_supports-color@7.2.0",
+      "declaredName": "electron-updater",
+      "declaredVersion": "6.8.3",
+      "snapshotCandidates": [
+        "electron-updater@6.8.3(supports-color@7.2.0)"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+      "storeComponent": "fast-xml-parser@5.7.0",
+      "declaredName": "fast-xml-parser",
+      "declaredVersion": "5.7.0",
+      "snapshotCandidates": [
+        "fast-xml-parser@5.7.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "fuse.js@7.1.0/node_modules/fuse.js",
+      "storeComponent": "fuse.js@7.1.0",
+      "declaredName": "fuse.js",
+      "declaredVersion": "7.1.0",
+      "snapshotCandidates": [
+        "fuse.js@7.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "fuzzysort@3.1.0/node_modules/fuzzysort",
+      "storeComponent": "fuzzysort@3.1.0",
+      "declaredName": "fuzzysort",
+      "declaredVersion": "3.1.0",
+      "snapshotCandidates": [
+        "fuzzysort@3.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "mathjs@15.2.0/node_modules/mathjs",
+      "storeComponent": "mathjs@15.2.0",
+      "declaredName": "mathjs",
+      "declaredVersion": "15.2.0",
+      "snapshotCandidates": [
+        "mathjs@15.2.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+      "storeComponent": "mdast-util-from-markdown@2.0.3_supports-color@7.2.0",
+      "declaredName": "mdast-util-from-markdown",
+      "declaredVersion": "2.0.3",
+      "snapshotCandidates": [
+        "mdast-util-from-markdown@2.0.3(supports-color@7.2.0)"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+      "storeComponent": "mdast-util-gfm-table@2.0.0_supports-color@7.2.0",
+      "declaredName": "mdast-util-gfm-table",
+      "declaredVersion": "2.0.0",
+      "snapshotCandidates": [
+        "mdast-util-gfm-table@2.0.0(supports-color@7.2.0)"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+      "storeComponent": "micromark-extension-gfm-table@2.1.1",
+      "declaredName": "micromark-extension-gfm-table",
+      "declaredVersion": "2.1.1",
+      "snapshotCandidates": [
+        "micromark-extension-gfm-table@2.1.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "uuid@14.0.0/node_modules/uuid",
+      "storeComponent": "uuid@14.0.0",
+      "declaredName": "uuid",
+      "declaredVersion": "14.0.0",
+      "snapshotCandidates": [
+        "uuid@14.0.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "color-convert@2.0.1/node_modules/color-convert",
+      "storeComponent": "color-convert@2.0.1",
+      "declaredName": "color-convert",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "color-convert@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "color-string@1.9.1/node_modules/color-string",
+      "storeComponent": "color-string@1.9.1",
+      "declaredName": "color-string",
+      "declaredVersion": "1.9.1",
+      "snapshotCandidates": [
+        "color-string@1.9.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "builder-util-runtime@9.5.1_supports-color@7.2.0/node_modules/builder-util-runtime",
+      "storeComponent": "builder-util-runtime@9.5.1_supports-color@7.2.0",
+      "declaredName": "builder-util-runtime",
+      "declaredVersion": "9.5.1",
+      "snapshotCandidates": [
+        "builder-util-runtime@9.5.1(supports-color@7.2.0)"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "fs-extra@10.1.0/node_modules/fs-extra",
+      "storeComponent": "fs-extra@10.1.0",
+      "declaredName": "fs-extra",
+      "declaredVersion": "10.1.0",
+      "snapshotCandidates": [
+        "fs-extra@10.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "js-yaml@4.3.1/node_modules/js-yaml",
+      "storeComponent": "js-yaml@4.3.1",
+      "declaredName": "js-yaml",
+      "declaredVersion": "4.3.1",
+      "snapshotCandidates": [
+        "js-yaml@4.3.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "lazy-val@1.0.5/node_modules/lazy-val",
+      "storeComponent": "lazy-val@1.0.5",
+      "declaredName": "lazy-val",
+      "declaredVersion": "1.0.5",
+      "snapshotCandidates": [
+        "lazy-val@1.0.5"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "lodash.escaperegexp@4.1.2/node_modules/lodash.escaperegexp",
+      "storeComponent": "lodash.escaperegexp@4.1.2",
+      "declaredName": "lodash.escaperegexp",
+      "declaredVersion": "4.1.2",
+      "snapshotCandidates": [
+        "lodash.escaperegexp@4.1.2"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "lodash.isequal@4.5.0/node_modules/lodash.isequal",
+      "storeComponent": "lodash.isequal@4.5.0",
+      "declaredName": "lodash.isequal",
+      "declaredVersion": "4.5.0",
+      "snapshotCandidates": [
+        "lodash.isequal@4.5.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "semver@7.7.4/node_modules/semver",
+      "storeComponent": "semver@7.7.4",
+      "declaredName": "semver",
+      "declaredVersion": "7.7.4",
+      "snapshotCandidates": [
+        "semver@7.7.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "tiny-typed-emitter@2.1.0/node_modules/tiny-typed-emitter",
+      "storeComponent": "tiny-typed-emitter@2.1.0",
+      "declaredName": "tiny-typed-emitter",
+      "declaredVersion": "2.1.0",
+      "snapshotCandidates": [
+        "tiny-typed-emitter@2.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "@nodable+entities@2.1.1/node_modules/@nodable/entities",
+      "storeComponent": "@nodable+entities@2.1.1",
+      "declaredName": "@nodable/entities",
+      "declaredVersion": "2.1.1",
+      "snapshotCandidates": [
+        "@nodable/entities@2.1.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "fast-xml-builder@1.2.0/node_modules/fast-xml-builder",
+      "storeComponent": "fast-xml-builder@1.2.0",
+      "declaredName": "fast-xml-builder",
+      "declaredVersion": "1.2.0",
+      "snapshotCandidates": [
+        "fast-xml-builder@1.2.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "storeComponent": "path-expression-matcher@1.5.0",
+      "declaredName": "path-expression-matcher",
+      "declaredVersion": "1.5.0",
+      "snapshotCandidates": [
+        "path-expression-matcher@1.5.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "strnum@2.2.3/node_modules/strnum",
+      "storeComponent": "strnum@2.2.3",
+      "declaredName": "strnum",
+      "declaredVersion": "2.2.3",
+      "snapshotCandidates": [
+        "strnum@2.2.3"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "@babel+runtime@7.29.7/node_modules/@babel/runtime",
+      "storeComponent": "@babel+runtime@7.29.7",
+      "declaredName": "@babel/runtime",
+      "declaredVersion": "7.29.7",
+      "snapshotCandidates": [
+        "@babel/runtime@7.29.7"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "complex.js@2.4.3/node_modules/complex.js",
+      "storeComponent": "complex.js@2.4.3",
+      "declaredName": "complex.js",
+      "declaredVersion": "2.4.3",
+      "snapshotCandidates": [
+        "complex.js@2.4.3"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "decimal.js@10.6.0/node_modules/decimal.js",
+      "storeComponent": "decimal.js@10.6.0",
+      "declaredName": "decimal.js",
+      "declaredVersion": "10.6.0",
+      "snapshotCandidates": [
+        "decimal.js@10.6.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "escape-latex@1.2.0/node_modules/escape-latex",
+      "storeComponent": "escape-latex@1.2.0",
+      "declaredName": "escape-latex",
+      "declaredVersion": "1.2.0",
+      "snapshotCandidates": [
+        "escape-latex@1.2.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "fraction.js@5.3.4/node_modules/fraction.js",
+      "storeComponent": "fraction.js@5.3.4",
+      "declaredName": "fraction.js",
+      "declaredVersion": "5.3.4",
+      "snapshotCandidates": [
+        "fraction.js@5.3.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "javascript-natural-sort@0.7.1/node_modules/javascript-natural-sort",
+      "storeComponent": "javascript-natural-sort@0.7.1",
+      "declaredName": "javascript-natural-sort",
+      "declaredVersion": "0.7.1",
+      "snapshotCandidates": [
+        "javascript-natural-sort@0.7.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "seedrandom@3.0.5/node_modules/seedrandom",
+      "storeComponent": "seedrandom@3.0.5",
+      "declaredName": "seedrandom",
+      "declaredVersion": "3.0.5",
+      "snapshotCandidates": [
+        "seedrandom@3.0.5"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "tiny-emitter@2.1.0/node_modules/tiny-emitter",
+      "storeComponent": "tiny-emitter@2.1.0",
+      "declaredName": "tiny-emitter",
+      "declaredVersion": "2.1.0",
+      "snapshotCandidates": [
+        "tiny-emitter@2.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "typed-function@4.2.2/node_modules/typed-function",
+      "storeComponent": "typed-function@4.2.2",
+      "declaredName": "typed-function",
+      "declaredVersion": "4.2.2",
+      "snapshotCandidates": [
+        "typed-function@4.2.2"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "@types+mdast@4.0.4/node_modules/@types/mdast",
+      "storeComponent": "@types+mdast@4.0.4",
+      "declaredName": "@types/mdast",
+      "declaredVersion": "4.0.4",
+      "snapshotCandidates": [
+        "@types/mdast@4.0.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "@types+unist@3.0.3/node_modules/@types/unist",
+      "storeComponent": "@types+unist@3.0.3",
+      "declaredName": "@types/unist",
+      "declaredVersion": "3.0.3",
+      "snapshotCandidates": [
+        "@types/unist@3.0.3"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "decode-named-character-reference@1.3.0/node_modules/decode-named-character-reference",
+      "storeComponent": "decode-named-character-reference@1.3.0",
+      "declaredName": "decode-named-character-reference",
+      "declaredVersion": "1.3.0",
+      "snapshotCandidates": [
+        "decode-named-character-reference@1.3.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "devlop@1.1.0/node_modules/devlop",
+      "storeComponent": "devlop@1.1.0",
+      "declaredName": "devlop",
+      "declaredVersion": "1.1.0",
+      "snapshotCandidates": [
+        "devlop@1.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "mdast-util-to-string@4.0.0/node_modules/mdast-util-to-string",
+      "storeComponent": "mdast-util-to-string@4.0.0",
+      "declaredName": "mdast-util-to-string",
+      "declaredVersion": "4.0.0",
+      "snapshotCandidates": [
+        "mdast-util-to-string@4.0.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark@4.0.2_supports-color@7.2.0/node_modules/micromark",
+      "storeComponent": "micromark@4.0.2_supports-color@7.2.0",
+      "declaredName": "micromark",
+      "declaredVersion": "4.0.2",
+      "snapshotCandidates": [
+        "micromark@4.0.2(supports-color@7.2.0)"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-decode-numeric-character-reference@2.0.2/node_modules/micromark-util-decode-numeric-character-reference",
+      "storeComponent": "micromark-util-decode-numeric-character-reference@2.0.2",
+      "declaredName": "micromark-util-decode-numeric-character-reference",
+      "declaredVersion": "2.0.2",
+      "snapshotCandidates": [
+        "micromark-util-decode-numeric-character-reference@2.0.2"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-decode-string@2.0.1/node_modules/micromark-util-decode-string",
+      "storeComponent": "micromark-util-decode-string@2.0.1",
+      "declaredName": "micromark-util-decode-string",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-decode-string@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-normalize-identifier@2.0.1/node_modules/micromark-util-normalize-identifier",
+      "storeComponent": "micromark-util-normalize-identifier@2.0.1",
+      "declaredName": "micromark-util-normalize-identifier",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-normalize-identifier@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-symbol@2.0.1/node_modules/micromark-util-symbol",
+      "storeComponent": "micromark-util-symbol@2.0.1",
+      "declaredName": "micromark-util-symbol",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-symbol@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-types@2.0.2/node_modules/micromark-util-types",
+      "storeComponent": "micromark-util-types@2.0.2",
+      "declaredName": "micromark-util-types",
+      "declaredVersion": "2.0.2",
+      "snapshotCandidates": [
+        "micromark-util-types@2.0.2"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "unist-util-stringify-position@4.0.0/node_modules/unist-util-stringify-position",
+      "storeComponent": "unist-util-stringify-position@4.0.0",
+      "declaredName": "unist-util-stringify-position",
+      "declaredVersion": "4.0.0",
+      "snapshotCandidates": [
+        "unist-util-stringify-position@4.0.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "markdown-table@3.0.4/node_modules/markdown-table",
+      "storeComponent": "markdown-table@3.0.4",
+      "declaredName": "markdown-table",
+      "declaredVersion": "3.0.4",
+      "snapshotCandidates": [
+        "markdown-table@3.0.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "mdast-util-to-markdown@2.1.2/node_modules/mdast-util-to-markdown",
+      "storeComponent": "mdast-util-to-markdown@2.1.2",
+      "declaredName": "mdast-util-to-markdown",
+      "declaredVersion": "2.1.2",
+      "snapshotCandidates": [
+        "mdast-util-to-markdown@2.1.2"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-factory-space@2.0.1/node_modules/micromark-factory-space",
+      "storeComponent": "micromark-factory-space@2.0.1",
+      "declaredName": "micromark-factory-space",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-factory-space@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-character@2.1.1/node_modules/micromark-util-character",
+      "storeComponent": "micromark-util-character@2.1.1",
+      "declaredName": "micromark-util-character",
+      "declaredVersion": "2.1.1",
+      "snapshotCandidates": [
+        "micromark-util-character@2.1.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "color-name@1.1.4/node_modules/color-name",
+      "storeComponent": "color-name@1.1.4",
+      "declaredName": "color-name",
+      "declaredVersion": "1.1.4",
+      "snapshotCandidates": [
+        "color-name@1.1.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "simple-swizzle@0.2.4/node_modules/simple-swizzle",
+      "storeComponent": "simple-swizzle@0.2.4",
+      "declaredName": "simple-swizzle",
+      "declaredVersion": "0.2.4",
+      "snapshotCandidates": [
+        "simple-swizzle@0.2.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "debug@4.4.3_supports-color@7.2.0/node_modules/debug",
+      "storeComponent": "debug@4.4.3_supports-color@7.2.0",
+      "declaredName": "debug",
+      "declaredVersion": "4.4.3",
+      "snapshotCandidates": [
+        "debug@4.4.3(supports-color@7.2.0)"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "sax@1.6.1/node_modules/sax",
+      "storeComponent": "sax@1.6.1",
+      "declaredName": "sax",
+      "declaredVersion": "1.6.1",
+      "snapshotCandidates": [
+        "sax@1.6.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "graceful-fs@4.2.11/node_modules/graceful-fs",
+      "storeComponent": "graceful-fs@4.2.11",
+      "declaredName": "graceful-fs",
+      "declaredVersion": "4.2.11",
+      "snapshotCandidates": [
+        "graceful-fs@4.2.11"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "jsonfile@6.2.1/node_modules/jsonfile",
+      "storeComponent": "jsonfile@6.2.1",
+      "declaredName": "jsonfile",
+      "declaredVersion": "6.2.1",
+      "snapshotCandidates": [
+        "jsonfile@6.2.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "universalify@2.0.1/node_modules/universalify",
+      "storeComponent": "universalify@2.0.1",
+      "declaredName": "universalify",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "universalify@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "argparse@2.0.1/node_modules/argparse",
+      "storeComponent": "argparse@2.0.1",
+      "declaredName": "argparse",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "argparse@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "xml-naming@0.1.0/node_modules/xml-naming",
+      "storeComponent": "xml-naming@0.1.0",
+      "declaredName": "xml-naming",
+      "declaredVersion": "0.1.0",
+      "snapshotCandidates": [
+        "xml-naming@0.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "character-entities@2.0.2/node_modules/character-entities",
+      "storeComponent": "character-entities@2.0.2",
+      "declaredName": "character-entities",
+      "declaredVersion": "2.0.2",
+      "snapshotCandidates": [
+        "character-entities@2.0.2"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "dequal@2.0.3/node_modules/dequal",
+      "storeComponent": "dequal@2.0.3",
+      "declaredName": "dequal",
+      "declaredVersion": "2.0.3",
+      "snapshotCandidates": [
+        "dequal@2.0.3"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "@types+debug@4.1.13/node_modules/@types/debug",
+      "storeComponent": "@types+debug@4.1.13",
+      "declaredName": "@types/debug",
+      "declaredVersion": "4.1.13",
+      "snapshotCandidates": [
+        "@types/debug@4.1.13"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark",
+      "storeComponent": "micromark-core-commonmark@2.0.3",
+      "declaredName": "micromark-core-commonmark",
+      "declaredVersion": "2.0.3",
+      "snapshotCandidates": [
+        "micromark-core-commonmark@2.0.3"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked",
+      "storeComponent": "micromark-util-chunked@2.0.1",
+      "declaredName": "micromark-util-chunked",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-chunked@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-combine-extensions@2.0.1/node_modules/micromark-util-combine-extensions",
+      "storeComponent": "micromark-util-combine-extensions@2.0.1",
+      "declaredName": "micromark-util-combine-extensions",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-combine-extensions@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-encode@2.0.1/node_modules/micromark-util-encode",
+      "storeComponent": "micromark-util-encode@2.0.1",
+      "declaredName": "micromark-util-encode",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-encode@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-resolve-all@2.0.1/node_modules/micromark-util-resolve-all",
+      "storeComponent": "micromark-util-resolve-all@2.0.1",
+      "declaredName": "micromark-util-resolve-all",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-resolve-all@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-sanitize-uri@2.0.1/node_modules/micromark-util-sanitize-uri",
+      "storeComponent": "micromark-util-sanitize-uri@2.0.1",
+      "declaredName": "micromark-util-sanitize-uri",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-sanitize-uri@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-subtokenize@2.1.0/node_modules/micromark-util-subtokenize",
+      "storeComponent": "micromark-util-subtokenize@2.1.0",
+      "declaredName": "micromark-util-subtokenize",
+      "declaredVersion": "2.1.0",
+      "snapshotCandidates": [
+        "micromark-util-subtokenize@2.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "longest-streak@3.1.0/node_modules/longest-streak",
+      "storeComponent": "longest-streak@3.1.0",
+      "declaredName": "longest-streak",
+      "declaredVersion": "3.1.0",
+      "snapshotCandidates": [
+        "longest-streak@3.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "mdast-util-phrasing@4.1.0/node_modules/mdast-util-phrasing",
+      "storeComponent": "mdast-util-phrasing@4.1.0",
+      "declaredName": "mdast-util-phrasing",
+      "declaredVersion": "4.1.0",
+      "snapshotCandidates": [
+        "mdast-util-phrasing@4.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-classify-character@2.0.1/node_modules/micromark-util-classify-character",
+      "storeComponent": "micromark-util-classify-character@2.0.1",
+      "declaredName": "micromark-util-classify-character",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-classify-character@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "unist-util-visit@5.1.0/node_modules/unist-util-visit",
+      "storeComponent": "unist-util-visit@5.1.0",
+      "declaredName": "unist-util-visit",
+      "declaredVersion": "5.1.0",
+      "snapshotCandidates": [
+        "unist-util-visit@5.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "zwitch@2.0.4/node_modules/zwitch",
+      "storeComponent": "zwitch@2.0.4",
+      "declaredName": "zwitch",
+      "declaredVersion": "2.0.4",
+      "snapshotCandidates": [
+        "zwitch@2.0.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "is-arrayish@0.3.4/node_modules/is-arrayish",
+      "storeComponent": "is-arrayish@0.3.4",
+      "declaredName": "is-arrayish",
+      "declaredVersion": "0.3.4",
+      "snapshotCandidates": [
+        "is-arrayish@0.3.4"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "ms@2.1.3/node_modules/ms",
+      "storeComponent": "ms@2.1.3",
+      "declaredName": "ms",
+      "declaredVersion": "2.1.3",
+      "snapshotCandidates": [
+        "ms@2.1.3"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "@types+ms@2.1.0/node_modules/@types/ms",
+      "storeComponent": "@types+ms@2.1.0",
+      "declaredName": "@types/ms",
+      "declaredVersion": "2.1.0",
+      "snapshotCandidates": [
+        "@types/ms@2.1.0"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-factory-destination@2.0.1/node_modules/micromark-factory-destination",
+      "storeComponent": "micromark-factory-destination@2.0.1",
+      "declaredName": "micromark-factory-destination",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-factory-destination@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-factory-label@2.0.1/node_modules/micromark-factory-label",
+      "storeComponent": "micromark-factory-label@2.0.1",
+      "declaredName": "micromark-factory-label",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-factory-label@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-factory-title@2.0.1/node_modules/micromark-factory-title",
+      "storeComponent": "micromark-factory-title@2.0.1",
+      "declaredName": "micromark-factory-title",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-factory-title@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-factory-whitespace@2.0.1/node_modules/micromark-factory-whitespace",
+      "storeComponent": "micromark-factory-whitespace@2.0.1",
+      "declaredName": "micromark-factory-whitespace",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-factory-whitespace@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "micromark-util-html-tag-name@2.0.1/node_modules/micromark-util-html-tag-name",
+      "storeComponent": "micromark-util-html-tag-name@2.0.1",
+      "declaredName": "micromark-util-html-tag-name",
+      "declaredVersion": "2.0.1",
+      "snapshotCandidates": [
+        "micromark-util-html-tag-name@2.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "unist-util-is@6.0.1/node_modules/unist-util-is",
+      "storeComponent": "unist-util-is@6.0.1",
+      "declaredName": "unist-util-is",
+      "declaredVersion": "6.0.1",
+      "snapshotCandidates": [
+        "unist-util-is@6.0.1"
+      ],
+      "candidateCount": 1
+    },
+    {
+      "relativeNodePath": "unist-util-visit-parents@6.0.2/node_modules/unist-util-visit-parents",
+      "storeComponent": "unist-util-visit-parents@6.0.2",
+      "declaredName": "unist-util-visit-parents",
+      "declaredVersion": "6.0.2",
+      "snapshotCandidates": [
+        "unist-util-visit-parents@6.0.2"
+      ],
+      "candidateCount": 1
+    }
+  ],
+  "counts": {
+    "forestNodes": 83,
+    "snapshotKeys": 1233,
+    "unique": 83,
+    "none": 0,
+    "ambiguous": 0,
+    "maxCandidateCount": 1,
+    "maxStoreComponentLength": 55
+  },
+  "literalTransform": {
+    "rules": "strip initial '/', convert initial 'file:' to 'file+', replace /[\\/:*?\"<>|#]/g with '+', and if '(' occurs remove trailing ')' then replace /\\)\\(|\\(|\\)/g with '_'",
+    "hashedFilenameBranchApplied": false,
+    "selectionByAmbiguity": false
+  },
+  "limitations": {
+    "metadataOnly": true,
+    "noNodeResolution": true,
+    "noLockfileEdgeTraversal": true,
+    "noProductionClosureClaim": true,
+    "noSourcePayloadProvenanceClaim": true
+  },
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "launcher-package-production-declared-graph-parent-policy-scope/v1",
+  "priority": "P2",
+  "reviewer": "/root/saved_link_graph_review",
+  "finding": "Source Node ports require alias parent directories before missing-leaf handling; missing scoped parent cannot be represented by current directory witness schema",
+  "oldWorker": {
+    "name": "launcher-package-production-declared-graph-worker-before-parent-policy-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-worker-before-parent-policy-01.mjs",
+    "bytes": 18121,
+    "sha256": "6eb835a5c3eeaa545d4f60ade86ce31cc381bbddebc527a8df9e1c9d04c3070e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521899519",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18121",
+      "mtimeNs": "1793683446425838827",
+      "ctimeNs": "1793683446425838827"
+    }
+  },
+  "oldCaller": {
+    "name": "launcher-package-production-declared-graph-caller-before-parent-policy-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-caller-before-parent-policy-01.mjs",
+    "bytes": 23408,
+    "sha256": "cf677de606eb8cb6e35ffbf9c730659e293f36c09c148951a34042932eae7cd0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521899520",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23408",
+      "mtimeNs": "1793683446429614961",
+      "ctimeNs": "1793683446429614961"
+    }
+  },
+  "nextWorker": {
+    "name": "launcher-package-production-declared-graph-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-worker-01.mjs",
+    "bytes": 18413,
+    "sha256": "b9560f4e29888691797de54cef1bce7b9af6c34bd9cd2d9f0bd14e3e162b31e0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898536",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18413",
+      "mtimeNs": "1793683446433673310",
+      "ctimeNs": "1793683446433673310"
+    }
+  },
+  "nextCaller": {
+    "name": "launcher-package-production-declared-graph-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-caller-01.mjs",
+    "bytes": 23715,
+    "sha256": "6e8c6f6245bad7a8db0970fd5d364036a4882407dff8832dcadc93a92966e562",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521899042",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23715",
+      "mtimeNs": "1793683446437799244",
+      "ctimeNs": "1793683446437799244"
+    }
+  },
+  "failurePolicy": {
+    "absentAliasLeaf": "record-only-beneath-existing-canonical-parent-chain",
+    "missingAliasParent": "abort-without-candidate",
+    "missingAliasTarget": "abort-without-candidate",
+    "unsupportedFilesystemShape": "abort-without-candidate",
+    "absentParentWitnessSupport": false
+  },
+  "scopeDecision": "Fixed query requires existing canonical parent chains/targets. Any missing ancestor/target or unsupported shape aborts without candidate. Only missing leaf is data. General missing-parent support remains unimplemented.",
+  "sourcePortsUnchanged": true,
+  "noQueryRun": true,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,560 @@
+{
+  "schema": "launcher-package-production-root-selection/v1",
+  "head": "6385062c90a356a82617998a5a6c05e8a22553be",
+  "started": "2026-11-03T05:07:23.782Z",
+  "finished": "2026-11-03T05:07:24.095Z",
+  "sourceManifest": {
+    "path": "/Users/taowang/projects/tockteam/package.json",
+    "bytes": 12397,
+    "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+    "identity": {
+      "dev": "16777234",
+      "ino": "443833219",
+      "uid": "501",
+      "mode": "33188",
+      "size": "12397",
+      "mtimeNs": "1792803285091196058",
+      "ctimeNs": "1792803285091196058"
+    }
+  },
+  "sourceGitCommit": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "priorBuilderMetadata": {
+    "name": "launcher-package-builder-declared-graph-candidate-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-builder-declared-graph-candidate-02.json",
+    "bytes": 1015608,
+    "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521886692",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1015608",
+      "mtimeNs": "1793674887607305026",
+      "ctimeNs": "1793674887607305026"
+    }
+  },
+  "originalPnpmPrefix": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482664120",
+      "uid": "501",
+      "mode": "16877",
+      "size": "36096",
+      "mtimeNs": "1793240498802647719",
+      "ctimeNs": "1793240498802647719"
+    }
+  },
+  "prefixSeal": {
+    "rows": 1497,
+    "bytes": 1015608,
+    "sha256": "aad6c59117f77cfa936161020b782a45f88c0aa41d26c77ac1fc7c0d5b6a0f83",
+    "complete": true
+  },
+  "publicNodeModulesDirectory": {
+    "path": "/Users/taowang/projects/tockteam/node_modules",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482664119",
+      "uid": "501",
+      "mode": "16877",
+      "size": "960",
+      "mtimeNs": "1793240512646988279",
+      "ctimeNs": "1793240512646988279"
+    }
+  },
+  "publicDirectoryIsFirstCapture": true,
+  "limits": {
+    "sourceMetadataBytes": 4194304,
+    "manifestBytes": 65536,
+    "manifestHashBytes": 4194304,
+    "rootCount": 10,
+    "aliasLiteralBytes": 4096,
+    "outputBytes": 65536
+  },
+  "rootEntries": [
+    {
+      "name": "color",
+      "specifier": "4.2.3",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/color",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780795",
+          "uid": "501",
+          "mode": "41453",
+          "size": "36",
+          "mtimeNs": "1792706572036497080",
+          "ctimeNs": "1792706572036528331"
+        },
+        "literalTarget": ".pnpm/color@4.2.3/node_modules/color"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725423",
+          "uid": "501",
+          "mode": "16877",
+          "size": "192",
+          "mtimeNs": "1792706567906705357",
+          "ctimeNs": "1792706567907217497"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/package.json",
+        "bytes": 896,
+        "sha256": "d53949e5e17ef2fb51ba0a6221c5e71c9feae36854d6c81e8a35863f7407fd02",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725441",
+          "uid": "501",
+          "mode": "33188",
+          "size": "896",
+          "mtimeNs": "1788208891356407674",
+          "ctimeNs": "1792706567906756400"
+        }
+      },
+      "declared": {
+        "name": "color",
+        "version": "4.2.3"
+      }
+    },
+    {
+      "name": "electron-updater",
+      "specifier": "6.8.3",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/electron-updater",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780797",
+          "uid": "501",
+          "mode": "41453",
+          "size": "79",
+          "mtimeNs": "1792706572036532623",
+          "ctimeNs": "1792706572036582832"
+        },
+        "literalTarget": ".pnpm/electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725426",
+          "uid": "501",
+          "mode": "16877",
+          "size": "224",
+          "mtimeNs": "1792706571930681239",
+          "ctimeNs": "1792706571930681239"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-updater@6.8.3_supports-color@7.2.0/node_modules/electron-updater/package.json",
+        "bytes": 1111,
+        "sha256": "0c2b8e2b7a81902332cb13cb683730a4f4955b836acf8d157d46411f4afffa53",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725725",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1111",
+          "mtimeNs": "1788208891382725142",
+          "ctimeNs": "1792706567925392792"
+        }
+      },
+      "declared": {
+        "name": "electron-updater",
+        "version": "6.8.3"
+      }
+    },
+    {
+      "name": "fast-xml-parser",
+      "specifier": "5.7.0",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/fast-xml-parser",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780796",
+          "uid": "501",
+          "mode": "41453",
+          "size": "56",
+          "mtimeNs": "1792706572036511872",
+          "ctimeNs": "1792706572036541206"
+        },
+        "literalTarget": ".pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725424",
+          "uid": "501",
+          "mode": "16877",
+          "size": "288",
+          "mtimeNs": "1793240498405912234",
+          "ctimeNs": "1793240498405912234"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/package.json",
+        "bytes": 2399,
+        "sha256": "780db54d3f5d0719c17c97fb1f2f4e14770179b38421ef3eeb4446bc140e21dc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725602",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2399",
+          "mtimeNs": "1788208891409231818",
+          "ctimeNs": "1792706567917398886"
+        }
+      },
+      "declared": {
+        "name": "fast-xml-parser",
+        "version": "5.7.0"
+      }
+    },
+    {
+      "name": "fuse.js",
+      "specifier": "7.1.0",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/fuse.js",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780798",
+          "uid": "501",
+          "mode": "41453",
+          "size": "40",
+          "mtimeNs": "1792706572036573457",
+          "ctimeNs": "1792706572036590375"
+        },
+        "literalTarget": ".pnpm/fuse.js@7.1.0/node_modules/fuse.js"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuse.js@7.1.0/node_modules/fuse.js",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725429",
+          "uid": "501",
+          "mode": "16877",
+          "size": "192",
+          "mtimeNs": "1792706567909232683",
+          "ctimeNs": "1792706567909681779"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuse.js@7.1.0/node_modules/fuse.js/package.json",
+        "bytes": 3542,
+        "sha256": "ef3ec2fe3e9badd40169f528b0718d0f9089b4b62494ae107b9f5f4472081243",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725487",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3542",
+          "mtimeNs": "1788208891362242834",
+          "ctimeNs": "1792706567909282184"
+        }
+      },
+      "declared": {
+        "name": "fuse.js",
+        "version": "7.1.0"
+      }
+    },
+    {
+      "name": "fuzzysort",
+      "specifier": "3.1.0",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/fuzzysort",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780799",
+          "uid": "501",
+          "mode": "41453",
+          "size": "44",
+          "mtimeNs": "1792706572036584957",
+          "ctimeNs": "1792706572036606166"
+        },
+        "literalTarget": ".pnpm/fuzzysort@3.1.0/node_modules/fuzzysort"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuzzysort@3.1.0/node_modules/fuzzysort",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725493",
+          "uid": "501",
+          "mode": "16877",
+          "size": "256",
+          "mtimeNs": "1792706567910928983",
+          "ctimeNs": "1792706567911347871"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuzzysort@3.1.0/node_modules/fuzzysort/package.json",
+        "bytes": 774,
+        "sha256": "bf40b7bf4b6e59ca1b113ccaf87f3724527e7fc1ab683c6b713ca0e189eaf633",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725509",
+          "uid": "501",
+          "mode": "33188",
+          "size": "774",
+          "mtimeNs": "1788208891358434672",
+          "ctimeNs": "1792706567910983610"
+        }
+      },
+      "declared": {
+        "name": "fuzzysort",
+        "version": "3.1.0"
+      }
+    },
+    {
+      "name": "mathjs",
+      "specifier": "15.2.0",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/mathjs",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780800",
+          "uid": "501",
+          "mode": "41453",
+          "size": "39",
+          "mtimeNs": "1792706572036596541",
+          "ctimeNs": "1792706572036654585"
+        },
+        "literalTarget": ".pnpm/mathjs@15.2.0/node_modules/mathjs"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mathjs@15.2.0/node_modules/mathjs",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482727683",
+          "uid": "501",
+          "mode": "16877",
+          "size": "384",
+          "mtimeNs": "1793240498391181001",
+          "ctimeNs": "1793240498391181001"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mathjs@15.2.0/node_modules/mathjs/package.json",
+        "bytes": 5465,
+        "sha256": "f642d607732be885dff89005d596eb4b24bc37bb33ad6b94f1bd12a36556682a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482737067",
+          "uid": "501",
+          "mode": "33188",
+          "size": "5465",
+          "mtimeNs": "1788208892110830003",
+          "ctimeNs": "1792706568583912631"
+        }
+      },
+      "declared": {
+        "name": "mathjs",
+        "version": "15.2.0"
+      }
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "specifier": "2.0.3",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/mdast-util-from-markdown",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780801",
+          "uid": "501",
+          "mode": "41453",
+          "size": "95",
+          "mtimeNs": "1792706572036658418",
+          "ctimeNs": "1792706572036674669"
+        },
+        "literalTarget": ".pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725528",
+          "uid": "501",
+          "mode": "16877",
+          "size": "288",
+          "mtimeNs": "1792706567916376105",
+          "ctimeNs": "1792706567916816660"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown/package.json",
+        "bytes": 2839,
+        "sha256": "4f7c4700c78d6781af46eb12b2f908b0503d8beefa8b2cea0fbfe9de8444e438",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725592",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2839",
+          "mtimeNs": "1788208948722315547",
+          "ctimeNs": "1792706567916424606"
+        }
+      },
+      "declared": {
+        "name": "mdast-util-from-markdown",
+        "version": "2.0.3"
+      }
+    },
+    {
+      "name": "mdast-util-gfm-table",
+      "specifier": "2.0.0",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/mdast-util-gfm-table",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780802",
+          "uid": "501",
+          "mode": "41453",
+          "size": "87",
+          "mtimeNs": "1792706572036664252",
+          "ctimeNs": "1792706572036693461"
+        },
+        "literalTarget": ".pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725541",
+          "uid": "501",
+          "mode": "16877",
+          "size": "256",
+          "mtimeNs": "1792706567915172652",
+          "ctimeNs": "1792706567915687418"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table/package.json",
+        "bytes": 2537,
+        "sha256": "8ab7c1402602e721347f377b537374d4f2dfdef7794f4c7b0711ad1f39e2239f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725572",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2537",
+          "mtimeNs": "1788208948832454706",
+          "ctimeNs": "1792706567915200820"
+        }
+      },
+      "declared": {
+        "name": "mdast-util-gfm-table",
+        "version": "2.0.0"
+      }
+    },
+    {
+      "name": "micromark-extension-gfm-table",
+      "specifier": "2.1.1",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/micromark-extension-gfm-table",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780803",
+          "uid": "501",
+          "mode": "41453",
+          "size": "84",
+          "mtimeNs": "1792706572036680127",
+          "ctimeNs": "1792706572036713711"
+        },
+        "literalTarget": ".pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725609",
+          "uid": "501",
+          "mode": "16877",
+          "size": "288",
+          "mtimeNs": "1792706567923942457",
+          "ctimeNs": "1792706567924402638"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table/package.json",
+        "bytes": 3205,
+        "sha256": "77614bfc3e826a49007c78569df530d2a0832188cce1b54dd4fe81b056540dc2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725699",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3205",
+          "mtimeNs": "1788208948854868095",
+          "ctimeNs": "1792706567923972041"
+        }
+      },
+      "declared": {
+        "name": "micromark-extension-gfm-table",
+        "version": "2.1.1"
+      }
+    },
+    {
+      "name": "uuid",
+      "specifier": "14.0.0",
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/uuid",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482780804",
+          "uid": "501",
+          "mode": "41453",
+          "size": "35",
+          "mtimeNs": "1792706572036715670",
+          "ctimeNs": "1792706572036738337"
+        },
+        "literalTarget": ".pnpm/uuid@14.0.0/node_modules/uuid"
+      },
+      "root": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/uuid@14.0.0/node_modules/uuid",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725629",
+          "uid": "501",
+          "mode": "16877",
+          "size": "256",
+          "mtimeNs": "1793240498392710505",
+          "ctimeNs": "1793240498392710505"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/uuid@14.0.0/node_modules/uuid/package.json",
+        "bytes": 3453,
+        "sha256": "732c7c55a61c0058109a05e05a4784264725ea376cacf0dff5dfa084594ef50d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482725804",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3453",
+          "mtimeNs": "1788208891367716786",
+          "ctimeNs": "1792706567932798931"
+        }
+      },
+      "declared": {
+        "name": "uuid",
+        "version": "14.0.0"
+      }
+    }
+  ],
+  "rootCount": 10,
+  "allSourceNamesSpecifiersAndTargetManifestVersionsMatch": true,
+  "originalPnpmPrefixDirectoryIdentityMatched": true,
+  "manifestHashBytesBeforeSave": 77236,
+  "allRootAliasesAndManifestsRecheckedBeforeSave": true,
+  "candidateOnly": true,
+  "sourcePayloadProvenanceAttested": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "dependencyGraphAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

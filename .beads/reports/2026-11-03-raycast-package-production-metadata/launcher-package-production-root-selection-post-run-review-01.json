@@ -1,0 +1,44 @@
+{
+  "schema": "launcher-package-production-root-selection-post-run-review/v1",
+  "selection": {
+    "name": "launcher-package-production-root-selection-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-01.json",
+    "bytes": 18251,
+    "sha256": "25de893309b8d4e4ef15e9e9c92f958e46f6f6f7309c215cf450fb2e8aa77f7f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898431",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18251",
+      "mtimeNs": "1793682444095638379",
+      "ctimeNs": "1793682444095638379"
+    }
+  },
+  "binding": {
+    "name": "launcher-package-production-root-selection-terminal-binding-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-terminal-binding-01.json",
+    "bytes": 4395,
+    "sha256": "633b06796444cf3e1fda629fd0f31bae0dd8789e9ac1c4d63bb7d46dc3a44277",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898452",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4395",
+      "mtimeNs": "1793682492494513740",
+      "ctimeNs": "1793682492494513740"
+    }
+  },
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "rootAndStrongFindings": [],
+  "review": "Actual reader/tool0; ten source names/specifiers and declared targetversions match; prefixseal and115854Bmanifesthashing withinbound; before/afterrechecks agree. No newGO, replay, retiredPIDquery or production/payload/resolutionadmission.",
+  "fullGraphQueryRun": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

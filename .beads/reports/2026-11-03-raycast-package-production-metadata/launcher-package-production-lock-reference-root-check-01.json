@@ -1,0 +1,148 @@
+{
+  "schema": "launcher-package-production-lock-reference-root-check/v1",
+  "comparison": {
+    "name": "launcher-package-production-lock-reference-comparison-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reference-comparison-02.json",
+    "bytes": 40968,
+    "sha256": "a5764beb9f26a86f06b77e25f6bd20bec06589295f18fe089deca73cecee03d7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900529",
+      "uid": "501",
+      "mode": "33152",
+      "size": "40968",
+      "mtimeNs": "1793684604672383383",
+      "ctimeNs": "1793684604672383383"
+    }
+  },
+  "recovery": {
+    "name": "launcher-package-production-lock-reference-comparison-recovery-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reference-comparison-recovery-01.json",
+    "bytes": 2059,
+    "sha256": "4dced3a3ea315b1e374b5425c209bdbc53a2bc0215b6b2394ee9bd001dd516ac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521900530",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2059",
+      "mtimeNs": "1793684604677393388",
+      "ctimeNs": "1793684604677393388"
+    }
+  },
+  "independentSeals": {
+    "nodes": {
+      "rows": 83,
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "complete": true
+    },
+    "edges": {
+      "rows": 155,
+      "bytes": 388843,
+      "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+      "complete": true
+    },
+    "lockRecords": {
+      "rows": 2467,
+      "bytes": 645049,
+      "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+      "complete": true
+    }
+  },
+  "all83NodeRowsRecomputed": true,
+  "all155EdgeRowsRecomputed": true,
+  "allLockDependencyKeysCompared": true,
+  "counts": {
+    "nodes": 83,
+    "edges": 155,
+    "packageRowsPresent": 83,
+    "snapshotRowsPresent": 83,
+    "peerDependenciesEqual": 82,
+    "peerDependenciesDifferent": 1,
+    "peerDependenciesMetaEqual": 83,
+    "peerDependenciesMetaDifferent": 0,
+    "edgeReferenceLookups": 155,
+    "edgeReferenceMatches": 155,
+    "referenceConflicts": 0,
+    "unmatchedLockDependencyKeys": 1,
+    "problems": 1
+  },
+  "problems": [
+    [
+      "peerDependencies-diff",
+      51,
+      {
+        "supports-color": "*"
+      },
+      {}
+    ]
+  ],
+  "unmatchedLockKeys": [
+    [
+      51,
+      "optionalDependencies",
+      "supports-color",
+      "7.2.0"
+    ]
+  ],
+  "debug": {
+    "manifest": {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/debug@4.4.3_supports-color@7.2.0/node_modules/debug/package.json",
+      "bytes": 1479,
+      "sha256": "ea8e33d63fe5f3a4c36609b6c3df8e2ef1f8b8ba2fc3a2e1e53cb27291f384af",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753081",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1479",
+        "mtimeNs": "1788121672906850851",
+        "ctimeNs": "1792706569917170002"
+      }
+    },
+    "capturedDeclarations": {
+      "name": "debug",
+      "version": "4.4.3",
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "lockPackage": {
+      "resolution": {
+        "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="
+      },
+      "engines": {
+        "node": ">=6.0"
+      },
+      "peerDependencies": {
+        "supports-color": "*"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "lockSnapshot": {
+      "dependencies": {
+        "ms": "2.1.3"
+      },
+      "optionalDependencies": {
+        "supports-color": "7.2.0"
+      }
+    }
+  },
+  "allThreeReviewReferencesApplied": true,
+  "actualFilesystemRewalked": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

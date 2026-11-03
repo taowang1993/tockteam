@@ -1,0 +1,13 @@
+{
+  "schema": "launcher-package-production-snapshot-census-checker-recovery/v1",
+  "failure": {
+    "chunk_id": "dfd5fa",
+    "wall_time_seconds": 0.151281666,
+    "exit_code": 1,
+    "original_token_count": 282,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ {\n+   identity: {\n+     ctimeNs: '1793240498802647719',\n+     dev: '16777234',\n+     ino: '482664120',\n+     mode: '16877',\n+     mtimeNs: '1793240498802647719',\n+     size: '36096',\n+     uid: '501'\n+   },\n+   path: '/Users/taowang/projects/tockteam/node_modules/.pnpm'\n+ }\n- '/Users/taowang/projects/tockteam/node_modules/.pnpm'\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:83:70\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: {\n    path: '/Users/taowang/projects/tockteam/node_modules/.pnpm',\n    identity: {\n      dev: '16777234',\n      ino: '482664120',\n      uid: '501',\n      mode: '16877',\n      size: '36096',\n      mtimeNs: '1793240498802647719',\n      ctimeNs: '1793240498802647719'\n    }\n  },\n  expected: '/Users/taowang/projects/tockteam/node_modules/.pnpm',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "cause": "Checker assumed sourcePrefix was a string; artifact correctly retains path and full7",
+  "fix": "Compare complete prefix record and use its path field; no captured artifact or producer changed",
+  "originalProducerReplayed": false
+}

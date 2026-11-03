@@ -1,0 +1,29 @@
+{
+  "schema": "launcher-package-production-root-selection-review/v1",
+  "source": {
+    "name": "launcher-package-production-root-selection-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-reader-01.mjs",
+    "bytes": 13018,
+    "sha256": "de5f21e75893b203b004cefc2de6693b1eb4bcc12ae4d663099af71424009c14",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898292",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13018",
+      "mtimeNs": "1793682176522388021",
+      "ctimeNs": "1793682176522388021"
+    }
+  },
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "reviewer": "/root/saved_link_graph_review",
+  "text": "Findings:0. The13018-byte reader matches its supplied SHA; syntax-only receipt reports success without a selectionrun. Pinned package.json hash matches and its10productionnames are unscoped, making the fixed alias-resolution base correct. Reader bounds source metadata/manifests/cumulativehashing/exclusiveoutput and checks/rechecks alias,target,identity. All3references applied. Conditional approval for ONEread-onlyselection after outer source/Node/cleanGit/outputabsence/terminal binding; no graphquery,resolution,packageexecution or targetcode import.",
+  "findings": [],
+  "conditionalOneReadOnlySelectionGo": true,
+  "fullGraphQueryGo": false,
+  "packageExecutionAdmitted": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "launcher-package-production-declared-graph-syntax/v1",
+  "results": [
+    {
+      "source": {
+        "name": "launcher-package-production-declared-graph-worker-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-worker-01.mjs",
+        "bytes": 18121,
+        "sha256": "6eb835a5c3eeaa545d4f60ade86ce31cc381bbddebc527a8df9e1c9d04c3070e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521898536",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18121",
+          "mtimeNs": "1793682702031565440",
+          "ctimeNs": "1793682702031565440"
+        }
+      },
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": {
+        "name": "launcher-package-production-declared-graph-caller-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-caller-01.mjs",
+        "bytes": 23408,
+        "sha256": "cf677de606eb8cb6e35ffbf9c730659e293f36c09c148951a34042932eae7cd0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521899042",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23408",
+          "mtimeNs": "1793682846122323707",
+          "ctimeNs": "1793682846122323707"
+        }
+      },
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "syntaxOnly": true,
+  "noForestQueryRun": true
+}

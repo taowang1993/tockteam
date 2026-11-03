@@ -1,0 +1,7 @@
+{
+  "chunk_id": "d83e8d",
+  "wall_time_seconds": 0.25219075,
+  "exit_code": 0,
+  "original_token_count": 228,
+  "output": "{\"check\":{\"name\":\"launcher-package-production-lock-reference-root-check-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-lock-reference-root-check-01.json\",\"bytes\":4105,\"sha256\":\"c68cb43d6375d7ef9f27e3d81b59278881fe33b523f30a3a2b5abecf73eb4d00\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521900667\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4105\",\"mtimeNs\":\"1793684801346477355\",\"ctimeNs\":\"1793684801346477355\"}},\"counts\":{\"nodes\":83,\"edges\":155,\"packageRowsPresent\":83,\"snapshotRowsPresent\":83,\"peerDependenciesEqual\":82,\"peerDependenciesDifferent\":1,\"peerDependenciesMetaEqual\":83,\"peerDependenciesMetaDifferent\":0,\"edgeReferenceLookups\":155,\"edgeReferenceMatches\":155,\"referenceConflicts\":0,\"unmatchedLockDependencyKeys\":1,\"problems\":1},\"problems\":[[\"peerDependencies-diff\",51,{\"supports-color\":\"*\"},{}]],\"unmatched\":[[51,\"optionalDependencies\",\"supports-color\",\"7.2.0\"]]}\n"
+}

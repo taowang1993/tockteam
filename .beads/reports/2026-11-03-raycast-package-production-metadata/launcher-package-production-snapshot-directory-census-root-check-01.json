@@ -1,0 +1,72 @@
+{
+  "schema": "launcher-package-production-snapshot-directory-census-root-check/v1",
+  "census": {
+    "name": "launcher-package-production-snapshot-directory-census-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-snapshot-directory-census-01.json",
+    "bytes": 34290,
+    "sha256": "44f27ba912115de08de93b54ecd7417aec96bc141f6c42fc3ebdb6c76c736264",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521899907",
+      "uid": "501",
+      "mode": "33152",
+      "size": "34290",
+      "mtimeNs": "1793683953411342709",
+      "ctimeNs": "1793683953411342709"
+    }
+  },
+  "forest": {
+    "name": "launcher-package-production-declared-graph-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-candidate-01.json",
+    "bytes": 388843,
+    "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521899625",
+      "uid": "501",
+      "mode": "33152",
+      "size": "388843",
+      "mtimeNs": "1793683680779575217",
+      "ctimeNs": "1793683680779575217"
+    }
+  },
+  "lock": {
+    "name": "launcher-package-lock-metadata-candidate-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-lock-metadata-candidate-01.json",
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521891472",
+      "uid": "501",
+      "mode": "33152",
+      "size": "645049",
+      "mtimeNs": "1793679916977163735",
+      "ctimeNs": "1793679916977163735"
+    }
+  },
+  "independentForestNodeSeal": {
+    "rows": 83,
+    "bytes": 388843,
+    "sha256": "415f8659c558b109075b4fe161930b26071e4ec9f6ec469bf2d923faaa0e0f82",
+    "complete": true
+  },
+  "independentLockRecordSeal": {
+    "rows": 2467,
+    "bytes": 645049,
+    "sha256": "bd12fe4f9f42ea5a8bdbaa1db6e0385bfc05951c3c54cdf9bc9ed7b63572e675",
+    "complete": true
+  },
+  "all83RowsRecomputedAgainstAll1233SnapshotKeys": true,
+  "unique": 83,
+  "none": 0,
+  "ambiguous": 0,
+  "literalUnhashedComparisonOnly": true,
+  "hashFilenameBranchImplemented": false,
+  "actualFilesystemRewalked": false,
+  "actualDependencyResolution": false,
+  "productionClosureAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

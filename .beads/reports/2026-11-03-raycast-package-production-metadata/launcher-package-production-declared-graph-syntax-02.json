@@ -1,0 +1,58 @@
+{
+  "schema": "launcher-package-production-declared-graph-syntax/v1",
+  "results": [
+    {
+      "source": {
+        "name": "launcher-package-production-declared-graph-worker-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-worker-01.mjs",
+        "bytes": 18413,
+        "sha256": "b9560f4e29888691797de54cef1bce7b9af6c34bd9cd2d9f0bd14e3e162b31e0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521898536",
+          "uid": "501",
+          "mode": "33152",
+          "size": "18413",
+          "mtimeNs": "1793683446433673310",
+          "ctimeNs": "1793683446433673310"
+        }
+      },
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": {
+        "name": "launcher-package-production-declared-graph-caller-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-declared-graph-caller-01.mjs",
+        "bytes": 23715,
+        "sha256": "6e8c6f6245bad7a8db0970fd5d364036a4882407dff8832dcadc93a92966e562",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521899042",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23715",
+          "mtimeNs": "1793683446437799244",
+          "ctimeNs": "1793683446437799244"
+        }
+      },
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "syntaxOnly": true,
+  "noForestQueryRun": true,
+  "failurePolicy": {
+    "absentAliasLeaf": "record-only-beneath-existing-canonical-parent-chain",
+    "missingAliasParent": "abort-without-candidate",
+    "missingAliasTarget": "abort-without-candidate",
+    "unsupportedFilesystemShape": "abort-without-candidate",
+    "absentParentWitnessSupport": false
+  }
+}

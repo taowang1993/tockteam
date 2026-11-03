@@ -1,0 +1,123 @@
+{
+  "schema": "launcher-package-production-root-selection-terminal-binding/v1",
+  "head": "6385062c90a356a82617998a5a6c05e8a22553be",
+  "source": {
+    "name": "launcher-package-production-root-selection-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-reader-01.mjs",
+    "bytes": 13018,
+    "sha256": "de5f21e75893b203b004cefc2de6693b1eb4bcc12ae4d663099af71424009c14",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898292",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13018",
+      "mtimeNs": "1793682176522388021",
+      "ctimeNs": "1793682176522388021"
+    }
+  },
+  "preflight": {
+    "name": "launcher-package-production-root-selection-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-preflight-01.json",
+    "bytes": 6490,
+    "sha256": "9a90c0c0ef240cdc1c27d66aad06152d10300cd94c6668457dff370eff1d1f36",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898424",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6490",
+      "mtimeNs": "1793682431613326678",
+      "ctimeNs": "1793682431613326678"
+    }
+  },
+  "output": {
+    "name": "launcher-package-production-root-selection-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-01.json",
+    "bytes": 18251,
+    "sha256": "25de893309b8d4e4ef15e9e9c92f958e46f6f6f7309c215cf450fb2e8aa77f7f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898431",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18251",
+      "mtimeNs": "1793682444095638379",
+      "ctimeNs": "1793682444095638379"
+    }
+  },
+  "observed": {
+    "name": "launcher-package-production-root-selection-observed-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-observed-01.json",
+    "bytes": 3288,
+    "sha256": "157da21d336668cc05d3bc546698fa8a31d65111a11086cacb71ed853f8f2f0c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898434",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3288",
+      "mtimeNs": "1793682444110379525",
+      "ctimeNs": "1793682444110379525"
+    }
+  },
+  "originalTool": {
+    "name": "launcher-package-production-root-selection-original-tool-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-original-tool-01.json",
+    "bytes": 3018,
+    "sha256": "3d2ef7aa38d3d0fdd0cd7328d2f1f3bc16567ad2cdaa86d5e4583620c064ad97",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898451",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3018",
+      "mtimeNs": "1793682492490148668",
+      "ctimeNs": "1793682492490148668"
+    }
+  },
+  "stdout": {
+    "name": "launcher-package-production-root-selection-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-stdout-01.txt",
+    "bytes": 639,
+    "sha256": "1cf57d9f7eeb736ff52aceadf0aba3af1ab30e77ddf38e581ec49e54c87798eb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898432",
+      "uid": "501",
+      "mode": "33152",
+      "size": "639",
+      "mtimeNs": "1793682444103734520",
+      "ctimeNs": "1793682444103734520"
+    }
+  },
+  "stderr": {
+    "name": "launcher-package-production-root-selection-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-root-selection-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521898433",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793682444107224086",
+      "ctimeNs": "1793682444107253795"
+    }
+  },
+  "actualReaderPid": 23929,
+  "readerTerminalStatus": 0,
+  "actualToolExitStatus": 0,
+  "elapsedMs": 356,
+  "rootCount": 10,
+  "manifestHashBytesAfterSave": 115854,
+  "allRootAliasesAndManifestsRecheckedAfterSave": true,
+  "originalPnpmPrefixIdentityMatched": true,
+  "sourcePayloadProvenanceAttested": false,
+  "fullGraphQueryRun": false,
+  "productionClosureAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "spentDoNotReplayOrQueryRetiredPid": true,
+  "wholeGoalComplete": false
+}
