@@ -1,0 +1,137 @@
+{
+  "schema": "launcher-package-production-namespace-watchdog-root-review/v1",
+  "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+  "watchdog": {
+    "name": "launcher-package-node-group-watchdog-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+    "bytes": 5444,
+    "sha256": "1d470f1ea0fdbb339aa931836983392ed11548159beacb1b181877ecc84da8ac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521907919",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5444",
+      "mtimeNs": "1793692416971604750",
+      "ctimeNs": "1793692416971604750"
+    }
+  },
+  "reader": {
+    "name": "launcher-package-production-namespace-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs",
+    "bytes": 9495,
+    "sha256": "57791946ef6121e2f8ba9cabab19991de8b43e7ca6a21de46b1a324c0756e67d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9495",
+      "mtimeNs": "1793691322416813314",
+      "ctimeNs": "1793691322416813314"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-production-namespace-caller-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-01.mjs",
+    "bytes": 17143,
+    "sha256": "ae9b2cdeaf6c8a93a26aad553a046b06f58e8d1bdf1d3ae393aaed7961a10717",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906398",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17143",
+      "mtimeNs": "1793691339222545309",
+      "ctimeNs": "1793691339222545309"
+    }
+  },
+  "session": {
+    "name": "launcher-package-production-namespace-session-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-session-01.mjs",
+    "bytes": 9482,
+    "sha256": "c77c25dd335a1c609d93b032b736ee142b218ab5aef95b83b79c9e801f2ffaed",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521906341",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9482",
+      "mtimeNs": "1793690547122515876",
+      "ctimeNs": "1793690547122515876"
+    }
+  },
+  "references": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "allThreeReferencesApplied": true,
+  "currentFindings": [],
+  "history": [
+    {
+      "status": "fixed-before-census",
+      "scenario": "A delayed spawn notification caused an earlier timer to miss the actual live process.",
+      "remedy": "Record the actual owned PID immediately from the fresh ChildProcess after POSIX spawn returns, before waiting for its event. Handle pending stop on a still-live notification; refuse further signals after observed exit or close.",
+      "evidence": "Same delayed-notification fixture RED1/1 then GREEN1/1; additional500ms-notification-after200ms-drain case passes and verifies no second signal after retirement."
+    }
+  ],
+  "verification": {
+    "currentHelperBaseCases": 4,
+    "currentDelayedNotificationCase": 1,
+    "currentNotificationAfterDrainCase": 1,
+    "currentFailures": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "historicalGenuineRedGreenCycles": 26,
+    "allOldVersionsAndFailuresPreserved": true,
+    "actualNamespaceCensusRun": false
+  },
+  "ownership": "The only signal target is the actual PID obtained from this invocation own fresh detached ChildProcess. No PID/group comes from user input, saved data, stale logs or another job. Only reviewed first-party caller stdin bytes may be passed. Its reader and Git subprocesses are synchronous and inherit the fresh group.",
+  "acceptance": "A caller result is eligible only after actual close with positive spawned PID, code0, nullsignal/reason, rawComplete, no errors and no kill attempts. The outer actual tool terminal and original reader/caller observations still need a separate Root binding.",
+  "limits": {
+    "inputBytes": 65536,
+    "hardCallerDeadlineMs": 180000,
+    "postExitDrainMs": 5000,
+    "retainedBytesPerStream": 32768,
+    "maxRootPortCalls": 1000000,
+    "maxStagePortCalls": 2000000,
+    "combinedReaderCallerPortCalls": 4000000
+  },
+  "limitations": [
+    "No universal native-I/O, kernel scheduling, total heap or arbitrary escaped-descendant shutdown bound is claimed.",
+    "No new timer may signal a group after observed leader exit or close; incomplete drain remains a failed uncertain result.",
+    "This first-party metadata watchdog is not the remaining general package supervisor or a filesystem sandbox.",
+    "The tool retains the actual running exec session and later actual terminal; no saved or retired handle may be queried."
+  ],
+  "plannedOuter": {
+    "supervisor": "This reviewed asynchronous Node watchdog surrounds the complete heavy caller in a separate live child/group.",
+    "fixedEnvironment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    },
+    "args": [
+      "--input-type=module"
+    ],
+    "callerImportMustMatchPinnedFileUrl": true,
+    "actualExecToolSessionRetained": true,
+    "persistRawOutputsBeforeAdoption": true
+  },
+  "rootReadOnlyWatchdogScopeAccepted": true,
+  "actualLaunchAuthorized": false,
+  "requiredBeforeLaunch": [
+    "Fresh preflight binding all code/input/runtime/review pins, current cleanHEAD and absence of all output paths.",
+    "Exact outer env-i invocation and inner caller stdin bytes must be frozen and independently reviewed.",
+    "Resolve review wording about native-I/O limitations without claiming a universal timeout or adding an unbounded chain of watchdogs."
+  ],
+  "fullPayloadCaptureGo": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "wholeGoalComplete": false
+}

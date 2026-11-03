@@ -1,0 +1,38 @@
+{
+  "schema": "codex.read-only-review-scope-clarification.v1",
+  "subject": "Corrected outer supervision condition for the namespace watchdog review",
+  "createdAt": "2026-11-03",
+  "supersedesOnly": {
+    "reviewArtifact": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-watchdog-strong-review-01.json",
+    "reviewArtifactSha256": "75e8084574d6962c3ef0970dc25b4c852c4c4df00e3dcd15b7c87c02e98649da",
+    "section": "outerLaunchConditions item requiring a separate watchdog for the watchdog runner"
+  },
+  "clarification": {
+    "reviewedWatchdog": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+      "bytes": 5444,
+      "sha256": "1d470f1ea0fdbb339aa931836983392ed11548159beacb1b181877ecc84da8ac"
+    },
+    "correctedLaunchCondition": "Invoke this pinned module as the external asynchronous supervisor for the heavy first-party caller, with the reviewed 180000 ms child deadline, 5000 ms drain deadline, 32768-byte per-stream cap, fixed Node/environment, and the actual tool exec-session handle retained through terminal capture. The watchdog's fresh ChildProcess/PID/group provides the hard supervision boundary for the caller and its synchronous reader/Git children. No additional watchdog layer is required.",
+    "documentedLimit": "The in-module timer starts after spawn() returns and cannot preempt a synchronous native spawn call, kernel stall, or OS scheduling delay. This is a general platform limitation; no such failure was observed in the saved fixtures, and this review does not claim a universal OS-level execution bound.",
+    "failureHandling": "Require the actual tool terminal and a closed, complete watchdog result before accepting the candidate. If the tool run, child, output drain, or terminal evidence is uncertain, preserve evidence and do not adopt or replay the candidate.",
+    "unchangedConditions": [
+      "Fresh preflight binds exact current source/runtime pins, clean repository state, fixed invocation environment, and initially absent output paths.",
+      "Only the already reviewed first-party caller source is passed as bounded UTF-8 stdin.",
+      "The watchdog is not an OS sandbox or escaped-descendant census; its claims remain limited to the fresh process group and reviewed process graph.",
+      "No package execution, dependency closure, provenance, or goal-completion authority is implied."
+    ]
+  },
+  "referencesAppliedInUnderlyingReview": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "status": {
+    "additionalSourceFinding": false,
+    "reviewedTestOrSourceRerun": false,
+    "namespaceQueryRun": false,
+    "packageExecutionAdmitted": false,
+    "actualLaunchAuthorized": false
+  }
+}

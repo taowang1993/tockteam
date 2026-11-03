@@ -1,0 +1,79 @@
+{
+  "schema": "launcher-package-node-group-watchdog-test-run/v1",
+  "phase": "owned-node-group-late-spawn-GREEN",
+  "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-late-spawn-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T07:53:46.674Z",
+  "finished": "2026-11-03T07:53:46.872Z",
+  "pins": [
+    {
+      "name": "launcher-package-node-group-watchdog-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+      "bytes": 5444,
+      "sha256": "1d470f1ea0fdbb339aa931836983392ed11548159beacb1b181877ecc84da8ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521907919",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5444",
+        "mtimeNs": "1793692416971604750",
+        "ctimeNs": "1793692416971604750"
+      }
+    },
+    {
+      "name": "launcher-package-node-group-watchdog-late-spawn-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-late-spawn-01.test.mjs",
+      "bytes": 1641,
+      "sha256": "ca844ce49f94f0fe6445d89b88c8b05ba936cc4060604c93d3b6ad2d6ff99cfe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521908120",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1641",
+        "mtimeNs": "1793692303356259527",
+        "ctimeNs": "1793692303356259527"
+      }
+    }
+  ],
+  "nodePin": {
+    "name": "node",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: a stop requested before spawn notification kills the newly owned live group\nok 1 - a stop requested before spawn notification kills the newly owned live group\n  ---\n  duration_ms: 3.150375\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 89.0685\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

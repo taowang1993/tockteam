@@ -1,0 +1,42 @@
+{
+  "schema": "launcher-package-native-environment-diagnostic/v1",
+  "helper": {
+    "name": "launcher-package-namespace-environment-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-01.mjs",
+    "bytes": 1506,
+    "sha256": "3dd812eb1ea424b12bc57b8afa9a0d624a23955fc2a9638b365356c383bd083e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909187",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1506",
+      "mtimeNs": "1793694385171252627",
+      "ctimeNs": "1793694385171252627"
+    }
+  },
+  "actualDiagnosticPid": 34429,
+  "providedEnvironment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1"
+  },
+  "observedEnvironment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "result": {
+    "providedEnvironmentValidated": true,
+    "nativeTextEncodingObserved": true
+  },
+  "namespaceCensusInvoked": false,
+  "callerSpawned": false,
+  "readerSpawned": false,
+  "packageExecutionAdmitted": false
+}

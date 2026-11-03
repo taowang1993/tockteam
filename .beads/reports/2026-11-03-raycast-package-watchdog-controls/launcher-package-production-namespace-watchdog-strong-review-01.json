@@ -1,0 +1,227 @@
+{
+  "schema": "codex.read-only-review.v1",
+  "subject": "Pinned Node process-group watchdog for one metadata-only namespace caller",
+  "reviewedAt": "2026-11-03",
+  "references": [
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "applied": true,
+      "assessment": "The event handling is stateful but its separate spawn, exit, close, timeout, and drain paths are justified for process lifecycle ownership. The newly found pre-spawn-event race has a focused regression and a localized fix."
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "applied": true,
+      "assessment": "The wrapper uses a fixed Node executable, cwd, and environment; accepts bounded UTF-8 source; starts a fresh detached POSIX group; signals only the new group's actual PID while the leader is live; caps raw output and reports incomplete capture; and refuses to claim arbitrary-code or escaped-descendant cleanup."
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "applied": true,
+      "assessment": "The watchdog bounds the child deadline, post-exit drain wait, input size, and each output stream. It does not claim to bound heap use or arbitrary native I/O, and the outer runner must supervise the watchdog process itself."
+    }
+  ],
+  "scope": {
+    "reviewType": "static source and saved-fixture evidence review",
+    "watchdogExecutedByReviewer": false,
+    "testsExecutedByReviewer": false,
+    "namespaceQueryRun": false,
+    "packageOrBuilderProcessRun": false,
+    "onlyAuthorizedWrite": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-watchdog-strong-review-01.json"
+  },
+  "reviewedSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+    "bytes": 5444,
+    "sha256": "1d470f1ea0fdbb339aa931836983392ed11548159beacb1b181877ecc84da8ac",
+    "full7": {
+      "dev": "16777234",
+      "ino": "521907919",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5444",
+      "mtimeNs": "1793692416971604750",
+      "ctimeNs": "1793692416971604750"
+    },
+    "runtime": {
+      "platform": "darwin",
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "version": "v24.20.0",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "full7": {
+        "dev": "16777234",
+        "ino": "469485738",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1787733929000000000",
+        "ctimeNs": "1792374337724547415"
+      }
+    },
+    "apiBounds": {
+      "stdinSourceBytes": 65536,
+      "hardDeadlineMs": {
+        "minimum": 1,
+        "maximum": 180000,
+        "plannedCallerValue": 180000
+      },
+      "drainDeadlineMs": {
+        "minimum": 1,
+        "maximum": 5000,
+        "plannedCallerValue": 5000
+      },
+      "retainedBytesPerStream": {
+        "maximum": 32768,
+        "plannedCallerValue": 32768
+      },
+      "cwd": "/Users/taowang/projects/tockteam",
+      "environment": {
+        "HOME": "/Users/taowang",
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "NODE_DISABLE_COMPILE_CACHE": "1"
+      },
+      "processGroup": "A fresh detached POSIX session/group for this child; only the new group's PID from the current ChildProcess may be signalled."
+    },
+    "reviewedBehavior": [
+      "Captures the child PID immediately after spawn() returns, before the spawn event notification; this lets a pending timeout signal a successfully created live group even when event notification is delayed.",
+      "On a timeout or output/input error, signals the owned group once with SIGKILL only while the leader is still considered live; it does not signal a retired group after observed exit/close.",
+      "Requires authoritative close for terminalConfirmed; records code, signal, reason, actual PID, kill attempts, received/retained byte counts, and elapsed time.",
+      "Retains bounded stdout/stderr prefixes separately. Any overflow or failed drain marks rawComplete false, and the caller must refuse adoption.",
+      "A post-exit drain timeout destroys local streams and reports uncertainty without signalling a retired group. The helper does not claim an escaped-descendant census, OS sandbox, or arbitrary-code cleanup guarantee."
+    ]
+  },
+  "savedEvidence": [
+    {
+      "path": "launcher-package-node-group-watchdog-01.test.mjs",
+      "bytes": 2549,
+      "sha256": "14d86550e89d9c274c78b02805425c7ea33aad1f4fc75737c970bd7a3acb5136",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521907920",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2549",
+        "mtimeNs": "1793691871282040974",
+        "ctimeNs": "1793691871282040974"
+      },
+      "coverage": [
+        "normal status-0 close with complete output",
+        "nonzero exit without signalling a retired process",
+        "deadline group kill with a descendant holding pipes",
+        "output cap with an explicitly incomplete prefix"
+      ]
+    },
+    {
+      "path": "launcher-package-node-group-watchdog-regression-02.json",
+      "bytes": 3494,
+      "sha256": "486c87a89241ac5c8c542108cf15c03b7e74b3a7da400bd5933a9c963bcb77ae",
+      "status": 0,
+      "summary": "Current helper regression run: 4 passed, zero failed/skipped/cancelled."
+    },
+    {
+      "path": "launcher-package-node-group-watchdog-late-spawn-01.test.mjs",
+      "bytes": 1641,
+      "sha256": "ca844ce49f94f0fe6445d89b88c8b05ba936cc4060604c93d3b6ad2d6ff99cfe",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521908120",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1641",
+        "mtimeNs": "1793692303356259527",
+        "ctimeNs": "1793692303356259527"
+      },
+      "red": {
+        "path": "launcher-package-node-group-watchdog-late-spawn-red-01.json",
+        "bytes": 3621,
+        "sha256": "26dff965a08982f4e72ac54911ed3ae0550942701474635a234eca462b121361",
+        "status": 1,
+        "meaning": "Expected RED: the live owned fixture was not confirmed closed after the pre-notification deadline. The test's finally block kills and waits on that actual fresh ChildProcess handle."
+      },
+      "green": {
+        "path": "launcher-package-node-group-watchdog-late-spawn-green-01.json",
+        "bytes": 2858,
+        "sha256": "6ec7d27f3dfc2dd6ad11139590d8bfb53391457024a58aaee235e257d409cdd7",
+        "status": 0,
+        "meaning": "Same 1/1 test passes after PID custody is recorded immediately; the group kill occurs before the delayed spawn notification."
+      }
+    },
+    {
+      "path": "launcher-package-node-group-watchdog-after-drain-01.test.mjs",
+      "bytes": 1805,
+      "sha256": "d4f07e989bd67f68859ed7731714c01b06895b061a5066f9501b8256a44e3d32",
+      "full7": {
+        "dev": "16777234",
+        "ino": "521908279",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1805",
+        "mtimeNs": "1793692590392775186",
+        "ctimeNs": "1793692590392775186"
+      },
+      "green": {
+        "path": "launcher-package-node-group-watchdog-after-drain-01.json",
+        "bytes": 2887,
+        "sha256": "17878e7f2cce54f9318c9594c4b2dcf42c992feeb0ff538344ad95089a0cc0ba",
+        "status": 0,
+        "meaning": "A real child whose spawn notification is delayed beyond the drain deadline is killed from the already captured PID; the later notification causes no second signal. Test passes 1/1."
+      }
+    },
+    {
+      "path": "launcher-package-node-group-watchdog-green-01.json",
+      "bytes": 3477,
+      "sha256": "77b577ef77e1577d1774372baf8c5008ca28fefb896aa4d139a231610d906179",
+      "status": 0,
+      "meaning": "Original four lifecycle/output tests passed after initial implementation."
+    },
+    {
+      "path": "launcher-package-node-group-watchdog-red-01.json",
+      "bytes": 7426,
+      "sha256": "121a7ebbf5d72fb62af1bd93bf44e02106054a7ecffd83f9dc51ad8a3c5a27d9",
+      "status": 1,
+      "meaning": "Initial four tests failed against the preserved NotImplemented stub as intended."
+    }
+  ],
+  "findings": {
+    "currentCount": 0,
+    "current": [],
+    "resolvedHistory": [
+      {
+        "severity": "P1",
+        "status": "fixed and regression-tested before any namespace query",
+        "issue": "The first implementation waited for the spawn event before treating the process as live. If the deadline ran first, stop() could not signal; the drain timeout could settle and unref while a later-spawned detached process continued.",
+        "resolution": "The current implementation captures child.pid immediately after spawn() returns and establishes live-group custody before waiting for the event. The spawn-event handler rechecks pending-stop state when it arrives before settlement; after settlement it cannot signal a retired group.",
+        "evidence": {
+          "historicalSource": {
+            "path": "launcher-package-node-group-watchdog-before-spawn-custody-01.mjs",
+            "bytes": 5133,
+            "sha256": "91f82ebc9e983d636224c52f044bea886af900e34fbb47ed20fa9dcc9e1137a1"
+          },
+          "lateSpawnRedStatus": 1,
+          "lateSpawnGreenStatus": 0,
+          "afterDrainGreenStatus": 0
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "This is a process-group watchdog for the reviewed first-party caller and its synchronous reader/Git children, not an OS sandbox or a general-purpose package-process supervisor. A descendant that deliberately escapes the new session is outside its cleanup guarantee.",
+    "When the leader has exited but a descendant holds pipes, the helper records incomplete output/terminal uncertainty and does not signal the retired group. The caller must reject any result without closed=true, terminalConfirmed=true, code=0, signal=null, reason=null, rawComplete=true, no errors, and no kill attempts.",
+    "The 180-second event-loop timer begins after spawn() returns and cannot interrupt a synchronous native spawn call. The outer tool/host must also retain a hard bound and actual handle for the watchdog runner itself.",
+    "Reviewer inspected saved receipts as data and did not rerun any fixtures, query process identifiers, or execute the watchdog. No namespace query has run."
+  ],
+  "outerLaunchConditions": [
+    "A fresh preflight must bind the current 5444-byte watchdog hash/full7, the exact pinned caller source and Node runtime, clean repository state, fixed env-i invocation, and absence of all namespace output paths.",
+    "Pass only the already reviewed caller source bytes as the watchdog's UTF-8 stdin input; use timeout 180000 ms, drain 5000 ms, and 32768 bytes per stream as pinned options.",
+    "Supervise the watchdog runner itself with an external hard timeout/actual process handle, because its own timer cannot interrupt a synchronous native spawn call.",
+    "Persist raw stdout/stderr prefixes, byte counts/completeness, kill attempts, and terminal status before considering the namespace candidate. Adopt only a closed, complete, status-0 result with null signal/reason, no errors, and no kill attempts.",
+    "If any timeout, output overflow, spawn/pipe error, nonzero status, incomplete drain, pin mismatch, or other uncertain result occurs, preserve evidence and do not retry or adopt the candidate. This review grants no package execution, closure, or goal-completion authority."
+  ],
+  "disposition": {
+    "reviewResult": "0 current findings; historical P1 race fixed and covered by RED/GREEN plus post-drain regression receipts.",
+    "scopeDecision": "Conditionally acceptable as the external watchdog for exactly one separately preflighted first-party namespace caller.",
+    "launchAuthorization": "Not granted by this review; root must complete and verify the fresh outer preflight/binding.",
+    "packageExecutionAdmitted": false,
+    "wholeGoalComplete": false
+  }
+}

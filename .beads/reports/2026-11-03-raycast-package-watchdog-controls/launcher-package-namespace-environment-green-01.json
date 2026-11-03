@@ -1,0 +1,79 @@
+{
+  "schema": "launcher-package-runtime-environment-test-run/v1",
+  "phase": "namespace-runtime-environment-GREEN",
+  "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T08:27:08.265Z",
+  "finished": "2026-11-03T08:27:08.409Z",
+  "pins": [
+    {
+      "name": "launcher-package-namespace-environment-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-01.mjs",
+      "bytes": 1506,
+      "sha256": "3dd812eb1ea424b12bc57b8afa9a0d624a23955fc2a9638b365356c383bd083e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521909187",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1506",
+        "mtimeNs": "1793694385171252627",
+        "ctimeNs": "1793694385171252627"
+      }
+    },
+    {
+      "name": "launcher-package-namespace-environment-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-environment-01.test.mjs",
+      "bytes": 1557,
+      "sha256": "6f037c0534ec64fc9408f2b15d26587aa8a02e46f376915531e64a732dc08a96",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521909188",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1557",
+        "mtimeNs": "1793694289979412404",
+        "ctimeNs": "1793694289979412404"
+      }
+    }
+  ],
+  "nodePin": {
+    "name": "node",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: accepts the supplied environment and only the exact optional observed native variable\nok 1 - accepts the supplied environment and only the exact optional observed native variable\n  ---\n  duration_ms: 1.556208\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.71625\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

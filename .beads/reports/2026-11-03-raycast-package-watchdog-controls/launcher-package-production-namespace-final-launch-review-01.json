@@ -1,0 +1,174 @@
+{
+  "schema": "launcher-package-production-namespace-final-launch-review/v1",
+  "decision": "approved_for_one_bounded_read_only_namespace_census",
+  "oneQueryOnly": true,
+  "actualNamespaceCensusRunByReviewer": false,
+  "findings": {
+    "total": 0,
+    "items": []
+  },
+  "reviewReferences": {
+    "allThreeApplied": true,
+    "paths": [
+      "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    ]
+  },
+  "repository": {
+    "path": "/Users/taowang/projects/tockteam",
+    "head": "61479187e0bc361ab2fee6b87f139d6e11a735a5",
+    "cleanAtReview": true
+  },
+  "pins": {
+    "preflight": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-preflight-01.json",
+      "bytes": 10346,
+      "sha256": "2ff2e08f822fc21df89ba9d0b48d596e34b77a3ead135b826547fc20c83e7895",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521908755",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10346",
+        "mtimeNs": "1793693287390466618",
+        "ctimeNs": "1793693287390466618"
+      }
+    },
+    "inner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-inner-launch-01.mjs",
+      "bytes": 5712,
+      "sha256": "d19b50ceb3ff06498d4954d4876f24556b353bbbb89f93472a6b8c436b69202a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521908778",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5712",
+        "mtimeNs": "1793693350560128523",
+        "ctimeNs": "1793693350560128523"
+      }
+    },
+    "outer": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-launch-01.mjs",
+      "bytes": 11475,
+      "sha256": "5aee25ab4eccc66e359e6052b2fd3cdabe065b7325edf3d0fc5eaaf57e82ca57",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521908794",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11475",
+        "mtimeNs": "1793693389908195730",
+        "ctimeNs": "1793693389908195730"
+      }
+    },
+    "outerBinding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-binding-01.json",
+      "bytes": 16476,
+      "sha256": "26c886f5b65c046bb38cff46fe624472efa42e2e21168a3ea2a10e25b4fe7c56",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521908852",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16476",
+        "mtimeNs": "1793693503817046577",
+        "ctimeNs": "1793693503817046577"
+      }
+    },
+    "namespaceSession": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-session-01.mjs",
+      "bytes": 9482,
+      "sha256": "c77c25dd335a1c609d93b032b736ee142b218ab5aef95b83b79c9e801f2ffaed"
+    },
+    "namespaceSummary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-namespace-summary-01.mjs",
+      "bytes": 9268,
+      "sha256": "2e1ea1f53f45c1ae37ed0eea73fb3ca84d86b05680998c429e875a83740e6964"
+    },
+    "nodePorts": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206"
+    },
+    "reader": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-reader-01.mjs",
+      "bytes": 9495,
+      "sha256": "57791946ef6121e2f8ba9cabab19991de8b43e7ca6a21de46b1a324c0756e67d"
+    },
+    "caller": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-01.mjs",
+      "bytes": 17143,
+      "sha256": "ae9b2cdeaf6c8a93a26aad553a046b06f58e8d1bdf1d3ae393aaed7961a10717"
+    },
+    "watchdog": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+      "bytes": 5444,
+      "sha256": "1d470f1ea0fdbb339aa931836983392ed11548159beacb1b181877ecc84da8ac"
+    },
+    "nodeRuntime": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485738",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1787733929000000000",
+        "ctimeNs": "1792374337724547415"
+      }
+    },
+    "rootReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-final-root-review-01.json",
+      "bytes": 3791,
+      "sha256": "079f9baa4c1d72e8ffd85d12e1de8135ce0b73d392293ac766ed02f87aa8504c"
+    }
+  },
+  "verified": {
+    "outerBindingCommandExactlyMatchesOuterSource": true,
+    "outerBindingEnvironment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    },
+    "shell": "/bin/zsh",
+    "login": false,
+    "workdir": "/Users/taowang/projects/tockteam",
+    "nodeArgs": ["--input-type=module"],
+    "innerSyntaxStatus": 0,
+    "outerSyntaxStatus": 0,
+    "currentGitHeadMatchesPreflight": true,
+    "currentGitWorktreeClean": true,
+    "allEightOutputPathsAbsentByLstat": true,
+    "preflightAndRootReviewAgreeOnExactPins": true,
+    "storedActualInvocationMatchesPinnedOuterBody": true
+  },
+  "reviewPerspectives": {
+    "codeSimplification": "The launch path is fixed to the pinned first-party worker, reader, and caller. No reusable behavior or scope was added by this review.",
+    "securityAndHardening": "The environment is explicitly minimized; worktree, source, preflight, output absence, and runtime pins are checked. The asynchronous watchdog supervises a fresh child group and the external tool session is retained through terminal status. This is a trusted-local boundary, not an OS sandbox against arbitrary same-account code.",
+    "performanceOptimization": "The agreed two-million aggregate metadata-port-call cap, cooperative per-stage deadline, 180-second watchdog deadline, five-second drain, and separate 32-KiB stream caps are bound. No heap or atomic-snapshot guarantee is claimed."
+  },
+  "authorizedScope": {
+    "action": "Invoke the pinned outer launch exactly once to collect the bounded read-only metadata namespace for the selected 85 roots.",
+    "expectedProcessing": "Filesystem names, stat data, and literal symlink targets only; no package payload hashing or evaluation.",
+    "adoptionCondition": "Accept only after actual outer tool terminal status 0, complete raw streams, watchdog closed/code 0/signal null/reason null with no errors or kill attempts, reader terminal 0, all caller postchecks and independent two-pass comparisons pass, output/source/input/runtime pins remain valid, and a fresh root terminal binding is saved.",
+    "failurePolicy": "Preserve actual raw return, status, and outputs; do not replay a completed producer or adopt a partial candidate."
+  },
+  "explicitLimits": {
+    "atomicSnapshot": false,
+    "contentHashed": false,
+    "manifestPayloadRehashed": false,
+    "sourceProjectionAdmitted": false,
+    "sourcePayloadProvenanceAttested": false,
+    "productionClosureAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "packageExecutionAdmitted": false,
+    "wholeGoalComplete": false,
+    "watchdogLimitation": "The child-group watchdog bounds the supervised process after spawn returns; it does not claim to interrupt a blocked native spawn or provide universal OS-level scheduling guarantees."
+  }
+}

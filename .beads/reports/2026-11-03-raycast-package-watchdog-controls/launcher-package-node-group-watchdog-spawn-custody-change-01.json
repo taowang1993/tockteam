@@ -1,0 +1,66 @@
+{
+  "schema": "launcher-package-node-watchdog-spawn-custody-change/v1",
+  "original": {
+    "name": "launcher-package-node-group-watchdog-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+    "bytes": 5133,
+    "sha256": "91f82ebc9e983d636224c52f044bea886af900e34fbb47ed20fa9dcc9e1137a1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521907919",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5133",
+      "mtimeNs": "1793691968401791020",
+      "ctimeNs": "1793691968401791020"
+    }
+  },
+  "preserved": {
+    "name": "launcher-package-node-group-watchdog-before-spawn-custody-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-before-spawn-custody-01.mjs",
+    "bytes": 5133,
+    "sha256": "91f82ebc9e983d636224c52f044bea886af900e34fbb47ed20fa9dcc9e1137a1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521908200",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5133",
+      "mtimeNs": "1793692416966700686",
+      "ctimeNs": "1793692416966700686"
+    }
+  },
+  "implementation": {
+    "name": "launcher-package-node-group-watchdog-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-01.mjs",
+    "bytes": 5444,
+    "sha256": "1d470f1ea0fdbb339aa931836983392ed11548159beacb1b181877ecc84da8ac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521907919",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5444",
+      "mtimeNs": "1793692416971604750",
+      "ctimeNs": "1793692416971604750"
+    }
+  },
+  "regression": {
+    "name": "launcher-package-node-group-watchdog-late-spawn-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-node-group-watchdog-late-spawn-01.test.mjs",
+    "bytes": 1641,
+    "sha256": "ca844ce49f94f0fe6445d89b88c8b05ba936cc4060604c93d3b6ad2d6ff99cfe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521908120",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1641",
+      "mtimeNs": "1793692303356259527",
+      "ctimeNs": "1793692303356259527"
+    }
+  },
+  "regressionAssertionsUnchanged": true,
+  "reason": "Capture the actual owned ChildProcess PID immediately after POSIX spawn returns, before any asynchronous spawn notification. Also apply a pending stop upon notification while still live. A delayed notification after observed exit/close cannot signal a retired leader.",
+  "actualNamespaceCensusRun": false
+}

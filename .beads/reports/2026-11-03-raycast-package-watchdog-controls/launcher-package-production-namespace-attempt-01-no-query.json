@@ -1,0 +1,75 @@
+{
+  "schema": "launcher-package-production-namespace-pre-census-failure/v1",
+  "preflight": {
+    "name": "launcher-package-production-namespace-preflight-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-preflight-01.json",
+    "bytes": 10346,
+    "sha256": "2ff2e08f822fc21df89ba9d0b48d596e34b77a3ead135b826547fc20c83e7895",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521908755",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10346",
+      "mtimeNs": "1793693287390466618",
+      "ctimeNs": "1793693287390466618"
+    }
+  },
+  "outer": {
+    "name": "launcher-package-production-namespace-outer-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-launch-01.mjs",
+    "bytes": 11475,
+    "sha256": "5aee25ab4eccc66e359e6052b2fd3cdabe065b7325edf3d0fc5eaaf57e82ca57",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521908794",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11475",
+      "mtimeNs": "1793693389908195730",
+      "ctimeNs": "1793693389908195730"
+    }
+  },
+  "tool": {
+    "name": "launcher-package-production-namespace-attempt-01-original-tool.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-attempt-01-original-tool.json",
+    "bytes": 13254,
+    "sha256": "752b4dd769868c33bb520dcefde9bf46509fed259d8dbb7f6a6f30c3ccd14bf2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521909160",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13254",
+      "mtimeNs": "1793694205376256019",
+      "ctimeNs": "1793694205376256019"
+    }
+  },
+  "actualToolExitCode": 1,
+  "failure": "Exact runtime-environment check observed __CF_USER_TEXT_ENCODING in addition to five supplied variables.",
+  "observedExtraRuntimeVariable": {
+    "name": "__CF_USER_TEXT_ENCODING",
+    "value": "0x1F5:0x0:0x52"
+  },
+  "failureAt": "Outer source environment assertion before preflight parsing, supervisor invocation or caller/reader creation",
+  "allEightOutputPathsStillAbsent": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-candidate-01.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-stdout-01.txt",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-stderr-01.txt",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-observed-01.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-root-admission-01.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-stdout-01.txt",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-caller-stderr-01.txt",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-supervisor-observed-01.json"
+  ],
+  "namespaceCensusInvoked": false,
+  "callerSpawned": false,
+  "readerSpawned": false,
+  "actualNamespaceCensusRun": false,
+  "firstActualCensusPermissionNotConsumed": true,
+  "oldOuterSourceFrozenNeverEditOrReplay": true,
+  "needsFreshCorrectedScopeReview": true,
+  "fullPayloadCaptureGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

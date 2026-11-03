@@ -1,0 +1,51 @@
+{
+  "schema": "launcher-package-namespace-syntax-check/v1",
+  "source": {
+    "name": "launcher-package-production-namespace-outer-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-launch-01.mjs",
+    "bytes": 11475,
+    "sha256": "5aee25ab4eccc66e359e6052b2fd3cdabe065b7325edf3d0fc5eaaf57e82ca57",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521908794",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11475",
+      "mtimeNs": "1793693389908195730",
+      "ctimeNs": "1793693389908195730"
+    }
+  },
+  "nodePin": {
+    "name": "node",
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "args": [
+    "--check",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-namespace-outer-launch-01.mjs"
+  ],
+  "env": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1"
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "",
+  "stderr": "",
+  "sourceEvaluated": false,
+  "actualNamespaceCensusRun": false
+}
