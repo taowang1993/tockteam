@@ -1,0 +1,138 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "production-payload-falsy-failure-red",
+  "head": "47c77d8447b5fd61f093b399b2f0594bf0685077",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T09:26:44.266Z",
+  "finished": "2026-11-03T09:26:44.417Z",
+  "pins": [
+    {
+      "name": "launcher-package-production-payload-capture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs",
+      "bytes": 9185,
+      "sha256": "71e311f8e3841dd1ab5f651ec11eda1b6aab3a9ccb0327cd0f696900673dcac8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521912930",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9185",
+        "mtimeNs": "1793697882743445468",
+        "ctimeNs": "1793697882743445468"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-fixtures-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-fixtures-01.mjs",
+      "bytes": 2715,
+      "sha256": "6eed6646a1723882b690f507709e99c028956b40c71ec21da2cbb4374c110c8b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521912931",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2715",
+        "mtimeNs": "1793697782810854187",
+        "ctimeNs": "1793697782810854187"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-capture-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.test.mjs",
+      "bytes": 1053,
+      "sha256": "d0ebffe4bdb29d082a392ae223a7330e5c38db0ac386c2794a46874b4f385efa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521912932",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1053",
+        "mtimeNs": "1793697782814723473",
+        "ctimeNs": "1793697782814723473"
+      }
+    },
+    {
+      "name": "launcher-package-capture-tree-01.mjs",
+      "bytes": 7180,
+      "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7180",
+        "mtimeNs": "1793630183709529755",
+        "ctimeNs": "1793630183709529755"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs"
+    },
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs"
+    },
+    {
+      "name": "launcher-package-production-payload-failure-values-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs",
+      "bytes": 1026,
+      "sha256": "6bbe8aa47d553106cbc85c221ee905f7bf1b5db3781cb5cad659923ce9090621",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521913038",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1026",
+        "mtimeNs": "1793697996678704981",
+        "ctimeNs": "1793697996678704981"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: retains a failed session when a port throws undefined\nnot ok 1 - retains a failed session when a port throws undefined\n  ---\n  duration_ms: 1.912167\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:6:35'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    false !== true\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:12:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n# Subtest: retains a failed session when a port throws null\nnot ok 2 - retains a failed session when a port throws null\n  ---\n  duration_ms: 0.416083\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:6:35'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + AssertionError [ERR_ASSERTION]: Payload root was already captured\n    +     at Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    +     at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    +     at Test.runInAsyncScope (node:async_hooks:227:14)\n    +     at Test.run (node:internal/test_runner/test:1397:25)\n    +     at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    +     at Test.postRun (node:internal/test_runner/test:1537:19)\n    +     at Test.run (node:internal/test_runner/test:1462:12)\n    +     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    +   actual: false,\n    +   code: 'ERR_ASSERTION',\n    +   diff: 'simple',\n    +   expected: true,\n    +   generatedMessage: false,\n    +   operator: '=='\n    + }\n    - null\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: ~\n  actual:\n  error: 'Payload root was already captured'\n  stack: |-\n    Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:79)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n# Subtest: retains a failed session when a port throws false\nnot ok 3 - retains a failed session when a port throws false\n  ---\n  duration_ms: 0.199\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:6:35'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + AssertionError [ERR_ASSERTION]: Payload root was already captured\n    +     at Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    +     at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    +     at Test.runInAsyncScope (node:async_hooks:227:14)\n    +     at Test.run (node:internal/test_runner/test:1397:25)\n    +     at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    +     at Test.postRun (node:internal/test_runner/test:1537:19)\n    +     at Test.run (node:internal/test_runner/test:1462:12)\n    +     at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    +   actual: false,\n    +   code: 'ERR_ASSERTION',\n    +   diff: 'simple',\n    +   expected: true,\n    +   generatedMessage: false,\n    +   operator: '=='\n    + }\n    - false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual:\n  error: 'Payload root was already captured'\n  stack: |-\n    Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:79)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n# Subtest: retains a failed session when a port throws zero\nnot ok 4 - retains a failed session when a port throws zero\n  ---\n  duration_ms: 0.157959\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:6:35'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + AssertionError [ERR_ASSERTION]: Payload root was already captured\n    +     at Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    +     at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    +     at Test.runInAsyncScope (node:async_hooks:227:14)\n    +     at Test.run (node:internal/test_runner/test:1397:25)\n    +     at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    +     at Test.postRun (node:internal/test_runner/test:1537:19)\n    +     at Test.run (node:internal/test_runner/test:1462:12)\n    +     at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    +   actual: false,\n    +   code: 'ERR_ASSERTION',\n    +   diff: 'simple',\n    +   expected: true,\n    +   generatedMessage: false,\n    +   operator: '=='\n    + }\n    - 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual:\n  error: 'Payload root was already captured'\n  stack: |-\n    Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:79)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n# Subtest: retains a failed session when a port throws empty string\nnot ok 5 - retains a failed session when a port throws empty string\n  ---\n  duration_ms: 0.148584\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:6:35'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + AssertionError [ERR_ASSERTION]: Payload root was already captured\n    +     at Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    +     at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    +     at Test.runInAsyncScope (node:async_hooks:227:14)\n    +     at Test.run (node:internal/test_runner/test:1397:25)\n    +     at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    +     at Test.postRun (node:internal/test_runner/test:1537:19)\n    +     at Test.run (node:internal/test_runner/test:1462:12)\n    +     at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    +   actual: false,\n    +   code: 'ERR_ASSERTION',\n    +   diff: 'simple',\n    +   expected: true,\n    +   generatedMessage: false,\n    +   operator: '=='\n    + }\n    - ''\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: ''\n  actual:\n  error: 'Payload root was already captured'\n  stack: |-\n    Object.capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs:87:14)\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:16)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs:15:79)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 0\n# fail 5\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.882375\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}

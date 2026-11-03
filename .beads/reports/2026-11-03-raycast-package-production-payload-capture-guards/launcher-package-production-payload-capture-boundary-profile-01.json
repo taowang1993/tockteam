@@ -1,0 +1,155 @@
+{
+  "schema": "launcher-package-declared-graph-test-run/v1",
+  "phase": "production-payload-capture-boundary-profile",
+  "head": "47c77d8447b5fd61f093b399b2f0594bf0685077",
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=4",
+      "--test-timeout=30000",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-boundaries-01.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "env": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "started": "2026-11-03T09:31:35.487Z",
+  "finished": "2026-11-03T09:31:35.650Z",
+  "pins": [
+    {
+      "name": "launcher-package-production-payload-capture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.mjs",
+      "bytes": 9189,
+      "sha256": "a04570367b418d856e51dc71c83733d1603f28b7066cd65045b8633503ec95a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521912930",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9189",
+        "mtimeNs": "1793698017013262322",
+        "ctimeNs": "1793698017013262322"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-fixtures-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-fixtures-01.mjs",
+      "bytes": 2715,
+      "sha256": "6eed6646a1723882b690f507709e99c028956b40c71ec21da2cbb4374c110c8b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521912931",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2715",
+        "mtimeNs": "1793697782810854187",
+        "ctimeNs": "1793697782810854187"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-capture-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-capture-01.test.mjs",
+      "bytes": 1053,
+      "sha256": "d0ebffe4bdb29d082a392ae223a7330e5c38db0ac386c2794a46874b4f385efa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521912932",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1053",
+        "mtimeNs": "1793697782814723473",
+        "ctimeNs": "1793697782814723473"
+      }
+    },
+    {
+      "name": "launcher-package-capture-tree-01.mjs",
+      "bytes": 7180,
+      "sha256": "ff65833d3970e2cef03147e05c0aefa493000da937e637c84f060100ed34ab0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521833727",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7180",
+        "mtimeNs": "1793630183709529755",
+        "ctimeNs": "1793630183709529755"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-capture-tree-01.mjs"
+    },
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs"
+    },
+    {
+      "name": "launcher-package-production-payload-failure-values-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-failure-values-01.test.mjs",
+      "bytes": 1026,
+      "sha256": "6bbe8aa47d553106cbc85c221ee905f7bf1b5db3781cb5cad659923ce9090621",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521913038",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1026",
+        "mtimeNs": "1793697996678704981",
+        "ctimeNs": "1793697996678704981"
+      }
+    },
+    {
+      "name": "launcher-package-production-payload-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-payload-boundaries-01.test.mjs",
+      "bytes": 8223,
+      "sha256": "e0cbdd60c58047ea8af6c77b0aa2ef23edfe7c04292a02612d9fea6737c7d6ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521913086",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8223",
+        "mtimeNs": "1793698199143126822",
+        "ctimeNs": "1793698199143126822"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects a changed original root identity before hashing and keeps the failure sticky\nok 1 - rejects a changed original root identity before hashing and keeps the failure sticky\n  ---\n  duration_ms: 2.277042\n  type: 'test'\n  ...\n# Subtest: rejects a namespace census digest that differs from the saved row\nok 2 - rejects a namespace census digest that differs from the saved row\n  ---\n  duration_ms: 2.211041\n  type: 'test'\n  ...\n# Subtest: rejects an original package manifest SHA that differs from captured content\nok 3 - rejects an original package manifest SHA that differs from captured content\n  ---\n  duration_ms: 1.027959\n  type: 'test'\n  ...\n# Subtest: rejects a changed original package manifest identity\nok 4 - rejects a changed original package manifest identity\n  ---\n  duration_ms: 1.218209\n  type: 'test'\n  ...\n# Subtest: refuses an internal symlink before calling the underlying readlink port\nok 5 - refuses an internal symlink before calling the underlying readlink port\n  ---\n  duration_ms: 0.271084\n  type: 'test'\n  ...\n# Subtest: refuses an insufficient two-pass payload hash budget before port I/O\nok 6 - refuses an insufficient two-pass payload hash budget before port I/O\n  ---\n  duration_ms: 0.189167\n  type: 'test'\n  ...\n# Subtest: stops before invoking a second port when the per-session call limit is reached\nok 7 - stops before invoking a second port when the per-session call limit is reached\n  ---\n  duration_ms: 0.213792\n  type: 'test'\n  ...\n# Subtest: a deadline raised by the first file hash stops after that call returns\nok 8 - a deadline raised by the first file hash stops after that call returns\n  ---\n  duration_ms: 0.217583\n  type: 'test'\n  ...\n# Subtest: rejects the saved YAML root index and indices outside the accepted range before I/O\nok 9 - rejects the saved YAML root index and indices outside the accepted range before I/O\n  ---\n  duration_ms: 0.308834\n  type: 'test'\n  ...\n# Subtest: rejects a duplicate source root after success without more port calls\nok 10 - rejects a duplicate source root after success without more port calls\n  ---\n  duration_ms: 0.665834\n  type: 'test'\n  ...\n# Subtest: shares the hash budget across distinct roots and refuses an over-budget third root\nok 11 - shares the hash budget across distinct roots and refuses an over-budget third root\n  ---\n  duration_ms: 1.030458\n  type: 'test'\n  ...\n# Subtest: preflights an async port without invoking it\nok 12 - preflights an async port without invoking it\n  ---\n  duration_ms: 0.129541\n  type: 'test'\n  ...\n# Subtest: rejects a thenable port result and drains its rejection\nok 13 - rejects a thenable port result and drains its rejection\n  ---\n  duration_ms: 2.245959\n  type: 'test'\n  ...\n# Subtest: rejects a current file larger than the saved census maximum before hashing it\nok 14 - rejects a current file larger than the saved census maximum before hashing it\n  ---\n  duration_ms: 0.233541\n  type: 'test'\n  ...\n# Subtest: rejects a backward clock before any payload port call\nok 15 - rejects a backward clock before any payload port call\n  ---\n  duration_ms: 0.109334\n  type: 'test'\n  ...\n# Subtest: rejects a nonfinite initial clock value\nok 16 - rejects a nonfinite initial clock value\n  ---\n  duration_ms: 0.073958\n  type: 'test'\n  ...\n# Subtest: enforces the retained metadata-record byte width before payload hashing\nok 17 - enforces the retained metadata-record byte width before payload hashing\n  ---\n  duration_ms: 0.10325\n  type: 'test'\n  ...\n# Subtest: captures a bounded root and binds its metadata, original identities and manifest hash\nok 18 - captures a bounded root and binds its metadata, original identities and manifest hash\n  ---\n  duration_ms: 3.49625\n  type: 'test'\n  ...\n# Subtest: retains a failed session when a port throws undefined\nok 19 - retains a failed session when a port throws undefined\n  ---\n  duration_ms: 1.972334\n  type: 'test'\n  ...\n# Subtest: retains a failed session when a port throws null\nok 20 - retains a failed session when a port throws null\n  ---\n  duration_ms: 0.180625\n  type: 'test'\n  ...\n# Subtest: retains a failed session when a port throws false\nok 21 - retains a failed session when a port throws false\n  ---\n  duration_ms: 0.121125\n  type: 'test'\n  ...\n# Subtest: retains a failed session when a port throws zero\nok 22 - retains a failed session when a port throws zero\n  ---\n  duration_ms: 0.095209\n  type: 'test'\n  ...\n# Subtest: retains a failed session when a port throws empty string\nok 23 - retains a failed session when a port throws empty string\n  ---\n  duration_ms: 0.226875\n  type: 'test'\n  ...\n1..23\n# tests 23\n# suites 0\n# pass 23\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.550125\n",
+  "stderr": "",
+  "inputsUnchanged": true,
+  "noPackageOrAppActions": true
+}
