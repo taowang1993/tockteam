@@ -1,0 +1,486 @@
+{
+  "schema": "launcher-package-tool-namespace-plan-strong-source-review/v1",
+  "scope": "Independent static/source and saved-evidence review of the pure 245-root tool namespace planner. No planner/test/source module was executed or imported in this review; no target filesystem path or 1 MB builder graph body was opened.",
+  "head": {
+    "commit": "3ab268fa4db79d9eaae0fd8276a7b0ac2373de2e",
+    "cleanAsReportedByRootReview": true
+  },
+  "reviewReferences": {
+    "allThreeApplied": true,
+    "skill": "/Users/taowang/.agents/skills/review/SKILL.md",
+    "perspectives": [
+      "correctness and simplification",
+      "security and trust boundaries",
+      "performance and resource bounds"
+    ]
+  },
+  "reviewedPins": {
+    "rootSourceReview": {
+      "name": "launcher-package-tool-namespace-plan-root-source-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-root-source-review-01.json",
+      "bytes": 8577,
+      "sha256": "2a9c66934fa7a3e92733ee5b87a69566346bdd747e2b137bc704213622eb6b83",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521920935",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8577",
+        "mtimeNs": "1793708274392644487",
+        "ctimeNs": "1793708274392644487"
+      }
+    },
+    "planner": {
+      "name": "launcher-package-tool-namespace-plan-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-01.mjs",
+      "bytes": 13869,
+      "sha256": "50d815b7dd92465a7ee95456ec6d076d5e0cd09ae23f3d70596b931e17acafb7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521919667",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13869",
+        "mtimeNs": "1793708087138228876",
+        "ctimeNs": "1793708087138228876"
+      }
+    },
+    "contract": {
+      "name": "launcher-package-tool-namespace-plan-contract-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-contract-01.json",
+      "bytes": 2820,
+      "sha256": "bb952c44f18e1f49490dc47583031cb243571ba166e8c40d2d79777e357dc66b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521919666",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2820",
+        "mtimeNs": "1793706525172463707",
+        "ctimeNs": "1793706525172463707"
+      }
+    },
+    "index": {
+      "name": "launcher-package-tool-payload-root-inputs-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-candidate-01.json",
+      "bytes": 8805,
+      "sha256": "da858e545bdfe99f5520c3ee907fc758c1ecbb4c1a96892b2d168036cc3458ec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521918530",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8805",
+        "mtimeNs": "1793705675935122923",
+        "ctimeNs": "1793705675935122923"
+      }
+    },
+    "productionRoots": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-production-source-roots-candidate-01.json",
+      "bytes": 39861,
+      "sha256": "68b75709f853fc38717f781bd3dd25ac1b4c3ae8c1afa5331201916648c63d8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521901820",
+        "uid": "501",
+        "mode": "33152",
+        "size": "39861",
+        "mtimeNs": "1793686059040193061",
+        "ctimeNs": "1793686059040193061"
+      },
+      "name": "launcher-package-production-source-roots-candidate-01.json"
+    },
+    "shards": [
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-01.json",
+        "bytes": 28452,
+        "sha256": "ded98c2a19244d2312d53a0923b0f0b6c8724d1616cade730fd5f0094375aeca",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918173",
+          "uid": "501",
+          "mode": "33152",
+          "size": "28452",
+          "mtimeNs": "1793705276332293934",
+          "ctimeNs": "1793705276332293934"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-02.json",
+        "bytes": 24652,
+        "sha256": "165fa433aef4ebd94d257546741392ce6825a999a5529761be8d5f4ac7198e2a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918174",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24652",
+          "mtimeNs": "1793705276337013532",
+          "ctimeNs": "1793705276337013532"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-03.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-03.json",
+        "bytes": 24622,
+        "sha256": "7da720a818fb0e8d38deea18db8a90792c53649fde568d2815d74812c78a55e0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918175",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24622",
+          "mtimeNs": "1793705276340725621",
+          "ctimeNs": "1793705276340725621"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-04.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-04.json",
+        "bytes": 25623,
+        "sha256": "c0c4f663715a7d8f340597ca9a91fb51a0311e3d2606c8ed09066213b23b8d74",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918176",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25623",
+          "mtimeNs": "1793705276344710493",
+          "ctimeNs": "1793705276344710493"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-05.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-05.json",
+        "bytes": 24417,
+        "sha256": "510076464cc506e43e3582801ed82a01fa80e0d86951b7a39ae735f96e177a78",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918177",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24417",
+          "mtimeNs": "1793705276348815111",
+          "ctimeNs": "1793705276348815111"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-06.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-06.json",
+        "bytes": 25304,
+        "sha256": "b3a4c2e217f25c18c52d6b842de4b51f7ac73b58e088fbbfec98cc3f68188459",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918178",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25304",
+          "mtimeNs": "1793705276352781359",
+          "ctimeNs": "1793705276352781359"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-07.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-07.json",
+        "bytes": 25070,
+        "sha256": "8294d07254855c243340adf4a741139ae6b7290f6aadae44c8cbb4819b3254b6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918179",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25070",
+          "mtimeNs": "1793705276356666276",
+          "ctimeNs": "1793705276356666276"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-08.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-08.json",
+        "bytes": 24525,
+        "sha256": "a7aa0f01687365f48f61f61297dde260d70fc1bf34168fd6cc2678ce651c635e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918180",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24525",
+          "mtimeNs": "1793705276359684387",
+          "ctimeNs": "1793705276359684387"
+        }
+      },
+      {
+        "name": "launcher-package-tool-payload-root-inputs-shard-01-09.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-shard-01-09.json",
+        "bytes": 6171,
+        "sha256": "938482e6e74a907d510e86eceb72506d7e145b8388a4d38a396178c86e521bbf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521918181",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6171",
+          "mtimeNs": "1793705276362740081",
+          "ctimeNs": "1793705276362740081"
+        }
+      }
+    ],
+    "savedInputRootCheck": {
+      "name": "launcher-package-tool-payload-root-inputs-root-check-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-root-check-01.json",
+      "bytes": 14929,
+      "sha256": "5cb8e663e0cb05336b52e01c68d39da1c43f7ad216387c7d33fc68620261443d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521919557",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14929",
+        "mtimeNs": "1793706326298617171",
+        "ctimeNs": "1793706326298617171"
+      }
+    },
+    "savedInputSmallCheck": {
+      "name": "launcher-package-tool-payload-root-inputs-small-file-check-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-root-inputs-small-file-check-01.json",
+      "bytes": 18017,
+      "sha256": "18b79556885e97b2af5133ac4d96a76dd4052c45a4f55153a4fb96e6ed1dfc5a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521919302",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18017",
+        "mtimeNs": "1793706174295099365",
+        "ctimeNs": "1793706174295099365"
+      }
+    },
+    "testSources": [
+      {
+        "name": "launcher-package-tool-namespace-plan-positive-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-positive-01.test.mjs",
+        "bytes": 10223,
+        "sha256": "0b3f8f924d9eca044febf998ba26878c65ccbb86dcdefbe85b553f7ec974aa82",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521919727",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10223",
+          "mtimeNs": "1793706733820753958",
+          "ctimeNs": "1793706733820753958"
+        }
+      },
+      {
+        "name": "launcher-package-tool-namespace-plan-boundary-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-boundary-01.test.mjs",
+        "bytes": 7496,
+        "sha256": "191ba9f784bd3db48fa097acc814f8d725497aee36287985d634f44c9b0139f1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521920085",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7496",
+          "mtimeNs": "1793708153454357450",
+          "ctimeNs": "1793708153454357450"
+        }
+      },
+      {
+        "name": "launcher-package-tool-namespace-plan-admission-flags-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-admission-flags-01.test.mjs",
+        "bytes": 3918,
+        "sha256": "eb1f627a8244cad17a51af75debfde937f69e7a5ac13fdcde9d3301055cf8078",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521920816",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3918",
+          "mtimeNs": "1793708000564677434",
+          "ctimeNs": "1793708000564677434"
+        }
+      }
+    ],
+    "finalProfile": {
+      "name": "launcher-package-tool-namespace-plan-profile-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-profile-01.json",
+      "bytes": 13551,
+      "sha256": "83b480b90e2e0348a5350ed891a13f9aaac96e3e942847436a50313cdbd43915",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521920889",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13551",
+        "mtimeNs": "1793708173194662898",
+        "ctimeNs": "1793708173194662898"
+      }
+    },
+    "redGreenReceipts": [
+      {
+        "name": "launcher-package-tool-namespace-plan-positive-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-positive-red-01.json",
+        "bytes": 7831,
+        "sha256": "31931d451ac5929104238603c67cf619ae9365ba0bbb4c59b4974728f93e97be",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521919863",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7831",
+          "mtimeNs": "1793706758961904594",
+          "ctimeNs": "1793706758961904594"
+        }
+      },
+      {
+        "name": "launcher-package-tool-namespace-plan-positive-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-positive-green-01.json",
+        "bytes": 7194,
+        "sha256": "61afca17f4dc2afdc3d4670ad4f6f7e081b488bdf6a532ff900c992db8ace31f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521920016",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7194",
+          "mtimeNs": "1793706949765666814",
+          "ctimeNs": "1793706949765666814"
+        }
+      },
+      {
+        "name": "launcher-package-tool-namespace-plan-admission-flags-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-admission-flags-red-01.json",
+        "bytes": 8773,
+        "sha256": "7a623305ab481eba122cfaf8436e7a5783787717659f55da15f1f398f699facf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521920832",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8773",
+          "mtimeNs": "1793708048065951068",
+          "ctimeNs": "1793708048065951068"
+        }
+      },
+      {
+        "name": "launcher-package-tool-namespace-plan-admission-flag-change-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-namespace-plan-admission-flag-change-01.json",
+        "bytes": 1621,
+        "sha256": "aae84d5802996049ac139ada915aa1303db5088e7df2cd4041592fd8a53d825a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521920847",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1621",
+          "mtimeNs": "1793708087141903603",
+          "ctimeNs": "1793708087141903603"
+        }
+      }
+    ],
+    "testReadHelper": {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    }
+  },
+  "savedInputs": {
+    "counts": {
+      "builderNodes": 262,
+      "builderEdges": 402,
+      "originalWitnesses": 1497,
+      "originalDirectories": 833,
+      "originalManifests": 262,
+      "productionRows": 85,
+      "exactSharedRoots": 17,
+      "toolRootsNotInProduction": 245,
+      "shards": 9
+    },
+    "sourcePrefix": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+    "productionRootRows": 85,
+    "shardCount": 9,
+    "shardBytes": [
+      28452,
+      24652,
+      24622,
+      25623,
+      24417,
+      25304,
+      25070,
+      24525,
+      6171
+    ],
+    "totalVerifiedSmallArtifacts": 25,
+    "allSelectedFilesAtMost65536Bytes": true
+  },
+  "implementationAssessment": {
+    "findingsCount": 0,
+    "findings": [],
+    "purePlannerAcceptedWithinExactCallerInputContract": true,
+    "summary": "The helper validates the fixed index/shard/production schemas and false-admission fields, native-data structure, paths, full7 identity tuples, shard ranges, canonical parent chains, duplicate-directory identity consistency, the exact 17 overlaps and 245-root complement. It copies and freezes the 245 plans and 762-directory union. It has no filesystem imports or target-path operations.",
+    "sourceEvidence": [
+      "No filesystem module import; only assert, node:path and node:util types are imported.",
+      "nativeSnapshot rejects proxies, non-plain prototypes, accessors, symbols, sparse/augmented arrays, custom iterators, cycles, malformed strings, depth/node excess and oversized encoded input.",
+      "The output is detached from the source inputs and recursively frozen."
+    ]
+  },
+  "testEvidence": {
+    "savedFinalRun": {
+      "exitStatus": 0,
+      "signal": null,
+      "total": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "boundaryCases": 27,
+      "stderrEmpty": true,
+      "durationMs": 237.814583,
+      "rerunByReviewer": false
+    },
+    "positiveTdd": {
+      "redStatus": 1,
+      "redReason": "The placeholder source reached the explicit “Tool namespace plan is not implemented” assertion.",
+      "greenStatus": 0
+    },
+    "admissionFlagTdd": {
+      "redStatus": 1,
+      "redFailures": 2,
+      "greenIncludedInFinal30Pass": true,
+      "changeReceiptShowsFinalPlannerPin": true
+    },
+    "historicalGenuineCycles": 34
+  },
+  "scopeLimits": [
+    "This is a pure preparation helper only. The caller must authenticate the exact index, all nine shard files and production-root file before invoking it.",
+    "The 1,015,608-byte saved builder graph body was not opened, parsed, rehashed or rewalked here; only its saved pin carried in the authenticated small index/root checks was in scope.",
+    "Root/package directory and manifest full7 values are saved metadata. This review does not prove current target existence, content, source provenance, runtime resolution, production closure or package usability.",
+    "The 65,536-byte input-file/row and 4 MiB encoded-size caps are not a total heap bound. The fixed authenticated input set is small; a future caller must retain its own bounded read and output behavior.",
+    "The earlier two false-admission guard gap is historical and fixed in the reviewed source; this review grants no target namespace query, dependency resolution, package execution or package-owner GO."
+  ],
+  "admission": {
+    "oneReadOnlyToolNamespaceQueryGo": false,
+    "actualTargetFilesystemQueried": false,
+    "actualNamespaceOrPayloadQueried": false,
+    "actualDependencyResolution": false,
+    "sourceProjectionAdmitted": false,
+    "sourcePayloadProvenanceAttested": false,
+    "productionClosureAdmitted": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}
