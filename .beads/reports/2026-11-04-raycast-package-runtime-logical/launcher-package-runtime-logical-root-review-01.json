@@ -1,0 +1,94 @@
+{
+  "schema": "historical-runtime-logical-root-review/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "remainingMaterialFindings": 0,
+  "preExecutionSourceFindingsFixed": 2,
+  "preExecutionParentFindingFixed": 1,
+  "allFixesBeforeAnyOriginalGzipOrParserToolPayloadRead": true,
+  "versionsWithFindingsNeverEvaluated": true,
+  "noGenuineTestRedClaim": true,
+  "strongFinalPre": {
+    "reviewer": "/root/tool_namespace_leaf_review_fresh",
+    "reviewPerspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "sourceV2MaterialFindings": 0,
+    "parentV2MaterialFindings": 0,
+    "parentV1SyntaxSemanticGateFixedBeforeAnyEvaluation": true,
+    "sourceV1AndParentV1NeverEvaluated": true,
+    "recommendation": "GO for first and only scoped historical logical projection",
+    "noCurrentStageVerificationCopyClosureOrPackageGo": true,
+    "onlyAuthorizedOwnControlsRead": true
+  },
+  "strongPost": {
+    "reviewer": "/root/tool_namespace_leaf_review_fresh",
+    "reviewPerspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "materialFindings": 0,
+    "onlyThreeNewOwnControlsRead": true,
+    "noDataShardBodyRead": true,
+    "outerChildAndAcceptanceCrosslinksMatched": true,
+    "reportedCountsWithinScope": true,
+    "rawRootIdentityHistoricalBeforeOwnResultCreate": true,
+    "allPhysicalProvenanceClosureCopyPackageOwnerAndFullFlagsFalse": true,
+    "noSourceGitParserOrOldHandleQueries": true
+  },
+  "rootAll333122RecordsChecked": true,
+  "lunaMechanicalResult": {
+    "reviewer": "/root/selector_budget_fixture",
+    "reportedFullReadOnlyMetadataVerificationPass": true,
+    "reportedFiles": 3695,
+    "reportedBytes": 119470776,
+    "dataShards": 3615,
+    "indexPages": 76,
+    "emittedRecords": 333122,
+    "logicalRows": 292383,
+    "directorySummaries": 40739,
+    "historicalReferences": 7,
+    "logicalSha": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+    "recordSha": "f23c40c157c0a0e14e706c2e5d24c0ec4cd2248a70ea7445115942396633be74",
+    "namesSha": "fafeaf0a6f4edfd7149684617128ea69e6b099deeab33c45a3d07554cdc98bbf",
+    "rawToolIdsUnavailable": true,
+    "rawExitCodeNotRetained": true,
+    "finalReportedOutcome": "verified:true / Script completed",
+    "reportedHarnessOnlyPriorFailures": [
+      "63-character agent SHA transcription",
+      "Compared directoryPin limited fields to full7, missing size118304",
+      "Base pins added twice",
+      "Checked stageRecordIndex on directory-summary records"
+    ],
+    "notGenuineTestRed": true,
+    "noWritesNoProducerReplay": true,
+    "noOriginalGzipOrCurrentStageOrParserPayloadOrGitOrHandleQuery": true,
+    "independentPhysicalSourceAuthenticationClaimed": false
+  },
+  "dataRoot": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-UxcPop",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522029773",
+      "uid": "501",
+      "mode": "16832",
+      "size": "118304",
+      "mtimeNs": "1793803991780462438",
+      "ctimeNs": "1793803991780462438"
+    },
+    "files": 3695,
+    "bytes": 119470776,
+    "exactNamesSha256": "fafeaf0a6f4edfd7149684617128ea69e6b099deeab33c45a3d07554cdc98bbf"
+  },
+  "dataBodiesRetainedAndFsyncedPrivatelyNotCopiedToReports": true,
+  "allBroadAdmissionFlagsRemainFalse": true,
+  "currentStagePhysicalPassStillRequiresSeparateScope": true,
+  "actualCopyPackageGoStillRequiresSeparateConcreteRootAndStrongReview": true
+}

@@ -1,0 +1,540 @@
+{
+  "schema": "historical-runtime-logical-execution-history/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "head": "065a574fc699cccddb65e8268e2cc5a3dd83c2d4",
+  "createdUtc": "2026-11-04 15:17:30 UTC",
+  "versions": {
+    "sourceV1": {
+      "scope": {
+        "name": "launcher-package-runtime-logical-projection-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-scope-01.json",
+        "bytes": 10069,
+        "sha256": "71a6859303703cc9d222f074847d60e72d72db2698406a2dab7578a1afcc23ae",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028656",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10069",
+          "mtimeNs": "1793801868617239312",
+          "ctimeNs": "1793801868617239312"
+        }
+      },
+      "code": {
+        "name": "launcher-package-runtime-logical-projection-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-01.mjs",
+        "bytes": 40889,
+        "sha256": "3cda12a7e01db359f317fcc53a07587bc6a0164578d3e62568fab39bff2f696c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028657",
+          "uid": "501",
+          "mode": "33152",
+          "size": "40889",
+          "mtimeNs": "1793801868622163584",
+          "ctimeNs": "1793801868622163584"
+        }
+      },
+      "syntax": {
+        "name": "launcher-package-runtime-logical-projection-syntax-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-syntax-01.json",
+        "bytes": 535,
+        "sha256": "14ff7b95df04add3d4267661262031f127d65f13465a891b666400d8946aa534",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028658",
+          "uid": "501",
+          "mode": "33152",
+          "size": "535",
+          "mtimeNs": "1793801868650813828",
+          "ctimeNs": "1793801868650813828"
+        }
+      }
+    },
+    "sourceV1NeverEvaluated": true,
+    "sourceV2": {
+      "scope": {
+        "name": "launcher-package-runtime-logical-projection-scope-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-scope-02.json",
+        "bytes": 10252,
+        "sha256": "562b74432c87c713e1bd3cd99382a6d6a47af49c6288d88fc8db7d1f48db436c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028842",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10252",
+          "mtimeNs": "1793802321107341110",
+          "ctimeNs": "1793802321107341110"
+        }
+      },
+      "code": {
+        "name": "launcher-package-runtime-logical-projection-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-02.mjs",
+        "bytes": 42567,
+        "sha256": "52595ed23228965886467605acf158d6f468c114cf754c29decd37b30ec5c7cd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028843",
+          "uid": "501",
+          "mode": "33152",
+          "size": "42567",
+          "mtimeNs": "1793802321111030917",
+          "ctimeNs": "1793802321111030917"
+        }
+      },
+      "syntax": {
+        "name": "launcher-package-runtime-logical-projection-syntax-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-syntax-02.json",
+        "bytes": 535,
+        "sha256": "7300556b550278e48a3d878fa82113fa5a21eb600e736ef21d7bd46e50d99d50",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028844",
+          "uid": "501",
+          "mode": "33152",
+          "size": "535",
+          "mtimeNs": "1793802321138962259",
+          "ctimeNs": "1793802321138962259"
+        }
+      }
+    },
+    "parentV1": {
+      "code": {
+        "name": "launcher-package-runtime-logical-caller-harness-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-caller-harness-01.mjs",
+        "bytes": 23859,
+        "sha256": "fb870f07e18e5f992c13a69262b477ef2bb9e19f2b11b793ca5854faa13b8195",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522029540",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23859",
+          "mtimeNs": "1793803368055024142",
+          "ctimeNs": "1793803368055024142"
+        }
+      },
+      "syntax": {
+        "name": "launcher-package-runtime-logical-caller-harness-syntax-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-caller-harness-syntax-01.json",
+        "bytes": 537,
+        "sha256": "23ea07da82002db5eeab9e7602828a8bd76d9962e8d82ffe658a0bb2eaf92872",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522029541",
+          "uid": "501",
+          "mode": "33152",
+          "size": "537",
+          "mtimeNs": "1793803368084031957",
+          "ctimeNs": "1793803368084031957"
+        }
+      },
+      "rootMaterialFindings": 0,
+      "reviewPerspectives": [
+        "code simplification",
+        "security and hardening",
+        "performance optimization"
+      ]
+    },
+    "parentV1NeverEvaluated": true,
+    "parentV2": {
+      "code": {
+        "name": "launcher-package-runtime-logical-caller-harness-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-caller-harness-02.mjs",
+        "bytes": 24003,
+        "sha256": "0755cfc36c66672357ead0c2b03dc7539633e2fe9c9297ba7c3922f45a30256c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522029676",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24003",
+          "mtimeNs": "1793803757059590250",
+          "ctimeNs": "1793803757059590250"
+        }
+      },
+      "syntax": {
+        "name": "launcher-package-runtime-logical-caller-harness-syntax-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-caller-harness-syntax-02.json",
+        "bytes": 537,
+        "sha256": "360672abead904cb851e65c9e4ab67e5d44bf75e85d046df647618e0b053b8dd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522029677",
+          "uid": "501",
+          "mode": "33152",
+          "size": "537",
+          "mtimeNs": "1793803757089368375",
+          "ctimeNs": "1793803757089368375"
+        }
+      },
+      "rootMaterialFindings": 0,
+      "sourceAndParentBothNeverEvaluated": true
+    }
+  },
+  "preExecutionCorrections": {
+    "originalSourcePin": {
+      "name": "launcher-package-runtime-logical-projection-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-01.mjs",
+      "bytes": 40889,
+      "sha256": "3cda12a7e01db359f317fcc53a07587bc6a0164578d3e62568fab39bff2f696c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522028657",
+        "uid": "501",
+        "mode": "33152",
+        "size": "40889",
+        "mtimeNs": "1793801868622163584",
+        "ctimeNs": "1793801868622163584"
+      }
+    },
+    "originalScopePin": {
+      "name": "launcher-package-runtime-logical-projection-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-scope-01.json",
+      "bytes": 10069,
+      "sha256": "71a6859303703cc9d222f074847d60e72d72db2698406a2dab7578a1afcc23ae",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522028656",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10069",
+        "mtimeNs": "1793801868617239312",
+        "ctimeNs": "1793801868617239312"
+      }
+    },
+    "originalVersionNeverEvaluated": true,
+    "noGzipOrParserReadOrEvaluationBeforeCorrections": true,
+    "notTestRed": true,
+    "strongPreExecutionFindings": 2,
+    "fixedBeforeFirstMaterialRead": [
+      "Failure after root creation writes only clearly failed bounded record; does not flush pending rows, indexes or summary",
+      "Original bootstrap work identity via folderIdentity() checked before and after mkdtemp and every own guard; no directoryPin/F7 shape mismatch"
+    ],
+    "reviewPerspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "rootRemainingMaterialFindings": 0
+  },
+  "parentSyntaxSemanticGateCorrection": {
+    "parentV1NeverEvaluated": true,
+    "finding": "Require syntaxOnly and sourceNotEvaluated flags plus empty stdout/stderr",
+    "fixedBeforeFirstEvaluation": true
+  },
+  "lunaTextScannerCorrections": {
+    "draftOnlyNoToolsOrFiles": true,
+    "originalDraftNotExecuted": true,
+    "notGenuineTestRed": true,
+    "twoBugsCorrectedBeforeUse": [
+      "Remove duplicate opening bracket for first directory child",
+      "Compare row mode to historical reference.identity.mode"
+    ],
+    "additionalRootSimplification": "Map7 references, strictorderedkeys, immediate counters, mandatory file reference bytes/SHA, counts/fileBytes androotSeen arrays aligned to child summary.",
+    "materialFindingsAfterRootFullReview": 0,
+    "reviewPerspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ]
+  },
+  "strongSourcePre": {
+    "reviewer": "/root/tool_namespace_leaf_review_fresh",
+    "reviewPerspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "v1MaterialPreExecutionFindings": 2,
+    "v1NeverEvaluated": true,
+    "v2MaterialFindings": 0,
+    "bothBlockersFixed": true,
+    "scopeAndCodeAndSyntaxPins": {
+      "scope": {
+        "name": "launcher-package-runtime-logical-projection-scope-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-scope-02.json",
+        "bytes": 10252,
+        "sha256": "562b74432c87c713e1bd3cd99382a6d6a47af49c6288d88fc8db7d1f48db436c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028842",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10252",
+          "mtimeNs": "1793802321107341110",
+          "ctimeNs": "1793802321107341110"
+        }
+      },
+      "code": {
+        "name": "launcher-package-runtime-logical-projection-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-02.mjs",
+        "bytes": 42567,
+        "sha256": "52595ed23228965886467605acf158d6f468c114cf754c29decd37b30ec5c7cd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028843",
+          "uid": "501",
+          "mode": "33152",
+          "size": "42567",
+          "mtimeNs": "1793802321111030917",
+          "ctimeNs": "1793802321111030917"
+        }
+      },
+      "syntax": {
+        "name": "launcher-package-runtime-logical-projection-syntax-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-syntax-02.json",
+        "bytes": 535,
+        "sha256": "7300556b550278e48a3d878fa82113fa5a21eb600e736ef21d7bd46e50d99d50",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522028844",
+          "uid": "501",
+          "mode": "33152",
+          "size": "535",
+          "mtimeNs": "1793802321138962259",
+          "ctimeNs": "1793802321138962259"
+        }
+      }
+    },
+    "recommendation": "One historical logical-metadata projection only",
+    "noCurrentStageCopyClosureOrPackageGo": true,
+    "onlyThreeOwnControlsRead": true,
+    "noExecution": true,
+    "nonblockingPerformanceNote": "ownGuard sorts full directory before/after metadata writes, O(n² log n) bounded4352; retained for drift checks in this one-off, no throughput/peakheap claim."
+  },
+  "strongFinalPre": {
+    "reviewer": "/root/tool_namespace_leaf_review_fresh",
+    "reviewPerspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "sourceV2MaterialFindings": 0,
+    "parentV2MaterialFindings": 0,
+    "parentV1SyntaxSemanticGateFixedBeforeAnyEvaluation": true,
+    "sourceV1AndParentV1NeverEvaluated": true,
+    "recommendation": "GO for first and only scoped historical logical projection",
+    "noCurrentStageVerificationCopyClosureOrPackageGo": true,
+    "onlyAuthorizedOwnControlsRead": true
+  },
+  "actual": {
+    "firstReturn": {
+      "chunk_id": "dea8a2",
+      "wall_time_seconds": 1.003039334,
+      "session_id": 74750,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "terminalReturn": {
+      "chunk_id": "a788be",
+      "wall_time_seconds": 0.000006708,
+      "exit_code": 0,
+      "original_token_count": 531,
+      "output": "{\"outer\":{\"name\":\"launcher-package-runtime-logical-projection-outer-raw-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-outer-raw-01.json\",\"bytes\":2987,\"sha256\":\"bf62fc32648ed74b5b882f2735056fac58bf0b4757457c3899e0e8e63623b07d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522033525\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2987\",\"mtimeNs\":\"1793803991797114612\",\"ctimeNs\":\"1793803991797114612\"}}}\n{\"outer\":{\"name\":\"launcher-package-runtime-logical-projection-outer-raw-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-outer-raw-01.json\",\"bytes\":2987,\"sha256\":\"bf62fc32648ed74b5b882f2735056fac58bf0b4757457c3899e0e8e63623b07d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522033525\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2987\",\"mtimeNs\":\"1793803991797114612\",\"ctimeNs\":\"1793803991797114612\"}},\"acceptance\":{\"name\":\"launcher-package-runtime-logical-caller-acceptance-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-caller-acceptance-01.json\",\"bytes\":37265,\"sha256\":\"ee8afb21df238626f694c9d35ce39935e204f36c31573ab194a400eb11eff55f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522033527\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"37265\",\"mtimeNs\":\"1793803992949667884\",\"ctimeNs\":\"1793803992949667884\"}},\"raw\":{\"name\":\"result.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-UxcPop/result.json\",\"bytes\":36270,\"sha256\":\"33a7aa9cc9bb366676413ee8bc072d14685be843e2aac4b00c9a6954391375bc\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522033524\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"36270\",\"mtimeNs\":\"1793803991780510062\",\"ctimeNs\":\"1793803991780510062\"}},\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-UxcPop\",\"metadataFiles\":3695,\"metadataBytes\":119470776,\"dataShards\":3615,\"indexPages\":76,\"logicalRows\":292383,\"emittedRecords\":333122,\"gzipSourceBytesRead\":22178790,\"gzipSourceReadCalls\":851,\"historicalLogicalRuntimeExpectationMetadataRecovered\":true,\"actualPackageOwnerGo\":false}\n"
+    },
+    "pins": {
+      "outer": {
+        "name": "launcher-package-runtime-logical-projection-outer-raw-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-outer-raw-01.json",
+        "bytes": 2987,
+        "sha256": "bf62fc32648ed74b5b882f2735056fac58bf0b4757457c3899e0e8e63623b07d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522033525",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2987",
+          "mtimeNs": "1793803991797114612",
+          "ctimeNs": "1793803991797114612"
+        }
+      },
+      "acceptance": {
+        "name": "launcher-package-runtime-logical-caller-acceptance-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-caller-acceptance-01.json",
+        "bytes": 37265,
+        "sha256": "ee8afb21df238626f694c9d35ce39935e204f36c31573ab194a400eb11eff55f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522033527",
+          "uid": "501",
+          "mode": "33152",
+          "size": "37265",
+          "mtimeNs": "1793803992949667884",
+          "ctimeNs": "1793803992949667884"
+        }
+      },
+      "raw": {
+        "name": "result.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-UxcPop/result.json",
+        "bytes": 36270,
+        "sha256": "33a7aa9cc9bb366676413ee8bc072d14685be843e2aac4b00c9a6954391375bc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522033524",
+          "uid": "501",
+          "mode": "33152",
+          "size": "36270",
+          "mtimeNs": "1793803991780510062",
+          "ctimeNs": "1793803991780510062"
+        }
+      },
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-UxcPop",
+      "metadataFiles": 3695,
+      "metadataBytes": 119470776,
+      "dataShards": 3615,
+      "indexPages": 76,
+      "logicalRows": 292383,
+      "emittedRecords": 333122,
+      "gzipSourceBytesRead": 22178790,
+      "gzipSourceReadCalls": 851,
+      "historicalLogicalRuntimeExpectationMetadataRecovered": true,
+      "actualPackageOwnerGo": false
+    },
+    "originalSession74750RetiredForever": true,
+    "firstAndOnlyEvaluation": true,
+    "sourceProducerSpentForever": true
+  },
+  "rootObserved": {
+    "metadataFiles": 3695,
+    "metadataBytes": 119470776,
+    "dataShards": 3615,
+    "indexPages": 76,
+    "records": 333122,
+    "logicalRows": 292383,
+    "directorySummaries": 40739,
+    "counts": {
+      "entries": 292383,
+      "files": 232813,
+      "directories": 40739,
+      "symlinks": 18831,
+      "fileBytes": 2626608809
+    },
+    "groups": [
+      {
+        "runtimeRoot": 0,
+        "entries": 285934,
+        "files": 227563,
+        "directories": 39544,
+        "symlinks": 18827,
+        "fileBytes": 2410985364
+      },
+      {
+        "runtimeRoot": 1,
+        "entries": 6448,
+        "files": 5250,
+        "directories": 1194,
+        "symlinks": 4,
+        "fileBytes": 215623445
+      },
+      {
+        "runtimeRoot": null,
+        "entries": 1,
+        "files": 0,
+        "directories": 1,
+        "symlinks": 0,
+        "fileBytes": 0
+      }
+    ],
+    "logicalSha": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+    "recordSha": "f23c40c157c0a0e14e706c2e5d24c0ec4cd2248a70ea7445115942396633be74",
+    "namesSha": "fafeaf0a6f4edfd7149684617128ea69e6b099deeab33c45a3d07554cdc98bbf",
+    "gzipSourceState": {
+      "failed": false,
+      "opened": 1,
+      "closed": 1,
+      "portCalls": 5971,
+      "readCalls": 851,
+      "readReturnedCalls": 851,
+      "returnedBytes": 22178790,
+      "eofReads": 2,
+      "unknownBytesOnReadThrow": false,
+      "lastOperation": {
+        "kind": "realpath",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/build-after.json.gz"
+      },
+      "closeErrors": [],
+      "liveSourceFds": 0
+    },
+    "rootIdentity": {
+      "dev": "16777234",
+      "ino": "522029773",
+      "uid": "501",
+      "mode": "16832",
+      "size": "118304",
+      "mtimeNs": "1793803991780462438",
+      "ctimeNs": "1793803991780462438"
+    }
+  },
+  "independentMechanicalVerification": {
+    "reviewer": "/root/selector_budget_fixture",
+    "reportedFullReadOnlyMetadataVerificationPass": true,
+    "reportedFiles": 3695,
+    "reportedBytes": 119470776,
+    "dataShards": 3615,
+    "indexPages": 76,
+    "emittedRecords": 333122,
+    "logicalRows": 292383,
+    "directorySummaries": 40739,
+    "historicalReferences": 7,
+    "logicalSha": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+    "recordSha": "f23c40c157c0a0e14e706c2e5d24c0ec4cd2248a70ea7445115942396633be74",
+    "namesSha": "fafeaf0a6f4edfd7149684617128ea69e6b099deeab33c45a3d07554cdc98bbf",
+    "rawToolIdsUnavailable": true,
+    "rawExitCodeNotRetained": true,
+    "finalReportedOutcome": "verified:true / Script completed",
+    "reportedHarnessOnlyPriorFailures": [
+      "63-character agent SHA transcription",
+      "Compared directoryPin limited fields to full7, missing size118304",
+      "Base pins added twice",
+      "Checked stageRecordIndex on directory-summary records"
+    ],
+    "notGenuineTestRed": true,
+    "noWritesNoProducerReplay": true,
+    "noOriginalGzipOrCurrentStageOrParserPayloadOrGitOrHandleQuery": true,
+    "independentPhysicalSourceAuthenticationClaimed": false
+  },
+  "strongPost": {
+    "reviewer": "/root/tool_namespace_leaf_review_fresh",
+    "reviewPerspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "materialFindings": 0,
+    "onlyThreeNewOwnControlsRead": true,
+    "noDataShardBodyRead": true,
+    "outerChildAndAcceptanceCrosslinksMatched": true,
+    "reportedCountsWithinScope": true,
+    "rawRootIdentityHistoricalBeforeOwnResultCreate": true,
+    "allPhysicalProvenanceClosureCopyPackageOwnerAndFullFlagsFalse": true,
+    "noSourceGitParserOrOldHandleQueries": true
+  },
+  "limits": {
+    "newOwnedDataFilesRemainPrivateAndPinned": true,
+    "metadataDataRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-UxcPop",
+    "dataBodiesNotDuplicatedByThisControlPublication": true,
+    "noOriginalGzipOrParserPostQuery": true,
+    "noCurrentStagePayloadOrTreeEnumeration": true,
+    "fixedNodeIdentityChecksAreToolRuntimeMetadata": true,
+    "parserToolException551And15570UsedExplicitly": true,
+    "physicalF7AndAggregatesAreHistoricalReferencesOnly": true,
+    "physicalPostReadVerified": false,
+    "noAtomicityOrHostileWriterSandboxOrPeakHeapClaim": true,
+    "noNewTests": true,
+    "genuineGlobalTestCount": 60,
+    "genuinePrivateTestCount": 47
+  },
+  "historicalLogicalRuntimeExpectationMetadataRecovered": true,
+  "currentStageTreeAuthenticated": false,
+  "wholeInventoryAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
