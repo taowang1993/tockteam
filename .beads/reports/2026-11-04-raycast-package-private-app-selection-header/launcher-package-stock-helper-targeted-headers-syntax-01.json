@@ -1,0 +1,23 @@
+{
+  "status": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "error": null,
+  "observerNotExecuted": true,
+  "source": {
+    "name": "launcher-package-stock-helper-targeted-headers-observer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-targeted-headers-observer-01.mjs",
+    "bytes": 13755,
+    "sha256": "fde99e603b6a1cf4ad5d365c1a9e73d21b7ed1ce04c207ae4e05ac36ce37d8d4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521973039",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13755",
+      "mtimeNs": "1793752071858280791",
+      "ctimeNs": "1793752071858280791"
+    }
+  }
+}

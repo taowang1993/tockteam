@@ -1,0 +1,64 @@
+{
+  "schema": "packaging-helper-targeted-header-scope/v1",
+  "purpose": "Find five declaration locations needed to decide the next bounded static contract review, because phase one retained no matching declarations and omitted 33 later candidates.",
+  "metadata": {
+    "name": "launcher-package-stock-helper-source-metadata-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-source-metadata-01.json",
+    "bytes": 1399,
+    "sha256": "d1e77a18f37d30c54e5a3b9cf7fe43c9e691c61e28b8cfd29e280077610080c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521971989",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1399",
+      "mtimeNs": "1793750401058605705",
+      "ctimeNs": "1793750401058605705"
+    }
+  },
+  "priorRaw": {
+    "name": "launcher-package-stock-helper-header-inventory-raw-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-inventory-raw-01.json",
+    "bytes": 37347,
+    "sha256": "af760e70e0870f175d7fb044dd2f99b98e8c0548259d73336653a4498220cf78",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521972843",
+      "uid": "501",
+      "mode": "33152",
+      "size": "37347",
+      "mtimeNs": "1793751696489896978",
+      "ctimeNs": "1793751696489896978"
+    }
+  },
+  "head": "90b92329bcc6cb499c43da4941a217bc5a52d447",
+  "sourceSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+  "names": [
+    "currentTarget",
+    "createPackageInput",
+    "packagedBuilderConfig",
+    "inspectPackage",
+    "findPackagedExecutable"
+  ],
+  "inputBufferBytes": 8192,
+  "maxTransientLineUtf8Bytes": 4096,
+  "priorRetainedHeaderUtf8BytesIncludingNames": 3296,
+  "maxAdditionalRetainedHeaderUtf8BytesIncludingNames": 512,
+  "maxCumulativeRetainedHeaderUtf8Bytes": 4096,
+  "exactExpectedSourceBytes": 69722,
+  "sourceReadPassesAuthorized": 1,
+  "matchKind": "Textual named function/const/class declaration prefixes only; no AST or semantic completeness.",
+  "stopOnDuplicateMissingTruncatedOrBudgetAmbiguity": true,
+  "requireSourceF7GitBlobSha256Utf8RoundtripEofAndClose": true,
+  "bodyExcerptsApproved": false,
+  "originalHelperImportEvaluationSyntaxOrEntryExecutionApproved": false,
+  "wholeSourceRetentionApproved": false,
+  "normalRetainedFileCap": 65536,
+  "rawSerializedUtf8LimitBeforeBuffer": 65536,
+  "priorWholeBufferIncidentRemainsViolation": true,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "strongReviewDecision": "Approves only one targeted phase 2a streaming pass, with 3296 prior plus at most 512 new retained UTF-8 bytes, cumulative cap4096; missing or duplicate textual matches are ambiguity, no body excerpts or behavior inference."
+}

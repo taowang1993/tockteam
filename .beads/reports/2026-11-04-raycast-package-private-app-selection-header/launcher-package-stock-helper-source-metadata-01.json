@@ -1,0 +1,50 @@
+{
+  "schema": "packaging-helper-source-metadata/v1",
+  "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+  "relative": "scripts/launcher-packaged-smoke.mjs",
+  "bytes": 69722,
+  "identity": {
+    "dev": "16777234",
+    "ino": "176496043",
+    "uid": "501",
+    "mode": "33188",
+    "size": "69722",
+    "mtimeNs": "1792971142537653986",
+    "ctimeNs": "1792971142537653986"
+  },
+  "nlink": "1",
+  "gitBlob": "a552a2d1a328927ec9634570ec4ad5e849ba5114",
+  "sourceCommit": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "observationHead": "90b92329bcc6cb499c43da4941a217bc5a52d447",
+  "ancestors": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960482",
+        "uid": "501",
+        "mode": "16877",
+        "size": "6240",
+        "mtimeNs": "1793444874189152137",
+        "ctimeNs": "1793444874189152137"
+      }
+    }
+  ],
+  "sourceBodyRead": false,
+  "noImportOrExecution": true,
+  "sourceWholeRetentionAuthorized": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

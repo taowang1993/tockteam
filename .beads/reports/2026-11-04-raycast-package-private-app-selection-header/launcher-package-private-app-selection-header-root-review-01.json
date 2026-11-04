@@ -1,0 +1,106 @@
+{
+  "schema": "private-app-selection-header-root-review/v1",
+  "baseHead": "90b92329bcc6cb499c43da4941a217bc5a52d447",
+  "rootSoleRepositoryWriter": true,
+  "allThreeReviewReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "phaseOneFinal": "Completed bounded readonly review of collector/scope/observer; no helper body read or executed.",
+    "phaseTwoA": {
+      "materialFindingCount": 0,
+      "decision": "Conditionally approves one phase2a targeted lookup only.",
+      "readOnlyWorkFiles": {
+        "scope": {
+          "name": "launcher-package-stock-helper-targeted-headers-scope-01.json",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-targeted-headers-scope-01.json",
+          "bytes": 2804,
+          "sha256": "3b6936254a7004044ea390a531a41b68f323eb8089ae1e1dccbe228ba702a3c5",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521973038",
+            "uid": "501",
+            "mode": "33152",
+            "size": "2804",
+            "mtimeNs": "1793752071853544977",
+            "ctimeNs": "1793752071853544977"
+          }
+        },
+        "script": {
+          "name": "launcher-package-stock-helper-targeted-headers-observer-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-targeted-headers-observer-01.mjs",
+          "bytes": 13755,
+          "sha256": "fde99e603b6a1cf4ad5d365c1a9e73d21b7ed1ce04c207ae4e05ac36ce37d8d4",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521973039",
+            "uid": "501",
+            "mode": "33152",
+            "size": "13755",
+            "mtimeNs": "1793752071858280791",
+            "ctimeNs": "1793752071858280791"
+          }
+        },
+        "syntax": {
+          "name": "launcher-package-stock-helper-targeted-headers-syntax-01.json",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-targeted-headers-syntax-01.json",
+          "bytes": 665,
+          "sha256": "2d84b70b3eaf8964cc3f6793474f2285194471172fe84b027528a9919719108d",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521973040",
+            "uid": "501",
+            "mode": "33152",
+            "size": "665",
+            "mtimeNs": "1793752071885497043",
+            "ctimeNs": "1793752071885497043"
+          }
+        }
+      },
+      "retainedByteConstraint": "3296+512<=4096",
+      "missingDuplicateLongBudgetMustStop": true,
+      "bodyExcerptsApproved": false,
+      "noOriginalHelperSourceReadByPeer": true,
+      "allThreeReviewReferencesApplied": true,
+      "sourceMessage": "Static review complete: only the three allowed work files were read as bounded data, and all supplied size/SHA/F7 pins matched. No original helper body, target path, test, or observer was executed. I found no material issue: the pass is one-shot, binds current F7/Git/byte/UTF-8/EOF/close facts, retains only exact prefixes for five names, and bounds prior+new text to 3,296+512≤4,096 before writing a ≤65,536-byte raw file. Missing, duplicate, overlong, or over-budget matches fail closed; no function bodies or semantic-completeness claim. A default-export/let/var form would be a no-hit, which correctly requires stopping rather than inferring absence. I conditionally approve only this phase-2a targeted header lookup; body excerpts remain unapproved."
+    },
+    "explicitReferenceConfirmation": "Confirmed from my own reviews: I applied all three existing review references—code simplification, security and hardening, and performance optimization—to the final phase-1 collector/observer/scope review and separately to the phase-2a targeted-header observer/scope review. This is based on completed review work, not an inference."
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "finiteSavedMetadataChecks": true,
+    "noCurrentPayloadRequery": true,
+    "noFreshRuntimeBinaryDigestClaim": true,
+    "noAstOrSemanticCompletenessClaim": true,
+    "priorWholeBufferIncidentRemainsViolation": true,
+    "reportDraftCorrections": [
+      "Git blob final character was0 instead of4; corrected to exact authenticated a552...5114.",
+      "19build.files wording changed to19 root build.files entries.",
+      "Actual first-pass inventory distinguished from a synthetic test.",
+      "Unperformed body producer removed; only two completed header observers are spent."
+    ]
+  },
+  "genuineCycles": 48,
+  "currentPrivateGenuineCycles": 35,
+  "finalExactTests": 6,
+  "finalTestsPassed": 6,
+  "bodyObservationIncluded": false,
+  "bodyReviewScopeApprovedSeparately": true,
+  "wholeSourceRetentionApproved": false,
+  "normalRetainedFileCap": 65536,
+  "producerOrTestsReplayed": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

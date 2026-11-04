@@ -1,0 +1,469 @@
+{
+  "schema": "packaging-header-collector-tdd-runners/v1",
+  "commonPrelude": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nfunction saveNew(name, content) {\n assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\\n'))\n const bytes=Buffer.from(content),path=join(work,name)\n assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})\n const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]\n let identity\n try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}\n try{closeSync(fd)}catch(error){errors.push(error)}\n if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})\n const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)\n assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)\n return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}\n}\n\nconst gitConfig={\"path\":\"/Users/taowang/projects/tockteam/.git/config\",\"bytes\":1257,\"sha256\":\"75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"330292769\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"1257\",\"mtimeNs\":\"1790957222709405896\",\"ctimeNs\":\"1790957222709473146\"}};\nconst gitEnvironment={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_ATTR_NOSYSTEM:'1',GIT_TERMINAL_PROMPT:'0',GIT_NO_REPLACE_OBJECTS:'1',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'};\nconst gitBase=['--no-pager','--no-optional-locks','--literal-pathspecs','--git-dir='+join(repo,'.git'),'--work-tree='+repo,'-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath=/dev/null','-c','core.attributesFile=/dev/null','-c','core.pager=cat','-c','color.ui=false'];\nfunction checkGitConfig(){const f=checkedFile(gitConfig.path,65536);assert.equal(f.bytes,gitConfig.bytes);assert.equal(f.sha256,gitConfig.sha256);assert.deepEqual(f.identity,gitConfig.identity)}\nfunction git(args,maxBuffer=65536,extraEnv={}){checkGitConfig();const result=execFileSync('/usr/bin/git',[...gitBase,...args],{cwd:repo,env:{...gitEnvironment,...extraEnv},maxBuffer,timeout:30000});checkGitConfig();return result}\n\n",
+  "commandPrefix": "/usr/bin/env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --input-type=module <<'TASK23_NODE'\n",
+  "commandSuffix": "\nTASK23_NODE",
+  "shell": "/bin/sh",
+  "login": false,
+  "runs": [
+    {
+      "phase": "RED01",
+      "config": {
+        "module": {
+          "name": "launcher-package-stock-helper-header-collector-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs",
+          "bytes": 247,
+          "sha256": "43c5f94bf2660f578c725179655500db49522f30ca58f07a8e930514ff850fd3",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521972530",
+            "uid": "501",
+            "mode": "33152",
+            "size": "247",
+            "mtimeNs": "1793751064794962558",
+            "ctimeNs": "1793751064794962558"
+          }
+        },
+        "fixtures": [],
+        "tests": [
+          {
+            "name": "launcher-package-stock-helper-header-collector-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs",
+            "bytes": 976,
+            "sha256": "994197596a6b75bbd22f43a23ae03bf99fc412c40c86494b14b041863761a512",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521972531",
+              "uid": "501",
+              "mode": "33152",
+              "size": "976",
+              "mtimeNs": "1793751064800774914",
+              "ctimeNs": "1793751064800774914"
+            }
+          }
+        ],
+        "phase": "RED01",
+        "rawName": "launcher-package-stock-helper-header-collector-red-01.json",
+        "expectedStatus": 1,
+        "expectedTests": 1,
+        "expectedPass": 0,
+        "expectedFail": 1,
+        "archiveName": "launcher-package-stock-helper-header-collector-stub-before-green-01.mjs"
+      },
+      "sourceAfterCommonPrelude": "\nconst cfg={\"module\":{\"name\":\"launcher-package-stock-helper-header-collector-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs\",\"bytes\":247,\"sha256\":\"43c5f94bf2660f578c725179655500db49522f30ca58f07a8e930514ff850fd3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972530\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"247\",\"mtimeNs\":\"1793751064794962558\",\"ctimeNs\":\"1793751064794962558\"}},\"fixtures\":[],\"tests\":[{\"name\":\"launcher-package-stock-helper-header-collector-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs\",\"bytes\":976,\"sha256\":\"994197596a6b75bbd22f43a23ae03bf99fc412c40c86494b14b041863761a512\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972531\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"976\",\"mtimeNs\":\"1793751064800774914\",\"ctimeNs\":\"1793751064800774914\"}}],\"phase\":\"RED01\",\"rawName\":\"launcher-package-stock-helper-header-collector-red-01.json\",\"expectedStatus\":1,\"expectedTests\":1,\"expectedPass\":0,\"expectedFail\":1,\"archiveName\":\"launcher-package-stock-helper-header-collector-stub-before-green-01.mjs\"};\nfunction check(p){const f=checkedFile(p.path,65536);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}\nconst moduleFile=check(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);\nconst preimage=cfg.archiveName?saveNew(cfg.archiveName,moduleFile.content):null;\nconst {spawnSync}=await import('node:child_process');\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...cfg.tests.map(p=>p.path)];\nconst env={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1'};\nconst child=spawnSync(process.execPath,args,{cwd:work,env,timeout:45000,maxBuffer:32768,encoding:'utf8'});\nconst raw=saveNew(cfg.rawName,JSON.stringify({schema:'packaging-header-collector-tdd-return/v1',phase:cfg.phase,module:cfg.module,fixtures:cfg.fixtures,tests:cfg.tests,args,childEnvironment:env,status:child.status,signal:child.signal,error:child.error?{name:child.error.name,code:child.error.code,message:child.error.message}:null,stdout:child.stdout,stderr:child.stderr,preimage,rawSavedBeforeAssertions:true,privatePureFixtureOnly:true,completedProducerOrTestsReplayedForDocs:false,actualPackageOwnerGo:false,wholeGoalComplete:false})+'\\n');\nconsole.log(JSON.stringify({raw,preimage}));\nassert.equal(child.error,undefined);assert.equal(child.status,cfg.expectedStatus);assert.equal(child.signal,null);assert.equal(child.stderr,'');\nfor(const [name,n]of [['tests',cfg.expectedTests],['pass',cfg.expectedPass],['fail',cfg.expectedFail],['cancelled',0],['skipped',0]])assert.match(child.stdout,new RegExp('# '+name+' '+n+'\\\\b'));\ncheck(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);console.log(child.stdout);\n",
+      "actualOuterReturn": {
+        "chunk_id": "c06afc",
+        "wall_time_seconds": 0.000006375,
+        "exit_code": 0,
+        "original_token_count": 503,
+        "output": "{\"raw\":{\"name\":\"launcher-package-stock-helper-header-collector-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-red-01.json\",\"bytes\":3106,\"sha256\":\"9217e9fa5aaf17bc4881a7e30504b4751d438a3516f4a27233e248711c76182b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972543\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3106\",\"mtimeNs\":\"1793751081469678216\",\"ctimeNs\":\"1793751081469678216\"}},\"preimage\":{\"name\":\"launcher-package-stock-helper-header-collector-stub-before-green-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-stub-before-green-01.mjs\",\"bytes\":247,\"sha256\":\"43c5f94bf2660f578c725179655500db49522f30ca58f07a8e930514ff850fd3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972542\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"247\",\"mtimeNs\":\"1793751081400623740\",\"ctimeNs\":\"1793751081400623740\"}}}\nTAP version 13\n# Subtest: bounds retained candidate rows and serialized metadata independently from text bytes\nnot ok 1 - bounds retained candidate rows and serialized metadata independently from text bytes\n  ---\n  duration_ms: 0.656084\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    0 !== 64\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 64\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs:9:9)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.254584\n\n"
+      },
+      "raw": {
+        "name": "launcher-package-stock-helper-header-collector-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-red-01.json",
+        "bytes": 3106,
+        "sha256": "9217e9fa5aaf17bc4881a7e30504b4751d438a3516f4a27233e248711c76182b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972543",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3106",
+          "mtimeNs": "1793751081469678216",
+          "ctimeNs": "1793751081469678216"
+        }
+      },
+      "preimage": {
+        "name": "launcher-package-stock-helper-header-collector-stub-before-green-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-stub-before-green-01.mjs",
+        "bytes": 247,
+        "sha256": "43c5f94bf2660f578c725179655500db49522f30ca58f07a8e930514ff850fd3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972542",
+          "uid": "501",
+          "mode": "33152",
+          "size": "247",
+          "mtimeNs": "1793751081400623740",
+          "ctimeNs": "1793751081400623740"
+        }
+      },
+      "terminalHandleRetired": true
+    },
+    {
+      "phase": "GREEN01",
+      "config": {
+        "module": {
+          "name": "launcher-package-stock-helper-header-collector-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs",
+          "bytes": 4899,
+          "sha256": "66f58726272c715af094465bc54dd12eaf355306ad489f007de8750a77abe7af",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521972530",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4899",
+            "mtimeNs": "1793751121483081009",
+            "ctimeNs": "1793751121483081009"
+          }
+        },
+        "fixtures": [],
+        "tests": [
+          {
+            "name": "launcher-package-stock-helper-header-collector-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs",
+            "bytes": 976,
+            "sha256": "994197596a6b75bbd22f43a23ae03bf99fc412c40c86494b14b041863761a512",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521972531",
+              "uid": "501",
+              "mode": "33152",
+              "size": "976",
+              "mtimeNs": "1793751064800774914",
+              "ctimeNs": "1793751064800774914"
+            }
+          }
+        ],
+        "phase": "GREEN01",
+        "rawName": "launcher-package-stock-helper-header-collector-green-01.json",
+        "expectedStatus": 0,
+        "expectedTests": 1,
+        "expectedPass": 1,
+        "expectedFail": 0,
+        "archiveName": null
+      },
+      "sourceAfterCommonPrelude": "\nconst cfg={\"module\":{\"name\":\"launcher-package-stock-helper-header-collector-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs\",\"bytes\":4899,\"sha256\":\"66f58726272c715af094465bc54dd12eaf355306ad489f007de8750a77abe7af\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972530\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4899\",\"mtimeNs\":\"1793751121483081009\",\"ctimeNs\":\"1793751121483081009\"}},\"fixtures\":[],\"tests\":[{\"name\":\"launcher-package-stock-helper-header-collector-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs\",\"bytes\":976,\"sha256\":\"994197596a6b75bbd22f43a23ae03bf99fc412c40c86494b14b041863761a512\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972531\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"976\",\"mtimeNs\":\"1793751064800774914\",\"ctimeNs\":\"1793751064800774914\"}}],\"phase\":\"GREEN01\",\"rawName\":\"launcher-package-stock-helper-header-collector-green-01.json\",\"expectedStatus\":0,\"expectedTests\":1,\"expectedPass\":1,\"expectedFail\":0,\"archiveName\":null};\nfunction check(p){const f=checkedFile(p.path,65536);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}\nconst moduleFile=check(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);\nconst preimage=cfg.archiveName?saveNew(cfg.archiveName,moduleFile.content):null;\nconst {spawnSync}=await import('node:child_process');\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...cfg.tests.map(p=>p.path)];\nconst env={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1'};\nconst child=spawnSync(process.execPath,args,{cwd:work,env,timeout:45000,maxBuffer:32768,encoding:'utf8'});\nconst raw=saveNew(cfg.rawName,JSON.stringify({schema:'packaging-header-collector-tdd-return/v1',phase:cfg.phase,module:cfg.module,fixtures:cfg.fixtures,tests:cfg.tests,args,childEnvironment:env,status:child.status,signal:child.signal,error:child.error?{name:child.error.name,code:child.error.code,message:child.error.message}:null,stdout:child.stdout,stderr:child.stderr,preimage,rawSavedBeforeAssertions:true,privatePureFixtureOnly:true,completedProducerOrTestsReplayedForDocs:false,actualPackageOwnerGo:false,wholeGoalComplete:false})+'\\n');\nconsole.log(JSON.stringify({raw,preimage}));\nassert.equal(child.error,undefined);assert.equal(child.status,cfg.expectedStatus);assert.equal(child.signal,null);assert.equal(child.stderr,'');\nfor(const [name,n]of [['tests',cfg.expectedTests],['pass',cfg.expectedPass],['fail',cfg.expectedFail],['cancelled',0],['skipped',0]])assert.match(child.stdout,new RegExp('# '+name+' '+n+'\\\\b'));\ncheck(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);console.log(child.stdout);\n",
+      "actualOuterReturn": {
+        "chunk_id": "8d1b75",
+        "wall_time_seconds": 0.000005625,
+        "exit_code": 0,
+        "original_token_count": 204,
+        "output": "{\"raw\":{\"name\":\"launcher-package-stock-helper-header-collector-green-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-green-01.json\",\"bytes\":1895,\"sha256\":\"09d86b8b0fafe43161ad8cff89933bbb57810765f5e2a6c405d58ff5a145b817\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972576\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1895\",\"mtimeNs\":\"1793751133445161653\",\"ctimeNs\":\"1793751133445161653\"}},\"preimage\":null}\nTAP version 13\n# Subtest: bounds retained candidate rows and serialized metadata independently from text bytes\nok 1 - bounds retained candidate rows and serialized metadata independently from text bytes\n  ---\n  duration_ms: 1.466375\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.4445\n\n"
+      },
+      "raw": {
+        "name": "launcher-package-stock-helper-header-collector-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-green-01.json",
+        "bytes": 1895,
+        "sha256": "09d86b8b0fafe43161ad8cff89933bbb57810765f5e2a6c405d58ff5a145b817",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972576",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1895",
+          "mtimeNs": "1793751133445161653",
+          "ctimeNs": "1793751133445161653"
+        }
+      },
+      "preimage": null,
+      "terminalHandleRetired": true
+    },
+    {
+      "phase": "RED02",
+      "config": {
+        "module": {
+          "name": "launcher-package-stock-helper-header-collector-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs",
+          "bytes": 4899,
+          "sha256": "66f58726272c715af094465bc54dd12eaf355306ad489f007de8750a77abe7af",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521972530",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4899",
+            "mtimeNs": "1793751121483081009",
+            "ctimeNs": "1793751121483081009"
+          }
+        },
+        "fixtures": [],
+        "tests": [
+          {
+            "name": "launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+            "bytes": 1605,
+            "sha256": "8625c391f4a592e8e8bfcbbfe2bc2655c9cfa4ed82e4112d9f030d4da778beff",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521972598",
+              "uid": "501",
+              "mode": "33152",
+              "size": "1605",
+              "mtimeNs": "1793751158399426112",
+              "ctimeNs": "1793751158399426112"
+            }
+          }
+        ],
+        "phase": "RED02",
+        "rawName": "launcher-package-stock-helper-header-collector-red-02.json",
+        "expectedStatus": 1,
+        "expectedTests": 1,
+        "expectedPass": 0,
+        "expectedFail": 1,
+        "archiveName": "launcher-package-stock-helper-header-collector-green-before-red-02.mjs"
+      },
+      "sourceAfterCommonPrelude": "\nconst cfg={\"module\":{\"name\":\"launcher-package-stock-helper-header-collector-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs\",\"bytes\":4899,\"sha256\":\"66f58726272c715af094465bc54dd12eaf355306ad489f007de8750a77abe7af\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972530\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4899\",\"mtimeNs\":\"1793751121483081009\",\"ctimeNs\":\"1793751121483081009\"}},\"fixtures\":[],\"tests\":[{\"name\":\"launcher-package-stock-helper-header-collector-precision-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs\",\"bytes\":1605,\"sha256\":\"8625c391f4a592e8e8bfcbbfe2bc2655c9cfa4ed82e4112d9f030d4da778beff\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972598\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1605\",\"mtimeNs\":\"1793751158399426112\",\"ctimeNs\":\"1793751158399426112\"}}],\"phase\":\"RED02\",\"rawName\":\"launcher-package-stock-helper-header-collector-red-02.json\",\"expectedStatus\":1,\"expectedTests\":1,\"expectedPass\":0,\"expectedFail\":1,\"archiveName\":\"launcher-package-stock-helper-header-collector-green-before-red-02.mjs\"};\nfunction check(p){const f=checkedFile(p.path,65536);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}\nconst moduleFile=check(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);\nconst preimage=cfg.archiveName?saveNew(cfg.archiveName,moduleFile.content):null;\nconst {spawnSync}=await import('node:child_process');\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...cfg.tests.map(p=>p.path)];\nconst env={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1'};\nconst child=spawnSync(process.execPath,args,{cwd:work,env,timeout:45000,maxBuffer:32768,encoding:'utf8'});\nconst raw=saveNew(cfg.rawName,JSON.stringify({schema:'packaging-header-collector-tdd-return/v1',phase:cfg.phase,module:cfg.module,fixtures:cfg.fixtures,tests:cfg.tests,args,childEnvironment:env,status:child.status,signal:child.signal,error:child.error?{name:child.error.name,code:child.error.code,message:child.error.message}:null,stdout:child.stdout,stderr:child.stderr,preimage,rawSavedBeforeAssertions:true,privatePureFixtureOnly:true,completedProducerOrTestsReplayedForDocs:false,actualPackageOwnerGo:false,wholeGoalComplete:false})+'\\n');\nconsole.log(JSON.stringify({raw,preimage}));\nassert.equal(child.error,undefined);assert.equal(child.status,cfg.expectedStatus);assert.equal(child.signal,null);assert.equal(child.stderr,'');\nfor(const [name,n]of [['tests',cfg.expectedTests],['pass',cfg.expectedPass],['fail',cfg.expectedFail],['cancelled',0],['skipped',0]])assert.match(child.stdout,new RegExp('# '+name+' '+n+'\\\\b'));\ncheck(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);console.log(child.stdout);\n",
+      "actualOuterReturn": {
+        "chunk_id": "82cda8",
+        "wall_time_seconds": 0.000005708,
+        "exit_code": 0,
+        "original_token_count": 515,
+        "output": "{\"raw\":{\"name\":\"launcher-package-stock-helper-header-collector-red-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-red-02.json\",\"bytes\":3191,\"sha256\":\"7a45f0eb84fde16e71f090fce613f25b907ff5e7193312f202a1ba81f0d837dd\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972606\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3191\",\"mtimeNs\":\"1793751167539448561\",\"ctimeNs\":\"1793751167539448561\"}},\"preimage\":{\"name\":\"launcher-package-stock-helper-header-collector-green-before-red-02.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-green-before-red-02.mjs\",\"bytes\":4899,\"sha256\":\"66f58726272c715af094465bc54dd12eaf355306ad489f007de8750a77abe7af\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972605\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4899\",\"mtimeNs\":\"1793751167473297187\",\"ctimeNs\":\"1793751167473297187\"}}}\nTAP version 13\n# Subtest: marks incomplete textual prefixes and preserves UTF-8 source offsets without retaining bodies\nnot ok 1 - marks incomplete textual prefixes and preserves UTF-8 source offsets without retaining bodies\n  ---\n  duration_ms: 1.017583\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    false !== true\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs:11:9)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.973958\n\n"
+      },
+      "raw": {
+        "name": "launcher-package-stock-helper-header-collector-red-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-red-02.json",
+        "bytes": 3191,
+        "sha256": "7a45f0eb84fde16e71f090fce613f25b907ff5e7193312f202a1ba81f0d837dd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972606",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3191",
+          "mtimeNs": "1793751167539448561",
+          "ctimeNs": "1793751167539448561"
+        }
+      },
+      "preimage": {
+        "name": "launcher-package-stock-helper-header-collector-green-before-red-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-green-before-red-02.mjs",
+        "bytes": 4899,
+        "sha256": "66f58726272c715af094465bc54dd12eaf355306ad489f007de8750a77abe7af",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972605",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4899",
+          "mtimeNs": "1793751167473297187",
+          "ctimeNs": "1793751167473297187"
+        }
+      },
+      "terminalHandleRetired": true
+    },
+    {
+      "phase": "GREEN02",
+      "config": {
+        "module": {
+          "name": "launcher-package-stock-helper-header-collector-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs",
+          "bytes": 4898,
+          "sha256": "1e7f37251f5e5a0ab2905f9c38dc2da44046cd3dc4b7667e41e4d38677f66d75",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521972530",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4898",
+            "mtimeNs": "1793751181406773757",
+            "ctimeNs": "1793751181406773757"
+          }
+        },
+        "fixtures": [],
+        "tests": [
+          {
+            "name": "launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+            "bytes": 1605,
+            "sha256": "8625c391f4a592e8e8bfcbbfe2bc2655c9cfa4ed82e4112d9f030d4da778beff",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521972598",
+              "uid": "501",
+              "mode": "33152",
+              "size": "1605",
+              "mtimeNs": "1793751158399426112",
+              "ctimeNs": "1793751158399426112"
+            }
+          }
+        ],
+        "phase": "GREEN02",
+        "rawName": "launcher-package-stock-helper-header-collector-green-02.json",
+        "expectedStatus": 0,
+        "expectedTests": 1,
+        "expectedPass": 1,
+        "expectedFail": 0,
+        "archiveName": null
+      },
+      "sourceAfterCommonPrelude": "\nconst cfg={\"module\":{\"name\":\"launcher-package-stock-helper-header-collector-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs\",\"bytes\":4898,\"sha256\":\"1e7f37251f5e5a0ab2905f9c38dc2da44046cd3dc4b7667e41e4d38677f66d75\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972530\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4898\",\"mtimeNs\":\"1793751181406773757\",\"ctimeNs\":\"1793751181406773757\"}},\"fixtures\":[],\"tests\":[{\"name\":\"launcher-package-stock-helper-header-collector-precision-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs\",\"bytes\":1605,\"sha256\":\"8625c391f4a592e8e8bfcbbfe2bc2655c9cfa4ed82e4112d9f030d4da778beff\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972598\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1605\",\"mtimeNs\":\"1793751158399426112\",\"ctimeNs\":\"1793751158399426112\"}}],\"phase\":\"GREEN02\",\"rawName\":\"launcher-package-stock-helper-header-collector-green-02.json\",\"expectedStatus\":0,\"expectedTests\":1,\"expectedPass\":1,\"expectedFail\":0,\"archiveName\":null};\nfunction check(p){const f=checkedFile(p.path,65536);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}\nconst moduleFile=check(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);\nconst preimage=cfg.archiveName?saveNew(cfg.archiveName,moduleFile.content):null;\nconst {spawnSync}=await import('node:child_process');\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...cfg.tests.map(p=>p.path)];\nconst env={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1'};\nconst child=spawnSync(process.execPath,args,{cwd:work,env,timeout:45000,maxBuffer:32768,encoding:'utf8'});\nconst raw=saveNew(cfg.rawName,JSON.stringify({schema:'packaging-header-collector-tdd-return/v1',phase:cfg.phase,module:cfg.module,fixtures:cfg.fixtures,tests:cfg.tests,args,childEnvironment:env,status:child.status,signal:child.signal,error:child.error?{name:child.error.name,code:child.error.code,message:child.error.message}:null,stdout:child.stdout,stderr:child.stderr,preimage,rawSavedBeforeAssertions:true,privatePureFixtureOnly:true,completedProducerOrTestsReplayedForDocs:false,actualPackageOwnerGo:false,wholeGoalComplete:false})+'\\n');\nconsole.log(JSON.stringify({raw,preimage}));\nassert.equal(child.error,undefined);assert.equal(child.status,cfg.expectedStatus);assert.equal(child.signal,null);assert.equal(child.stderr,'');\nfor(const [name,n]of [['tests',cfg.expectedTests],['pass',cfg.expectedPass],['fail',cfg.expectedFail],['cancelled',0],['skipped',0]])assert.match(child.stdout,new RegExp('# '+name+' '+n+'\\\\b'));\ncheck(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);console.log(child.stdout);\n",
+      "actualOuterReturn": {
+        "chunk_id": "5a0c7c",
+        "wall_time_seconds": 0.000005709,
+        "exit_code": 0,
+        "original_token_count": 209,
+        "output": "{\"raw\":{\"name\":\"launcher-package-stock-helper-header-collector-green-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-green-02.json\",\"bytes\":1947,\"sha256\":\"d7d346f45b6a718b77df04ed83feb49ef0ed390feb6ebceaaffcf81be2dcbb79\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972622\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1947\",\"mtimeNs\":\"1793751190222724182\",\"ctimeNs\":\"1793751190222724182\"}},\"preimage\":null}\nTAP version 13\n# Subtest: marks incomplete textual prefixes and preserves UTF-8 source offsets without retaining bodies\nok 1 - marks incomplete textual prefixes and preserves UTF-8 source offsets without retaining bodies\n  ---\n  duration_ms: 1.214083\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.850291\n\n"
+      },
+      "raw": {
+        "name": "launcher-package-stock-helper-header-collector-green-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-green-02.json",
+        "bytes": 1947,
+        "sha256": "d7d346f45b6a718b77df04ed83feb49ef0ed390feb6ebceaaffcf81be2dcbb79",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972622",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1947",
+          "mtimeNs": "1793751190222724182",
+          "ctimeNs": "1793751190222724182"
+        }
+      },
+      "preimage": null,
+      "terminalHandleRetired": true
+    },
+    {
+      "phase": "FINAL",
+      "config": {
+        "module": {
+          "name": "launcher-package-stock-helper-header-collector-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs",
+          "bytes": 4898,
+          "sha256": "1e7f37251f5e5a0ab2905f9c38dc2da44046cd3dc4b7667e41e4d38677f66d75",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521972530",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4898",
+            "mtimeNs": "1793751181406773757",
+            "ctimeNs": "1793751181406773757"
+          }
+        },
+        "fixtures": [],
+        "tests": [
+          {
+            "name": "launcher-package-stock-helper-header-collector-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs",
+            "bytes": 976,
+            "sha256": "994197596a6b75bbd22f43a23ae03bf99fc412c40c86494b14b041863761a512",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521972531",
+              "uid": "501",
+              "mode": "33152",
+              "size": "976",
+              "mtimeNs": "1793751064800774914",
+              "ctimeNs": "1793751064800774914"
+            }
+          },
+          {
+            "name": "launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+            "bytes": 1605,
+            "sha256": "8625c391f4a592e8e8bfcbbfe2bc2655c9cfa4ed82e4112d9f030d4da778beff",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521972598",
+              "uid": "501",
+              "mode": "33152",
+              "size": "1605",
+              "mtimeNs": "1793751158399426112",
+              "ctimeNs": "1793751158399426112"
+            }
+          },
+          {
+            "name": "launcher-package-stock-helper-header-collector-boundaries-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-boundaries-01.test.mjs",
+            "bytes": 2526,
+            "sha256": "e485a6aaa54890d50bfda3a20876b39f7fe9c7cd370588416eaa60a73bf6714b",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521972664",
+              "uid": "501",
+              "mode": "33152",
+              "size": "2526",
+              "mtimeNs": "1793751285359095964",
+              "ctimeNs": "1793751285359095964"
+            }
+          }
+        ],
+        "phase": "FINAL",
+        "rawName": "launcher-package-stock-helper-header-collector-final-tests-01.json",
+        "expectedStatus": 0,
+        "expectedTests": 6,
+        "expectedPass": 6,
+        "expectedFail": 0,
+        "archiveName": null
+      },
+      "sourceAfterCommonPrelude": "\nconst cfg={\"module\":{\"name\":\"launcher-package-stock-helper-header-collector-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.mjs\",\"bytes\":4898,\"sha256\":\"1e7f37251f5e5a0ab2905f9c38dc2da44046cd3dc4b7667e41e4d38677f66d75\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972530\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4898\",\"mtimeNs\":\"1793751181406773757\",\"ctimeNs\":\"1793751181406773757\"}},\"fixtures\":[],\"tests\":[{\"name\":\"launcher-package-stock-helper-header-collector-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs\",\"bytes\":976,\"sha256\":\"994197596a6b75bbd22f43a23ae03bf99fc412c40c86494b14b041863761a512\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972531\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"976\",\"mtimeNs\":\"1793751064800774914\",\"ctimeNs\":\"1793751064800774914\"}},{\"name\":\"launcher-package-stock-helper-header-collector-precision-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs\",\"bytes\":1605,\"sha256\":\"8625c391f4a592e8e8bfcbbfe2bc2655c9cfa4ed82e4112d9f030d4da778beff\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972598\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1605\",\"mtimeNs\":\"1793751158399426112\",\"ctimeNs\":\"1793751158399426112\"}},{\"name\":\"launcher-package-stock-helper-header-collector-boundaries-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-boundaries-01.test.mjs\",\"bytes\":2526,\"sha256\":\"e485a6aaa54890d50bfda3a20876b39f7fe9c7cd370588416eaa60a73bf6714b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972664\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2526\",\"mtimeNs\":\"1793751285359095964\",\"ctimeNs\":\"1793751285359095964\"}}],\"phase\":\"FINAL\",\"rawName\":\"launcher-package-stock-helper-header-collector-final-tests-01.json\",\"expectedStatus\":0,\"expectedTests\":6,\"expectedPass\":6,\"expectedFail\":0,\"archiveName\":null};\nfunction check(p){const f=checkedFile(p.path,65536);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}\nconst moduleFile=check(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);\nconst preimage=cfg.archiveName?saveNew(cfg.archiveName,moduleFile.content):null;\nconst {spawnSync}=await import('node:child_process');\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...cfg.tests.map(p=>p.path)];\nconst env={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1'};\nconst child=spawnSync(process.execPath,args,{cwd:work,env,timeout:45000,maxBuffer:32768,encoding:'utf8'});\nconst raw=saveNew(cfg.rawName,JSON.stringify({schema:'packaging-header-collector-tdd-return/v1',phase:cfg.phase,module:cfg.module,fixtures:cfg.fixtures,tests:cfg.tests,args,childEnvironment:env,status:child.status,signal:child.signal,error:child.error?{name:child.error.name,code:child.error.code,message:child.error.message}:null,stdout:child.stdout,stderr:child.stderr,preimage,rawSavedBeforeAssertions:true,privatePureFixtureOnly:true,completedProducerOrTestsReplayedForDocs:false,actualPackageOwnerGo:false,wholeGoalComplete:false})+'\\n');\nconsole.log(JSON.stringify({raw,preimage}));\nassert.equal(child.error,undefined);assert.equal(child.status,cfg.expectedStatus);assert.equal(child.signal,null);assert.equal(child.stderr,'');\nfor(const [name,n]of [['tests',cfg.expectedTests],['pass',cfg.expectedPass],['fail',cfg.expectedFail],['cancelled',0],['skipped',0]])assert.match(child.stdout,new RegExp('# '+name+' '+n+'\\\\b'));\ncheck(cfg.module);for(const p of [...cfg.fixtures,...cfg.tests])check(p);console.log(child.stdout);\n",
+      "actualOuterReturn": {
+        "chunk_id": "8b5a81",
+        "wall_time_seconds": 0.000006292,
+        "exit_code": 0,
+        "original_token_count": 471,
+        "output": "{\"raw\":{\"name\":\"launcher-package-stock-helper-header-collector-final-tests-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-final-tests-01.json\",\"bytes\":4131,\"sha256\":\"56b541e0eb5b3bf749f30ae2c4a7463ed623319ae5aceddc8ea5fc98be4456e7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521972673\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4131\",\"mtimeNs\":\"1793751305225249803\",\"ctimeNs\":\"1793751305225249803\"}},\"preimage\":null}\nTAP version 13\n# Subtest: bounds retained candidate rows and serialized metadata independently from text bytes\nok 1 - bounds retained candidate rows and serialized metadata independently from text bytes\n  ---\n  duration_ms: 1.462167\n  type: 'test'\n  ...\n# Subtest: keeps the longest complete UTF-8 prefix at the line-prefix boundary\nok 2 - keeps the longest complete UTF-8 prefix at the line-prefix boundary\n  ---\n  duration_ms: 1.249875\n  type: 'test'\n  ...\n# Subtest: applies the aggregate header text budget before the row limit\nok 3 - applies the aggregate header text budget before the row limit\n  ---\n  duration_ms: 0.792625\n  type: 'test'\n  ...\n# Subtest: accepts exactly 69722 source bytes without retaining a giant text result\nok 4 - accepts exactly 69722 source bytes without retaining a giant text result\n  ---\n  duration_ms: 3.94075\n  type: 'test'\n  ...\n# Subtest: rejects invalid input and enforces the finished lifecycle\nok 5 - rejects invalid input and enforces the finished lifecycle\n  ---\n  duration_ms: 0.129625\n  type: 'test'\n  ...\n# Subtest: marks incomplete textual prefixes and preserves UTF-8 source offsets without retaining bodies\nok 6 - marks incomplete textual prefixes and preserves UTF-8 source offsets without retaining bodies\n  ---\n  duration_ms: 1.176541\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.36525\n\n"
+      },
+      "raw": {
+        "name": "launcher-package-stock-helper-header-collector-final-tests-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-final-tests-01.json",
+        "bytes": 4131,
+        "sha256": "56b541e0eb5b3bf749f30ae2c4a7463ed623319ae5aceddc8ea5fc98be4456e7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972673",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4131",
+          "mtimeNs": "1793751305225249803",
+          "ctimeNs": "1793751305225249803"
+        }
+      },
+      "preimage": null,
+      "terminalHandleRetired": true
+    }
+  ],
+  "genuineCycles": [
+    {
+      "red": "RED01",
+      "green": "GREEN01",
+      "sameTest": {
+        "name": "launcher-package-stock-helper-header-collector-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-01.test.mjs",
+        "bytes": 976,
+        "sha256": "994197596a6b75bbd22f43a23ae03bf99fc412c40c86494b14b041863761a512",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972531",
+          "uid": "501",
+          "mode": "33152",
+          "size": "976",
+          "mtimeNs": "1793751064800774914",
+          "ctimeNs": "1793751064800774914"
+        }
+      },
+      "missingBehavior": "Retain bounded64rows instead ofemptyresult whilelimitingmetadata."
+    },
+    {
+      "red": "RED02",
+      "green": "GREEN02",
+      "sameTest": {
+        "name": "launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-header-collector-precision-01.test.mjs",
+        "bytes": 1605,
+        "sha256": "8625c391f4a592e8e8bfcbbfe2bc2655c9cfa4ed82e4112d9f030d4da778beff",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521972598",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1605",
+          "mtimeNs": "1793751158399426112",
+          "ctimeNs": "1793751158399426112"
+        }
+      },
+      "missingBehavior": "Incompleteprefix continuation markerwasfalse."
+    }
+  ],
+  "globalGenuineCycles": 48,
+  "currentPrivateGenuineCycles": 35,
+  "finalExactTests": 6,
+  "noOriginalHelperSourceBodyReadDuringTests": true,
+  "noFinishedProducerOrTestsReplayedForPublication": true,
+  "archiveOnly": true,
+  "notReplayAuthorization": true,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
