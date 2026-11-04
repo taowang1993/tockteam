@@ -1,0 +1,229 @@
+{
+  "schema": "compiled-control-route-execution-history/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "head": "816405c6f5f70e2db810dbcb5e85a00b8ef0911f",
+  "actualChunk": "abfc45",
+  "actualStatus": 0,
+  "onlyEvaluation": true,
+  "noYieldedLiveHandle": true,
+  "actualToolReturn": {
+    "name": "launcher-package-current-compiled-control-route-actual-tool-return-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-actual-tool-return-01.json",
+    "bytes": 3335,
+    "sha256": "63bcc461546afae3c35947f9a90315edf352e6877b27dc7b5c49c268b3e42d65",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522053106",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3335",
+      "mtimeNs": "1793818059701531021",
+      "ctimeNs": "1793818059701531021"
+    }
+  },
+  "scope": {
+    "name": "launcher-package-current-compiled-control-route-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-scope-01.json",
+    "bytes": 17546,
+    "sha256": "d1015261de5df150ab3329a4cfb951a0f6e375ce60a8389b3cadb9c87d722750",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052345",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17546",
+      "mtimeNs": "1793816512503903469",
+      "ctimeNs": "1793816512503903469"
+    }
+  },
+  "observer": {
+    "name": "launcher-package-current-compiled-control-route-observer-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-observer-02.mjs",
+    "bytes": 16811,
+    "sha256": "eef3ae97d7eadf6dcd3b652efb3aff700b34a49e2915fa12d0fa0944d2f0f2e3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052384",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16811",
+      "mtimeNs": "1793816664774114005",
+      "ctimeNs": "1793816664774114005"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-current-compiled-control-route-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-02.mjs",
+    "bytes": 15983,
+    "sha256": "b811cfe8a9f5a0e9fe556c3a45bb0cee3287835e7c7d9bc97ed2df8569b2173d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052561",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15983",
+      "mtimeNs": "1793816990238426008",
+      "ctimeNs": "1793816990238426008"
+    }
+  },
+  "observation": {
+    "raw": {
+      "name": "launcher-package-current-compiled-control-route-caller-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-raw-01.json",
+      "bytes": 3213,
+      "sha256": "04196765b775c885b73791892061077eb35bcfa78b577426fe6c843f7a4f606a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052607",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3213",
+        "mtimeNs": "1793817086448740902",
+        "ctimeNs": "1793817086448740902"
+      }
+    },
+    "resultPin": {
+      "name": "launcher-package-current-compiled-control-route-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-result-01.json",
+      "bytes": 43983,
+      "sha256": "f3cf4a98e6148675166b25a14d68660048c7e8dfef7ab356c1204cde6cac8265",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052604",
+        "uid": "501",
+        "mode": "33152",
+        "size": "43983",
+        "mtimeNs": "1793817086434730857",
+        "ctimeNs": "1793817086434730857"
+      }
+    },
+    "acceptance": {
+      "name": "launcher-package-current-compiled-control-route-caller-acceptance-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-acceptance-01.json",
+      "bytes": 10810,
+      "sha256": "ed535d2e647dc7a1aabfbae3b384205be31d173be13ef6e178215d5d2a0cc71f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052608",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10810",
+        "mtimeNs": "1793817086453722093",
+        "ctimeNs": "1793817086453722093"
+      }
+    },
+    "actualBytes": 142534,
+    "actualReadCalls": 10,
+    "currentCompiledControlLeafObservationAccepted": true,
+    "policyAccepted": false,
+    "actualPackageOwnerGo": false
+  },
+  "launchRaw": {
+    "name": "launcher-package-current-compiled-control-route-launch-raw-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-launch-raw-01.json",
+    "bytes": 2402,
+    "sha256": "6813a2a087591873ffba0dba0eae3409e9e38b1429c11340ce450dcf1b258b25",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052611",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2402",
+      "mtimeNs": "1793817086465527281",
+      "ctimeNs": "1793817086465527281"
+    }
+  },
+  "launchReview": {
+    "name": "launcher-package-current-compiled-control-route-launch-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-launch-review-01.json",
+    "bytes": 2373,
+    "sha256": "09c445781ddfacddfebd62d613482aa8f5a30c77dbb2a37d58547fda0f2bfd2f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052592",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2373",
+      "mtimeNs": "1793817085970363510",
+      "ctimeNs": "1793817085970363510"
+    }
+  },
+  "sourceObserverSpentForContextDocsPostPublicationNewHead": true,
+  "noOldSourceObserverReplayed": true,
+  "newCurrentControlFilesRead": 10,
+  "newCurrentControlBytes": 142534,
+  "newClosedFullRangeReads": 10,
+  "priorFilesMetadataOnly": 7,
+  "priorFileBodiesRead": 0,
+  "priorDirectories": 10,
+  "firstObservedDirectories": 4,
+  "totalDirectories": 14,
+  "perFileFirstHashesOnly": true,
+  "noBeyondRangeEofProbe": true,
+  "fullRangeSizeAndFull7SealsInstead": true,
+  "sourceState": {
+    "phase": "complete",
+    "failed": false,
+    "guardCalls": 149,
+    "knownFileMetadataCount": 7,
+    "newFileMetadataCount": 10,
+    "oldFileBodyReads": 0,
+    "actualBodyBytes": 142534,
+    "actualReadCalls": 10,
+    "successfulClosedReceipts": 10,
+    "unknownBodyBytesOnFailedRead": false
+  },
+  "elapsedNsBeforeResultWrite": "403969583",
+  "notBenchmarkOrKernelDeadline": true,
+  "rootAndStrongLiteralAllThreePreReview": 0,
+  "rootAndStrongPostObservationMaterialFindings": 0,
+  "joinedAssessment": {
+    "name": "launcher-package-current-compiled-control-route-joined-assessment-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-joined-assessment-01.json",
+    "bytes": 28429,
+    "sha256": "bf557dbea28fe99c7d8772723eca6957f8a55fe6aee3169b3a7012bc3068cb31",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522053059",
+      "uid": "501",
+      "mode": "33152",
+      "size": "28429",
+      "mtimeNs": "1793817880231560244",
+      "ctimeNs": "1793817880231560244"
+    }
+  },
+  "staticConditionsSupported": [
+    "Standalone exact JSON config path plus extends:null",
+    "MAC/arm64/dir target only; private staging/copy/check work remains effectful",
+    "nodeGypRebuild:false and npmRebuild:false; collector path separate",
+    "mac.identity:null and forced signingfalse skip observed Keychain lookup branch; omit all afterSign/user hooks",
+    "Local exact Electron42.3.0 distribution string, no alternate FFmpeg/fuses or dynamic download hooks",
+    "publish:'never', config.publish:null and no artifact targets/publish hooks",
+    "Preserve edge279 unavailable; Squirrel require is target-conditional; eager Windows imports remain"
+  ],
+  "remaining": [
+    "Published artifact correspondence and complete selected builder/tool payload",
+    "electronMac/icon/native helper and collector/package-manager paths",
+    "Exact Electron/runtime/final16manifest/config/selector binding",
+    "Offline exports, destination/copy budgets, owner/lifecycle/unique executable and complete package inspection"
+  ],
+  "currentIssueStillInProgress": true,
+  "fullScopeStillIncomplete": "37groups131clauses/exact3exclusions+approvedextras; saved735.324ms pauseopen",
+  "noNewProductCode": true,
+  "noNewTests": true,
+  "genuinePackagingHelperGlobalTests": 60,
+  "genuinePackagingHelperPrivateTests": 47,
+  "currentCompiledControlLeafObservationAccepted": true,
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourceCorrespondenceToPublishedArtifactVerified": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "npmAttestationSignaturesCryptographicallyVerified": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

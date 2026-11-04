@@ -1,0 +1,827 @@
+{
+  "schema": "joined-current-compiled-package-control-candidate/v1",
+  "head": "816405c6f5f70e2db810dbcb5e85a00b8ef0911f",
+  "newObservation": {
+    "raw": {
+      "name": "launcher-package-current-compiled-control-route-caller-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-raw-01.json",
+      "bytes": 3213,
+      "sha256": "04196765b775c885b73791892061077eb35bcfa78b577426fe6c843f7a4f606a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052607",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3213",
+        "mtimeNs": "1793817086448740902",
+        "ctimeNs": "1793817086448740902"
+      }
+    },
+    "resultPin": {
+      "name": "launcher-package-current-compiled-control-route-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-result-01.json",
+      "bytes": 43983,
+      "sha256": "f3cf4a98e6148675166b25a14d68660048c7e8dfef7ab356c1204cde6cac8265",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052604",
+        "uid": "501",
+        "mode": "33152",
+        "size": "43983",
+        "mtimeNs": "1793817086434730857",
+        "ctimeNs": "1793817086434730857"
+      }
+    },
+    "acceptance": {
+      "name": "launcher-package-current-compiled-control-route-caller-acceptance-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-acceptance-01.json",
+      "bytes": 10810,
+      "sha256": "ed535d2e647dc7a1aabfbae3b384205be31d173be13ef6e178215d5d2a0cc71f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052608",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10810",
+        "mtimeNs": "1793817086453722093",
+        "ctimeNs": "1793817086453722093"
+      }
+    },
+    "actualBytes": 142534,
+    "actualReadCalls": 10,
+    "currentCompiledControlLeafObservationAccepted": true,
+    "policyAccepted": false,
+    "actualPackageOwnerGo": false
+  },
+  "priorObservation": {
+    "name": "launcher-package-current-compiled-tool-contract-result-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-result-03.json",
+    "bytes": 38240,
+    "sha256": "793cb99eba44ccd1d06ad35f831f6dba56bb429fe6a01e4eed8c197be56039e1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051283",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38240",
+      "mtimeNs": "1793815056991039853",
+      "ctimeNs": "1793815056991039853"
+    }
+  },
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootFullReadAll18OwnCompiledCopiesAsData": true,
+  "strongJoinedReviewPriorOwnCopies": 6,
+  "strongJoinedReviewNewOwnCopies": 10,
+  "codeRefs": [
+    {
+      "name": "launcher-package-current-tool-electron-builder-index-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-electron-builder-index-01.txt",
+      "bytes": 3372,
+      "sha256": "88bdbc15527e0345b44c9a92a6e2ae53f18ba182f383ef0b26a51befdda5e18e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051275",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3372",
+        "mtimeNs": "1793815056840955821",
+        "ctimeNs": "1793815056840955821"
+      }
+    },
+    {
+      "name": "launcher-package-current-tool-electron-builder-builder-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-electron-builder-builder-01.txt",
+      "bytes": 9443,
+      "sha256": "ff70223a0872e050879e6c4f9947dccccdd99d3c11ed27bedb7c9642c8c4d246",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051276",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9443",
+        "mtimeNs": "1793815056848753558",
+        "ctimeNs": "1793815056848753558"
+      }
+    },
+    {
+      "name": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-index-01.txt",
+      "bytes": 6503,
+      "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051277",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6503",
+        "mtimeNs": "1793815056856591212",
+        "ctimeNs": "1793815056856591212"
+      }
+    },
+    {
+      "name": "launcher-package-current-tool-app-builder-lib-core-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-core-01.txt",
+      "bytes": 2515,
+      "sha256": "a733c6296d6a80ce9a59a01b39e0bf4e611f609723b09f37d8c6bb1fffe7aec1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051278",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2515",
+        "mtimeNs": "1793815056864777248",
+        "ctimeNs": "1793815056864777248"
+      }
+    },
+    {
+      "name": "launcher-package-current-tool-app-builder-lib-target-factory-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-target-factory-01.txt",
+      "bytes": 3772,
+      "sha256": "52da7313d9c1f404fb164cd4969ba16aa800e5301908100d632d0046d51745df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051281",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3772",
+        "mtimeNs": "1793815056888641425",
+        "ctimeNs": "1793815056888641425"
+      }
+    },
+    {
+      "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+      "bytes": 24782,
+      "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051279",
+        "uid": "501",
+        "mode": "33152",
+        "size": "24782",
+        "mtimeNs": "1793815056872742529",
+        "ctimeNs": "1793815056872742529"
+      }
+    },
+    {
+      "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+      "bytes": 23558,
+      "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051280",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23558",
+        "mtimeNs": "1793815056880606767",
+        "ctimeNs": "1793815056880606767"
+      }
+    },
+    {
+      "name": "launcher-package-current-tool-app-builder-lib-config-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-config-01.txt",
+      "bytes": 11266,
+      "sha256": "d2edce3e690c3bee805a8431d8256770d4f8c6dd7a3ea88ee28303101c4fe79f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051282",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11266",
+        "mtimeNs": "1793815056896812044",
+        "ctimeNs": "1793815056896812044"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-platformPackager-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-platformPackager-01.txt",
+      "bytes": 36232,
+      "sha256": "70cfafee4176a4931ee839159f2b6f9c3a15a20e32c520a7c43cbe17e57697bd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052594",
+        "uid": "501",
+        "mode": "33152",
+        "size": "36232",
+        "mtimeNs": "1793817086271888138",
+        "ctimeNs": "1793817086271888138"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-winPackager-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-winPackager-01.txt",
+      "bytes": 13814,
+      "sha256": "ac4ae48193db71cc50be3eeb6017d4e35f934637eac0ae7ef4e0c62fbd9db552",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052595",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13814",
+        "mtimeNs": "1793817086279411156",
+        "ctimeNs": "1793817086279411156"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-codeSign-windowsSignToolManager-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-codeSign-windowsSignToolManager-01.txt",
+      "bytes": 18329,
+      "sha256": "4b956727cd23830550c56315e8debe73f4bbc120b57dc3302952390d7ce09e8d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052596",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18329",
+        "mtimeNs": "1793817086287467981",
+        "ctimeNs": "1793817086287467981"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-codeSign-windowsCodeSign-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-codeSign-windowsCodeSign-01.txt",
+      "bytes": 1739,
+      "sha256": "84dbd212d4352e099a7d8c7715314c51fc743eef7ed8b0b94b50e173c419d70c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052597",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1739",
+        "mtimeNs": "1793817086295322091",
+        "ctimeNs": "1793817086295322091"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-codeSign-macCodeSign-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-codeSign-macCodeSign-01.txt",
+      "bytes": 13502,
+      "sha256": "9f7d789b326147b6da29e1218d6e3f76b0314c68cf5d0f1efa59338a3c86e71a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052598",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13502",
+        "mtimeNs": "1793817086303280538",
+        "ctimeNs": "1793817086303280538"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-mac-MacTargetHelper-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-mac-MacTargetHelper-01.txt",
+      "bytes": 13990,
+      "sha256": "9001588db528cf418b56440f9ff374e1fb90691adb01cd74db9bc9554617bdaf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052599",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13990",
+        "mtimeNs": "1793817086311157316",
+        "ctimeNs": "1793817086311157316"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-util-config-load-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-util-config-load-01.txt",
+      "bytes": 4873,
+      "sha256": "e30df034da58442d06115c812cab2728a590ea172a7db1484e8801d9316e9bab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052600",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4873",
+        "mtimeNs": "1793817086318350449",
+        "ctimeNs": "1793817086318350449"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-util-resolve-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-util-resolve-01.txt",
+      "bytes": 2028,
+      "sha256": "b6fdb156fed12c049ec19daba5d2a80ab52c72a163f7f53221044a7003906c2a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052601",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2028",
+        "mtimeNs": "1793817086326163600",
+        "ctimeNs": "1793817086326163600"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-electron-ElectronFramework-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-electron-ElectronFramework-01.txt",
+      "bytes": 12986,
+      "sha256": "4c3c4657a77736c3c81f074d70ead251d2e99d4fab1f81ad23c3d96bb1daefa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052602",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12986",
+        "mtimeNs": "1793817086333158518",
+        "ctimeNs": "1793817086333158518"
+      }
+    },
+    {
+      "name": "launcher-package-current-control-tool-publish-PublishManager-01.txt",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-control-tool-publish-PublishManager-01.txt",
+      "bytes": 25041,
+      "sha256": "4a05af67b54b0e41369ddd80be89440870ccb2e7cf57373d3916ccc8c9bff4ae",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052603",
+        "uid": "501",
+        "mode": "33152",
+        "size": "25041",
+        "mtimeNs": "1793817086340314483",
+        "ctimeNs": "1793817086340314483"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "explicit-json-config-path",
+      "finding": "A non-null configPath goes directly to readConfig; .json is parsed as data. This can bypass loadConfig/package build and configuration discovery when the exact private JSON path is bound.",
+      "at": [
+        {
+          "codeRef": 14,
+          "matches": [
+            {
+              "line": 83,
+              "code": "    if (configPath == null) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 14,
+          "matches": [
+            {
+              "line": 87,
+              "code": "        return readConfig(path.resolve(request.projectDir, configPath), request);"
+            }
+          ]
+        },
+        {
+          "codeRef": 14,
+          "matches": [
+            {
+              "line": 22,
+              "code": "    if (configFile.endsWith(\".json5\") || configFile.endsWith(\".json\")) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-parent-presets",
+      "finding": "Explicit extends:null prevents automatic preset selection; parent config loading must remain empty. Omit all executable or dynamic hook/config values.",
+      "at": [
+        {
+          "codeRef": 7,
+          "matches": [
+            {
+              "line": 46,
+              "code": "    if (config.extends == null && config.extends !== null) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 14,
+          "matches": [
+            {
+              "line": 90,
+              "code": "async function loadParentConfig(request, spec) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mac-sign-null-before-keychain",
+      "finding": "For the selected non-MAS Mac sign call, explicit identity:null returns through handleNullIdentity before accessing codeSigningInfo.value. With forced signing false, the helper returns false.",
+      "at": [
+        {
+          "codeRef": 6,
+          "matches": [
+            {
+              "line": 295,
+              "code": "        const qualifier = config.identity;"
+            }
+          ]
+        },
+        {
+          "codeRef": 6,
+          "matches": [
+            {
+              "line": 297,
+              "code": "            return this.helper.handleNullIdentity();"
+            }
+          ]
+        },
+        {
+          "codeRef": 6,
+          "matches": [
+            {
+              "line": 299,
+              "code": "        const keychainFile = (await this.codeSigningInfo.value).keychainFile;"
+            }
+          ]
+        },
+        {
+          "codeRef": 13,
+          "matches": [
+            {
+              "line": 13,
+              "code": "    handleNullIdentity() {"
+            }
+          ]
+        },
+        {
+          "codeRef": 13,
+          "matches": [
+            {
+              "line": 14,
+              "code": "        if (this.packager.forceCodeSigning) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after-sign-still-emitted",
+      "finding": "Mac signApp can return true even when its individual sign call skips; base doSignAfterPack then emits afterSign. Omit the afterSign hook and all other user hooks.",
+      "at": [
+        {
+          "codeRef": 6,
+          "matches": [
+            {
+              "line": 435,
+              "code": "        await readDirectoryAndSign(packContext.appOutDir, await (0, promises_1.readdir)(packContext.appOutDir), file => file === appFileName);"
+            }
+          ]
+        },
+        {
+          "codeRef": 6,
+          "matches": [
+            {
+              "line": 320,
+              "code": "        return true;"
+            },
+            {
+              "line": 432,
+              "code": "            return true;"
+            },
+            {
+              "line": 437,
+              "code": "            return true;"
+            },
+            {
+              "line": 441,
+              "code": "        return true;"
+            }
+          ]
+        },
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 334,
+              "code": "        const didSign = await this.signApp(packContext, isAsar);"
+            }
+          ]
+        },
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 336,
+              "code": "            await this.info.emitAfterSign(packContext);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rebuild-and-collection-distinct",
+      "finding": "Set nodeGypRebuild:false and npmRebuild:false. This skips the observed install/rebuild branch, but node-module collection is a separate path that still needs binding.",
+      "at": [
+        {
+          "codeRef": 5,
+          "matches": [
+            {
+              "line": 451,
+              "code": "        if (config.nodeGypRebuild === true) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 5,
+          "matches": [
+            {
+              "line": 454,
+              "code": "        if (config.npmRebuild === false) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 5,
+          "matches": [
+            {
+              "line": 179,
+              "code": "        this._packageManager = (0, node_module_collector_1.determinePackageManagerEnv)({ projectDir: this.projectDir, appDir: this.appDir, workspaceRoot: undefined });"
+            }
+          ]
+        },
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 368,
+              "code": "                    result = result.concat(await (0, appFileCopier_1.computeNodeModuleFileSets)(this, moduleFileMatcher));"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "squirrel-target-load-is-conditional",
+      "finding": "WinPackager loads electron-builder-squirrel-windows in its squirrel target branch. Windows modules remain eagerly imported elsewhere. Preserve optional edge279 as unavailable and reject Windows/Squirrel targets.",
+      "at": [
+        {
+          "codeRef": 9,
+          "matches": [
+            {
+              "line": 78,
+              "code": "                        case \"squirrel\":"
+            }
+          ]
+        },
+        {
+          "codeRef": 9,
+          "matches": [
+            {
+              "line": 80,
+              "code": "                                return require(\"electron-builder-squirrel-windows\").default;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-packaging-remains-effectful",
+      "finding": "Mac dir still invokes base doPack, including staging, app/extra file copying, hook orchestration, sanity checks and optional fuses/sign orchestration. Expected private writes and lifecycle/budgets must be bound.",
+      "at": [
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 163,
+              "code": "        await this.info.installAppDependencies(this.platform, arch);"
+            }
+          ]
+        },
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 174,
+              "code": "        await framework.prepareApplicationStageDirectory({"
+            }
+          ]
+        },
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 245,
+              "code": "        await this.info.emitAfterPack(packContext);"
+            }
+          ]
+        },
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 252,
+              "code": "            await this.doAddElectronFuses(packContext);"
+            }
+          ]
+        },
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 255,
+              "code": "            await this.doSignAfterPack(outDir, appOutDir, platformName, arch, platformSpecificBuildOptions, targets);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-electron-distribution",
+      "finding": "A nonempty string electronDist selects a local distribution; default/fallback paths download. Bind exact local Electron42.3.0 and disable alternate FFmpeg. Local extraction/copy implementations and Mac app creation are additional prerequisites.",
+      "at": [
+        {
+          "codeRef": 16,
+          "matches": [
+            {
+              "line": 201,
+              "code": "    if (typeof electronDist === \"string\" && !(0, builder_util_1.isEmptyOrSpaces)(electronDist)) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 16,
+          "matches": [
+            {
+              "line": 202,
+              "code": "        return selectElectron(electronDist);"
+            }
+          ]
+        },
+        {
+          "codeRef": 16,
+          "matches": [
+            {
+              "line": 132,
+              "code": "        if (options.packager.config.downloadAlternateFFmpeg) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 16,
+          "matches": [
+            {
+              "line": 54,
+              "code": "        await (0, electronMac_1.createMacApp)(packager, appOutDir, options.asarIntegrity, options.platformName === \"mas\");"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "publishing-explicitly-disabled",
+      "finding": "Top-level publish:never prevents inferred publish policy and uploads. Config publish:null suppresses provider resolution. The Darwin afterPack handler returns before update metadata work when dir produces no dmg/zip target objects.",
+      "at": [
+        {
+          "codeRef": 17,
+          "matches": [
+            {
+              "line": 46,
+              "code": "            if (publishOptions.publish === undefined) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 17,
+          "matches": [
+            {
+              "line": 64,
+              "code": "            this.isPublish = publishPolicy != null && publishOptions.publish !== \"never\" && (publishPolicy !== \"onTag\" || (0, electron_publish_1.getCiTag)() != null);"
+            },
+            {
+              "line": 69,
+              "code": "        else if (publishOptions.publish !== \"never\") {"
+            }
+          ]
+        },
+        {
+          "codeRef": 17,
+          "matches": [
+            {
+              "line": 78,
+              "code": "                if (!event.targets.some(it => it.name === \"dmg\" || it.name === \"zip\")) {"
+            }
+          ]
+        },
+        {
+          "codeRef": 17,
+          "matches": [
+            {
+              "line": 355,
+              "code": "        publishers = platformPackager.config.publish;"
+            }
+          ]
+        },
+        {
+          "codeRef": 17,
+          "matches": [
+            {
+              "line": 343,
+              "code": "        if (publishers === null) {"
+            },
+            {
+              "line": 350,
+              "code": "        if (publishers === null) {"
+            },
+            {
+              "line": 356,
+              "code": "        if (publishers === null) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "internal-api-does-not-remove-eager-imports",
+      "finding": "PlatformPackager and ElectronFramework re-import the public index, so switching to direct Packager cannot be claimed to avoid eager Windows modules.",
+      "at": [
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 23,
+              "code": "const index_1 = require(\"./index\");"
+            }
+          ]
+        },
+        {
+          "codeRef": 16,
+          "matches": [
+            {
+              "line": 9,
+              "code": "const index_1 = require(\"../index\");"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuses-can-be-omitted",
+      "finding": "Omitting electronFuses returns before fuse generation/mutation in the observed base path; this still needs exact effective-config binding.",
+      "at": [
+        {
+          "codeRef": 8,
+          "matches": [
+            {
+              "line": 260,
+              "code": "        if (this.config.electronFuses == null) {"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditionalOwnedConfigDesign": {
+    "entrypoint": "Explicit programmatic JavaScript API, no CLI/default option discovery",
+    "targets": "Exactly Platform.MAC / arm64 / singleton dir; no factory/effectiveOptionComputed/custom framework/prepackaged override",
+    "config": "Exact pinned standalone canonical .json config path, extends:null; no root.build spread, executable config or hook strings",
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "macIdentity": null,
+    "rootAndMacForceCodeSigning": false,
+    "cscLinksAndCredentials": "Absent from root/Mac config and child environment",
+    "macNotarize": false,
+    "downloadAlternateFFmpeg": false,
+    "electronFuses": "Omitted",
+    "electronVersion": "42.3.0",
+    "electronDist": "Nonempty exact sealed local distribution string; not a callback",
+    "publishOption": "never",
+    "configPublish": null,
+    "userHooks": "Omit all before/after pack/extract/sign/build/artifact hooks and custom signers"
+  },
+  "remaining": [
+    "Published-artifact-to-current-compiled-file correspondence is absent; NPM attestation signatures remain unverified",
+    "Mac electronMac.js and icon/native helper path closure not yet inspected/bound",
+    "Node-module collector/package-manager selection and actual collection operations remain unbound despite rebuild flags",
+    "Exact local Electron payload, extraction/copy tool implementations and offline tool exports/complete selected builder payload remain prerequisites",
+    "No owned final config/target/input/destination/owner/lifecycle/cost/full-package-inspection proof exists yet"
+  ],
+  "nextSuggestedDataWork": "Prefer public artifact correspondence plus narrow missing electronMac and collector/helper evidence; do not re-read already spent current source leaves for context. Reuse these own copies for joining.",
+  "observationBoundary": {
+    "newCurrentLeaves": 10,
+    "newBytes": 142534,
+    "newClosedFullRangeReads": 10,
+    "priorFileMetadataOnly": 7,
+    "priorBodyReads": 0,
+    "directories": 14,
+    "priorDirectories": 10,
+    "firstObservedDirectories": 4,
+    "sourceObserverSpentForContextDocsPostPublicationNewHead": true
+  },
+  "timingPrecisionCorrection": "Both reported elapsed values were sampled during result assembly before the final result-file write and WORK-directory sync. Earlier wording that included finalization must not imply the entire final write/sync; neither value is a benchmark.",
+  "staticCandidateOnly": true,
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourceCorrespondenceToPublishedArtifactVerified": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "npmAttestationSignaturesCryptographicallyVerified": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

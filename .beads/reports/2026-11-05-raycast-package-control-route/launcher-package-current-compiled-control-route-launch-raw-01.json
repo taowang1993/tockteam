@@ -1,0 +1,68 @@
+{
+  "schema": "current-compiled-control-route-launch-raw/v1",
+  "caller": {
+    "name": "launcher-package-current-compiled-control-route-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-02.mjs",
+    "bytes": 15983,
+    "sha256": "b811cfe8a9f5a0e9fe556c3a45bb0cee3287835e7c7d9bc97ed2df8569b2173d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052561",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15983",
+      "mtimeNs": "1793816990238426008",
+      "ctimeNs": "1793816990238426008"
+    }
+  },
+  "review": {
+    "name": "launcher-package-current-compiled-control-route-launch-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-launch-review-01.json",
+    "bytes": 2373,
+    "sha256": "09c445781ddfacddfebd62d613482aa8f5a30c77dbb2a37d58547fda0f2bfd2f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052592",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2373",
+      "mtimeNs": "1793817085970363510",
+      "ctimeNs": "1793817085970363510"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-package-current-compiled-control-route-launch-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-launch-stdout-01.txt",
+    "bytes": 1990,
+    "sha256": "001b08729afc030634fc00cc515b9426eb278a28acad55566565585c35cfad21",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052609",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1990",
+      "mtimeNs": "1793817086459067087",
+      "ctimeNs": "1793817086459067087"
+    }
+  },
+  "stderr": {
+    "name": "launcher-package-current-compiled-control-route-launch-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-launch-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052610",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793817086462327060",
+      "ctimeNs": "1793817086462357269"
+    }
+  },
+  "rawSavedBeforeAssertions": true,
+  "actualPackageOwnerGo": false
+}

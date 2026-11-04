@@ -1,0 +1,90 @@
+{
+  "schema": "current-compiled-control-route-caller-raw/v1",
+  "pins": {
+    "scope": {
+      "name": "launcher-package-current-compiled-control-route-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-scope-01.json",
+      "bytes": 17546,
+      "sha256": "d1015261de5df150ab3329a4cfb951a0f6e375ce60a8389b3cadb9c87d722750",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052345",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17546",
+        "mtimeNs": "1793816512503903469",
+        "ctimeNs": "1793816512503903469"
+      }
+    },
+    "code": {
+      "name": "launcher-package-current-compiled-control-route-observer-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-observer-02.mjs",
+      "bytes": 16811,
+      "sha256": "eef3ae97d7eadf6dcd3b652efb3aff700b34a49e2915fa12d0fa0944d2f0f2e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052384",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16811",
+        "mtimeNs": "1793816664774114005",
+        "ctimeNs": "1793816664774114005"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-current-compiled-control-route-syntax-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-syntax-02.json",
+      "bytes": 576,
+      "sha256": "273eae8d459acd87ab76bbd7e46544ff9302fcdda552ff6374086b31acbaf9e2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522052385",
+        "uid": "501",
+        "mode": "33152",
+        "size": "576",
+        "mtimeNs": "1793816664802816264",
+        "ctimeNs": "1793816664802816264"
+      }
+    }
+  },
+  "startedAt": "2026-11-04T18:31:26.003Z",
+  "endedAt": "2026-11-04T18:31:26.440Z",
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-package-current-compiled-control-route-caller-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-stdout-01.txt",
+    "bytes": 540,
+    "sha256": "6bbe8136fb676dea0c79b16660cc9a24ec573a2bf359103e3edf0220c634dc16",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052605",
+      "uid": "501",
+      "mode": "33152",
+      "size": "540",
+      "mtimeNs": "1793817086441206259",
+      "ctimeNs": "1793817086441206259"
+    }
+  },
+  "stderr": {
+    "name": "launcher-package-current-compiled-control-route-caller-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052606",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793817086444493900",
+      "ctimeNs": "1793817086444530276"
+    }
+  },
+  "rawSavedBeforeTerminalAssertions": true,
+  "timeoutMs": 60000,
+  "notKernelLevelDeadline": true,
+  "policyAccepted": false,
+  "actualPackageOwnerGo": false
+}

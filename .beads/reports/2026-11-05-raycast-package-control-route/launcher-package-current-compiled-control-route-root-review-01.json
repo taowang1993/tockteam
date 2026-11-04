@@ -1,0 +1,61 @@
+{
+  "schema": "compiled-control-route-root-and-strong-review/v1",
+  "head": "816405c6f5f70e2db810dbcb5e85a00b8ef0911f",
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootObservationMaterialFindings": 0,
+  "strongObservationMaterialFindings": 0,
+  "strongReviewer": "/root/tool_namespace_leaf_review_fresh",
+  "strongNewOwnCopiesRead": 10,
+  "strongPriorOwnCopiesReadForJoin": 6,
+  "rootOwnCompiledCopiesRead": 18,
+  "noIndependentCurrentPhysicalSourcePostAuthentication": true,
+  "priorUnexecutedDrafts": {
+    "observer01": "Timer label clarified before result write",
+    "caller01": "Added explicit assertions for the actual syntax receipt fields"
+  },
+  "withdrawnReviewConcern": "The syntax receipt has no sourceNotEvaluated/stdout/stderr fields. Hypothetical checks for those fields were withdrawn; the three fields actually present are asserted.",
+  "postReviewPathCorrection": "Reviewer initially transcribed compiled-tool-route instead of compiled-control-route; ENOENT occurred on wrong OWN paths before body reads, then corrected exact OWN paths passed. This is agent-reported; no raw tool ID was supplied.",
+  "rootEmissionCorrection": "V8 display referenced undefined pin after the own assessment writer had already returned0 and its pin was stored. Recovered the cached return/pin without rewriting or replaying source.",
+  "bounds": {
+    "retainedPerFile": 65536,
+    "aggregateBodyBudget": 524288,
+    "actualBodyBytes": 142534,
+    "actualBodyReads": 10,
+    "priorFileBodyReads": 0,
+    "knownFileMetadataOnly": 7,
+    "directoryRecords": 14
+  },
+  "joinedAssessment": {
+    "name": "launcher-package-current-compiled-control-route-joined-assessment-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-joined-assessment-01.json",
+    "bytes": 28429,
+    "sha256": "bf557dbea28fe99c7d8772723eca6957f8a55fe6aee3169b3a7012bc3068cb31",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522053059",
+      "uid": "501",
+      "mode": "33152",
+      "size": "28429",
+      "mtimeNs": "1793817880231560244",
+      "ctimeNs": "1793817880231560244"
+    }
+  },
+  "staticPolicyCandidateOnly": true,
+  "currentCompiledControlLeafObservationAccepted": true,
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourceCorrespondenceToPublishedArtifactVerified": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "npmAttestationSignaturesCryptographicallyVerified": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

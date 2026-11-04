@@ -1,0 +1,66 @@
+{
+  "schema": "current-compiled-control-route-launch-review/v1",
+  "scope": {
+    "name": "launcher-package-current-compiled-control-route-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-scope-01.json",
+    "bytes": 17546,
+    "sha256": "d1015261de5df150ab3329a4cfb951a0f6e375ce60a8389b3cadb9c87d722750",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052345",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17546",
+      "mtimeNs": "1793816512503903469",
+      "ctimeNs": "1793816512503903469"
+    }
+  },
+  "observer": {
+    "name": "launcher-package-current-compiled-control-route-observer-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-observer-02.mjs",
+    "bytes": 16811,
+    "sha256": "eef3ae97d7eadf6dcd3b652efb3aff700b34a49e2915fa12d0fa0944d2f0f2e3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052384",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16811",
+      "mtimeNs": "1793816664774114005",
+      "ctimeNs": "1793816664774114005"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-current-compiled-control-route-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-control-route-caller-02.mjs",
+    "bytes": 15983,
+    "sha256": "b811cfe8a9f5a0e9fe556c3a45bb0cee3287835e7c7d9bc97ed2df8569b2173d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522052561",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15983",
+      "mtimeNs": "1793816990238426008",
+      "ctimeNs": "1793816990238426008"
+    }
+  },
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootMaterialBlockers": 0,
+  "strongMaterialBlockers": 0,
+  "strongReviewer": "/root/tool_namespace_leaf_review_fresh",
+  "firstOnlyTenNewCurrentControlLeavesReadGo": true,
+  "sevenPriorFilesMetadataOnly": true,
+  "priorFileBodyReadsAllowed": 0,
+  "priorObserver01AndCaller01NeverEvaluated": true,
+  "timerSampleBeforeResultWrite": true,
+  "actualSyntaxReceiptFieldsAsserted": true,
+  "hypotheticalNonexistentSyntaxFieldsConcernWithdrawn": true,
+  "toolExecutionAdmitted": false,
+  "policyAccepted": false,
+  "actualPackageOwnerGo": false
+}
