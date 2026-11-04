@@ -1,0 +1,72 @@
+{
+  "schema": "pinned-file-span-reader-test-raw/v1",
+  "phase": "BOUNDARIES01",
+  "module": {
+    "name": "launcher-package-pinned-span-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+    "bytes": 7788,
+    "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521978307",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7788",
+      "mtimeNs": "1793759031939584004",
+      "ctimeNs": "1793759031939584004"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-pinned-span-reader-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-boundaries-01.test.mjs",
+      "bytes": 7310,
+      "sha256": "2b2202b3cfb69708b95f32b5b4e063df908c1bfddf73364ded4b362e4dfee4bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521978795",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7310",
+        "mtimeNs": "1793759490281469529",
+        "ctimeNs": "1793759490281469529"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-boundaries-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-W8ykeI\",\"fixtureRetained\":true}\n# {\"streamedResult\":{\"bytes\":131073,\"sha256\":\"a3def6ea96502c117cc55a8f955c438bae7915c4652f28cf03dd259b073bfe38\",\"content\":null,\"sourceClosed\":true,\"sourceIdentityMatched\":true,\"expectedSpanDigestMatched\":true,\"sourcePinDigestVerifiedByThisRead\":false,\"range\":{\"start\":20,\"endExclusive\":131093,\"bytes\":131073,\"mode\":\"streamed-hash\",\"chunkBytes\":65536},\"readCalls\":3,\"guardCalls\":7}}\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-0C8lyJ\",\"fixtureRetained\":true}\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-K1FbiM\",\"fixtureRetained\":true}\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-DdK4GN\",\"fixtureRetained\":true}\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-QxP8q3\",\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-W8ykeI\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521979023\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793759947575478577\",\"ctimeNs\":\"1793759947575478577\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-W8ykeI/fixture.bin\",\"bytes\":131093,\"sha256\":\"b959f55dd4f065a36419862c3837cf54c467e76368e29ad0c034045e0e18ccb9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979024\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131093\",\"mtimeNs\":\"1793759947576025823\",\"ctimeNs\":\"1793759947576025823\"}},\"currentOwnedPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-W8ykeI/fixture.bin\",\"bytes\":131093,\"sha256\":\"b959f55dd4f065a36419862c3837cf54c467e76368e29ad0c034045e0e18ccb9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979024\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131093\",\"mtimeNs\":\"1793759947576025823\",\"ctimeNs\":\"1793759947576025823\"}},\"knownPaths\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-W8ykeI/fixture.bin\"],\"mutations\":[],\"fileCount\":7,\"totalSyntheticBytes\":131424},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-0C8lyJ\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521979025\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"128\",\"mtimeNs\":\"1793759947587435077\",\"ctimeNs\":\"1793759947587435077\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-0C8lyJ/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979026\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947584491264\",\"ctimeNs\":\"1793759947584491264\"}},\"currentOwnedPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-0C8lyJ/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979026\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947584491264\",\"ctimeNs\":\"1793759947584491264\"}},\"knownPaths\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-0C8lyJ/fixture.bin\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-0C8lyJ/link.bin\"],\"mutations\":[{\"kind\":\"symlink\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-0C8lyJ/link.bin\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979027\",\"uid\":\"501\",\"mode\":\"41453\",\"size\":\"11\",\"mtimeNs\":\"1793759947587431868\",\"ctimeNs\":\"1793759947587455993\"},\"sourceAfter\":{\"dev\":\"16777234\",\"ino\":\"521979026\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947584491264\",\"ctimeNs\":\"1793759947584491264\"}}],\"fileCount\":7,\"totalSyntheticBytes\":131424},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-K1FbiM\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521979028\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"128\",\"mtimeNs\":\"1793759947591682630\",\"ctimeNs\":\"1793759947591682630\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-K1FbiM/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979029\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947588097864\",\"ctimeNs\":\"1793759947588097864\"}},\"currentOwnedPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-K1FbiM/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979029\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947588097864\",\"ctimeNs\":\"1793759947591682297\"}},\"knownPaths\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-K1FbiM/fixture.bin\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-K1FbiM/hardlink.bin\"],\"mutations\":[{\"kind\":\"hardlink\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-K1FbiM/hardlink.bin\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979029\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947588097864\",\"ctimeNs\":\"1793759947591682297\"},\"sourceAfter\":{\"dev\":\"16777234\",\"ino\":\"521979029\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947588097864\",\"ctimeNs\":\"1793759947591682297\"}}],\"fileCount\":7,\"totalSyntheticBytes\":131424},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-DdK4GN\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521979032\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793759947592107252\",\"ctimeNs\":\"1793759947592107252\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-DdK4GN/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979033\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947592160627\",\"ctimeNs\":\"1793759947592160627\"}},\"currentOwnedPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-DdK4GN/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979033\",\"uid\":\"501\",\"mode\":\"33154\",\"size\":\"64\",\"mtimeNs\":\"1793759947592160627\",\"ctimeNs\":\"1793759947598429166\"}},\"knownPaths\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-DdK4GN/fixture.bin\"],\"mutations\":[{\"kind\":\"mode\",\"value\":400,\"before\":{\"dev\":\"16777234\",\"ino\":\"521979033\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947592160627\",\"ctimeNs\":\"1793759947592160627\"},\"after\":{\"dev\":\"16777234\",\"ino\":\"521979033\",\"uid\":\"501\",\"mode\":\"33168\",\"size\":\"64\",\"mtimeNs\":\"1793759947592160627\",\"ctimeNs\":\"1793759947595499645\"}},{\"kind\":\"mode\",\"value\":386,\"before\":{\"dev\":\"16777234\",\"ino\":\"521979033\",\"uid\":\"501\",\"mode\":\"33168\",\"size\":\"64\",\"mtimeNs\":\"1793759947592160627\",\"ctimeNs\":\"1793759947595499645\"},\"after\":{\"dev\":\"16777234\",\"ino\":\"521979033\",\"uid\":\"501\",\"mode\":\"33154\",\"size\":\"64\",\"mtimeNs\":\"1793759947592160627\",\"ctimeNs\":\"1793759947598429166\"}}],\"fileCount\":7,\"totalSyntheticBytes\":131424},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-QxP8q3\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521979034\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793759947601738268\",\"ctimeNs\":\"1793759947601738268\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-QxP8q3/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979035\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947601794434\",\"ctimeNs\":\"1793759947601794434\"}},\"currentOwnedPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-QxP8q3/fixture.bin\",\"bytes\":63,\"sha256\":\"29af2686fd53374a36b0846694cc342177e428d1647515f078784d69cdb9e488\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521979035\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"63\",\"mtimeNs\":\"1793759947605385618\",\"ctimeNs\":\"1793759947605385618\"}},\"knownPaths\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-QxP8q3/fixture.bin\"],\"mutations\":[{\"kind\":\"truncate\",\"value\":null,\"before\":{\"dev\":\"16777234\",\"ino\":\"521979035\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793759947601794434\",\"ctimeNs\":\"1793759947601794434\"},\"after\":{\"dev\":\"16777234\",\"ino\":\"521979035\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"63\",\"mtimeNs\":\"1793759947605385618\",\"ctimeNs\":\"1793759947605385618\"}}],\"fileCount\":7,\"totalSyntheticBytes\":131424},\"fixtureRetained\":true}\n# Subtest: rejects malformed input and exceeded limits before the source callback\nok 1 - rejects malformed input and exceeded limits before the source callback\n  ---\n  duration_ms: 6.920542\n  type: 'test'\n  ...\n# Subtest: reads the retained cap and an empty EOF span without claiming a whole-file digest\nok 2 - reads the retained cap and an empty EOF span without claiming a whole-file digest\n  ---\n  duration_ms: 0.853916\n  type: 'test'\n  ...\n# Subtest: hashes a real multi-chunk span and returns no retained body\nok 3 - hashes a real multi-chunk span and returns no retained body\n  ---\n  duration_ms: 0.686667\n  type: 'test'\n  ...\n# Subtest: binds detached source and range records before invoking trusted callbacks\nok 4 - binds detached source and range records before invoking trusted callbacks\n  ---\n  duration_ms: 0.474958\n  type: 'test'\n  ...\n# Subtest: preserves a trusted guard failure and rejects a bad span hash\nok 5 - preserves a trusted guard failure and rejects a bad span hash\n  ---\n  duration_ms: 0.473292\n  type: 'test'\n  ...\n# Subtest: rejects directories, final symlinks, hard links, and unsafe permission modes\nok 6 - rejects directories, final symlinks, hard links, and unsafe permission modes\n  ---\n  duration_ms: 17.427959\n  type: 'test'\n  ...\n# Subtest: detects an intentional owned identity change and stops reading\nok 7 - detects an intentional owned identity change and stops reading\n  ---\n  duration_ms: 7.013\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.061833\n",
+  "stderr": "",
+  "actualChildPid": 87081,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticFixtureIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

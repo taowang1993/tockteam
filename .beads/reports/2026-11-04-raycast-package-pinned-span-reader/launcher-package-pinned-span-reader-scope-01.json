@@ -1,0 +1,116 @@
+{
+  "schema": "pinned-file-span-reader-preparation-scope/v1",
+  "head": "5cf81f5fbd921ee3ebba7fa29d3e53aa3093f6d4",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "purpose": "Implement and verify one bounded file-span reader for the independent private inspector using only fresh owned synthetic WORK fixtures.",
+  "api": "readPinnedFileSpan({sourcePin,range,byteBudget,expectedSpanSha256?,guardSource})",
+  "sourcePinSchema": {
+    "path": "Required absolute normalized string, no NUL, UTF8<=4096; actual canonical existing regular file checked after input validation.",
+    "bytes": "Required nonnegative safe integer number, reject negativezero.",
+    "sha256": "Optional64lowercasehex metadata only; this reader does not verify that whole-file digest.",
+    "identity": {
+      "required": [
+        "dev",
+        "ino",
+        "uid",
+        "mode",
+        "size",
+        "mtimeNs",
+        "ctimeNs"
+      ],
+      "type": "Canonical bounded decimal strings; dev/ino unsigned64, uid/mode unsigned32, size equals source.bytes; timestamp strings may be signed.",
+      "uid": "Must equal current process uid.",
+      "mode": "Must name a regular file with no group/other write bits."
+    }
+  },
+  "rangeSchema": {
+    "required": [
+      "start",
+      "endExclusive",
+      "bytes",
+      "mode",
+      "chunkBytes"
+    ],
+    "counters": "Nonnegative safeinteger numbers, rejectnegativezero; BigInt end-start==bytes and0<=start<=end<=sourcePin.bytes.",
+    "mode": [
+      "retained",
+      "streamed-hash"
+    ],
+    "chunkBytes": 65536,
+    "asarEntryOrHeaderSemanticsNotEstablished": true
+  },
+  "inputTrust": "Caller-authenticated normalized JSON/scalars; guardSource is required trusted Root code, not untrusted JS. No Proxy/getter/sandbox guarantee.",
+  "allPrimitiveAndExpectedHashChecksBeforeAnyPathOrGuardCallback": true,
+  "detachedFrozenSnapshotBeforeCallbacks": true,
+  "byteBudgetRequired": true,
+  "hardMaxStreamedSpanBytes": 8388608,
+  "hardMaxRetainedSpanBytes": 65536,
+  "streamBufferBytes": 65536,
+  "numericalEnvelopeReason": "The bounded member/metadata reader covers the known 4456417-byte Main and separately scoped <=4MiB metadata; it is not a whole-archive fingerprint reader or a package-query authorization.",
+  "bothModesRequireSpanWithinBudget": true,
+  "aggregateBudgetOutsideCoreAndNotImplemented": true,
+  "ioPolicy": {
+    "canonicalRegularUidOwnerNlink1": true,
+    "openFlags": [
+      "O_RDONLY",
+      "O_NOFOLLOW",
+      "O_NONBLOCK"
+    ],
+    "fullSevenDescriptorAndPathGuards": "Before reads, between chunks, after completed reads and after close; trusted caller supplies parent/owner binding guard.",
+    "positiveShortReadsLoop": true,
+    "earlyZeroReadFails": true,
+    "oneFileDescriptorOwnedAndClosedInFinally": true,
+    "noDescriptorReturnedOrClosedDescriptorProbe": true,
+    "preservePrimaryAndCloseFailureTogether": true,
+    "stopConsumptionOnFirstFailure": true,
+    "postcloseTargetChecksOnlyIfPriorReadAndCloseSucceeded": true,
+    "noHostileWriterAtomicityOrKernelDeadlineClaim": true
+  },
+  "resultPolicy": {
+    "spanHashOnly": true,
+    "optionalExpectedSpanHashComparedAfterClose": true,
+    "sourcePinDigestNotVerifiedByThisRead": true,
+    "retainedContent": "Detached mutable Buffer<=65536; caller must pin/revalidate before later adoption.",
+    "streamedContent": null,
+    "receipt": "Actual span bytes, SHA256, closure and finite identity-check outcome; no whole-source, provenance or owner approval."
+  },
+  "fixturePolicy": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "newDirectoryPrefix": "launcher-pinned-span-fixture-",
+    "directoryMode": 448,
+    "fileMode": 384,
+    "maxFixtureFilesPerChild": 8,
+    "maxSingleFixtureBytes": 262144,
+    "maxSyntheticFileBytesPerChild": 1048576,
+    "creationBufferBytes": 65536,
+    "pattern": "Deterministic position-varying bytes, expected range hashes generated from the pattern rather than rereading fixture bodies.",
+    "sourcePathsOnlyFreshOwnedFixtures": true,
+    "noActualAsarOrPackageOrCurrentPayloadQueries": true,
+    "noBlindRecursiveCleanup": true,
+    "preserveUnknownChanges": true,
+    "fixturesMayBeRetainedWithBoundedMetadataForProof": true,
+    "plannedBoundaryFixtureUse": "Reuse one valid position-pattern file for schema/cap/stream/hash cases, plus isolated owned mutation/symlink/hardlink/mode fixtures; total <=8files and1MiB per child. No deletions."
+  },
+  "verification": [
+    "TDD meaningful first failure and same-test green; Root code and actual I/O.",
+    "Exact retained cap and multi-chunk span hash on real private files.",
+    "Invalid schema, hash syntax, out-of-bounds range and exceeded budget rejected before guard/open.",
+    "Bad expected span hash and source identity drift fail closed.",
+    "Final-component symlink rejected.",
+    "Fresh-fixture hard-link nlink>1, group-writable, other-writable, and directory/non-regular paths must fail closed.",
+    "Malformed, NUL-containing and overlength paths must reject before guard/open callbacks.",
+    "Preserve read/close errors; do not probe retired descriptors.",
+    "All-three-reference code/scope/fixture review before first fixture I/O."
+  ],
+  "noProductOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperOrClosedSourceObserverReplay": true,
+  "normalRetainedFileCap": 65536,
+  "knownMetadataExceptionUsed": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

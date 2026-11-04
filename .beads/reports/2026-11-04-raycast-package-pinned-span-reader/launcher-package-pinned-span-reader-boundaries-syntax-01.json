@@ -1,0 +1,23 @@
+{
+  "test": {
+    "name": "launcher-package-pinned-span-reader-boundaries-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-boundaries-01.test.mjs",
+    "bytes": 7310,
+    "sha256": "2b2202b3cfb69708b95f32b5b4e063df908c1bfddf73364ded4b362e4dfee4bc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521978795",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7310",
+      "mtimeNs": "1793759490281469529",
+      "ctimeNs": "1793759490281469529"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "sourceNotExecuted": true,
+  "fixtureIoNotStarted": true
+}

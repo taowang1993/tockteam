@@ -1,0 +1,72 @@
+{
+  "schema": "pinned-file-span-reader-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-pinned-span-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+    "bytes": 55,
+    "sha256": "541bc5237ac9d9eb43bca65f8abdc92354e7e104eb69d85a1457f0a5a679730e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521978307",
+      "uid": "501",
+      "mode": "33152",
+      "size": "55",
+      "mtimeNs": "1793758294260108793",
+      "ctimeNs": "1793758294260108793"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-pinned-span-reader-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.test.mjs",
+      "bytes": 1432,
+      "sha256": "22305448d6f08543380bce9679da36704aaf88d4fca076378d3bb185e0675692",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521978308",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1432",
+        "mtimeNs": "1793758427973679623",
+        "ctimeNs": "1793758427973679623"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-nFhUSQ\",\"fixtureRetained\":true}\n# {\"fixturePrepared\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-nFhUSQ\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521978477\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793758718267926024\",\"ctimeNs\":\"1793758718267926024\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-nFhUSQ/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521978478\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793758718268053692\",\"ctimeNs\":\"1793758718268053692\"}},\"currentOwnedPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-nFhUSQ/fixture.bin\",\"bytes\":64,\"sha256\":\"fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521978478\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"64\",\"mtimeNs\":\"1793758718268053692\",\"ctimeNs\":\"1793758718268053692\"}},\"knownPaths\":[\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-pinned-span-fixture-nFhUSQ/fixture.bin\"],\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":64}}\n# Subtest: reads the exact owned span and verifies its bytes and digest\nnot ok 1 - reads the exact owned span and verifies its bytes and digest\n  ---\n  duration_ms: 8.01025\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: 'The owned span must return its retained bytes'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.test.mjs:13:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.240709\n",
+  "stderr": "",
+  "actualChildPid": 86383,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticFixtureIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

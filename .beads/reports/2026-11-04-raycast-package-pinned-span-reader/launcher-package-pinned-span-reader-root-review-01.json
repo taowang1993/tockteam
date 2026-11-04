@@ -1,0 +1,92 @@
+{
+  "schema": "pinned-file-span-reader-final-review/v1",
+  "head": "5cf81f5fbd921ee3ebba7fa29d3e53aa3093f6d4",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "preMain": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "sourceReadAsDataOnly": true,
+      "firstFixtureIoApproved": true,
+      "acceptanceLimitedToInitialRetainedCase": true,
+      "message": "Fivepinsmatch. ConfinedfreshWORKroot/exactnames/0700-0600/boundedbuffers+accounting/no cleanup/ownedmutationidentitytracking; meaningfulnullstubRED+manifestbeforeReader. No8MiBsuccessclaim/remainingboundarycasespending."
+    },
+    "preGreen": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "sourceReadAsDataOnly": true,
+      "firstGreenFixtureIoApproved": true,
+      "message": "Fivepinsmatched. Snapshots/schema/precallbacks/budgets/BigInt/onebuffer/shortreadloop/pathFDnlinkmodechecks/close/no retiredprobes/erroraggregation/span-onlydigestcorrect. Acceptanceonlyfirst8Bretainedcase; boundary/full8MBnotverified."
+    },
+    "preBoundary": {
+      "reviewer": "/root/tool_namespace_leaf_review_fresh",
+      "fivePinsMatched": true,
+      "allThreeReferences": [
+        "code simplification",
+        "security and hardening",
+        "performance optimization"
+      ],
+      "materialBlockers": 0,
+      "allowedOnlyBoundedFreshFixtureExecution": true,
+      "fixtureRoots": 5,
+      "conservativeFiles": 7,
+      "maxSingleBytes": 131093,
+      "underOneMiB": true,
+      "successfulEightMiBReadNotVerified": true,
+      "peerExecutedTests": false,
+      "peerCreatedFixtures": false
+    },
+    "postExecution": {
+      "reviewer": "/root/tool_namespace_leaf_review_fresh",
+      "threeRawPinsMatched": true,
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "sameMainRedGreen": true,
+      "boundaryTests": 7,
+      "boundaryPass": 7,
+      "uniquePassingCases": 8,
+      "passingChildExecutions": 2,
+      "noCombinedRunClaim": true,
+      "peerAccessedFixtures": false,
+      "peerReranProducer": false
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "normalizedCallerAndTrustedGuardLimitsExplicit": true,
+    "preflightSnapshotsAndOwnershipBoundsReviewed": true,
+    "oneRetainedOrReusedChunkBufferReviewed": true,
+    "allSevenBoundaryArithmeticAndFactoryBudgetsVerified": true,
+    "positiveShortReadAndCloseErrorPathsReviewedButNotFaultInjected": true,
+    "returnedBufferMutableAndConsumerRevalidationRequired": true,
+    "noFreshRuntimeBinaryDigestClaim": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 50,
+    "currentPrivate": 37
+  },
+  "passingCases": 8,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "successfulEightMiBReadNotTested": true,
+  "sourcePinDigestVerifiedByReader": false,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "finitePinnedSpanEvidenceAccepted": true,
+  "completeInspectorAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

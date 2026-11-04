@@ -1,0 +1,23 @@
+{
+  "module": {
+    "name": "launcher-package-pinned-span-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+    "bytes": 7788,
+    "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521978307",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7788",
+      "mtimeNs": "1793759031939584004",
+      "ctimeNs": "1793759031939584004"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "sourceNotExecuted": true,
+  "fixtureIoNotStartedByThisWrite": true
+}

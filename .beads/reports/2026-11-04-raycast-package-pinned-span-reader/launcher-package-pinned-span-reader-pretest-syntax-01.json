@@ -1,0 +1,71 @@
+{
+  "results": [
+    {
+      "source": {
+        "name": "launcher-package-pinned-span-fixture-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-fixture-01.mjs",
+        "bytes": 9248,
+        "sha256": "3db4ceecc1b583992214413d60d72282a178beac9337e3c67af550422e324374",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521978306",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9248",
+          "mtimeNs": "1793758427969749656",
+          "ctimeNs": "1793758427969749656"
+        }
+      },
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "",
+      "sourceNotExecuted": true
+    },
+    {
+      "source": {
+        "name": "launcher-package-pinned-span-reader-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.test.mjs",
+        "bytes": 1432,
+        "sha256": "22305448d6f08543380bce9679da36704aaf88d4fca076378d3bb185e0675692",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521978308",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1432",
+          "mtimeNs": "1793758427973679623",
+          "ctimeNs": "1793758427973679623"
+        }
+      },
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "",
+      "sourceNotExecuted": true
+    },
+    {
+      "source": {
+        "name": "launcher-package-pinned-span-reader-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+        "bytes": 55,
+        "sha256": "541bc5237ac9d9eb43bca65f8abdc92354e7e104eb69d85a1457f0a5a679730e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521978307",
+          "uid": "501",
+          "mode": "33152",
+          "size": "55",
+          "mtimeNs": "1793758294260108793",
+          "ctimeNs": "1793758294260108793"
+        }
+      },
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "",
+      "sourceNotExecuted": true
+    }
+  ],
+  "fixtureIoNotStarted": true
+}
