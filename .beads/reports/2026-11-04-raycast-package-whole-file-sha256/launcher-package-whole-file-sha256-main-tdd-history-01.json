@@ -1,0 +1,643 @@
+{
+  "schema": "whole-file-sha256-main-tdd-history/v1",
+  "commandPrefix": "/usr/bin/env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --input-type=module <<'TASK23_NODE'\n",
+  "commandSuffix": "\nTASK23_NODE",
+  "shell": "/bin/sh",
+  "login": false,
+  "oneGenuineCycleOnly": true,
+  "globalGenuineCycles": 59,
+  "currentPrivateGenuineCycles": 46,
+  "passingCases": 1,
+  "passingChildExecutions": 1,
+  "noCombinedRunClaim": true,
+  "noImplementationChangeAfterFirstGreen": true,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "archiveOnly": true,
+  "notReplayAuthorization": true,
+  "completeInspectorAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "commonPrelude": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nfunction saveNew(name, content) {\n assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\\n'))\n const bytes=Buffer.from(content),path=join(work,name)\n assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})\n const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]\n let identity\n try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}\n try{closeSync(fd)}catch(error){errors.push(error)}\n if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})\n const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)\n assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)\n return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}\n}\n\nconst gitConfig={\"path\":\"/Users/taowang/projects/tockteam/.git/config\",\"bytes\":1257,\"sha256\":\"75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"330292769\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"1257\",\"mtimeNs\":\"1790957222709405896\",\"ctimeNs\":\"1790957222709473146\"}};\nconst gitEnvironment={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_ATTR_NOSYSTEM:'1',GIT_TERMINAL_PROMPT:'0',GIT_NO_REPLACE_OBJECTS:'1',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'};\nconst gitBase=['--no-pager','--no-optional-locks','--literal-pathspecs','--git-dir='+join(repo,'.git'),'--work-tree='+repo,'-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath=/dev/null','-c','core.attributesFile=/dev/null','-c','core.pager=cat','-c','color.ui=false'];\nfunction checkGitConfig(){const f=checkedFile(gitConfig.path,65536);assert.equal(f.bytes,gitConfig.bytes);assert.equal(f.sha256,gitConfig.sha256);assert.deepEqual(f.identity,gitConfig.identity)}\nfunction git(args,maxBuffer=65536,extraEnv={}){checkGitConfig();const result=execFileSync('/usr/bin/git',[...gitBase,...args],{cwd:repo,env:{...gitEnvironment,...extraEnv},maxBuffer,timeout:30000});checkGitConfig();return result}\n\n\n",
+  "wrapperTemplate": "\nconst p=__SPAN_CONFIG__;\nfunction check(pin){assert.equal(dirname(pin.path),work);assert.equal(basename(pin.path),pin.name);assert.ok(pin.bytes>0&&pin.bytes<=65536);const f=checkedFile(pin.path,65536);assert.equal(f.bytes,pin.bytes);assert.equal(f.sha256,pin.sha256);assert.deepEqual(f.identity,pin.identity);return f;}\nassert.ok(p.tests.length>=1&&p.tests.length<=2);assert.equal(new Set(p.tests.map(t=>t.path)).size,p.tests.length);for(const pin of[p.module,...p.protectedInputs,...p.tests])check(pin);\nconst runtimeIdentity={dev:'16777234',ino:'469485738',uid:'501',mode:'33261',size:'121911744',mtimeNs:'1787733929000000000',ctimeNs:'1792374337724547415'};assert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);\nconst expectedEnv={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1',__CF_USER_TEXT_ENCODING:'0x1F5:0x0:0x52'};assert.deepEqual(Object.keys(process.env).sort(),Object.keys(expectedEnv).sort());for(const[k,v]of Object.entries(expectedEnv))assert.equal(process.env[k],v);\nassert.equal(git(['rev-parse','HEAD']).toString().trim(),'aef7414a3bfe75a45cd9650656af94c9c9d54568');assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);\nassert.throws(()=>lstatSync(join(work,p.rawName)),{code:'ENOENT'});\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...p.tests.map(t=>t.path)],{spawnSync}=await import('node:child_process');\nconst result=spawnSync(process.execPath,args,{cwd:work,env:process.env,maxBuffer:16384,timeout:30000}),stdout=(result.stdout??Buffer.alloc(0)).toString('utf8'),stderr=(result.stderr??Buffer.alloc(0)).toString('utf8');\nconst data={schema:'whole-file-sha256-test-raw/v1',phase:p.phase,module:p.module,tests:p.tests,node:{path:process.execPath,version:process.version,identity:runtimeIdentity,freshBinaryBodyHashClaim:false},args,status:result.status,signal:result.signal,error:result.error?{name:result.error.name,message:String(result.error.message).slice(0,1024),code:result.error.code??null}:null,stdout,stderr,actualChildPid:result.pid??null,actualChildTerminalAndRetired:true,rawSavedBeforeAcceptanceAssertions:true,exactTestFilesOnly:true,noProductOrThirdPartyCodeLoaded:true,noOriginalHelperSourceQuery:true,onlyFreshOwnedSyntheticFiles:true,preexistingUserOrPackageFileRead:false,noOldFixtureOpened:true,noCleanupOrDeletion:true,normalRetainedFileCap:65536,actualPackageOwnerGo:false,wholeGoalComplete:false};\nconst text=JSON.stringify(data,null,2)+'\\n';assert.ok(Buffer.byteLength(text)<=65536);const raw=saveNew(p.rawName,text);console.log(JSON.stringify({raw}));assert.equal(result.error,undefined);assert.equal(result.status,p.expectedStatus);assert.equal(result.signal,null);assert.equal(stderr,'');\nfor(const[label,count]of Object.entries({tests:p.expectedTests,pass:p.expectedPass,fail:p.expectedFail,cancelled:0,skipped:0}))assert.match(stdout,new RegExp('^# '+label+' '+count+'$','m'));\nif(p.expectedStatus===1){assert.match(stdout,/ERR_ASSERTION/);assert.ok(stdout.includes(p.expectedFailureMessage),'Expected semantic test assertion missing');}\nfor(const pin of[p.module,...p.protectedInputs,...p.tests])check(pin);assert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);console.log(stdout);console.log(JSON.stringify({phase:p.phase,acceptedExpectedOutcome:true,module:p.module,tests:p.expectedTests,passed:p.expectedPass,failed:p.expectedFail,raw}));\n",
+  "runs": [
+    {
+      "phase": "RED01",
+      "config": {
+        "phase": "RED01",
+        "module": {
+          "name": "launcher-package-whole-file-sha256-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs",
+          "bytes": 59,
+          "sha256": "c15f424e09b38675843696b5586579bbdf89416981b759c39efe178e89c36ce3",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521996698",
+            "uid": "501",
+            "mode": "33152",
+            "size": "59",
+            "mtimeNs": "1793774699835926837",
+            "ctimeNs": "1793774699835926837"
+          }
+        },
+        "protectedInputs": [
+          {
+            "name": "launcher-package-whole-file-sha256-scope-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-scope-01.json",
+            "bytes": 6673,
+            "sha256": "51a065ac8813caecc17dc8cbb2178f51e35f19bed733df33814690d080de771c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996674",
+              "uid": "501",
+              "mode": "33152",
+              "size": "6673",
+              "mtimeNs": "1793774627994191993",
+              "ctimeNs": "1793774627994191993"
+            }
+          },
+          {
+            "name": "launcher-package-pinned-span-reader-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+            "bytes": 7788,
+            "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521978307",
+              "uid": "501",
+              "mode": "33152",
+              "size": "7788",
+              "mtimeNs": "1793759031939584004",
+              "ctimeNs": "1793759031939584004"
+            }
+          },
+          {
+            "name": "launcher-package-small-asar-fixture-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-fixture-01.mjs",
+            "bytes": 10009,
+            "sha256": "8709dc7cce4f217258ec6709b54537081d55a63579f5f13dba0571e10d2c768c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521983834",
+              "uid": "501",
+              "mode": "33152",
+              "size": "10009",
+              "mtimeNs": "1793765518504935765",
+              "ctimeNs": "1793765518504935765"
+            }
+          },
+          {
+            "name": "launcher-package-empty-file-fixture-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-01.mjs",
+            "bytes": 5069,
+            "sha256": "75d5654196680fcefbc44118e63c7dff7a053e5855213b81bd4965ae281963bd",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996317",
+              "uid": "501",
+              "mode": "33152",
+              "size": "5069",
+              "mtimeNs": "1793774154006588681",
+              "ctimeNs": "1793774154006588681"
+            }
+          },
+          {
+            "name": "launcher-package-empty-file-fixture-syntax-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-syntax-01.json",
+            "bytes": 269,
+            "sha256": "1a702535f172c348a527bebec506479de76112d85a24a8878e5640ca599f8078",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996318",
+              "uid": "501",
+              "mode": "33152",
+              "size": "269",
+              "mtimeNs": "1793774154031220628",
+              "ctimeNs": "1793774154031220628"
+            }
+          },
+          {
+            "name": "launcher-package-asar-member-digest-oracle-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-digest-oracle-01.json",
+            "bytes": 1724,
+            "sha256": "9d5e3f8ce49cf35249daab082045cb1d98c4baf9902225019d3bbc6922c1c0ec",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521991901",
+              "uid": "501",
+              "mode": "33152",
+              "size": "1724",
+              "mtimeNs": "1793769309775626978",
+              "ctimeNs": "1793769309775626978"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "name": "launcher-package-whole-file-sha256-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs",
+            "bytes": 3152,
+            "sha256": "4472c1e87b83e8a39b0676750aa2607253f17e9a6333a1c4568fd27584a2bf9b",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996699",
+              "uid": "501",
+              "mode": "33152",
+              "size": "3152",
+              "mtimeNs": "1793774699840847051",
+              "ctimeNs": "1793774699840847051"
+            }
+          }
+        ],
+        "rawName": "launcher-package-whole-file-sha256-red-01.json",
+        "expectedStatus": 1,
+        "expectedTests": 1,
+        "expectedPass": 0,
+        "expectedFail": 1,
+        "expectedFailureMessage": "The whole-file checker must return its complete-file SHA256 comparison receipt"
+      },
+      "actualToolReturn": {
+        "chunk_id": "41f4a8",
+        "wall_time_seconds": 0.123799084,
+        "exit_code": 0,
+        "original_token_count": 1022,
+        "output": "{\"raw\":{\"name\":\"launcher-package-whole-file-sha256-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-red-01.json\",\"bytes\":5265,\"sha256\":\"e0358b46a28b37c40609cd6833c62313620700dad893804d919bf6495709950c\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996750\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5265\",\"mtimeNs\":\"1793774813790492133\",\"ctimeNs\":\"1793774813790492133\"}}}\nTAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb\",\"fixtureRetained\":true}\n# {\"fixtureBeforeWholeFileCheck\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996748\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793774813775243269\",\"ctimeNs\":\"1793774813775243269\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb/archive.asar\",\"bytes\":131413,\"sha256\":\"17127dbb9c700922f8d825669a1c76a872ff23008f267e53a13ba005f8251b70\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996749\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793774813777291574\",\"ctimeNs\":\"1793774813777291574\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996749\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793774813777291574\",\"ctimeNs\":\"1793774813777291574\"},\"expected\":{\"headerSize\":332,\"headerEnd\":340,\"jsonBytes\":322,\"paddingBytes\":2,\"payloadBytes\":131073,\"headerSha256\":\"db1573e7c6efef0e0b9f027427e1ebb25314a2ec058639ef8171ae39bfb63564\",\"headerJsonSha256\":\"1758e886be7be2692497b6abe49c1dfe4ccefe38ea07207253e75c93a3e0b3b2\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131413,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996749\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793774813777291574\",\"ctimeNs\":\"1793774813777291574\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: compares the complete pinned file read with the captured expected SHA256 and returns no content\nnot ok 1 - compares the complete pinned file read with the captured expected SHA256 and returns no content\n  ---\n  duration_ms: 9.025167\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs:11:1'\n  failureType: 'testCodeFailure'\n  error: 'The whole-file checker must return its complete-file SHA256 comparison receipt'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs:19:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.272542\n\n{\"phase\":\"RED01\",\"acceptedExpectedOutcome\":true,\"module\":{\"name\":\"launcher-package-whole-file-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs\",\"bytes\":59,\"sha256\":\"c15f424e09b38675843696b5586579bbdf89416981b759c39efe178e89c36ce3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996698\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"59\",\"mtimeNs\":\"1793774699835926837\",\"ctimeNs\":\"1793774699835926837\"}},\"tests\":1,\"passed\":0,\"failed\":1,\"raw\":{\"name\":\"launcher-package-whole-file-sha256-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-red-01.json\",\"bytes\":5265,\"sha256\":\"e0358b46a28b37c40609cd6833c62313620700dad893804d919bf6495709950c\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996750\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5265\",\"mtimeNs\":\"1793774813790492133\",\"ctimeNs\":\"1793774813790492133\"}}}\n"
+      },
+      "raw": {
+        "name": "launcher-package-whole-file-sha256-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-red-01.json",
+        "bytes": 5265,
+        "sha256": "e0358b46a28b37c40609cd6833c62313620700dad893804d919bf6495709950c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521996750",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5265",
+          "mtimeNs": "1793774813790492133",
+          "ctimeNs": "1793774813790492133"
+        }
+      }
+    },
+    {
+      "phase": "GREEN01",
+      "config": {
+        "phase": "GREEN01",
+        "module": {
+          "name": "launcher-package-whole-file-sha256-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs",
+          "bytes": 3239,
+          "sha256": "fe7a2d4c1f8cf3b9ba320b9750aab2b3f18783a316e5306ae545d4e37cfef776",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521996698",
+            "uid": "501",
+            "mode": "33152",
+            "size": "3239",
+            "mtimeNs": "1793774890194950445",
+            "ctimeNs": "1793774890194950445"
+          }
+        },
+        "protectedInputs": [
+          {
+            "name": "launcher-package-whole-file-sha256-scope-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-scope-01.json",
+            "bytes": 6673,
+            "sha256": "51a065ac8813caecc17dc8cbb2178f51e35f19bed733df33814690d080de771c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996674",
+              "uid": "501",
+              "mode": "33152",
+              "size": "6673",
+              "mtimeNs": "1793774627994191993",
+              "ctimeNs": "1793774627994191993"
+            }
+          },
+          {
+            "name": "launcher-package-pinned-span-reader-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+            "bytes": 7788,
+            "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521978307",
+              "uid": "501",
+              "mode": "33152",
+              "size": "7788",
+              "mtimeNs": "1793759031939584004",
+              "ctimeNs": "1793759031939584004"
+            }
+          },
+          {
+            "name": "launcher-package-small-asar-fixture-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-fixture-01.mjs",
+            "bytes": 10009,
+            "sha256": "8709dc7cce4f217258ec6709b54537081d55a63579f5f13dba0571e10d2c768c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521983834",
+              "uid": "501",
+              "mode": "33152",
+              "size": "10009",
+              "mtimeNs": "1793765518504935765",
+              "ctimeNs": "1793765518504935765"
+            }
+          },
+          {
+            "name": "launcher-package-empty-file-fixture-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-01.mjs",
+            "bytes": 5069,
+            "sha256": "75d5654196680fcefbc44118e63c7dff7a053e5855213b81bd4965ae281963bd",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996317",
+              "uid": "501",
+              "mode": "33152",
+              "size": "5069",
+              "mtimeNs": "1793774154006588681",
+              "ctimeNs": "1793774154006588681"
+            }
+          },
+          {
+            "name": "launcher-package-empty-file-fixture-syntax-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-syntax-01.json",
+            "bytes": 269,
+            "sha256": "1a702535f172c348a527bebec506479de76112d85a24a8878e5640ca599f8078",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996318",
+              "uid": "501",
+              "mode": "33152",
+              "size": "269",
+              "mtimeNs": "1793774154031220628",
+              "ctimeNs": "1793774154031220628"
+            }
+          },
+          {
+            "name": "launcher-package-asar-member-digest-oracle-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-digest-oracle-01.json",
+            "bytes": 1724,
+            "sha256": "9d5e3f8ce49cf35249daab082045cb1d98c4baf9902225019d3bbc6922c1c0ec",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521991901",
+              "uid": "501",
+              "mode": "33152",
+              "size": "1724",
+              "mtimeNs": "1793769309775626978",
+              "ctimeNs": "1793769309775626978"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "name": "launcher-package-whole-file-sha256-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs",
+            "bytes": 3152,
+            "sha256": "4472c1e87b83e8a39b0676750aa2607253f17e9a6333a1c4568fd27584a2bf9b",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521996699",
+              "uid": "501",
+              "mode": "33152",
+              "size": "3152",
+              "mtimeNs": "1793774699840847051",
+              "ctimeNs": "1793774699840847051"
+            }
+          }
+        ],
+        "rawName": "launcher-package-whole-file-sha256-green-01.json",
+        "expectedStatus": 0,
+        "expectedTests": 1,
+        "expectedPass": 1,
+        "expectedFail": 0,
+        "expectedFailureMessage": "The whole-file checker must return its complete-file SHA256 comparison receipt"
+      },
+      "actualToolReturn": {
+        "chunk_id": "ddeff4",
+        "wall_time_seconds": 0.1306275,
+        "exit_code": 0,
+        "original_token_count": 945,
+        "output": "{\"raw\":{\"name\":\"launcher-package-whole-file-sha256-green-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-green-01.json\",\"bytes\":4970,\"sha256\":\"02d2cd1fce331168eb254473d8a0899273a3b70eddbb99bee1050a0d94742a20\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996818\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4970\",\"mtimeNs\":\"1793775019496207678\",\"ctimeNs\":\"1793775019496207678\"}}}\nTAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-uYdMDZ\",\"fixtureRetained\":true}\n# {\"fixtureBeforeWholeFileCheck\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-uYdMDZ\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996816\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793775019479609695\",\"ctimeNs\":\"1793775019479609695\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-uYdMDZ/archive.asar\",\"bytes\":131413,\"sha256\":\"17127dbb9c700922f8d825669a1c76a872ff23008f267e53a13ba005f8251b70\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996817\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793775019481613456\",\"ctimeNs\":\"1793775019481613456\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996817\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793775019481613456\",\"ctimeNs\":\"1793775019481613456\"},\"expected\":{\"headerSize\":332,\"headerEnd\":340,\"jsonBytes\":322,\"paddingBytes\":2,\"payloadBytes\":131073,\"headerSha256\":\"db1573e7c6efef0e0b9f027427e1ebb25314a2ec058639ef8171ae39bfb63564\",\"headerJsonSha256\":\"1758e886be7be2692497b6abe49c1dfe4ccefe38ea07207253e75c93a3e0b3b2\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131413,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"wholeFileCheck\":{\"range\":{\"start\":0,\"endExclusive\":131413,\"bytes\":131413},\"bytes\":131413,\"sha256\":\"17127dbb9c700922f8d825669a1c76a872ff23008f267e53a13ba005f8251b70\",\"content\":null,\"readCalls\":3,\"sourceReadsClosed\":true,\"sourceIdentityMatched\":true,\"wholeFileSha256MatchedExpectedPin\":true,\"sourceProvenanceVerified\":false,\"atomicSnapshotAttested\":false,\"completeInspectorAdmitted\":false},\"guardCalls\":7}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-uYdMDZ\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996817\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793775019481613456\",\"ctimeNs\":\"1793775019481613456\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: compares the complete pinned file read with the captured expected SHA256 and returns no content\nok 1 - compares the complete pinned file read with the captured expected SHA256 and returns no content\n  ---\n  duration_ms: 9.964208\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.40775\n\n{\"phase\":\"GREEN01\",\"acceptedExpectedOutcome\":true,\"module\":{\"name\":\"launcher-package-whole-file-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs\",\"bytes\":3239,\"sha256\":\"fe7a2d4c1f8cf3b9ba320b9750aab2b3f18783a316e5306ae545d4e37cfef776\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996698\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3239\",\"mtimeNs\":\"1793774890194950445\",\"ctimeNs\":\"1793774890194950445\"}},\"tests\":1,\"passed\":1,\"failed\":0,\"raw\":{\"name\":\"launcher-package-whole-file-sha256-green-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-green-01.json\",\"bytes\":4970,\"sha256\":\"02d2cd1fce331168eb254473d8a0899273a3b70eddbb99bee1050a0d94742a20\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996818\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4970\",\"mtimeNs\":\"1793775019496207678\",\"ctimeNs\":\"1793775019496207678\"}}}\n"
+      },
+      "raw": {
+        "name": "launcher-package-whole-file-sha256-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-green-01.json",
+        "bytes": 4970,
+        "sha256": "02d2cd1fce331168eb254473d8a0899273a3b70eddbb99bee1050a0d94742a20",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521996818",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4970",
+          "mtimeNs": "1793775019496207678",
+          "ctimeNs": "1793775019496207678"
+        }
+      }
+    }
+  ],
+  "architectureReview": {
+    "messageOnly": true,
+    "allThreeReferencesApplied": true,
+    "designSound": true,
+    "conditions": [
+      "Separatewholefilecheckleavesexistingheader/member/compositorwholepinfalsecontractsunmodified.",
+      "Rejectsource.bytes>capturedbyteBudgetor8MiBbeforeANYguard; streamthroughfixed64Kbuffer/contentnull.",
+      "FlagwholeFileSha256MatchedExpectedPin:true describesactualreadsequenceMATCHcaller-suppliedSHA, notauthentication/provenance. DoNOTusesourcePinDigestVerifiedByThisCheck wording.",
+      "Keepatomicityandprovenancefalse; noinventory/packageauthority.",
+      "Actual0bytefilefixturemustuseexistingreviewedgenericcreatorifsupported,elseNEWnarrowzero-filecreatorconcretereviewBEFOREfirstwrite; neveradaptASARfactorylimitsormutateoldfixtures."
+    ],
+    "mainPositiveFreshArchiveBytes": 131413,
+    "noPeerExecution": true
+  },
+  "scope": {
+    "name": "launcher-package-whole-file-sha256-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-scope-01.json",
+    "bytes": 6673,
+    "sha256": "51a065ac8813caecc17dc8cbb2178f51e35f19bed733df33814690d080de771c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521996674",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6673",
+      "mtimeNs": "1793774627994191993",
+      "ctimeNs": "1793774627994191993"
+    }
+  },
+  "rootLaunchDecision": {
+    "allThreeReferencesApplied": true,
+    "materialFindingCount": 0,
+    "firstMainOnlyFreshAsar": true,
+    "zeroCreatorCodeApprovedNotExecuted": true,
+    "fullPreSutAndFinalMetadata": true,
+    "wholeFileExpectedPinMatchOnlyNoAuthentication": true,
+    "fullStreamNoContentAndGuardRelationshipMeaningful": true,
+    "noPackageAuthority": true,
+    "expectedFutureGenuineCountAfterGreen": {
+      "global": 59,
+      "currentPrivate": 46
+    }
+  },
+  "preMainReview": {
+    "allThreeReferencesApplied": true,
+    "fourNewScopedFilesReviewedAsData": true,
+    "materialFindingCount": 0,
+    "oneExactFirstMainRedRecommended": true,
+    "capturedWholeExpectedPinAndPreGuardBudget": true,
+    "fullRangeStreamedReadAndNullContentContract": true,
+    "pinMatchDistinctFromProvenanceAndAtomicity": true,
+    "firstMainFreshAsarOnly": true,
+    "zeroTestOrBroaderPackageNotApprovedByThisReview": true,
+    "noPeerExecution": true
+  },
+  "preGreenReview": {
+    "allThreeReferencesApplied": true,
+    "implementationAndSyntaxReviewedAsData": true,
+    "materialFindingCount": 0,
+    "same3152MainGreenRecommended": true,
+    "capturedPinShaBudgetGuardBeforeSingleFullStream": true,
+    "rangeDigestNullContentClosureIdentityCountersValidated": true,
+    "frozenRelativePinMatchOnly": true,
+    "fixed64KiBBufferNoFileSizedAllocation": true,
+    "zeroFixtureIoStillSeparate": true,
+    "noPeerExecution": true
+  },
+  "rootImplementationReview": {
+    "allThreeReferencesApplied": true,
+    "materialFindingCount": 0,
+    "snapshotExpectedShaAndFieldsBeforeCallbacks": true,
+    "sourceBytesFitCapturedBudgetBeforeGuard": true,
+    "oneFullRangeStreamedReadExpectedShaGate": true,
+    "readerReceiptExactFlagsAndCountersValidated": true,
+    "nullContentAndNoFileSizedAllocation": true,
+    "guardCountReadCallsPlusFour": true,
+    "matchFlagRelativeToExpectedPinOnly": true,
+    "provenanceAtomicityAndCompleteInspectorFalse": true,
+    "existingReaderWholePinFalseContractUnchanged": true
+  },
+  "initialPins": {
+    "module": {
+      "name": "launcher-package-whole-file-sha256-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs",
+      "bytes": 59,
+      "sha256": "c15f424e09b38675843696b5586579bbdf89416981b759c39efe178e89c36ce3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996698",
+        "uid": "501",
+        "mode": "33152",
+        "size": "59",
+        "mtimeNs": "1793774699835926837",
+        "ctimeNs": "1793774699835926837"
+      }
+    },
+    "test": {
+      "name": "launcher-package-whole-file-sha256-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs",
+      "bytes": 3152,
+      "sha256": "4472c1e87b83e8a39b0676750aa2607253f17e9a6333a1c4568fd27584a2bf9b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996699",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3152",
+        "mtimeNs": "1793774699840847051",
+        "ctimeNs": "1793774699840847051"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-whole-file-sha256-pretest-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-pretest-syntax-01.json",
+      "bytes": 432,
+      "sha256": "5dd7fdd48eb2ac11fc485dfdc911ac174edcb007a0020161d3e1b9db3c38547a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996700",
+        "uid": "501",
+        "mode": "33152",
+        "size": "432",
+        "mtimeNs": "1793774699886132588",
+        "ctimeNs": "1793774699886132588"
+      }
+    }
+  },
+  "implementationPins": {
+    "preimage": {
+      "name": "launcher-package-whole-file-sha256-stub-before-green-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-stub-before-green-01.mjs",
+      "bytes": 59,
+      "sha256": "c15f424e09b38675843696b5586579bbdf89416981b759c39efe178e89c36ce3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996779",
+        "uid": "501",
+        "mode": "33152",
+        "size": "59",
+        "mtimeNs": "1793774890191400476",
+        "ctimeNs": "1793774890191400476"
+      }
+    },
+    "module": {
+      "name": "launcher-package-whole-file-sha256-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs",
+      "bytes": 3239,
+      "sha256": "fe7a2d4c1f8cf3b9ba320b9750aab2b3f18783a316e5306ae545d4e37cfef776",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996698",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3239",
+        "mtimeNs": "1793774890194950445",
+        "ctimeNs": "1793774890194950445"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-whole-file-sha256-implementation-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-implementation-syntax-01.json",
+      "bytes": 240,
+      "sha256": "f98b4411c342ef82174b372fb9f5b903009641a32e0d07887c366b204c20a204",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996780",
+        "uid": "501",
+        "mode": "33152",
+        "size": "240",
+        "mtimeNs": "1793774890219875150",
+        "ctimeNs": "1793774890219875150"
+      }
+    }
+  },
+  "emptyCreatorPins": {
+    "fixture": {
+      "name": "launcher-package-empty-file-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-01.mjs",
+      "bytes": 5069,
+      "sha256": "75d5654196680fcefbc44118e63c7dff7a053e5855213b81bd4965ae281963bd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996317",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5069",
+        "mtimeNs": "1793774154006588681",
+        "ctimeNs": "1793774154006588681"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-empty-file-fixture-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-syntax-01.json",
+      "bytes": 269,
+      "sha256": "1a702535f172c348a527bebec506479de76112d85a24a8878e5640ca599f8078",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996318",
+        "uid": "501",
+        "mode": "33152",
+        "size": "269",
+        "mtimeNs": "1793774154031220628",
+        "ctimeNs": "1793774154031220628"
+      }
+    }
+  },
+  "emptyCreatorReview": {
+    "allThreeReferencesApplied": true,
+    "creatorAndSyntaxReviewedAsData": true,
+    "materialFindingCount": 0,
+    "oneNewEmptyFixtureCreatorCodeApproved": true,
+    "initialEmptyRootBoundBeforeOpen": true,
+    "exclusiveNoFollowOwnedRegularZeroFile": true,
+    "fdAndPathIdentityPreservedWithoutReadoption": true,
+    "fileAndDirectoryFsyncAndClose": true,
+    "noPayloadBuffer": true,
+    "knownEmptyShaNotReadback": true,
+    "earlierFactoriesUnchanged": true,
+    "noCreatorExecutedByPeer": true,
+    "verifierOrPackageExecutionNotApprovedByThisReview": true
+  },
+  "genericFixtureSourceDisposition": {
+    "sourceReadForNewFunctionalNeedOnly": true,
+    "reportedSourcePin": {
+      "name": "launcher-package-pinned-span-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-fixture-01.mjs",
+      "bytes": 9248,
+      "sha256": "3db4ceecc1b583992214413d60d72282a178beac9337e3c67af550422e324374",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521978306",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9248",
+        "mtimeNs": "1793758427969749656",
+        "ctimeNs": "1793758427969749656"
+      }
+    },
+    "supportsZero": true,
+    "notImportedOrExecutedForThisPhase": true,
+    "sourceUnchanged": true,
+    "rootChoice": "Use a new narrow zero-file creator with before-open empty-parent full7 guard, controlled own-create baseline, fixed full7 parent guard and directory fsync; old generic factory kept historical and untouched.",
+    "notNewGenuineRed": true
+  },
+  "genericFixtureNameDiscoveryActualToolReturn": {
+    "chunk_id": "83cefb",
+    "wall_time_seconds": 0.000005917,
+    "exit_code": 0,
+    "original_token_count": 53,
+    "output": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-fixture-unexecuted-source-01.mjs\n/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-fixture-01.mjs\n"
+  },
+  "genericFixtureSourceReadReference": {
+    "actualToolChunkId": "35dccf",
+    "pin": {
+      "name": "launcher-package-pinned-span-fixture-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-fixture-01.mjs",
+      "bytes": 9248,
+      "sha256": "3db4ceecc1b583992214413d60d72282a178beac9337e3c67af550422e324374",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521978306",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9248",
+        "mtimeNs": "1793758427969749656",
+        "ctimeNs": "1793758427969749656"
+      }
+    },
+    "newFunctionalReadOnly": true,
+    "sourceNotImportedOrExecutedForThisPhase": true,
+    "sourceUnchanged": true,
+    "fullReadActualReturnRetainedInStore": "workerNamespace803WholeFileGenericFixtureReadRun"
+  },
+  "scopeWriterActualReturn": {
+    "chunk_id": "96c59b",
+    "wall_time_seconds": 0.000005958,
+    "exit_code": 0,
+    "original_token_count": 106,
+    "output": "{\"scope\":{\"name\":\"launcher-package-whole-file-sha256-scope-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-scope-01.json\",\"bytes\":6673,\"sha256\":\"51a065ac8813caecc17dc8cbb2178f51e35f19bed733df33814690d080de771c\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996674\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6673\",\"mtimeNs\":\"1793774627994191993\",\"ctimeNs\":\"1793774627994191993\"}}}\n"
+  },
+  "emptyCreatorWriterActualReturn": {
+    "chunk_id": "177c03",
+    "wall_time_seconds": 0.00000925,
+    "exit_code": 0,
+    "original_token_count": 209,
+    "output": "{\"fixture\":{\"name\":\"launcher-package-empty-file-fixture-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-01.mjs\",\"bytes\":5069,\"sha256\":\"75d5654196680fcefbc44118e63c7dff7a053e5855213b81bd4965ae281963bd\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996317\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5069\",\"mtimeNs\":\"1793774154006588681\",\"ctimeNs\":\"1793774154006588681\"}},\"syntax\":{\"name\":\"launcher-package-empty-file-fixture-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-empty-file-fixture-syntax-01.json\",\"bytes\":269,\"sha256\":\"1a702535f172c348a527bebec506479de76112d85a24a8878e5640ca599f8078\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996318\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"269\",\"mtimeNs\":\"1793774154031220628\",\"ctimeNs\":\"1793774154031220628\"}}}\n"
+  },
+  "mainWriterActualReturn": {
+    "chunk_id": "099e1c",
+    "wall_time_seconds": 0.000006292,
+    "exit_code": 0,
+    "original_token_count": 315,
+    "output": "{\"module\":{\"name\":\"launcher-package-whole-file-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs\",\"bytes\":59,\"sha256\":\"c15f424e09b38675843696b5586579bbdf89416981b759c39efe178e89c36ce3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996698\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"59\",\"mtimeNs\":\"1793774699835926837\",\"ctimeNs\":\"1793774699835926837\"}},\"test\":{\"name\":\"launcher-package-whole-file-sha256-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs\",\"bytes\":3152,\"sha256\":\"4472c1e87b83e8a39b0676750aa2607253f17e9a6333a1c4568fd27584a2bf9b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996699\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3152\",\"mtimeNs\":\"1793774699840847051\",\"ctimeNs\":\"1793774699840847051\"}},\"syntax\":{\"name\":\"launcher-package-whole-file-sha256-pretest-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-pretest-syntax-01.json\",\"bytes\":432,\"sha256\":\"5dd7fdd48eb2ac11fc485dfdc911ac174edcb007a0020161d3e1b9db3c38547a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996700\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"432\",\"mtimeNs\":\"1793774699886132588\",\"ctimeNs\":\"1793774699886132588\"}}}\n"
+  },
+  "implementationWriterActualReturn": {
+    "chunk_id": "85fd3b",
+    "wall_time_seconds": 0.00000925,
+    "exit_code": 0,
+    "original_token_count": 326,
+    "output": "{\"preimage\":{\"name\":\"launcher-package-whole-file-sha256-stub-before-green-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-stub-before-green-01.mjs\",\"bytes\":59,\"sha256\":\"c15f424e09b38675843696b5586579bbdf89416981b759c39efe178e89c36ce3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996779\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"59\",\"mtimeNs\":\"1793774890191400476\",\"ctimeNs\":\"1793774890191400476\"}},\"module\":{\"name\":\"launcher-package-whole-file-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs\",\"bytes\":3239,\"sha256\":\"fe7a2d4c1f8cf3b9ba320b9750aab2b3f18783a316e5306ae545d4e37cfef776\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996698\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3239\",\"mtimeNs\":\"1793774890194950445\",\"ctimeNs\":\"1793774890194950445\"}},\"syntax\":{\"name\":\"launcher-package-whole-file-sha256-implementation-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-implementation-syntax-01.json\",\"bytes\":240,\"sha256\":\"f98b4411c342ef82174b372fb9f5b903009641a32e0d07887c366b204c20a204\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996780\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"240\",\"mtimeNs\":\"1793774890219875150\",\"ctimeNs\":\"1793774890219875150\"}}}\n"
+  }
+}

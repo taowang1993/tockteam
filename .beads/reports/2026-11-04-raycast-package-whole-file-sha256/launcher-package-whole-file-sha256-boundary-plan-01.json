@@ -1,0 +1,26 @@
+{
+  "schema": "whole-file-sha256-boundary-plan/v1",
+  "testGroups": 7,
+  "asarFixtureCount": 5,
+  "asarCreationBytes": [
+    68,
+    131413,
+    68,
+    131413,
+    68
+  ],
+  "emptyFixtureCount": 1,
+  "emptyCreationBytes": 0,
+  "totalFiles": 6,
+  "totalCreationBytes": 263030,
+  "maxSingleArchiveBytes": 131413,
+  "maximumFiles": 8,
+  "maximumTotalBytes": 1048576,
+  "maximumSingleArchiveBytes": 262144,
+  "onlyOneOwnedTruncation": true,
+  "streamDriftAtGuardCall4": "After first positive read, before second; independent of positive short-read size.",
+  "zeroCreatorCodeApprovedBeforeFirstEffect": true,
+  "noFixtureCreatedByThisPlan": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false
+}

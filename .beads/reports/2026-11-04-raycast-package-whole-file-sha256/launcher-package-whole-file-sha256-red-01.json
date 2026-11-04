@@ -1,0 +1,75 @@
+{
+  "schema": "whole-file-sha256-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-whole-file-sha256-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs",
+    "bytes": 59,
+    "sha256": "c15f424e09b38675843696b5586579bbdf89416981b759c39efe178e89c36ce3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521996698",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59",
+      "mtimeNs": "1793774699835926837",
+      "ctimeNs": "1793774699835926837"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-whole-file-sha256-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs",
+      "bytes": 3152,
+      "sha256": "4472c1e87b83e8a39b0676750aa2607253f17e9a6333a1c4568fd27584a2bf9b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521996699",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3152",
+        "mtimeNs": "1793774699840847051",
+        "ctimeNs": "1793774699840847051"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb\",\"fixtureRetained\":true}\n# {\"fixtureBeforeWholeFileCheck\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996748\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793774813775243269\",\"ctimeNs\":\"1793774813775243269\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb/archive.asar\",\"bytes\":131413,\"sha256\":\"17127dbb9c700922f8d825669a1c76a872ff23008f267e53a13ba005f8251b70\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521996749\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793774813777291574\",\"ctimeNs\":\"1793774813777291574\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996749\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793774813777291574\",\"ctimeNs\":\"1793774813777291574\"},\"expected\":{\"headerSize\":332,\"headerEnd\":340,\"jsonBytes\":322,\"paddingBytes\":2,\"payloadBytes\":131073,\"headerSha256\":\"db1573e7c6efef0e0b9f027427e1ebb25314a2ec058639ef8171ae39bfb63564\",\"headerJsonSha256\":\"1758e886be7be2692497b6abe49c1dfe4ccefe38ea07207253e75c93a3e0b3b2\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131413,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-tKY0mb\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521996749\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793774813777291574\",\"ctimeNs\":\"1793774813777291574\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: compares the complete pinned file read with the captured expected SHA256 and returns no content\nnot ok 1 - compares the complete pinned file read with the captured expected SHA256 and returns no content\n  ---\n  duration_ms: 9.025167\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs:11:1'\n  failureType: 'testCodeFailure'\n  error: 'The whole-file checker must return its complete-file SHA256 comparison receipt'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.test.mjs:19:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.272542\n",
+  "stderr": "",
+  "actualChildPid": 97742,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProductOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticFiles": true,
+  "preexistingUserOrPackageFileRead": false,
+  "noOldFixtureOpened": true,
+  "noCleanupOrDeletion": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
