@@ -1,0 +1,208 @@
+{
+  "schema": "current-three-resource-source-observation-scope/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "head": "85e390a7ce371ee2705f163b6d4c9adc4f8be0e9",
+  "purpose": "First current identity and opaque whole-file hash observation for the three remaining packaging resource leaves",
+  "historicalLookupAcceptance": {
+    "name": "launcher-package-resource-leaf-lookup-caller-acceptance-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-resource-leaf-lookup-caller-acceptance-01.json",
+    "bytes": 5997,
+    "sha256": "92fcaee29bdb9b13b341c3263003206e4ee38653e343b56a2969060857bd2885",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522042437",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5997",
+      "mtimeNs": "1793810643830438165",
+      "ctimeNs": "1793810643830438165"
+    }
+  },
+  "historicalLookupRaw": {
+    "name": "result.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-resource-leaf-lookup-O5fABv/result.json",
+    "bytes": 3991,
+    "sha256": "fc87e52f51561a08464d740c85e7642aebb1c8b2604b459ba1d55f2cd573d9b3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522042435",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3991",
+      "mtimeNs": "1793810643728212241",
+      "ctimeNs": "1793810643728212241"
+    }
+  },
+  "selectedPins": [
+    {
+      "name": "resource-0.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-resource-leaf-lookup-O5fABv/resource-0.json",
+      "bytes": 515,
+      "sha256": "5c34e1c2df08ae43755dba74b46b1e8afe7362ff9f3326af469b24d998432828",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522042432",
+        "uid": "501",
+        "mode": "33152",
+        "size": "515",
+        "mtimeNs": "1793810643287434562",
+        "ctimeNs": "1793810643287434562"
+      }
+    },
+    {
+      "name": "resource-1.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-resource-leaf-lookup-O5fABv/resource-1.json",
+      "bytes": 524,
+      "sha256": "f24b30593abee2f2af14ea19402c281ef397925abd1270ae74464f870cf2b0df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522042431",
+        "uid": "501",
+        "mode": "33152",
+        "size": "524",
+        "mtimeNs": "1793810643283586583",
+        "ctimeNs": "1793810643283586583"
+      }
+    },
+    {
+      "name": "resource-2.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-resource-leaf-lookup-O5fABv/resource-2.json",
+      "bytes": 495,
+      "sha256": "a7e47f361662c8a1f8677ccdfdb538cd2a28c4c45d2e4912fac3fafaed7c322a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522042433",
+        "uid": "501",
+        "mode": "33152",
+        "size": "495",
+        "mtimeNs": "1793810643291411372",
+        "ctimeNs": "1793810643291411372"
+      }
+    }
+  ],
+  "reader": {
+    "name": "launcher-package-pinned-span-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+    "bytes": 7788,
+    "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521978307",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7788",
+      "mtimeNs": "1793759031939584004",
+      "ctimeNs": "1793759031939584004"
+    }
+  },
+  "knownAncestors": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      },
+      "eligibleForShapeLookup": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/bin",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959501",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1788196337885490059",
+        "ctimeNs": "1788196337885490059"
+      },
+      "eligibleForShapeLookup": true
+    }
+  ],
+  "runOnlyParentPaths": [
+    "/Users/taowang/projects/tockteam/assets",
+    "/Users/taowang/projects/tockteam/assets/icons"
+  ],
+  "expectedPaths": [
+    "assets/icons/512x512.png",
+    "assets/TockTeam-Desktop.icns",
+    "bin/tockteam.cmd"
+  ],
+  "expectedBytes": [
+    23740,
+    239630,
+    563
+  ],
+  "expectedTotalBytes": 263933,
+  "phases": {
+    "knownRepoAndBinFull7BeforeAnyAssetQuery": true,
+    "captureOnlyTwoPreviouslyUnrecordedParentsForThisRun": true,
+    "allThreeKnownLeafF7TypeNlinkSizeCanonicalChecksBeforeBodies": true,
+    "allThreeZeroSpanFdMetadataProbesBeforeBodies": true,
+    "body": "Three exact full-range streamed-hash calls, historical hash supplied as expectedSpanSha256",
+    "zeroSpanExpectedDigestOmitted": true,
+    "noBeyondRangeEofProbe": true,
+    "full7SizeAndExactRangeEndSeal": true,
+    "recheckAllFourParentsAroundEachCoreGuard": true,
+    "finalAllThreeLeafAndParentMetadataRecheck": true
+  },
+  "limits": {
+    "normalRetainedFileBytes": 65536,
+    "maxOwnFileBytes": 32768,
+    "maxOwnBytes": 131072,
+    "maxOwnFiles": 8,
+    "maxSourceCoreCalls": 6,
+    "metadataZeroSpanCalls": 3,
+    "bodyCoreCalls": 3,
+    "maxOneCoreBodySpanBytes": 239630,
+    "maxOneCoreByteBudget": 239630,
+    "sourceBodyByteBudget": 263933,
+    "expectedNativeBodyReadCalls": 6,
+    "maxBodyReadCalls": 32,
+    "existingCorePerCall8MiBCapUnchanged": true,
+    "coreStreamBufferBytes": 65536,
+    "deadlineMs": 30000,
+    "outerDeadlineMs": 45000
+  },
+  "outputs": {
+    "prefix": "launcher-package-current-resource-source-",
+    "mode": "0700/0600",
+    "successFiles": 6,
+    "onlyOwnMetadata": true,
+    "noResourceBodiesSaved": true
+  },
+  "failure": {
+    "stopAtFirstSourceMismatch": true,
+    "noSourceOrGitPostqueriesAfterFailure": true,
+    "coreClosesOwnedFdBeforeThrow": true,
+    "sourceBytesForFailedCoreCallUnknownUnlessReceiptReturned": true,
+    "oneBoundedOwnFailureRecordIfOriginalParentGuardPasses": true,
+    "noPartialSuccessMetadataAfterFailure": true,
+    "noRetryOrRebaseline": true
+  },
+  "boundary": {
+    "noDirectoryEnumeration": true,
+    "noPngIcnCmdDecodeOrExecution": true,
+    "noSourceFileWrites": true,
+    "noOriginalSnapshotParserOrPriorObserverReplay": true,
+    "noCurrentWholeStageOrDependencyQueries": true,
+    "twoNewParentIdentitiesRunOnlyNotHistoricalAdoption": true,
+    "noAtomicSnapshotOrPeakHeapClaim": true,
+    "coreSourcePinDigestVerifiedByThisReadRemainsFalse": true,
+    "wholeFileRangeExpectedSpanMatchIsCallerScoped": true
+  },
+  "rootReadOnlyCurrentThreeResourceScopeDecision": true,
+  "strongCodeAndCallerReviewRequiredBeforeAnyCurrentResourceQuery": true,
+  "currentThreeResourceSourceObservationAccepted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

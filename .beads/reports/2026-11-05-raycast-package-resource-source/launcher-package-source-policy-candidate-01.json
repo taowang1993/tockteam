@@ -1,0 +1,208 @@
+{
+  "schema": "owned-source-policy-candidate/v1",
+  "head": "03b5bf54eeaa0c9995da84c6a687df00a4e05a26",
+  "task": "tockteam-qwzg.10.5.12.12",
+  "scope": {
+    "name": "launcher-package-source-policy-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-scope-01.json",
+    "bytes": 4359,
+    "sha256": "1509d5aacfd4290d2c541211baf3044088abb227e457ea2ecf2c128f025cca1f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522009600",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4359",
+      "mtimeNs": "1793784660205269972",
+      "ctimeNs": "1793784660205269972"
+    }
+  },
+  "inputs": {
+    "root": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "cpu": {
+      "name": "launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970813",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35153",
+        "mtimeNs": "1793749196881541703",
+        "ctimeNs": "1793749196881541703"
+      }
+    },
+    "manifest": {
+      "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+      "bytes": 15041,
+      "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521967887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15041",
+        "mtimeNs": "1793747646174646275",
+        "ctimeNs": "1793747646174646275"
+      }
+    },
+    "authority": {
+      "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "bytes": 17121,
+      "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17121",
+        "mtimeNs": "1793748271738551793",
+        "ctimeNs": "1793748271738551793"
+      }
+    }
+  },
+  "outputs": {
+    "manifestValue": {
+      "name": "launcher-package-source-policy-manifest-value-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-manifest-value-01.json",
+      "bytes": 1848,
+      "sha256": "76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009962",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1848",
+        "mtimeNs": "1793785040138701345",
+        "ctimeNs": "1793785040138701345"
+      }
+    },
+    "cpuRows": {
+      "name": "launcher-package-source-policy-cpu-rows-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-cpu-rows-01.json",
+      "bytes": 44463,
+      "sha256": "d701cfa03681666086cf7bad9ed6a8c86fb3636d278001ee173bcc015d76c0c7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009963",
+        "uid": "501",
+        "mode": "33152",
+        "size": "44463",
+        "mtimeNs": "1793785040146027621",
+        "ctimeNs": "1793785040146027621"
+      }
+    },
+    "requirements": {
+      "name": "launcher-package-source-policy-outside-cpu-requirements-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-outside-cpu-requirements-01.json",
+      "bytes": 5731,
+      "sha256": "046c96d2aca8e376d07ca5dadf2cdebce5574b5c43cfaa49c76549b8ba60aacc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009964",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5731",
+        "mtimeNs": "1793785040150236143",
+        "ctimeNs": "1793785040150236143"
+      }
+    },
+    "resources": {
+      "name": "launcher-package-source-policy-resources-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-resources-01.json",
+      "bytes": 1732,
+      "sha256": "6ac8d155f1d8f183b9773b10f90ebc760a9fc0cabfd360776855684d82ea0671",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009965",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1732",
+        "mtimeNs": "1793785040153804446",
+        "ctimeNs": "1793785040153804446"
+      }
+    }
+  },
+  "choice": "Retain all admitted historical first-party CPU descriptors for the first private verification pass, then exact outside-CPU manifest requirements by path union. Do not prune transitive plugin or map outputs without evidence.",
+  "verificationInputPolicyChosenAsDataOnly": true,
+  "historicalOnly": true,
+  "candidateOnly": true,
+  "noEffectiveBuilderSelectionClaim": true,
+  "literalRuleComparison": {
+    "rules": 19,
+    "files": 149,
+    "directories": 6,
+    "adoptedAsCompleteSelection": false
+  },
+  "historicalCpuSelection": {
+    "files": 207,
+    "directories": 18,
+    "fileBytes": 66656576
+  },
+  "knownHistoricalOutsideCpuDescriptors": 3,
+  "generatedManifestFields": 16,
+  "legacyPredeployFields": 19,
+  "manifestFormsKeptDistinct": true,
+  "manifestReadyForConsumption": false,
+  "unsealedRootRequirements": 2,
+  "extraResourceMappings": 5,
+  "asarUnpackPrefixes": 4,
+  "unresolvedDeclarations": [
+    {
+      "edgeIndex": 279,
+      "parentBuilderIndex": 110,
+      "parentUnionIndex": 183,
+      "parent": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller",
+      "dependency": "@electron/windows-sign",
+      "declarations": [
+        {
+          "kind": "optionalDependencies",
+          "specifier": "^1.1.2"
+        }
+      ],
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign",
+        "absent": true
+      }
+    }
+  ],
+  "dshInjectionIdsRemainConfigurationOnly": true,
+  "noActualSelectorsWired": true,
+  "noActualAppInputOrPackageOwnerCreated": true,
+  "noCurrentSourcePayloadOrTreeQueried": true,
+  "producerOrTestsReplayed": false,
+  "noNewReusableEmitterOrTestFramework": true,
+  "normalRetainedFileCap": 65536,
+  "currentSourceIdentitiesEstablished": false,
+  "currentPayloadSealsVerified": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

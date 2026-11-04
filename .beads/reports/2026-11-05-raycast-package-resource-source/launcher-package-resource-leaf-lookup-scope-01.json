@@ -1,0 +1,215 @@
+{
+  "schema": "historical-resource-leaf-lookup-scope/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "head": "85e390a7ce371ee2705f163b6d4c9adc4f8be0e9",
+  "purpose": "New material historical identity/hash prerequisites for exactly three remaining packaging resources; no current resource observation",
+  "source": {
+    "name": "launcher-next-build-current-input-snapshot-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-01.json",
+    "bytes": 1454762,
+    "sha256": "dd68d71bc324207bf3a09ca32ee6a2e68ec65e78b580cee253b527ba73586765",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1454762",
+      "mtimeNs": "1793595718248721136",
+      "ctimeNs": "1793595718254926871"
+    }
+  },
+  "admission": {
+    "name": "launcher-next-build-current-input-snapshot-actual-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-actual-01.json",
+    "bytes": 8478,
+    "sha256": "8a352defffe9df09109de0c2d65daa31b81ff94dd59018f4f7b25c63df23b152",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791703",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8478",
+      "mtimeNs": "1793595782609566086",
+      "ctimeNs": "1793595782609566086"
+    }
+  },
+  "seal": {
+    "name": "launcher-next-build-current-input-snapshot-seal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-build-current-input-snapshot-seal-01.json",
+    "bytes": 4358,
+    "sha256": "66d7c6df988c570794f31a67edca5b5fdc8721a6a78ac433c6b88cc2a40871b9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521791662",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4358",
+      "mtimeNs": "1793595718340688495",
+      "ctimeNs": "1793595718346939243"
+    }
+  },
+  "interfaceReceipt": {
+    "name": "launcher-package-resource-leaf-lookup-interface-data-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-resource-leaf-lookup-interface-data-01.json",
+    "bytes": 21180,
+    "sha256": "a712f573e896b7c6a667b0753879697b9c7dc8d730f68f557b5eae886fa0bfb5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522041442",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21180",
+      "mtimeNs": "1793809643973729180",
+      "ctimeNs": "1793809643973729180"
+    }
+  },
+  "modulePins": [
+    {
+      "name": "launcher-build-sealed-json-array-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521784128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793593211409221673",
+        "ctimeNs": "1793593211409221673"
+      }
+    },
+    {
+      "name": "launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs"
+    },
+    {
+      "name": "launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs"
+    }
+  ],
+  "parserToolException": {
+    "explicitNewPhaseAuthorization": true,
+    "onlyPins": [
+      {
+        "name": "package.json",
+        "bytes": 551,
+        "sha256": "fd84a394475582d3aca1da89b9d2dbb193ba7952da9f8c01a5a5474505185a29",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469489436",
+          "uid": "501",
+          "mode": "33188",
+          "size": "551",
+          "mtimeNs": "1753893905000000000",
+          "ctimeNs": "1792374337369355473"
+        },
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/package.json"
+      },
+      {
+        "name": "jsonparse.js",
+        "bytes": 15570,
+        "sha256": "8fee0da896c802ccc73d8f0db740625ad0dd6b403a7bc5c86f4afdd17ba8941e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469489439",
+          "uid": "501",
+          "mode": "33188",
+          "size": "15570",
+          "mtimeNs": "1753893905000000000",
+          "ctimeNs": "1792374337369711973"
+        },
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js"
+      }
+    ],
+    "version": "jsonparse1.3.1",
+    "why": "Streaming one authenticated OWN snapshot to recover three resource expectations",
+    "loaderUnmodified": true,
+    "vmTimeoutMs": 1000,
+    "noOtherPackageOrNativeExecution": true
+  },
+  "expected": {
+    "arrayKey": "inputs",
+    "rows": 3117,
+    "fileBytes": 236334630,
+    "rowSha256": "2feef29f8743ac9720e9819deb5e34a2310f060c709d05b67f2748da4113cb40",
+    "paths": [
+      "assets/icons/512x512.png",
+      "assets/TockTeam-Desktop.icns",
+      "bin/tockteam.cmd"
+    ]
+  },
+  "limits": {
+    "normalRetainedFileBytes": 65536,
+    "sourceExactBytes": 1454762,
+    "sourceReturnedBytes": 2909524,
+    "maximumReadCalls": 128,
+    "expectedNativeFullReadCalls": 48,
+    "maxSourcePortCalls": 4096,
+    "sourceOpens": 1,
+    "sourceEofReads": 2,
+    "sourceLiveFds": 1,
+    "selectedRecords": 3,
+    "maxSelectedRowBytes": 16384,
+    "maxSelectedRowsCombinedBytes": 49152,
+    "maxOwnFiles": 6,
+    "maxOwnBytes": 131072,
+    "maxOwnFileBytes": 32768,
+    "deadlineMs": 30000,
+    "outerDeadlineMs": 45000,
+    "maxControlAndModuleBytes": 131072
+  },
+  "outputs": {
+    "prefix": "launcher-package-resource-leaf-lookup-",
+    "directories": "0700",
+    "files": "0600",
+    "schema": "Manifest, three minimal historical leaf row files, result; bounded failure only on error",
+    "rowsProvisionalUntilCompleteSourceAndCallerTerminal": true
+  },
+  "memory": {
+    "noAll3117RowsArrayOrMap": true,
+    "selectedMapAtMost3": true,
+    "parserMayRetain3117SparseSlots": true,
+    "chunkQueueTransientUpTo32768ObjectsFromUnchangedProjector": true,
+    "noPeakHeapClaim": true
+  },
+  "failure": {
+    "stopAfterFirstError": true,
+    "noSourceOrGitPostqueriesAfterFailure": true,
+    "closeOnlyOwnedLiveSourceFd": true,
+    "preserveOneBoundedOwnFailureIfOriginalParentGuardPasses": true,
+    "noRetryOrRebaseline": true
+  },
+  "rootHistoricalMetadataLookupDecision": true,
+  "strongConcreteCodeAndCallerReviewRequiredBeforeSnapshotOrParserRead": true,
+  "normalLibraryCapsUnchanged": true,
+  "noCurrentAssetsBinOrRuntimeTreeQueries": true,
+  "explicitParserToolFilesAndFixedNodeControlIdentityChecksOnlyStageException": true,
+  "currentResourceIdentitiesVerified": false,
+  "currentResourceContentsVerified": false,
+  "copyEligible": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
