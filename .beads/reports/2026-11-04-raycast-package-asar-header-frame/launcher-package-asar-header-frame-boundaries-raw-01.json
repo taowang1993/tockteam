@@ -1,0 +1,73 @@
+{
+  "schema": "asar-header-frame-test-raw/v1",
+  "phase": "BOUNDARIES01",
+  "module": {
+    "name": "launcher-package-asar-header-frame-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.mjs",
+    "bytes": 1819,
+    "sha256": "7408b25a5eb58355159c7c07771f3fe625182fda8cf3f6ba400861217157c192",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521979985",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1819",
+      "mtimeNs": "1793760865147214251",
+      "ctimeNs": "1793760865147214251"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-header-frame-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-boundaries-01.test.mjs",
+      "bytes": 4158,
+      "sha256": "a8d527f701fc1ad838d00457595676b8becabbcf650605271b55368afd1a344c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521980146",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4158",
+        "mtimeNs": "1793760971966331949",
+        "ctimeNs": "1793760971966331949"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-boundaries-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: accepts every JSON alignment class with exact contained spans\nok 1 - accepts every JSON alignment class with exact contained spans\n  ---\n  duration_ms: 0.753459\n  type: 'test'\n  ...\n# Subtest: rejects invalid markers, payloads, alignment, and truncated archives\nok 2 - rejects invalid markers, payloads, alignment, and truncated archives\n  ---\n  duration_ms: 0.715584\n  type: 'test'\n  ...\n# Subtest: rejects malformed requests, buffer shapes, shared bytes, and unsafe counters\nok 3 - rejects malformed requests, buffer shapes, shared bytes, and unsafe counters\n  ---\n  duration_ms: 0.215167\n  type: 'test'\n  ...\n# Subtest: rejects signed-negative and oversized string lengths\nok 4 - rejects signed-negative and oversized string lengths\n  ---\n  duration_ms: 0.088375\n  type: 'test'\n  ...\n# Subtest: handles the signed maximum length as counters without a large allocation\nok 5 - handles the signed maximum length as counters without a large allocation\n  ---\n  duration_ms: 0.098917\n  type: 'test'\n  ...\n# Subtest: returns exactly frozen detached scalars and preserves caller buffers\nok 6 - returns exactly frozen detached scalars and preserves caller buffers\n  ---\n  duration_ms: 0.138\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.080625\n",
+  "stderr": "",
+  "actualChildPid": 87924,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticInMemoryPrefixesOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

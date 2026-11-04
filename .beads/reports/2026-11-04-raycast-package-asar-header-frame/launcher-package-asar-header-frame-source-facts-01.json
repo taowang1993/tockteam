@@ -1,0 +1,83 @@
+{
+  "schema": "asar-header-framing-source-facts/v1",
+  "purpose": "Derive a pure byte-frame decoder without reopening original helper source or reading an archive.",
+  "savedLegacySnapshot": {
+    "pin": {
+      "name": "launcher-package-stock-helper-inspection-excerpts-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-inspection-excerpts-raw-01.json",
+      "bytes": 15621,
+      "sha256": "1f64c0823a78bae45b645e9ffa36d835589603f82f106523132dc7bc9a7175a7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521974925",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15621",
+        "mtimeNs": "1793753652695760020",
+        "ctimeNs": "1793753652695760020"
+      }
+    },
+    "excerpt": {
+      "name": "readAsarHeader",
+      "startLine": 818,
+      "startByte": 35637,
+      "endLine": 835,
+      "endByteExclusive": 36725,
+      "textUtf8Bytes": 1088
+    },
+    "facts": [
+      "The saved helper reads an8-byte prefix, takes headerSize from offset4, reads the header at offset8, takes jsonLength from header offset4, and decodes bytes starting at header offset8.",
+      "Its64MiB allocation policy and nonfatal UTF8 are not adopted."
+    ],
+    "rootReadSavedSnapshotOnly": true,
+    "originalSourceQueried": false
+  },
+  "officialSources": [
+    {
+      "url": "https://raw.githubusercontent.com/electron/asar/main/src/disk.ts",
+      "observedLines": [
+        301,
+        329,
+        404,
+        418
+      ],
+      "facts": [
+        "The writer emits a size Pickle containing header-buffer length, then a header Pickle containing the JSON string.",
+        "The reader decodes the size Pickle, then the header Pickle string. Entry data follows both frames."
+      ],
+      "currentCheckoutOrDependencyVersionBindingEstablished": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/electron/asar/main/src/pickle.ts",
+      "observedLines": [
+        126,
+        133,
+        162,
+        168,
+        185,
+        215
+      ],
+      "facts": [
+        "An empty Pickle begins with a4-byte payload-size header.",
+        "A uint32 occupies4 payload bytes. A string uses a signed32-bit length then UTF8 bytes.",
+        "Payload writes align to4-byte boundaries and fill padding with zero.",
+        "Therefore the canonical size frame is8bytes with payloadsize4; header frame length is8 plus the aligned JSON-byte length."
+      ],
+      "currentCheckoutOrDependencyVersionBindingEstablished": false
+    }
+  ],
+  "inference": "For this independent decoder, canonical framing requires prefix word0=4, header payload word0=headerSize-4, signed JSON length>=2, and headerSize=8+jsonLength+padding(0..3). This is a deliberately strict subset of possible extended Pickle headers.",
+  "notEstablished": [
+    "Actual padding bytes",
+    "UTF8 or JSON validity",
+    "Duplicate keys or tree policy",
+    "Header file count or member spans",
+    "Whole-source or package provenance",
+    "Current package dependency version"
+  ],
+  "normalRetainedFileCap": 65536,
+  "noUpstreamModuleLoaded": true,
+  "noArchiveRead": true,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

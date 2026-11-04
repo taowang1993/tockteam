@@ -1,0 +1,93 @@
+{
+  "schema": "asar-header-frame-preparation-scope/v1",
+  "head": "362831f3384265bc1f0e66afd17d2b5f81b99f73",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "purpose": "Pure counter-only canonical ASAR header framing decoder before later bounded header reads.",
+  "api": "decodeAsarHeaderFrame({prefix,headerPrefix,archiveBytes})",
+  "sourceFacts": {
+    "name": "launcher-package-asar-header-frame-source-facts-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-source-facts-01.json",
+    "bytes": 3200,
+    "sha256": "bc3f4a8a2f2067b13c4ac26042b43ce9e0d245f5e6119e83205a038c8512e9bf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521979902",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3200",
+      "mtimeNs": "1793760644342694588",
+      "ctimeNs": "1793760644342694588"
+    }
+  },
+  "inputTrust": "Caller-owned normalized request/bytes, no arbitrary JS/Proxy/getter or hostile concurrent writer guarantee.",
+  "byteOrder": "little-endian for every uint32 field and the signed int32 JSON length",
+  "prefixPolicy": {
+    "exactBufferBytes": 8,
+    "headerPrefixBufferBytes": 8,
+    "rejectSharedArrayBuffer": true,
+    "copyBothBeforeDecodeBytes": 16,
+    "noHeaderOrPayloadAllocation": true
+  },
+  "archiveBytes": "nonnegative safe integer number, reject negativezero",
+  "sizeFrame": {
+    "payloadBytesAt0": 4,
+    "headerSizeAt4": "uint32LE>=12 and multiple4",
+    "containment": "BigInt(8)+headerSize<=archiveBytes"
+  },
+  "headerFrame": {
+    "payloadBytesAt0": "uint32LE == headerSize-4",
+    "jsonBytesAt4": "int32LE >=2",
+    "alignment": "paddingBytes=(4-jsonBytes%4)%4; exact canonical headerSize==8+jsonBytes+paddingBytes, never signed bitwise alignment"
+  },
+  "result": {
+    "exactKeys": [
+      "headerSize",
+      "jsonBytes",
+      "paddingBytes",
+      "headerStart",
+      "jsonStart",
+      "jsonEndExclusive",
+      "dataStart"
+    ],
+    "frozenFlat": true,
+    "headerStart": 8,
+    "jsonStart": 16,
+    "jsonEndExclusive": "16+jsonBytes",
+    "dataStart": "8+headerSize",
+    "scalarsOnly": true
+  },
+  "counterOnlyLimits": "Counter geometry can describe large uint32 headers; this grants NO read/allocation/cap exception. Actual reader percall8MiB and retained65536 remain independent limits.",
+  "strictSubset": "Only default4-byte Pickle headers, not arbitrary extended Pickle framing.",
+  "verification": [
+    "One genuine null-stub RED then same main GREEN",
+    "Valid7-byte JSON frame/header16/archive29 and truncatedarchive23 rejection",
+    "Four alignment classes; malformed/bad-endian markers, payloads and lengths",
+    "Safe integer/-0/shape/Buffer-size/shared-buffer boundaries",
+    "Signed string length, very large valid counters without large allocations",
+    "Exact frozen detached scalar result; caller inputs unchanged"
+  ],
+  "notEstablished": [
+    "Actual padding contents",
+    "UTF8 validity",
+    "JSON parse or duplicate-key policy",
+    "Header tree/name/depth/count policy",
+    "Entry spans or source identity",
+    "Whole-source digest/provenance",
+    "Complete inspector or package authority"
+  ],
+  "testPolicy": {
+    "exactNewFilesOnly": true,
+    "onlyNodeBuiltinsAndOwnPureModule": true,
+    "syntheticInMemoryPrefixesOnly": true,
+    "noFilesystemFixtures": true,
+    "noArchiveOrPayloadQuery": true,
+    "noProducerReplay": true
+  },
+  "normalRetainedFileCap": 65536,
+  "sourceProjectionAdmitted": false,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

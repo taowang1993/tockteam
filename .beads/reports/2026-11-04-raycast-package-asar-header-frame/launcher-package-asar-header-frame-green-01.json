@@ -1,0 +1,73 @@
+{
+  "schema": "asar-header-frame-test-raw/v1",
+  "phase": "GREEN01",
+  "module": {
+    "name": "launcher-package-asar-header-frame-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.mjs",
+    "bytes": 1819,
+    "sha256": "7408b25a5eb58355159c7c07771f3fe625182fda8cf3f6ba400861217157c192",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521979985",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1819",
+      "mtimeNs": "1793760865147214251",
+      "ctimeNs": "1793760865147214251"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-header-frame-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.test.mjs",
+      "bytes": 728,
+      "sha256": "cfaef64133eda675683f2ebb75b4a69c8f9fdf8139e955f42e9627c142523152",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521979986",
+        "uid": "501",
+        "mode": "33152",
+        "size": "728",
+        "mtimeNs": "1793760739135451019",
+        "ctimeNs": "1793760739135451019"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: decodes a contained canonical header frame before payload reads\nok 1 - decodes a contained canonical header frame before payload reads\n  ---\n  duration_ms: 0.734917\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.281917\n",
+  "stderr": "",
+  "actualChildPid": 87839,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticInMemoryPrefixesOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

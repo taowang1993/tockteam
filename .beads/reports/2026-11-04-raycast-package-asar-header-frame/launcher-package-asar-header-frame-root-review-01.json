@@ -1,0 +1,81 @@
+{
+  "schema": "asar-header-frame-final-review/v1",
+  "head": "362831f3384265bc1f0e66afd17d2b5f81b99f73",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "preMain": {
+      "fivePinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "scopeFrameOnly": true,
+      "firstExactPureMainTestRecommended": true,
+      "peerExecutedNoCodeOrFixtures": true
+    },
+    "preGreen": {
+      "twoPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "sameMainGreenRecommended": true,
+      "noPeerExecution": true
+    },
+    "preBoundary": {
+      "twoPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "singleNewExactBoundaryRunRecommended": true,
+      "sixTestCases": true,
+      "largeCountersOnly": true,
+      "peerExecutedNoCodeOrFixtures": true
+    },
+    "postExecution": {
+      "reviewer": "/root/tool_namespace_leaf_review_fresh",
+      "threeRawPinsAndFullIdentitiesMatched": true,
+      "materialFindingCount": 0,
+      "allThreeReferencesApplied": true,
+      "sameMainRedGreen": true,
+      "sixNewBoundaryPasses": true,
+      "passingCases": 7,
+      "passingChildExecutions": 2,
+      "noCombinedRunClaim": true,
+      "largeValueCountersOnly": true,
+      "noPeerCodeOrFixtureExecution": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "littleEndianAndCanonicalGeometryVerified": true,
+    "nonsharedExactlyEightByteBuffersCopied": true,
+    "alignmentAndLargeCounterArithmeticVerified": true,
+    "finiteFramingOnlyNotHeaderAllocationOrReadAuthority": true,
+    "noFreshRuntimeBinaryDigestClaim": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 51,
+    "currentPrivate": 38
+  },
+  "passingCases": 7,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "upstreamVersionBindingEstablished": false,
+  "actualPaddingContentsVerified": false,
+  "utf8OrJsonValidated": false,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "finiteHeaderFrameEvidenceAccepted": true,
+  "completeInspectorAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

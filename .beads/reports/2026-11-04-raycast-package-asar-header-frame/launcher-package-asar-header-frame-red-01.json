@@ -1,0 +1,73 @@
+{
+  "schema": "asar-header-frame-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-asar-header-frame-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.mjs",
+    "bytes": 56,
+    "sha256": "147babda5f6e27730953c44955210e25f71c9de046b32c0f089567081caa74a2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521979985",
+      "uid": "501",
+      "mode": "33152",
+      "size": "56",
+      "mtimeNs": "1793760739131711103",
+      "ctimeNs": "1793760739131711103"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-header-frame-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.test.mjs",
+      "bytes": 728,
+      "sha256": "cfaef64133eda675683f2ebb75b4a69c8f9fdf8139e955f42e9627c142523152",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521979986",
+        "uid": "501",
+        "mode": "33152",
+        "size": "728",
+        "mtimeNs": "1793760739135451019",
+        "ctimeNs": "1793760739135451019"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: decodes a contained canonical header frame before payload reads\nnot ok 1 - decodes a contained canonical header frame before payload reads\n  ---\n  duration_ms: 0.881208\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    The bounded frame must expose its contained JSON span\n    + actual - expected\n    \n    + null\n    - {\n    -   dataStart: 24,\n    -   headerSize: 16,\n    -   headerStart: 8,\n    -   jsonBytes: 7,\n    -   jsonEndExclusive: 23,\n    -   jsonStart: 16,\n    -   paddingBytes: 1\n    - }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    headerSize: 16\n    jsonBytes: 7\n    paddingBytes: 1\n    headerStart: 8\n    jsonStart: 16\n    jsonEndExclusive: 23\n    dataStart: 24\n  actual: ~\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.test.mjs:8:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.513083\n",
+  "stderr": "",
+  "actualChildPid": 87765,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticInMemoryPrefixesOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
