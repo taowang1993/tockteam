@@ -1,0 +1,42 @@
+[
+  {
+    "id": "tockteam-qwzg.10.5.12.11",
+    "title": "Prepare Guarded Packaging for the Verified Mac Runtime",
+    "description": "Continue from clean main4b3724886d0389edbd056e3a6df765c8f65af857, product source0745183, admitted CPU buildc707/b317 and four-file stage refresh. Prepare a separately reviewed one-shot CPU-only private uninstalled macOS directory-package route using existing packaging helpers where safe. Read current package/build config, build-mac, raycast-private-mac-package, launcher-packaged-smoke exports and transitive helper effects as pinned DATA first. Current stock build-mac may install Electron/generate icons and writes release; private helper recursively copies shared stage, enables registry access and has its own unguarded owner, so neither is launch authority. No actual packaging, owner creation, GO, builder import, dependency acquisition, app/native launch, signing, old-owner traversal or PID/session query in this preparation task. Inventory exact current inputs/toolchain, private dependency/copy/link/signing effects, bounded output/cleanup/source guards and exceptions before implementation. Reuse accepted source/stage/gzip/tree/supervision/log libraries and enforce current composite stage authority: original gzip plus four approved output overrides, raw physical e38d99dba81374aa2a5b7e14752ba232af9bfa7eb022de16d9adc5740606f9e6, logicalrows e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485,292383entries2626608809B. Never rerun completed CPU build/stage refresh merely for packaging or expiry, invoke stock stage/resolver, silently adopt drift, overwrite old caches/release/user paths, or lower integrity/resource limits. Root owns architecture/security/final; Luna may do exact mechanical metadata/test work. Use meaningful private/pure TDD for any new nontrivial guard, exact safe Node selectors/concurrency4, strong all-three-reference review, report/owned small commit/export. Actual one-shot package execution needs a separate freshly pinned Root+strong GO after preparation checkpoint. GUI/native acceptance still requires missing supported extended_display+ownedCDP, no raw/main-display/CUA fallback; six completed human actions must not repeat. Full37groups131clausesEXACT3 exclusions+extras remains incomplete.",
+    "acceptance_criteria": "Pinned static source/effect inventory and exact expected package inputs without live dependency-tree integrity claims; clear eligible CPU-only packaging route or precisely evidenced missing prerequisite. Small tested guard/protocol changes if needed, bounded literal links/copy/sign/tool custody/source+dist+newstage before/after design, no saved PID authority, HOME preserved/no Keychain access. All-three-reference source/launch preparation review zero remaining, honest limitations, durable report/owned commit/export. No actual package or owner/GO creation during this preparation child; parent/full goal remains open.",
+    "notes": "Preparation IN_PROGRESS. Clean main8b2efc63. Wholefilechecker3239/fe7a2d4c SINGLEfullrange64KiBstream/bytes\u003c=8MiBbudgetbeforeguard/capturedSHA;actualmatchflagwholeFileSha256MatchedExpectedPin ONLY/provenanceAtomicCompletefalse/oldnestedfalsecontractsunmodified. RED41f4a8→GREENddeff4 SAME3152main+7NEWboundariesb52da2;8cases2successfulruns/noaggregate;59global46private. Main131413B/hash17127.../3reads7guards/nullcontent;actualNEW0file5069creator/0reads4guards/closedwriter+dir;5ASAR263030B/oneownedstreamdrift/wrongSHApreserved.24Git/30exports/bodies/F7/whitespace/cleanverified: /Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-whole-file-sha256-8b2efc63/report.md. Canonical816supersedes802. NEXTcombinedmembers+wholeSHAarchitectureMESSAGEONLYapprovedconditions/NOscope/codeyet:total8MiB/reservefilebytesBEFOREinitialmembersview/samecapturedpin/remainingwholepass/relativeSHAONLY/unverifiedcounts/provenanceAtomicCompletefalse. FreshconcreteRoot+strongfixtureGOrequired. Full37/131/EXACT3+extras/package/owner/provenanceOPEN,goalPAUSED/no mutation. KEEPWORKINGbeyondcheckpoints;Rootsolewriter/alljobsTERMINAL/bd--sandbox/freshFULLprimeaftercompaction/normal65536NEVERRAISE/no replay/unknownchangespreserve/no worktree/push.\n",
+    "status": "in_progress",
+    "priority": 2,
+    "issue_type": "task",
+    "assignee": "taowang",
+    "owner": "twang293@gmail.com",
+    "created_at": "2026-11-02T09:59:57Z",
+    "created_by": "taowang",
+    "updated_at": "2026-11-04T07:19:59Z",
+    "started_at": "2026-11-02T10:00:06Z",
+    "lease_expires_at": "2026-11-02T10:05:06Z",
+    "heartbeat_at": "2026-11-02T10:00:06Z",
+    "dependencies": [
+      {
+        "id": "tockteam-qwzg.10.5.12",
+        "title": "Verify Build Storage in the Mac App",
+        "description": "Verify the completed .10/.11 storage Desktop requests and management source in a coordinated fresh product build/package and private macOS Desktop/installed flow. Reuse owned extended_display launch/CDP and proof cleanup helpers. Show disabled/no-install availability, bounded sizing, deliberate cancellation/removal of fresh private first-party owned fixtures, busy/live/unknown preservation and complete shutdown. Current required extended_display tool is absent; no raw GUI/main-display/native/AppleEvents/user-app fallback is authorized. Installed app remains unchanged.",
+        "acceptance_criteria": "Fresh pinned build/package inventory, guarded app-scoped flow, canonical dark/no-skin1512x949 CSS at2x capture with route/content/geometry/error proof and allowlisted publication, full owned process cleanup and exact protected-file verification. No legacy temp adoption, user cache deletion, saved-process signaling, account/Keychain/clipboard effects, or replay of completed human native steps. Keep storage/full goal open until actual evidence or explicit accepted exception.",
+        "notes": "Finite child .3 CLOSED: committed source3f86 + evidencef31d4b91, actual3staticbundle savings5558B/requiredkeysretained,27focused/noEmit/all3reviews0, exactreportexport outputs/launcher-child-bundle-tables-f31d4b91/report.md. This is private CPU/static byte evidence only; parent actualMac/buildstorage/GUI/installed acceptance remainsOPEN. No rootproductbuild/stage/app/extensionexecution, no735.324ms or full-goal proof.",
+        "status": "open",
+        "priority": 2,
+        "issue_type": "task",
+        "owner": "twang293@gmail.com",
+        "created_at": "2026-10-31T09:32:10Z",
+        "created_by": "taowang",
+        "updated_at": "2026-11-01T23:41:19Z",
+        "dependency_type": "parent-child"
+      }
+    ],
+    "parent": "tockteam-qwzg.10.5.12",
+    "dependent_count": 0,
+    "dependency_count": 1,
+    "comment_count": 0,
+    "revision": "-5192730958693172632"
+  }
+]

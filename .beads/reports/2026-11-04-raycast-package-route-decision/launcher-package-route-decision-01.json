@@ -1,0 +1,446 @@
+{
+  "schema": "package-route-decision/v1",
+  "head": "48ceed7a14a235a9f6f464b68368e8f31aac5dfc",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "taskTitle": "Prepare Guarded Packaging for the Verified Mac Runtime",
+  "outcome": "missing-prerequisites-evidenced",
+  "preparationEvidenceComplete": true,
+  "preparationMayCloseAfterReviewedPublication": true,
+  "eligibleExecutablePackagingRoute": false,
+  "acceptanceAlternative": "Precisely evidenced missing prerequisite",
+  "references": [
+    {
+      "id": "layout",
+      "commit": "c551fcbf45e51cd8ad372554b8b3e5e89104edc6",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-layout-skeleton-c551fcbf/report.md",
+        "bytes": 7172,
+        "sha256": "5b9f44ac82d4890174ed0563177e359c1ca78ae1da6d243adce3cffaa6a708a0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521964805",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7172",
+          "mtimeNs": "1793744917559441130",
+          "ctimeNs": "1793744917559441130"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-layout-skeleton/report.md",
+          "bytes": 7172,
+          "sha256": "5b9f44ac82d4890174ed0563177e359c1ca78ae1da6d243adce3cffaa6a708a0",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521964548",
+            "uid": "501",
+            "mode": "33152",
+            "size": "7172",
+            "mtimeNs": "1793744872473965991",
+            "ctimeNs": "1793744872473965991"
+          }
+        }
+      }
+    },
+    {
+      "id": "selectors",
+      "commit": "a9579981271207986082141d0fb3dfaef7b04548",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-selectors-a9579981/report.md",
+        "bytes": 8628,
+        "sha256": "52dbacdd818caa8735ccc905190473c4d887743c6b8520682f574bb01245a73e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521967700",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8628",
+          "mtimeNs": "1793747417394362453",
+          "ctimeNs": "1793747417394362453"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-selectors/report.md",
+          "bytes": 8628,
+          "sha256": "52dbacdd818caa8735ccc905190473c4d887743c6b8520682f574bb01245a73e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521967461",
+            "uid": "501",
+            "mode": "33152",
+            "size": "8628",
+            "mtimeNs": "1793747332917120352",
+            "ctimeNs": "1793747332917120352"
+          }
+        }
+      }
+    },
+    {
+      "id": "manifest",
+      "commit": "90b92329bcc6cb499c43da4941a217bc5a52d447",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-manifest-90b92329/report.md",
+        "bytes": 7048,
+        "sha256": "f9cbdc9058b6c3325471a6e5f5a6b1079ba85589754a1a562d00cda33d298c3f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521971166",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7048",
+          "mtimeNs": "1793749422416093969",
+          "ctimeNs": "1793749422416093969"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-manifest/report.md",
+          "bytes": 7048,
+          "sha256": "f9cbdc9058b6c3325471a6e5f5a6b1079ba85589754a1a562d00cda33d298c3f",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521971029",
+            "uid": "501",
+            "mode": "33152",
+            "size": "7048",
+            "mtimeNs": "1793749351194345398",
+            "ctimeNs": "1793749351194345398"
+          }
+        }
+      }
+    },
+    {
+      "id": "selection",
+      "commit": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-selection-header-eea8d0b9/report.md",
+        "bytes": 4795,
+        "sha256": "fc684b3b4dca5878f7cd2c781ee056b404836e878e29a05a6653c2b460b71b8e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521973456",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4795",
+          "mtimeNs": "1793752557495133138",
+          "ctimeNs": "1793752557495133138"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-selection-header/report.md",
+          "bytes": 4795,
+          "sha256": "fc684b3b4dca5878f7cd2c781ee056b404836e878e29a05a6653c2b460b71b8e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521973263",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4795",
+            "mtimeNs": "1793752514501725357",
+            "ctimeNs": "1793752514501725357"
+          }
+        }
+      }
+    },
+    {
+      "id": "legacy_contract",
+      "commit": "17a4261d526b69426303b204796b7c21f2822efa",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-helper-contract-17a4261d/report.md",
+        "bytes": 5335,
+        "sha256": "ff68177706441e31c53abcc654e4f36f04b2a2a8c8b6ec6eb3ad78360bd15f5e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521975287",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5335",
+          "mtimeNs": "1793754067822076200",
+          "ctimeNs": "1793754067822076200"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-helper-contract/report.md",
+          "bytes": 5335,
+          "sha256": "ff68177706441e31c53abcc654e4f36f04b2a2a8c8b6ec6eb3ad78360bd15f5e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521975129",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5335",
+            "mtimeNs": "1793754019916531808",
+            "ctimeNs": "1793754019916531808"
+          }
+        }
+      }
+    },
+    {
+      "id": "static_inputs",
+      "commit": "32386f0829e52fdeca39d1ed20c3d3f855de44b2",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-static-input-32386f08/report.md",
+        "bytes": 4166,
+        "sha256": "a508c87d0dc181b59ecaf5cb0a3ca30a054f6690062e654b10c4b085fd7a0840",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521976209",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4166",
+          "mtimeNs": "1793755644242926249",
+          "ctimeNs": "1793755644242926249"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-static-input/report.md",
+          "bytes": 4166,
+          "sha256": "a508c87d0dc181b59ecaf5cb0a3ca30a054f6690062e654b10c4b085fd7a0840",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521976086",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4166",
+            "mtimeNs": "1793755642658449932",
+            "ctimeNs": "1793755642658449932"
+          }
+        }
+      }
+    },
+    {
+      "id": "combined",
+      "commit": "48ceed7a14a235a9f6f464b68368e8f31aac5dfc",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-small-asar-expected-sha256-48ceed7a/report.md",
+        "bytes": 5313,
+        "sha256": "59baee33f6627a443ab6a3e5d412643aba6c09446740c3908f1006ca209f4d8f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522007279",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5313",
+          "mtimeNs": "1793782892623026985",
+          "ctimeNs": "1793782892623026985"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-small-asar-expected-sha256/report.md",
+          "bytes": 5313,
+          "sha256": "59baee33f6627a443ab6a3e5d412643aba6c09446740c3908f1006ca209f4d8f",
+          "identity": {
+            "dev": "16777234",
+            "ino": "522007117",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5313",
+            "mtimeNs": "1793782834206439833",
+            "ctimeNs": "1793782834206439833"
+          }
+        }
+      }
+    }
+  ],
+  "referenceChecks": {
+    "name": "launcher-package-route-decision-reference-checks-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-route-decision-reference-checks-01.json",
+    "bytes": 11396,
+    "sha256": "564cf1f1c390bd7208edfbba5a30f6b4b78ef7f25666b0b725c76333d67a9c6a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522007580",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11396",
+      "mtimeNs": "1793783254863457710",
+      "ctimeNs": "1793783254863457710"
+    }
+  },
+  "issueSnapshot": {
+    "name": "launcher-package-current-preparation-issue-905.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-preparation-issue-905.json",
+    "bytes": 6742,
+    "sha256": "6f7bd05e286201e2f5d359bd742b12da23aeee66937ff71815a7818409f03667",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522006787",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6742",
+      "mtimeNs": "1793782496403830143",
+      "ctimeNs": "1793782496403830143"
+    }
+  },
+  "expectedInputEvidence": {
+    "product": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+    "cpuSource": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+    "cpuEvidence": "b31718ba56b94d6cccb80698af1cd2b66fe9bea6",
+    "stageRefresh": "4b372488",
+    "cpuRows": 225,
+    "cpuFiles": 207,
+    "cpuDirectories": 18,
+    "cpuFileBytes": 66656576,
+    "literalRuleMatches": {
+      "rules": 19,
+      "files": 149,
+      "directories": 6,
+      "adopted": false
+    },
+    "conservativeCpuView": {
+      "files": 207,
+      "directories": 18,
+      "adopted": false
+    },
+    "firstPartyPathRequirements": [
+      "bin/tockteam",
+      "client.d.ts",
+      "dist/client-api.js",
+      "dist/client.js",
+      "dist/cordis.patch.yml",
+      "dist/host.js",
+      "dist/main.js",
+      "dist/plugin.js",
+      "host.d.ts",
+      "package.json"
+    ],
+    "previouslyMatchedFirstPartyFiles": 10,
+    "previouslyMatchedFirstPartyBytes": 5242103,
+    "selectorCandidateCount": 10,
+    "manifestCandidateFields": 16,
+    "legacyPredeployFields": 19,
+    "referenceAssetPairs": 65,
+    "noticeRows": 4,
+    "extraResourcesEntries": 5,
+    "fullStageEntries": 292383,
+    "fullStageFileBytes": 2626608809,
+    "stageCopyCostAccepted": false
+  },
+  "blockers": [
+    {
+      "id": "dependency-alias",
+      "title": "Unresolved Dependency Alias",
+      "evidence": [
+        "layout",
+        "selectors",
+        "manifest"
+      ],
+      "fact": "Saved builder edge 279 (parentBuilder 110, union 183), electron-winstaller 5.4.0 → @electron/windows-sign optionalDependencies ^1.1.2, has no observed target.",
+      "required": "Establish a source-backed resolution or reviewed platform policy; do not invent an exemption, placeholder or successful resolution."
+    },
+    {
+      "id": "source-identities",
+      "title": "Source Root and Directory Identities",
+      "evidence": [
+        "layout"
+      ],
+      "fact": "330 saved roots, 548 present links, one unresolved alias and 1,603 structural path requirements form saved descriptors. Structural paths do not supply complete directory rows or current parent/root identities.",
+      "required": "Bind the chosen source projection to current outer-root and structural-directory identities and complete name listings under a separate bounded read-only scope."
+    },
+    {
+      "id": "selection",
+      "title": "Source Selection and Direct Selectors",
+      "evidence": [
+        "selectors",
+        "manifest",
+        "selection"
+      ],
+      "fact": "The 19 literal/trailing-/** root rules match 149 files and six directories; the conservative CPU view has 207 files and 18 directories. Ten dependency selectors and ten manifest requirements are separate saved candidates. None is adopted as effective selection.",
+      "required": "Choose an explicit owned physical-name and source policy, bind direct selectors to it, and keep staged resources/dependencies/tool trees distinct."
+    },
+    {
+      "id": "payload-seals",
+      "title": "Complete Selected Payload Seals",
+      "evidence": [
+        "manifest",
+        "static_inputs"
+      ],
+      "fact": "Ten first-party files totaling 5,242,103 bytes matched prior seals once. Historical CPU metadata has 225 rows, 207 files, 18 directories and 66,656,576 file bytes; 65 asset reference hashes match historical metadata. This is not current complete package-source coverage.",
+      "required": "After policy choice, authenticate all selected payloads and required notices/resources against accepted authority without replaying spent observations."
+    },
+    {
+      "id": "destination",
+      "title": "Complete Destination Inventory",
+      "evidence": [
+        "layout",
+        "selectors"
+      ],
+      "fact": "The copier returns provisional results and requires independent destination readback and exact tree acceptance. No materialized package tree or accepted destination inventory exists.",
+      "required": "Define exact destination rows/literal links and independently verify every copied body and complete names under an owned future scope."
+    },
+    {
+      "id": "manifest-config",
+      "title": "Application Manifest and Builder Configuration",
+      "evidence": [
+        "manifest",
+        "legacy_contract"
+      ],
+      "fact": "The 16-field proposed manifest and 19-field legacy predeploy mirror differ in files, scripts and packageManager; both remain unadopted. No final deployed manifest or effective builder selection is established.",
+      "required": "Adopt an explicit input/config contract. Omit the legacy afterPack hook; any signing stays a separately reviewed owned phase."
+    },
+    {
+      "id": "tool-and-inspection",
+      "title": "Tool Custody and Complete Package Inspection",
+      "evidence": [
+        "layout",
+        "selectors",
+        "legacy_contract",
+        "static_inputs",
+        "combined"
+      ],
+      "fact": "Electron distribution, private offline production/builder trees, exact tool exports, source/core/stage composition, full-copy cost, supervision and complete static package inspection remain open. The new combined inspector supplies finite small-archive synthetic evidence.",
+      "required": "Bind exact trusted tools/distribution/resources, ownership and bounded lifecycle, unique executable selection and complete inspection to the chosen package route before a fresh execution review."
+    }
+  ],
+  "rejectedRoute": {
+    "legacyHelperOrPrivateWrapperImport": false,
+    "legacyCreatePackageInput": false,
+    "legacyRunPnpm": false,
+    "legacyAfterPack": false,
+    "reason": "Imports and preparation have effects; pnpm deploy copies/acquires; afterPack invokes codesign without a bounded explicit timeout. staticOnly is not an inert import guarantee.",
+    "sourceTextRetention": {
+      "retainedBytes": 22156,
+      "phaseBudget": 44000,
+      "originalHelperBytes": 69722,
+      "allFiveOneShotPassesSpent": true,
+      "wholeBufferReaderIncidentAdopted": false
+    }
+  },
+  "finiteVerifierEvidence": {
+    "combinedCodeBytes": 5398,
+    "mainTestBytes": 4733,
+    "genuineCycles": {
+      "global": 60,
+      "currentPrivate": 47
+    },
+    "passingCases": 9,
+    "passingChildExecutions": 2,
+    "noAggregateRunClaim": true,
+    "onlyFreshSyntheticNewExecution": true,
+    "totalBudgetMaximum": 8388608,
+    "completeInspectorAdmitted": false
+  },
+  "nextOperationalStep": "Choose an owned source-selection policy, then obtain a separately reviewed bounded read-only inventory for that policy before source materialization.",
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "physicalClosureAdmitted": false,
+  "copyEligible": false,
+  "copyOrMaterializationAdmitted": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "parentPackagingComplete": false,
+  "wholeGoalComplete": false,
+  "goalStatusUnchanged": "paused",
+  "originalSourceOrPayloadQueriedForDecision": false,
+  "normalRetainedFileCap": 65536
+}

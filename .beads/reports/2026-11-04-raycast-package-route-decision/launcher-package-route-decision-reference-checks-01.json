@@ -1,0 +1,294 @@
+{
+  "schema": "package-route-reference-checks/v1",
+  "head": "48ceed7a14a235a9f6f464b68368e8f31aac5dfc",
+  "references": [
+    {
+      "id": "layout",
+      "commit": "c551fcbf45e51cd8ad372554b8b3e5e89104edc6",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-layout-skeleton-c551fcbf/report.md",
+        "bytes": 7172,
+        "sha256": "5b9f44ac82d4890174ed0563177e359c1ca78ae1da6d243adce3cffaa6a708a0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521964805",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7172",
+          "mtimeNs": "1793744917559441130",
+          "ctimeNs": "1793744917559441130"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-layout-skeleton/report.md",
+          "bytes": 7172,
+          "sha256": "5b9f44ac82d4890174ed0563177e359c1ca78ae1da6d243adce3cffaa6a708a0",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521964548",
+            "uid": "501",
+            "mode": "33152",
+            "size": "7172",
+            "mtimeNs": "1793744872473965991",
+            "ctimeNs": "1793744872473965991"
+          }
+        }
+      },
+      "committedPath": ".beads/reports/2026-11-04-raycast-package-private-layout-skeleton/report.md",
+      "gitBlob": "d53381e705794ae15d36ed9844e89eae7af9800b",
+      "exportBodyMatchesCommittedBody": true,
+      "originalRepoPhysicalIdentityRechecked": false
+    },
+    {
+      "id": "selectors",
+      "commit": "a9579981271207986082141d0fb3dfaef7b04548",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-selectors-a9579981/report.md",
+        "bytes": 8628,
+        "sha256": "52dbacdd818caa8735ccc905190473c4d887743c6b8520682f574bb01245a73e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521967700",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8628",
+          "mtimeNs": "1793747417394362453",
+          "ctimeNs": "1793747417394362453"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-selectors/report.md",
+          "bytes": 8628,
+          "sha256": "52dbacdd818caa8735ccc905190473c4d887743c6b8520682f574bb01245a73e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521967461",
+            "uid": "501",
+            "mode": "33152",
+            "size": "8628",
+            "mtimeNs": "1793747332917120352",
+            "ctimeNs": "1793747332917120352"
+          }
+        }
+      },
+      "committedPath": ".beads/reports/2026-11-04-raycast-package-private-app-selectors/report.md",
+      "gitBlob": "f0ddc693ad5fddbd2516cf9f45172c7367465c9a",
+      "exportBodyMatchesCommittedBody": true,
+      "originalRepoPhysicalIdentityRechecked": false
+    },
+    {
+      "id": "manifest",
+      "commit": "90b92329bcc6cb499c43da4941a217bc5a52d447",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-manifest-90b92329/report.md",
+        "bytes": 7048,
+        "sha256": "f9cbdc9058b6c3325471a6e5f5a6b1079ba85589754a1a562d00cda33d298c3f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521971166",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7048",
+          "mtimeNs": "1793749422416093969",
+          "ctimeNs": "1793749422416093969"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-manifest/report.md",
+          "bytes": 7048,
+          "sha256": "f9cbdc9058b6c3325471a6e5f5a6b1079ba85589754a1a562d00cda33d298c3f",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521971029",
+            "uid": "501",
+            "mode": "33152",
+            "size": "7048",
+            "mtimeNs": "1793749351194345398",
+            "ctimeNs": "1793749351194345398"
+          }
+        }
+      },
+      "committedPath": ".beads/reports/2026-11-04-raycast-package-private-app-manifest/report.md",
+      "gitBlob": "6573e390cbedaaf78799299190fced700e8624b3",
+      "exportBodyMatchesCommittedBody": true,
+      "originalRepoPhysicalIdentityRechecked": false
+    },
+    {
+      "id": "selection",
+      "commit": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-selection-header-eea8d0b9/report.md",
+        "bytes": 4795,
+        "sha256": "fc684b3b4dca5878f7cd2c781ee056b404836e878e29a05a6653c2b460b71b8e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521973456",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4795",
+          "mtimeNs": "1793752557495133138",
+          "ctimeNs": "1793752557495133138"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-selection-header/report.md",
+          "bytes": 4795,
+          "sha256": "fc684b3b4dca5878f7cd2c781ee056b404836e878e29a05a6653c2b460b71b8e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521973263",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4795",
+            "mtimeNs": "1793752514501725357",
+            "ctimeNs": "1793752514501725357"
+          }
+        }
+      },
+      "committedPath": ".beads/reports/2026-11-04-raycast-package-private-app-selection-header/report.md",
+      "gitBlob": "8d67a94048e1619ad8cacf88ea0228fa43e8c5fb",
+      "exportBodyMatchesCommittedBody": true,
+      "originalRepoPhysicalIdentityRechecked": false
+    },
+    {
+      "id": "legacy_contract",
+      "commit": "17a4261d526b69426303b204796b7c21f2822efa",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-helper-contract-17a4261d/report.md",
+        "bytes": 5335,
+        "sha256": "ff68177706441e31c53abcc654e4f36f04b2a2a8c8b6ec6eb3ad78360bd15f5e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521975287",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5335",
+          "mtimeNs": "1793754067822076200",
+          "ctimeNs": "1793754067822076200"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-helper-contract/report.md",
+          "bytes": 5335,
+          "sha256": "ff68177706441e31c53abcc654e4f36f04b2a2a8c8b6ec6eb3ad78360bd15f5e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521975129",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5335",
+            "mtimeNs": "1793754019916531808",
+            "ctimeNs": "1793754019916531808"
+          }
+        }
+      },
+      "committedPath": ".beads/reports/2026-11-04-raycast-package-private-app-helper-contract/report.md",
+      "gitBlob": "9aedf3a670d4ba383e0e1b2925adc98b331c703f",
+      "exportBodyMatchesCommittedBody": true,
+      "originalRepoPhysicalIdentityRechecked": false
+    },
+    {
+      "id": "static_inputs",
+      "commit": "32386f0829e52fdeca39d1ed20c3d3f855de44b2",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-private-app-static-input-32386f08/report.md",
+        "bytes": 4166,
+        "sha256": "a508c87d0dc181b59ecaf5cb0a3ca30a054f6690062e654b10c4b085fd7a0840",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521976209",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4166",
+          "mtimeNs": "1793755644242926249",
+          "ctimeNs": "1793755644242926249"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-private-app-static-input/report.md",
+          "bytes": 4166,
+          "sha256": "a508c87d0dc181b59ecaf5cb0a3ca30a054f6690062e654b10c4b085fd7a0840",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521976086",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4166",
+            "mtimeNs": "1793755642658449932",
+            "ctimeNs": "1793755642658449932"
+          }
+        }
+      },
+      "committedPath": ".beads/reports/2026-11-04-raycast-package-private-app-static-input/report.md",
+      "gitBlob": "84ae611819e429837c58a95842fed44c98a73df8",
+      "exportBodyMatchesCommittedBody": true,
+      "originalRepoPhysicalIdentityRechecked": false
+    },
+    {
+      "id": "combined",
+      "commit": "48ceed7a14a235a9f6f464b68368e8f31aac5dfc",
+      "pin": {
+        "name": "report.md",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-package-small-asar-expected-sha256-48ceed7a/report.md",
+        "bytes": 5313,
+        "sha256": "59baee33f6627a443ab6a3e5d412643aba6c09446740c3908f1006ca209f4d8f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522007279",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5313",
+          "mtimeNs": "1793782892623026985",
+          "ctimeNs": "1793782892623026985"
+        },
+        "source": {
+          "name": "report.md",
+          "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-04-raycast-package-small-asar-expected-sha256/report.md",
+          "bytes": 5313,
+          "sha256": "59baee33f6627a443ab6a3e5d412643aba6c09446740c3908f1006ca209f4d8f",
+          "identity": {
+            "dev": "16777234",
+            "ino": "522007117",
+            "uid": "501",
+            "mode": "33152",
+            "size": "5313",
+            "mtimeNs": "1793782834206439833",
+            "ctimeNs": "1793782834206439833"
+          }
+        }
+      },
+      "committedPath": ".beads/reports/2026-11-04-raycast-package-small-asar-expected-sha256/report.md",
+      "gitBlob": "694a89b4efb215806ca9fdcb0ba467ae6deb58ae",
+      "exportBodyMatchesCommittedBody": true,
+      "originalRepoPhysicalIdentityRechecked": false
+    }
+  ],
+  "issueSnapshot": {
+    "name": "launcher-package-current-preparation-issue-905.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-preparation-issue-905.json",
+    "bytes": 6742,
+    "sha256": "6f7bd05e286201e2f5d359bd742b12da23aeee66937ff71815a7818409f03667",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522006787",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6742",
+      "mtimeNs": "1793782496403830143",
+      "ctimeNs": "1793782496403830143"
+    }
+  },
+  "issueIsHistoricalPreparationSnapshot": true,
+  "allSevenExportedReportsAndCommittedBodiesMatched": true,
+  "originalSourceOrPayloadQueried": false,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
