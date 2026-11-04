@@ -1,0 +1,313 @@
+{
+  "schema": "asar-integrity-declaration-catalog/v1",
+  "head": "c2f9f650f678eca19b5f86e71d39b5f2847ef27a",
+  "inputs": [
+    {
+      "name": "launcher-package-asar-integrity-declaration-source-facts-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-source-facts-01.json",
+      "bytes": 1056,
+      "sha256": "501e6c13c942cf75d48307c2c2abbbb7543820156b900571dda7c7f2c7283b04",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990249",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1056",
+        "mtimeNs": "1793767836063430144",
+        "ctimeNs": "1793767836063430144"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-scope-01.json",
+      "bytes": 3360,
+      "sha256": "ec5aafbd2ea284afbf5fac921ba23084c94335acb0b607bbc5b2165446339c32",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990250",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3360",
+        "mtimeNs": "1793767836067856611",
+        "ctimeNs": "1793767836067856611"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+      "bytes": 2195,
+      "sha256": "092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990275",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2195",
+        "mtimeNs": "1793768221639083886",
+        "ctimeNs": "1793768221639083886"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-stub-before-green-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-stub-before-green-01.mjs",
+      "bytes": 57,
+      "sha256": "1e72232bdb15154a2fddde0e7713f34c15e3f98935830b1d2c0ea127e65669c6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990553",
+        "uid": "501",
+        "mode": "33152",
+        "size": "57",
+        "mtimeNs": "1793768221635568669",
+        "ctimeNs": "1793768221635568669"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-implementation-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-implementation-syntax-01.json",
+      "bytes": 458,
+      "sha256": "51aca1116f1e07fc663461309dbf2622327850c5b396932ba5edc8c9e534c6d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990554",
+        "uid": "501",
+        "mode": "33152",
+        "size": "458",
+        "mtimeNs": "1793768221663103650",
+        "ctimeNs": "1793768221663103650"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.test.mjs",
+      "bytes": 1091,
+      "sha256": "c812ef3f6cee7b86378f9964e0025cf818351b25998f0a3035148a61c74dd7d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990276",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1091",
+        "mtimeNs": "1793768016439627519",
+        "ctimeNs": "1793768016439627519"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-main-unexecuted-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-main-unexecuted-01.test.mjs",
+      "bytes": 900,
+      "sha256": "0b274fc8d1246e87ba950e943a8522024ed9416e19b40b73ffdc3435023fa239",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990444",
+        "uid": "501",
+        "mode": "33152",
+        "size": "900",
+        "mtimeNs": "1793768016436232429",
+        "ctimeNs": "1793768016436232429"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-pretest-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-pretest-syntax-01.json",
+      "bytes": 489,
+      "sha256": "b78284f24f2ffb8a7830ecd0f1cfdb761322908493e0dde2be40128514a15223",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990277",
+        "uid": "501",
+        "mode": "33152",
+        "size": "489",
+        "mtimeNs": "1793767875971894367",
+        "ctimeNs": "1793767875971894367"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-pretest-syntax-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-pretest-syntax-02.json",
+      "bytes": 466,
+      "sha256": "0efa190cac3303ae5a9906e939252906a662a3e81cc0ed49fd047d309cd85f6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990445",
+        "uid": "501",
+        "mode": "33152",
+        "size": "466",
+        "mtimeNs": "1793768016464942197",
+        "ctimeNs": "1793768016464942197"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+      "bytes": 4716,
+      "sha256": "1c6f432785d06af8b219c0de94cf04d0b11418f5617e30bc69b233dc7d44160a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990660",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4716",
+        "mtimeNs": "1793768477915573757",
+        "ctimeNs": "1793768477915573757"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-boundaries-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-syntax-01.json",
+      "bytes": 488,
+      "sha256": "5f255e5748454bd783e6faca0b641403d200d682434402afb1ae93aba0473e7f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990661",
+        "uid": "501",
+        "mode": "33152",
+        "size": "488",
+        "mtimeNs": "1793768477941551270",
+        "ctimeNs": "1793768477941551270"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-red-01.json",
+      "bytes": 3382,
+      "sha256": "452ce62626f4c9bd4a1b5c3b8a93efaab9d47956ac09a07210bb70c870105ea9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990520",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3382",
+        "mtimeNs": "1793768168395219735",
+        "ctimeNs": "1793768168395219735"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-green-01.json",
+      "bytes": 2647,
+      "sha256": "ca57becdc9feef0a644686bdb8d8c43b80b8ce62023cbece9082d9af717ce160",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990618",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2647",
+        "mtimeNs": "1793768335936954372",
+        "ctimeNs": "1793768335936954372"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-boundaries-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-raw-01.json",
+      "bytes": 3638,
+      "sha256": "23d92cfe7bdacbf864f2342ac72baf85959457330602d7247ab2fbab7f6ab664",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990876",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3638",
+        "mtimeNs": "1793768801666254344",
+        "ctimeNs": "1793768801666254344"
+      }
+    },
+    {
+      "name": "launcher-package-file-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+      "bytes": 9360,
+      "sha256": "86c7e83f1bc51bec0385a9bc2e0a51c45d0d3dfedd736ac76ab20902c192d74a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9360",
+        "mtimeNs": "1793617478953391683",
+        "ctimeNs": "1793617478953391683"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-main-tdd-history-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-main-tdd-history-01.json",
+      "bytes": 35976,
+      "sha256": "02b9f3384cbea20914c8ed0ffcf70a5f5987ddfbe8f1db0b1edfa4993fc50ab0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990934",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35976",
+        "mtimeNs": "1793768914017760747",
+        "ctimeNs": "1793768914017760747"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-boundary-tdd-history-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundary-tdd-history-01.json",
+      "bytes": 13602,
+      "sha256": "368b5f0770c76799e0c5b424e7c0e7d736ddfbbd641e3435f25c5b78864653b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990935",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13602",
+        "mtimeNs": "1793768914022144090",
+        "ctimeNs": "1793768914022144090"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-root-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-root-review-01.json",
+      "bytes": 5360,
+      "sha256": "38fef4c39b1d29fd0722f74b6d22375a106b2833ebd22dd00f5c34bef6e5ddfc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990936",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5360",
+        "mtimeNs": "1793768914025874056",
+        "ctimeNs": "1793768914025874056"
+      }
+    },
+    {
+      "name": "launcher-package-asar-integrity-declaration-report-01.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-report-01.md",
+      "bytes": 3740,
+      "sha256": "79ea955726b2080485d31896e2151268a9c34975ce30f35924fc94d05575c91c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990937",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3740",
+        "mtimeNs": "1793768914030055398",
+        "ctimeNs": "1793768914030055398"
+      }
+    }
+  ],
+  "passingCases": 6,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "genuineCycles": {
+    "new": 1,
+    "global": 55,
+    "currentPrivate": 42
+  },
+  "normalRetainedFileCap": 65536,
+  "finiteIntegrityDeclarationEvidenceAccepted": true,
+  "producerOrTestsReplayed": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

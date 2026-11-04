@@ -1,0 +1,73 @@
+{
+  "schema": "asar-integrity-declaration-preparation-scope/v1",
+  "head": "c2f9f650f678eca19b5f86e71d39b5f2847ef27a",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "api": "normalizeAsarIntegrity({memberBytes,integrity})",
+  "purpose": "Pure bounded normalization of declared metadata before future actual member hashing.",
+  "inputTrust": "Caller-authenticated normalized JSON records/scalars/ordinary arrays; no arbitrary JS/getter/Proxy or concurrent mutation guarantee.",
+  "request": "Exactly ownmemberBytes andintegrity",
+  "memberBytes": "Nonnegative safeinteger number, rejectnegativezero",
+  "integrity": {
+    "exactOwnKeys": [
+      "algorithm",
+      "hash",
+      "blockSize",
+      "blocks"
+    ],
+    "algorithm": "SHA256",
+    "hash": "Primitive string exactly64 lowercasehex characters",
+    "blockSize": "Positive safeinteger, rejectnegativezero; counterONLY. Do not enforce currentwriter4MiBdefault or reader8MiBlimit, no bufferallocationfromblockSize.",
+    "blocks": "Ordinary Array with exact required count; each own element is primitive64lowercasehex"
+  },
+  "blockCount": {
+    "arithmetic": "BigInt max(1,ceil(memberBytes/blockSize))",
+    "maximum": 1024,
+    "checkBeforeIterationOrCopy": true
+  },
+  "encodedCap": {
+    "maximumBytes": 65536,
+    "returnedDeclarationOnly": true,
+    "checkBeforeOutputArrayAllocation": true,
+    "formula": "JSON.stringify({algorithm:'SHA256',hash,blockSize,blocks:[]}).length +67*n-1 for n>=1 and validated64ASCIIhex strings; includes quotes, commas, brackets, numberdigits and fixedkeys.",
+    "arithmetic": {
+      "emptyDeclarationAsciiBytes": 122,
+      "maxWithinCap": 976,
+      "bytes976": 65513,
+      "bytes977": 65580,
+      "bytes1024": 68729,
+      "allHashesValidatedAscii64BeforeAdoption": true,
+      "cap": 65536
+    }
+  },
+  "consistency": {
+    "empty": "For memberBytes0 require known emptySHA256 globally and in its oneblock.",
+    "singleBlock": "If count1 require hash===blocks[0].",
+    "multipleBlocks": "Do not derive whole digest from block digests.",
+    "meaning": "Declaration consistency ONLY; suppliedmemberBytes may itself be unverified."
+  },
+  "result": "EXACTfrozen{algorithm,hash,blockSize,blocks}; copied/frozenblocks, no inputreferences mutated.",
+  "verification": [
+    "Meaningful nullstubRED then samemainGREEN on two-block declaration plus inconsistent singleblock rejection",
+    "Exact fields, algorithms, hash/counter/array shapes and negativezero",
+    "BigInt count boundaries beforeiteration/copy; exact blockcount/serialized limits",
+    "Empty/single/multiple-block declaration consistency",
+    "Detached frozen output and unchangedinput"
+  ],
+  "ioPolicy": "No imports, filesystem, archive reads, actual hash computation or thirdpartycode.",
+  "notEstablished": [
+    "Actual member bytes or hash correctness",
+    "Source provenance or expected inventory",
+    "Current dependencyversion or producer policy beyond observed facts",
+    "Missing-integrity policy",
+    "Largeheader/memberstreaming/fullinspector/package authority"
+  ],
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,244 @@
+{
+  "schema": "asar-integrity-declaration-boundary-tdd-history/v1",
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "archiveOnly": true,
+  "notReplayAuthorization": true,
+  "completeInspectorAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "commonPreludeSameAsMainHistory": true,
+  "wrapperSameAsMainHistory": true,
+  "config": {
+    "phase": "BOUNDARIES01",
+    "module": {
+      "name": "launcher-package-asar-integrity-declaration-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+      "bytes": 2195,
+      "sha256": "092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990275",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2195",
+        "mtimeNs": "1793768221639083886",
+        "ctimeNs": "1793768221639083886"
+      }
+    },
+    "protectedInputs": [
+      {
+        "name": "launcher-package-asar-integrity-declaration-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-scope-01.json",
+        "bytes": 3360,
+        "sha256": "ec5aafbd2ea284afbf5fac921ba23084c94335acb0b607bbc5b2165446339c32",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990250",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3360",
+          "mtimeNs": "1793767836067856611",
+          "ctimeNs": "1793767836067856611"
+        }
+      },
+      {
+        "name": "launcher-package-asar-integrity-declaration-source-facts-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-source-facts-01.json",
+        "bytes": 1056,
+        "sha256": "501e6c13c942cf75d48307c2c2abbbb7543820156b900571dda7c7f2c7283b04",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990249",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1056",
+          "mtimeNs": "1793767836063430144",
+          "ctimeNs": "1793767836063430144"
+        }
+      },
+      {
+        "name": "launcher-package-asar-integrity-declaration-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.test.mjs",
+        "bytes": 1091,
+        "sha256": "c812ef3f6cee7b86378f9964e0025cf818351b25998f0a3035148a61c74dd7d1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990276",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1091",
+          "mtimeNs": "1793768016439627519",
+          "ctimeNs": "1793768016439627519"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "name": "launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+        "bytes": 4716,
+        "sha256": "1c6f432785d06af8b219c0de94cf04d0b11418f5617e30bc69b233dc7d44160a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990660",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4716",
+          "mtimeNs": "1793768477915573757",
+          "ctimeNs": "1793768477915573757"
+        }
+      }
+    ],
+    "rawName": "launcher-package-asar-integrity-declaration-boundaries-raw-01.json",
+    "expectedStatus": 0,
+    "expectedTests": 5,
+    "expectedPass": 5,
+    "expectedFail": 0
+  },
+  "actualToolReturn": {
+    "chunk_id": "aca7b3",
+    "wall_time_seconds": 0.121166,
+    "exit_code": 0,
+    "original_token_count": 680,
+    "output": "{\"raw\":{\"name\":\"launcher-package-asar-integrity-declaration-boundaries-raw-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-raw-01.json\",\"bytes\":3638,\"sha256\":\"23d92cfe7bdacbf864f2342ac72baf85959457330602d7247ab2fbab7f6ab664\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521990876\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3638\",\"mtimeNs\":\"1793768801666254344\",\"ctimeNs\":\"1793768801666254344\"}}}\nTAP version 13\n# Subtest: requires exact records and bounded primitive hash, counter and array fields\nok 1 - requires exact records and bounded primitive hash, counter and array fields\n  ---\n  duration_ms: 1.183625\n  type: 'test'\n  ...\n# Subtest: checks empty and single-block declarations without deriving multi-block file hashes\nok 2 - checks empty and single-block declarations without deriving multi-block file hashes\n  ---\n  duration_ms: 0.376458\n  type: 'test'\n  ...\n# Subtest: uses exact ceiling counts and rejects oversized counts before iteration or copying\nok 3 - uses exact ceiling counts and rejects oversized counts before iteration or copying\n  ---\n  duration_ms: 0.136667\n  type: 'test'\n  ...\n# Subtest: keeps the serialized declaration within65536 bytes independently of the1024-block ceiling\nok 4 - keeps the serialized declaration within65536 bytes independently of the1024-block ceiling\n  ---\n  duration_ms: 0.299625\n  type: 'test'\n  ...\n# Subtest: returns exactly detached frozen metadata while preserving the source and block order\nok 5 - returns exactly detached frozen metadata while preserving the source and block order\n  ---\n  duration_ms: 0.144\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.459458\n\n{\"phase\":\"BOUNDARIES01\",\"acceptedExpectedOutcome\":true,\"module\":{\"name\":\"launcher-package-asar-integrity-declaration-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs\",\"bytes\":2195,\"sha256\":\"092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521990275\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2195\",\"mtimeNs\":\"1793768221639083886\",\"ctimeNs\":\"1793768221639083886\"}},\"tests\":5,\"passed\":5,\"failed\":0,\"raw\":{\"name\":\"launcher-package-asar-integrity-declaration-boundaries-raw-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-raw-01.json\",\"bytes\":3638,\"sha256\":\"23d92cfe7bdacbf864f2342ac72baf85959457330602d7247ab2fbab7f6ab664\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521990876\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3638\",\"mtimeNs\":\"1793768801666254344\",\"ctimeNs\":\"1793768801666254344\"}}}\n"
+  },
+  "raw": {
+    "name": "launcher-package-asar-integrity-declaration-boundaries-raw-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-raw-01.json",
+    "bytes": 3638,
+    "sha256": "23d92cfe7bdacbf864f2342ac72baf85959457330602d7247ab2fbab7f6ab664",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521990876",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3638",
+      "mtimeNs": "1793768801666254344",
+      "ctimeNs": "1793768801666254344"
+    }
+  },
+  "boundaryWriterActualReturn": {
+    "chunk_id": "f7b6be",
+    "wall_time_seconds": 0.000006125,
+    "exit_code": 0,
+    "original_token_count": 230,
+    "output": "{\"test\":{\"name\":\"launcher-package-asar-integrity-declaration-boundaries-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs\",\"bytes\":4716,\"sha256\":\"1c6f432785d06af8b219c0de94cf04d0b11418f5617e30bc69b233dc7d44160a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521990660\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4716\",\"mtimeNs\":\"1793768477915573757\",\"ctimeNs\":\"1793768477915573757\"}},\"syntax\":{\"name\":\"launcher-package-asar-integrity-declaration-boundaries-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-syntax-01.json\",\"bytes\":488,\"sha256\":\"5f255e5748454bd783e6faca0b641403d200d682434402afb1ae93aba0473e7f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521990661\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"488\",\"mtimeNs\":\"1793768477941551270\",\"ctimeNs\":\"1793768477941551270\"}}}\n"
+  },
+  "rootPreexecutionReview": {
+    "decision": "ONE first exact boundary run approved subject to independent strong review",
+    "codeUnchanged": true,
+    "testPin": {
+      "name": "launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+      "bytes": 4716,
+      "sha256": "1c6f432785d06af8b219c0de94cf04d0b11418f5617e30bc69b233dc7d44160a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990660",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4716",
+        "mtimeNs": "1793768477915573757",
+        "ctimeNs": "1793768477915573757"
+      }
+    },
+    "refs": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "checks": [
+      "Five isolated tests use only normalized synthetic metadata and Node assertions, no file effects or original archive",
+      "unsafe counters otherwise have compatible shape/count/hash consistency; negative zero member otherwise valid empty input",
+      "singleblock mismatch uses valid a/b hex so cannot be masked by hexadecimal rejection",
+      "976 block exact serialized65513 versus97765580/102468729; output<=65536 remains independent of1024 ceiling",
+      "Expectedcount check precedes array shape/copy; sparse hole test has correct count and length",
+      "Source snapshot before call, independent reversed c/b sentinels, output/source noalias/freeze/input mutation separation"
+    ],
+    "genuineCycles": 55,
+    "privateCycles": 42,
+    "noAdditionalRed": true
+  },
+  "strongPreexecutionReview": {
+    "reviewer": "/root/tool_namespace_leaf_review_fresh",
+    "references": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "decision": "ONE exact-file first boundary run recommended",
+    "materialFindings": [],
+    "verifiedPins": {
+      "test": {
+        "name": "launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+        "bytes": 4716,
+        "sha256": "1c6f432785d06af8b219c0de94cf04d0b11418f5617e30bc69b233dc7d44160a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990660",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4716",
+          "mtimeNs": "1793768477915573757",
+          "ctimeNs": "1793768477915573757"
+        }
+      },
+      "syntax": {
+        "name": "launcher-package-asar-integrity-declaration-boundaries-syntax-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-syntax-01.json",
+        "bytes": 488,
+        "sha256": "5f255e5748454bd783e6faca0b641403d200d682434402afb1ae93aba0473e7f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990661",
+          "uid": "501",
+          "mode": "33152",
+          "size": "488",
+          "mtimeNs": "1793768477941551270",
+          "ctimeNs": "1793768477941551270"
+        }
+      }
+    },
+    "reviewText": "The boundary suite is clear for one exact run. Invalid safe-integer/negative-zero cases are isolated with otherwise-consistent metadata; exact ceiling/count-limit cases precede iteration;976 serializes65513 versus977/1024 rejected by independent cap. Empty/single/multiple, sparse array, order, detached freeze, safe-integer extremes covered; bounded synthetic metadata only; did not execute."
+  },
+  "rootNoIoLunaDraftVerification": {
+    "lunaPerformedNoIo": true,
+    "draftNotWrittenOrExecuted": true,
+    "rootCorrectedBeforeWrite": [
+      "Luna's inconsistent single-block test used g/h non-hex hashes, which would mask the intended equality check; changed to valid a/b digests.",
+      "Unsafe member/block-size and negativezero tests use otherwise-compatible counts/empty declarations to reduce masking."
+    ],
+    "rootAdded": [
+      "Missing fields and primitive type/hash boundaries",
+      "BigInt ceiling/count cap and sparse array rejection",
+      "976valid/977and1024serialized-cap rejection"
+    ],
+    "notGenuineRed": true
+  },
+  "strongPostExecutionReview": {
+    "reviewer": "/root/tool_namespace_leaf_review_fresh",
+    "references": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "materialFindingCount": 0,
+    "rawPinsMatched": true,
+    "sameMainRedGreen": true,
+    "implementationUnchangedAfterFirstGreen": true,
+    "passingCases": 6,
+    "passingChildExecutions": 2,
+    "noCombinedRunClaim": true,
+    "syntheticIntegrityMetadataOnly": true,
+    "actualContentVerified": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false,
+    "summary": "RED expected detached-declaration assertion on nullstub; GREEN same1091main with2195code; boundary5/5 unchangedcode. No material findings. Historical selected-payload hashes remain separate."
+  },
+  "passingCases": 5,
+  "passingChildExecutions": 1,
+  "noAdditionalGenuineRed": true,
+  "allFinishedHandlesRetired": true
+}

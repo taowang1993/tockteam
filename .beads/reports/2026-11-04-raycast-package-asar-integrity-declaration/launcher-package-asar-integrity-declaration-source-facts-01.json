@@ -1,0 +1,27 @@
+{
+  "schema": "asar-integrity-declaration-source-facts/v1",
+  "officialSource": {
+    "url": "https://raw.githubusercontent.com/electron/asar/main/src/integrity.ts",
+    "observedLines": [
+      4,
+      13,
+      15,
+      59,
+      61,
+      72
+    ],
+    "facts": [
+      "The declaration has algorithm, hash, blockSize and blocks.",
+      "The current writer uses SHA256 with a4MiB default block size.",
+      "Stream and buffer writers emit one empty-byte digest block for a zero-byte member.",
+      "A nonempty member has ceil(memberBytes/blockSize) block digests; one-block and file digests cover the same bytes."
+    ],
+    "currentProjectDependencyVersionBindingEstablished": false,
+    "noUpstreamModuleLoaded": true
+  },
+  "inference": "Empty and single-block digest equality is declaration consistency from supplied size, not verification of source content.",
+  "emptySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

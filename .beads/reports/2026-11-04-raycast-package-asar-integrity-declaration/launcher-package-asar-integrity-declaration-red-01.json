@@ -1,0 +1,73 @@
+{
+  "schema": "asar-integrity-declaration-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-asar-integrity-declaration-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+    "bytes": 57,
+    "sha256": "1e72232bdb15154a2fddde0e7713f34c15e3f98935830b1d2c0ea127e65669c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521990275",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57",
+      "mtimeNs": "1793767875922608098",
+      "ctimeNs": "1793767875922608098"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-integrity-declaration-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.test.mjs",
+      "bytes": 1091,
+      "sha256": "c812ef3f6cee7b86378f9964e0025cf818351b25998f0a3035148a61c74dd7d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990276",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1091",
+        "mtimeNs": "1793768016439627519",
+        "ctimeNs": "1793768016439627519"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: normalizes a bounded two-block declaration and rejects inconsistent single-block metadata\nnot ok 1 - normalizes a bounded two-block declaration and rejects inconsistent single-block metadata\n  ---\n  duration_ms: 0.512584\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: 'The integrity normalizer must return a detached declaration'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.test.mjs:10:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.619542\n",
+  "stderr": "",
+  "actualChildPid": 92804,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticIntegrityMetadataOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

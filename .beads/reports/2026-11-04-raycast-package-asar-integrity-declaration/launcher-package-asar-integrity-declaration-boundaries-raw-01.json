@@ -1,0 +1,73 @@
+{
+  "schema": "asar-integrity-declaration-test-raw/v1",
+  "phase": "BOUNDARIES01",
+  "module": {
+    "name": "launcher-package-asar-integrity-declaration-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+    "bytes": 2195,
+    "sha256": "092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521990275",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2195",
+      "mtimeNs": "1793768221639083886",
+      "ctimeNs": "1793768221639083886"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+      "bytes": 4716,
+      "sha256": "1c6f432785d06af8b219c0de94cf04d0b11418f5617e30bc69b233dc7d44160a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521990660",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4716",
+        "mtimeNs": "1793768477915573757",
+        "ctimeNs": "1793768477915573757"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: requires exact records and bounded primitive hash, counter and array fields\nok 1 - requires exact records and bounded primitive hash, counter and array fields\n  ---\n  duration_ms: 1.183625\n  type: 'test'\n  ...\n# Subtest: checks empty and single-block declarations without deriving multi-block file hashes\nok 2 - checks empty and single-block declarations without deriving multi-block file hashes\n  ---\n  duration_ms: 0.376458\n  type: 'test'\n  ...\n# Subtest: uses exact ceiling counts and rejects oversized counts before iteration or copying\nok 3 - uses exact ceiling counts and rejects oversized counts before iteration or copying\n  ---\n  duration_ms: 0.136667\n  type: 'test'\n  ...\n# Subtest: keeps the serialized declaration within65536 bytes independently of the1024-block ceiling\nok 4 - keeps the serialized declaration within65536 bytes independently of the1024-block ceiling\n  ---\n  duration_ms: 0.299625\n  type: 'test'\n  ...\n# Subtest: returns exactly detached frozen metadata while preserving the source and block order\nok 5 - returns exactly detached frozen metadata while preserving the source and block order\n  ---\n  duration_ms: 0.144\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.459458\n",
+  "stderr": "",
+  "actualChildPid": 93174,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticIntegrityMetadataOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

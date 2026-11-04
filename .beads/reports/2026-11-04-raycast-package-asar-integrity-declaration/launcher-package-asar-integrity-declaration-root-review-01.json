@@ -1,0 +1,138 @@
+{
+  "schema": "asar-integrity-declaration-final-review/v1",
+  "head": "c2f9f650f678eca19b5f86e71d39b5f2847ef27a",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "architecture": {
+      "messageOnly": true,
+      "allThreeReferencesApplied": true,
+      "materialBlockers": 0,
+      "bigIntBlockCountBeforeIteration": true,
+      "serializedDeclarationCapBeforeOutputCopy": true,
+      "emptyAndSingleBlockConsistencyNotBodyVerification": true,
+      "blockSizeCounterOnly": true,
+      "noGlobalHashDerivedFromMultipleBlocks": true,
+      "noPackageAuthority": true
+    },
+    "preMain": {
+      "originalScopeFactsAndStubPinsMatched": true,
+      "correctedMainAndSyntaxPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "purityGapResolvedBeforeFirstExecution": true,
+      "firstExactPureMainRedRecommended": true,
+      "noPeerExecution": true
+    },
+    "preGreen": {
+      "twoPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "sameMainGreenRecommended": true,
+      "metadataDeclarationOnly": true,
+      "noPeerExecution": true
+    },
+    "preBoundary": {
+      "reviewer": "/root/tool_namespace_leaf_review_fresh",
+      "references": [
+        "code simplification",
+        "security and hardening",
+        "performance optimization"
+      ],
+      "decision": "ONE exact-file first boundary run recommended",
+      "materialFindings": [],
+      "verifiedPins": {
+        "test": {
+          "name": "launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-01.test.mjs",
+          "bytes": 4716,
+          "sha256": "1c6f432785d06af8b219c0de94cf04d0b11418f5617e30bc69b233dc7d44160a",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521990660",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4716",
+            "mtimeNs": "1793768477915573757",
+            "ctimeNs": "1793768477915573757"
+          }
+        },
+        "syntax": {
+          "name": "launcher-package-asar-integrity-declaration-boundaries-syntax-01.json",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-boundaries-syntax-01.json",
+          "bytes": 488,
+          "sha256": "5f255e5748454bd783e6faca0b641403d200d682434402afb1ae93aba0473e7f",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521990661",
+            "uid": "501",
+            "mode": "33152",
+            "size": "488",
+            "mtimeNs": "1793768477941551270",
+            "ctimeNs": "1793768477941551270"
+          }
+        }
+      },
+      "reviewText": "The boundary suite is clear for one exact run. Invalid safe-integer/negative-zero cases are isolated with otherwise-consistent metadata; exact ceiling/count-limit cases precede iteration;976 serializes65513 versus977/1024 rejected by independent cap. Empty/single/multiple, sparse array, order, detached freeze, safe-integer extremes covered; bounded synthetic metadata only; did not execute."
+    },
+    "postExecution": {
+      "reviewer": "/root/tool_namespace_leaf_review_fresh",
+      "references": [
+        "code simplification",
+        "security and hardening",
+        "performance optimization"
+      ],
+      "materialFindingCount": 0,
+      "rawPinsMatched": true,
+      "sameMainRedGreen": true,
+      "implementationUnchangedAfterFirstGreen": true,
+      "passingCases": 6,
+      "passingChildExecutions": 2,
+      "noCombinedRunClaim": true,
+      "syntheticIntegrityMetadataOnly": true,
+      "actualContentVerified": false,
+      "actualPackageOwnerGo": false,
+      "wholeGoalComplete": false,
+      "summary": "RED expected detached-declaration assertion on nullstub; GREEN same1091main with2195code; boundary5/5 unchangedcode. No material findings. Historical selected-payload hashes remain separate."
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "noFreshRuntimeBinaryDigestClaim": true,
+    "blockSizeCounterOnly": true,
+    "bigIntCountBeforeIteration": true,
+    "serializedOutputCapBeforeCopy": true,
+    "knownEmptyAndSingleBlockConsistencyOnly": true,
+    "detachedFrozenOrderPreservingMetadata": true,
+    "noMemberContentsReadOrVerifiedByTheseRuns": true,
+    "historicalSelectedPayloadHashesSeparate": true,
+    "staticTestCorrectionsBeforeExecutionNotRed": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 55,
+    "currentPrivate": 42
+  },
+  "passingCases": 6,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "finiteIntegrityDeclarationEvidenceAccepted": true,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
