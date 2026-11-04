@@ -1,0 +1,65 @@
+{
+  "schema": "private-app-identity-contract-read-scope/v1",
+  "purpose": "Read two exact first-party source files as data to review direct canonical-path helpers and project release identity/assets/notices needed by static inspection.",
+  "head": "17a4261d526b69426303b204796b7c21f2822efa",
+  "sourceCommit": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "rootManifest": {
+    "name": "launcher-package-private-app-root-package-source-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+    "bytes": 12397,
+    "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521966020",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12397",
+      "mtimeNs": "1793746375581193068",
+      "ctimeNs": "1793746375581193068"
+    }
+  },
+  "sources": [
+    {
+      "relative": "scripts/path-identity.mjs",
+      "role": "path-identity-helper",
+      "maxBytes": 8192
+    },
+    {
+      "relative": "scripts/ueli/desktop-release-contract.json",
+      "role": "desktop-release-contract",
+      "maxBytes": 65536
+    }
+  ],
+  "outputName": "launcher-package-private-app-identity-contract-data-raw-01.json",
+  "sourcePassesPerFileAuthorized": 1,
+  "metadataBeforeAnySourceBody": true,
+  "metadataRequiresCanonicalRegularUid501Nlink1AndStableAncestors": true,
+  "requireHeadGitBlobEqualsCpuSourceCommit": true,
+  "requireActualGitBlobSha1Full7EofAndCloseViaCheckedFile": true,
+  "pathIdentityUtf8TextLimit": 8192,
+  "contractSourceFileLimit": 65536,
+  "contractProjectionPrettyUtf8Limit": 49152,
+  "rawSerializedUtf8LimitBeforeBuffer": 65536,
+  "contractProjectionOnly": [
+    "identity.packageName",
+    "identity.productName",
+    "identity.desktopName",
+    "identity.appId",
+    "identity.executableName",
+    "resources.builderFiles",
+    "foundation.launcherAssets:path,sha256",
+    "foundation.launcherNotices:id,license,attribution"
+  ],
+  "noWholeContractConcatenationIntoRaw": true,
+  "noOriginalModuleImportEvaluationSyntaxOrEntryExecution": true,
+  "noNodeModulesOrPackageTargetQuery": true,
+  "normalRetainedFileCap": 65536,
+  "noRetentionExceptionOrFragments": true,
+  "noNewBaselineAdoptedForSourceCopy": true,
+  "partialInspectionEvidenceOnly": true,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

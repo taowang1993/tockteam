@@ -1,0 +1,156 @@
+{
+  "schema": "packaging-helper-archive-reader-excerpts-raw/v1",
+  "inputs": {
+    "metadata": {
+      "name": "launcher-package-stock-helper-source-metadata-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-source-metadata-01.json",
+      "bytes": 1399,
+      "sha256": "d1e77a18f37d30c54e5a3b9cf7fe43c9e691c61e28b8cfd29e280077610080c6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521971989",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1399",
+        "mtimeNs": "1793750401058605705",
+        "ctimeNs": "1793750401058605705"
+      }
+    },
+    "priorBodyRaw": {
+      "name": "launcher-package-stock-helper-body-excerpts-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-body-excerpts-raw-01.json",
+      "bytes": 15243,
+      "sha256": "dc4eb8a976c12f758fce7fe773a381888cdd7629f33030d1f70767a97f697e8c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521974107",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15243",
+        "mtimeNs": "1793752883612981575",
+        "ctimeNs": "1793752883612981575"
+      }
+    },
+    "priorInspectionRaw": {
+      "name": "launcher-package-stock-helper-inspection-excerpts-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-inspection-excerpts-raw-01.json",
+      "bytes": 15621,
+      "sha256": "1f64c0823a78bae45b645e9ffa36d835589603f82f106523132dc7bc9a7175a7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521974925",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15621",
+        "mtimeNs": "1793753652695760020",
+        "ctimeNs": "1793753652695760020"
+      }
+    },
+    "head": "17a4261d526b69426303b204796b7c21f2822efa",
+    "sourceSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+    "priorRetainedUtf8BytesIncludingNames": 20544,
+    "gaps": [
+      {
+        "name": "archive-entry-and-buffer-reader-gap",
+        "startByte": 37079,
+        "endByteExclusive": 38291,
+        "bytes": 1212
+      },
+      {
+        "name": "notice-reader-gap",
+        "startByte": 38416,
+        "endByteExclusive": 38810,
+        "bytes": 394
+      }
+    ],
+    "sha256FunctionMaxUtf8BytesIncludingName": 512,
+    "outputName": "launcher-package-stock-helper-archive-reader-excerpts-raw-01.json"
+  },
+  "scope": {
+    "name": "launcher-package-stock-helper-archive-reader-excerpts-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-archive-reader-excerpts-scope-01.json",
+    "bytes": 3618,
+    "sha256": "94c386ea7f656cffaaa8430bfa9f9242e7afea2d5bba0598cef2594d6cf05330",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521975489",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3618",
+      "mtimeNs": "1793754228517995876",
+      "ctimeNs": "1793754228517995876"
+    }
+  },
+  "sourceIdentity": {
+    "dev": "16777234",
+    "ino": "176496043",
+    "uid": "501",
+    "mode": "33188",
+    "size": "69722",
+    "mtimeNs": "1792971142537653986",
+    "ctimeNs": "1792971142537653986"
+  },
+  "sourcePath": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+  "readBytes": 69722,
+  "decodedBytes": 69722,
+  "eofComplete": true,
+  "sourceClosed": true,
+  "sha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+  "gitBlob": "a552a2d1a328927ec9634570ec4ad5e849ba5114",
+  "decodedRoundtripSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+  "gaps": [
+    {
+      "name": "archive-entry-and-buffer-reader-gap",
+      "startByte": 37079,
+      "endByteExclusive": 38291,
+      "bytes": 1212,
+      "text": "\nfunction asarEntry(header, path) {\n  let current = header.files\n  for (const part of path.split('/')) {\n    if (current !== null && typeof current === 'object' && current.files !== undefined && !(part in current)) current = current.files\n    if (current === null || typeof current !== 'object' || !(part in current)) return undefined\n    current = current[part]\n  }\n  return current\n}\n\nasync function readAsarBuffer(asarPath, asar, path) {\n  const entry = asarEntry(asar.header, path)\n  if (entry === undefined || typeof entry !== 'object' || entry.files !== undefined || entry.link !== undefined) throw new Error(`ASAR file is missing: ${path}`)\n  const offset = Number(entry.offset)\n  const size = Number(entry.size)\n  if (!Number.isSafeInteger(offset) || !Number.isSafeInteger(size) || offset < 0 || size < 0 || size > 64 * 1024 * 1024) throw new Error(`Invalid ASAR entry: ${path}`)\n  const handle = await open(asarPath, 'r')\n  try {\n    const content = Buffer.alloc(size)\n    const read = await handle.read(content, 0, size, 8 + asar.headerSize + offset)\n    if (read.bytesRead !== size) throw new Error(`Unable to read ASAR file: ${path}`)\n    return content\n  } finally {\n    await handle.close()\n  }\n}\n\n",
+      "retainedUtf8Bytes": 1212
+    },
+    {
+      "name": "notice-reader-gap",
+      "startByte": 38416,
+      "endByteExclusive": 38810,
+      "bytes": 394,
+      "text": "\nfunction sha256(value) {\n  return createHash('sha256').update(value).digest('hex')\n}\n\nfunction assertNoticeRows(asarText) {\n  for (const notice of contract.foundation.launcherNotices) {\n    assert.ok(asarText.includes(notice.license), `ASAR notice is missing ${notice.id} license`)\n    assert.ok(asarText.includes(notice.attribution), `ASAR notice is missing ${notice.id} attribution`)\n  }\n}\n\n",
+      "retainedUtf8Bytes": 394
+    }
+  ],
+  "sha256Declaration": {
+    "name": "sha256",
+    "startLine": 877,
+    "startByte": 38417,
+    "endLine": 879,
+    "endByteExclusive": 38502,
+    "functionTextUtf8Bytes": 85,
+    "coveredByGap": 1,
+    "textualClosingBraceFound": true,
+    "semanticFunctionCompletenessEstablished": false,
+    "textIncludedInGapOnly": true
+  },
+  "incompleteShaDeclaration": null,
+  "shaCount": 1,
+  "gapRetainedUtf8Bytes": 1606,
+  "shaAdditionalRetainedUtf8BytesIncludingName": 6,
+  "newRetainedUtf8BytesIncludingNames": 1612,
+  "cumulativeRetainedUtf8BytesIncludingNames": 22156,
+  "endingRuleIsTextualCandidateOnly": true,
+  "humanFullReadPending": true,
+  "inputBufferBytes": 8192,
+  "maxTransientLineUtf8Bytes": 4096,
+  "wholeSourceBodyRetainedOrReconstructed": false,
+  "noPriorBodyOrInitializationRetained": true,
+  "noOriginalHelperImportEvaluationSyntaxOrEntryExecution": true,
+  "canonicalPathAndPathContainedAndReleaseContractPending": true,
+  "partialInspectionEvidenceOnly": true,
+  "completeInspectorAdmitted": false,
+  "errors": [],
+  "rawSavedBeforeFinalOutcomeAndHashAssertions": true,
+  "callerTerminalPending": true,
+  "priorWholeBufferIncidentRemainsViolation": true,
+  "normalRetainedFileCap": 65536,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

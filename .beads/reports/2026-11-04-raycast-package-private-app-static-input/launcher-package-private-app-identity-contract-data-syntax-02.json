@@ -1,0 +1,24 @@
+{
+  "status": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "error": null,
+  "observerNotExecuted": true,
+  "source": {
+    "name": "launcher-package-private-app-identity-contract-data-observer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-identity-contract-data-observer-01.mjs",
+    "bytes": 15710,
+    "sha256": "7332eecc138d43a03956b076f954aba18709e22630f48444ea31576021107b81",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521975682",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15710",
+      "mtimeNs": "1793754870535787117",
+      "ctimeNs": "1793754870535787117"
+    }
+  },
+  "preReadFindingFixed": "Stop after first metadata/body error; do not consume remaining source or postguard it after failure."
+}

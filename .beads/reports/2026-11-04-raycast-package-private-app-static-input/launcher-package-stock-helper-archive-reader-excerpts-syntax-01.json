@@ -1,0 +1,23 @@
+{
+  "status": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "error": null,
+  "observerNotExecuted": true,
+  "source": {
+    "name": "launcher-package-stock-helper-archive-reader-excerpts-observer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-archive-reader-excerpts-observer-01.mjs",
+    "bytes": 17629,
+    "sha256": "4ebcb90273e4d847cb211f47b44b0519ada4468e03bfba9a381d0e821110f450",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521975506",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17629",
+      "mtimeNs": "1793754285410704744",
+      "ctimeNs": "1793754285410704744"
+    }
+  }
+}

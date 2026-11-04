@@ -1,0 +1,83 @@
+{
+  "schema": "static-inspector-input-root-review/v1",
+  "baseHead": "17a4261d526b69426303b204796b7c21f2822efa",
+  "rootSoleRepositoryWriter": true,
+  "allThreeReviewReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "archivePre": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "noTargetReadByPeer": true,
+      "message": "All3pinsmatch, no materialblocker. Authscopep boundbefore reads, priorrangeexclusion, one8K/4K streamingpass, fixedgapsandsha256oncewithnamebudget/512separate/disjoint. RawsizebeforeBuffer/savebeforefinalasserts. TwootherDATAfilesoutsidepass."
+    },
+    "archivePost": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "derivedSnapshotOnly": true,
+      "readAsarBuffer64MiBAndOneReadAndMissingIdentityEndChecks": true,
+      "noticeSubstringChecks": true,
+      "noCompleteInspectorClaim": true
+    },
+    "identityPre": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "noTargetSourceReadByPeer": true,
+      "preReadFindingResolved": true,
+      "message": "Current3pinsmatch. Bothmetadata/bodyerrorpathsbreak, post-sourceguards/Gitstatus skippedaftererror; boundedrawbeforeacceptance withstopAfterFirstMetadataOrBodyErrortrue. Metadata-firstgate/caps/projectedfieldsunchanged."
+    },
+    "identityPost": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "derivedSnapshotOnly": true,
+      "noSourceReopened": true,
+      "pathNormalizationNotDescriptorWitness": true,
+      "contractDataOnlyNotAssetOrPackageVerification": true,
+      "counts": {
+        "identityFields": 5,
+        "builderPatterns": 19,
+        "referenceAssets": 65,
+        "notices": 4
+      },
+      "nextPureSpanSliceApproved": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "allSavedGapAndPathSourceAndProjectedContractRowsFullyRead": true,
+    "savedMetadataOnlyAssetJoin65Matches": true,
+    "notCurrentAssetOrPackageVerification": true,
+    "notExistingFileOrDescriptorWitness": true,
+    "noFreshRuntimeBinaryDigestClaim": true,
+    "priorWholeBufferIncidentRemainsViolation": true
+  },
+  "sourceRetainedIncludingPriorNames": 22156,
+  "phaseSourceTextBudget": 44000,
+  "identityFields": 5,
+  "builderPatterns": 19,
+  "referenceAssetRows": 65,
+  "noticeRows": 4,
+  "cpuAssetFiles": 66,
+  "preReadFindingCorrectedBeforeSourceQueries": true,
+  "genuineCycles": 48,
+  "currentPrivateGenuineCycles": 35,
+  "noNewTestsOrProducerReplay": true,
+  "normalRetainedFileCap": 65536,
+  "finiteStaticInputEvidenceAccepted": true,
+  "completeInspectorAdmitted": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

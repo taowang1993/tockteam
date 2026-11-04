@@ -1,0 +1,234 @@
+{
+  "schema": "packaging-helper-inspection-excerpts-raw/v1",
+  "inputs": {
+    "metadata": {
+      "name": "launcher-package-stock-helper-source-metadata-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-source-metadata-01.json",
+      "bytes": 1399,
+      "sha256": "d1e77a18f37d30c54e5a3b9cf7fe43c9e691c61e28b8cfd29e280077610080c6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521971989",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1399",
+        "mtimeNs": "1793750401058605705",
+        "ctimeNs": "1793750401058605705"
+      }
+    },
+    "priorBodyRaw": {
+      "name": "launcher-package-stock-helper-body-excerpts-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-body-excerpts-raw-01.json",
+      "bytes": 15243,
+      "sha256": "dc4eb8a976c12f758fce7fe773a381888cdd7629f33030d1f70767a97f697e8c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521974107",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15243",
+        "mtimeNs": "1793752883612981575",
+        "ctimeNs": "1793752883612981575"
+      }
+    },
+    "head": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+    "sourceSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+    "priorRetainedUtf8BytesIncludingNames": 12192,
+    "targets": [
+      {
+        "name": "findDirectory",
+        "maxUtf8BytesIncludingName": 2048
+      },
+      {
+        "name": "findFile",
+        "maxUtf8BytesIncludingName": 2048
+      },
+      {
+        "name": "findAsar",
+        "maxUtf8BytesIncludingName": 2048
+      },
+      {
+        "name": "readAsarHeader",
+        "maxUtf8BytesIncludingName": 4096
+      },
+      {
+        "name": "listAsarFiles",
+        "maxUtf8BytesIncludingName": 2048
+      },
+      {
+        "name": "readAsarText",
+        "maxUtf8BytesIncludingName": 4096
+      },
+      {
+        "name": "assertArchiveInventory",
+        "maxUtf8BytesIncludingName": 6144
+      },
+      {
+        "name": "inspectExtraResources",
+        "maxUtf8BytesIncludingName": 8192
+      }
+    ]
+  },
+  "sourceIdentity": {
+    "dev": "16777234",
+    "ino": "176496043",
+    "uid": "501",
+    "mode": "33188",
+    "size": "69722",
+    "mtimeNs": "1792971142537653986",
+    "ctimeNs": "1792971142537653986"
+  },
+  "sourcePath": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+  "readBytes": 69722,
+  "decodedBytes": 69722,
+  "eofComplete": true,
+  "sourceClosed": true,
+  "sha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+  "gitBlob": "a552a2d1a328927ec9634570ec4ad5e849ba5114",
+  "decodedRoundtripSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+  "excerpts": [
+    {
+      "name": "findAsar",
+      "startLine": 753,
+      "startByte": 32985,
+      "endLine": 770,
+      "endByteExclusive": 33518,
+      "text": "async function findAsar(rootPath, depth = 0) {\n  if (depth > 8) return undefined\n  let entries\n  try {\n    entries = await readdir(rootPath, { withFileTypes: true })\n  } catch {\n    return undefined\n  }\n  for (const entry of entries) {\n    const path = join(rootPath, entry.name)\n    if (entry.isFile() && entry.name === 'app.asar') return path\n    if (entry.isDirectory() && !entry.isSymbolicLink()) {\n      const result = await findAsar(path, depth + 1)\n      if (result !== undefined) return result\n    }\n  }\n  return undefined\n}\n",
+      "textUtf8Bytes": 533,
+      "retainedUtf8BytesIncludingName": 541,
+      "maxUtf8BytesIncludingName": 2048,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    },
+    {
+      "name": "findDirectory",
+      "startLine": 789,
+      "startByte": 34578,
+      "endLine": 801,
+      "endByteExclusive": 35101,
+      "text": "async function findDirectory(rootPath, predicate, depth = 0) {\n  if (depth > 8) return undefined\n  let entries\n  try { entries = await readdir(rootPath, { withFileTypes: true }) } catch { return undefined }\n  for (const entry of entries) {\n    if (!entry.isDirectory() || entry.isSymbolicLink()) continue\n    const path = join(rootPath, entry.name)\n    if (predicate(entry)) return path\n    const result = await findDirectory(path, predicate, depth + 1)\n    if (result !== undefined) return result\n  }\n  return undefined\n}\n",
+      "textUtf8Bytes": 523,
+      "retainedUtf8BytesIncludingName": 536,
+      "maxUtf8BytesIncludingName": 2048,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    },
+    {
+      "name": "findFile",
+      "startLine": 803,
+      "startByte": 35102,
+      "endLine": 816,
+      "endByteExclusive": 35636,
+      "text": "async function findFile(rootPath, predicate, depth = 0) {\n  if (depth > 8) return undefined\n  let entries\n  try { entries = await readdir(rootPath, { withFileTypes: true }) } catch { return undefined }\n  for (const entry of entries) {\n    const path = join(rootPath, entry.name)\n    if (entry.isFile() && predicate(entry)) return path\n    if (entry.isDirectory() && !entry.isSymbolicLink()) {\n      const result = await findFile(path, predicate, depth + 1)\n      if (result !== undefined) return result\n    }\n  }\n  return undefined\n}\n",
+      "textUtf8Bytes": 534,
+      "retainedUtf8BytesIncludingName": 542,
+      "maxUtf8BytesIncludingName": 2048,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    },
+    {
+      "name": "readAsarHeader",
+      "startLine": 818,
+      "startByte": 35637,
+      "endLine": 835,
+      "endByteExclusive": 36725,
+      "text": "async function readAsarHeader(asarPath) {\n  const handle = await open(asarPath, 'r')\n  try {\n    const prefix = Buffer.alloc(8)\n    const prefixRead = await handle.read(prefix, 0, prefix.length, 0)\n    if (prefixRead.bytesRead !== prefix.length) throw new Error('Unable to read ASAR header size')\n    const headerSize = prefix.readUInt32LE(4)\n    if (!Number.isSafeInteger(headerSize) || headerSize < 8 || headerSize > 64 * 1024 * 1024) throw new Error(`Invalid ASAR header size: ${headerSize}`)\n    const headerBuffer = Buffer.alloc(headerSize)\n    const headerRead = await handle.read(headerBuffer, 0, headerBuffer.length, 8)\n    if (headerRead.bytesRead !== headerBuffer.length) throw new Error('Unable to read ASAR header')\n    const jsonLength = headerBuffer.readUInt32LE(4)\n    if (!Number.isSafeInteger(jsonLength) || jsonLength < 2 || jsonLength > headerSize - 8) throw new Error('Invalid ASAR header JSON length')\n    return Object.freeze({ header: JSON.parse(headerBuffer.subarray(8, 8 + jsonLength).toString('utf8')), headerSize })\n  } finally {\n    await handle.close()\n  }\n}\n",
+      "textUtf8Bytes": 1088,
+      "retainedUtf8BytesIncludingName": 1102,
+      "maxUtf8BytesIncludingName": 4096,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    },
+    {
+      "name": "listAsarFiles",
+      "startLine": 837,
+      "startByte": 36726,
+      "endLine": 844,
+      "endByteExclusive": 37079,
+      "text": "function listAsarFiles(header, prefix = '', result = []) {\n  for (const [name, entry] of Object.entries(header.files ?? {})) {\n    const path = prefix === '' ? name : `${prefix}/${name}`\n    if (entry !== null && typeof entry === 'object' && entry.files !== undefined) listAsarFiles(entry, path, result)\n    else result.push(path)\n  }\n  return result\n}\n",
+      "textUtf8Bytes": 353,
+      "retainedUtf8BytesIncludingName": 366,
+      "maxUtf8BytesIncludingName": 2048,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    },
+    {
+      "name": "readAsarText",
+      "startLine": 873,
+      "startByte": 38291,
+      "endLine": 875,
+      "endByteExclusive": 38416,
+      "text": "async function readAsarText(asarPath, asar, path) {\n  return (await readAsarBuffer(asarPath, asar, path)).toString('utf8')\n}\n",
+      "textUtf8Bytes": 125,
+      "retainedUtf8BytesIncludingName": 137,
+      "maxUtf8BytesIncludingName": 4096,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    },
+    {
+      "name": "assertArchiveInventory",
+      "startLine": 888,
+      "startByte": 38810,
+      "endLine": 930,
+      "endByteExclusive": 41475,
+      "text": "async function assertArchiveInventory(files, asar, asarText, asarPath) {\n  const fileSet = new Set(files)\n  for (const expected of contract.resources.builderFiles) {\n    if (expected.endsWith('/**')) {\n      const prefix = expected.slice(0, -3)\n      assert.ok(files.some(file => file.startsWith(prefix)), `ASAR is missing ${expected}`)\n    } else assert.ok(fileSet.has(expected), `ASAR is missing ${expected}`)\n  }\n  const launcherAssets = files.filter(file => file.startsWith('dist/launcher-assets/'))\n  const ownedAssets = [{ path: 'dist/launcher-assets/tockteam-logo.svg', source: 'assets/tockteam-logo.svg' }]\n  const expectedAssets = [...contract.foundation.launcherAssets.map(asset => asset.path), ...ownedAssets.map(asset => asset.path)]\n  assert.equal(launcherAssets.length, expectedAssets.length, 'ASAR launcher asset count drifted')\n  assert.deepEqual([...launcherAssets].sort(), [...expectedAssets].sort(), 'ASAR launcher asset inventory drifted')\n  assert.equal(contract.foundation.launcherAssets.length, 65, 'launcher reference asset contract must remain exactly 65 assets')\n  assertNoticeRows(asarText)\n  for (const asset of contract.foundation.launcherAssets) {\n    const content = await readAsarBuffer(asarPath, asar, asset.path)\n    assert.equal(sha256(content), asset.sha256, `ASAR launcher asset hash drifted: ${asset.path}`)\n  }\n  for (const asset of ownedAssets) {\n    const content = await readAsarBuffer(asarPath, asar, asset.path)\n    assert.equal(sha256(content), sha256(await readFile(join(root, asset.source))), `ASAR owned launcher asset hash drifted: ${asset.path}`)\n  }\n  for (const directory of ['trusted-raycast', 'trusted-raycast-kaomoji', 'trusted-raycast-can-i-use']) {\n    for (const name of ['artifact.tar', 'build.json', 'child.mjs', 'resolution.mjs']) {\n      const path = `dist/${directory}/${name}`\n      const entry = asarEntry(asar.header, path)\n      assert.equal(entry?.unpacked, true, `trusted runtime must be ASAR-unpacked: ${path}`)\n      const unpacked = await lstat(join(`${asarPath}.unpacked`, ...path.split('/')))\n      assert.equal(unpacked.isFile() && !unpacked.isSymbolicLink(), true, `trusted runtime unpacked file is invalid: ${path}`)\n    }\n  }\n  assert.doesNotMatch(files.join('\\n'), /vendor[/\\\\]ueli/iu, 'ASAR contains vendor/ueli source')\n  assert.doesNotMatch(asarText, /vendor[/\\\\]ueli/iu, 'ASAR metadata contains vendor/ueli source')\n  return Object.freeze({\n    assetCount: launcherAssets.length,\n    asarPath,\n    fileCount: files.length,\n    assetsVerified: true,\n    noticesVerified: true,\n    launcherSourceScan: Object.freeze({ scope: 'exact-asar-files', forbiddenSourceFound: false }),\n  })\n}\n",
+      "textUtf8Bytes": 2665,
+      "retainedUtf8BytesIncludingName": 2687,
+      "maxUtf8BytesIncludingName": 6144,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    },
+    {
+      "name": "inspectExtraResources",
+      "startLine": 932,
+      "startByte": 41476,
+      "endLine": 974,
+      "endByteExclusive": 43896,
+      "text": "export async function inspectExtraResources(asarPath) {\n  const resourcesRoot = dirname(asarPath)\n  const resourcePaths = []\n  for (const resource of packageJson.build?.extraResources ?? []) {\n    assert.equal(typeof resource.from, 'string')\n    assert.doesNotMatch(resource.from, /vendor[/\\\\]ueli/iu, 'extra-resource source references vendor/ueli')\n    const destination = typeof resource.to === 'string' ? resource.to : resource.from\n    assert.doesNotMatch(destination, /vendor[/\\\\]ueli/iu, 'extra-resource destination references vendor/ueli')\n    if (resource.from === '.stage') {\n      for (const rootName of ['dsh-runtime', 'node-runtime']) resourcePaths.push(join(destination === '.' ? '' : destination, rootName))\n    } else if (resource.from === 'bin') {\n      for (const file of resource.filter ?? []) resourcePaths.push(join(destination, file))\n    } else resourcePaths.push(destination)\n  }\n  for (const relativePath of resourcePaths) {\n    const absolutePath = join(resourcesRoot, relativePath)\n    const metadata = await lstat(absolutePath)\n    assert.equal(metadata.isSymbolicLink(), false, `extra resource is a symlink: ${relativePath}`)\n    assert.equal(metadata.isFile() || metadata.isDirectory(), true, `extra resource is missing: ${relativePath}`)\n  }\n  // The resource contract names the roots above. Check only a bounded path\n  // prefix for a forbidden source segment; do not recursively hash or traverse\n  // the generated DSH dependency graph.\n  let checkedEntries = 0\n  const visit = async (rootPath, relative = '', depth = 0) => {\n    if (depth > 2 || checkedEntries >= 4_096) return\n    let entries\n    try { entries = await readdir(rootPath, { withFileTypes: true }) } catch { return }\n    for (const entry of entries) {\n      if (checkedEntries >= 4_096) return\n      checkedEntries += 1\n      const childRelative = relative === '' ? entry.name : `${relative}/${entry.name}`\n      assert.doesNotMatch(childRelative, /vendor[/\\\\]ueli(?:[/\\\\]|$)/iu, 'extra resources contain vendor/ueli source')\n      if (entry.isDirectory() && !entry.isSymbolicLink()) await visit(join(rootPath, entry.name), childRelative, depth + 1)\n    }\n  }\n  await visit(resourcesRoot)\n  return Object.freeze({\n    checkedEntries,\n    roots: Object.freeze(resourcePaths),\n    vendorScan: Object.freeze({ scope: 'bounded-no-follow', maxDepth: 2, maxEntries: 4_096, checkedEntries, forbiddenSourceFound: false }),\n  })\n}\n",
+      "textUtf8Bytes": 2420,
+      "retainedUtf8BytesIncludingName": 2441,
+      "maxUtf8BytesIncludingName": 8192,
+      "textualClosingBraceFound": true,
+      "semanticFunctionCompletenessEstablished": false
+    }
+  ],
+  "incompleteExcerpt": null,
+  "counts": {
+    "findDirectory": 1,
+    "findFile": 1,
+    "findAsar": 1,
+    "readAsarHeader": 1,
+    "listAsarFiles": 1,
+    "readAsarText": 1,
+    "assertArchiveInventory": 1,
+    "inspectExtraResources": 1
+  },
+  "missingNames": [],
+  "newRetainedUtf8BytesIncludingNames": 8352,
+  "cumulativeRetainedUtf8BytesIncludingNames": 20544,
+  "endingRuleIsTextualCandidateOnly": true,
+  "semanticFunctionCompletenessEstablished": false,
+  "humanFullReadPending": true,
+  "inputBufferBytes": 8192,
+  "maxTransientLineUtf8Bytes": 4096,
+  "wholeSourceBodyRetainedOrReconstructed": false,
+  "noOriginalHelperImportEvaluationSyntaxOrEntryExecution": true,
+  "errors": [],
+  "rawSavedBeforeFinalOutcomeAndHashAssertions": true,
+  "callerTerminalPending": true,
+  "canonicalPathAndPathContainedOutsideScope": true,
+  "partialInspectionEvidenceOnly": true,
+  "otherReferencedHelperBodiesNotExpanded": true,
+  "priorWholeBufferIncidentRemainsViolation": true,
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
