@@ -1,0 +1,67 @@
+{
+  "schema": "current-compiled-tool-contract-launch-review/v1",
+  "caller": {
+    "name": "launcher-package-current-compiled-tool-contract-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-caller-02.mjs",
+    "bytes": 16405,
+    "sha256": "75c5e289d487028b1e3df614bd13fae823e0044e2665829e75bc1f7bc7375f41",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051210",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16405",
+      "mtimeNs": "1793814912179440086",
+      "ctimeNs": "1793814912179440086"
+    }
+  },
+  "scope": {
+    "name": "launcher-package-current-compiled-tool-contract-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-scope-01.json",
+    "bytes": 10131,
+    "sha256": "2b611cf8ac8346aa1c9bbfc0b5bd2f1a643bf1bb16cccd2d29fb9b41b364c3c1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522046503",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10131",
+      "mtimeNs": "1793814406405136292",
+      "ctimeNs": "1793814406405136292"
+    }
+  },
+  "observer": {
+    "name": "launcher-package-current-compiled-tool-contract-observer-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-observer-03.mjs",
+    "bytes": 19114,
+    "sha256": "44f00d6770a55aaa9c9fe1fa297d241c9b3f5c5dc1997f1d667b7bd33bb3cf3c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051203",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19114",
+      "mtimeNs": "1793814884818629262",
+      "ctimeNs": "1793814884818629262"
+    }
+  },
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootMaterialFindings": 0,
+  "strongMaterialFindings": 0,
+  "strongReviewer": "/root/tool_namespace_leaf_review_fresh",
+  "source01And02NeverEvaluated": true,
+  "caller01NeverEvaluated": true,
+  "fixedBeforeFirstSourceEvaluation": [
+    "Immediate physical ancestry guards before/after new captures",
+    "Preflight all source/caller output names before current-tool IO/spawn"
+  ],
+  "withdrawnFinding": "checkedFile default retention was incorrectly described as false; the pinned helper actually defaults to true. Explicit retain flags added for clarity/allocation only.",
+  "firstOnlyFiniteCurrentToolReadGo": true,
+  "toolModuleExecutionGo": false,
+  "policyAccepted": false,
+  "actualPackageOwnerGo": false
+}

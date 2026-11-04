@@ -1,0 +1,320 @@
+{
+  "schema": "current-compiled-tool-contract-execution-history/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "head": "2dfb50c2a4012126cc6d8816f961dba42f959b8c",
+  "actualToolReturn": {
+    "name": "launcher-package-current-compiled-tool-contract-actual-tool-return-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-actual-tool-return-01.json",
+    "bytes": 3336,
+    "sha256": "38fb3f47db986cef8b192f1c43632839cb1f2387f28b8820fbeb19b826576fb4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051487",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3336",
+      "mtimeNs": "1793815507264563500",
+      "ctimeNs": "1793815507264563500"
+    }
+  },
+  "actualChunk": "d01e3e",
+  "actualStatus": 0,
+  "onlyEvaluation": true,
+  "noYieldedHandle": true,
+  "observation": {
+    "raw": {
+      "name": "launcher-package-current-compiled-tool-contract-caller-raw-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-caller-raw-02.json",
+      "bytes": 3268,
+      "sha256": "5af4836126414f46b520053196180c9b7d288780fe8f54ceef2e423fc4070b5e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051286",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3268",
+        "mtimeNs": "1793815057003716144",
+        "ctimeNs": "1793815057003716144"
+      }
+    },
+    "acceptance": {
+      "name": "launcher-package-current-compiled-tool-contract-caller-acceptance-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-caller-acceptance-02.json",
+      "bytes": 10679,
+      "sha256": "9a251619ae87613a90540cfb599d6babc260f3f132b129a79a68edd4f79a1e41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051287",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10679",
+        "mtimeNs": "1793815057008817327",
+        "ctimeNs": "1793815057008817327"
+      }
+    },
+    "resultPin": {
+      "name": "launcher-package-current-compiled-tool-contract-result-03.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-result-03.json",
+      "bytes": 38240,
+      "sha256": "793cb99eba44ccd1d06ad35f831f6dba56bb429fe6a01e4eed8c197be56039e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "38240",
+        "mtimeNs": "1793815056991039853",
+        "ctimeNs": "1793815056991039853"
+      }
+    },
+    "actualBytes": 90841,
+    "actualReadCalls": 10,
+    "currentCompiledToolLeafObservationAccepted": true,
+    "policyAccepted": false,
+    "actualPackageOwnerGo": false
+  },
+  "launchOuter": {
+    "name": "launcher-package-current-compiled-tool-contract-launch-raw-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-launch-raw-01.json",
+    "bytes": 2402,
+    "sha256": "be312e140143cd18b60da6ac614c6bf72ee71cb6423332bc59a6aaade1fa5ec5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2402",
+      "mtimeNs": "1793815057020825146",
+      "ctimeNs": "1793815057020825146"
+    }
+  },
+  "launchReview": {
+    "name": "launcher-package-current-compiled-tool-contract-launch-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-launch-review-01.json",
+    "bytes": 2546,
+    "sha256": "48b31f45afbad46754a3f203396225ac9a3bcdf4faf4547823540367cda91067",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051272",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2546",
+      "mtimeNs": "1793815056519089457",
+      "ctimeNs": "1793815056519089457"
+    }
+  },
+  "scope": {
+    "name": "launcher-package-current-compiled-tool-contract-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-scope-01.json",
+    "bytes": 10131,
+    "sha256": "2b611cf8ac8346aa1c9bbfc0b5bd2f1a643bf1bb16cccd2d29fb9b41b364c3c1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522046503",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10131",
+      "mtimeNs": "1793814406405136292",
+      "ctimeNs": "1793814406405136292"
+    }
+  },
+  "observer": {
+    "name": "launcher-package-current-compiled-tool-contract-observer-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-observer-03.mjs",
+    "bytes": 19114,
+    "sha256": "44f00d6770a55aaa9c9fe1fa297d241c9b3f5c5dc1997f1d667b7bd33bb3cf3c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051203",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19114",
+      "mtimeNs": "1793814884818629262",
+      "ctimeNs": "1793814884818629262"
+    }
+  },
+  "caller": {
+    "name": "launcher-package-current-compiled-tool-contract-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-caller-02.mjs",
+    "bytes": 16405,
+    "sha256": "75c5e289d487028b1e3df614bd13fae823e0044e2665829e75bc1f7bc7375f41",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051210",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16405",
+      "mtimeNs": "1793814912179440086",
+      "ctimeNs": "1793814912179440086"
+    }
+  },
+  "sourceObserverSpentForeverForContextDocsPostPublicationNewHead": true,
+  "noOriginalProducerReplay": true,
+  "newOwnCodeCopiesAvailableForFunctionalReview": true,
+  "scopeCounts": {
+    "recordedManifests": 2,
+    "firstObservedCompiledLeaves": 8,
+    "sourceBytes": 90841,
+    "actualNativeBodyReads": 10,
+    "successfulClosedFullRangeReceipts": 10,
+    "knownDirectoryRecords": 5,
+    "runOnlyDirectoryRecords": 9,
+    "totalDirectoryRecords": 14
+  },
+  "coreReaderUnchanged": {
+    "name": "launcher-package-pinned-span-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+    "bytes": 7788,
+    "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521978307",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7788",
+      "mtimeNs": "1793759031939584004",
+      "ctimeNs": "1793759031939584004"
+    }
+  },
+  "sourceState": {
+    "phase": "complete",
+    "failed": false,
+    "guardCalls": 127,
+    "fileMetadataCount": 10,
+    "payloadBytes": 90841,
+    "payloadReadCalls": 10,
+    "successfulClosedReceipts": 10,
+    "expectedWholeHashesMatched": 2,
+    "compiledFirstObservationHashes": 8,
+    "unknownBodyBytesOnFailedRead": false
+  },
+  "sourceElapsedNsIncludingFinalization": "413018666",
+  "noTimingBenchmarkClaim": true,
+  "noBeyondRangeEofProbe": true,
+  "fullRangeSizeF7SealsInstead": true,
+  "scopeIsNotCompleteToolPayloadInventory": true,
+  "sourceParentEpochRule": "Previously unrecorded9directories and8compiledleaf identities are first-observed seals. Do not claim historical hashes or adopt later changes.",
+  "unavailableOptionalEdge": {
+    "edgeId": 279,
+    "parentBuilder": 110,
+    "parentUnion": 183,
+    "parent": "electron-winstaller@5.4.0",
+    "dependency": "@electron/windows-sign",
+    "kind": "optionalDependencies",
+    "range": "^1.1.2",
+    "savedTarget": "unavailable",
+    "not279MissingTools": true,
+    "preservedWithoutPlaceholder": true,
+    "policyPending": true
+  },
+  "primaryResearch": {
+    "builderVersion": "26.15.3",
+    "appBuilderLibVersion": "26.15.3",
+    "builderMetadata": {
+      "name": "launcher-package-official-builder-version-response-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-official-builder-version-response-01.json",
+      "bytes": 865,
+      "sha256": "5b16f3165eb1ad4cf6061cce7b8a37f451ed5495f6c2d54ef04145c9d77591ca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522045957",
+        "uid": "501",
+        "mode": "33152",
+        "size": "865",
+        "mtimeNs": "1793813337721869954",
+        "ctimeNs": "1793813337721869954"
+      }
+    },
+    "appBuilderLibMetadata": {
+      "name": "launcher-package-official-app-builder-lib-version-response-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-official-app-builder-lib-version-response-01.json",
+      "bytes": 888,
+      "sha256": "cf57883c17e9197b27e6461e466ea73d9955f420ed63f12a78783b540f701669",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522049008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "888",
+        "mtimeNs": "1793814724853251421",
+        "ctimeNs": "1793814724853251421"
+      }
+    },
+    "decodedBuilder": {
+      "name": "launcher-package-official-builder-attestation-decoded-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-official-builder-attestation-decoded-01.json",
+      "bytes": 2264,
+      "sha256": "0c62a1d8f3a042db5ff0b68e26c408fb8a483e3cc7e9784c9843b5c794ab0c4a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522046041",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2264",
+        "mtimeNs": "1793813598311133237",
+        "ctimeNs": "1793813598311133237"
+      }
+    },
+    "decodedAppBuilderLib": {
+      "name": "launcher-package-official-app-builder-lib-attestation-decoded-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-official-app-builder-lib-attestation-decoded-01.json",
+      "bytes": 3392,
+      "sha256": "9985430a00c2a73e8230598feb27b80fa788a325a24d1f6f5ae17e8f3096e1f6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051222",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3392",
+        "mtimeNs": "1793814949561847791",
+        "ctimeNs": "1793814949561847791"
+      }
+    },
+    "decodedCommit": "512a57ec9bcda593d3e0970bd2b9a33a63beeb57",
+    "winstallerSourceCommit": "a18e3c6df4387973d2773d8bbd493c74b9b79801",
+    "attestationSignaturesVerified": false,
+    "noPackageArtifactDownloaded": true,
+    "noPackageOrToolCodeExecuted": true,
+    "missingGithubTagIsNotPackageAbsence": true,
+    "networkJobsTerminal": true,
+    "retiredHandlesForever": [
+      90429,
+      97146,
+      96160
+    ]
+  },
+  "rootAssessment": {
+    "name": "launcher-package-current-compiled-mac-route-root-assessment-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-mac-route-root-assessment-01.json",
+    "bytes": 26647,
+    "sha256": "0caf4ee092d2683edcd7f91f3ff30402f122108ecf3fca36df627e822f3a3fd5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051405",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26647",
+      "mtimeNs": "1793815306750864324",
+      "ctimeNs": "1793815306750864324"
+    }
+  },
+  "allThreeReviewPerspectivesApplied": true,
+  "noProductSourceChanges": true,
+  "noNewTests": true,
+  "genuinePackagingHelperGlobalTests": 60,
+  "genuinePackagingHelperPrivateTests": 47,
+  "currentCompiledToolLeafObservationAccepted": true,
+  "next": "Bound exact base/signing/config/eager Windows import control leaves or separately review a different explicit API entrypoint; then published-artifact correspondence and complete private tool/Electron/export/copy/lifecycle/inspection prerequisites.",
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourceCorrespondenceToOfficialPublishedArtifactVerified": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "npmAttestationSignaturesCryptographicallyVerified": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

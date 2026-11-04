@@ -1,0 +1,691 @@
+{
+  "schema": "current-compiled-mac-route-contract-root-assessment/v1",
+  "head": "2dfb50c2a4012126cc6d8816f961dba42f959b8c",
+  "observation": {
+    "raw": {
+      "name": "launcher-package-current-compiled-tool-contract-caller-raw-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-caller-raw-02.json",
+      "bytes": 3268,
+      "sha256": "5af4836126414f46b520053196180c9b7d288780fe8f54ceef2e423fc4070b5e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051286",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3268",
+        "mtimeNs": "1793815057003716144",
+        "ctimeNs": "1793815057003716144"
+      }
+    },
+    "acceptance": {
+      "name": "launcher-package-current-compiled-tool-contract-caller-acceptance-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-caller-acceptance-02.json",
+      "bytes": 10679,
+      "sha256": "9a251619ae87613a90540cfb599d6babc260f3f132b129a79a68edd4f79a1e41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051287",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10679",
+        "mtimeNs": "1793815057008817327",
+        "ctimeNs": "1793815057008817327"
+      }
+    },
+    "resultPin": {
+      "name": "launcher-package-current-compiled-tool-contract-result-03.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-result-03.json",
+      "bytes": 38240,
+      "sha256": "793cb99eba44ccd1d06ad35f831f6dba56bb429fe6a01e4eed8c197be56039e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522051283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "38240",
+        "mtimeNs": "1793815056991039853",
+        "ctimeNs": "1793815056991039853"
+      }
+    },
+    "actualBytes": 90841,
+    "actualReadCalls": 10,
+    "currentCompiledToolLeafObservationAccepted": true,
+    "policyAccepted": false,
+    "actualPackageOwnerGo": false
+  },
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootReadAllEightNewOwnCodeCopiesAsData": true,
+  "sourceObserverSpentForeverForContextDocsPostPublication": true,
+  "currentToolSourceQueriedAgain": false,
+  "facts": [
+    {
+      "id": "public-entry-eager-lib",
+      "finding": "electron-builder public entrypoint eagerly requires app-builder-lib and publish modules.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-electron-builder-index-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-electron-builder-index-01.txt",
+            "bytes": 3372,
+            "sha256": "88bdbc15527e0345b44c9a92a6e2ae53f18ba182f383ef0b26a51befdda5e18e",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051275",
+              "uid": "501",
+              "mode": "33152",
+              "size": "3372",
+              "mtimeNs": "1793815056840955821",
+              "ctimeNs": "1793815056840955821"
+            }
+          },
+          "matches": [
+            {
+              "line": 15,
+              "code": "var app_builder_lib_1 = require(\"app-builder-lib\");"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-electron-builder-index-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-electron-builder-index-01.txt",
+            "bytes": 3372,
+            "sha256": "88bdbc15527e0345b44c9a92a6e2ae53f18ba182f383ef0b26a51befdda5e18e",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051275",
+              "uid": "501",
+              "mode": "33152",
+              "size": "3372",
+              "mtimeNs": "1793815056840955821",
+              "ctimeNs": "1793815056840955821"
+            }
+          },
+          "matches": [
+            {
+              "line": 12,
+              "code": "var publish_1 = require(\"./publish\");"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib-entry-eager-other-platforms",
+      "finding": "app-builder-lib public entrypoint eagerly requires Windows signing/packager, Linux, Forge, Mac and platform packager modules; dynamic createHelper dispatch alone does not prove Windows modules are unloaded.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "bytes": 6503,
+            "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051277",
+              "uid": "501",
+              "mode": "33152",
+              "size": "6503",
+              "mtimeNs": "1793815056856591212",
+              "ctimeNs": "1793815056856591212"
+            }
+          },
+          "matches": [
+            {
+              "line": 26,
+              "code": "var windowsSignToolManager_1 = require(\"./codeSign/windowsSignToolManager\");"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "bytes": 6503,
+            "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051277",
+              "uid": "501",
+              "mode": "33152",
+              "size": "6503",
+              "mtimeNs": "1793815056856591212",
+              "ctimeNs": "1793815056856591212"
+            }
+          },
+          "matches": [
+            {
+              "line": 28,
+              "code": "var forge_maker_1 = require(\"./forge-maker\");"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "bytes": 6503,
+            "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051277",
+              "uid": "501",
+              "mode": "33152",
+              "size": "6503",
+              "mtimeNs": "1793815056856591212",
+              "ctimeNs": "1793815056856591212"
+            }
+          },
+          "matches": [
+            {
+              "line": 30,
+              "code": "var linuxPackager_1 = require(\"./linuxPackager\");"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "bytes": 6503,
+            "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051277",
+              "uid": "501",
+              "mode": "33152",
+              "size": "6503",
+              "mtimeNs": "1793815056856591212",
+              "ctimeNs": "1793815056856591212"
+            }
+          },
+          "matches": [
+            {
+              "line": 38,
+              "code": "var winPackager_1 = require(\"./winPackager\");"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mac-dispatch-with-custom-factory-override",
+      "finding": "Packager.createHelper checks custom factory before the platform switch; its Mac branch loads MacPackager, while Windows loads WinPackager.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "bytes": 24782,
+            "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051279",
+              "uid": "501",
+              "mode": "33152",
+              "size": "24782",
+              "mtimeNs": "1793815056872742529",
+              "ctimeNs": "1793815056872742529"
+            }
+          },
+          "matches": [
+            {
+              "line": 427,
+              "code": "        if (this.options.platformPackagerFactory != null) {"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "bytes": 24782,
+            "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051279",
+              "uid": "501",
+              "mode": "33152",
+              "size": "24782",
+              "mtimeNs": "1793815056872742529",
+              "ctimeNs": "1793815056872742529"
+            }
+          },
+          "matches": [
+            {
+              "line": 431,
+              "code": "            case core_1.Platform.MAC: {"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "bytes": 24782,
+            "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051279",
+              "uid": "501",
+              "mode": "33152",
+              "size": "24782",
+              "mtimeNs": "1793815056872742529",
+              "ctimeNs": "1793815056872742529"
+            }
+          },
+          "matches": [
+            {
+              "line": 435,
+              "code": "            case core_1.Platform.WINDOWS: {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dir-target-still-packages",
+      "finding": "Mac dir target adds no distributable target, but the empty target array still enters packMacTargets/doPack. It does not mean packaging is skipped.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "bytes": 23558,
+            "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051280",
+              "uid": "501",
+              "mode": "33152",
+              "size": "23558",
+              "mtimeNs": "1793815056880606767",
+              "ctimeNs": "1793815056880606767"
+            }
+          },
+          "matches": [
+            {
+              "line": 108,
+              "code": "                case core_1.DIR_TARGET:"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "bytes": 23558,
+            "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051280",
+              "uid": "501",
+              "mode": "33152",
+              "size": "23558",
+              "mtimeNs": "1793815056880606767",
+              "ctimeNs": "1793815056880606767"
+            }
+          },
+          "matches": [
+            {
+              "line": 234,
+              "code": "        if (!hasMas || targets.length > 1) {"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "bytes": 23558,
+            "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051280",
+              "uid": "501",
+              "mode": "33152",
+              "size": "23558",
+              "mtimeNs": "1793815056880606767",
+              "ctimeNs": "1793815056880606767"
+            }
+          },
+          "matches": [
+            {
+              "line": 235,
+              "code": "            await this.packMacTargets(outDir, arch, nonMasTargets, prepackaged, taskManager);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "configuration-load-before-options-merge",
+      "finding": "Configuration loading runs before merging configFromOptions; owned config must bind the loader and prevent inherited files/build/presets.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-config-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-config-01.txt",
+            "bytes": 11266,
+            "sha256": "d2edce3e690c3bee805a8431d8256770d4f8c6dd7a3ea88ee28303101c4fe79f",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051282",
+              "uid": "501",
+              "mode": "33152",
+              "size": "11266",
+              "mtimeNs": "1793815056896812044",
+              "ctimeNs": "1793815056896812044"
+            }
+          },
+          "matches": [
+            {
+              "line": 38,
+              "code": "    const configAndEffectiveFile = await (0, load_1.getConfig)(configRequest, configPath);"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-config-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-config-01.txt",
+            "bytes": 11266,
+            "sha256": "d2edce3e690c3bee805a8431d8256770d4f8c6dd7a3ea88ee28303101c4fe79f",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051282",
+              "uid": "501",
+              "mode": "33152",
+              "size": "11266",
+              "mtimeNs": "1793815056896812044",
+              "ctimeNs": "1793815056896812044"
+            }
+          },
+          "matches": [
+            {
+              "line": 17,
+              "code": "function mergePublish(config, configFromOptions) {"
+            },
+            {
+              "line": 41,
+              "code": "        mergePublish(config, configFromOptions);"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-config-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-config-01.txt",
+            "bytes": 11266,
+            "sha256": "d2edce3e690c3bee805a8431d8256770d4f8c6dd7a3ea88ee28303101c4fe79f",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051282",
+              "uid": "501",
+              "mode": "33152",
+              "size": "11266",
+              "mtimeNs": "1793815056896812044",
+              "ctimeNs": "1793815056896812044"
+            }
+          },
+          "matches": [
+            {
+              "line": 46,
+              "code": "    if (config.extends == null && config.extends !== null) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-event-hooks-and-public-build-hook",
+      "finding": "Packager resolves event hooks and public build resolves afterAllArtifactBuild; an owned config must explicitly exclude all such hooks and custom factory/effective callback options.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "bytes": 24782,
+            "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051279",
+              "uid": "501",
+              "mode": "33152",
+              "size": "24782",
+              "mtimeNs": "1793815056872742529",
+              "ctimeNs": "1793815056872742529"
+            }
+          },
+          "matches": [
+            {
+              "line": 195,
+              "code": "        this.eventEmitter.on(\"afterPack\", await (0, resolve_1.resolveFunction)(type, this.config.afterPack, \"afterPack\", root), \"user\");"
+            },
+            {
+              "line": 199,
+              "code": "        this.eventEmitter.on(\"afterPack\", handler);"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "bytes": 24782,
+            "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051279",
+              "uid": "501",
+              "mode": "33152",
+              "size": "24782",
+              "mtimeNs": "1793815056872742529",
+              "ctimeNs": "1793815056872742529"
+            }
+          },
+          "matches": [
+            {
+              "line": 193,
+              "code": "        this.eventEmitter.on(\"beforePack\", await (0, resolve_1.resolveFunction)(type, this.config.beforePack, \"beforePack\", root), \"user\");"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-index-01.txt",
+            "bytes": 6503,
+            "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051277",
+              "uid": "501",
+              "mode": "33152",
+              "size": "6503",
+              "mtimeNs": "1793815056856591212",
+              "ctimeNs": "1793815056856591212"
+            }
+          },
+          "matches": [
+            {
+              "line": 58,
+              "code": "        const afterAllArtifactBuild = await (0, resolve_1.resolveFunction)(packager.appInfo.type, buildResult.configuration.afterAllArtifactBuild, \"afterAllArtifactBuild\", await packager.getWorkspaceRoot());"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rebuild-controls-order",
+      "finding": "nodeGypRebuild can run before npmRebuild=false is checked; both controls need explicit rejection/false binding.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "bytes": 24782,
+            "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051279",
+              "uid": "501",
+              "mode": "33152",
+              "size": "24782",
+              "mtimeNs": "1793815056872742529",
+              "ctimeNs": "1793815056872742529"
+            }
+          },
+          "matches": [
+            {
+              "line": 451,
+              "code": "        if (config.nodeGypRebuild === true) {"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+            "bytes": 24782,
+            "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051279",
+              "uid": "501",
+              "mode": "33152",
+              "size": "24782",
+              "mtimeNs": "1793815056872742529",
+              "ctimeNs": "1793815056872742529"
+            }
+          },
+          "matches": [
+            {
+              "line": 454,
+              "code": "        if (config.npmRebuild === false) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signing-path-not-closed",
+      "finding": "Mac dir packaging may reach signing through inherited doPack. Identity=null branches to MacTargetHelper.handleNullIdentity, whose body and the base signing path are not yet in this observation.",
+      "evidence": [
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "bytes": 23558,
+            "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051280",
+              "uid": "501",
+              "mode": "33152",
+              "size": "23558",
+              "mtimeNs": "1793815056880606767",
+              "ctimeNs": "1793815056880606767"
+            }
+          },
+          "matches": [
+            {
+              "line": 136,
+              "code": "            return await super.doPack(config);"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "bytes": 23558,
+            "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051280",
+              "uid": "501",
+              "mode": "33152",
+              "size": "23558",
+              "mtimeNs": "1793815056880606767",
+              "ctimeNs": "1793815056880606767"
+            }
+          },
+          "matches": [
+            {
+              "line": 291,
+              "code": "        if (!(0, macCodeSign_1.isSignAllowed)()) {"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "bytes": 23558,
+            "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051280",
+              "uid": "501",
+              "mode": "33152",
+              "size": "23558",
+              "mtimeNs": "1793815056880606767",
+              "ctimeNs": "1793815056880606767"
+            }
+          },
+          "matches": [
+            {
+              "line": 297,
+              "code": "            return this.helper.handleNullIdentity();"
+            }
+          ]
+        },
+        {
+          "copy": {
+            "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+            "bytes": 23558,
+            "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+            "identity": {
+              "dev": "16777234",
+              "ino": "522051280",
+              "uid": "501",
+              "mode": "33152",
+              "size": "23558",
+              "mtimeNs": "1793815056880606767",
+              "ctimeNs": "1793815056880606767"
+            }
+          },
+          "matches": [
+            {
+              "line": 299,
+              "code": "        const keychainFile = (await this.codeSigningInfo.value).keychainFile;"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolvedOptionalEdge279Preserved": true,
+  "conditionalMacPolicyCandidateStillPending": true,
+  "nextNecessaryEvidence": [
+    "Close actual entrypoint eager Windows/signing/Squirrel import path or explicitly choose/review another entrypoint",
+    "Bind config loader, platform base/Mac signing and rebuild/download control leaves before any tool execution",
+    "Authenticate selected compiled files against a reviewed published artifact and retain decoded-unverified NPM provenance distinction",
+    "Complete selected tool payload and exact Electron42.3.0/offline export/copy/lifecycle/inspection prerequisites"
+  ],
+  "reviewLimit": "This is static interpretation of newly copied current code. No runtime import-closure, complete package safety, official-artifact correspondence, or execution permission is inferred.",
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

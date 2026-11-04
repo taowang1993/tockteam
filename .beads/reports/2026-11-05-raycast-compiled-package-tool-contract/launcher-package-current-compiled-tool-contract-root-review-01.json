@@ -1,0 +1,64 @@
+{
+  "schema": "current-compiled-tool-contract-root-and-strong-review/v1",
+  "head": "2dfb50c2a4012126cc6d8816f961dba42f959b8c",
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootMaterialObservationFindings": 0,
+  "strongMaterialObservationFindings": 0,
+  "strongReviewer": "/root/tool_namespace_leaf_review_fresh",
+  "strongPreExecution": "Observer03/caller02 recommended for one finite read after exact ancestry/output-name fixes; no module or package execution permission.",
+  "strongPostExecution": "Verified terminal0, two recorded manifest hashes, eight first-observed compiled hashes,90841B/10closed full-range reads,14directory records and false broad flags; independently interpreted NEW OWN copies only.",
+  "notIndependentCurrentPhysicalAuthentication": true,
+  "priorUnexecutedVersions": {
+    "observers": [
+      1,
+      2
+    ],
+    "callers": [
+      1
+    ]
+  },
+  "confirmedPreExecutionIssuesFixed": [
+    "Registered ancestor directories and known files physically checked before/after each new capture",
+    "All result/copy/caller output names checked for absence before current-tool IO or spawning"
+  ],
+  "withdrawnFinding": "The reviewer initially described checkedFile retention default as false. Actual pinned helper signature is retain=true. That finding was withdrawn; explicit retention flags improve clarity/allocation.",
+  "deadlineNote": "The20s source guard covers source/Git checks and the point before result finalization; elapsedNs also includes result finalization. It is not a kernel-level deadline or benchmark.",
+  "routeGapsRemain": [
+    "Public entrypoints eagerly load Windows-related modules; dynamicMacdispatch does not prove they are unloaded",
+    "Mac dir performs doPack; base signing/hooks are not closed by selected8leaves",
+    "Identity=null delegates to unobserved helper, and config objects merge into loaded config",
+    "Official NPM metadata/decoded attestations are not compiled-artifact correspondence or cryptographic provenance"
+  ],
+  "rootAssessment": {
+    "name": "launcher-package-current-compiled-mac-route-root-assessment-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-mac-route-root-assessment-01.json",
+    "bytes": 26647,
+    "sha256": "0caf4ee092d2683edcd7f91f3ff30402f122108ecf3fca36df627e822f3a3fd5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051405",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26647",
+      "mtimeNs": "1793815306750864324",
+      "ctimeNs": "1793815306750864324"
+    }
+  },
+  "currentCompiledToolLeafObservationAccepted": true,
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourceCorrespondenceToOfficialPublishedArtifactVerified": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "npmAttestationSignaturesCryptographicallyVerified": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

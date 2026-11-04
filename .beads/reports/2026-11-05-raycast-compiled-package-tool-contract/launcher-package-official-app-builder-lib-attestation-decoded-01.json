@@ -1,0 +1,94 @@
+{
+  "schema": "decoded-app-builder-lib-attestation-metadata/v1",
+  "source": {
+    "name": "launcher-package-official-app-builder-lib-attestation-response-body-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-official-app-builder-lib-attestation-response-body-01.json",
+    "bytes": 14749,
+    "sha256": "17563574406c6268844b76f0f1fb6d31f0d66a02864663d29faa564d7e224696",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051173",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14749",
+      "mtimeNs": "1793814819878700873",
+      "ctimeNs": "1793814819878700873"
+    }
+  },
+  "decoded": [
+    {
+      "predicateType": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+      "payload": {
+        "_type": "https://in-toto.io/Statement/v0.1",
+        "subject": [
+          {
+            "name": "pkg:npm/app-builder-lib@26.15.3",
+            "digest": {
+              "sha512": "d959f25a4aac3f9bf95db0612f7b43e52cb1f2234f058b2853b918e12d9fcfbc20f118ff9f3b5628253318a685453bf45f07f7fc7d39f024752afb5dff7951a3"
+            }
+          }
+        ],
+        "predicateType": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+        "predicate": {
+          "name": "app-builder-lib",
+          "version": "26.15.3",
+          "registry": "https://registry.npmjs.org"
+        }
+      }
+    },
+    {
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "payload": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "pkg:npm/app-builder-lib@26.15.3",
+            "digest": {
+              "sha512": "d959f25a4aac3f9bf95db0612f7b43e52cb1f2234f058b2853b918e12d9fcfbc20f118ff9f3b5628253318a685453bf45f07f7fc7d39f024752afb5dff7951a3"
+            }
+          }
+        ],
+        "predicateType": "https://slsa.dev/provenance/v1",
+        "predicate": {
+          "buildDefinition": {
+            "buildType": "https://slsa-framework.github.io/github-actions-buildtypes/workflow/v1",
+            "externalParameters": {
+              "workflow": {
+                "ref": "refs/heads/master",
+                "repository": "https://github.com/electron-userland/electron-builder",
+                "path": ".github/workflows/pr-release.yml"
+              }
+            },
+            "internalParameters": {
+              "github": {
+                "event_name": "push",
+                "repository_id": "35998691",
+                "repository_owner_id": "17519142"
+              }
+            },
+            "resolvedDependencies": [
+              {
+                "uri": "git+https://github.com/electron-userland/electron-builder@refs/heads/master",
+                "digest": {
+                  "gitCommit": "512a57ec9bcda593d3e0970bd2b9a33a63beeb57"
+                }
+              }
+            ]
+          },
+          "runDetails": {
+            "builder": {
+              "id": "https://github.com/actions/runner/github-hosted"
+            },
+            "metadata": {
+              "invocationId": "https://github.com/electron-userland/electron-builder/actions/runs/27224156509/attempts/1"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "subjectDigestConsistentWithRegistryMetadata": true,
+  "signaturesCryptographicallyVerified": false,
+  "sourceArtifactProvenanceEstablished": false,
+  "actualPackageOwnerGo": false
+}

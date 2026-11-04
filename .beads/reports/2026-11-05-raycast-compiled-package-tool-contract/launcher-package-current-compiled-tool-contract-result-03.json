@@ -1,0 +1,981 @@
+{
+  "schema": "current-compiled-darwin-route-contract-observation/v1",
+  "scopePin": {
+    "name": "launcher-package-current-compiled-tool-contract-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-scope-01.json",
+    "bytes": 10131,
+    "sha256": "2b611cf8ac8346aa1c9bbfc0b5bd2f1a643bf1bb16cccd2d29fb9b41b364c3c1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522046503",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10131",
+      "mtimeNs": "1793814406405136292",
+      "ctimeNs": "1793814406405136292"
+    }
+  },
+  "head": "2dfb50c2a4012126cc6d8816f961dba42f959b8c",
+  "directories": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      },
+      "authority": "recorded-full7",
+      "identityRecordedBeforeObservation": true,
+      "firstObservedNow": false
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664119",
+        "uid": "501",
+        "mode": "16877",
+        "size": "960",
+        "mtimeNs": "1793240512646988279",
+        "ctimeNs": "1793240512646988279"
+      },
+      "authority": "recorded-full7",
+      "identityRecordedBeforeObservation": true,
+      "firstObservedNow": false
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664120",
+        "uid": "501",
+        "mode": "16877",
+        "size": "36096",
+        "mtimeNs": "1793240498802647719",
+        "ctimeNs": "1793240498802647719"
+      },
+      "authority": "recorded-full7",
+      "identityRecordedBeforeObservation": true,
+      "firstObservedNow": false
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664141",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706542269256301",
+        "ctimeNs": "1792706542269256301"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665263",
+        "uid": "501",
+        "mode": "16877",
+        "size": "416",
+        "mtimeNs": "1792706567963192176",
+        "ctimeNs": "1792706567963192176"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726081",
+        "uid": "501",
+        "mode": "16877",
+        "size": "256",
+        "mtimeNs": "1793240498413056240",
+        "ctimeNs": "1793240498413056240"
+      },
+      "authority": "recorded-full7",
+      "identityRecordedBeforeObservation": true,
+      "firstObservedNow": false
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664340",
+        "uid": "501",
+        "mode": "16877",
+        "size": "96",
+        "mtimeNs": "1792706542279689281",
+        "ctimeNs": "1792706542279689281"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482665464",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1280",
+        "mtimeNs": "1792706569773295145",
+        "ctimeNs": "1792706569773295145"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749217",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1792706571958707621",
+        "ctimeNs": "1792706571958707621"
+      },
+      "authority": "recorded-full7",
+      "identityRecordedBeforeObservation": true,
+      "firstObservedNow": false
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/out",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726083",
+        "uid": "501",
+        "mode": "16877",
+        "size": "384",
+        "mtimeNs": "1792706567959246933",
+        "ctimeNs": "1792706567959246933"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749221",
+        "uid": "501",
+        "mode": "16877",
+        "size": "2208",
+        "mtimeNs": "1792706569738158299",
+        "ctimeNs": "1792706569738158299"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/targets",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749240",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1440",
+        "mtimeNs": "1792706569735107958",
+        "ctimeNs": "1792706569735107958"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/util",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749233",
+        "uid": "501",
+        "mode": "16877",
+        "size": "3072",
+        "mtimeNs": "1792706569738354180",
+        "ctimeNs": "1792706569738354180"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/util/config",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749266",
+        "uid": "501",
+        "mode": "16877",
+        "size": "352",
+        "mtimeNs": "1792706569733223901",
+        "ctimeNs": "1792706569733223901"
+      },
+      "authority": "run-only-first-observation",
+      "identityRecordedBeforeObservation": false,
+      "firstObservedNow": true
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/package.json",
+      "bytes": 1653,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726187",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1653",
+        "mtimeNs": "1788208891363039125",
+        "ctimeNs": "1792706567959995914"
+      },
+      "outputName": "launcher-package-current-tool-electron-builder-manifest-01.json",
+      "authority": "recorded-full7-and-sha256",
+      "package": "electron-builder",
+      "sha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/package.json",
+      "bytes": 3977,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482750755",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3977",
+        "mtimeNs": "1788208892921496014",
+        "ctimeNs": "1792706569740390908"
+      },
+      "outputName": "launcher-package-current-tool-app-builder-lib-manifest-01.json",
+      "authority": "recorded-full7-and-sha256",
+      "package": "app-builder-lib",
+      "sha256": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/out/index.js",
+      "bytes": 3372,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726100",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3372",
+        "mtimeNs": "1788208891359847628",
+        "ctimeNs": "1792706567954933095"
+      },
+      "outputName": "launcher-package-current-tool-electron-builder-index-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "electron-builder"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/out/builder.js",
+      "bytes": 9443,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726087",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9443",
+        "mtimeNs": "1788208891355865008",
+        "ctimeNs": "1792706567953596263"
+      },
+      "outputName": "launcher-package-current-tool-electron-builder-builder-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "electron-builder"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/index.js",
+      "bytes": 6503,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749536",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6503",
+        "mtimeNs": "1788208892914105564",
+        "ctimeNs": "1792706569650074407"
+      },
+      "outputName": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "app-builder-lib"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/core.js",
+      "bytes": 2515,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749421",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2515",
+        "mtimeNs": "1788208892912389816",
+        "ctimeNs": "1792706569644712121"
+      },
+      "outputName": "launcher-package-current-tool-app-builder-lib-core-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "app-builder-lib"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/packager.js",
+      "bytes": 24782,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749680",
+        "uid": "501",
+        "mode": "33188",
+        "size": "24782",
+        "mtimeNs": "1788208892917116644",
+        "ctimeNs": "1792706569657371209"
+      },
+      "outputName": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "app-builder-lib"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/macPackager.js",
+      "bytes": 23558,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749597",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23558",
+        "mtimeNs": "1788208892915075646",
+        "ctimeNs": "1792706569653019995"
+      },
+      "outputName": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "app-builder-lib"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/targets/targetFactory.js",
+      "bytes": 3772,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749763",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3772",
+        "mtimeNs": "1788208892919311266",
+        "ctimeNs": "1792706569662243980"
+      },
+      "outputName": "launcher-package-current-tool-app-builder-lib-target-factory-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "app-builder-lib"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/util/config/config.js",
+      "bytes": 11266,
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749414",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11266",
+        "mtimeNs": "1788208892912281525",
+        "ctimeNs": "1792706569644410737"
+      },
+      "outputName": "launcher-package-current-tool-app-builder-lib-config-01.txt",
+      "authority": "run-only-first-observation-no-historical-body-hash",
+      "package": "app-builder-lib"
+    }
+  ],
+  "copies": [
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/package.json",
+        "bytes": 1653,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726187",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1653",
+          "mtimeNs": "1788208891363039125",
+          "ctimeNs": "1792706567959995914"
+        },
+        "outputName": "launcher-package-current-tool-electron-builder-manifest-01.json",
+        "authority": "recorded-full7-and-sha256",
+        "package": "electron-builder",
+        "sha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f",
+        "observedSha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f"
+      },
+      "receipt": {
+        "bytes": 1653,
+        "sha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": true,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 1653,
+          "bytes": 1653,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-electron-builder-manifest-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-electron-builder-manifest-01.json",
+        "bytes": 1653,
+        "sha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051273",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1653",
+          "mtimeNs": "1793815056823266015",
+          "ctimeNs": "1793815056823266015"
+        }
+      },
+      "claim": "Current contents match the recorded manifest SHA-256"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/package.json",
+        "bytes": 3977,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482750755",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3977",
+          "mtimeNs": "1788208892921496014",
+          "ctimeNs": "1792706569740390908"
+        },
+        "outputName": "launcher-package-current-tool-app-builder-lib-manifest-01.json",
+        "authority": "recorded-full7-and-sha256",
+        "package": "app-builder-lib",
+        "sha256": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9",
+        "observedSha256": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9"
+      },
+      "receipt": {
+        "bytes": 3977,
+        "sha256": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": true,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 3977,
+          "bytes": 3977,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-app-builder-lib-manifest-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-manifest-01.json",
+        "bytes": 3977,
+        "sha256": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051274",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3977",
+          "mtimeNs": "1793815056831957311",
+          "ctimeNs": "1793815056831957311"
+        }
+      },
+      "claim": "Current contents match the recorded manifest SHA-256"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/out/index.js",
+        "bytes": 3372,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726100",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3372",
+          "mtimeNs": "1788208891359847628",
+          "ctimeNs": "1792706567954933095"
+        },
+        "outputName": "launcher-package-current-tool-electron-builder-index-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "electron-builder",
+        "observedSha256": "88bdbc15527e0345b44c9a92a6e2ae53f18ba182f383ef0b26a51befdda5e18e"
+      },
+      "receipt": {
+        "bytes": 3372,
+        "sha256": "88bdbc15527e0345b44c9a92a6e2ae53f18ba182f383ef0b26a51befdda5e18e",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 3372,
+          "bytes": 3372,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-electron-builder-index-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-electron-builder-index-01.txt",
+        "bytes": 3372,
+        "sha256": "88bdbc15527e0345b44c9a92a6e2ae53f18ba182f383ef0b26a51befdda5e18e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051275",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3372",
+          "mtimeNs": "1793815056840955821",
+          "ctimeNs": "1793815056840955821"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/out/builder.js",
+        "bytes": 9443,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726087",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9443",
+          "mtimeNs": "1788208891355865008",
+          "ctimeNs": "1792706567953596263"
+        },
+        "outputName": "launcher-package-current-tool-electron-builder-builder-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "electron-builder",
+        "observedSha256": "ff70223a0872e050879e6c4f9947dccccdd99d3c11ed27bedb7c9642c8c4d246"
+      },
+      "receipt": {
+        "bytes": 9443,
+        "sha256": "ff70223a0872e050879e6c4f9947dccccdd99d3c11ed27bedb7c9642c8c4d246",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 9443,
+          "bytes": 9443,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-electron-builder-builder-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-electron-builder-builder-01.txt",
+        "bytes": 9443,
+        "sha256": "ff70223a0872e050879e6c4f9947dccccdd99d3c11ed27bedb7c9642c8c4d246",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051276",
+          "uid": "501",
+          "mode": "33152",
+          "size": "9443",
+          "mtimeNs": "1793815056848753558",
+          "ctimeNs": "1793815056848753558"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/index.js",
+        "bytes": 6503,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482749536",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6503",
+          "mtimeNs": "1788208892914105564",
+          "ctimeNs": "1792706569650074407"
+        },
+        "outputName": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "app-builder-lib",
+        "observedSha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be"
+      },
+      "receipt": {
+        "bytes": 6503,
+        "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 6503,
+          "bytes": 6503,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-app-builder-lib-index-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-index-01.txt",
+        "bytes": 6503,
+        "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051277",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6503",
+          "mtimeNs": "1793815056856591212",
+          "ctimeNs": "1793815056856591212"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/core.js",
+        "bytes": 2515,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482749421",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2515",
+          "mtimeNs": "1788208892912389816",
+          "ctimeNs": "1792706569644712121"
+        },
+        "outputName": "launcher-package-current-tool-app-builder-lib-core-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "app-builder-lib",
+        "observedSha256": "a733c6296d6a80ce9a59a01b39e0bf4e611f609723b09f37d8c6bb1fffe7aec1"
+      },
+      "receipt": {
+        "bytes": 2515,
+        "sha256": "a733c6296d6a80ce9a59a01b39e0bf4e611f609723b09f37d8c6bb1fffe7aec1",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 2515,
+          "bytes": 2515,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-app-builder-lib-core-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-core-01.txt",
+        "bytes": 2515,
+        "sha256": "a733c6296d6a80ce9a59a01b39e0bf4e611f609723b09f37d8c6bb1fffe7aec1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051278",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2515",
+          "mtimeNs": "1793815056864777248",
+          "ctimeNs": "1793815056864777248"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/packager.js",
+        "bytes": 24782,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482749680",
+          "uid": "501",
+          "mode": "33188",
+          "size": "24782",
+          "mtimeNs": "1788208892917116644",
+          "ctimeNs": "1792706569657371209"
+        },
+        "outputName": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "app-builder-lib",
+        "observedSha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c"
+      },
+      "receipt": {
+        "bytes": 24782,
+        "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 24782,
+          "bytes": 24782,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-app-builder-lib-packager-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-packager-01.txt",
+        "bytes": 24782,
+        "sha256": "ab050d70831c07fccb83261f3fa1815f57876b5daeff5e9d9b54471c8166464c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051279",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24782",
+          "mtimeNs": "1793815056872742529",
+          "ctimeNs": "1793815056872742529"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/macPackager.js",
+        "bytes": 23558,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482749597",
+          "uid": "501",
+          "mode": "33188",
+          "size": "23558",
+          "mtimeNs": "1788208892915075646",
+          "ctimeNs": "1792706569653019995"
+        },
+        "outputName": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "app-builder-lib",
+        "observedSha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67"
+      },
+      "receipt": {
+        "bytes": 23558,
+        "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 23558,
+          "bytes": 23558,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-mac-packager-01.txt",
+        "bytes": 23558,
+        "sha256": "67df3d520ce09a0f73e5c8e0eacb28fdd83e007b23ab893917ec2d035103bb67",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051280",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23558",
+          "mtimeNs": "1793815056880606767",
+          "ctimeNs": "1793815056880606767"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/targets/targetFactory.js",
+        "bytes": 3772,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482749763",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3772",
+          "mtimeNs": "1788208892919311266",
+          "ctimeNs": "1792706569662243980"
+        },
+        "outputName": "launcher-package-current-tool-app-builder-lib-target-factory-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "app-builder-lib",
+        "observedSha256": "52da7313d9c1f404fb164cd4969ba16aa800e5301908100d632d0046d51745df"
+      },
+      "receipt": {
+        "bytes": 3772,
+        "sha256": "52da7313d9c1f404fb164cd4969ba16aa800e5301908100d632d0046d51745df",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 3772,
+          "bytes": 3772,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-app-builder-lib-target-factory-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-target-factory-01.txt",
+        "bytes": 3772,
+        "sha256": "52da7313d9c1f404fb164cd4969ba16aa800e5301908100d632d0046d51745df",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051281",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3772",
+          "mtimeNs": "1793815056888641425",
+          "ctimeNs": "1793815056888641425"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    },
+    {
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/util/config/config.js",
+        "bytes": 11266,
+        "identity": {
+          "dev": "16777234",
+          "ino": "482749414",
+          "uid": "501",
+          "mode": "33188",
+          "size": "11266",
+          "mtimeNs": "1788208892912281525",
+          "ctimeNs": "1792706569644410737"
+        },
+        "outputName": "launcher-package-current-tool-app-builder-lib-config-01.txt",
+        "authority": "run-only-first-observation-no-historical-body-hash",
+        "package": "app-builder-lib",
+        "observedSha256": "d2edce3e690c3bee805a8431d8256770d4f8c6dd7a3ea88ee28303101c4fe79f"
+      },
+      "receipt": {
+        "bytes": 11266,
+        "sha256": "d2edce3e690c3bee805a8431d8256770d4f8c6dd7a3ea88ee28303101c4fe79f",
+        "content": null,
+        "sourceClosed": true,
+        "sourceIdentityMatched": true,
+        "expectedSpanDigestMatched": null,
+        "sourcePinDigestVerifiedByThisRead": false,
+        "range": {
+          "start": 0,
+          "endExclusive": 11266,
+          "bytes": 11266,
+          "mode": "retained",
+          "chunkBytes": 65536
+        },
+        "readCalls": 1,
+        "guardCalls": 5,
+        "contentRetainedByReader": true,
+        "contentRehashedBeforeSaving": true
+      },
+      "copy": {
+        "name": "launcher-package-current-tool-app-builder-lib-config-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-tool-app-builder-lib-config-01.txt",
+        "bytes": 11266,
+        "sha256": "d2edce3e690c3bee805a8431d8256770d4f8c6dd7a3ea88ee28303101c4fe79f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522051282",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11266",
+          "mtimeNs": "1793815056896812044",
+          "ctimeNs": "1793815056896812044"
+        }
+      },
+      "claim": "First observed current compiled contents; no historical or published-artifact correspondence claim"
+    }
+  ],
+  "state": {
+    "phase": "complete",
+    "failed": false,
+    "guardCalls": 127,
+    "fileMetadataCount": 10,
+    "payloadBytes": 90841,
+    "payloadReadCalls": 10,
+    "successfulClosedReceipts": 10,
+    "expectedWholeHashesMatched": 2,
+    "compiledFirstObservationHashes": 8,
+    "unknownBodyBytesOnFailedRead": false
+  },
+  "error": null,
+  "elapsedNs": "413018666",
+  "currentCompiledToolLeafObservationPendingCallerTerminal": true,
+  "plannedMaximumBodyPassesPerFile": 1,
+  "currentPackageCodeEvaluated": false,
+  "namespaceEnumerated": false,
+  "noBeyondRangeEofProbe": true,
+  "exactSizeFullRangeAndFull7SealsUsed": true,
+  "sourceCorrespondenceToOfficialPublishedArtifactVerified": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "npmAttestationSignaturesCryptographicallyVerified": false,
+  "genericCoreSourcePinDigestFlagStillFalse": true,
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

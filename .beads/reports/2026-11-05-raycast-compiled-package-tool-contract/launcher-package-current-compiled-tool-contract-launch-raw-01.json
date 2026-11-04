@@ -1,0 +1,68 @@
+{
+  "schema": "current-compiled-tool-contract-launch-raw/v1",
+  "caller": {
+    "name": "launcher-package-current-compiled-tool-contract-caller-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-caller-02.mjs",
+    "bytes": 16405,
+    "sha256": "75c5e289d487028b1e3df614bd13fae823e0044e2665829e75bc1f7bc7375f41",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051210",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16405",
+      "mtimeNs": "1793814912179440086",
+      "ctimeNs": "1793814912179440086"
+    }
+  },
+  "review": {
+    "name": "launcher-package-current-compiled-tool-contract-launch-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-launch-review-01.json",
+    "bytes": 2546,
+    "sha256": "48b31f45afbad46754a3f203396225ac9a3bcdf4faf4547823540367cda91067",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051272",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2546",
+      "mtimeNs": "1793815056519089457",
+      "ctimeNs": "1793815056519089457"
+    }
+  },
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-package-current-compiled-tool-contract-launch-stdout-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-launch-stdout-01.txt",
+    "bytes": 1986,
+    "sha256": "e61309f75f3e50fd52399528d6b150b733faa569df2d1fcf97228798b27a079a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051288",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1986",
+      "mtimeNs": "1793815057013669256",
+      "ctimeNs": "1793815057013669256"
+    }
+  },
+  "stderr": {
+    "name": "launcher-package-current-compiled-tool-contract-launch-stderr-01.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-compiled-tool-contract-launch-stderr-01.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522051289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793815057016920445",
+      "ctimeNs": "1793815057017081948"
+    }
+  },
+  "rawSavedBeforeAssertions": true,
+  "actualPackageOwnerGo": false
+}

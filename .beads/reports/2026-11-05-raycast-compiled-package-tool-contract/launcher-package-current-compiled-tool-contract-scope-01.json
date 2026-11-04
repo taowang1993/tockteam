@@ -1,0 +1,282 @@
+{
+  "schema": "current-compiled-darwin-route-contract-readonly-scope/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "head": "2dfb50c2a4012126cc6d8816f961dba42f959b8c",
+  "purpose": "First finite current compiled Mac dir route data observation. Bind exact recorded tool manifests/roots and first-observed code leaves, without executing package modules or asserting complete runtime closure.",
+  "sourceMetadataReferences": [
+    {
+      "name": "launcher-package-next-tool-source-references-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-next-tool-source-references-01.json",
+      "bytes": 12628,
+      "sha256": "2d230a073ffd957fe6cfba44863186f9a64d84d9c735a5b17d9a1b581cf90096",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522045808",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12628",
+        "mtimeNs": "1793813099006615856",
+        "ctimeNs": "1793813099006615856"
+      }
+    },
+    {
+      "name": "launcher-package-darwin-tool-route-official-excerpts-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-darwin-tool-route-official-excerpts-01.json",
+      "bytes": 9930,
+      "sha256": "b7f748cc563d2ec5866e9e83ed6805f45c86a01c40db48f8cf7626046168ee07",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522046267",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9930",
+        "mtimeNs": "1793813874357163683",
+        "ctimeNs": "1793813874357163683"
+      }
+    },
+    {
+      "name": "launcher-package-darwin-tool-route-policy-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-darwin-tool-route-policy-candidate-01.json",
+      "bytes": 3681,
+      "sha256": "bed0fa68fdcf17220a379d8cf2cc7ace199263136aac6cca27e65d9d411ce0bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522046268",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3681",
+        "mtimeNs": "1793813874361372304",
+        "ctimeNs": "1793813874361372304"
+      }
+    },
+    {
+      "name": "witness-000.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-app-source-observation-Gn2jg3/witness-000.json",
+      "bytes": 32584,
+      "sha256": "3882e201ccea3fc332fd47762a395e82cf76075ca42eb209c202aaa206e03d44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522024882",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32584",
+        "mtimeNs": "1793798153155395936",
+        "ctimeNs": "1793798153155395936"
+      },
+      "firstWitnessIndex": 0,
+      "witnessCount": 169
+    },
+    {
+      "name": "result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-app-source-observation-Gn2jg3/result.json",
+      "bytes": 8673,
+      "sha256": "3e41eb3c33af1a746e801c9957fc3e08a72a9ed6eb0aa788e1735e222a36109c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522024941",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8673",
+        "mtimeNs": "1793798158831329969",
+        "ctimeNs": "1793798158831329969"
+      }
+    }
+  ],
+  "knownDirectories": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664119",
+        "uid": "501",
+        "mode": "16877",
+        "size": "960",
+        "mtimeNs": "1793240512646988279",
+        "ctimeNs": "1793240512646988279"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664120",
+        "uid": "501",
+        "mode": "16877",
+        "size": "36096",
+        "mtimeNs": "1793240498802647719",
+        "ctimeNs": "1793240498802647719"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "unionIndex": 85,
+      "name": "electron-builder",
+      "version": "26.15.3",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726081",
+        "uid": "501",
+        "mode": "16877",
+        "size": "256",
+        "mtimeNs": "1793240498413056240",
+        "ctimeNs": "1793240498413056240"
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/package.json",
+        "bytes": 1653,
+        "sha256": "181429cbec2bbf9286b8e421034dde4386ddefc5fe938b6e15711d63126fd51f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482726187",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1653",
+          "mtimeNs": "1788208891363039125",
+          "ctimeNs": "1792706567959995914"
+        }
+      },
+      "expectedMain": "out/index.js"
+    },
+    {
+      "unionIndex": 86,
+      "name": "app-builder-lib",
+      "version": "26.15.3",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482749217",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1792706571958707621",
+        "ctimeNs": "1792706571958707621"
+      },
+      "manifest": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/package.json",
+        "bytes": 3977,
+        "sha256": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "482750755",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3977",
+          "mtimeNs": "1788208892921496014",
+          "ctimeNs": "1792706569740390908"
+        }
+      },
+      "expectedMain": "out/index.js"
+    }
+  ],
+  "compiledLeaves": [
+    {
+      "package": "electron-builder",
+      "relativePath": "out/index.js",
+      "outputName": "launcher-package-current-tool-electron-builder-index-01.txt"
+    },
+    {
+      "package": "electron-builder",
+      "relativePath": "out/builder.js",
+      "outputName": "launcher-package-current-tool-electron-builder-builder-01.txt"
+    },
+    {
+      "package": "app-builder-lib",
+      "relativePath": "out/index.js",
+      "outputName": "launcher-package-current-tool-app-builder-lib-index-01.txt"
+    },
+    {
+      "package": "app-builder-lib",
+      "relativePath": "out/core.js",
+      "outputName": "launcher-package-current-tool-app-builder-lib-core-01.txt"
+    },
+    {
+      "package": "app-builder-lib",
+      "relativePath": "out/packager.js",
+      "outputName": "launcher-package-current-tool-app-builder-lib-packager-01.txt"
+    },
+    {
+      "package": "app-builder-lib",
+      "relativePath": "out/macPackager.js",
+      "outputName": "launcher-package-current-tool-app-builder-lib-mac-packager-01.txt"
+    },
+    {
+      "package": "app-builder-lib",
+      "relativePath": "out/targets/targetFactory.js",
+      "outputName": "launcher-package-current-tool-app-builder-lib-target-factory-01.txt"
+    },
+    {
+      "package": "app-builder-lib",
+      "relativePath": "out/util/config/config.js",
+      "outputName": "launcher-package-current-tool-app-builder-lib-config-01.txt"
+    }
+  ],
+  "reader": {
+    "name": "launcher-package-pinned-span-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+    "bytes": 7788,
+    "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521978307",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7788",
+      "mtimeNs": "1793759031939584004",
+      "ctimeNs": "1793759031939584004"
+    }
+  },
+  "limits": {
+    "files": 10,
+    "compiledLeaves": 8,
+    "retainedPerFile": 65536,
+    "sourceBodyBytes": 524288,
+    "parentDirectories": 16,
+    "deadlineMs": 20000
+  },
+  "allowed": {
+    "noTreeEnumeration": true,
+    "unrecordedToolParentsRunOnlyAfterKnownOuterParents": true,
+    "codeLeavesRunOnlyAfterKnownRootsAndManifests": true,
+    "allMetadataBeforeAnyBodies": true,
+    "oneBodyPassPerLeaf": true,
+    "noBeyondRangeEofProbe": true,
+    "exactSizeFullRangeAndFull7Instead": true,
+    "ownTextCopiesOnly": true,
+    "noModuleEvaluation": true
+  },
+  "excluded": [
+    "Tool module imports/evaluation, native executables, CLI commands, code rebuild, package/lock acquisition or installation",
+    "Windows/Squirrel/winstaller payload inspection, optional-edge placeholder or target adoption",
+    "platformPackager, configuration schema, signing/download/rebuild/import closure: additional separately scoped reads required if needed",
+    "Original helper69722, large dependency graphs/lock/forest/gzip/app dataset or spent observers",
+    "Directory census, selector creation/query, copied package destination, tool export, package owner, app/native/installed effects"
+  ],
+  "limitsOfResult": {
+    "currentCompiledLeafSealsOnly": true,
+    "sourceCorrespondenceNotYetEstablished": true,
+    "completeImportClosure": false,
+    "npmAttestationSignaturesVerified": false,
+    "sourcePayloadProvenanceAttested": false,
+    "physicalClosureAdmitted": false,
+    "toolExecutionAdmitted": false,
+    "policyAccepted": false,
+    "copyEligible": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}
