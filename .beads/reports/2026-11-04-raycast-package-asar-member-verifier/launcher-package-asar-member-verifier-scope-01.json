@@ -1,0 +1,88 @@
+{
+  "schema": "asar-member-verifier-preparation-scope/v1",
+  "head": "140463fefbdf3dc58f091257ea62f7708fb374b9",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "api": "verifyPinnedAsarMember({sourcePin,range,integrity,byteBudget,guardSource})",
+  "purpose": "Finite actual member-range digest comparison against caller-bound declared integrity using bounded retained span reads.",
+  "inputTrust": "Caller-authenticated normalized JSON records/scalars/ordinary arrays and trusted synchronous source guard; no arbitrary JS/getter/Proxy or concurrent hostile writer guarantee.",
+  "request": "Exactly five own sourcePin/range/integrity/byteBudget/guardSource fields.",
+  "range": "Exactly own start/endExclusive/bytes; nonnegative safe integers, reject-0, BigInt end-start===bytes and end<=sourcePin.bytes. This range/declaration association is caller-authenticated, not header-associated by this function.",
+  "source": "Capture selected path/bytes/optionalSHA and frozen seven identity fields, range/budget/guard and detached normalized declaration BEFORE any callback. Source path/full identity validation delegated pinned reader BEFORE its first callback. No digest metadata becomes verified.",
+  "declaration": "normalizeAsarIntegrity({memberBytes:range.bytes,integrity}) before callbacks; existing1024block/separate65536serialized output caps and consistency policies preserved.",
+  "budget": {
+    "memberMaximum": 8388608,
+    "byteBudget": "Integer0..8388608/reject-0; range.bytes<=byteBudget. NEW finite driver policy, not a new pure span/normalizer limit.",
+    "retainedPerReadMaximum": 65536,
+    "maximumNonemptySpanReads": 128,
+    "empty": "One zero-byte retained pinned read to bind full file identity/close state, readCalls0.",
+    "aggregate": "Subtract actual successful result.bytes; require exact range total. No whole body accumulated or returned. No process peak-heap/GC guarantee."
+  },
+  "reader": "Use same frozen pin/guard across calls; construct full internal retained range {start,endExclusive,bytes,mode:'retained',chunkBytes:65536}. Validate returned range/counters/content Buffer/nonshared/length/closed/identity/wholepin false/spanSHA before hash consumption. Reader close/error semantics propagate; no FD returned.",
+  "hashing": "Independently increment SHA256 whole-member and current block hashers from returned content. Split chunks at declared blockSize boundaries, including partial last block; allocate no blockSize buffer. Compare each completed block before another span; empty compares oneemptyblock. Compare final global digest independently; never derive global from block hashes. Rehashing each retained span validates its mutable Buffer receipt and adds bounded CPU work without more file I/O.",
+  "result": {
+    "exactKeys": [
+      "memberRange",
+      "sha256",
+      "verifiedBlocks",
+      "consumedBytes",
+      "sourceSpanReads",
+      "readCalls",
+      "sourceReadsClosed",
+      "sourceIdentityMatched",
+      "memberDigestMatchesDeclaration",
+      "sourcePinDigestVerifiedByThisInspection"
+    ],
+    "shape": "Frozen outer receipt and frozen3field memberRange; no content Buffer or source/input mutable references returned. sha256 is computed actual member-range digest; verifiedBlocks count matches normalized declaration.",
+    "sourceReadsClosed": true,
+    "sourceIdentityMatched": true,
+    "memberDigestMatchesDeclaration": true,
+    "sourcePinDigestVerifiedByThisInspection": false
+  },
+  "errors": {
+    "input": "Member request/range/budget errors are TypeError prefixed Invalid ASAR member verification. Declaration validation errors propagate from normalizeAsarIntegrity with its Invalid ASAR integrity declaration prefix; reader input errors likewise retain ERR_PINNED_SPAN_INPUT. All preflight validation fails before callbacks or file reads.",
+    "blockMismatch": "ERR_ASAR_MEMBER_BLOCK_DIGEST, stop before next span; no success receipt",
+    "globalMismatch": "ERR_ASAR_MEMBER_DIGEST; no success receipt",
+    "reader": "Preserve reader/guard error identity; all accepted spans closed by reader"
+  },
+  "fixtureIo": {
+    "only": "Fresh private owned synthetic archives created within this exact child by existing10009-byte fixture factory; never preexisting user/package/archive or oldfixture body.",
+    "factory": "launcher-package-small-asar-fixture-01.mjs/8709dc7cce4f217258ec6709b54537081d55a63579f5f13dba0571e10d2c768c",
+    "maximumFilesPerChild": 8,
+    "maximumBytesPerChild": 1048576,
+    "maximumSingleArchiveBytes": 262144,
+    "bufferMaximum": 65536,
+    "roots": "WORK/launcher-small-asar-fixture-*0700/archive.asar0600; no import creation, no cleanup/deletion.",
+    "creation": "Existing factory streaming positive writes/fsync/full7 guards/file&dirclose; expected whole archive SHA computed at write time, not readback claim.",
+    "manifest": "Locator at creation and full pre-SUT manifest BEFORE first assertion; final compact current identity/mutations in after hook. Preserve all new roots on success/failure.",
+    "ownedMutation": "Only one-byte truncation of a currently full7-known owned NEW drift fixture after first span closed; existing guarded factory helper; immutable creation pin stays historical.",
+    "noOsProcessCensus": true
+  },
+  "main": "Fresh131073-byte deterministic payload i%251, blockSize65537, two block hashes; split crosses64KiB boundary, last partial block; oracle generated independently in4096-byte chunks without member-file read. Same exact main REDstub then GREEN on a separate fresh fixture.",
+  "boundaryPlan": [
+    "Preflight exact shape/budget/range/declaration with zero callbacks",
+    "Empty and17-byte custom7block positive",
+    "Wrong valid global digest on multi-block declaration rejected",
+    "Wrong valid firstblock digest stops before thirdspan",
+    "Caller source/range/integrity/budget/guard mutation duringfirstcallback leaves snapshot intact",
+    "Owned source F7 drift after firstclosedspan fails before secondspanread"
+  ],
+  "evidenceLimits": "Positive actual I/O fixture single<=262144, aggregate<=1MiB; no claim an8MiB source span was empirically read. Multiple independently guarded closed reads are not an atomic archive snapshot.",
+  "notEstablished": [
+    "Header/declaration association",
+    "Whole archive digest correctness, expected inventory or source provenance",
+    "Missing-integrity policy",
+    "Large headers or members beyond8MiB",
+    "Complete inspector or physical projection/dependency closure",
+    "Actual package owner/copy/build/sign/app/native/installed GO"
+  ],
+  "verification": "Meaningful nullstubRED then same-mainGREEN; NEW exact boundary file only after strong review. No old completed producer/test replay for docs/context/publication.",
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

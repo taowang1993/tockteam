@@ -1,0 +1,75 @@
+{
+  "schema": "asar-member-verifier-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-asar-member-verifier-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-verifier-01.mjs",
+    "bytes": 54,
+    "sha256": "df8337532f4f422b4a579f67234fe05785de0e30c10a14ebb6ff708e60196733",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521991937",
+      "uid": "501",
+      "mode": "33152",
+      "size": "54",
+      "mtimeNs": "1793769415571717799",
+      "ctimeNs": "1793769415571717799"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-member-verifier-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-verifier-01.test.mjs",
+      "bytes": 2852,
+      "sha256": "607a85180f795e6fdd04d3379d12e3494391d509aca2cf5926aaab6d947b3979",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521991938",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2852",
+        "mtimeNs": "1793769415576470359",
+        "ctimeNs": "1793769415576470359"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-verifier-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-qBmnnZ\",\"fixtureRetained\":true}\n# {\"fixtureBeforeVerification\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-qBmnnZ\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521992014\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793769593059567346\",\"ctimeNs\":\"1793769593059567346\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-qBmnnZ/archive.asar\",\"bytes\":131413,\"sha256\":\"17127dbb9c700922f8d825669a1c76a872ff23008f267e53a13ba005f8251b70\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521992015\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793769593061578180\",\"ctimeNs\":\"1793769593061578180\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521992015\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793769593061578180\",\"ctimeNs\":\"1793769593061578180\"},\"expected\":{\"headerSize\":332,\"headerEnd\":340,\"jsonBytes\":322,\"paddingBytes\":2,\"payloadBytes\":131073,\"headerSha256\":\"db1573e7c6efef0e0b9f027427e1ebb25314a2ec058639ef8171ae39bfb63564\",\"headerJsonSha256\":\"1758e886be7be2692497b6abe49c1dfe4ccefe38ea07207253e75c93a3e0b3b2\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131413,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-qBmnnZ\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521992015\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131413\",\"mtimeNs\":\"1793769593061578180\",\"ctimeNs\":\"1793769593061578180\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: compares a fresh pinned member with independent global and nonaligned block digests\nnot ok 1 - compares a fresh pinned member with independent global and nonaligned block digests\n  ---\n  duration_ms: 9.084333\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-verifier-01.test.mjs:12:1'\n  failureType: 'testCodeFailure'\n  error: 'The member verifier must return its actual digest comparison receipt'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-verifier-01.test.mjs:20:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.751292\n",
+  "stderr": "",
+  "actualChildPid": 93866,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProductOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticArchives": true,
+  "preexistingUserOrPackageArchiveRead": false,
+  "noOldFixtureOpened": true,
+  "noCleanupOrDeletion": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

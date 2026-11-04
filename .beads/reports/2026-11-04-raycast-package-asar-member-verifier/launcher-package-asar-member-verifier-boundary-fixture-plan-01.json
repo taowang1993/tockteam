@@ -1,0 +1,60 @@
+{
+  "schema": "asar-member-verifier-fixture-plan/v1",
+  "planned": [
+    {
+      "name": "short",
+      "jsonBytes": 381,
+      "headerEnd": 400,
+      "payloadBytes": 17,
+      "archiveBytes": 417
+    },
+    {
+      "name": "empty",
+      "jsonBytes": 246,
+      "headerEnd": 264,
+      "payloadBytes": 0,
+      "archiveBytes": 264
+    },
+    {
+      "name": "short",
+      "jsonBytes": 381,
+      "headerEnd": 400,
+      "payloadBytes": 17,
+      "archiveBytes": 417
+    },
+    {
+      "name": "main",
+      "jsonBytes": 322,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "name": "main",
+      "jsonBytes": 322,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "name": "main",
+      "jsonBytes": 322,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "name": "main",
+      "jsonBytes": 322,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    }
+  ],
+  "totalBytes": 526750,
+  "maxFiles": 8,
+  "maxBytes": 1048576,
+  "maxSingle": 262144,
+  "noFixtureCreatedByThisPlan": true,
+  "actualPackageOwnerGo": false
+}
