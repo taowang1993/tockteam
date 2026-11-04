@@ -1,0 +1,42 @@
+{
+  "actualReturn": {
+    "chunk_id": "304b55",
+    "wall_time_seconds": 0.0000065,
+    "exit_code": 1,
+    "original_token_count": 261,
+    "output": "file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:89\nconst corrected=replaceOwn(old,source);const{spawnSync}=await import('node:child_process');const syntax=spawnSync(process.execPath,['--check',corrected.path],{cwd:work,env:process.env,maxBuffer:65536,timeout:30000});const syntaxData={status:syntax.status,signal:syntax.signal,stdout:syntax.stdout.toString(),stderr:syntax.stderr.toString(),error:syntax.error?String(syntax.error):null,observerNotExecuted:true,source:corrected,previousPreflightFailedBeforeOriginalSourceRead:true};const syntaxPin=saveNew('launcher-package-stock-helper-inspection-excerpts-syntax-02.json',JSON.stringify(syntaxData,null,2)+'\\n');console.log(JSON.stringify({preimage:prior,failure:failurePin,script:corrected,syntax:syntaxPin}));assert.equal(syntax.status,0);\n                ^\n\nReferenceError: replaceOwn is not defined\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:89:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nNode.js v24.20.0\n"
+  },
+  "cause": "Writer called replaceOwn instead of the existing replaceOwned function. Preimage and failure history were created first; original observer was not modified and no syntax-02 or source pass ran.",
+  "redEvidence": false,
+  "preimage": {
+    "name": "launcher-package-stock-helper-inspection-excerpts-preflight-failed-source-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-inspection-excerpts-preflight-failed-source-01.mjs",
+    "bytes": 16342,
+    "sha256": "e63584d0c35d8388f296e7445b6db83cca131df0d2969f5783b9a8eda540fccc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521974465",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16342",
+      "mtimeNs": "1793753500395453025",
+      "ctimeNs": "1793753500395453025"
+    }
+  },
+  "failurePin": {
+    "name": "launcher-package-stock-helper-inspection-excerpts-preflight-failure-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-inspection-excerpts-preflight-failure-01.json",
+    "bytes": 21512,
+    "sha256": "51ac81d35e01cbdd389323b72d56d0ff3c1eab783f4cf3cefd22d043940fc14b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521974466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21512",
+      "mtimeNs": "1793753500400095853",
+      "ctimeNs": "1793753500400095853"
+    }
+  },
+  "noOriginalSourcePassStarted": true
+}

@@ -1,0 +1,2150 @@
+{
+  "schema": "private-app-first-party-selection-comparison/v1",
+  "head": "90b92329bcc6cb499c43da4941a217bc5a52d447",
+  "inputs": {
+    "head": "90b92329bcc6cb499c43da4941a217bc5a52d447",
+    "sourceManifest": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "cpuOutputs": {
+      "name": "launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970813",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35153",
+        "mtimeNs": "1793749196881541703",
+        "ctimeNs": "1793749196881541703"
+      }
+    },
+    "manifestCandidate": {
+      "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+      "bytes": 15041,
+      "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521967887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15041",
+        "mtimeNs": "1793747646174646275",
+        "ctimeNs": "1793747646174646275"
+      }
+    },
+    "contentMatches": {
+      "name": "launcher-package-private-app-manifest-payload-hashes-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hashes-raw-01.json",
+      "bytes": 16258,
+      "sha256": "d7401dbb6cf341c6b14934ab6befa7664b19ce9071b82dc4c8f829576d099054",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970291",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16258",
+        "mtimeNs": "1793748828386481795",
+        "ctimeNs": "1793748828386481795"
+      }
+    }
+  },
+  "ruleModels": [
+    {
+      "index": 0,
+      "literal": "dist/main.js",
+      "comparisonKind": "exact-literal",
+      "value": "dist/main.js"
+    },
+    {
+      "index": 1,
+      "literal": "dist/preload.cjs",
+      "comparisonKind": "exact-literal",
+      "value": "dist/preload.cjs"
+    },
+    {
+      "index": 2,
+      "literal": "dist/launcher.html",
+      "comparisonKind": "exact-literal",
+      "value": "dist/launcher.html"
+    },
+    {
+      "index": 3,
+      "literal": "dist/launcher.js",
+      "comparisonKind": "exact-literal",
+      "value": "dist/launcher.js"
+    },
+    {
+      "index": 4,
+      "literal": "dist/launcher.js.map",
+      "comparisonKind": "exact-literal",
+      "value": "dist/launcher.js.map"
+    },
+    {
+      "index": 5,
+      "literal": "dist/launcher.css",
+      "comparisonKind": "exact-literal",
+      "value": "dist/launcher.css"
+    },
+    {
+      "index": 6,
+      "literal": "dist/launcher-preload.cjs",
+      "comparisonKind": "exact-literal",
+      "value": "dist/launcher-preload.cjs"
+    },
+    {
+      "index": 7,
+      "literal": "dist/launcher-preload.cjs.map",
+      "comparisonKind": "exact-literal",
+      "value": "dist/launcher-preload.cjs.map"
+    },
+    {
+      "index": 8,
+      "literal": "dist/user-raycast-alert-preload.cjs",
+      "comparisonKind": "exact-literal",
+      "value": "dist/user-raycast-alert-preload.cjs"
+    },
+    {
+      "index": 9,
+      "literal": "dist/user-raycast-alert-preload.cjs.map",
+      "comparisonKind": "exact-literal",
+      "value": "dist/user-raycast-alert-preload.cjs.map"
+    },
+    {
+      "index": 10,
+      "literal": "dist/launcher-assets/**",
+      "comparisonKind": "literal-prefix-and-descendants",
+      "value": "dist/launcher-assets"
+    },
+    {
+      "index": 11,
+      "literal": "dist/trusted-raycast/**",
+      "comparisonKind": "literal-prefix-and-descendants",
+      "value": "dist/trusted-raycast"
+    },
+    {
+      "index": 12,
+      "literal": "dist/trusted-raycast-kaomoji/**",
+      "comparisonKind": "literal-prefix-and-descendants",
+      "value": "dist/trusted-raycast-kaomoji"
+    },
+    {
+      "index": 13,
+      "literal": "dist/trusted-raycast-can-i-use/**",
+      "comparisonKind": "literal-prefix-and-descendants",
+      "value": "dist/trusted-raycast-can-i-use"
+    },
+    {
+      "index": 14,
+      "literal": "dist/user-raycast/**",
+      "comparisonKind": "literal-prefix-and-descendants",
+      "value": "dist/user-raycast"
+    },
+    {
+      "index": 15,
+      "literal": "dist/splash.html",
+      "comparisonKind": "exact-literal",
+      "value": "dist/splash.html"
+    },
+    {
+      "index": 16,
+      "literal": "LICENSE",
+      "comparisonKind": "exact-literal",
+      "value": "LICENSE"
+    },
+    {
+      "index": 17,
+      "literal": "THIRD_PARTY_NOTICES.md",
+      "comparisonKind": "exact-literal",
+      "value": "THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "index": 18,
+      "literal": "package.json",
+      "comparisonKind": "exact-literal",
+      "value": "package.json"
+    }
+  ],
+  "historicalCpuRowClassificationFields": [
+    "cpuOutputRowIndex",
+    "matchingRootBuildRuleIndices"
+  ],
+  "historicalCpuRowClassification": [
+    [
+      0,
+      []
+    ],
+    [
+      1,
+      []
+    ],
+    [
+      2,
+      []
+    ],
+    [
+      3,
+      []
+    ],
+    [
+      4,
+      []
+    ],
+    [
+      5,
+      []
+    ],
+    [
+      6,
+      []
+    ],
+    [
+      7,
+      []
+    ],
+    [
+      8,
+      [
+        10
+      ]
+    ],
+    [
+      9,
+      [
+        10
+      ]
+    ],
+    [
+      10,
+      [
+        10
+      ]
+    ],
+    [
+      11,
+      [
+        10
+      ]
+    ],
+    [
+      12,
+      [
+        10
+      ]
+    ],
+    [
+      13,
+      [
+        10
+      ]
+    ],
+    [
+      14,
+      [
+        10
+      ]
+    ],
+    [
+      15,
+      [
+        10
+      ]
+    ],
+    [
+      16,
+      [
+        10
+      ]
+    ],
+    [
+      17,
+      [
+        10
+      ]
+    ],
+    [
+      18,
+      [
+        10
+      ]
+    ],
+    [
+      19,
+      [
+        10
+      ]
+    ],
+    [
+      20,
+      [
+        10
+      ]
+    ],
+    [
+      21,
+      [
+        10
+      ]
+    ],
+    [
+      22,
+      [
+        10
+      ]
+    ],
+    [
+      23,
+      [
+        10
+      ]
+    ],
+    [
+      24,
+      [
+        10
+      ]
+    ],
+    [
+      25,
+      [
+        10
+      ]
+    ],
+    [
+      26,
+      [
+        10
+      ]
+    ],
+    [
+      27,
+      [
+        10
+      ]
+    ],
+    [
+      28,
+      [
+        10
+      ]
+    ],
+    [
+      29,
+      [
+        10
+      ]
+    ],
+    [
+      30,
+      [
+        10
+      ]
+    ],
+    [
+      31,
+      [
+        10
+      ]
+    ],
+    [
+      32,
+      [
+        10
+      ]
+    ],
+    [
+      33,
+      [
+        10
+      ]
+    ],
+    [
+      34,
+      [
+        10
+      ]
+    ],
+    [
+      35,
+      [
+        10
+      ]
+    ],
+    [
+      36,
+      [
+        10
+      ]
+    ],
+    [
+      37,
+      [
+        10
+      ]
+    ],
+    [
+      38,
+      [
+        10
+      ]
+    ],
+    [
+      39,
+      [
+        10
+      ]
+    ],
+    [
+      40,
+      [
+        10
+      ]
+    ],
+    [
+      41,
+      [
+        10
+      ]
+    ],
+    [
+      42,
+      [
+        10
+      ]
+    ],
+    [
+      43,
+      [
+        10
+      ]
+    ],
+    [
+      44,
+      [
+        10
+      ]
+    ],
+    [
+      45,
+      [
+        10
+      ]
+    ],
+    [
+      46,
+      [
+        10
+      ]
+    ],
+    [
+      47,
+      [
+        10
+      ]
+    ],
+    [
+      48,
+      [
+        10
+      ]
+    ],
+    [
+      49,
+      [
+        10
+      ]
+    ],
+    [
+      50,
+      [
+        10
+      ]
+    ],
+    [
+      51,
+      [
+        10
+      ]
+    ],
+    [
+      52,
+      [
+        10
+      ]
+    ],
+    [
+      53,
+      [
+        10
+      ]
+    ],
+    [
+      54,
+      [
+        10
+      ]
+    ],
+    [
+      55,
+      [
+        10
+      ]
+    ],
+    [
+      56,
+      [
+        10
+      ]
+    ],
+    [
+      57,
+      [
+        10
+      ]
+    ],
+    [
+      58,
+      [
+        10
+      ]
+    ],
+    [
+      59,
+      [
+        10
+      ]
+    ],
+    [
+      60,
+      [
+        10
+      ]
+    ],
+    [
+      61,
+      [
+        10
+      ]
+    ],
+    [
+      62,
+      [
+        10
+      ]
+    ],
+    [
+      63,
+      [
+        10
+      ]
+    ],
+    [
+      64,
+      [
+        10
+      ]
+    ],
+    [
+      65,
+      [
+        10
+      ]
+    ],
+    [
+      66,
+      [
+        10
+      ]
+    ],
+    [
+      67,
+      [
+        10
+      ]
+    ],
+    [
+      68,
+      [
+        10
+      ]
+    ],
+    [
+      69,
+      [
+        10
+      ]
+    ],
+    [
+      70,
+      [
+        10
+      ]
+    ],
+    [
+      71,
+      [
+        10
+      ]
+    ],
+    [
+      72,
+      [
+        10
+      ]
+    ],
+    [
+      73,
+      [
+        10
+      ]
+    ],
+    [
+      74,
+      [
+        10
+      ]
+    ],
+    [
+      75,
+      [
+        6
+      ]
+    ],
+    [
+      76,
+      [
+        7
+      ]
+    ],
+    [
+      77,
+      [
+        5
+      ]
+    ],
+    [
+      78,
+      [
+        2
+      ]
+    ],
+    [
+      79,
+      [
+        3
+      ]
+    ],
+    [
+      80,
+      [
+        4
+      ]
+    ],
+    [
+      81,
+      [
+        0
+      ]
+    ],
+    [
+      82,
+      []
+    ],
+    [
+      83,
+      []
+    ],
+    [
+      84,
+      []
+    ],
+    [
+      85,
+      []
+    ],
+    [
+      86,
+      []
+    ],
+    [
+      87,
+      []
+    ],
+    [
+      88,
+      []
+    ],
+    [
+      89,
+      []
+    ],
+    [
+      90,
+      []
+    ],
+    [
+      91,
+      []
+    ],
+    [
+      92,
+      []
+    ],
+    [
+      93,
+      []
+    ],
+    [
+      94,
+      []
+    ],
+    [
+      95,
+      []
+    ],
+    [
+      96,
+      []
+    ],
+    [
+      97,
+      []
+    ],
+    [
+      98,
+      []
+    ],
+    [
+      99,
+      []
+    ],
+    [
+      100,
+      []
+    ],
+    [
+      101,
+      []
+    ],
+    [
+      102,
+      []
+    ],
+    [
+      103,
+      []
+    ],
+    [
+      104,
+      []
+    ],
+    [
+      105,
+      []
+    ],
+    [
+      106,
+      []
+    ],
+    [
+      107,
+      []
+    ],
+    [
+      108,
+      []
+    ],
+    [
+      109,
+      []
+    ],
+    [
+      110,
+      []
+    ],
+    [
+      111,
+      []
+    ],
+    [
+      112,
+      []
+    ],
+    [
+      113,
+      []
+    ],
+    [
+      114,
+      []
+    ],
+    [
+      115,
+      []
+    ],
+    [
+      116,
+      []
+    ],
+    [
+      117,
+      []
+    ],
+    [
+      118,
+      []
+    ],
+    [
+      119,
+      []
+    ],
+    [
+      120,
+      []
+    ],
+    [
+      121,
+      []
+    ],
+    [
+      122,
+      []
+    ],
+    [
+      123,
+      []
+    ],
+    [
+      124,
+      []
+    ],
+    [
+      125,
+      []
+    ],
+    [
+      126,
+      []
+    ],
+    [
+      127,
+      []
+    ],
+    [
+      128,
+      []
+    ],
+    [
+      129,
+      []
+    ],
+    [
+      130,
+      []
+    ],
+    [
+      131,
+      []
+    ],
+    [
+      132,
+      [
+        1
+      ]
+    ],
+    [
+      133,
+      []
+    ],
+    [
+      134,
+      []
+    ],
+    [
+      135,
+      [
+        15
+      ]
+    ],
+    [
+      136,
+      []
+    ],
+    [
+      137,
+      []
+    ],
+    [
+      138,
+      [
+        11
+      ]
+    ],
+    [
+      139,
+      [
+        11
+      ]
+    ],
+    [
+      140,
+      [
+        11
+      ]
+    ],
+    [
+      141,
+      [
+        11
+      ]
+    ],
+    [
+      142,
+      [
+        11
+      ]
+    ],
+    [
+      143,
+      [
+        11
+      ]
+    ],
+    [
+      144,
+      [
+        13
+      ]
+    ],
+    [
+      145,
+      [
+        13
+      ]
+    ],
+    [
+      146,
+      [
+        13
+      ]
+    ],
+    [
+      147,
+      [
+        13
+      ]
+    ],
+    [
+      148,
+      [
+        13
+      ]
+    ],
+    [
+      149,
+      [
+        13
+      ]
+    ],
+    [
+      150,
+      [
+        12
+      ]
+    ],
+    [
+      151,
+      [
+        12
+      ]
+    ],
+    [
+      152,
+      [
+        12
+      ]
+    ],
+    [
+      153,
+      [
+        12
+      ]
+    ],
+    [
+      154,
+      [
+        12
+      ]
+    ],
+    [
+      155,
+      [
+        12
+      ]
+    ],
+    [
+      156,
+      [
+        14
+      ]
+    ],
+    [
+      157,
+      [
+        14
+      ]
+    ],
+    [
+      158,
+      [
+        14
+      ]
+    ],
+    [
+      159,
+      [
+        14
+      ]
+    ],
+    [
+      160,
+      [
+        14
+      ]
+    ],
+    [
+      161,
+      [
+        14
+      ]
+    ],
+    [
+      162,
+      [
+        14
+      ]
+    ],
+    [
+      163,
+      [
+        14
+      ]
+    ],
+    [
+      164,
+      [
+        14
+      ]
+    ],
+    [
+      165,
+      [
+        14
+      ]
+    ],
+    [
+      166,
+      [
+        14
+      ]
+    ],
+    [
+      167,
+      [
+        14
+      ]
+    ],
+    [
+      168,
+      [
+        14
+      ]
+    ],
+    [
+      169,
+      [
+        14
+      ]
+    ],
+    [
+      170,
+      [
+        14
+      ]
+    ],
+    [
+      171,
+      [
+        14
+      ]
+    ],
+    [
+      172,
+      [
+        14
+      ]
+    ],
+    [
+      173,
+      [
+        14
+      ]
+    ],
+    [
+      174,
+      [
+        14
+      ]
+    ],
+    [
+      175,
+      [
+        14
+      ]
+    ],
+    [
+      176,
+      [
+        14
+      ]
+    ],
+    [
+      177,
+      [
+        14
+      ]
+    ],
+    [
+      178,
+      [
+        14
+      ]
+    ],
+    [
+      179,
+      [
+        14
+      ]
+    ],
+    [
+      180,
+      [
+        14
+      ]
+    ],
+    [
+      181,
+      [
+        14
+      ]
+    ],
+    [
+      182,
+      [
+        14
+      ]
+    ],
+    [
+      183,
+      [
+        14
+      ]
+    ],
+    [
+      184,
+      [
+        14
+      ]
+    ],
+    [
+      185,
+      [
+        14
+      ]
+    ],
+    [
+      186,
+      [
+        14
+      ]
+    ],
+    [
+      187,
+      [
+        14
+      ]
+    ],
+    [
+      188,
+      [
+        14
+      ]
+    ],
+    [
+      189,
+      [
+        14
+      ]
+    ],
+    [
+      190,
+      [
+        14
+      ]
+    ],
+    [
+      191,
+      [
+        14
+      ]
+    ],
+    [
+      192,
+      [
+        14
+      ]
+    ],
+    [
+      193,
+      [
+        14
+      ]
+    ],
+    [
+      194,
+      [
+        14
+      ]
+    ],
+    [
+      195,
+      [
+        14
+      ]
+    ],
+    [
+      196,
+      [
+        14
+      ]
+    ],
+    [
+      197,
+      [
+        14
+      ]
+    ],
+    [
+      198,
+      [
+        14
+      ]
+    ],
+    [
+      199,
+      [
+        14
+      ]
+    ],
+    [
+      200,
+      [
+        14
+      ]
+    ],
+    [
+      201,
+      [
+        14
+      ]
+    ],
+    [
+      202,
+      [
+        14
+      ]
+    ],
+    [
+      203,
+      [
+        14
+      ]
+    ],
+    [
+      204,
+      [
+        14
+      ]
+    ],
+    [
+      205,
+      [
+        14
+      ]
+    ],
+    [
+      206,
+      [
+        14
+      ]
+    ],
+    [
+      207,
+      [
+        14
+      ]
+    ],
+    [
+      208,
+      [
+        14
+      ]
+    ],
+    [
+      209,
+      [
+        14
+      ]
+    ],
+    [
+      210,
+      [
+        14
+      ]
+    ],
+    [
+      211,
+      [
+        14
+      ]
+    ],
+    [
+      212,
+      [
+        14
+      ]
+    ],
+    [
+      213,
+      [
+        14
+      ]
+    ],
+    [
+      214,
+      [
+        14
+      ]
+    ],
+    [
+      215,
+      [
+        8
+      ]
+    ],
+    [
+      216,
+      [
+        9
+      ]
+    ],
+    [
+      217,
+      []
+    ],
+    [
+      218,
+      []
+    ],
+    [
+      219,
+      []
+    ],
+    [
+      220,
+      []
+    ],
+    [
+      221,
+      []
+    ],
+    [
+      222,
+      []
+    ],
+    [
+      223,
+      []
+    ],
+    [
+      224,
+      []
+    ]
+  ],
+  "rootBuildRuleComparison": {
+    "matchedRowIndices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      132,
+      135,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+    ],
+    "unmatchedRowIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      133,
+      134,
+      136,
+      137,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224
+    ],
+    "matchedFiles": 149,
+    "matchedDirectories": 6,
+    "matchedFileBytes": 45034562,
+    "unmatchedBuilderLiteralRuleIndices": [
+      16,
+      17,
+      18
+    ],
+    "comparisonIsNotActualBuilderSelection": true,
+    "transitiveRuntimeClosureEstablished": false
+  },
+  "conservativeWorkspaceSuperset": {
+    "regularFileRowIndices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      87,
+      88,
+      90,
+      91,
+      92,
+      93,
+      95,
+      96,
+      97,
+      98,
+      100,
+      101,
+      102,
+      103,
+      105,
+      106,
+      107,
+      108,
+      110,
+      111,
+      112,
+      113,
+      115,
+      116,
+      117,
+      118,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      139,
+      140,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      151,
+      152,
+      153,
+      154,
+      155,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224
+    ],
+    "directoryRowIndices": [
+      0,
+      8,
+      85,
+      86,
+      89,
+      94,
+      99,
+      104,
+      109,
+      114,
+      119,
+      128,
+      138,
+      144,
+      150,
+      156,
+      165,
+      217
+    ],
+    "files": 207,
+    "directories": 18,
+    "fileBytes": 66656576,
+    "distStructuralParentRequired": true,
+    "workspaceMaterializationApproved": false,
+    "finalPackageContentsEstablished": false,
+    "physicalCurrentDistCompletenessEstablished": false
+  },
+  "manifestRequirementsKeptSeparate": [
+    {
+      "requirementIndex": 0,
+      "path": "bin/tockteam",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": null,
+      "tenFileContentMatchRowIndex": 0,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 1,
+      "path": "client.d.ts",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": null,
+      "tenFileContentMatchRowIndex": 1,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 2,
+      "path": "dist/client-api.js",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": 1,
+      "tenFileContentMatchRowIndex": 2,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 3,
+      "path": "dist/client.js",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": 3,
+      "tenFileContentMatchRowIndex": 3,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 4,
+      "path": "dist/cordis.patch.yml",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": 5,
+      "tenFileContentMatchRowIndex": 4,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 5,
+      "path": "dist/host.js",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": 6,
+      "tenFileContentMatchRowIndex": 5,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 6,
+      "path": "dist/main.js",
+      "matchingRootRuleIndices": [
+        0
+      ],
+      "historicalCpuOutputRowIndex": 81,
+      "tenFileContentMatchRowIndex": 6,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 7,
+      "path": "dist/plugin.js",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": 83,
+      "tenFileContentMatchRowIndex": 7,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 8,
+      "path": "host.d.ts",
+      "matchingRootRuleIndices": [],
+      "historicalCpuOutputRowIndex": null,
+      "tenFileContentMatchRowIndex": 8,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    },
+    {
+      "requirementIndex": 9,
+      "path": "package.json",
+      "matchingRootRuleIndices": [
+        18
+      ],
+      "historicalCpuOutputRowIndex": null,
+      "tenFileContentMatchRowIndex": 9,
+      "workspaceInclusionApproved": false,
+      "finalPackageInclusionEstablished": false
+    }
+  ],
+  "structuralPathRequirements": [
+    "bin",
+    "dist",
+    "dist/launcher-assets",
+    "dist/plugins",
+    "dist/plugins/better-sidebar-runtime",
+    "dist/plugins/panel-controls",
+    "dist/plugins/pinned-summary",
+    "dist/plugins/plugin-marketplace",
+    "dist/plugins/save-as-image",
+    "dist/plugins/sidebar",
+    "dist/plugins/skins",
+    "dist/plugins/trusted-raycast",
+    "dist/plugins/tui",
+    "dist/trusted-raycast",
+    "dist/trusted-raycast-can-i-use",
+    "dist/trusted-raycast-kaomoji",
+    "dist/user-raycast",
+    "dist/user-raycast/third-party-notices",
+    "dist/web"
+  ],
+  "structuralRequirementsAreNotCurrentDirectoryInventory": true,
+  "structuralModesOrIdentitiesAssigned": false,
+  "extraResourcesVerbatim": [
+    {
+      "from": ".stage",
+      "to": ".",
+      "filter": [
+        "dsh-runtime/**/*",
+        "node-runtime/**/*"
+      ]
+    },
+    {
+      "from": "assets/icons/512x512.png",
+      "to": "tockteam-desktop.png"
+    },
+    {
+      "from": "dist/tockteam.js",
+      "to": "lib/tockteam/cli.js"
+    },
+    {
+      "from": "dist/release-package.json",
+      "to": "lib/tockteam/package.json"
+    },
+    {
+      "from": "bin",
+      "to": "bin",
+      "filter": [
+        "tockteam",
+        "tockteam.cmd"
+      ]
+    }
+  ],
+  "resourceModels": [
+    {
+      "mappingIndex": 0,
+      "mapping": {
+        "from": ".stage",
+        "to": ".",
+        "filter": [
+          "dsh-runtime/**/*",
+          "node-runtime/**/*"
+        ]
+      },
+      "historicalCpuSourceRowIndex": null,
+      "sourceClass": "separate-staged-runtime-composite",
+      "destinationNamespace": "resources-root",
+      "sourceAndDestinationCoverageEstablished": false,
+      "sourcePolicyApproved": false
+    },
+    {
+      "mappingIndex": 1,
+      "mapping": {
+        "from": "assets/icons/512x512.png",
+        "to": "tockteam-desktop.png"
+      },
+      "historicalCpuSourceRowIndex": null,
+      "sourceClass": "separate-root-asset",
+      "destinationNamespace": "resources-root",
+      "sourceAndDestinationCoverageEstablished": false,
+      "sourcePolicyApproved": false
+    },
+    {
+      "mappingIndex": 2,
+      "mapping": {
+        "from": "dist/tockteam.js",
+        "to": "lib/tockteam/cli.js"
+      },
+      "historicalCpuSourceRowIndex": 136,
+      "sourceClass": "separate-cpu-output-resource",
+      "destinationNamespace": "resources-root",
+      "sourceAndDestinationCoverageEstablished": false,
+      "sourcePolicyApproved": false
+    },
+    {
+      "mappingIndex": 3,
+      "mapping": {
+        "from": "dist/release-package.json",
+        "to": "lib/tockteam/package.json"
+      },
+      "historicalCpuSourceRowIndex": 134,
+      "sourceClass": "separate-cpu-output-resource",
+      "destinationNamespace": "resources-root",
+      "sourceAndDestinationCoverageEstablished": false,
+      "sourcePolicyApproved": false
+    },
+    {
+      "mappingIndex": 4,
+      "mapping": {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "tockteam",
+          "tockteam.cmd"
+        ]
+      },
+      "historicalCpuSourceRowIndex": null,
+      "sourceClass": "separate-root-bin-directory",
+      "destinationNamespace": "resources-root",
+      "sourceAndDestinationCoverageEstablished": false,
+      "sourcePolicyApproved": false
+    }
+  ],
+  "actualRootExtraResourceMappingCount": 5,
+  "peerRecommendationCountFourCorrectedAgainstPinnedSource": true,
+  "extraResourcesNotMergedIntoBuildFiles": true,
+  "macIconVerbatim": "assets/TockTeam-Desktop.icns",
+  "macIconSourceCoverageEstablished": false,
+  "asarUnpackVerbatim": [
+    "dist/trusted-raycast/**",
+    "dist/trusted-raycast-kaomoji/**",
+    "dist/trusted-raycast-can-i-use/**",
+    "dist/user-raycast/**"
+  ],
+  "asarUnpackNotInclusionEvidence": true,
+  "afterPackVerbatim": "scripts/after-pack.cjs",
+  "afterPackSigningPolicyUnresolved": true,
+  "independentInclusionRequirements": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "package.json",
+    "host.d.ts",
+    "client.d.ts",
+    "bin/tockteam",
+    "bin/tockteam.cmd"
+  ],
+  "stagedRuntimeCompositeAuthorityNotConsumedOrRevalidatedHere": true,
+  "dependencyAndToolNodeModulesTreesRemainSeparate": true,
+  "appDeclaredDependenciesNotExpandedByDshInjectionIds": true,
+  "unreviewedLibraryRuntimeReferenceEntries": [
+    "dist/plugin.js",
+    "dist/client.js",
+    "dist/host.js"
+  ],
+  "allRelativeRuntimeReferencesClosed": false,
+  "noSafeOmissionOfUnmatchedRowsClaim": true,
+  "strongMessageOnlyArchitectureReview": {
+    "allThreePerspectivesApplied": true,
+    "recommendation": "Keep both historical rule comparison and conservative207dist workspace superset as separate nonadmissible data. Keep tenmanifestrequirements andresources separate; no actualbuilderselection orruntimeclosure claim."
+  },
+  "savedDataComparisonOnly": true,
+  "noNewReusableGlobFrameworkOrTests": true,
+  "noCurrentPayloadOrDirectoryNamespaceQuery": true,
+  "noProducerOrBodyObservationOrFinishedTestsReplayed": true,
+  "normalRetainedFileCap": 65536,
+  "candidateOnly": true,
+  "sourceSelectionPolicyApproved": false,
+  "authenticatedInventory": false,
+  "sourceIdentityInventoryComplete": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "productionClosureAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

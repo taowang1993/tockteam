@@ -1,0 +1,153 @@
+{
+  "schema": "private-app-helper-contract-root-review/v1",
+  "baseHead": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+  "rootSoleRepositoryWriter": true,
+  "allThreeReviewReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "bodyPre": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "readOnlyWorkFiles": {
+        "scope": {
+          "name": "launcher-package-stock-helper-body-excerpts-scope-01.json",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-body-excerpts-scope-01.json",
+          "bytes": 4016,
+          "sha256": "255920a909e716ecdb1a816d231f88a06ce0ce3300d563aad00a7276c08b3399",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521974011",
+            "uid": "501",
+            "mode": "33152",
+            "size": "4016",
+            "mtimeNs": "1793752712137532116",
+            "ctimeNs": "1793752712137532116"
+          }
+        },
+        "script": {
+          "name": "launcher-package-stock-helper-body-excerpts-observer-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-body-excerpts-observer-01.mjs",
+          "bytes": 17149,
+          "sha256": "3740daf0822b0ed53b2d9e92b77cdd5354789d4f6b123eac698ea121114282ab",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521974012",
+            "uid": "501",
+            "mode": "33152",
+            "size": "17149",
+            "mtimeNs": "1793752712141665490",
+            "ctimeNs": "1793752712141665490"
+          }
+        },
+        "syntax": {
+          "name": "launcher-package-stock-helper-body-excerpts-syntax-01.json",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-body-excerpts-syntax-01.json",
+          "bytes": 659,
+          "sha256": "256405d95ecf313099682ff415f7645110bb7561947c9047bf120e053267620b",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521974013",
+            "uid": "501",
+            "mode": "33152",
+            "size": "659",
+            "mtimeNs": "1793752712169535430",
+            "ctimeNs": "1793752712169535430"
+          }
+        }
+      },
+      "sourceNotReadByPeer": true,
+      "message": "Bounded reads passed supplied byte/SHA pins for all3 files. Static review complete, no material blocker. Observer within single pass8KiB buffer/4KiBline/five targetcaps/1018init/28140cumulative. Raw/Git/UTF8streamhash and sourceidentity throughclose, boundedrawbeforefinalassertions, closingbrace textualonly. Originalhelpernotreadorexecuted."
+    },
+    "bodyPost": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "peerReadDerivedSnapshotOnly": true,
+      "sha256": "dc4eb8a976c12f758fce7fe773a381888cdd7629f33030d1f70767a97f697e8c",
+      "recommendation": "Review runPnpm and cleanup/process helpers and retainedafterPack before any legacy input preparation writes or tool launch; executable selection and inspectionhelpers pending separate review.",
+      "confirmedLegacyPredeployRetainsFilesScripts": true,
+      "confirmedStaticOnlyDoesNotMakeImportInert": true,
+      "confirmedAfterPackRetained": true
+    },
+    "inspectionOriginalPre": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "sourceNotReadByPeer": true,
+      "partialInspectionEvidenceOnly": true,
+      "message": "Three suppliedpins match. No materialblocker beforeonepass. Fixed8targetcaps30720/cumulative42912<44000, 8KstreamingF7/Git/UTF8/EOF/close, priorrangeexclusion, boundedrawbeforefinalasserts. No priorbodyexcerpts retained innewraw. CanonicalPath/pathContainedunreviewed; no completeinspector orpackagereadiness."
+    },
+    "inspectionCorrectedPre": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "earlierPreflightDidNotConsumeSourcePass": true,
+      "declaredScopeAndAllParamsBound": true,
+      "sourceNotReadByPeer": true,
+      "message": "All3currentfiles matchpins. Correctedscript bindseverypfieldtoauthenticatedscope/restorespriorrawpath. EarlierENOENT occurredbeforeGit/targetsourceopen, so authorizedsourcepassnotconsumed. No materialissuewithcorrectedpreflight."
+    },
+    "inspectionPost": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "derivedSnapshotOnly": true,
+      "sourceNotReopened": true,
+      "limitsConfirmed": [
+        "Firstmatchlocatorssuppressreaddirerrors.",
+        "ASARheader64MiBceilingandnonfatalUTF8; notadopted.",
+        "listAsarFileshasnodepth/countguard.",
+        "readAsarBuffer/asarEntry/assertNoticeRows/sha256/canonicalPath/pathContained/releasecontractstillpending.",
+        "Resource scan forbiddenSourceFound:false is scoped and canfollowreaderrors/caps; notcompleteabsenceproof."
+      ],
+      "nextScopeApprovedMessageOnly": {
+        "originalHelperMaxNewBytes": 2118,
+        "cumulativeMax": 22662,
+        "sha256CapturedOnceIfInsideGap": true,
+        "smallFilesMetadataFirst": true,
+        "contractProjectedFactsOnly": true,
+        "noExecutionOrOwnerGo": true
+      }
+    },
+    "boundaryDecision": "Reject legacy createPackageInput/runPnpm/wrapper; no need to reviewrunPnpm forrejectedpath. OwnedconfigexcludesafterPack; signingseparatefuturephase. Contractdata19405/0f7e...validatedascomparisononly."
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "allInitializationAndThirteenBodyCandidatesHumanFullyRead": true,
+    "noAstOrWholeModuleCompletenessClaim": true,
+    "savedRawAndTerminalZeroBoundedMetadataVerified": true,
+    "legacyPredeployFields19VsNewProposal16": true,
+    "afterPackRetainedAndHookWiringVerifiedFromSavedSourceOnly": true,
+    "staticOnlyDoesNotMakeImportInert": true,
+    "locatorAndAsarAndResourceLimitsExplicit": true,
+    "inspectionTransitiveAndIdentityContractPending": true,
+    "noFreshRuntimeBinaryDigestClaim": true,
+    "priorWholeBufferIncidentRemainsViolation": true
+  },
+  "sourceRetainedIncludingPriorNames": 20544,
+  "phaseSourceTextBudget": 44000,
+  "bodyActualTerminal": "3b2a2b",
+  "inspectionActualTerminal": "d01d78",
+  "failedInspectionPreflightTerminal": "caa07f",
+  "failedCorrectionWriterTerminal": "304b55",
+  "successfulCorrectionWriterTerminal": "5918f0",
+  "allHandlesRetired": true,
+  "failedPreflightConsumedNoSourcePass": true,
+  "threeDraftOrPreflightErrorsNotRed": true,
+  "genuineCycles": 48,
+  "currentPrivateGenuineCycles": 35,
+  "collectorTestsPreviouslyPassed": 6,
+  "testsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

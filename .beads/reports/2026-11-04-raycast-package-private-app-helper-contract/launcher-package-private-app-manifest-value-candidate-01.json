@@ -1,0 +1,505 @@
+{
+  "schema": "private-app-manifest-value-candidate/v1",
+  "observationHead": "a9579981271207986082141d0fb3dfaef7b04548",
+  "inputs": {
+    "source": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "originalSource": {
+      "role": "current first-party package manifest",
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      }
+    },
+    "selectors": {
+      "name": "launcher-package-private-app-selector-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-candidate-01.json",
+      "bytes": 19024,
+      "sha256": "d9077d3cb88695064c78d64570027113113b1ae94416c783c97bfff4d0dbeba8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966957",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19024",
+        "mtimeNs": "1793747050875691869",
+        "ctimeNs": "1793747050875691869"
+      }
+    },
+    "observationHead": "a9579981271207986082141d0fb3dfaef7b04548"
+  },
+  "constructionChoice": "Preserve sixteen exact observed runtime/metadata fields; explicitly omit four tooling/publishing-policy fields from this inert candidate only.",
+  "retainedFields": [
+    "name",
+    "productName",
+    "version",
+    "description",
+    "homepage",
+    "author",
+    "desktopName",
+    "private",
+    "license",
+    "type",
+    "main",
+    "bin",
+    "exports",
+    "dsh",
+    "engines",
+    "dependencies"
+  ],
+  "omittedFields": [
+    "files",
+    "scripts",
+    "devDependencies",
+    "build"
+  ],
+  "proposedManifest": {
+    "name": "@tockteam/desktop",
+    "productName": "TockTeam Desktop",
+    "version": "0.1.14",
+    "description": "TockTeam: installable Desktop, Web, and TUI surfaces over its DSH runtime",
+    "homepage": "https://github.com/taowang1993/tockteam",
+    "author": "dsh-external",
+    "desktopName": "tockteam-desktop.desktop",
+    "private": true,
+    "license": "UNLICENSED",
+    "type": "module",
+    "main": "dist/main.js",
+    "bin": {
+      "tockteam": "bin/tockteam"
+    },
+    "exports": {
+      ".": {
+        "default": "./dist/plugin.js"
+      },
+      "./client": {
+        "types": "./client.d.ts",
+        "node": "./dist/client-api.js",
+        "browser": "./dist/client-api.js",
+        "default": "./dist/client.js"
+      },
+      "./host": {
+        "types": "./host.d.ts",
+        "browser": null,
+        "node": "./dist/host.js",
+        "default": "./dist/host.js"
+      },
+      "./cordis.patch.yml": "./dist/cordis.patch.yml",
+      "./package.json": "./package.json"
+    },
+    "dsh": {
+      "bundle": {
+        "patch": "./dist/cordis.patch.yml"
+      },
+      "client": {
+        "inject": [
+          "@deepseek-ai/dsh-client-ui-layout",
+          "@deepseek-ai/dsh-client-locale",
+          "@deepseek-ai/dsh-client-ui-settings-general",
+          "@deepseek-ai/dsh-client-ui-slots",
+          "@tockteam/panel-controls",
+          "@tockteam/pinned-summary",
+          "@tockteam/save-as-image",
+          "@tockteam/sidebar",
+          "@tockteam/plugin-marketplace"
+        ],
+        "platform": "web",
+        "immediately": true
+      }
+    },
+    "engines": {
+      "node": ">=24"
+    },
+    "dependencies": {
+      "color": "4.2.3",
+      "electron-updater": "6.8.3",
+      "fast-xml-parser": "5.7.0",
+      "fuse.js": "7.1.0",
+      "fuzzysort": "3.1.0",
+      "mathjs": "15.2.0",
+      "mdast-util-from-markdown": "2.0.3",
+      "mdast-util-gfm-table": "2.0.0",
+      "micromark-extension-gfm-table": "2.1.1",
+      "uuid": "14.0.0"
+    }
+  },
+  "requiredApplicationRelativePaths": [
+    {
+      "path": "bin/tockteam",
+      "references": [
+        {
+          "path": "bin/tockteam",
+          "fieldSegments": [
+            "bin",
+            "tockteam"
+          ],
+          "literal": "bin/tockteam"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "client.d.ts",
+      "references": [
+        {
+          "path": "client.d.ts",
+          "fieldSegments": [
+            "exports",
+            "./client",
+            "types"
+          ],
+          "literal": "./client.d.ts"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "dist/client-api.js",
+      "references": [
+        {
+          "path": "dist/client-api.js",
+          "fieldSegments": [
+            "exports",
+            "./client",
+            "node"
+          ],
+          "literal": "./dist/client-api.js"
+        },
+        {
+          "path": "dist/client-api.js",
+          "fieldSegments": [
+            "exports",
+            "./client",
+            "browser"
+          ],
+          "literal": "./dist/client-api.js"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "dist/client.js",
+      "references": [
+        {
+          "path": "dist/client.js",
+          "fieldSegments": [
+            "exports",
+            "./client",
+            "default"
+          ],
+          "literal": "./dist/client.js"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "dist/cordis.patch.yml",
+      "references": [
+        {
+          "path": "dist/cordis.patch.yml",
+          "fieldSegments": [
+            "exports",
+            "./cordis.patch.yml"
+          ],
+          "literal": "./dist/cordis.patch.yml"
+        },
+        {
+          "path": "dist/cordis.patch.yml",
+          "fieldSegments": [
+            "dsh",
+            "bundle",
+            "patch"
+          ],
+          "literal": "./dist/cordis.patch.yml"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "dist/host.js",
+      "references": [
+        {
+          "path": "dist/host.js",
+          "fieldSegments": [
+            "exports",
+            "./host",
+            "node"
+          ],
+          "literal": "./dist/host.js"
+        },
+        {
+          "path": "dist/host.js",
+          "fieldSegments": [
+            "exports",
+            "./host",
+            "default"
+          ],
+          "literal": "./dist/host.js"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "dist/main.js",
+      "references": [
+        {
+          "path": "dist/main.js",
+          "fieldSegments": [
+            "main"
+          ],
+          "literal": "dist/main.js"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": false,
+      "exactRootBuilderFilesLiteralPresent": true,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "dist/plugin.js",
+      "references": [
+        {
+          "path": "dist/plugin.js",
+          "fieldSegments": [
+            "exports",
+            ".",
+            "default"
+          ],
+          "literal": "./dist/plugin.js"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "host.d.ts",
+      "references": [
+        {
+          "path": "host.d.ts",
+          "fieldSegments": [
+            "exports",
+            "./host",
+            "types"
+          ],
+          "literal": "./host.d.ts"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": true,
+      "exactRootBuilderFilesLiteralPresent": false,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    },
+    {
+      "path": "package.json",
+      "references": [
+        {
+          "path": "package.json",
+          "fieldSegments": [
+            "exports",
+            "./package.json"
+          ],
+          "literal": "./package.json"
+        }
+      ],
+      "exactRootNpmFilesLiteralPresent": false,
+      "exactRootBuilderFilesLiteralPresent": true,
+      "currentSourceIdentityAndPayloadSealEstablished": false,
+      "generatedAppInputCoverageEstablished": false,
+      "completeDestinationCoverageEstablished": false
+    }
+  ],
+  "unresolvedDeclarations": [
+    {
+      "edgeIndex": 279,
+      "parentBuilderIndex": 110,
+      "parentUnionIndex": 183,
+      "parent": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller",
+      "dependency": "@electron/windows-sign",
+      "declarations": [
+        {
+          "kind": "optionalDependencies",
+          "specifier": "^1.1.2"
+        }
+      ],
+      "alias": {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign",
+        "absent": true
+      }
+    }
+  ],
+  "selectorDependencyBindings": [
+    [
+      "color",
+      "4.2.3"
+    ],
+    [
+      "electron-updater",
+      "6.8.3"
+    ],
+    [
+      "fast-xml-parser",
+      "5.7.0"
+    ],
+    [
+      "fuse.js",
+      "7.1.0"
+    ],
+    [
+      "fuzzysort",
+      "3.1.0"
+    ],
+    [
+      "mathjs",
+      "15.2.0"
+    ],
+    [
+      "mdast-util-from-markdown",
+      "2.0.3"
+    ],
+    [
+      "mdast-util-gfm-table",
+      "2.0.0"
+    ],
+    [
+      "micromark-extension-gfm-table",
+      "2.1.1"
+    ],
+    [
+      "uuid",
+      "14.0.0"
+    ]
+  ],
+  "separateToolInput": {
+    "source": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "jsonPointer": "/build",
+    "evaluated": false,
+    "configurationPolicyUnresolved": true
+  },
+  "sourceNpmFilesPolicy": {
+    "source": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "jsonPointer": "/files",
+    "copiedIntoAppManifest": false,
+    "notEquivalentToBuilderFiles": true
+  },
+  "dshInjectionIdsRetainedAsConfigurationOnly": true,
+  "dshInjectionIdsPromotedToTopLevelDependencies": false,
+  "rootBinResourceMappingDoesNotProveApplicationRootBinExists": true,
+  "exportedOrDshPathsWithoutExactRootBuilderLiteral": [
+    "client.d.ts",
+    "dist/client-api.js",
+    "dist/client.js",
+    "dist/cordis.patch.yml",
+    "dist/host.js",
+    "dist/plugin.js",
+    "host.d.ts"
+  ],
+  "literalPolicyDifferenceDoesNotEstablishGeneratedOutputOmission": true,
+  "strongArchitectureRecommendation": {
+    "agent": "/root/tool_namespace_leaf_review_fresh",
+    "messageOnlyNoIo": true,
+    "allThreeReviewPerspectivesApplied": true,
+    "recommendation": "Keeping the 16 observed fields and explicitly listing the four omissions is the smallest defensible data-only proposal. Preserve nested exports and dsh verbatim. Derive ten path requirements from main/bin/exports/dsh.bundle.patch, keep DSH injection IDs as configuration, retain unresolved279, and keep payload/source/copy/package/owner flags false. All three review perspectives applied; no additional code/test framework or package authority."
+  },
+  "jsonProjectionOnly": true,
+  "noNewReusableEmitterOrTestFramework": true,
+  "noActualAppInputPackageJsonCreated": true,
+  "noSourcePayloadOrNodeModulesQuery": true,
+  "noProjectOrThirdPartyCodeImported": true,
+  "sourceAndSelectorFilesReadAsPinnedDataOnly": true,
+  "candidateOnly": true,
+  "proposalOnly": true,
+  "appManifestReadyForConsumption": false,
+  "actualSelectorsAdmitted": false,
+  "authenticatedInventory": false,
+  "sourceIdentitiesAssigned": false,
+  "sourceSelectionPolicyApproved": false,
+  "actualDependencyResolution": false,
+  "dependencyGraphAdmitted": false,
+  "toolExecutionAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

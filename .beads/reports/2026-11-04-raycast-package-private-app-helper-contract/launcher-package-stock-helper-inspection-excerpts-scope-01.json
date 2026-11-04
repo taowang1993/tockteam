@@ -1,0 +1,96 @@
+{
+  "schema": "packaging-helper-inspection-helper-excerpt-scope/v1",
+  "purpose": "Partial static inspection-helper evidence for an independent owned inspector; the legacy imperative bridge is rejected and never invoked.",
+  "metadata": {
+    "name": "launcher-package-stock-helper-source-metadata-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-source-metadata-01.json",
+    "bytes": 1399,
+    "sha256": "d1e77a18f37d30c54e5a3b9cf7fe43c9e691c61e28b8cfd29e280077610080c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521971989",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1399",
+      "mtimeNs": "1793750401058605705",
+      "ctimeNs": "1793750401058605705"
+    }
+  },
+  "priorBodyRaw": {
+    "name": "launcher-package-stock-helper-body-excerpts-raw-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-body-excerpts-raw-01.json",
+    "bytes": 15243,
+    "sha256": "dc4eb8a976c12f758fce7fe773a381888cdd7629f33030d1f70767a97f697e8c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521974107",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15243",
+      "mtimeNs": "1793752883612981575",
+      "ctimeNs": "1793752883612981575"
+    }
+  },
+  "head": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+  "sourceSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+  "priorRetainedUtf8BytesIncludingNames": 12192,
+  "targets": [
+    {
+      "name": "findDirectory",
+      "maxUtf8BytesIncludingName": 2048
+    },
+    {
+      "name": "findFile",
+      "maxUtf8BytesIncludingName": 2048
+    },
+    {
+      "name": "findAsar",
+      "maxUtf8BytesIncludingName": 2048
+    },
+    {
+      "name": "readAsarHeader",
+      "maxUtf8BytesIncludingName": 4096
+    },
+    {
+      "name": "listAsarFiles",
+      "maxUtf8BytesIncludingName": 2048
+    },
+    {
+      "name": "readAsarText",
+      "maxUtf8BytesIncludingName": 4096
+    },
+    {
+      "name": "assertArchiveInventory",
+      "maxUtf8BytesIncludingName": 6144
+    },
+    {
+      "name": "inspectExtraResources",
+      "maxUtf8BytesIncludingName": 8192
+    }
+  ],
+  "sourcePassesAuthorized": 1,
+  "inputBufferBytes": 8192,
+  "maxTransientLineUtf8Bytes": 4096,
+  "maxNewRetainedUtf8BytesIncludingNames": 30720,
+  "maxCumulativeRetainedUtf8BytesIncludingNames": 42912,
+  "phaseSourceTextBudget": 44000,
+  "normalRetainedFileCap": 65536,
+  "rawSerializedUtf8LimitBeforeBuffer": 65536,
+  "endingRule": "First column-zero standalone closing-brace line /^}\\r?$/ inclusive; textual candidate only, not semantic completeness.",
+  "matchRule": "Only eight fixed named function declarations, optionally exported/async, with exact name matching; missing declaration forms are ambiguity and stop.",
+  "doNotRetainInitializationOrFivePriorBodiesAgain": true,
+  "stopOnMissingDuplicateOverlapTruncationLongLineOrBudgetFailure": true,
+  "requireF7Sha256GitBlobUtf8RoundtripByteCountEofClose": true,
+  "noOriginalHelperImportEvaluationSyntaxOrEntryExecution": true,
+  "canonicalPathAndPathContainedOutsideScope": true,
+  "allOtherReferencedBodiesRequireSeparateScope": true,
+  "partialInspectionEvidenceOnly": true,
+  "completeInspectorOrExecutableSelectionGuarantee": false,
+  "wholeSourceRetentionForbidden": true,
+  "priorWholeBufferIncidentRemainsViolation": true,
+  "strongScopeJudgment": "All3 perspectives applied. Eight caps sum30720, prior12192+cappednew=42912<44000, serializedraw<=65536 beforeBuffer. Fail closed; pathContained/canonicalPath remain pending. No runPnpm review needed for rejected path.",
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

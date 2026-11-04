@@ -1,0 +1,101 @@
+{
+  "schema": "packaging-helper-body-excerpt-scope/v1",
+  "purpose": "Review the existing five packaging contracts and initialization as inert data before deciding manifest, configuration, application-file selection or a separate implementation.",
+  "metadata": {
+    "name": "launcher-package-stock-helper-source-metadata-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-source-metadata-01.json",
+    "bytes": 1399,
+    "sha256": "d1e77a18f37d30c54e5a3b9cf7fe43c9e691c61e28b8cfd29e280077610080c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521971989",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1399",
+      "mtimeNs": "1793750401058605705",
+      "ctimeNs": "1793750401058605705"
+    }
+  },
+  "headerRaw": {
+    "name": "launcher-package-stock-helper-targeted-headers-raw-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-targeted-headers-raw-01.json",
+    "bytes": 4388,
+    "sha256": "983e4543bfe50d6d0be5dbf173842390563c48d67325a45855dd497bb1754028",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521973097",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4388",
+      "mtimeNs": "1793752211832385796",
+      "ctimeNs": "1793752211832385796"
+    }
+  },
+  "head": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+  "sourceSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+  "priorRetainedHeaderUtf8BytesIncludingNames": 3570,
+  "initializationRange": {
+    "startByte": 1131,
+    "endByteExclusive": 2149,
+    "bytes": 1018
+  },
+  "targets": [
+    {
+      "name": "currentTarget",
+      "startLine": 689,
+      "startByte": 30043,
+      "expectedPrefix": "export function currentTarget",
+      "maxUtf8BytesIncludingName": 1024
+    },
+    {
+      "name": "packagedBuilderConfig",
+      "startLine": 703,
+      "startByte": 30822,
+      "expectedPrefix": "export function packagedBuilderConfig",
+      "maxUtf8BytesIncludingName": 2048
+    },
+    {
+      "name": "createPackageInput",
+      "startLine": 729,
+      "startByte": 31783,
+      "expectedPrefix": "export async function createPackageInput",
+      "maxUtf8BytesIncludingName": 4096
+    },
+    {
+      "name": "findPackagedExecutable",
+      "startLine": 772,
+      "startByte": 33519,
+      "expectedPrefix": "export async function findPackagedExecutable",
+      "maxUtf8BytesIncludingName": 4096
+    },
+    {
+      "name": "inspectPackage",
+      "startLine": 976,
+      "startByte": 43897,
+      "expectedPrefix": "export async function inspectPackage",
+      "maxUtf8BytesIncludingName": 12288
+    }
+  ],
+  "sourcePassesAuthorized": 1,
+  "inputBufferBytes": 8192,
+  "maxTransientLineUtf8Bytes": 4096,
+  "maxFunctionRetainedUtf8BytesIncludingNames": 23552,
+  "maxNewRetainedUtf8BytesIncludingNames": 24570,
+  "maxCumulativeRetainedUtf8BytesIncludingNames": 28140,
+  "phaseSourceTextBudget": 44000,
+  "normalRetainedFileCap": 65536,
+  "rawSerializedUtf8LimitBeforeBuffer": 65536,
+  "endingRule": "First column-zero standalone closing-brace line /^}\\r?$/ inclusive, a textual boundary candidate only; human full read must assess completeness.",
+  "noAstOrSemanticCompletenessClaim": true,
+  "stopOnMissingDuplicateOverlapTruncationLongLineOrBudgetFailure": true,
+  "requireF7Sha256GitBlobUtf8RoundtripByteCountEofClose": true,
+  "noOriginalHelperImportEvaluationSyntaxOrEntryExecution": true,
+  "referencedHelperBodiesRequireSeparateScope": true,
+  "wholeSourceRetentionForbidden": true,
+  "priorWholeBufferIncidentRemainsViolation": true,
+  "strongScopeJudgment": "One fresh pass for exact init[1131,2149) and five functions from known offsets, per-target1024/2048/4096/4096/12288 bytes; current prior3570+new<=24570 gives cumulative<=28140. All3 perspectives applied. This scope alone does not authorize broader retention or execution.",
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

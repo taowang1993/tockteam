@@ -1,0 +1,481 @@
+{
+  "schema": "private-app-existing-helper-contract-data/v1",
+  "head": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+  "inputs": {
+    "head": "eea8d0b9b14c53a3ae49bc5d71cdebd5f5ac5648",
+    "rootManifest": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "priorCandidate": {
+      "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+      "bytes": 15041,
+      "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521967887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15041",
+        "mtimeNs": "1793747646174646275",
+        "ctimeNs": "1793747646174646275"
+      }
+    },
+    "selection": {
+      "name": "launcher-package-private-app-first-party-selection-comparison-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-first-party-selection-comparison-01.json",
+      "bytes": 29597,
+      "sha256": "56d8ac14a9381d8b6d65b6a65b84e43edfe27f9b1a96a379e0396bffbebbc5b4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521971713",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29597",
+        "mtimeNs": "1793749924993304373",
+        "ctimeNs": "1793749924993304373"
+      }
+    },
+    "excerpts": {
+      "name": "launcher-package-stock-helper-body-excerpts-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-stock-helper-body-excerpts-raw-01.json",
+      "bytes": 15243,
+      "sha256": "dc4eb8a976c12f758fce7fe773a381888cdd7629f33030d1f70767a97f697e8c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521974107",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15243",
+        "mtimeNs": "1793752883612981575",
+        "ctimeNs": "1793752883612981575"
+      }
+    },
+    "boundary": {
+      "name": "launcher-package-private-app-boundary-source-observation-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-boundary-source-observation-01.json",
+      "bytes": 9462,
+      "sha256": "b4ef8e24d2d26f61a82ce3784db07070477a00ef8155eadbc0f3c3a9fbd8575a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965839",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9462",
+        "mtimeNs": "1793746234827733592",
+        "ctimeNs": "1793746234827733592"
+      }
+    }
+  },
+  "sourceReview": {
+    "helperSha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+    "helperGitBlob": "a552a2d1a328927ec9634570ec4ad5e849ba5114",
+    "rootHumanFullReadInitializationAndFiveExcerpts": true,
+    "peerReadDerivedSnapshotOnly": true,
+    "sourceReadPassSpent": true,
+    "sourceTextRetainedIncludingPriorNames": 12192,
+    "phaseTextBudget": 44000,
+    "noOriginalHelperImportEvaluationSyntaxOrEntryExecution": true,
+    "noAstOrWholeModuleCompletenessClaim": true
+  },
+  "targetContract": {
+    "hostPlatform": "darwin",
+    "hostArchitecture": "arm64",
+    "key": "mac",
+    "label": "macOS",
+    "builderPlatformSymbol": "Platform.MAC",
+    "builderArchitectureSymbol": "Arch.arm64",
+    "actualBuilderExportValuesNotLoaded": true,
+    "unsupportedPlatformsAndArchitecturesThrow": true
+  },
+  "legacyPredeployManifestMirror": {
+    "value": {
+      "name": "@tockteam/desktop",
+      "productName": "TockTeam Desktop",
+      "version": "0.1.14",
+      "description": "TockTeam: installable Desktop, Web, and TUI surfaces over its DSH runtime",
+      "homepage": "https://github.com/taowang1993/tockteam",
+      "author": "dsh-external",
+      "desktopName": "tockteam-desktop.desktop",
+      "private": true,
+      "license": "UNLICENSED",
+      "type": "module",
+      "main": "dist/main.js",
+      "bin": {
+        "tockteam": "bin/tockteam"
+      },
+      "exports": {
+        ".": {
+          "default": "./dist/plugin.js"
+        },
+        "./client": {
+          "types": "./client.d.ts",
+          "node": "./dist/client-api.js",
+          "browser": "./dist/client-api.js",
+          "default": "./dist/client.js"
+        },
+        "./host": {
+          "types": "./host.d.ts",
+          "browser": null,
+          "node": "./dist/host.js",
+          "default": "./dist/host.js"
+        },
+        "./cordis.patch.yml": "./dist/cordis.patch.yml",
+        "./package.json": "./package.json"
+      },
+      "files": [
+        "THIRD_PARTY_NOTICES.md",
+        "dist/plugin.js",
+        "dist/launcher.html",
+        "dist/launcher.js",
+        "dist/launcher.js.map",
+        "dist/launcher.css",
+        "dist/launcher-preload.cjs",
+        "dist/launcher-preload.cjs.map",
+        "dist/user-raycast-alert-preload.cjs",
+        "dist/user-raycast-alert-preload.cjs.map",
+        "dist/launcher-assets/**",
+        "dist/trusted-raycast/**",
+        "dist/trusted-raycast-kaomoji/**",
+        "dist/trusted-raycast-can-i-use/**",
+        "dist/user-raycast/**",
+        "dist/client.js",
+        "dist/client.js.map",
+        "dist/client-api.js",
+        "client.d.ts",
+        "dist/host.js",
+        "host.d.ts",
+        "dist/cordis.patch.yml",
+        "plugins/tocktutor/README.md",
+        "plugins/tocktutor/packages/*/package.json",
+        "plugins/tocktutor/packages/*/cordis.patch.yml",
+        "plugins/tocktutor/packages/*/lib/**",
+        "plugins/tocktutor/packages/*/dist/**",
+        "plugins/tocktutor/packages/tockbot-note-vault/index.js",
+        "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+        "plugins/tocktutor/packages/tockbot-note-vault/inspection.d.ts",
+        "plugins/tocktutor/packages/tockbot-note-vault/LICENSE",
+        "plugins/tocktutor/packages/tockbot-note-vault/README.md",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/PENNIVO_PROVENANCE.md",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES",
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/README.md",
+        "dist/tockteam.js",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ],
+      "dsh": {
+        "bundle": {
+          "patch": "./dist/cordis.patch.yml"
+        },
+        "client": {
+          "inject": [
+            "@deepseek-ai/dsh-client-ui-layout",
+            "@deepseek-ai/dsh-client-locale",
+            "@deepseek-ai/dsh-client-ui-settings-general",
+            "@deepseek-ai/dsh-client-ui-slots",
+            "@tockteam/panel-controls",
+            "@tockteam/pinned-summary",
+            "@tockteam/save-as-image",
+            "@tockteam/sidebar",
+            "@tockteam/plugin-marketplace"
+          ],
+          "platform": "web",
+          "immediately": true
+        }
+      },
+      "scripts": {
+        "build": "node scripts/build.mjs",
+        "test:ueli-package-feasibility": "node --test tests/ueli-package-feasibility.test.ts",
+        "test:trusted-raycast-artifact": "node --test tests/trusted-raycast-artifact-admission.test.ts",
+        "trace:trusted-raycast": "node scripts/trusted-raycast-tracer.mjs",
+        "test:launcher:electron": "pnpm run build:tocktutor && pnpm run build && node scripts/stage-dsh.mjs --quick && node scripts/launcher-electron-smoke.mjs",
+        "test:launcher:packaged": "node scripts/launcher-packaged-smoke.mjs --tockteam-launcher-packaged-smoke",
+        "test:launcher:installed": "node scripts/launcher-installed-smoke.mjs --tockteam-launcher-installed-smoke",
+        "audit:installed-evidence": "node scripts/ueli/installed-evidence.mjs",
+        "audit:ueli-package-feasibility": "node scripts/ueli/check-package-feasibility.mjs",
+        "build:tocktutor": "pnpm -C plugins/tocktutor run build && node scripts/tocktutor-build-manifest.mjs --write",
+        "build:dsh": "node scripts/build-dsh.mjs",
+        "stage:dsh": "node scripts/stage-dsh.mjs",
+        "pack:desktop": "node scripts/pack-desktop.mjs",
+        "check:plugins": "node scripts/smoke-runtime.mjs",
+        "smoke:runtime": "node scripts/smoke-runtime.mjs",
+        "smoke:app": "node scripts/smoke-runtime.mjs \"release/mac-arm64/TockTeam Desktop.app/Contents/Resources\"",
+        "smoke:app:linux": "node scripts/smoke-runtime.mjs \"release/linux-unpacked/resources\"",
+        "smoke:web": "node scripts/smoke-web.mjs",
+        "smoke:web:package": "node scripts/smoke-web.mjs release",
+        "install:mac": "node scripts/install-mac.mjs",
+        "install:tocktutor": "node scripts/install-tocktutor.mjs",
+        "tockteam": "pnpm run build && pnpm run stage:dsh && node dist/tockteam.js",
+        "web": "pnpm run build && pnpm run stage:dsh && node dist/web.js",
+        "tui": "pnpm run build && pnpm run stage:dsh && node dist/tockteam.js tui",
+        "dev:desktop": "pnpm run start",
+        "start": "pnpm run build && node scripts/stage-dsh.mjs --quick && node scripts/electron-runtime.mjs && electron .",
+        "start:fresh": "pnpm run build && pnpm run stage:dsh && node scripts/electron-runtime.mjs && electron .",
+        "test": "node --test --test-concurrency=4 tests/*.test.ts",
+        "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage', { recursive: true })\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-include=\"plugins/**/*.ts\" --test-coverage-include=\"scripts/**/*.mjs\" --test-coverage-include=\"scripts/**/*.ts\" --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-coverage-exclude=\"**/dist/**\" --test-coverage-exclude=\"**/vendor/**\" --test-coverage-exclude=\"upstream/**\" --test-coverage-exclude=\"**/release/**\" --test-coverage-exclude=\"**/.stage/**\" --test-coverage-exclude=\"plugins/tocktutor/**\" --test-coverage-exclude=\"scripts/**/*tocktutor*.mjs\" --test-reporter lcov --test-reporter-destination coverage/lcov.info --test-reporter spec --test-reporter-destination stdout \"tests/*.test.ts\"",
+        "test:tocktutor": "pnpm -C plugins/tocktutor run test",
+        "typecheck": "tsc --noEmit",
+        "typecheck:tocktutor": "pnpm -C plugins/tocktutor run typecheck",
+        "dist:mac": "pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs",
+        "dist:mac:x64": "node scripts/check-mac-architecture.mjs x64 && pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs x64",
+        "dist:mac:quick": "pnpm run build && pnpm run stage:dsh && node scripts/build-mac.mjs",
+        "dist:linux": "pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-linux.mjs",
+        "dist:linux:quick": "pnpm run build && pnpm run stage:dsh && node scripts/build-linux.mjs",
+        "dist:win": "pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-windows.mjs",
+        "dist:win:quick": "pnpm run build && pnpm run stage:dsh && node scripts/build-windows.mjs",
+        "dist:web": "pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-web.mjs",
+        "dist:web:quick": "pnpm run build && pnpm run stage:dsh && node scripts/build-web.mjs",
+        "dist:tui": "pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-tui.mjs",
+        "dist:tui:quick": "pnpm run build && pnpm run stage:dsh && node scripts/build-tui.mjs"
+      },
+      "engines": {
+        "node": ">=24"
+      },
+      "dependencies": {
+        "color": "4.2.3",
+        "electron-updater": "6.8.3",
+        "fast-xml-parser": "5.7.0",
+        "fuse.js": "7.1.0",
+        "fuzzysort": "3.1.0",
+        "mathjs": "15.2.0",
+        "mdast-util-from-markdown": "2.0.3",
+        "mdast-util-gfm-table": "2.0.0",
+        "micromark-extension-gfm-table": "2.1.1",
+        "uuid": "14.0.0"
+      },
+      "packageManager": "pnpm@11.21.0"
+    },
+    "fields": [
+      "name",
+      "productName",
+      "version",
+      "description",
+      "homepage",
+      "author",
+      "desktopName",
+      "private",
+      "license",
+      "type",
+      "main",
+      "bin",
+      "exports",
+      "files",
+      "dsh",
+      "scripts",
+      "engines",
+      "dependencies",
+      "packageManager"
+    ],
+    "removedFieldsPresentInRoot": [
+      "build",
+      "devDependencies"
+    ],
+    "peerDependenciesDeletionIsNoopForThisRoot": true,
+    "addedField": {
+      "packageManager": "pnpm@11.21.0"
+    },
+    "retainsFilesAndScriptsVerbatim": true,
+    "prior16FieldProposalExtraFields": [
+      "files",
+      "packageManager",
+      "scripts"
+    ],
+    "postDeployManifestUnknown": true,
+    "notApplicationInputPackageJson": true,
+    "notReadyForConsumption": true
+  },
+  "legacyInputPreparationEffects": {
+    "deploySourceSibling": "deploy-source",
+    "copies": [
+      "dist recursively",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "pnpm-lock.yaml"
+    ],
+    "writes": [
+      "deploy-source/package.json",
+      "deploy-source/pnpm-workspace.yaml"
+    ],
+    "commandAsTextOnly": [
+      "--filter",
+      ".",
+      "deploy",
+      "--prod",
+      "--legacy",
+      "<appDir>"
+    ],
+    "copiesAfterDeploy": [
+      "dist/preload.cjs",
+      "dist/splash.html",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "runPnpmBodyUnreviewed": true,
+    "pnpmDeployEffectiveFilesAndDependencyResolutionUnknown": true,
+    "nonePerformed": true
+  },
+  "legacyBuilderRecipe": {
+    "sourceBuild": {
+      "source": {
+        "name": "launcher-package-private-app-root-package-source-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+        "bytes": 12397,
+        "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521966020",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12397",
+          "mtimeNs": "1793746375581193068",
+          "ctimeNs": "1793746375581193068"
+        }
+      },
+      "jsonPointer": "/build"
+    },
+    "spreadsAllBuildAndSelectedPlatformFields": true,
+    "asar": true,
+    "directoriesAppAndOutputRequireFutureOwnerPaths": true,
+    "resolvedExtraResources": [
+      {
+        "from": "/Users/taowang/projects/tockteam/.stage",
+        "to": ".",
+        "filter": [
+          "dsh-runtime/**/*",
+          "node-runtime/**/*"
+        ]
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/assets/icons/512x512.png",
+        "to": "tockteam-desktop.png"
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/dist/tockteam.js",
+        "to": "lib/tockteam/cli.js"
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/dist/release-package.json",
+        "to": "lib/tockteam/package.json"
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/bin",
+        "to": "bin",
+        "filter": [
+          "tockteam",
+          "tockteam.cmd"
+        ]
+      }
+    ],
+    "resolvedMacIcon": "/Users/taowang/projects/tockteam/assets/TockTeam-Desktop.icns",
+    "resolvedAfterPack": "/Users/taowang/projects/tockteam/scripts/after-pack.cjs",
+    "directoryTarget": [
+      "dir"
+    ],
+    "macIdentity": null,
+    "rebuildFlags": {
+      "npmRebuild": false,
+      "nodeGypRebuild": false,
+      "buildDependenciesFromSource": false
+    },
+    "afterPackRetainedDespiteNullMacIdentity": true,
+    "notReadyForConsumption": true
+  },
+  "signingHookCorrelation": {
+    "source": {
+      "name": "launcher-package-private-app-boundary-source-observation-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-boundary-source-observation-01.json",
+      "bytes": 9462,
+      "sha256": "b4ef8e24d2d26f61a82ce3784db07070477a00ef8155eadbc0f3c3a9fbd8575a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521965839",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9462",
+        "mtimeNs": "1793746234827733592",
+        "ctimeNs": "1793746234827733592"
+      }
+    },
+    "hookPath": "scripts/after-pack.cjs",
+    "hookSha256": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585",
+    "helperRetainsHook": true,
+    "privateWrapperDoesNotRemoveHook": true,
+    "wrapperFlags": {
+      "forceCodeSigning": false,
+      "macIdentity": null,
+      "macNotarize": false
+    },
+    "darwinHookSpawnsCodesign": true,
+    "identityFromEnvironmentOrAdHocDash": true,
+    "hookSpawnHasNoExplicitTimeout": true,
+    "noSignOrProcessExecutionPerformed": true
+  },
+  "legacyInspectionLimits": {
+    "staticOnlySkipsBundledNodeSpawnOnly": true,
+    "moduleInitializationReads": [
+      "package.json",
+      "scripts/ueli/desktop-release-contract.json",
+      "src/main.ts"
+    ],
+    "moduleInitializationRequiresElectronPackageJson": true,
+    "topLevelElectronBuilderImport": true,
+    "macExecutableLookupPicksFirstRegularFileInFoundApp": true,
+    "uniqueCanonicalExecutableNotEstablished": true,
+    "referencedBodiesPending": [
+      "findDirectory",
+      "findFile",
+      "findAsar",
+      "readAsarHeader",
+      "listAsarFiles",
+      "readAsarText",
+      "assertArchiveInventory",
+      "inspectExtraResources",
+      "canonicalPath",
+      "pathContained"
+    ],
+    "staticInspectionNotAdmitted": true
+  },
+  "rootIndependentBoundaryDecision": {
+    "decision": "Prepare an independent owned boundary instead of importing the original helper or wrapper.",
+    "prior16FieldManifestRemainsExplicitNewProposalOnly": true,
+    "legacy19FieldPredeployMirrorIsComparisonOnly": true,
+    "originalCreatePackageInputAndRunPnpmWillNotBeInvoked": true,
+    "noNeedToReviewRunPnpmForARejectedExecutionPath": true,
+    "ownedConfigMustExcludeLegacyAfterPackAndSeparateSigningPhase": true,
+    "signingPhaseNeedsSeparateConcretePathProcessAndLifecycleApproval": true,
+    "targetUsesDarwinArm64SymbolsOnlyUntilPrivateToolExportsAuthenticated": true,
+    "applicationFileSelectionStillUnresolved": true,
+    "staticInspectorAndStrictUniqueExecutableLocatorStillNeeded": true,
+    "physicalNamePolicyAndPayloadSealsAndDestinationInventoryStillNeeded": true,
+    "noLegacyImperativeBridgeReused": true,
+    "decisionIsPreparationOnly": true
+  },
+  "evidenceOnlyDataProjection": true,
+  "noNewReusableFrameworkOrTests": true,
+  "noSourcePayloadOrNodeModulesQuery": true,
+  "noActualAppInputCreated": true,
+  "noToolOrPackageManagerLoadedOrRun": true,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "productionClosureAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
