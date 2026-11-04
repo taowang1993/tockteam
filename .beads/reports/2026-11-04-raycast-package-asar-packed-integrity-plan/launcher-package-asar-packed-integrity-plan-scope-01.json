@@ -1,0 +1,62 @@
+{
+  "schema": "asar-packed-integrity-plan-preparation-scope/v1",
+  "head": "e41291ee964c7dc3c3e69ea1f3bcf197a2bd356e",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "api": "planPackedAsarIntegrity({header,archiveBytes,headerSize})",
+  "purpose": "Pure bridge from the same supplied validated header and geometry to bounded per-member declared-integrity plans; no physical source-header association or content verification.",
+  "inputTrust": "Caller-authenticated normalized JSON records/scalars/ordinary arrays; no arbitrary JS/getter/Proxy or concurrent mutation guarantee.",
+  "input": "Exactly own header/archiveBytes/headerSize. Delegate known header, node, path and geometry policies to collectAsarEntryRows on this SAME header; never accept separately supplied rows.",
+  "policy": "Fixed require-own-integrity only for unambiguous packed leaves. No policy argument, no product compatibility/exclusion or current producer-version claim.",
+  "lookup": "For each locally packed file row, traverse row.path.split('/') through own files-map segments of this same header. Require own segment access including __proto__/constructor. Inspect every ancestor directory unpacked flag; no prototype lookup or filesystem path resolution.",
+  "unverified": "Explicit locally unpacked file rows and links are unverified. A locally packed leaf below ANY directory unpacked:true is conservatively left unverified, even if its own flag is false. No format inheritance rule is asserted. Missing integrity on skipped descendants does not make them planned.",
+  "normalization": "Each remaining packed leaf must have its own integrity field and is normalized with normalizeAsarIntegrity({memberBytes:row.size,integrity:leaf.integrity}); no raw-header integrity references retained. Delegated validation errors preserve their prefixes.",
+  "plan": "Exact frozen{path,range:frozen{start,endExclusive,bytes},integrity:detachedfrozennormalizeddeclaration}. Select three range counters from row.span; preserve sorted code-unit path order from collector.",
+  "caps": {
+    "planArraySerializedUtf8Maximum": 65536,
+    "checkBeforeAppend": true,
+    "countFormula": "Track2brackets+commas; perplan=Buffer.byteLength(JSON.stringify({path,range,integrity:null}))+JSON.stringify(normalizedIntegrity).length-4. Normalized declaration JSON is ASCII and independently<=65536.",
+    "noCombinedOversizedCandidateSerialization": true,
+    "noRepeatedWholeArraySerialization": true,
+    "limitsSeparate": "Existing65536 row-array cap, individual65536 declaration cap and65536 plan-array cap are separate. No total combined receipt or peak-heap guarantee.",
+    "noMemberSizeAllocation": true,
+    "noEightMiBPurePlannerLimit": true
+  },
+  "result": {
+    "exactKeys": [
+      "plans",
+      "counts",
+      "serializedPlanBytes",
+      "unverifiedCounts",
+      "memberContentsVerified",
+      "sourceProvenanceVerified",
+      "completeInspectorAdmitted"
+    ],
+    "freeze": "Outer/plans/eachplan/range/normalizedintegrity/blocks/counts/unverifiedCounts frozen; no raw input object/array references.",
+    "counts": "Collector local metadata counts directories/files/links/packedFiles/unpackedFiles. They do not establish physical content coverage.",
+    "unverifiedCounts": "Exact{links,unpackedFiles,packedFilesUnderUnpackedDirectories}; each file counted once.",
+    "invariant": "plans.length+unverifiedCounts.unpackedFiles+unverifiedCounts.packedFilesUnderUnpackedDirectories===counts.files; unverifiedCounts.links===counts.links.",
+    "memberContentsVerified": false,
+    "sourceProvenanceVerified": false,
+    "completeInspectorAdmitted": false
+  },
+  "geometry": "Member spans above8MiB may be represented as metadata geometry only. Later actual-reader budget policy is a separate pre-I/O gate. No overlap/nonoverlap or physical closure claim.",
+  "verification": [
+    "Meaningful nullstubRED then SAME mainGREEN with nested Unicode paths, reverse insertion order, two different normalized declarations and different offsets; explicit link/unpacked/ancestor-unpacked unverified counts; source snapshot before call and deep frozen detached output.",
+    "Exact request and delegated invalid geometry/header/entry/declaration; missing own declaration rejected only on planned leaves.",
+    "Own __proto__/constructor path segments and code-unit order.",
+    "Hypothetical8388609-byte member accepted as metadata without body allocation or I/O.",
+    "Exact65536 encoded-plan array and UTF8 one-byte overflow rejected; cumulative multi-plan budget.",
+    "Input mutation after output cannot alter copied plans/declarations."
+  ],
+  "ioPolicy": "Pure subject imports ONLY owned entryrows->pure span and owned integrity normalizer; no FS/process/network/thirdparty modules, body hashing or archive I/O. Audit writer may create only new small OWN WORK source/tests/receipts.",
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

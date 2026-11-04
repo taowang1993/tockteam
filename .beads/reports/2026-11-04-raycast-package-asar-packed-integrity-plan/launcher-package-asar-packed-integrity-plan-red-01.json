@@ -1,0 +1,73 @@
+{
+  "schema": "asar-packed-integrity-plan-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+    "bytes": 55,
+    "sha256": "aca84950f430fb2c5733407d03a017168b26e197ade61a06075c93c39cb94530",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521993205",
+      "uid": "501",
+      "mode": "33152",
+      "size": "55",
+      "mtimeNs": "1793770721721973683",
+      "ctimeNs": "1793770721721973683"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-packed-integrity-plan-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs",
+      "bytes": 2746,
+      "sha256": "6954f83ea86a5c90eaf1ab7bd935274aa085281dda99e475788037415d311789",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993206",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2746",
+        "mtimeNs": "1793770721726421497",
+        "ctimeNs": "1793770721726421497"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: binds packed declarations to the same header and explicitly counts unverified entries\nnot ok 1 - binds packed declarations to the same header and explicitly counts unverified entries\n  ---\n  duration_ms: 0.564959\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs:6:1'\n  failureType: 'testCodeFailure'\n  error: 'The packed-integrity planner must return header-bound verification plans'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs:18:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 32.838583\n",
+  "stderr": "",
+  "actualChildPid": 94879,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticHeaderMetadataOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

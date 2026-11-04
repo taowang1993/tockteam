@@ -1,0 +1,21 @@
+{
+  "schema": "asar-packed-plan-boundary-arithmetic/v1",
+  "blockCount": 974,
+  "blockSize": 1,
+  "memberBytes": 974,
+  "range": {
+    "start": 20,
+    "endExclusive": 994,
+    "bytes": 974
+  },
+  "individualDeclarationBytes": 65379,
+  "singleCharacterPathArrayBytes": 65458,
+  "exactPathLength": 79,
+  "exactArrayBytes": 65536,
+  "unicodeOverflowRecipe": "ASCII x repeated(exactPathLength-2) plus Chinese火: path UTF8 is onebyte larger than exact ASCIIpath.",
+  "unicodeOverflowArrayBytes": 65537,
+  "two512BlockPlansBytes": 69007,
+  "noActualMemberOrArchiveIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false
+}

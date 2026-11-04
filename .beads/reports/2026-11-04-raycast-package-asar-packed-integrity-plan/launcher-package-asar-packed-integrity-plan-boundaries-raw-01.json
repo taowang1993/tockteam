@@ -1,0 +1,73 @@
+{
+  "schema": "asar-packed-integrity-plan-test-raw/v1",
+  "phase": "BOUNDARIES01",
+  "module": {
+    "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+    "bytes": 2665,
+    "sha256": "95bf2dc4cf53dc3237ddea3f642a65108accc9e5c014ee9281b0d9dc4c7c70b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521993205",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2665",
+      "mtimeNs": "1793770953171251421",
+      "ctimeNs": "1793770953171251421"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-packed-integrity-plan-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-boundaries-01.test.mjs",
+      "bytes": 5990,
+      "sha256": "c7349e3fa9fe68b02e2e87f60b93bbf74b34dc016d610c2450f96aa9793c6137",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993685",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5990",
+        "mtimeNs": "1793771084118553592",
+        "ctimeNs": "1793771084118553592"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-boundaries-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: requires exact request, header and safe geometry fields\nok 1 - requires exact request, header and safe geometry fields\n  ---\n  duration_ms: 1.6915\n  type: 'test'\n  ...\n# Subtest: requires own declarations for planned leaves while counting skipped content once\nok 2 - requires own declarations for planned leaves while counting skipped content once\n  ---\n  duration_ms: 0.451084\n  type: 'test'\n  ...\n# Subtest: traverses own special property names and sorts paths by code units\nok 3 - traverses own special property names and sorts paths by code units\n  ---\n  duration_ms: 0.329083\n  type: 'test'\n  ...\n# Subtest: represents a hypothetical member above8MiB solely as geometry\nok 4 - represents a hypothetical member above8MiB solely as geometry\n  ---\n  duration_ms: 0.102917\n  type: 'test'\n  ...\n# Subtest: bounds the exact UTF8 plan array before append and accounts for all plans\nok 5 - bounds the exact UTF8 plan array before append and accounts for all plans\n  ---\n  duration_ms: 1.126833\n  type: 'test'\n  ...\n# Subtest: returns detached frozen plans that remain stable after caller mutation\nok 6 - returns detached frozen plans that remain stable after caller mutation\n  ---\n  duration_ms: 0.151167\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.394166\n",
+  "stderr": "",
+  "actualChildPid": 95131,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticHeaderMetadataOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

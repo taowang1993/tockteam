@@ -1,0 +1,118 @@
+{
+  "schema": "asar-packed-integrity-plan-final-review/v1",
+  "head": "e41291ee964c7dc3c3e69ea1f3bcf197a2bd356e",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "architecture": {
+      "messageOnly": true,
+      "allThreeReferencesApplied": true,
+      "rootAdoptedConditions": [
+        "Remove policy argument and hardcode require-own-integrity on planned leaves.",
+        "Conservatively leave locally packed descendants of any unpacked:true directory unverified without asserting format inheritance.",
+        "Own segment and own integrity access required.",
+        "No8MiB pure geometry cap; actual reader gate remains separate."
+      ],
+      "wholePackageAuthority": false
+    },
+    "preMain": {
+      "fourScopedPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "oneExactPureMainRedRecommended": true,
+      "noArchiveIoOrPackageAuthority": true,
+      "noPeerExecution": true,
+      "conservativeAncestorHandling": true,
+      "detachedFrozenInputUnchangedAssertions": true
+    },
+    "preGreen": {
+      "twoPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "same2746MainGreenRecommended": true,
+      "sameHeaderOwnLookupAndConservativeAncestorCounts": true,
+      "utf8PlanArrayCapBeforeAppend": true,
+      "noIoOrEightMiBPlannerLimit": true,
+      "noPeerExecution": true
+    },
+    "preBoundary": {
+      "threeScopedPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "oneExactBoundaryRunRecommended": true,
+      "exact65536AndUtf8OverflowArithmetic": true,
+      "conservativeAncestorAccountingAndOwnNamesCovered": true,
+      "hypotheticalEightMiBPlusOneGeometryOnly": true,
+      "noArchiveIoOrBodyAllocation": true,
+      "noPeerExecution": true
+    },
+    "postExecution": {
+      "allThreeReferencesApplied": true,
+      "threeRawPinsMatched": true,
+      "materialFindingCount": 0,
+      "same2746MainRedGreen": true,
+      "implementationUnchangedAfterFirstGreen": true,
+      "passingCases": 7,
+      "passingChildExecutions": 2,
+      "noCombinedRunClaim": true,
+      "largeRangeIsMetadataOnly": true,
+      "noArchiveOrMemberContentReadByThisPhase": true,
+      "allVerificationProvenancePackageOwnerCompletionFlagsFalse": true,
+      "noPeerExecution": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "noFreshRuntimeBinaryDigestClaim": true,
+    "sameHeaderRowsAndOwnLookup": true,
+    "ownRequiredIntegrityAndConservativeAncestorFlags": true,
+    "unverifiedCountsPartitionEveryFileOnce": true,
+    "detachedFrozenPlansAndUnmodifiedUnfrozenInput": true,
+    "utf8PlanArrayCapBeforeAppend": true,
+    "separateLimitsNoCombinedReceiptOrPeakHeapClaim": true,
+    "noEightMiBPureGeometryLimit": true,
+    "noActualArchiveOrBodyReads": true,
+    "noPhysicalHeaderOrSourceProvenanceClaim": true,
+    "lunaDraftStaticCorrections": {
+      "noLunaIo": true,
+      "draftNotWrittenOrExecuted": true,
+      "staticFindings": [
+        "Zero-size helper used arbitraryaSHA ratherthan knownempty; usepositive1byte entries for prototype-name acceptance orknownempty.",
+        "Unpacked fixture included forbidden offset, ancestor descendant had invalid offset/nullintegrity; use collector-valid shapes and malformed declaration RECORD to test planned skip.",
+        "Missing own integrity should expect planner required-own-declaration error, not delegated normalizer prefix.",
+        "974files each974blocks would exceed row/plan limits and large input; correct exactcap isONE974-block plan/path79ASCII, plusoneUTF8overflow.",
+        "Two512block plans serialize69007 and mustreject; a separatetwo1byteplancontrol canrepresentduplicategeometrywithoutclosureclaim."
+      ],
+      "rootWillCorrectBeforeAnyWrite": true,
+      "notGenuineRed": true
+    },
+    "lunaDraftCorrectedBeforeWrite": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 57,
+    "currentPrivate": 44
+  },
+  "passingCases": 7,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "finitePackedPlanEvidenceAccepted": true,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

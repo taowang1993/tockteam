@@ -1,0 +1,480 @@
+{
+  "schema": "asar-packed-integrity-plan-main-tdd-history/v1",
+  "commandPrefix": "/usr/bin/env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --input-type=module <<'TASK23_NODE'\n",
+  "commandSuffix": "\nTASK23_NODE",
+  "shell": "/bin/sh",
+  "login": false,
+  "oneGenuineCycleOnly": true,
+  "globalGenuineCycles": 57,
+  "currentPrivateGenuineCycles": 44,
+  "passingCases": 1,
+  "passingChildExecutions": 1,
+  "noCombinedRunClaim": true,
+  "noImplementationChangeAfterFirstGreen": true,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "archiveOnly": true,
+  "notReplayAuthorization": true,
+  "completeInspectorAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "commonPrelude": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nfunction saveNew(name, content) {\n assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\\n'))\n const bytes=Buffer.from(content),path=join(work,name)\n assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})\n const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]\n let identity\n try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}\n try{closeSync(fd)}catch(error){errors.push(error)}\n if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})\n const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)\n assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)\n return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}\n}\n\nconst gitConfig={\"path\":\"/Users/taowang/projects/tockteam/.git/config\",\"bytes\":1257,\"sha256\":\"75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"330292769\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"1257\",\"mtimeNs\":\"1790957222709405896\",\"ctimeNs\":\"1790957222709473146\"}};\nconst gitEnvironment={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_ATTR_NOSYSTEM:'1',GIT_TERMINAL_PROMPT:'0',GIT_NO_REPLACE_OBJECTS:'1',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'};\nconst gitBase=['--no-pager','--no-optional-locks','--literal-pathspecs','--git-dir='+join(repo,'.git'),'--work-tree='+repo,'-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath=/dev/null','-c','core.attributesFile=/dev/null','-c','core.pager=cat','-c','color.ui=false'];\nfunction checkGitConfig(){const f=checkedFile(gitConfig.path,65536);assert.equal(f.bytes,gitConfig.bytes);assert.equal(f.sha256,gitConfig.sha256);assert.deepEqual(f.identity,gitConfig.identity)}\nfunction git(args,maxBuffer=65536,extraEnv={}){checkGitConfig();const result=execFileSync('/usr/bin/git',[...gitBase,...args],{cwd:repo,env:{...gitEnvironment,...extraEnv},maxBuffer,timeout:30000});checkGitConfig();return result}\n\n\n",
+  "wrapperTemplate": "\nconst p=__SPAN_CONFIG__;\nfunction check(pin){assert.equal(dirname(pin.path),work);assert.equal(basename(pin.path),pin.name);assert.ok(pin.bytes>0&&pin.bytes<=65536);const f=checkedFile(pin.path,65536);assert.equal(f.bytes,pin.bytes);assert.equal(f.sha256,pin.sha256);assert.deepEqual(f.identity,pin.identity);return f;}\nassert.ok(p.tests.length>=1&&p.tests.length<=2);assert.equal(new Set(p.tests.map(t=>t.path)).size,p.tests.length);for(const pin of[p.module,...p.protectedInputs,...p.tests])check(pin);\nconst runtimeIdentity={dev:'16777234',ino:'469485738',uid:'501',mode:'33261',size:'121911744',mtimeNs:'1787733929000000000',ctimeNs:'1792374337724547415'};assert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);\nconst expectedEnv={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1',__CF_USER_TEXT_ENCODING:'0x1F5:0x0:0x52'};assert.deepEqual(Object.keys(process.env).sort(),Object.keys(expectedEnv).sort());for(const[k,v]of Object.entries(expectedEnv))assert.equal(process.env[k],v);\nassert.equal(git(['rev-parse','HEAD']).toString().trim(),'e41291ee964c7dc3c3e69ea1f3bcf197a2bd356e');assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);\nassert.throws(()=>lstatSync(join(work,p.rawName)),{code:'ENOENT'});\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...p.tests.map(t=>t.path)],{spawnSync}=await import('node:child_process');\nconst result=spawnSync(process.execPath,args,{cwd:work,env:process.env,maxBuffer:16384,timeout:30000}),stdout=(result.stdout??Buffer.alloc(0)).toString('utf8'),stderr=(result.stderr??Buffer.alloc(0)).toString('utf8');\nconst data={schema:'asar-packed-integrity-plan-test-raw/v1',phase:p.phase,module:p.module,tests:p.tests,node:{path:process.execPath,version:process.version,identity:runtimeIdentity,freshBinaryBodyHashClaim:false},args,status:result.status,signal:result.signal,error:result.error?{name:result.error.name,message:String(result.error.message).slice(0,1024),code:result.error.code??null}:null,stdout,stderr,actualChildPid:result.pid??null,actualChildTerminalAndRetired:true,rawSavedBeforeAcceptanceAssertions:true,exactTestFilesOnly:true,noProjectOrThirdPartyCodeLoaded:true,noOriginalHelperSourceQuery:true,syntheticHeaderMetadataOnly:true,noFixtureFilesystemIo:true,normalRetainedFileCap:65536,actualPackageOwnerGo:false,wholeGoalComplete:false};\nconst text=JSON.stringify(data,null,2)+'\\n';assert.ok(Buffer.byteLength(text)<=65536);const raw=saveNew(p.rawName,text);console.log(JSON.stringify({raw}));assert.equal(result.error,undefined);assert.equal(result.status,p.expectedStatus);assert.equal(result.signal,null);assert.equal(stderr,'');\nfor(const[label,count]of Object.entries({tests:p.expectedTests,pass:p.expectedPass,fail:p.expectedFail,cancelled:0,skipped:0}))assert.match(stdout,new RegExp('^# '+label+' '+count+'$','m'));\nif(p.expectedStatus===1){assert.match(stdout,/ERR_ASSERTION/);assert.ok(stdout.includes(p.expectedFailureMessage),'Expected semantic test assertion missing');}\nfor(const pin of[p.module,...p.protectedInputs,...p.tests])check(pin);assert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);console.log(stdout);console.log(JSON.stringify({phase:p.phase,acceptedExpectedOutcome:true,module:p.module,tests:p.expectedTests,passed:p.expectedPass,failed:p.expectedFail,raw}));\n",
+  "runs": [
+    {
+      "phase": "RED01",
+      "config": {
+        "phase": "RED01",
+        "module": {
+          "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+          "bytes": 55,
+          "sha256": "aca84950f430fb2c5733407d03a017168b26e197ade61a06075c93c39cb94530",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521993205",
+            "uid": "501",
+            "mode": "33152",
+            "size": "55",
+            "mtimeNs": "1793770721721973683",
+            "ctimeNs": "1793770721721973683"
+          }
+        },
+        "protectedInputs": [
+          {
+            "name": "launcher-package-asar-packed-integrity-plan-scope-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-scope-01.json",
+            "bytes": 5199,
+            "sha256": "e45428c83fe908d5e8c29e369d43ff1ec56784ec3baf8f3c5aabf39daf17b374",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521993177",
+              "uid": "501",
+              "mode": "33152",
+              "size": "5199",
+              "mtimeNs": "1793770675337957302",
+              "ctimeNs": "1793770675337957302"
+            }
+          },
+          {
+            "name": "launcher-package-asar-packed-integrity-plan-boundary-arithmetic-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-boundary-arithmetic-01.json",
+            "bytes": 639,
+            "sha256": "ddbf74f4f74f3dc9d7c7453da193eeda0201b3772ff00d3ccf669c14e21f4178",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521993256",
+              "uid": "501",
+              "mode": "33152",
+              "size": "639",
+              "mtimeNs": "1793770784876437572",
+              "ctimeNs": "1793770784876437572"
+            }
+          },
+          {
+            "name": "launcher-package-asar-entry-rows-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+            "bytes": 4808,
+            "sha256": "9d95e410e861b17c6b41b58990eade868b048f30c85de62c438ebecc3342dff8",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521982093",
+              "uid": "501",
+              "mode": "33152",
+              "size": "4808",
+              "mtimeNs": "1793763306053388738",
+              "ctimeNs": "1793763306053388738"
+            }
+          },
+          {
+            "name": "launcher-package-asar-entry-span-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+            "bytes": 2034,
+            "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521976382",
+              "uid": "501",
+              "mode": "33152",
+              "size": "2034",
+              "mtimeNs": "1793755871678744526",
+              "ctimeNs": "1793755871678744526"
+            }
+          },
+          {
+            "name": "launcher-package-asar-integrity-declaration-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+            "bytes": 2195,
+            "sha256": "092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521990275",
+              "uid": "501",
+              "mode": "33152",
+              "size": "2195",
+              "mtimeNs": "1793768221639083886",
+              "ctimeNs": "1793768221639083886"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "name": "launcher-package-asar-packed-integrity-plan-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs",
+            "bytes": 2746,
+            "sha256": "6954f83ea86a5c90eaf1ab7bd935274aa085281dda99e475788037415d311789",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521993206",
+              "uid": "501",
+              "mode": "33152",
+              "size": "2746",
+              "mtimeNs": "1793770721726421497",
+              "ctimeNs": "1793770721726421497"
+            }
+          }
+        ],
+        "rawName": "launcher-package-asar-packed-integrity-plan-red-01.json",
+        "expectedStatus": 1,
+        "expectedTests": 1,
+        "expectedPass": 0,
+        "expectedFail": 1,
+        "expectedFailureMessage": "The packed-integrity planner must return header-bound verification plans"
+      },
+      "actualToolReturn": {
+        "chunk_id": "a1b348",
+        "wall_time_seconds": 0.216009834,
+        "exit_code": 0,
+        "original_token_count": 617,
+        "output": "{\"raw\":{\"name\":\"launcher-package-asar-packed-integrity-plan-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-red-01.json\",\"bytes\":3384,\"sha256\":\"dcf8b96047c70e40d0fb4d7d3768e3992a9a44fb5928ee50f128125b4660c270\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993269\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3384\",\"mtimeNs\":\"1793770839673332659\",\"ctimeNs\":\"1793770839673332659\"}}}\nTAP version 13\n# Subtest: binds packed declarations to the same header and explicitly counts unverified entries\nnot ok 1 - binds packed declarations to the same header and explicitly counts unverified entries\n  ---\n  duration_ms: 0.564959\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs:6:1'\n  failureType: 'testCodeFailure'\n  error: 'The packed-integrity planner must return header-bound verification plans'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs:18:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 32.838583\n\n{\"phase\":\"RED01\",\"acceptedExpectedOutcome\":true,\"module\":{\"name\":\"launcher-package-asar-packed-integrity-plan-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs\",\"bytes\":55,\"sha256\":\"aca84950f430fb2c5733407d03a017168b26e197ade61a06075c93c39cb94530\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993205\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"55\",\"mtimeNs\":\"1793770721721973683\",\"ctimeNs\":\"1793770721721973683\"}},\"tests\":1,\"passed\":0,\"failed\":1,\"raw\":{\"name\":\"launcher-package-asar-packed-integrity-plan-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-red-01.json\",\"bytes\":3384,\"sha256\":\"dcf8b96047c70e40d0fb4d7d3768e3992a9a44fb5928ee50f128125b4660c270\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993269\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3384\",\"mtimeNs\":\"1793770839673332659\",\"ctimeNs\":\"1793770839673332659\"}}}\n"
+      },
+      "raw": {
+        "name": "launcher-package-asar-packed-integrity-plan-red-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-red-01.json",
+        "bytes": 3384,
+        "sha256": "dcf8b96047c70e40d0fb4d7d3768e3992a9a44fb5928ee50f128125b4660c270",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521993269",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3384",
+          "mtimeNs": "1793770839673332659",
+          "ctimeNs": "1793770839673332659"
+        }
+      }
+    },
+    {
+      "phase": "GREEN01",
+      "config": {
+        "phase": "GREEN01",
+        "module": {
+          "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+          "bytes": 2665,
+          "sha256": "95bf2dc4cf53dc3237ddea3f642a65108accc9e5c014ee9281b0d9dc4c7c70b2",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521993205",
+            "uid": "501",
+            "mode": "33152",
+            "size": "2665",
+            "mtimeNs": "1793770953171251421",
+            "ctimeNs": "1793770953171251421"
+          }
+        },
+        "protectedInputs": [
+          {
+            "name": "launcher-package-asar-packed-integrity-plan-scope-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-scope-01.json",
+            "bytes": 5199,
+            "sha256": "e45428c83fe908d5e8c29e369d43ff1ec56784ec3baf8f3c5aabf39daf17b374",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521993177",
+              "uid": "501",
+              "mode": "33152",
+              "size": "5199",
+              "mtimeNs": "1793770675337957302",
+              "ctimeNs": "1793770675337957302"
+            }
+          },
+          {
+            "name": "launcher-package-asar-packed-integrity-plan-boundary-arithmetic-01.json",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-boundary-arithmetic-01.json",
+            "bytes": 639,
+            "sha256": "ddbf74f4f74f3dc9d7c7453da193eeda0201b3772ff00d3ccf669c14e21f4178",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521993256",
+              "uid": "501",
+              "mode": "33152",
+              "size": "639",
+              "mtimeNs": "1793770784876437572",
+              "ctimeNs": "1793770784876437572"
+            }
+          },
+          {
+            "name": "launcher-package-asar-entry-rows-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+            "bytes": 4808,
+            "sha256": "9d95e410e861b17c6b41b58990eade868b048f30c85de62c438ebecc3342dff8",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521982093",
+              "uid": "501",
+              "mode": "33152",
+              "size": "4808",
+              "mtimeNs": "1793763306053388738",
+              "ctimeNs": "1793763306053388738"
+            }
+          },
+          {
+            "name": "launcher-package-asar-entry-span-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+            "bytes": 2034,
+            "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521976382",
+              "uid": "501",
+              "mode": "33152",
+              "size": "2034",
+              "mtimeNs": "1793755871678744526",
+              "ctimeNs": "1793755871678744526"
+            }
+          },
+          {
+            "name": "launcher-package-asar-integrity-declaration-01.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+            "bytes": 2195,
+            "sha256": "092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521990275",
+              "uid": "501",
+              "mode": "33152",
+              "size": "2195",
+              "mtimeNs": "1793768221639083886",
+              "ctimeNs": "1793768221639083886"
+            }
+          }
+        ],
+        "tests": [
+          {
+            "name": "launcher-package-asar-packed-integrity-plan-01.test.mjs",
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs",
+            "bytes": 2746,
+            "sha256": "6954f83ea86a5c90eaf1ab7bd935274aa085281dda99e475788037415d311789",
+            "identity": {
+              "dev": "16777234",
+              "ino": "521993206",
+              "uid": "501",
+              "mode": "33152",
+              "size": "2746",
+              "mtimeNs": "1793770721726421497",
+              "ctimeNs": "1793770721726421497"
+            }
+          }
+        ],
+        "rawName": "launcher-package-asar-packed-integrity-plan-green-01.json",
+        "expectedStatus": 0,
+        "expectedTests": 1,
+        "expectedPass": 1,
+        "expectedFail": 0,
+        "expectedFailureMessage": "The packed-integrity planner must return header-bound verification plans"
+      },
+      "actualToolReturn": {
+        "chunk_id": "12edc5",
+        "wall_time_seconds": 0.120329542,
+        "exit_code": 0,
+        "original_token_count": 435,
+        "output": "{\"raw\":{\"name\":\"launcher-package-asar-packed-integrity-plan-green-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-green-01.json\",\"bytes\":2634,\"sha256\":\"1d0e18f0546f32d0759456e3e3350eac3f4450a8e9c580c1ccb319360e03d207\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993665\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2634\",\"mtimeNs\":\"1793771027926363628\",\"ctimeNs\":\"1793771027926363628\"}}}\nTAP version 13\n# Subtest: binds packed declarations to the same header and explicitly counts unverified entries\nok 1 - binds packed declarations to the same header and explicitly counts unverified entries\n  ---\n  duration_ms: 1.623958\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.5115\n\n{\"phase\":\"GREEN01\",\"acceptedExpectedOutcome\":true,\"module\":{\"name\":\"launcher-package-asar-packed-integrity-plan-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs\",\"bytes\":2665,\"sha256\":\"95bf2dc4cf53dc3237ddea3f642a65108accc9e5c014ee9281b0d9dc4c7c70b2\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993205\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2665\",\"mtimeNs\":\"1793770953171251421\",\"ctimeNs\":\"1793770953171251421\"}},\"tests\":1,\"passed\":1,\"failed\":0,\"raw\":{\"name\":\"launcher-package-asar-packed-integrity-plan-green-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-green-01.json\",\"bytes\":2634,\"sha256\":\"1d0e18f0546f32d0759456e3e3350eac3f4450a8e9c580c1ccb319360e03d207\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993665\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2634\",\"mtimeNs\":\"1793771027926363628\",\"ctimeNs\":\"1793771027926363628\"}}}\n"
+      },
+      "raw": {
+        "name": "launcher-package-asar-packed-integrity-plan-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-green-01.json",
+        "bytes": 2634,
+        "sha256": "1d0e18f0546f32d0759456e3e3350eac3f4450a8e9c580c1ccb319360e03d207",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521993665",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2634",
+          "mtimeNs": "1793771027926363628",
+          "ctimeNs": "1793771027926363628"
+        }
+      }
+    }
+  ],
+  "architectureReview": {
+    "messageOnly": true,
+    "allThreeReferencesApplied": true,
+    "rootAdoptedConditions": [
+      "Remove policy argument and hardcode require-own-integrity on planned leaves.",
+      "Conservatively leave locally packed descendants of any unpacked:true directory unverified without asserting format inheritance.",
+      "Own segment and own integrity access required.",
+      "No8MiB pure geometry cap; actual reader gate remains separate."
+    ],
+    "wholePackageAuthority": false
+  },
+  "scope": {
+    "name": "launcher-package-asar-packed-integrity-plan-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-scope-01.json",
+    "bytes": 5199,
+    "sha256": "e45428c83fe908d5e8c29e369d43ff1ec56784ec3baf8f3c5aabf39daf17b374",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521993177",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5199",
+      "mtimeNs": "1793770675337957302",
+      "ctimeNs": "1793770675337957302"
+    }
+  },
+  "preMainReview": {
+    "fourScopedPinsMatched": true,
+    "allThreeReferencesApplied": true,
+    "materialFindingCount": 0,
+    "oneExactPureMainRedRecommended": true,
+    "noArchiveIoOrPackageAuthority": true,
+    "noPeerExecution": true,
+    "conservativeAncestorHandling": true,
+    "detachedFrozenInputUnchangedAssertions": true
+  },
+  "preGreenReview": {
+    "twoPinsMatched": true,
+    "allThreeReferencesApplied": true,
+    "materialFindingCount": 0,
+    "same2746MainGreenRecommended": true,
+    "sameHeaderOwnLookupAndConservativeAncestorCounts": true,
+    "utf8PlanArrayCapBeforeAppend": true,
+    "noIoOrEightMiBPlannerLimit": true,
+    "noPeerExecution": true
+  },
+  "initialPins": {
+    "module": {
+      "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+      "bytes": 55,
+      "sha256": "aca84950f430fb2c5733407d03a017168b26e197ade61a06075c93c39cb94530",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993205",
+        "uid": "501",
+        "mode": "33152",
+        "size": "55",
+        "mtimeNs": "1793770721721973683",
+        "ctimeNs": "1793770721721973683"
+      }
+    },
+    "test": {
+      "name": "launcher-package-asar-packed-integrity-plan-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs",
+      "bytes": 2746,
+      "sha256": "6954f83ea86a5c90eaf1ab7bd935274aa085281dda99e475788037415d311789",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993206",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2746",
+        "mtimeNs": "1793770721726421497",
+        "ctimeNs": "1793770721726421497"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-asar-packed-integrity-plan-pretest-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-pretest-syntax-01.json",
+      "bytes": 450,
+      "sha256": "9ee1f74fc32fd3e89189f75dce065ddc42729d723385b6f43a39b71b0438f367",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993207",
+        "uid": "501",
+        "mode": "33152",
+        "size": "450",
+        "mtimeNs": "1793770721770206160",
+        "ctimeNs": "1793770721770206160"
+      }
+    }
+  },
+  "implementationPins": {
+    "preimage": {
+      "name": "launcher-package-asar-packed-integrity-plan-stub-before-green-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-stub-before-green-01.mjs",
+      "bytes": 55,
+      "sha256": "aca84950f430fb2c5733407d03a017168b26e197ade61a06075c93c39cb94530",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993626",
+        "uid": "501",
+        "mode": "33152",
+        "size": "55",
+        "mtimeNs": "1793770953167062780",
+        "ctimeNs": "1793770953167062780"
+      }
+    },
+    "module": {
+      "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+      "bytes": 2665,
+      "sha256": "95bf2dc4cf53dc3237ddea3f642a65108accc9e5c014ee9281b0d9dc4c7c70b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993205",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2665",
+        "mtimeNs": "1793770953171251421",
+        "ctimeNs": "1793770953171251421"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-asar-packed-integrity-plan-implementation-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-implementation-syntax-01.json",
+      "bytes": 249,
+      "sha256": "2b0a190c3cf9980f2c6d17346da77afa8befeeacc6a2dfce06374c1af72d3e74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521993627",
+        "uid": "501",
+        "mode": "33152",
+        "size": "249",
+        "mtimeNs": "1793770953198751324",
+        "ctimeNs": "1793770953198751324"
+      }
+    }
+  },
+  "scopeWriterActualReturn": {
+    "chunk_id": "6046da",
+    "wall_time_seconds": 0.000006167,
+    "exit_code": 0,
+    "original_token_count": 110,
+    "output": "{\"scope\":{\"name\":\"launcher-package-asar-packed-integrity-plan-scope-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-scope-01.json\",\"bytes\":5199,\"sha256\":\"e45428c83fe908d5e8c29e369d43ff1ec56784ec3baf8f3c5aabf39daf17b374\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993177\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5199\",\"mtimeNs\":\"1793770675337957302\",\"ctimeNs\":\"1793770675337957302\"}}}\n"
+  },
+  "arithmeticWriterActualReturn": {
+    "chunk_id": "618743",
+    "wall_time_seconds": 0.00000675,
+    "exit_code": 0,
+    "original_token_count": 257,
+    "output": "{\"pin\":{\"name\":\"launcher-package-asar-packed-integrity-plan-boundary-arithmetic-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-boundary-arithmetic-01.json\",\"bytes\":639,\"sha256\":\"ddbf74f4f74f3dc9d7c7453da193eeda0201b3772ff00d3ccf669c14e21f4178\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993256\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"639\",\"mtimeNs\":\"1793770784876437572\",\"ctimeNs\":\"1793770784876437572\"}},\"data\":{\"schema\":\"asar-packed-plan-boundary-arithmetic/v1\",\"blockCount\":974,\"blockSize\":1,\"memberBytes\":974,\"range\":{\"start\":20,\"endExclusive\":994,\"bytes\":974},\"individualDeclarationBytes\":65379,\"singleCharacterPathArrayBytes\":65458,\"exactPathLength\":79,\"exactArrayBytes\":65536,\"unicodeOverflowRecipe\":\"ASCII x repeated(exactPathLength-2) plus Chinese火: path UTF8 is onebyte larger than exact ASCIIpath.\",\"unicodeOverflowArrayBytes\":65537,\"two512BlockPlansBytes\":69007,\"noActualMemberOrArchiveIo\":true,\"normalRetainedFileCap\":65536,\"actualPackageOwnerGo\":false}}\n"
+  },
+  "mainWriterActualReturn": {
+    "chunk_id": "247585",
+    "wall_time_seconds": 0.000007583,
+    "exit_code": 0,
+    "original_token_count": 328,
+    "output": "{\"module\":{\"name\":\"launcher-package-asar-packed-integrity-plan-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs\",\"bytes\":55,\"sha256\":\"aca84950f430fb2c5733407d03a017168b26e197ade61a06075c93c39cb94530\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993205\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"55\",\"mtimeNs\":\"1793770721721973683\",\"ctimeNs\":\"1793770721721973683\"}},\"test\":{\"name\":\"launcher-package-asar-packed-integrity-plan-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.test.mjs\",\"bytes\":2746,\"sha256\":\"6954f83ea86a5c90eaf1ab7bd935274aa085281dda99e475788037415d311789\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993206\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2746\",\"mtimeNs\":\"1793770721726421497\",\"ctimeNs\":\"1793770721726421497\"}},\"syntax\":{\"name\":\"launcher-package-asar-packed-integrity-plan-pretest-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-pretest-syntax-01.json\",\"bytes\":450,\"sha256\":\"9ee1f74fc32fd3e89189f75dce065ddc42729d723385b6f43a39b71b0438f367\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993207\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"450\",\"mtimeNs\":\"1793770721770206160\",\"ctimeNs\":\"1793770721770206160\"}}}\n"
+  },
+  "implementationWriterActualReturn": {
+    "chunk_id": "4a74de",
+    "wall_time_seconds": 0.000006542,
+    "exit_code": 0,
+    "original_token_count": 339,
+    "output": "{\"preimage\":{\"name\":\"launcher-package-asar-packed-integrity-plan-stub-before-green-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-stub-before-green-01.mjs\",\"bytes\":55,\"sha256\":\"aca84950f430fb2c5733407d03a017168b26e197ade61a06075c93c39cb94530\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993626\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"55\",\"mtimeNs\":\"1793770953167062780\",\"ctimeNs\":\"1793770953167062780\"}},\"module\":{\"name\":\"launcher-package-asar-packed-integrity-plan-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs\",\"bytes\":2665,\"sha256\":\"95bf2dc4cf53dc3237ddea3f642a65108accc9e5c014ee9281b0d9dc4c7c70b2\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993205\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2665\",\"mtimeNs\":\"1793770953171251421\",\"ctimeNs\":\"1793770953171251421\"}},\"syntax\":{\"name\":\"launcher-package-asar-packed-integrity-plan-implementation-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-implementation-syntax-01.json\",\"bytes\":249,\"sha256\":\"2b0a190c3cf9980f2c6d17346da77afa8befeeacc6a2dfce06374c1af72d3e74\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521993627\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"249\",\"mtimeNs\":\"1793770953198751324\",\"ctimeNs\":\"1793770953198751324\"}}}\n"
+  }
+}
