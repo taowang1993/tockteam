@@ -1,0 +1,70 @@
+{
+  "name": "@tockteam/desktop",
+  "productName": "TockTeam Desktop",
+  "version": "0.1.14",
+  "description": "TockTeam: installable Desktop, Web, and TUI surfaces over its DSH runtime",
+  "homepage": "https://github.com/taowang1993/tockteam",
+  "author": "dsh-external",
+  "desktopName": "tockteam-desktop.desktop",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "dist/main.js",
+  "bin": {
+    "tockteam": "bin/tockteam"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/plugin.js"
+    },
+    "./client": {
+      "types": "./client.d.ts",
+      "node": "./dist/client-api.js",
+      "browser": "./dist/client-api.js",
+      "default": "./dist/client.js"
+    },
+    "./host": {
+      "types": "./host.d.ts",
+      "browser": null,
+      "node": "./dist/host.js",
+      "default": "./dist/host.js"
+    },
+    "./cordis.patch.yml": "./dist/cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dist/cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@tockteam/panel-controls",
+        "@tockteam/pinned-summary",
+        "@tockteam/save-as-image",
+        "@tockteam/sidebar",
+        "@tockteam/plugin-marketplace"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "color": "4.2.3",
+    "electron-updater": "6.8.3",
+    "fast-xml-parser": "5.7.0",
+    "fuse.js": "7.1.0",
+    "fuzzysort": "3.1.0",
+    "mathjs": "15.2.0",
+    "mdast-util-from-markdown": "2.0.3",
+    "mdast-util-gfm-table": "2.0.0",
+    "micromark-extension-gfm-table": "2.1.1",
+    "uuid": "14.0.0"
+  }
+}

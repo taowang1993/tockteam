@@ -1,0 +1,189 @@
+{
+  "schema": "owned-source-policy-execution-history/v1",
+  "head": "03b5bf54eeaa0c9995da84c6a687df00a4e05a26",
+  "commonParentBootstrap": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nfunction saveNew(name, content) {\n assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\\n'))\n const bytes=Buffer.from(content),path=join(work,name)\n assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})\n const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]\n let identity\n try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}\n try{closeSync(fd)}catch(error){errors.push(error)}\n if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})\n const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)\n assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)\n return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}\n}\n\nconst gitConfig={\"path\":\"/Users/taowang/projects/tockteam/.git/config\",\"bytes\":1257,\"sha256\":\"75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"330292769\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"1257\",\"mtimeNs\":\"1790957222709405896\",\"ctimeNs\":\"1790957222709473146\"}};\nconst gitEnvironment={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_ATTR_NOSYSTEM:'1',GIT_TERMINAL_PROMPT:'0',GIT_NO_REPLACE_OBJECTS:'1',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'};\nconst gitBase=['--no-pager','--no-optional-locks','--literal-pathspecs','--git-dir='+join(repo,'.git'),'--work-tree='+repo,'-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath=/dev/null','-c','core.attributesFile=/dev/null','-c','core.pager=cat','-c','color.ui=false'];\nfunction checkGitConfig(){const f=checkedFile(gitConfig.path,65536);assert.equal(f.bytes,gitConfig.bytes);assert.equal(f.sha256,gitConfig.sha256);assert.deepEqual(f.identity,gitConfig.identity)}\nfunction git(args,maxBuffer=65536,extraEnv={}){checkGitConfig();const result=execFileSync('/usr/bin/git',[...gitBase,...args],{cwd:repo,env:{...gitEnvironment,...extraEnv},maxBuffer,timeout:30000});checkGitConfig();return result}\n\n\n",
+  "exactParentHarness": "\nconst p=__POLICY_LAUNCH_CONFIG__;\nfunction check(p,retain=false){assert.equal(dirname(p.path),work);assert.equal(basename(p.path),p.name);assert.ok(p.bytes>0&&p.bytes<=65536);const f=checkedFile(p.path,65536,retain);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}\nconst protectedInputs=[p.source,p.syntax,p.scope,...Object.values(p.inputs)];for(const pin of protectedInputs)check(pin);\nconst runtimeIdentity={dev:'16777234',ino:'469485738',uid:'501',mode:'33261',size:'121911744',mtimeNs:'1787733929000000000',ctimeNs:'1792374337724547415'};\nassert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);\nconst expectedEnv={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1',__CF_USER_TEXT_ENCODING:'0x1F5:0x0:0x52'};\nassert.deepEqual(Object.keys(process.env).sort(),Object.keys(expectedEnv).sort());for(const[k,v]of Object.entries(expectedEnv))assert.equal(process.env[k],v);\nassert.equal(git(['rev-parse','HEAD']).toString().trim(),'03b5bf54eeaa0c9995da84c6a687df00a4e05a26');assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);\nconst scope=JSON.parse(check(p.scope,true).content);for(const name of[...scope.outputs,p.rawName])assert.throws(()=>lstatSync(join(work,name)),{code:'ENOENT'});\nconst {spawnSync}=await import('node:child_process'),args=['--input-type=module'];const source=check(p.source,true);\nconst result=spawnSync(process.execPath,args,{cwd:work,env:process.env,input:source.content,maxBuffer:16384,timeout:30000});\nconst stdout=(result.stdout??Buffer.alloc(0)).toString('utf8'),stderr=(result.stderr??Buffer.alloc(0)).toString('utf8');\nconst raw=saveNew(p.rawName,JSON.stringify({schema:'owned-source-policy-prepare-raw/v1',phase:'first-single-saved-data-execution',source:p.source,scope:p.scope,inputs:p.inputs,args,status:result.status,signal:result.signal,error:result.error?{name:result.error.name,message:String(result.error.message).slice(0,1024),code:result.error.code??null}:null,stdout,stderr,actualChildPid:result.pid??null,actualChildTerminalAndRetired:true,node:{path:process.execPath,version:process.version,identity:runtimeIdentity,freshBinaryBodyHashClaim:false},rawSavedBeforeAcceptanceAssertions:true,onlyPinnedOwnSmallSavedMetadataRead:true,noOriginalSourceOrPayloadOrCurrentTreeQuery:true,noProjectOrThirdPartyCodeImported:true,producerOrTestsReplayed:false,normalRetainedFileCap:65536,actualPackageOwnerGo:false,wholeGoalComplete:false},null,2)+'\\n');\nconsole.log(JSON.stringify({raw}));assert.equal(result.error,undefined);assert.equal(result.status,0);assert.equal(result.signal,null);assert.equal(stderr,'');\nconst actual=JSON.parse(stdout);assert.deepEqual(Object.keys(actual.outputs),['manifestValue','cpuRows','requirements','resources','candidate']);assert.equal(actual.currentPhysicalAdmission,false);assert.equal(actual.actualPackageOwnerGo,false);assert.equal(actual.wholeGoalComplete,false);\nconst outputs=Object.values(actual.outputs);assert.deepEqual(outputs.map(pin=>pin.name),scope.outputs);for(const pin of outputs)check(pin);\nconst read=pin=>JSON.parse(check(pin,true).content),root=read(p.inputs.root),cpu=read(p.inputs.cpu),prior=read(p.inputs.manifest),authority=read(p.inputs.authority),rows=read(actual.outputs.cpuRows),requirements=read(actual.outputs.requirements),resources=read(actual.outputs.resources),candidate=read(actual.outputs.candidate),value=read(actual.outputs.manifestValue);\nassert.deepEqual(rows.rows,cpu.outputs);assert.deepEqual(rows.source,p.inputs.cpu);assert.equal(rows.files,207);assert.equal(rows.directories,18);assert.equal(rows.fileBytes,66656576);\nassert.deepEqual(value,prior.proposedManifest);assert.equal(Object.keys(value).length,16);assert.equal(ownForCheck(value,'files'),false);assert.equal(ownForCheck(value,'scripts'),false);assert.equal(ownForCheck(value,'devDependencies'),false);assert.equal(ownForCheck(value,'build'),false);assert.equal(ownForCheck(value,'packageManager'),false);\nfunction ownForCheck(object,key){return Object.hasOwn(object,key)}\nassert.deepEqual(requirements.historicalOutsideCpu.map(row=>row.path),['bin/tockteam','client.d.ts','host.d.ts']);\nfor(const row of requirements.historicalOutsideCpu){assert.deepEqual(row.historicalDescriptor,authority.expected.find(item=>item.path===row.path));assert.equal(row.currentSourceIdentityEstablished,false);assert.equal(row.currentPayloadSealVerified,false)}\nassert.deepEqual(requirements.generatedManifest.value,actual.outputs.manifestValue);assert.equal(requirements.generatedManifest.actualAppInputCreated,false);\nassert.deepEqual(requirements.unsealedRootLiterals,[{path:'LICENSE',required:true,identityAndContentSealed:false},{path:'THIRD_PARTY_NOTICES.md',required:true,identityAndContentSealed:false}]);\nassert.deepEqual(resources.extraResources,root.build.extraResources);assert.deepEqual(resources.asarUnpack,root.build.asarUnpack);assert.equal(resources.macIcon,root.build.mac.icon);assert.equal(resources.rootAfterPackOmitted,true);assert.equal(resources.rootBuildNotSpread,true);\nassert.deepEqual(candidate.inputs,p.inputs);assert.deepEqual(candidate.outputs,{manifestValue:actual.outputs.manifestValue,cpuRows:actual.outputs.cpuRows,requirements:actual.outputs.requirements,resources:actual.outputs.resources});assert.deepEqual(candidate.unresolvedDeclarations,prior.unresolvedDeclarations);assert.equal(candidate.verificationInputPolicyChosenAsDataOnly,true);assert.equal(candidate.historicalOnly,true);assert.equal(candidate.candidateOnly,true);\nfor(const flag of['currentSourceIdentitiesEstablished','currentPayloadSealsVerified','wholeInventoryAdmitted','finalSelectionAdmitted','actualDependencyResolution','sourcePayloadProvenanceAttested','sourceProjectionAdmitted','physicalClosureAdmitted','destinationInventoryAdmitted','copyEligible','completeInspectorAdmitted','packageExecutionAdmitted','actualPackageOwnerGo','wholeGoalComplete'])assert.equal(candidate[flag],false);\nfor(const pin of protectedInputs)check(pin);assert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);\nconsole.log(JSON.stringify({raw,outputs:actual.outputs,sourcePolicySavedDataAccepted:true,all225HistoricalRowsAndMetadataRequirementsIndependentlyCompared:true,currentPhysicalAdmission:false,actualPackageOwnerGo:false,wholeGoalComplete:false}));\n",
+  "config": {
+    "source": {
+      "name": "launcher-package-source-policy-prepare-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-prepare-01.mjs",
+      "bytes": 16660,
+      "sha256": "d9553735819ea0f1ce4ca3c2bfa75d604d303da48079deff319dc3a11d57971b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009692",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16660",
+        "mtimeNs": "1793784859780237051",
+        "ctimeNs": "1793784859780237051"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-source-policy-prepare-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-prepare-syntax-01.json",
+      "bytes": 289,
+      "sha256": "4171520598b801964ff3d291bf9714078bd7956ea30ef550917078c9038cdcc3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009693",
+        "uid": "501",
+        "mode": "33152",
+        "size": "289",
+        "mtimeNs": "1793784859809496834",
+        "ctimeNs": "1793784859809496834"
+      }
+    },
+    "scope": {
+      "name": "launcher-package-source-policy-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-scope-01.json",
+      "bytes": 4359,
+      "sha256": "1509d5aacfd4290d2c541211baf3044088abb227e457ea2ecf2c128f025cca1f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009600",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4359",
+        "mtimeNs": "1793784660205269972",
+        "ctimeNs": "1793784660205269972"
+      }
+    },
+    "inputs": {
+      "root": {
+        "name": "launcher-package-private-app-root-package-source-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+        "bytes": 12397,
+        "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521966020",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12397",
+          "mtimeNs": "1793746375581193068",
+          "ctimeNs": "1793746375581193068"
+        }
+      },
+      "cpu": {
+        "name": "launcher-package-private-app-cpu-outputs-authority-source-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-outputs-authority-source-01.json",
+        "bytes": 35153,
+        "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521970813",
+          "uid": "501",
+          "mode": "33152",
+          "size": "35153",
+          "mtimeNs": "1793749196881541703",
+          "ctimeNs": "1793749196881541703"
+        }
+      },
+      "manifest": {
+        "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+        "bytes": 15041,
+        "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521967887",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15041",
+          "mtimeNs": "1793747646174646275",
+          "ctimeNs": "1793747646174646275"
+        }
+      },
+      "authority": {
+        "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+        "bytes": 17121,
+        "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521969818",
+          "uid": "501",
+          "mode": "33152",
+          "size": "17121",
+          "mtimeNs": "1793748271738551793",
+          "ctimeNs": "1793748271738551793"
+        }
+      }
+    },
+    "rawName": "launcher-package-source-policy-prepare-raw-01.json"
+  },
+  "actualScopeWriterReturn": {
+    "chunk_id": "b20049",
+    "wall_time_seconds": 0.000006459,
+    "exit_code": 0,
+    "original_token_count": 104,
+    "output": "{\"scope\":{\"name\":\"launcher-package-source-policy-scope-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-scope-01.json\",\"bytes\":4359,\"sha256\":\"1509d5aacfd4290d2c541211baf3044088abb227e457ea2ecf2c128f025cca1f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009600\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4359\",\"mtimeNs\":\"1793784660205269972\",\"ctimeNs\":\"1793784660205269972\"}}}\n"
+  },
+  "actualProducerWriterReturn": {
+    "chunk_id": "6074e8",
+    "wall_time_seconds": 0.029086583,
+    "exit_code": 0,
+    "original_token_count": 212,
+    "output": "{\"source\":{\"name\":\"launcher-package-source-policy-prepare-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-prepare-01.mjs\",\"bytes\":16660,\"sha256\":\"d9553735819ea0f1ce4ca3c2bfa75d604d303da48079deff319dc3a11d57971b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009692\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"16660\",\"mtimeNs\":\"1793784859780237051\",\"ctimeNs\":\"1793784859780237051\"}},\"syntax\":{\"name\":\"launcher-package-source-policy-prepare-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-prepare-syntax-01.json\",\"bytes\":289,\"sha256\":\"4171520598b801964ff3d291bf9714078bd7956ea30ef550917078c9038cdcc3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009693\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"289\",\"mtimeNs\":\"1793784859809496834\",\"ctimeNs\":\"1793784859809496834\"}}}\n"
+  },
+  "actualFirstOnlyExecutionReturn": {
+    "chunk_id": "24d8ad",
+    "wall_time_seconds": 0.3611785,
+    "exit_code": 0,
+    "original_token_count": 806,
+    "output": "{\"raw\":{\"name\":\"launcher-package-source-policy-prepare-raw-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-prepare-raw-01.json\",\"bytes\":7027,\"sha256\":\"d76abe152c3066168733b01e92d4337d1258b0871c691312b376638f1f5fb522\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009967\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7027\",\"mtimeNs\":\"1793785040265539660\",\"ctimeNs\":\"1793785040265539660\"}}}\n{\"raw\":{\"name\":\"launcher-package-source-policy-prepare-raw-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-prepare-raw-01.json\",\"bytes\":7027,\"sha256\":\"d76abe152c3066168733b01e92d4337d1258b0871c691312b376638f1f5fb522\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009967\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7027\",\"mtimeNs\":\"1793785040265539660\",\"ctimeNs\":\"1793785040265539660\"}},\"outputs\":{\"manifestValue\":{\"name\":\"launcher-package-source-policy-manifest-value-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-manifest-value-01.json\",\"bytes\":1848,\"sha256\":\"76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009962\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1848\",\"mtimeNs\":\"1793785040138701345\",\"ctimeNs\":\"1793785040138701345\"}},\"cpuRows\":{\"name\":\"launcher-package-source-policy-cpu-rows-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-cpu-rows-01.json\",\"bytes\":44463,\"sha256\":\"d701cfa03681666086cf7bad9ed6a8c86fb3636d278001ee173bcc015d76c0c7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009963\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"44463\",\"mtimeNs\":\"1793785040146027621\",\"ctimeNs\":\"1793785040146027621\"}},\"requirements\":{\"name\":\"launcher-package-source-policy-outside-cpu-requirements-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-outside-cpu-requirements-01.json\",\"bytes\":5731,\"sha256\":\"046c96d2aca8e376d07ca5dadf2cdebce5574b5c43cfaa49c76549b8ba60aacc\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009964\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5731\",\"mtimeNs\":\"1793785040150236143\",\"ctimeNs\":\"1793785040150236143\"}},\"resources\":{\"name\":\"launcher-package-source-policy-resources-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-resources-01.json\",\"bytes\":1732,\"sha256\":\"6ac8d155f1d8f183b9773b10f90ebc760a9fc0cabfd360776855684d82ea0671\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009965\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1732\",\"mtimeNs\":\"1793785040153804446\",\"ctimeNs\":\"1793785040153804446\"}},\"candidate\":{\"name\":\"launcher-package-source-policy-candidate-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-candidate-01.json\",\"bytes\":7642,\"sha256\":\"68a22e1a6a1df7eb0cf9d32dc458d9edc0e8860a75260d6952806e6d076faf6f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522009966\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7642\",\"mtimeNs\":\"1793785040157972467\",\"ctimeNs\":\"1793785040157972467\"}}},\"sourcePolicySavedDataAccepted\":true,\"all225HistoricalRowsAndMetadataRequirementsIndependentlyCompared\":true,\"currentPhysicalAdmission\":false,\"actualPackageOwnerGo\":false,\"wholeGoalComplete\":false}\n"
+  },
+  "rootReview": {
+    "reviewReferences": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "materialFindingCount": 0,
+    "onlyFourPinnedOwnSavedMetadataInputs": true,
+    "normal65536Unchanged": true,
+    "sourceAndProductModulesNotImported": true,
+    "exact225RowDescriptors207Files18Directories66656576Bytes": true,
+    "manifestValueMatchesExisting16FieldCandidate": true,
+    "threeHistoricalOutsideCpuRequirementsAndGeneratedManifestSeparate": true,
+    "licenseNoticesRemainUnsealed": true,
+    "fiveResourceMappingsAndFourUnpackPrefixesSeparate": true,
+    "allCurrentPhysicalAndPackageFlagsFalse": true,
+    "initialDraftWrongCpuSchemaAndUnnecessaryHelperCorrectedBeforeWritingOrExecution": true,
+    "noObservedTestRed": true
+  },
+  "strongPreExecution": {
+    "allThreeReviewReferencesApplied": true,
+    "materialFindingCount": 0,
+    "scopeProducerSyntaxPinnedAsData": true,
+    "onlyFourSavedMetadataInputs": true,
+    "exact207Files18DirectoriesHistoricalOnly": true,
+    "fiveNewScopedMetadataOutputsOnly": true,
+    "separateManifestResourcesAndUnresolvedAlias": true,
+    "recommendation": "One run under stated exact parent harness. Historical verification-policy candidate only; no current source identity,payloadseals,closure,package orowner authority."
+  },
+  "strongPost": {
+    "allThreeReviewReferencesApplied": true,
+    "materialFindingCount": 0,
+    "rawStatus0AndFiveOutputPinsMatched": true,
+    "exact225HistoricalRowsPreserved": true,
+    "manifest16ValueAndThreeOutsideHistoricalRowsPreserved": true,
+    "fiveResourceMappingsFourUnpackPrefixesAndUnresolvedAliasPreserved": true,
+    "twoRootRequirementsRemainUnsealed": true,
+    "historicalVerificationPolicyCandidateOnly": true,
+    "noCurrentIdentitySealsInventoryClosureOrEffectiveBuilderSelection": true,
+    "noCopyPackageOwnerOrFullGoalAuthority": true
+  },
+  "initialDraftCorrections": {
+    "beforeAnySourceFileWriteOrProducerExecution": true,
+    "wrongCpuSchemaPlaceholderReplacedWithActualSavedSchema": true,
+    "unneededRequireNoneHelperRemoved": true,
+    "observedTestRed": false
+  },
+  "producerSpentForever": true,
+  "noCompletedProducerOrTestsReplayed": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

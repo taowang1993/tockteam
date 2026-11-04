@@ -1,0 +1,64 @@
+{
+  "schema": "owned-source-policy-resource-requirements/v1",
+  "source": {
+    "name": "launcher-package-private-app-root-package-source-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+    "bytes": 12397,
+    "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521966020",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12397",
+      "mtimeNs": "1793746375581193068",
+      "ctimeNs": "1793746375581193068"
+    }
+  },
+  "sourceJsonPointer": "/build",
+  "extraResources": [
+    {
+      "from": ".stage",
+      "to": ".",
+      "filter": [
+        "dsh-runtime/**/*",
+        "node-runtime/**/*"
+      ]
+    },
+    {
+      "from": "assets/icons/512x512.png",
+      "to": "tockteam-desktop.png"
+    },
+    {
+      "from": "dist/tockteam.js",
+      "to": "lib/tockteam/cli.js"
+    },
+    {
+      "from": "dist/release-package.json",
+      "to": "lib/tockteam/package.json"
+    },
+    {
+      "from": "bin",
+      "to": "bin",
+      "filter": [
+        "tockteam",
+        "tockteam.cmd"
+      ]
+    }
+  ],
+  "macIcon": "assets/TockTeam-Desktop.icns",
+  "asarUnpack": [
+    "dist/trusted-raycast/**",
+    "dist/trusted-raycast-kaomoji/**",
+    "dist/trusted-raycast-can-i-use/**",
+    "dist/user-raycast/**"
+  ],
+  "asarUnpackOnlyNamedHistoricalPrefixes": true,
+  "noResourceTraversalOrGlobEvaluation": true,
+  "sourceDestinationMappingsSeparateFromAppRoot": true,
+  "noCurrentResourceIdentitiesOrPayloadsVerified": true,
+  "rootAfterPackOmitted": true,
+  "rootBuildNotSpread": true,
+  "signingSeparate": true,
+  "toolTargetExportBindingStillOpen": true
+}

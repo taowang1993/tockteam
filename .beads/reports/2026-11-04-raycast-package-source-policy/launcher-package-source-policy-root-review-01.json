@@ -1,0 +1,87 @@
+{
+  "schema": "owned-source-policy-final-review/v1",
+  "head": "03b5bf54eeaa0c9995da84c6a687df00a4e05a26",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "architecture": {
+      "allThreeReferencesApplied": true,
+      "messageOnly": true,
+      "materialFindingCount": 0,
+      "conservative207Files18DirsReasonableForFirstPrivateVerification": true,
+      "proposedVerificationInputNotEffectiveBuilderSelection": true,
+      "exactHistoricalCpuDescriptorsRequired": true,
+      "extraManifestPathsByUnion": true,
+      "licenseNoticesRequiredUnsealed": true,
+      "fiveResourcesAndFourUnpackPrefixesSeparate": true,
+      "manifest16AndLegacy19NotFinalConfig": true,
+      "unresolvedWindowsAliasPreserved": true,
+      "selectorsAndDshIdsNotPhysicalRootEvidence": true,
+      "candidateOnlyHistorical": true,
+      "noCurrentIdentitiesSealsClosureDestProvenancePackageAuthority": true,
+      "noExecutableRouteClaim": true
+    },
+    "preExecution": {
+      "allThreeReviewReferencesApplied": true,
+      "materialFindingCount": 0,
+      "scopeProducerSyntaxPinnedAsData": true,
+      "onlyFourSavedMetadataInputs": true,
+      "exact207Files18DirectoriesHistoricalOnly": true,
+      "fiveNewScopedMetadataOutputsOnly": true,
+      "separateManifestResourcesAndUnresolvedAlias": true,
+      "recommendation": "One run under stated exact parent harness. Historical verification-policy candidate only; no current source identity,payloadseals,closure,package orowner authority."
+    },
+    "postExecution": {
+      "allThreeReviewReferencesApplied": true,
+      "materialFindingCount": 0,
+      "rawStatus0AndFiveOutputPinsMatched": true,
+      "exact225HistoricalRowsPreserved": true,
+      "manifest16ValueAndThreeOutsideHistoricalRowsPreserved": true,
+      "fiveResourceMappingsFourUnpackPrefixesAndUnresolvedAliasPreserved": true,
+      "twoRootRequirementsRemainUnsealed": true,
+      "historicalVerificationPolicyCandidateOnly": true,
+      "noCurrentIdentitySealsInventoryClosureOrEffectiveBuilderSelection": true,
+      "noCopyPackageOwnerOrFullGoalAuthority": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "noFreshRuntimeBinaryBodyHashClaim": true,
+    "all225HistoricalRowsAndExactMetadataIndependentlyCompared": true,
+    "originalRowOrderAndTupleFieldsPreserved": true,
+    "generatedManifest16EqualsPriorCandidate": true,
+    "threeHistoricalOutsideCpuDescriptorsDistinctFromCurrentIdentity": true,
+    "twoRequiredUnsealedRootInputsExplicit": true,
+    "fiveResourcesFourUnpackPrefixesAndMacIconSeparate": true,
+    "unresolvedAliasPreserved": true,
+    "noCurrentSourcePayloadOrTreeQuery": true,
+    "producerSpentForever": true
+  },
+  "sourcePolicySavedDataAccepted": true,
+  "verificationInputPolicyChosenAsDataOnly": true,
+  "historicalOnly": true,
+  "candidateOnly": true,
+  "noNewTestsForReversibleMetadata": true,
+  "genuineCyclesUnchanged": {
+    "global": 60,
+    "currentPrivate": 47
+  },
+  "normalRetainedFileCap": 65536,
+  "currentSourceIdentitiesEstablished": false,
+  "currentPayloadSealsVerified": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "owned-source-policy-saved-data-scope/v1",
+  "head": "03b5bf54eeaa0c9995da84c6a687df00a4e05a26",
+  "task": "tockteam-qwzg.10.5.12.12",
+  "purpose": "Define an explicit historical first-party verification-input policy from four pinned OWN small metadata snapshots only.",
+  "inputs": {
+    "root": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "cpu": {
+      "name": "launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970813",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35153",
+        "mtimeNs": "1793749196881541703",
+        "ctimeNs": "1793749196881541703"
+      }
+    },
+    "manifest": {
+      "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+      "bytes": 15041,
+      "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521967887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15041",
+        "mtimeNs": "1793747646174646275",
+        "ctimeNs": "1793747646174646275"
+      }
+    },
+    "authority": {
+      "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "bytes": 17121,
+      "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17121",
+        "mtimeNs": "1793748271738551793",
+        "ctimeNs": "1793748271738551793"
+      }
+    }
+  },
+  "inputFiles": 4,
+  "inputBytes": 79712,
+  "maximumInputBytes": 35153,
+  "normalRetainedFileCap": 65536,
+  "noCapIncrease": true,
+  "originalSourceOrPayloadOrCurrentTreeQueries": false,
+  "originalGraphOrStageGzipQueries": false,
+  "producerOrTestsReplayed": false,
+  "policy": "Keep exact207historicalCPUfiledescriptors/18dirs with allrowfields andarrayindices. Path-union exactmanifestrequirements outsideCPU; preserve3historicalsealrows and generatedpackage.json requirement. LICENSE andTHIRD_PARTY_NOTICES.md remain requiredUNSEALED.16fieldmanifestVALUEdata exactrootprojection, distinctfromlegacy19/physicalappinput. FiveResourceMappings/fourAsarUnpackPrefixes/mac.icon separate; allpackaging/physical flagsfalse.",
+  "noActualAppInputOrPackageOwner": true,
+  "noProjectThirdPartyModulesOrNetwork": true,
+  "outputs": [
+    "launcher-package-source-policy-manifest-value-01.json",
+    "launcher-package-source-policy-cpu-rows-01.json",
+    "launcher-package-source-policy-outside-cpu-requirements-01.json",
+    "launcher-package-source-policy-resources-01.json",
+    "launcher-package-source-policy-candidate-01.json"
+  ],
+  "maximumEachOutputBytes": 65536,
+  "outputDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+  "unknownPathsPreserved": true,
+  "onlyNewExclusive0600MetadataWrites": true,
+  "existingFilesModified": false,
+  "verificationInputPolicyChosenAsDataOnly": true,
+  "eligibleExecutablePackagingRoute": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,336 @@
+{
+  "schema": "owned-source-policy-input-review-history/v1",
+  "purpose": "New policy choice from pinned OWN small saved metadata; no original package source or payload/tree query.",
+  "actualRootManifestMetadataRead": {
+    "chunk_id": "845974",
+    "wall_time_seconds": 0.000005875,
+    "exit_code": 0,
+    "original_token_count": 3408,
+    "output": "{\n  \"pin\": {\n    \"name\": \"launcher-package-private-app-root-package-source-01.json\",\n    \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json\",\n    \"bytes\": 12397,\n    \"sha256\": \"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\n    \"identity\": {\n      \"dev\": \"16777234\",\n      \"ino\": \"521966020\",\n      \"uid\": \"501\",\n      \"mode\": \"33152\",\n      \"size\": \"12397\",\n      \"mtimeNs\": \"1793746375581193068\",\n      \"ctimeNs\": \"1793746375581193068\"\n    }\n  },\n  \"value\": {\n    \"name\": \"@tockteam/desktop\",\n    \"productName\": \"TockTeam Desktop\",\n    \"version\": \"0.1.14\",\n    \"description\": \"TockTeam: installable Desktop, Web, and TUI surfaces over its DSH runtime\",\n    \"homepage\": \"https://github.com/taowang1993/tockteam\",\n    \"author\": \"dsh-external\",\n    \"desktopName\": \"tockteam-desktop.desktop\",\n    \"private\": true,\n    \"license\": \"UNLICENSED\",\n    \"type\": \"module\",\n    \"main\": \"dist/main.js\",\n    \"bin\": {\n      \"tockteam\": \"bin/tockteam\"\n    },\n    \"exports\": {\n      \".\": {\n        \"default\": \"./dist/plugin.js\"\n      },\n      \"./client\": {\n        \"types\": \"./client.d.ts\",\n        \"node\": \"./dist/client-api.js\",\n        \"browser\": \"./dist/client-api.js\",\n        \"default\": \"./dist/client.js\"\n      },\n      \"./host\": {\n        \"types\": \"./host.d.ts\",\n        \"browser\": null,\n        \"node\": \"./dist/host.js\",\n        \"default\": \"./dist/host.js\"\n      },\n      \"./cordis.patch.yml\": \"./dist/cordis.patch.yml\",\n      \"./package.json\": \"./package.json\"\n    },\n    \"files\": [\n      \"THIRD_PARTY_NOTICES.md\",\n      \"dist/plugin.js\",\n      \"dist/launcher.html\",\n      \"dist/launcher.js\",\n      \"dist/launcher.js.map\",\n      \"dist/launcher.css\",\n      \"dist/launcher-preload.cjs\",\n      \"dist/launcher-preload.cjs.map\",\n      \"dist/user-raycast-alert-preload.cjs\",\n      \"dist/user-raycast-alert-preload.cjs.map\",\n      \"dist/launcher-assets/**\",\n      \"dist/trusted-raycast/**\",\n      \"dist/trusted-raycast-kaomoji/**\",\n      \"dist/trusted-raycast-can-i-use/**\",\n      \"dist/user-raycast/**\",\n      \"dist/client.js\",\n      \"dist/client.js.map\",\n      \"dist/client-api.js\",\n      \"client.d.ts\",\n      \"dist/host.js\",\n      \"host.d.ts\",\n      \"dist/cordis.patch.yml\",\n      \"plugins/tocktutor/README.md\",\n      \"plugins/tocktutor/packages/*/package.json\",\n      \"plugins/tocktutor/packages/*/cordis.patch.yml\",\n      \"plugins/tocktutor/packages/*/lib/**\",\n      \"plugins/tocktutor/packages/*/dist/**\",\n      \"plugins/tocktutor/packages/tockbot-note-vault/index.js\",\n      \"plugins/tocktutor/packages/tockbot-note-vault/inspection.js\",\n      \"plugins/tocktutor/packages/tockbot-note-vault/inspection.d.ts\",\n      \"plugins/tocktutor/packages/tockbot-note-vault/LICENSE\",\n      \"plugins/tocktutor/packages/tockbot-note-vault/README.md\",\n      \"plugins/tocktutor/packages/tockteam-tocktutor-assistant/PENNIVO_PROVENANCE.md\",\n      \"plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES\",\n      \"plugins/tocktutor/packages/tockteam-tocktutor-import-export/README.md\",\n      \"dist/tockteam.js\",\n      \"bin/tockteam\",\n      \"bin/tockteam.cmd\"\n    ],\n    \"dsh\": {\n      \"bundle\": {\n        \"patch\": \"./dist/cordis.patch.yml\"\n      },\n      \"client\": {\n        \"inject\": [\n          \"@deepseek-ai/dsh-client-ui-layout\",\n          \"@deepseek-ai/dsh-client-locale\",\n          \"@deepseek-ai/dsh-client-ui-settings-general\",\n          \"@deepseek-ai/dsh-client-ui-slots\",\n          \"@tockteam/panel-controls\",\n          \"@tockteam/pinned-summary\",\n          \"@tockteam/save-as-image\",\n          \"@tockteam/sidebar\",\n          \"@tockteam/plugin-marketplace\"\n        ],\n        \"platform\": \"web\",\n        \"immediately\": true\n      }\n    },\n    \"scripts\": {\n      \"build\": \"node scripts/build.mjs\",\n      \"test:ueli-package-feasibility\": \"node --test tests/ueli-package-feasibility.test.ts\",\n      \"test:trusted-raycast-artifact\": \"node --test tests/trusted-raycast-artifact-admission.test.ts\",\n      \"trace:trusted-raycast\": \"node scripts/trusted-raycast-tracer.mjs\",\n      \"test:launcher:electron\": \"pnpm run build:tocktutor && pnpm run build && node scripts/stage-dsh.mjs --quick && node scripts/launcher-electron-smoke.mjs\",\n      \"test:launcher:packaged\": \"node scripts/launcher-packaged-smoke.mjs --tockteam-launcher-packaged-smoke\",\n      \"test:launcher:installed\": \"node scripts/launcher-installed-smoke.mjs --tockteam-launcher-installed-smoke\",\n      \"audit:installed-evidence\": \"node scripts/ueli/installed-evidence.mjs\",\n      \"audit:ueli-package-feasibility\": \"node scripts/ueli/check-package-feasibility.mjs\",\n      \"build:tocktutor\": \"pnpm -C plugins/tocktutor run build && node scripts/tocktutor-build-manifest.mjs --write\",\n      \"build:dsh\": \"node scripts/build-dsh.mjs\",\n      \"stage:dsh\": \"node scripts/stage-dsh.mjs\",\n      \"pack:desktop\": \"node scripts/pack-desktop.mjs\",\n      \"check:plugins\": \"node scripts/smoke-runtime.mjs\",\n      \"smoke:runtime\": \"node scripts/smoke-runtime.mjs\",\n      \"smoke:app\": \"node scripts/smoke-runtime.mjs \\\"release/mac-arm64/TockTeam Desktop.app/Contents/Resources\\\"\",\n      \"smoke:app:linux\": \"node scripts/smoke-runtime.mjs \\\"release/linux-unpacked/resources\\\"\",\n      \"smoke:web\": \"node scripts/smoke-web.mjs\",\n      \"smoke:web:package\": \"node scripts/smoke-web.mjs release\",\n      \"install:mac\": \"node scripts/install-mac.mjs\",\n      \"install:tocktutor\": \"node scripts/install-tocktutor.mjs\",\n      \"tockteam\": \"pnpm run build && pnpm run stage:dsh && node dist/tockteam.js\",\n      \"web\": \"pnpm run build && pnpm run stage:dsh && node dist/web.js\",\n      \"tui\": \"pnpm run build && pnpm run stage:dsh && node dist/tockteam.js tui\",\n      \"dev:desktop\": \"pnpm run start\",\n      \"start\": \"pnpm run build && node scripts/stage-dsh.mjs --quick && node scripts/electron-runtime.mjs && electron .\",\n      \"start:fresh\": \"pnpm run build && pnpm run stage:dsh && node scripts/electron-runtime.mjs && electron .\",\n      \"test\": \"node --test --test-concurrency=4 tests/*.test.ts\",\n      \"test:coverage\": \"node -e \\\"require('node:fs').mkdirSync('coverage', { recursive: true })\\\" && node --test --experimental-test-coverage --test-coverage-include=\\\"src/**/*.ts\\\" --test-coverage-include=\\\"plugins/**/*.ts\\\" --test-coverage-include=\\\"scripts/**/*.mjs\\\" --test-coverage-include=\\\"scripts/**/*.ts\\\" --test-coverage-exclude=\\\"tests/**\\\" --test-coverage-exclude=\\\"**/node_modules/**\\\" --test-coverage-exclude=\\\"**/dist/**\\\" --test-coverage-exclude=\\\"**/vendor/**\\\" --test-coverage-exclude=\\\"upstream/**\\\" --test-coverage-exclude=\\\"**/release/**\\\" --test-coverage-exclude=\\\"**/.stage/**\\\" --test-coverage-exclude=\\\"plugins/tocktutor/**\\\" --test-coverage-exclude=\\\"scripts/**/*tocktutor*.mjs\\\" --test-reporter lcov --test-reporter-destination coverage/lcov.info --test-reporter spec --test-reporter-destination stdout \\\"tests/*.test.ts\\\"\",\n      \"test:tocktutor\": \"pnpm -C plugins/tocktutor run test\",\n      \"typecheck\": \"tsc --noEmit\",\n      \"typecheck:tocktutor\": \"pnpm -C plugins/tocktutor run typecheck\",\n      \"dist:mac\": \"pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs\",\n      \"dist:mac:x64\": \"node scripts/check-mac-architecture.mjs x64 && pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-mac.mjs x64\",\n      \"dist:mac:quick\": \"pnpm run build && pnpm run stage:dsh && node scripts/build-mac.mjs\",\n      \"dist:linux\": \"pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-linux.mjs\",\n      \"dist:linux:quick\": \"pnpm run build && pnpm run stage:dsh && node scripts/build-linux.mjs\",\n      \"dist:win\": \"pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-windows.mjs\",\n      \"dist:win:quick\": \"pnpm run build && pnpm run stage:dsh && node scripts/build-windows.mjs\",\n      \"dist:web\": \"pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-web.mjs\",\n      \"dist:web:quick\": \"pnpm run build && pnpm run stage:dsh && node scripts/build-web.mjs\",\n      \"dist:tui\": \"pnpm run build && pnpm run build:dsh && pnpm run stage:dsh && node scripts/build-tui.mjs\",\n      \"dist:tui:quick\": \"pnpm run build && pnpm run stage:dsh && node scripts/build-tui.mjs\"\n    },\n    \"devDependencies\": {\n      \"@deepseek-ai/cordis\": \"4.0.2\",\n      \"@deepseek-ai/cordis-plugin-include\": \"1.0.7\",\n      \"@deepseek-ai/cordis-plugin-loader\": \"1.0.3\",\n      \"@deepseek-ai/dsh-client-store\": \"0.1.2-rc.1\",\n      \"@pennivo/mcp-server\": \"1.4.0\",\n      \"@tockteam/note-vault-tools\": \"file:plugins/tocktutor/packages/tockteam-note-vault-tools\",\n      \"@tockteam/tocktutor-workbench\": \"file:plugins/tocktutor/packages/tockteam-tocktutor-workbench\",\n      \"@tockteam/ui\": \"workspace:*\",\n      \"@types/color\": \"4.2.1\",\n      \"@types/node\": \"^24.10.0\",\n      \"@types/react\": \"~18.3.31\",\n      \"@types/react-dom\": \"^18.3.1\",\n      \"electron\": \"42.3.0\",\n      \"electron-builder\": \"^26.0.12\",\n      \"esbuild\": \"^0.25.12\",\n      \"lucide\": \"0.473.0\",\n      \"lucide-react\": \"0.473.0\",\n      \"pnpm\": \"11.21.0\",\n      \"tockbot-note-runtime\": \"file:plugins/tocktutor/packages/tockbot-note-runtime\",\n      \"tockbot-note-vault\": \"file:plugins/tocktutor/packages/tockbot-note-vault\",\n      \"tsdown\": \"0.22.2\",\n      \"typescript\": \"^6.0.3\"\n    },\n    \"engines\": {\n      \"node\": \">=24\"\n    },\n    \"build\": {\n      \"appId\": \"ai.deepseek.tockteam-desktop\",\n      \"productName\": \"TockTeam Desktop\",\n      \"asar\": true,\n      \"asarUnpack\": [\n        \"dist/trusted-raycast/**\",\n        \"dist/trusted-raycast-kaomoji/**\",\n        \"dist/trusted-raycast-can-i-use/**\",\n        \"dist/user-raycast/**\"\n      ],\n      \"afterPack\": \"scripts/after-pack.cjs\",\n      \"directories\": {\n        \"output\": \"release\",\n        \"buildResources\": \"assets\"\n      },\n      \"files\": [\n        \"dist/main.js\",\n        \"dist/preload.cjs\",\n        \"dist/launcher.html\",\n        \"dist/launcher.js\",\n        \"dist/launcher.js.map\",\n        \"dist/launcher.css\",\n        \"dist/launcher-preload.cjs\",\n        \"dist/launcher-preload.cjs.map\",\n        \"dist/user-raycast-alert-preload.cjs\",\n        \"dist/user-raycast-alert-preload.cjs.map\",\n        \"dist/launcher-assets/**\",\n        \"dist/trusted-raycast/**\",\n        \"dist/trusted-raycast-kaomoji/**\",\n        \"dist/trusted-raycast-can-i-use/**\",\n        \"dist/user-raycast/**\",\n        \"dist/splash.html\",\n        \"LICENSE\",\n        \"THIRD_PARTY_NOTICES.md\",\n        \"package.json\"\n      ],\n      \"extraResources\": [\n        {\n          \"from\": \".stage\",\n          \"to\": \".\",\n          \"filter\": [\n            \"dsh-runtime/**/*\",\n            \"node-runtime/**/*\"\n          ]\n        },\n        {\n          \"from\": \"assets/icons/512x512.png\",\n          \"to\": \"tockteam-desktop.png\"\n        },\n        {\n          \"from\": \"dist/tockteam.js\",\n          \"to\": \"lib/tockteam/cli.js\"\n        },\n        {\n          \"from\": \"dist/release-package.json\",\n          \"to\": \"lib/tockteam/package.json\"\n        },\n        {\n          \"from\": \"bin\",\n          \"to\": \"bin\",\n          \"filter\": [\n            \"tockteam\",\n            \"tockteam.cmd\"\n          ]\n        }\n      ],\n      \"mac\": {\n        \"protocols\": [\n          {\n            \"name\": \"TockTutor Link\",\n            \"schemes\": [\n              \"tocktutor\"\n            ],\n            \"role\": \"Viewer\"\n          },\n          {\n            \"name\": \"TockTeam Command Link\",\n            \"schemes\": [\n              \"tockteam\"\n            ],\n            \"role\": \"Viewer\"\n          }\n        ],\n        \"category\": \"public.app-category.developer-tools\",\n        \"target\": [\n          \"dmg\",\n          \"zip\"\n        ],\n        \"icon\": \"assets/TockTeam-Desktop.icns\",\n        \"identity\": null,\n        \"darkModeSupport\": true,\n        \"minimumSystemVersion\": \"12.0.0\",\n        \"extendInfo\": {\n          \"NSAppleEventsUsageDescription\": \"TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.\",\n          \"NSDesktopFolderUsageDescription\": \"TockTeam needs access to workspaces you select on the Desktop.\",\n          \"NSDocumentsFolderUsageDescription\": \"TockTeam needs access to workspaces you select in Documents.\",\n          \"NSDownloadsFolderUsageDescription\": \"TockTeam needs access to workspaces you select in Downloads.\"\n        }\n      },\n      \"linux\": {\n        \"category\": \"Development\",\n        \"icon\": \"assets/icons\",\n        \"maintainer\": \"dsh-external\",\n        \"executableName\": \"tockteam-desktop\",\n        \"syncDesktopName\": true,\n        \"synopsis\": \"An extensible TockTeam desktop workbench\",\n        \"target\": [\n          \"AppImage\",\n          \"deb\"\n        ]\n      },\n      \"win\": {\n        \"target\": [\n          \"dir\"\n        ],\n        \"icon\": \"assets/icons/512x512.png\"\n      },\n      \"dmg\": {\n        \"title\": \"TockTeam ${version}\",\n        \"artifactName\": \"TockTeam-Desktop-${version}-${arch}.${ext}\",\n        \"window\": {\n          \"width\": 540,\n          \"height\": 380\n        },\n        \"contents\": [\n          {\n            \"x\": 140,\n            \"y\": 185,\n            \"type\": \"file\"\n          },\n          {\n            \"x\": 400,\n            \"y\": 185,\n            \"type\": \"link\",\n            \"path\": \"/Applications\"\n          }\n        ]\n      },\n      \"artifactName\": \"TockTeam-Desktop-${version}-${arch}.${ext}\"\n    },\n    \"dependencies\": {\n      \"color\": \"4.2.3\",\n      \"electron-updater\": \"6.8.3\",\n      \"fast-xml-parser\": \"5.7.0\",\n      \"fuse.js\": \"7.1.0\",\n      \"fuzzysort\": \"3.1.0\",\n      \"mathjs\": \"15.2.0\",\n      \"mdast-util-from-markdown\": \"2.0.3\",\n      \"mdast-util-gfm-table\": \"2.0.0\",\n      \"micromark-extension-gfm-table\": \"2.1.1\",\n      \"uuid\": \"14.0.0\"\n    }\n  }\n}\n"
+  },
+  "actualManifestCandidateMetadataRead": {
+    "chunk_id": "bef501",
+    "wall_time_seconds": 0.000004875,
+    "exit_code": 0,
+    "original_token_count": 4152,
+    "output": "{\n  \"pin\": {\n    \"name\": \"launcher-package-private-app-manifest-value-candidate-01.json\",\n    \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json\",\n    \"bytes\": 15041,\n    \"sha256\": \"41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248\",\n    \"identity\": {\n      \"dev\": \"16777234\",\n      \"ino\": \"521967887\",\n      \"uid\": \"501\",\n      \"mode\": \"33152\",\n      \"size\": \"15041\",\n      \"mtimeNs\": \"1793747646174646275\",\n      \"ctimeNs\": \"1793747646174646275\"\n    }\n  },\n  \"data\": {\n    \"schema\": \"private-app-manifest-value-candidate/v1\",\n    \"observationHead\": \"a9579981271207986082141d0fb3dfaef7b04548\",\n    \"inputs\": {\n      \"source\": {\n        \"name\": \"launcher-package-private-app-root-package-source-01.json\",\n        \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json\",\n        \"bytes\": 12397,\n        \"sha256\": \"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521966020\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"12397\",\n          \"mtimeNs\": \"1793746375581193068\",\n          \"ctimeNs\": \"1793746375581193068\"\n        }\n      },\n      \"originalSource\": {\n        \"role\": \"current first-party package manifest\",\n        \"path\": \"/Users/taowang/projects/tockteam/package.json\",\n        \"bytes\": 12397,\n        \"sha256\": \"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"443833219\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"12397\",\n          \"mtimeNs\": \"1792803285091196058\",\n          \"ctimeNs\": \"1792803285091196058\"\n        }\n      },\n      \"selectors\": {\n        \"name\": \"launcher-package-private-app-selector-candidate-01.json\",\n        \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-selector-candidate-01.json\",\n        \"bytes\": 19024,\n        \"sha256\": \"d9077d3cb88695064c78d64570027113113b1ae94416c783c97bfff4d0dbeba8\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521966957\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"19024\",\n          \"mtimeNs\": \"1793747050875691869\",\n          \"ctimeNs\": \"1793747050875691869\"\n        }\n      },\n      \"observationHead\": \"a9579981271207986082141d0fb3dfaef7b04548\"\n    },\n    \"constructionChoice\": \"Preserve sixteen exact observed runtime/metadata fields; explicitly omit four tooling/publishing-policy fields from this inert candidate only.\",\n    \"retainedFields\": [\n      \"name\",\n      \"productName\",\n      \"version\",\n      \"description\",\n      \"homepage\",\n      \"author\",\n      \"desktopName\",\n      \"private\",\n      \"license\",\n      \"type\",\n      \"main\",\n      \"bin\",\n      \"exports\",\n      \"dsh\",\n      \"engines\",\n      \"dependencies\"\n    ],\n    \"omittedFields\": [\n      \"files\",\n      \"scripts\",\n      \"devDependencies\",\n      \"build\"\n    ],\n    \"proposedManifest\": {\n      \"name\": \"@tockteam/desktop\",\n      \"productName\": \"TockTeam Desktop\",\n      \"version\": \"0.1.14\",\n      \"description\": \"TockTeam: installable Desktop, Web, and TUI surfaces over its DSH runtime\",\n      \"homepage\": \"https://github.com/taowang1993/tockteam\",\n      \"author\": \"dsh-external\",\n      \"desktopName\": \"tockteam-desktop.desktop\",\n      \"private\": true,\n      \"license\": \"UNLICENSED\",\n      \"type\": \"module\",\n      \"main\": \"dist/main.js\",\n      \"bin\": {\n        \"tockteam\": \"bin/tockteam\"\n      },\n      \"exports\": {\n        \".\": {\n          \"default\": \"./dist/plugin.js\"\n        },\n        \"./client\": {\n          \"types\": \"./client.d.ts\",\n          \"node\": \"./dist/client-api.js\",\n          \"browser\": \"./dist/client-api.js\",\n          \"default\": \"./dist/client.js\"\n        },\n        \"./host\": {\n          \"types\": \"./host.d.ts\",\n          \"browser\": null,\n          \"node\": \"./dist/host.js\",\n          \"default\": \"./dist/host.js\"\n        },\n        \"./cordis.patch.yml\": \"./dist/cordis.patch.yml\",\n        \"./package.json\": \"./package.json\"\n      },\n      \"dsh\": {\n        \"bundle\": {\n          \"patch\": \"./dist/cordis.patch.yml\"\n        },\n        \"client\": {\n          \"inject\": [\n            \"@deepseek-ai/dsh-client-ui-layout\",\n            \"@deepseek-ai/dsh-client-locale\",\n            \"@deepseek-ai/dsh-client-ui-settings-general\",\n            \"@deepseek-ai/dsh-client-ui-slots\",\n            \"@tockteam/panel-controls\",\n            \"@tockteam/pinned-summary\",\n            \"@tockteam/save-as-image\",\n            \"@tockteam/sidebar\",\n            \"@tockteam/plugin-marketplace\"\n          ],\n          \"platform\": \"web\",\n          \"immediately\": true\n        }\n      },\n      \"engines\": {\n        \"node\": \">=24\"\n      },\n      \"dependencies\": {\n        \"color\": \"4.2.3\",\n        \"electron-updater\": \"6.8.3\",\n        \"fast-xml-parser\": \"5.7.0\",\n        \"fuse.js\": \"7.1.0\",\n        \"fuzzysort\": \"3.1.0\",\n        \"mathjs\": \"15.2.0\",\n        \"mdast-util-from-markdown\": \"2.0.3\",\n        \"mdast-util-gfm-table\": \"2.0.0\",\n        \"micromark-extension-gfm-table\": \"2.1.1\",\n        \"uuid\": \"14.0.0\"\n      }\n    },\n    \"requiredApplicationRelativePaths\": [\n      {\n        \"path\": \"bin/tockteam\",\n        \"references\": [\n          {\n            \"path\": \"bin/tockteam\",\n            \"fieldSegments\": [\n              \"bin\",\n              \"tockteam\"\n            ],\n            \"literal\": \"bin/tockteam\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"client.d.ts\",\n        \"references\": [\n          {\n            \"path\": \"client.d.ts\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./client\",\n              \"types\"\n            ],\n            \"literal\": \"./client.d.ts\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"dist/client-api.js\",\n        \"references\": [\n          {\n            \"path\": \"dist/client-api.js\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./client\",\n              \"node\"\n            ],\n            \"literal\": \"./dist/client-api.js\"\n          },\n          {\n            \"path\": \"dist/client-api.js\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./client\",\n              \"browser\"\n            ],\n            \"literal\": \"./dist/client-api.js\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"dist/client.js\",\n        \"references\": [\n          {\n            \"path\": \"dist/client.js\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./client\",\n              \"default\"\n            ],\n            \"literal\": \"./dist/client.js\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"dist/cordis.patch.yml\",\n        \"references\": [\n          {\n            \"path\": \"dist/cordis.patch.yml\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./cordis.patch.yml\"\n            ],\n            \"literal\": \"./dist/cordis.patch.yml\"\n          },\n          {\n            \"path\": \"dist/cordis.patch.yml\",\n            \"fieldSegments\": [\n              \"dsh\",\n              \"bundle\",\n              \"patch\"\n            ],\n            \"literal\": \"./dist/cordis.patch.yml\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"dist/host.js\",\n        \"references\": [\n          {\n            \"path\": \"dist/host.js\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./host\",\n              \"node\"\n            ],\n            \"literal\": \"./dist/host.js\"\n          },\n          {\n            \"path\": \"dist/host.js\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./host\",\n              \"default\"\n            ],\n            \"literal\": \"./dist/host.js\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"dist/main.js\",\n        \"references\": [\n          {\n            \"path\": \"dist/main.js\",\n            \"fieldSegments\": [\n              \"main\"\n            ],\n            \"literal\": \"dist/main.js\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": false,\n        \"exactRootBuilderFilesLiteralPresent\": true,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"dist/plugin.js\",\n        \"references\": [\n          {\n            \"path\": \"dist/plugin.js\",\n            \"fieldSegments\": [\n              \"exports\",\n              \".\",\n              \"default\"\n            ],\n            \"literal\": \"./dist/plugin.js\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"host.d.ts\",\n        \"references\": [\n          {\n            \"path\": \"host.d.ts\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./host\",\n              \"types\"\n            ],\n            \"literal\": \"./host.d.ts\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": true,\n        \"exactRootBuilderFilesLiteralPresent\": false,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      },\n      {\n        \"path\": \"package.json\",\n        \"references\": [\n          {\n            \"path\": \"package.json\",\n            \"fieldSegments\": [\n              \"exports\",\n              \"./package.json\"\n            ],\n            \"literal\": \"./package.json\"\n          }\n        ],\n        \"exactRootNpmFilesLiteralPresent\": false,\n        \"exactRootBuilderFilesLiteralPresent\": true,\n        \"currentSourceIdentityAndPayloadSealEstablished\": false,\n        \"generatedAppInputCoverageEstablished\": false,\n        \"completeDestinationCoverageEstablished\": false\n      }\n    ],\n    \"unresolvedDeclarations\": [\n      {\n        \"edgeIndex\": 279,\n        \"parentBuilderIndex\": 110,\n        \"parentUnionIndex\": 183,\n        \"parent\": \"/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/electron-winstaller\",\n        \"dependency\": \"@electron/windows-sign\",\n        \"declarations\": [\n          {\n            \"kind\": \"optionalDependencies\",\n            \"specifier\": \"^1.1.2\"\n          }\n        ],\n        \"alias\": {\n          \"path\": \"/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-winstaller@5.4.0_supports-color@7.2.0/node_modules/@electron/windows-sign\",\n          \"absent\": true\n        }\n      }\n    ],\n    \"selectorDependencyBindings\": [\n      [\n        \"color\",\n        \"4.2.3\"\n      ],\n      [\n        \"electron-updater\",\n        \"6.8.3\"\n      ],\n      [\n        \"fast-xml-parser\",\n        \"5.7.0\"\n      ],\n      [\n        \"fuse.js\",\n        \"7.1.0\"\n      ],\n      [\n        \"fuzzysort\",\n        \"3.1.0\"\n      ],\n      [\n        \"mathjs\",\n        \"15.2.0\"\n      ],\n      [\n        \"mdast-util-from-markdown\",\n        \"2.0.3\"\n      ],\n      [\n        \"mdast-util-gfm-table\",\n        \"2.0.0\"\n      ],\n      [\n        \"micromark-extension-gfm-table\",\n        \"2.1.1\"\n      ],\n      [\n        \"uuid\",\n        \"14.0.0\"\n      ]\n    ],\n    \"separateToolInput\": {\n      \"source\": {\n        \"name\": \"launcher-package-private-app-root-package-source-01.json\",\n        \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json\",\n        \"bytes\": 12397,\n        \"sha256\": \"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521966020\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"12397\",\n          \"mtimeNs\": \"1793746375581193068\",\n          \"ctimeNs\": \"1793746375581193068\"\n        }\n      },\n      \"jsonPointer\": \"/build\",\n      \"evaluated\": false,\n      \"configurationPolicyUnresolved\": true\n    },\n    \"sourceNpmFilesPolicy\": {\n      \"source\": {\n        \"name\": \"launcher-package-private-app-root-package-source-01.json\",\n        \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json\",\n        \"bytes\": 12397,\n        \"sha256\": \"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521966020\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"12397\",\n          \"mtimeNs\": \"1793746375581193068\",\n          \"ctimeNs\": \"1793746375581193068\"\n        }\n      },\n      \"jsonPointer\": \"/files\",\n      \"copiedIntoAppManifest\": false,\n      \"notEquivalentToBuilderFiles\": true\n    },\n    \"dshInjectionIdsRetainedAsConfigurationOnly\": true,\n    \"dshInjectionIdsPromotedToTopLevelDependencies\": false,\n    \"rootBinResourceMappingDoesNotProveApplicationRootBinExists\": true,\n    \"exportedOrDshPathsWithoutExactRootBuilderLiteral\": [\n      \"client.d.ts\",\n      \"dist/client-api.js\",\n      \"dist/client.js\",\n      \"dist/cordis.patch.yml\",\n      \"dist/host.js\",\n      \"dist/plugin.js\",\n      \"host.d.ts\"\n    ],\n    \"literalPolicyDifferenceDoesNotEstablishGeneratedOutputOmission\": true,\n    \"strongArchitectureRecommendation\": {\n      \"agent\": \"/root/tool_namespace_leaf_review_fresh\",\n      \"messageOnlyNoIo\": true,\n      \"allThreeReviewPerspectivesApplied\": true,\n      \"recommendation\": \"Keeping the 16 observed fields and explicitly listing the four omissions is the smallest defensible data-only proposal. Preserve nested exports and dsh verbatim. Derive ten path requirements from main/bin/exports/dsh.bundle.patch, keep DSH injection IDs as configuration, retain unresolved279, and keep payload/source/copy/package/owner flags false. All three review perspectives applied; no additional code/test framework or package authority.\"\n    },\n    \"jsonProjectionOnly\": true,\n    \"noNewReusableEmitterOrTestFramework\": true,\n    \"noActualAppInputPackageJsonCreated\": true,\n    \"noSourcePayloadOrNodeModulesQuery\": true,\n    \"noProjectOrThirdPartyCodeImported\": true,\n    \"sourceAndSelectorFilesReadAsPinnedDataOnly\": true,\n    \"candidateOnly\": true,\n    \"proposalOnly\": true,\n    \"appManifestReadyForConsumption\": false,\n    \"actualSelectorsAdmitted\": false,\n    \"authenticatedInventory\": false,\n    \"sourceIdentitiesAssigned\": false,\n    \"sourceSelectionPolicyApproved\": false,\n    \"actualDependencyResolution\": false,\n    \"dependencyGraphAdmitted\": false,\n    \"toolExecutionAdmitted\": false,\n    \"sourceProjectionAdmitted\": false,\n    \"sourcePayloadProvenanceAttested\": false,\n    \"productionClosureAdmitted\": false,\n    \"copyOrMaterializationAdmitted\": false,\n    \"copyEligible\": false,\n    \"packageExecutionAdmitted\": false,\n    \"actualPackageOwnerGo\": false,\n    \"wholeGoalComplete\": false\n  }\n}\n"
+  },
+  "actualAuthorityMetadataRead": {
+    "chunk_id": "2314de",
+    "wall_time_seconds": 0.000006166,
+    "exit_code": 0,
+    "original_token_count": 4669,
+    "output": "{\n  \"pin\": {\n    \"name\": \"launcher-package-private-app-manifest-payload-authority-candidate-01.json\",\n    \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json\",\n    \"bytes\": 17121,\n    \"sha256\": \"aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab\",\n    \"identity\": {\n      \"dev\": \"16777234\",\n      \"ino\": \"521969818\",\n      \"uid\": \"501\",\n      \"mode\": \"33152\",\n      \"size\": \"17121\",\n      \"mtimeNs\": \"1793748271738551793\",\n      \"ctimeNs\": \"1793748271738551793\"\n    }\n  },\n  \"data\": {\n    \"schema\": \"private-app-manifest-payload-authority-candidate/v1\",\n    \"head\": \"a9579981271207986082141d0fb3dfaef7b04548\",\n    \"inputs\": {\n      \"head\": \"a9579981271207986082141d0fb3dfaef7b04548\",\n      \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\",\n      \"productSource\": \"0745183c1715c27001ffdd3be860ca96c6557bb6\",\n      \"evidenceCommit\": \"b31718ba56b94d6cccb80698af1cd2b66fe9bea6\",\n      \"outputs\": {\n        \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n        \"bytes\": 35153,\n        \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796756\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"35153\",\n          \"mtimeNs\": \"1793599665036374608\",\n          \"ctimeNs\": \"1793599665036374608\"\n        }\n      },\n      \"admission\": {\n        \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/data/launcher-next-cpu-build-actual-admission-02.json\",\n        \"bytes\": 29201,\n        \"sha256\": \"d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796770\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"29201\",\n          \"mtimeNs\": \"1793599665092299811\",\n          \"ctimeNs\": \"1793599665092299811\"\n        }\n      },\n      \"index\": {\n        \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/archive-index.json\",\n        \"bytes\": 51294,\n        \"sha256\": \"570d27d4402575e45029d8164213133a88cdda356d0fb93272cc3f1e403f408b\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796818\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"51294\",\n          \"mtimeNs\": \"1793599665319961456\",\n          \"ctimeNs\": \"1793599665319961456\"\n        }\n      },\n      \"shapes\": {\n        \"name\": \"launcher-package-private-app-manifest-path-shapes-01.json\",\n        \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-path-shapes-01.json\",\n        \"bytes\": 8798,\n        \"sha256\": \"35c41629e8988c86deb1b693965c31fb099d5b508e2263aaed4185d4d827e6ac\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521968171\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"8798\",\n          \"mtimeNs\": \"1793747902545892253\",\n          \"ctimeNs\": \"1793747902545892253\"\n        }\n      },\n      \"manifest\": {\n        \"name\": \"launcher-package-private-app-manifest-value-candidate-01.json\",\n        \"path\": \"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json\",\n        \"bytes\": 15041,\n        \"sha256\": \"41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521967887\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"15041\",\n          \"mtimeNs\": \"1793747646174646275\",\n          \"ctimeNs\": \"1793747646174646275\"\n        }\n      },\n      \"cpuReport\": {\n        \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/report.md\",\n        \"bytes\": 7421,\n        \"sha256\": \"5e2058f7ac3dce0becb4a33e45e1a3d27a0c26a324b99e56534fdae885de7172\",\n        \"identity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796817\",\n          \"uid\": \"501\",\n          \"mode\": \"33152\",\n          \"size\": \"7421\",\n          \"mtimeNs\": \"1793599665254201834\",\n          \"ctimeNs\": \"1793599665254201834\"\n        }\n      }\n    },\n    \"expected\": [\n      {\n        \"path\": \"bin/tockteam\",\n        \"bytes\": 859,\n        \"sha256\": \"34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133\",\n        \"mode\": 33261,\n        \"authorityKind\": \"unchanged-admitted-source-git-blob\",\n        \"authority\": {\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\",\n          \"gitBlob\": \"abec251e12e731f4991f70cd1c6eadd9f51881ff\",\n          \"sameBlobAtObservationHead\": true\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"1959502\",\n          \"uid\": \"501\",\n          \"mode\": \"33261\",\n          \"size\": \"859\",\n          \"mtimeNs\": \"1788196337885469725\",\n          \"ctimeNs\": \"1792706571943431080\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"client.d.ts\",\n        \"bytes\": 3197,\n        \"sha256\": \"cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe\",\n        \"mode\": 33188,\n        \"authorityKind\": \"unchanged-admitted-source-git-blob\",\n        \"authority\": {\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\",\n          \"gitBlob\": \"7671d64d59e3b0eec220a98f2598ea4e483239a6\",\n          \"sameBlobAtObservationHead\": true\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"235488312\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"3197\",\n          \"mtimeNs\": \"1791439540590149206\",\n          \"ctimeNs\": \"1791439540590149206\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"dist/client-api.js\",\n        \"bytes\": 1785,\n        \"sha256\": \"8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e\",\n        \"mode\": 33188,\n        \"authorityKind\": \"admitted-cpu-dist-output-row\",\n        \"authority\": {\n          \"file\": {\n            \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n            \"bytes\": 35153,\n            \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n            \"identity\": {\n              \"dev\": \"16777234\",\n              \"ino\": \"521796756\",\n              \"uid\": \"501\",\n              \"mode\": \"33152\",\n              \"size\": \"35153\",\n              \"mtimeNs\": \"1793599665036374608\",\n              \"ctimeNs\": \"1793599665036374608\"\n            }\n          },\n          \"jsonPointer\": \"/outputs/1\",\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\"\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796105\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"1785\",\n          \"mtimeNs\": \"1793598832936979986\",\n          \"ctimeNs\": \"1793598832936979986\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"dist/client.js\",\n        \"bytes\": 669587,\n        \"sha256\": \"192b0a10fb2bbe362a1e6afedd392bc7e28b3c253732d61a85d6e74468839fde\",\n        \"mode\": 33188,\n        \"authorityKind\": \"admitted-cpu-dist-output-row\",\n        \"authority\": {\n          \"file\": {\n            \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n            \"bytes\": 35153,\n            \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n            \"identity\": {\n              \"dev\": \"16777234\",\n              \"ino\": \"521796756\",\n              \"uid\": \"501\",\n              \"mode\": \"33152\",\n              \"size\": \"35153\",\n              \"mtimeNs\": \"1793599665036374608\",\n              \"ctimeNs\": \"1793599665036374608\"\n            }\n          },\n          \"jsonPointer\": \"/outputs/3\",\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\"\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796172\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"669587\",\n          \"mtimeNs\": \"1793598833533836288\",\n          \"ctimeNs\": \"1793598833533836288\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"dist/cordis.patch.yml\",\n        \"bytes\": 1706,\n        \"sha256\": \"9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4\",\n        \"mode\": 33188,\n        \"authorityKind\": \"admitted-cpu-dist-output-row\",\n        \"authority\": {\n          \"file\": {\n            \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n            \"bytes\": 35153,\n            \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n            \"identity\": {\n              \"dev\": \"16777234\",\n              \"ino\": \"521796756\",\n              \"uid\": \"501\",\n              \"mode\": \"33152\",\n              \"size\": \"35153\",\n              \"mtimeNs\": \"1793599665036374608\",\n              \"ctimeNs\": \"1793599665036374608\"\n            }\n          },\n          \"jsonPointer\": \"/outputs/5\",\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\"\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796247\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"1706\",\n          \"mtimeNs\": \"1793598833895781653\",\n          \"ctimeNs\": \"1793598833895781653\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"dist/host.js\",\n        \"bytes\": 6448,\n        \"sha256\": \"7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9\",\n        \"mode\": 33188,\n        \"authorityKind\": \"admitted-cpu-dist-output-row\",\n        \"authority\": {\n          \"file\": {\n            \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n            \"bytes\": 35153,\n            \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n            \"identity\": {\n              \"dev\": \"16777234\",\n              \"ino\": \"521796756\",\n              \"uid\": \"501\",\n              \"mode\": \"33152\",\n              \"size\": \"35153\",\n              \"mtimeNs\": \"1793599665036374608\",\n              \"ctimeNs\": \"1793599665036374608\"\n            }\n          },\n          \"jsonPointer\": \"/outputs/6\",\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\"\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796107\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"6448\",\n          \"mtimeNs\": \"1793598832938563761\",\n          \"ctimeNs\": \"1793598832938563761\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"dist/main.js\",\n        \"bytes\": 4456417,\n        \"sha256\": \"63b799873d93d01d34536f708fe43fef8e33af6a03e68b11f7e3b67347e1e052\",\n        \"mode\": 33188,\n        \"authorityKind\": \"admitted-cpu-dist-output-row\",\n        \"authority\": {\n          \"file\": {\n            \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n            \"bytes\": 35153,\n            \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n            \"identity\": {\n              \"dev\": \"16777234\",\n              \"ino\": \"521796756\",\n              \"uid\": \"501\",\n              \"mode\": \"33152\",\n              \"size\": \"35153\",\n              \"mtimeNs\": \"1793599665036374608\",\n              \"ctimeNs\": \"1793599665036374608\"\n            }\n          },\n          \"jsonPointer\": \"/outputs/81\",\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\"\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796163\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"4456417\",\n          \"mtimeNs\": \"1793598833470888316\",\n          \"ctimeNs\": \"1793598833470888316\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"dist/plugin.js\",\n        \"bytes\": 67471,\n        \"sha256\": \"e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b\",\n        \"mode\": 33188,\n        \"authorityKind\": \"admitted-cpu-dist-output-row\",\n        \"authority\": {\n          \"file\": {\n            \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n            \"bytes\": 35153,\n            \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n            \"identity\": {\n              \"dev\": \"16777234\",\n              \"ino\": \"521796756\",\n              \"uid\": \"501\",\n              \"mode\": \"33152\",\n              \"size\": \"35153\",\n              \"mtimeNs\": \"1793599665036374608\",\n              \"ctimeNs\": \"1793599665036374608\"\n            }\n          },\n          \"jsonPointer\": \"/outputs/83\",\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\"\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"521796141\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"67471\",\n          \"mtimeNs\": \"1793598832963234785\",\n          \"ctimeNs\": \"1793598832963234785\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"host.d.ts\",\n        \"bytes\": 22236,\n        \"sha256\": \"dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841\",\n        \"mode\": 33188,\n        \"authorityKind\": \"admitted-cpu-host-declaration\",\n        \"authority\": {\n          \"file\": {\n            \"path\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json\",\n            \"bytes\": 35153,\n            \"sha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n            \"identity\": {\n              \"dev\": \"16777234\",\n              \"ino\": \"521796756\",\n              \"uid\": \"501\",\n              \"mode\": \"33152\",\n              \"size\": \"35153\",\n              \"mtimeNs\": \"1793599665036374608\",\n              \"ctimeNs\": \"1793599665036374608\"\n            }\n          },\n          \"jsonPointer\": \"/hostDeclaration\",\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\"\n        },\n        \"historicalIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"235488313\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"22236\",\n          \"mtimeNs\": \"1793598833893611993\",\n          \"ctimeNs\": \"1793598833893611993\"\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"235488313\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"22236\",\n          \"mtimeNs\": \"1793598833893611993\",\n          \"ctimeNs\": \"1793598833893611993\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      },\n      {\n        \"path\": \"package.json\",\n        \"bytes\": 12397,\n        \"sha256\": \"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318\",\n        \"mode\": 33188,\n        \"authorityKind\": \"unchanged-admitted-source-git-blob\",\n        \"authority\": {\n          \"sourceHead\": \"c707508c362b24f7d9b616bd2560f38ac1a234da\",\n          \"gitBlob\": \"1e7af1033b7ef4f560e8b0c5933e5f29a0af22df\",\n          \"sameBlobAtObservationHead\": true\n        },\n        \"observedShapeIdentity\": {\n          \"dev\": \"16777234\",\n          \"ino\": \"443833219\",\n          \"uid\": \"501\",\n          \"mode\": \"33188\",\n          \"size\": \"12397\",\n          \"mtimeNs\": \"1792803285091196058\",\n          \"ctimeNs\": \"1792803285091196058\"\n        },\n        \"observedNlink\": \"1\",\n        \"shapeBytesAndModeAgree\": true,\n        \"currentPayloadBodyRead\": false,\n        \"currentPayloadShaVerified\": false\n      }\n    ],\n    \"authorityCounts\": {\n      \"admitted-cpu-dist-output-row\": 6,\n      \"admitted-cpu-host-declaration\": 1,\n      \"unchanged-admitted-source-git-blob\": 3\n    },\n    \"totalExpectedBytes\": 5242103,\n    \"cpuOutputSummary\": {\n      \"entries\": 225,\n      \"files\": 207,\n      \"directories\": 18,\n      \"symlinks\": 0,\n      \"fileBytes\": 66656576,\n      \"postReadVerified\": true,\n      \"metadataSha256\": \"ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6\"\n    },\n    \"cpuOutputFileRawSha256\": \"5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450\",\n    \"cpuOutputMetadataDigest\": \"ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6\",\n    \"rawFileShaAndMetadataDigestKeptDistinct\": true,\n    \"acceptedCpuArchiveIndexSourceAndDestinationPinsMatched\": true,\n    \"originalOutputArtifactPinMatchedAcceptedAdmission\": true,\n    \"versionedArchiveBodiesEqualAdmittedEvidenceCommit\": true,\n    \"noOriginalOldOwnerOpened\": true,\n    \"noOriginalSourceSnapshotStageGzipOrLargeGraphOpened\": true,\n    \"hostHistoricalFull7StillMatchesShapeObservation\": true,\n    \"trackedSourceBlobsMatchOriginalCpuSourceCommitAndCurrentHead\": true,\n    \"sourcePayloadBodyReads\": 0,\n    \"noNewCurrentTreeBaselineAdopted\": true,\n    \"notANewWholeCpuOrStageVerification\": true,\n    \"priorCanonical205OutputShorthandSupersededByAccepted225Entries207Files18Directories\": true,\n    \"normalRetainedFileCap\": 65536,\n    \"allRequiredCurrentPayloadHashesVerified\": false,\n    \"sourceIdentityInventoryComplete\": false,\n    \"sourcePayloadProvenanceAttested\": false,\n    \"sourceProjectionAdmitted\": false,\n    \"copyEligible\": false,\n    \"packageExecutionAdmitted\": false,\n    \"actualPackageOwnerGo\": false,\n    \"wholeGoalComplete\": false\n  }\n}\n"
+  },
+  "cpuDataReusedFromSavedEarlierRead": {
+    "store": "workerNamespace593CpuMetadataRead0Data",
+    "original": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796756",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35153",
+        "mtimeNs": "1793599665036374608",
+        "ctimeNs": "1793599665036374608"
+      }
+    },
+    "currentOwnSnapshot": {
+      "name": "launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970813",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35153",
+        "mtimeNs": "1793749196881541703",
+        "ctimeNs": "1793749196881541703"
+      }
+    },
+    "noOriginalCpuProducerOrBuildReplay": true
+  },
+  "initialRuleAndManifestPathComparison": {
+    "schema": "owned-first-party-source-policy-proposal/v1",
+    "task": "tockteam-qwzg.10.5.12.12",
+    "head": "03b5bf54eeaa0c9995da84c6a687df00a4e05a26",
+    "basis": "An explicit new owned positive policy, not inferred Electron Builder glob behavior. Retain existing root build literal/trailing/** matches from admitted CPU metadata, plus exact main/bin/exports/DSH manifest requirements. Keep other CPU outputs out of the app unless separately required. Source identity, current coverage, physical inventory and execution remain unadmitted.",
+    "literalComparison": {
+      "rows": 155,
+      "files": 149,
+      "directories": 6,
+      "bytes": 45034562
+    },
+    "proposedCpuSelection": {
+      "rows": 160,
+      "files": 154,
+      "directories": 6,
+      "bytes": 45781559
+    },
+    "extraCpuFiles": [
+      "dist/client-api.js",
+      "dist/client.js",
+      "dist/cordis.patch.yml",
+      "dist/host.js",
+      "dist/plugin.js"
+    ],
+    "requiredOutsideCpu": [
+      "bin/tockteam",
+      "client.d.ts",
+      "host.d.ts",
+      "package.json"
+    ],
+    "otherCpuOutputs": {
+      "rows": 65,
+      "files": 53,
+      "directories": 12,
+      "bytes": 20875017
+    },
+    "excludedCpuFilePaths": [
+      "dist/client-api.js.map",
+      "dist/client.js.map",
+      "dist/host.js.map",
+      "dist/main.js.map",
+      "dist/plugin.js.map",
+      "dist/plugins/better-sidebar-runtime/index.js",
+      "dist/plugins/better-sidebar-runtime/index.js.map",
+      "dist/plugins/panel-controls/client.js",
+      "dist/plugins/panel-controls/client.js.map",
+      "dist/plugins/panel-controls/index.js",
+      "dist/plugins/panel-controls/index.js.map",
+      "dist/plugins/pinned-summary/client.js",
+      "dist/plugins/pinned-summary/client.js.map",
+      "dist/plugins/pinned-summary/index.js",
+      "dist/plugins/pinned-summary/index.js.map",
+      "dist/plugins/plugin-marketplace/client.js",
+      "dist/plugins/plugin-marketplace/client.js.map",
+      "dist/plugins/plugin-marketplace/index.js",
+      "dist/plugins/plugin-marketplace/index.js.map",
+      "dist/plugins/save-as-image/client.js",
+      "dist/plugins/save-as-image/client.js.map",
+      "dist/plugins/save-as-image/index.js",
+      "dist/plugins/save-as-image/index.js.map",
+      "dist/plugins/sidebar/client.js",
+      "dist/plugins/sidebar/client.js.map",
+      "dist/plugins/sidebar/index.js",
+      "dist/plugins/sidebar/index.js.map",
+      "dist/plugins/skins/client.js",
+      "dist/plugins/skins/client.js.map",
+      "dist/plugins/skins/index.js",
+      "dist/plugins/skins/index.js.map",
+      "dist/plugins/trusted-raycast/contract.js",
+      "dist/plugins/trusted-raycast/contract.js.map",
+      "dist/plugins/trusted-raycast/index.js",
+      "dist/plugins/trusted-raycast/index.js.map",
+      "dist/plugins/trusted-raycast/renderer.js",
+      "dist/plugins/trusted-raycast/renderer.js.map",
+      "dist/plugins/trusted-raycast/runtime.js",
+      "dist/plugins/trusted-raycast/runtime.js.map",
+      "dist/plugins/tui/cordis.patch.yml",
+      "dist/plugins/tui/index.js",
+      "dist/plugins/tui/index.js.map",
+      "dist/preload.cjs.map",
+      "dist/release-package.json",
+      "dist/tockteam.js",
+      "dist/tockteam.js.map",
+      "dist/web/client.js",
+      "dist/web/client.js.map",
+      "dist/web/cordis.patch.yml",
+      "dist/web/index.js",
+      "dist/web/index.js.map",
+      "dist/web.js",
+      "dist/web.js.map"
+    ],
+    "rootLiteralRequirementsOutsideCpu": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "package.json"
+    ],
+    "generatedManifestPolicy": {
+      "fields": [
+        "name",
+        "productName",
+        "version",
+        "description",
+        "homepage",
+        "author",
+        "desktopName",
+        "private",
+        "license",
+        "type",
+        "main",
+        "bin",
+        "exports",
+        "dsh",
+        "engines",
+        "dependencies"
+      ],
+      "omit": [
+        "files",
+        "scripts",
+        "devDependencies",
+        "build"
+      ],
+      "doNotAdd": [
+        "packageManager"
+      ],
+      "preserveNestedExportsAndDsh": true,
+      "dependencySelectorsSeparate": true,
+      "valueSource": {
+        "name": "launcher-package-private-app-root-package-source-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+        "bytes": 12397,
+        "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521966020",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12397",
+          "mtimeNs": "1793746375581193068",
+          "ctimeNs": "1793746375581193068"
+        }
+      }
+    },
+    "separateExtraResources": [
+      {
+        "from": ".stage",
+        "to": ".",
+        "filter": [
+          "dsh-runtime/**/*",
+          "node-runtime/**/*"
+        ]
+      },
+      {
+        "from": "assets/icons/512x512.png",
+        "to": "tockteam-desktop.png"
+      },
+      {
+        "from": "dist/tockteam.js",
+        "to": "lib/tockteam/cli.js"
+      },
+      {
+        "from": "dist/release-package.json",
+        "to": "lib/tockteam/package.json"
+      },
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "tockteam",
+          "tockteam.cmd"
+        ]
+      }
+    ],
+    "separateMacIcon": "assets/TockTeam-Desktop.icns",
+    "preserveOnlyNamedAsarUnpackPrefixes": [
+      "dist/trusted-raycast/**",
+      "dist/trusted-raycast-kaomoji/**",
+      "dist/trusted-raycast-can-i-use/**",
+      "dist/user-raycast/**"
+    ],
+    "omitAfterPack": true,
+    "signingSeparate": true,
+    "applicationFileSelectionPolicyAdopted": false,
+    "manifestPolicyAdopted": false,
+    "wholeInventoryAdmitted": false,
+    "finalSelectionAdmitted": false,
+    "sourceProjectionAdmitted": false,
+    "sourcePayloadProvenanceAttested": false,
+    "copyEligible": false,
+    "completeInspectorAdmitted": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  },
+  "finalConservativePolicyStrongArchitecture": {
+    "allThreeReferencesApplied": true,
+    "messageOnly": true,
+    "materialFindingCount": 0,
+    "conservative207Files18DirsReasonableForFirstPrivateVerification": true,
+    "proposedVerificationInputNotEffectiveBuilderSelection": true,
+    "exactHistoricalCpuDescriptorsRequired": true,
+    "extraManifestPathsByUnion": true,
+    "licenseNoticesRequiredUnsealed": true,
+    "fiveResourcesAndFourUnpackPrefixesSeparate": true,
+    "manifest16AndLegacy19NotFinalConfig": true,
+    "unresolvedWindowsAliasPreserved": true,
+    "selectorsAndDshIdsNotPhysicalRootEvidence": true,
+    "candidateOnlyHistorical": true,
+    "noCurrentIdentitiesSealsClosureDestProvenancePackageAuthority": true,
+    "noExecutableRouteClaim": true
+  },
+  "sourceInputPins": {
+    "root": {
+      "name": "launcher-package-private-app-root-package-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-root-package-source-01.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521966020",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12397",
+        "mtimeNs": "1793746375581193068",
+        "ctimeNs": "1793746375581193068"
+      }
+    },
+    "cpu": {
+      "name": "launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-cpu-outputs-authority-source-01.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970813",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35153",
+        "mtimeNs": "1793749196881541703",
+        "ctimeNs": "1793749196881541703"
+      }
+    },
+    "manifest": {
+      "name": "launcher-package-private-app-manifest-value-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-value-candidate-01.json",
+      "bytes": 15041,
+      "sha256": "41b919233fd707e674df3651cd14078520ad3d1b8237ae5f641a4e1804e81248",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521967887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15041",
+        "mtimeNs": "1793747646174646275",
+        "ctimeNs": "1793747646174646275"
+      }
+    },
+    "authority": {
+      "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "bytes": 17121,
+      "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17121",
+        "mtimeNs": "1793748271738551793",
+        "ctimeNs": "1793748271738551793"
+      }
+    }
+  },
+  "normalRetainedFileCap": 65536,
+  "noNewTestsForReversibleMetadata": true,
+  "genuineCyclesUnchanged": {
+    "global": 60,
+    "currentPrivate": 47
+  }
+}
