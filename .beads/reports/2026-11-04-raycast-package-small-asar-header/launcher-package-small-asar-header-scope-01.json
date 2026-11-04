@@ -1,0 +1,196 @@
+{
+  "schema": "small-pinned-asar-header-preparation-scope/v1",
+  "head": "d9abed51f67adf28ee5b10a58a1ec5a85da27f04",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "api": "inspectPinnedSmallAsarHeader({sourcePin,byteBudget,guardSource})",
+  "purpose": "Compose finite header inspection against fresh owned synthetic archives; incomplete inspector, no current package acquisition or execution.",
+  "modules": {
+    "reader": {
+      "name": "launcher-package-pinned-span-reader-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+      "bytes": 7788,
+      "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521978307",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7788",
+        "mtimeNs": "1793759031939584004",
+        "ctimeNs": "1793759031939584004"
+      }
+    },
+    "frame": {
+      "name": "launcher-package-asar-header-frame-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.mjs",
+      "bytes": 1819,
+      "sha256": "7408b25a5eb58355159c7c07771f3fe625182fda8cf3f6ba400861217157c192",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521979985",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1819",
+        "mtimeNs": "1793760865147214251",
+        "ctimeNs": "1793760865147214251"
+      }
+    },
+    "json": {
+      "name": "launcher-package-asar-header-json-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-json-01.mjs",
+      "bytes": 2577,
+      "sha256": "bced3f1deb5a9c1123b2b9eab8756eaecb842abd20906dc0f98f527a189898c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521980887",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2577",
+        "mtimeNs": "1793761696370910919",
+        "ctimeNs": "1793761696370910919"
+      }
+    },
+    "rows": {
+      "name": "launcher-package-asar-entry-rows-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+      "bytes": 4808,
+      "sha256": "9d95e410e861b17c6b41b58990eade868b048f30c85de62c438ebecc3342dff8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521982093",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4808",
+        "mtimeNs": "1793763306053388738",
+        "ctimeNs": "1793763306053388738"
+      }
+    },
+    "span": {
+      "name": "launcher-package-asar-entry-span-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+      "bytes": 2034,
+      "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976382",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2034",
+        "mtimeNs": "1793755871678744526",
+        "ctimeNs": "1793755871678744526"
+      }
+    }
+  },
+  "inputTrust": "Caller-authenticated normalized records/scalars; guardSource required trusted synchronous code. No arbitrary JS/getter/Proxy or hostile concurrent-writer guarantee.",
+  "snapshot": "Validate own request/source fields and source.bytes>=28; detach selected path/bytes/optionalSHA and all7identityfields, freeze before first callback; capture numeric budget and guard once. Same pin across every read.",
+  "budget": {
+    "required": true,
+    "minimum": 28,
+    "maximum": 65536,
+    "integerRejectNegativeZero": true,
+    "maxTotalRetainedSourceHeaderBytes": 65536,
+    "includes": "8-byte size prefix +8-byte header prologue +JSON +0..3padding; dataStart=16+align4(jsonBytes)",
+    "checkBeforeJsonOrPaddingRead": true,
+    "decrementActualReadBytes": true,
+    "sourceSpanCalls": "3 or4 successful reads; reader may use additional positive-short-read syscalls",
+    "independentReaderEightMiBCap": true,
+    "maxComposedJsonBytes": 65520
+  },
+  "steps": [
+    "Read size prefix8 and header prologue8 through pinned reader; each read closes before return.",
+    "Decode canonical frame using source.bytes; reject dataStart over total cap or caller budget before JSON allocation/read.",
+    "Read retained JSON span; strict-decode and deeply freeze header.",
+    "Read padding if nonempty and require all bytes zero; stop first failure.",
+    "Collect finite rows using immutable header/source byte counters."
+  ],
+  "hashPolicy": {
+    "algorithm": "SHA256",
+    "headerRange": "[0,frame.dataStart), including size prefix and prologue/JSON/padding",
+    "jsonHash": "Reader SHA of selected JSON span",
+    "sourcePinDigestVerifiedByThisInspection": false,
+    "noWholeArchiveOrAsarIntegrityFieldClaim": true
+  },
+  "result": {
+    "frozen": true,
+    "keys": [
+      "header",
+      "frame",
+      "entries",
+      "counts",
+      "rowSerializedBytes",
+      "headerRange",
+      "headerSha256",
+      "headerJsonSha256",
+      "consumedBytes",
+      "sourceSpanReads",
+      "readCalls",
+      "sourceReadsClosed",
+      "sourceIdentityMatched",
+      "sourcePinDigestVerifiedByThisInspection"
+    ],
+    "parsedHeader": "Detached deeply frozen bounded JSON retained for future independent field validation",
+    "noClaimWholeResultSerializationFits65536": true
+  },
+  "errorPolicy": {
+    "readerErrorsPropagate": true,
+    "stopOnFirstFailure": true,
+    "noExtraQueriesAfterFailure": true,
+    "noDescriptorReturnedOrClosedDescriptorProbe": true,
+    "allAcceptedReadsClosed": true,
+    "noAtomicArchiveSnapshotClaim": true
+  },
+  "fixturePolicy": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "newDirectoryPrefix": "launcher-small-asar-fixture-",
+    "directoryMode": 448,
+    "fileName": "archive.asar",
+    "fileMode": 384,
+    "maxFilesPerChild": 8,
+    "maxTotalBytesPerChild": 1048576,
+    "maxSingleArchiveBytes": 262144,
+    "maxJsonInputBufferBytes": 65536,
+    "writeChunkBytes": 65536,
+    "oversizeFramedHeaderFixture": "Synthetic input JSON<=65536 plus16framing/pad can create a header over total cap; inspector rejects after only prefixes, never retains oversized source header.",
+    "canonicalRegularUidNlink1": true,
+    "openFlags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_NOFOLLOW",
+      "O_NONBLOCK"
+    ],
+    "fileAndDirectoryFsync": true,
+    "fullSevenPathAndDescriptorChecks": true,
+    "closeFinallyPreserveErrors": true,
+    "parentGuards": "Stable4 WORK and full7 private fixture directory after controlled creation",
+    "logLocatorBeforeWrites": true,
+    "logManifestBeforeSutAssertion": true,
+    "creationShaComputedDuringWriteOnly": true,
+    "noBlindCleanupOrDeletion": true,
+    "preserveUnknownChanges": true,
+    "noImportTimeFixtureIo": true
+  },
+  "verification": [
+    "Strong scope/factory/module/main review before FIRST real fixture creation",
+    "Meaningful null-stub RED then same main GREEN on fresh private ASAR fixture",
+    "Total prefix+JSON+pad budget and exact cap; malformed frame/UTF8/root/padding/rows",
+    "Caller-source mutation snapshot and ordinary owned file drift",
+    "Header-range and JSON span hashes without claiming whole source SHA"
+  ],
+  "notEstablished": [
+    "Current package/archive source authenticity",
+    "Whole archive hash or atomicity",
+    "Expected inventory, member integrity/hashes or link resolution",
+    "Physical source projection, dependency closure, large headers/member hashing",
+    "Complete inspector, materialization, build, signing, app/native/GUI/installed/full goal"
+  ],
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

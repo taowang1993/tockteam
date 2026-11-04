@@ -1,0 +1,86 @@
+{
+  "schema": "small-asar-header-final-review/v1",
+  "head": "d9abed51f67adf28ee5b10a58a1ec5a85da27f04",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "preMain": {
+      "sixScopedPinsAuthenticated": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "deepHeaderFreezeGapResolvedBeforeIo": true,
+      "firstFreshBoundedFixtureAndExactMainRedRecommended": true,
+      "noPeerFixtureOrTestExecution": true
+    },
+    "preGreen": {
+      "twoPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "sameMainGreenRecommended": true,
+      "headerHashOnlyAndBudgetCorrect": true,
+      "noPeerFixtureOrCodeExecution": true
+    },
+    "preBoundary": {
+      "correctedPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "manifestTimingFindingResolvedBeforeExecution": true,
+      "fixtureCount": 8,
+      "totalFixtureBytes": 146808,
+      "maxSingleFixtureBytes": 65540,
+      "exactOneBoundaryRunRecommended": true,
+      "noPeerExecution": true
+    },
+    "postExecution": {
+      "threeRawPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "sameMainRedGreen": true,
+      "passingCases": 8,
+      "passingChildExecutions": 2,
+      "noCombinedRunClaim": true,
+      "boundaryFixtures": 8,
+      "boundaryFixtureBytes": 146808,
+      "maxSingleFixtureBytes": 65540,
+      "preSutManifestsAndFinalMutationsPreserved": true,
+      "wholeSourceVerificationFalse": true,
+      "noPeerFixtureExecution": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "sourcePinBudgetGuardSnapshotsVerified": true,
+    "totalHeaderCapIncludesPrefixJsonPadding": true,
+    "actualHeaderRangeShaOnly": true,
+    "wholeSourceVerificationAlwaysFalse": true,
+    "closedSpanReadersAndErrorPropagationReviewed": true,
+    "fixtureCreationAndPreservationBoundsVerified": true,
+    "finiteMetadataNotCompleteInspector": true,
+    "noFreshRuntimeBinaryDigestClaim": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 54,
+    "currentPrivate": 41
+  },
+  "passingCases": 8,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "finiteSmallHeaderEvidenceAccepted": true,
+  "completeInspectorAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

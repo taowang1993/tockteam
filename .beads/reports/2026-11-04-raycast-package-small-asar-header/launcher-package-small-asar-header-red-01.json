@@ -1,0 +1,73 @@
+{
+  "schema": "small-pinned-asar-header-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-small-asar-header-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.mjs",
+    "bytes": 63,
+    "sha256": "796984f28ba399ac9039a8c3487eac6926461df0e55297f34c5bf4db80cd39cb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521983904",
+      "uid": "501",
+      "mode": "33152",
+      "size": "63",
+      "mtimeNs": "1793765583423200253",
+      "ctimeNs": "1793765583423200253"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-small-asar-header-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.test.mjs",
+      "bytes": 2183,
+      "sha256": "2c2d2b701fac9c3047bece1f9acad3d31f087c15563675aaf046ebc1accd0496",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521983905",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2183",
+        "mtimeNs": "1793765773752835711",
+        "ctimeNs": "1793765773752835711"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-AAWG2j\",\"fixtureRetained\":true}\n# {\"fixtureBeforeInspection\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-AAWG2j\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521984041\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793765864576349662\",\"ctimeNs\":\"1793765864576349662\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-AAWG2j/archive.asar\",\"bytes\":68,\"sha256\":\"fafea80bf7dbb2fd08c84a685800bde2b9304bfb69faf2c63363ff72398f5dbb\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521984042\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"68\",\"mtimeNs\":\"1793765864577664081\",\"ctimeNs\":\"1793765864577664081\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521984042\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"68\",\"mtimeNs\":\"1793765864577664081\",\"ctimeNs\":\"1793765864577664081\"},\"expected\":{\"headerSize\":56,\"headerEnd\":64,\"jsonBytes\":45,\"paddingBytes\":3,\"payloadBytes\":4,\"headerSha256\":\"e1d77120cceb966faf1a654bf6c1b802467b78f3fcdbf46dcf6ba9da2d0cd467\",\"headerJsonSha256\":\"e549a6f0c6b1e0522451d23dfb3a95fef9fd27af2f552f962943d935115b5da5\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":68,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# Subtest: inspects a fresh pinned ASAR header within its aggregate byte budget\nnot ok 1 - inspects a fresh pinned ASAR header within its aggregate byte budget\n  ---\n  duration_ms: 8.977625\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.test.mjs:6:1'\n  failureType: 'testCodeFailure'\n  error: 'The composed inspector must return its validated header receipt'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.test.mjs:10:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.257209\n",
+  "stderr": "",
+  "actualChildPid": 91186,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticAsarIo": true,
+  "noPreexistingUserOrPackageArchiveIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "small-pinned-asar-header-test-raw/v1",
+  "phase": "GREEN01",
+  "module": {
+    "name": "launcher-package-small-asar-header-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.mjs",
+    "bytes": 3879,
+    "sha256": "e484b12bb613fce9cb76c180b1dadc81a222d28bd0024834e4eef4d1ed89f46e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521983904",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3879",
+      "mtimeNs": "1793765995469109508",
+      "ctimeNs": "1793765995469109508"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-small-asar-header-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.test.mjs",
+      "bytes": 2183,
+      "sha256": "2c2d2b701fac9c3047bece1f9acad3d31f087c15563675aaf046ebc1accd0496",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521983905",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2183",
+        "mtimeNs": "1793765773752835711",
+        "ctimeNs": "1793765773752835711"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-74qN7M\",\"fixtureRetained\":true}\n# {\"fixtureBeforeInspection\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-74qN7M\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521984178\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793766154517327878\",\"ctimeNs\":\"1793766154517327878\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-74qN7M/archive.asar\",\"bytes\":68,\"sha256\":\"fafea80bf7dbb2fd08c84a685800bde2b9304bfb69faf2c63363ff72398f5dbb\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521984179\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"68\",\"mtimeNs\":\"1793766154518675297\",\"ctimeNs\":\"1793766154518675297\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521984179\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"68\",\"mtimeNs\":\"1793766154518675297\",\"ctimeNs\":\"1793766154518675297\"},\"expected\":{\"headerSize\":56,\"headerEnd\":64,\"jsonBytes\":45,\"paddingBytes\":3,\"payloadBytes\":4,\"headerSha256\":\"e1d77120cceb966faf1a654bf6c1b802467b78f3fcdbf46dcf6ba9da2d0cd467\",\"headerJsonSha256\":\"e549a6f0c6b1e0522451d23dfb3a95fef9fd27af2f552f962943d935115b5da5\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":68,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"inspection\":{\"consumedBytes\":64,\"headerSha256\":\"e1d77120cceb966faf1a654bf6c1b802467b78f3fcdbf46dcf6ba9da2d0cd467\",\"counts\":{\"directories\":0,\"files\":1,\"links\":0,\"packedFiles\":1,\"unpackedFiles\":0},\"sourceReadsClosed\":true,\"sourcePinDigestVerifiedByThisInspection\":false}}\n# Subtest: inspects a fresh pinned ASAR header within its aggregate byte budget\nok 1 - inspects a fresh pinned ASAR header within its aggregate byte budget\n  ---\n  duration_ms: 9.367875\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.439834\n",
+  "stderr": "",
+  "actualChildPid": 91393,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticAsarIo": true,
+  "noPreexistingUserOrPackageArchiveIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
