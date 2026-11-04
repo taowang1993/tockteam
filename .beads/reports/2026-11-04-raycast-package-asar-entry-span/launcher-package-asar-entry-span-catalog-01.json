@@ -1,0 +1,213 @@
+{
+  "schema": "pure-asar-entry-span-catalog/v1",
+  "head": "32386f0829e52fdeca39d1ed20c3d3f855de44b2",
+  "inputs": [
+    {
+      "name": "launcher-package-asar-entry-span-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+      "bytes": 2034,
+      "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976382",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2034",
+        "mtimeNs": "1793755871678744526",
+        "ctimeNs": "1793755871678744526"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.test.mjs",
+      "bytes": 782,
+      "sha256": "9988843ab3bb39d1ce5e06910b3a147d4383d8a1d401e492a005517276f10ac7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976383",
+        "uid": "501",
+        "mode": "33152",
+        "size": "782",
+        "mtimeNs": "1793755767625425677",
+        "ctimeNs": "1793755767625425677"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-boundaries-01.test.mjs",
+      "bytes": 4436,
+      "sha256": "092ad8c4158eb65f8412ac3e3a68da2957bfad62172a7a687e8a2f13c8ab032e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976657",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4436",
+        "mtimeNs": "1793755976599024215",
+        "ctimeNs": "1793755976599024215"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-stub-before-green-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-stub-before-green-01.mjs",
+      "bytes": 54,
+      "sha256": "20ca6261f5df05eba41ec5b8674d3738ace3eef5d63eacb15a48dc89bbb52fe1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976446",
+        "uid": "501",
+        "mode": "33152",
+        "size": "54",
+        "mtimeNs": "1793755871674248675",
+        "ctimeNs": "1793755871674248675"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-syntax-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-syntax-01.json",
+      "bytes": 598,
+      "sha256": "2dc62d91d257c65369d600a279345252bbe8b73f8448897fcc13882e30d128ff",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976447",
+        "uid": "501",
+        "mode": "33152",
+        "size": "598",
+        "mtimeNs": "1793755871704960878",
+        "ctimeNs": "1793755871704960878"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-red-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-red-01.json",
+      "bytes": 3449,
+      "sha256": "90c608274a1551a30849a7bfe3924fdc2958ce0dcfcf603aca0cb86976f73421",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976403",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3449",
+        "mtimeNs": "1793755812857025735",
+        "ctimeNs": "1793755812857025735"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-green-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-green-01.json",
+      "bytes": 2456,
+      "sha256": "16c31a3bd00e83ab49fdbb374596b5bd291e21a7ee2b0db3aba85f6af2ee7aa1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976455",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2456",
+        "mtimeNs": "1793755887430748218",
+        "ctimeNs": "1793755887430748218"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-red-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-red-02.json",
+      "bytes": 3457,
+      "sha256": "fed57e0b5dc57ad6d111b0463a41c5a237f971a7cb507e4bf65bdedf23c58987",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976793",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3457",
+        "mtimeNs": "1793756040418585309",
+        "ctimeNs": "1793756040418585309"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-boundary-pass-admission-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-boundary-pass-admission-01.json",
+      "bytes": 2866,
+      "sha256": "78a5365c531845557d825b929e86462620b77bfd184dc7bb3550f210bda0bfd4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976815",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2866",
+        "mtimeNs": "1793756105521638219",
+        "ctimeNs": "1793756105521638219"
+      }
+    },
+    {
+      "name": "launcher-package-file-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-file-copy-01.mjs",
+      "bytes": 9360,
+      "sha256": "86c7e83f1bc51bec0385a9bc2e0a51c45d0d3dfedd736ac76ab20902c192d74a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521813881",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9360",
+        "mtimeNs": "1793617478953391683",
+        "ctimeNs": "1793617478953391683"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-tdd-history-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-tdd-history-01.json",
+      "bytes": 35529,
+      "sha256": "ebbc0acfab3f194b99eb0353367bc07e9f24d93f97a56842cdce5f53f0ddd3d9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521977101",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35529",
+        "mtimeNs": "1793756874977465706",
+        "ctimeNs": "1793756874977465706"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-root-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-root-review-01.json",
+      "bytes": 2051,
+      "sha256": "ee48fb8306c74cb67690e196adfa55e0bcb32f7a81e591b10fa048fa65d7d160",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521977102",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2051",
+        "mtimeNs": "1793756874981682632",
+        "ctimeNs": "1793756874981682632"
+      }
+    },
+    {
+      "name": "launcher-package-asar-entry-span-report-01.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-report-01.md",
+      "bytes": 3378,
+      "sha256": "9f82577d60d84ebb903797671a965d2f23b87ff3feb506a9d1747a667073c9d8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521977103",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3378",
+        "mtimeNs": "1793756874985405556",
+        "ctimeNs": "1793756874985405556"
+      }
+    }
+  ],
+  "finitePureSpanEvidenceAccepted": true,
+  "passingCases": 7,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "globalGenuineCycles": 49,
+  "currentPrivateGenuineCycles": 36,
+  "normalRetainedFileCap": 65536,
+  "producerOrTestsReplayed": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

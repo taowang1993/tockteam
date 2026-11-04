@@ -1,0 +1,71 @@
+{
+  "schema": "pure-asar-entry-span-test-raw/v1",
+  "phase": "RED02",
+  "module": {
+    "name": "launcher-package-asar-entry-span-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+    "bytes": 2034,
+    "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521976382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2034",
+      "mtimeNs": "1793755871678744526",
+      "ctimeNs": "1793755871678744526"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-entry-span-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-boundaries-01.test.mjs",
+      "bytes": 4436,
+      "sha256": "092ad8c4158eb65f8412ac3e3a68da2957bfad62172a7a687e8a2f13c8ab032e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976657",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4436",
+        "mtimeNs": "1793755976599024215",
+        "ctimeNs": "1793755976599024215"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-boundaries-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects noncanonical, non-string, and oversized offsets\nok 1 - rejects noncanonical, non-string, and oversized offsets\n  ---\n  duration_ms: 0.68575\n  type: 'test'\n  ...\n# Subtest: rejects invalid byte counters, header sizes, entry shapes, and modes\nok 2 - rejects invalid byte counters, header sizes, entry shapes, and modes\n  ---\n  duration_ms: 0.52225\n  type: 'test'\n  ...\n# Subtest: rejects directory, link, and unpacked entry markers\nok 3 - rejects directory, link, and unpacked entry markers\n  ---\n  duration_ms: 0.089833\n  type: 'test'\n  ...\n# Subtest: checks EOF boundaries and safe-integer arithmetic\nok 4 - checks EOF boundaries and safe-integer arithmetic\n  ---\n  duration_ms: 0.316834\n  type: 'test'\n  ...\n# Subtest: limits retained spans while streamed hashes declare a fixed chunk\nok 5 - limits retained spans while streamed hashes declare a fixed chunk\n  ---\n  duration_ms: 0.080208\n  type: 'test'\n  ...\n# Subtest: returns an exact frozen plan and preserves opaque integrity metadata\nok 6 - returns an exact frozen plan and preserves opaque integrity metadata\n  ---\n  duration_ms: 0.0995\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.911916\n",
+  "stderr": "",
+  "actualChildPid": 84774,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

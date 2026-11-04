@@ -1,0 +1,71 @@
+{
+  "schema": "pure-asar-entry-span-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-asar-entry-span-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+    "bytes": 54,
+    "sha256": "20ca6261f5df05eba41ec5b8674d3738ace3eef5d63eacb15a48dc89bbb52fe1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521976382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "54",
+      "mtimeNs": "1793755767621366742",
+      "ctimeNs": "1793755767621366742"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-entry-span-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.test.mjs",
+      "bytes": 782,
+      "sha256": "9988843ab3bb39d1ce5e06910b3a147d4383d8a1d401e492a005517276f10ac7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976383",
+        "uid": "501",
+        "mode": "33152",
+        "size": "782",
+        "mtimeNs": "1793755767625425677",
+        "ctimeNs": "1793755767625425677"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: plans a packed entry and rejects out-of-archive or unsafe spans\nnot ok 1 - plans a packed entry and rejects out-of-archive or unsafe spans\n  ---\n  duration_ms: 0.917042\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n    + null\n    - {\n    -   bytes: 8,\n    -   chunkBytes: 65536,\n    -   endExclusive: 28,\n    -   mode: 'retained',\n    -   start: 20\n    - }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    start: 20\n    endExclusive: 28\n    bytes: 8\n    mode: 'retained'\n    chunkBytes: 65536\n  actual: ~\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.test.mjs:7:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.651167\n",
+  "stderr": "",
+  "actualChildPid": 84594,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

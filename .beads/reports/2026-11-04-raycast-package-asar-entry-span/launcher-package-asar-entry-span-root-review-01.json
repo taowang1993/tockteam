@@ -1,0 +1,51 @@
+{
+  "schema": "pure-asar-entry-span-root-review/v1",
+  "baseHead": "32386f0829e52fdeca39d1ed20c3d3f855de44b2",
+  "allThreeReviewReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "review": {
+      "materialFindingCount": 0,
+      "allThreeReviewReferencesApplied": true,
+      "boundedFilesReadAsDataOnly": true,
+      "sourceNotExecutedByPeer": true,
+      "message": "Fivepinsmatched. Purefrozenflatspan; canonicaldecimal/safeBigIntbounds/nonfilemarkers/retained65536/streamchunk65536correct. Sevenchecksacrossmain+boundarypassingruns; boundarychild6/6separatefromstaleexpected-statusouter1; RED02historicalnotgenuine; nocodechange/replay. Caller-authnormalizedJSONonly, noarbitraryJSsanitize/aggregatebudget/IOfollowthrough/packageauthority."
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "sourceCodeHumanFullyRead": true,
+    "oneTrueRedGreenCycle": true,
+    "sameMainTestPin": true,
+    "oneMainAndSixBoundaryCasesPassedOnSameModulePin": true,
+    "boundaryOuterExpectedStatusFailureResolvedFromSavedRawAndCurrentPins": true,
+    "noSecondGenuineRed": true,
+    "noCombinedRunClaim": true,
+    "noFreshRuntimeBinaryDigestClaim": true,
+    "normalizedJsonAndSingleSpanLimitsExplicit": true,
+    "perCallAggregateIoBudgetNotImplementedByPurePlanner": true
+  },
+  "globalGenuineCycles": 49,
+  "currentPrivateGenuineCycles": 36,
+  "passingCases": 7,
+  "passingChildExecutions": 2,
+  "normalRetainedFileCap": 65536,
+  "finitePureSpanEvidenceAccepted": true,
+  "producerOrTestsReplayed": false,
+  "completeInspectorAdmitted": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

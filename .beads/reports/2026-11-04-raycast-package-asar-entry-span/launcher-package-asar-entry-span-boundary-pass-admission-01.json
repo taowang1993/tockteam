@@ -1,0 +1,82 @@
+{
+  "schema": "pure-asar-span-unexpected-green-admission/v1",
+  "raw": {
+    "name": "launcher-package-asar-entry-span-red-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-red-02.json",
+    "bytes": 3457,
+    "sha256": "fed57e0b5dc57ad6d111b0463a41c5a237f971a7cb507e4bf65bdedf23c58987",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521976793",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3457",
+      "mtimeNs": "1793756040418585309",
+      "ctimeNs": "1793756040418585309"
+    }
+  },
+  "module": {
+    "name": "launcher-package-asar-entry-span-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+    "bytes": 2034,
+    "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521976382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2034",
+      "mtimeNs": "1793755871678744526",
+      "ctimeNs": "1793755871678744526"
+    }
+  },
+  "test": {
+    "name": "launcher-package-asar-entry-span-boundaries-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-boundaries-01.test.mjs",
+    "bytes": 4436,
+    "sha256": "092ad8c4158eb65f8412ac3e3a68da2957bfad62172a7a687e8a2f13c8ab032e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521976657",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4436",
+      "mtimeNs": "1793755976599024215",
+      "ctimeNs": "1793755976599024215"
+    }
+  },
+  "protectedMainTest": {
+    "name": "launcher-package-asar-entry-span-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.test.mjs",
+    "bytes": 782,
+    "sha256": "9988843ab3bb39d1ce5e06910b3a147d4383d8a1d401e492a005517276f10ac7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521976383",
+      "uid": "501",
+      "mode": "33152",
+      "size": "782",
+      "mtimeNs": "1793755767625425677",
+      "ctimeNs": "1793755767625425677"
+    }
+  },
+  "actualChildStatus": 0,
+  "actualTests": 6,
+  "actualPassed": 6,
+  "actualFailed": 0,
+  "actualSkipped": 0,
+  "actualCancelled": 0,
+  "currentPinsMatchPreChildPins": true,
+  "previousOuterStatus": 1,
+  "previousOuterFailure": "Expected child status1 but actual0, before normal postchild pin checks. This Root postcheck resolves only the savedpassingchild+pins.",
+  "phaseLabelRed02IsHistoricalIntentOnly": true,
+  "notGenuineRedEvidence": true,
+  "noImplementationChangeOrTestReplay": true,
+  "sourceArithmeticModuleRemains2034": true,
+  "globalGenuineCycles": 49,
+  "currentPrivateGenuineCycles": 36,
+  "ordinaryDriftGuardsOnly": true,
+  "noHostileWriterAtomicityClaim": true,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
