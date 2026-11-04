@@ -1,0 +1,93 @@
+{
+  "schema": "small-asar-members-preparation-scope/v1",
+  "head": "66df0bb66b1882fb349042646ce3956f40eb26a5",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "api": "inspectPinnedSmallAsarMembers({sourcePin,byteBudget,guardSource})",
+  "purpose": "Bounded composition of actual guarded header inspection, same-header packed plans and actual declared member digest comparison.",
+  "inputTrust": "Caller-authenticated normalized source pin and trusted synchronous source guard; no arbitrary JS/getter/Proxy/concurrent hostile mutation guarantee.",
+  "input": "Exactly own sourcePin/byteBudget/guardSource. Snapshot/freeze selected sourcepath/bytes/optionalSHA+seven identity strings BEFOREANYcallback; capture budget and callback in immutable local bindings without freezing or mutating the caller's function.",
+  "budget": {
+    "total": "Nonnegative safe integer28..8388608, reject-0. Total counts actual header and planned member byte reads, including repeated ranges.",
+    "header": "inspectPinnedSmallAsarHeader with same captured pin/guard and min(totalBudget,65536). Existing total framed-header cap and strict JSON/rows policies preserved.",
+    "beforeAnyMemberRead": [
+      "Build plans from returned deep frozen actual inspected header, source.bytes, frame.headerSize.",
+      "Maximum128plannedmembers including zero-byte members.",
+      "BigIntsum(plan.range.bytes)<=totalBudget-headerInspection.consumedBytes.",
+      "Preflight exact UTF8 member report-array upper bound<=65536 using actual plan paths and declarations. JSON path escaping MUST be measured, not approximated from raw4096pathbyte limit."
+    ],
+    "reportPreflight": "For each plan, skeleton is {path,...10fieldmemberreceipt}: memberRange=plan.range,sha256=decl.hash (LENGTHONLY, not verified yet),verifiedBlocks=decl.blocks.length,consumedBytes=range.bytes,sourceSpanReads=128 conservative bound,readCalls=range.bytes (0empty/maxpositive),true closed/identity/match flags and false wholepin flag. Calculate Buffer.byteLength(JSON.stringify(eachSkeleton)) with2brackets+commas, no repeated whole-array serialization. Reject before first member read.",
+    "member": "verifyPinnedAsarMember using same captured sourcepin/guard, frozen plan range+declaration, remaining total budget. Validate receipts, subtract actual bytes, stop on first failure. Empty members still require one zero-byte identity/close read and consume0bytes.",
+    "capsSeparate": "Header inspection graphs/row array/plans and member report array retain their existing separate caps. No claim a combined returned receipt serializes in one65536 file, no process peak-heap/GC bound."
+  },
+  "receipts": "Validate header closed/identity/wholepinfalse/actual consumed+read counters/range/frame consistency before planning; validate each member exact counters/range/digest/verified-block count/closed/identity/match/wholepinfalse. Preserve delegated reader/guard/format/digest errors without success receipt. Track header and member counters separately.",
+  "result": {
+    "exactKeys": [
+      "headerInspection",
+      "members",
+      "memberSerializedBytes",
+      "unverifiedCounts",
+      "consumedBytes",
+      "headerBytes",
+      "memberBytes",
+      "sourceSpanReads",
+      "readCalls",
+      "plansBuiltFromInspectedHeader",
+      "plannedMemberContentsVerified",
+      "sourceReadsClosed",
+      "sourceIdentityMatched",
+      "sourcePinDigestVerifiedByThisInspection",
+      "completeInspectorAdmitted"
+    ],
+    "members": "Frozen array of exact frozen{path,...10fieldverifiedmemberreceipt}; no payload Buffers. Exact actual UTF8 serialized array<=preflight upper bound and65536 before adoption; report memberSerializedBytes.",
+    "freeze": "Outer/nested header inspection, member records/ranges and unverifiedCounts all frozen; no mutable input/source records retained.",
+    "plansBuiltFromInspectedHeader": true,
+    "plannedMemberContentsVerified": true,
+    "sourceReadsClosed": true,
+    "sourceIdentityMatched": true,
+    "sourcePinDigestVerifiedByThisInspection": false,
+    "completeInspectorAdmitted": false
+  },
+  "unverified": "Links, local unpacked files and locally packed descendants of any unpacked:true directory are explicitly counted and remain unverified. No full archive content coverage is implied.",
+  "notEstablished": [
+    "Whole archive SHA256 even when all physical source bytes happen to be read",
+    "Atomic archive snapshot across separately guarded closed span reads",
+    "Expected inventory, physical projection/nonoverlap/closure or source provenance",
+    "Link resolution, unpacked-file body verification, large headers or members beyond finite budgets",
+    "Current producer dependency binding or whole inspector admission",
+    "Package owner/acquisition/copy/build/sign/app/native/GUI/installed/full-goal authority"
+  ],
+  "subjectImports": "Only owned smallheader3879, packedplanner2665 and memberverifier5144, transitively owned reader/frame/JSON/rows/span/normalizer; no thirdparty/product/native modules, no direct filesystem/process/network calls in new subject.",
+  "fixtureIo": {
+    "only": "Fresh private owned synthetic ASAR archives created in this exact child by unchanged10009-byte owned fixture factory; never preexisting user/package/oldfixture bodies.",
+    "maximumFilesPerChild": 8,
+    "maximumBytesPerChild": 1048576,
+    "maximumSingleArchiveBytes": 262144,
+    "retainedWriteChunkMaximum": 65536,
+    "noImportCreation": true,
+    "noCleanupOrDeletion": true,
+    "manifest": "Creation locator+full pre-SUT manifest BEFORE assertions; after hook compact current identities/mutations even on semantic test failure.",
+    "mutation": "Only existing full7-guarded one-byte truncation of a NEW current-owned drift fixture after header reads closed, before first member read.",
+    "noOsProcessCensus": true
+  },
+  "main": "One new archive with deterministic131073-byte pattern payload and declaredblockSize65537; nested packed entry, link, explicitly unpacked entry and packed-looking zero-byte descendant under unpacked:true directory. Compare actual headerSHA with creation-time expectation, actual planned-member SHA with saved independent oracle. Budget exactly header+payload; consumed==archivebytes but wholepin verification remainsfalse.",
+  "boundaryPlan": [
+    "Preflight exact request/budget before callbacks",
+    "Inspected-header missing declaration or aggregate member budget fails before first member read",
+    "Independent wrong global/block declarations in actual inspected header reject",
+    "Callback-time mutation of original sourcepin/budget/guard leaves captured source binding intact across header and member reads",
+    "Owned source identity drift between closed header reads and member reads",
+    "More than128 zero-byte planned members rejected before member opens",
+    "Exact escaped UTF8 result upper-bound cap checked before member reads"
+  ],
+  "verification": "NullstubRED then SAME exactmainGREEN/newfreshfixture; new exact boundary file only after Root+strong concrete source review. Never replay completed tests/producers for docs/context/publication.",
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

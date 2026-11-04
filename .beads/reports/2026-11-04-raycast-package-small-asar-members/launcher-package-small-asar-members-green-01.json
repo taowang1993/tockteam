@@ -1,0 +1,75 @@
+{
+  "schema": "small-asar-members-test-raw/v1",
+  "phase": "GREEN01",
+  "module": {
+    "name": "launcher-package-small-asar-members-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.mjs",
+    "bytes": 7311,
+    "sha256": "e763ec0f9ef1b9405814e0cbb99a8e0e5a9cecc9e7717754d693b3f15d2c421c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521994363",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7311",
+      "mtimeNs": "1793772162679010284",
+      "ctimeNs": "1793772162679010284"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-small-asar-members-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.test.mjs",
+      "bytes": 4872,
+      "sha256": "35acd5e79ce0b021252c5935fb18b21885dfa66e19198506500769984d36601b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521994364",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4872",
+        "mtimeNs": "1793771895363097995",
+        "ctimeNs": "1793771895363097995"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-dDNCdf\",\"fixtureRetained\":true}\n# {\"fixtureBeforeInspection\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-dDNCdf\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521995146\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793772265803467853\",\"ctimeNs\":\"1793772265803467853\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-dDNCdf/archive.asar\",\"bytes\":131605,\"sha256\":\"edfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521995147\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793772265805289518\",\"ctimeNs\":\"1793772265805289518\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521995147\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793772265805289518\",\"ctimeNs\":\"1793772265805289518\"},\"expected\":{\"headerSize\":524,\"headerEnd\":532,\"jsonBytes\":515,\"paddingBytes\":1,\"payloadBytes\":131073,\"headerSha256\":\"96c2da22829acbcf806ad4b7540bf3489f0a83134f177d49dfd902af22e29b50\",\"headerJsonSha256\":\"67ff44a1f3cfe0e34da3e9acfcd1d7b1104d89a3fce4c32605fdf84176273cb0\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131605,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"inspection\":{\"headerBytes\":532,\"memberBytes\":131073,\"consumedBytes\":131605,\"members\":[{\"path\":\"dir/主🙂.js\",\"memberRange\":{\"start\":532,\"endExclusive\":131605,\"bytes\":131073},\"sha256\":\"dd84db969f4ff2abb79c8c2fbc06e8d8e02c46d6481c958e057f7ad7a24c58a7\",\"verifiedBlocks\":2,\"consumedBytes\":131073,\"sourceSpanReads\":3,\"readCalls\":3,\"sourceReadsClosed\":true,\"sourceIdentityMatched\":true,\"memberDigestMatchesDeclaration\":true,\"sourcePinDigestVerifiedByThisInspection\":false}],\"unverifiedCounts\":{\"links\":1,\"unpackedFiles\":1,\"packedFilesUnderUnpackedDirectories\":1},\"sourcePinDigestVerifiedByThisInspection\":false,\"completeInspectorAdmitted\":false}}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-dDNCdf\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521995147\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793772265805289518\",\"ctimeNs\":\"1793772265805289518\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: binds actual member digests to an inspected header under one aggregate byte budget\nok 1 - binds actual member digests to an inspected header under one aggregate byte budget\n  ---\n  duration_ms: 18.085458\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 52.297167\n",
+  "stderr": "",
+  "actualChildPid": 96068,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProductOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticArchives": true,
+  "preexistingUserOrPackageArchiveRead": false,
+  "noOldFixtureOpened": true,
+  "noCleanupOrDeletion": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

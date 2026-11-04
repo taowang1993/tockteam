@@ -1,0 +1,75 @@
+{
+  "schema": "small-asar-members-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-small-asar-members-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.mjs",
+    "bytes": 61,
+    "sha256": "d8d2d9884dcc16ad13740b258ca62603da6bde70c3e2d96d485a2318a1e071c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521994363",
+      "uid": "501",
+      "mode": "33152",
+      "size": "61",
+      "mtimeNs": "1793771895358576313",
+      "ctimeNs": "1793771895358576313"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-small-asar-members-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.test.mjs",
+      "bytes": 4872,
+      "sha256": "35acd5e79ce0b021252c5935fb18b21885dfa66e19198506500769984d36601b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521994364",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4872",
+        "mtimeNs": "1793771895363097995",
+        "ctimeNs": "1793771895363097995"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-r0kjiH\",\"fixtureRetained\":true}\n# {\"fixtureBeforeInspection\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-r0kjiH\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"521994471\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793772136023230977\",\"ctimeNs\":\"1793772136023230977\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-r0kjiH/archive.asar\",\"bytes\":131605,\"sha256\":\"edfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521994472\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793772136025303897\",\"ctimeNs\":\"1793772136025303897\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521994472\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793772136025303897\",\"ctimeNs\":\"1793772136025303897\"},\"expected\":{\"headerSize\":524,\"headerEnd\":532,\"jsonBytes\":515,\"paddingBytes\":1,\"payloadBytes\":131073,\"headerSha256\":\"96c2da22829acbcf806ad4b7540bf3489f0a83134f177d49dfd902af22e29b50\",\"headerJsonSha256\":\"67ff44a1f3cfe0e34da3e9acfcd1d7b1104d89a3fce4c32605fdf84176273cb0\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131605,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-r0kjiH\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"521994472\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793772136025303897\",\"ctimeNs\":\"1793772136025303897\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: binds actual member digests to an inspected header under one aggregate byte budget\nnot ok 1 - binds actual member digests to an inspected header under one aggregate byte budget\n  ---\n  duration_ms: 9.230334\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.test.mjs:14:1'\n  failureType: 'testCodeFailure'\n  error: 'The member composition must bind inspected header entries to verified member digests'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.test.mjs:28:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 45.394208\n",
+  "stderr": "",
+  "actualChildPid": 95889,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProductOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticArchives": true,
+  "preexistingUserOrPackageArchiveRead": false,
+  "noOldFixtureOpened": true,
+  "noCleanupOrDeletion": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

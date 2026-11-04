@@ -1,0 +1,119 @@
+{
+  "schema": "small-asar-members-boundary-arithmetic/v1",
+  "countCase": {
+    "jsonBytes": 30584,
+    "paddingBytes": 0,
+    "headerEnd": 30600,
+    "payloadBytes": 0,
+    "archiveBytes": 30600,
+    "count": 129,
+    "planArrayBytes": 35734,
+    "rowArrayBytes": 26962,
+    "reportUpperBoundBytes": 47860,
+    "actualEmptyReportArrayBytes": 47602
+  },
+  "reportCase": {
+    "quoteRepeat": 75,
+    "jsonBytes": 48779,
+    "paddingBytes": 1,
+    "headerEnd": 48796,
+    "payloadBytes": 0,
+    "archiveBytes": 48796,
+    "count": 128,
+    "planArrayBytes": 53889,
+    "rowArrayBytes": 45185,
+    "reportUpperBoundBytes": 65921,
+    "actualEmptyReportArrayBytes": 65665
+  },
+  "fixtures": [
+    {
+      "case": "missing integrity",
+      "jsonBytes": 45,
+      "paddingBytes": 3,
+      "headerEnd": 64,
+      "payloadBytes": 4,
+      "archiveBytes": 68
+    },
+    {
+      "case": "aggregate budget",
+      "jsonBytes": 322,
+      "paddingBytes": 2,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "case": "wrong global",
+      "jsonBytes": 322,
+      "paddingBytes": 2,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "case": "wrong block",
+      "jsonBytes": 322,
+      "paddingBytes": 2,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "case": "snapshot",
+      "jsonBytes": 322,
+      "paddingBytes": 2,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "case": "owned drift",
+      "jsonBytes": 322,
+      "paddingBytes": 2,
+      "headerEnd": 340,
+      "payloadBytes": 131073,
+      "archiveBytes": 131413
+    },
+    {
+      "case": "129 empty planned entries",
+      "jsonBytes": 30584,
+      "paddingBytes": 0,
+      "headerEnd": 30600,
+      "payloadBytes": 0,
+      "archiveBytes": 30600,
+      "count": 129,
+      "planArrayBytes": 35734,
+      "rowArrayBytes": 26962,
+      "reportUpperBoundBytes": 47860,
+      "actualEmptyReportArrayBytes": 47602
+    },
+    {
+      "case": "escaped report cap",
+      "quoteRepeat": 75,
+      "jsonBytes": 48779,
+      "paddingBytes": 1,
+      "headerEnd": 48796,
+      "payloadBytes": 0,
+      "archiveBytes": 48796,
+      "count": 128,
+      "planArrayBytes": 53889,
+      "rowArrayBytes": 45185,
+      "reportUpperBoundBytes": 65921,
+      "actualEmptyReportArrayBytes": 65665
+    }
+  ],
+  "totalCreationBytes": 736529,
+  "maxSingleArchiveBytes": 131413,
+  "limits": {
+    "maxFiles": 8,
+    "maxTotalBytes": 1048576,
+    "maxSingleBytes": 262144,
+    "totalReadBudgetMaximum": 8388608,
+    "memberCountMaximum": 128,
+    "memberReportArrayMaximum": 65536
+  },
+  "guardCountAssumption": "Negative body-open markers use five guarded callbacks per full retained span of these fresh regular files; this does not claim fixed callback counts for arbitrary positive short reads.",
+  "noFixtureCreatedOrReadByThisArithmetic": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false
+}
