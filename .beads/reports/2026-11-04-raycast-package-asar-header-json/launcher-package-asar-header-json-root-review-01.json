@@ -1,0 +1,88 @@
+{
+  "schema": "asar-header-json-final-review/v1",
+  "head": "6ec17c738ef73644dc471b5fbec7d20f469d6c91",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "preMain": {
+      "fourPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "firstExactMainRecommended": true,
+      "postparseEdgesNotPeakAllocationBound": true,
+      "noPeerExecution": true
+    },
+    "preGreen": {
+      "twoPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "sameMainGreenRecommended": true,
+      "postparseNotPeakMemoryBound": true,
+      "noPeerExecution": true
+    },
+    "preBoundary": {
+      "twoCorrectedPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "priorTestCoverageBlockerResolvedBeforeFirstExecution": true,
+      "oversizeOtherwiseCanonical": true,
+      "singleExactBoundaryRunRecommended": true,
+      "noPeerExecution": true
+    },
+    "postExecution": {
+      "reviewer": "/root/tool_namespace_leaf_review_fresh",
+      "threeRawPinsAndIdentitiesMatched": true,
+      "materialFindingCount": 0,
+      "allThreeReferencesApplied": true,
+      "sameMainRedGreen": true,
+      "passingCases": 8,
+      "passingChildExecutions": 2,
+      "noCombinedRunClaim": true,
+      "postparseAcceptedGraphNotPeakBound": true,
+      "noPeerCodeExecution": true
+    },
+    "resolvedBeforeFirstBoundaryExecution": {
+      "reviewer": "/root/tool_namespace_leaf_review_fresh",
+      "materialTestCoverageFinding": true,
+      "codeUnaffected": true,
+      "boundaryNotYetExecuted": true,
+      "problem": "Trailing whitespace meant the oversized input could reject for noncanonical encoding even without the byte cap.",
+      "fix": "The65537-byte input is otherwise canonical JSON with one extra ASCII string byte.",
+      "notGenuineRed": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "lexicalBoundArithmeticVerified": true,
+    "strictUtf8BomAndCanonicalDuplicatePolicyVerified": true,
+    "otherwiseCanonicalOversizeRejectionCase": true,
+    "smallHeaderOnlyNoTreeOrEntryAcceptance": true,
+    "postparseGraphNotPeakAllocationBound": true,
+    "noFreshRuntimeBinaryDigestClaim": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 52,
+    "currentPrivate": 39
+  },
+  "passingCases": 8,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "finiteHeaderJsonEvidenceAccepted": true,
+  "completeInspectorAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

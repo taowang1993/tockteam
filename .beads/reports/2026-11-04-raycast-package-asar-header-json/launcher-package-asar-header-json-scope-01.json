@@ -1,0 +1,72 @@
+{
+  "schema": "asar-header-json-preparation-scope/v1",
+  "head": "6ec17c738ef73644dc471b5fbec7d20f469d6c91",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "purpose": "Pure strict small-header JSON branch; incomplete inspector, not general or large-header ASAR support.",
+  "api": "decodeAsarHeaderJson({content})",
+  "inputTrust": "Caller-owned normalized request with exactly selected raw JSON bytes; no hostile JS/getter/Proxy/concurrent writer guarantee.",
+  "contentPolicy": {
+    "type": "nonshared Node Buffer",
+    "minimumBytes": 2,
+    "maximumBytes": 65536,
+    "detachedCopyBeforeDecode": true,
+    "noFileOrArchiveIo": true
+  },
+  "utf8Policy": {
+    "fatal": true,
+    "ignoreBOM": true,
+    "meaning": "Preserve a BOM in decoded text so it cannot silently disappear; JSON/canonical checks reject it."
+  },
+  "preparsePolicy": {
+    "maxDepth": 64,
+    "maxContainers": 4096,
+    "stringAndEscapeAware": true,
+    "countOnlyOutsideStrings": true,
+    "inputBytesBoundBeforeCopy": true
+  },
+  "canonicalPolicy": "JSON.parse then exact JSON.stringify(parsed)===decoded text; reject duplicate keys, whitespace and noncanonical spellings. Strict producer encoding policy, not general JSON support.",
+  "rootPolicy": "One own key files, value a nonnull nonarray plain record. Nested entry/name/tree policies remain separate.",
+  "acceptedGraphPolicy": {
+    "maxChildValuesOrEntries": 8192,
+    "eachObjectPropertyOrArrayElementCountsOnce": true,
+    "allNumericValues": "nonnegative safe integers, reject negativezero",
+    "deepFreeze": true,
+    "afterParseOnly": true,
+    "notAPeakParserAllocationBound": true
+  },
+  "result": "Frozen {header,jsonBytes}; header deeply frozen detached parsed JSON, jsonBytes actual input byte length.",
+  "allocationLimits": "No total-heap/peak-allocation claim. Each input/copy<=65536; text/parsed objects/serializer output also exist transiently within finite input/depth/container bounds.",
+  "verification": [
+    "One meaningful null-stub RED and same main GREEN on a nested canonical header plus duplicate-key rejection",
+    "Strict UTF8, BOM, duplicate keys, canonical serialization and numeric values",
+    "Depth64 vs65, containers4096 vs4097, acceptedgraph8192 vs8193edges",
+    "Braces/quotes/backslashes inside strings do not affect depth",
+    "Frozen nested graph, detached output and unchanged bytes",
+    "Explicit small-header size and buffer-class boundaries"
+  ],
+  "testPolicy": {
+    "syntheticInMemoryOnly": true,
+    "maxSingleSyntheticBufferBytes": 65537,
+    "oversizedBufferPurpose": "Exactly one65537-byte synthetic negative input, rejected BEFORE copying; no file/source retention cap change.",
+    "noFilesystemFixtures": true,
+    "noExistingArchiveOrPayloadReads": true,
+    "noProjectOrThirdPartyModules": true,
+    "exactNewFilesOnly": true
+  },
+  "notEstablished": [
+    "Large headers >65536 bytes",
+    "Entry kinds/name/path/case-collision/depth policy",
+    "Member offset/size/unpacked/integrity/dependency/selection checks",
+    "Actual prefix/padding/source identity or full digest",
+    "Complete inspector, provenance or package authority"
+  ],
+  "normalRetainedFileCap": 65536,
+  "completeInspectorAdmitted": false,
+  "wholeInventoryAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "asar-header-json-test-raw/v1",
+  "phase": "BOUNDARIES01",
+  "module": {
+    "name": "launcher-package-asar-header-json-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-json-01.mjs",
+    "bytes": 2577,
+    "sha256": "bced3f1deb5a9c1123b2b9eab8756eaecb842abd20906dc0f98f527a189898c4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521980887",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2577",
+      "mtimeNs": "1793761696370910919",
+      "ctimeNs": "1793761696370910919"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-header-json-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-json-boundaries-01.test.mjs",
+      "bytes": 4148,
+      "sha256": "cb48102b00c225ea2497ecbc5aa8aea48a23480864d92cae0bfdee0c051c6942",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521981049",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4148",
+        "mtimeNs": "1793761965005653528",
+        "ctimeNs": "1793761965005653528"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-json-boundaries-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects invalid UTF8 inside valid JSON strings and preserves a BOM for rejection\nok 1 - rejects invalid UTF8 inside valid JSON strings and preserves a BOM for rejection\n  ---\n  duration_ms: 0.663958\n  type: 'test'\n  ...\n# Subtest: rejects noncanonical text, nested duplicate keys, unsafe numbers, and invalid roots\nok 2 - rejects noncanonical text, nested duplicate keys, unsafe numbers, and invalid roots\n  ---\n  duration_ms: 0.958666\n  type: 'test'\n  ...\n# Subtest: requires a bounded nonshared Buffer in a normalized request\nok 3 - requires a bounded nonshared Buffer in a normalized request\n  ---\n  duration_ms: 0.221125\n  type: 'test'\n  ...\n# Subtest: enforces depth64 outside quoted and escaped structural characters\nok 4 - enforces depth64 outside quoted and escaped structural characters\n  ---\n  duration_ms: 0.12925\n  type: 'test'\n  ...\n# Subtest: enforces container4096 and accepted graph8192edge boundaries independently\nok 5 - enforces container4096 and accepted graph8192edge boundaries independently\n  ---\n  duration_ms: 2.223958\n  type: 'test'\n  ...\n# Subtest: accepts exactly65536 JSON bytes and rejects one synthetic byte over the cap\nok 6 - accepts exactly65536 JSON bytes and rejects one synthetic byte over the cap\n  ---\n  duration_ms: 0.323417\n  type: 'test'\n  ...\n# Subtest: returns exactly detached deeply frozen parsed data and preserves caller bytes\nok 7 - returns exactly detached deeply frozen parsed data and preserves caller bytes\n  ---\n  duration_ms: 0.3915\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 41.157166\n",
+  "stderr": "",
+  "actualChildPid": 88694,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticInMemoryJsonOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
