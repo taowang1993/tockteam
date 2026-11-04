@@ -1,0 +1,319 @@
+{
+  "schema": "current-first-party-observation-shard/v1",
+  "scope": {
+    "name": "launcher-package-current-first-party-readonly-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-first-party-readonly-scope-01.json",
+    "bytes": 14301,
+    "sha256": "13ad75a1061a3859aea7d3508259a480a60a8a4876b5b97324551f7236360d0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522012111",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14301",
+      "mtimeNs": "1793788404002942117",
+      "ctimeNs": "1793788404002942117"
+    }
+  },
+  "phase": "content",
+  "index": 9,
+  "rows": [
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+        "bytes": 1077,
+        "mode": 33188,
+        "expectedSha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+        "sourceIndex": 174
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+        "bytes": 1077,
+        "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795964",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1077",
+          "mtimeNs": "1793598824695224617",
+          "ctimeNs": "1793598824695224617"
+        }
+      },
+      "readBytes": 1077,
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-outside-cpu",
+        "relativePath": "bin/tockteam",
+        "bytes": 859,
+        "mode": 33261,
+        "expectedSha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+        "fixedIdentity": {
+          "dev": "16777234",
+          "ino": "1959502",
+          "uid": "501",
+          "mode": "33261",
+          "size": "859",
+          "mtimeNs": "1788196337885469725",
+          "ctimeNs": "1792706571943431080"
+        }
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/bin/tockteam",
+        "bytes": 859,
+        "sha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+        "identity": {
+          "dev": "16777234",
+          "ino": "1959502",
+          "uid": "501",
+          "mode": "33261",
+          "size": "859",
+          "mtimeNs": "1788196337885469725",
+          "ctimeNs": "1792706571943431080"
+        }
+      },
+      "readBytes": 859,
+      "sha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-outside-cpu",
+        "relativePath": "client.d.ts",
+        "bytes": 3197,
+        "mode": 33188,
+        "expectedSha256": "cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe",
+        "fixedIdentity": {
+          "dev": "16777234",
+          "ino": "235488312",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3197",
+          "mtimeNs": "1791439540590149206",
+          "ctimeNs": "1791439540590149206"
+        }
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/client.d.ts",
+        "bytes": 3197,
+        "sha256": "cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe",
+        "identity": {
+          "dev": "16777234",
+          "ino": "235488312",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3197",
+          "mtimeNs": "1791439540590149206",
+          "ctimeNs": "1791439540590149206"
+        }
+      },
+      "readBytes": 3197,
+      "sha256": "cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-outside-cpu",
+        "relativePath": "host.d.ts",
+        "bytes": 22236,
+        "mode": 33188,
+        "expectedSha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+        "fixedIdentity": {
+          "dev": "16777234",
+          "ino": "235488313",
+          "uid": "501",
+          "mode": "33188",
+          "size": "22236",
+          "mtimeNs": "1793598833893611993",
+          "ctimeNs": "1793598833893611993"
+        }
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/host.d.ts",
+        "bytes": 22236,
+        "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+        "identity": {
+          "dev": "16777234",
+          "ino": "235488313",
+          "uid": "501",
+          "mode": "33188",
+          "size": "22236",
+          "mtimeNs": "1793598833893611993",
+          "ctimeNs": "1793598833893611993"
+        }
+      },
+      "readBytes": 22236,
+      "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "git-root-file",
+        "relativePath": "LICENSE",
+        "bytes": 579,
+        "mode": 33188,
+        "expectedGitBlob": "c488d09cfcc7d1892a1d49e4d6f42d7185200952",
+        "sourceCommit": "c707508c362b24f7d9b616bd2560f38ac1a234da"
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/LICENSE",
+        "bytes": 579,
+        "identity": {
+          "dev": "16777234",
+          "ino": "1959482",
+          "uid": "501",
+          "mode": "33188",
+          "size": "579",
+          "mtimeNs": "1789691808223201023",
+          "ctimeNs": "1789691808223201023"
+        }
+      },
+      "readBytes": 579,
+      "sha256": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+      "gitBlob": "c488d09cfcc7d1892a1d49e4d6f42d7185200952",
+      "historicalSha256Matched": null,
+      "gitBlobMatched": true,
+      "sha256DerivedFromGitMatchedBytes": true,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "git-root-file",
+        "relativePath": "THIRD_PARTY_NOTICES.md",
+        "bytes": 22386,
+        "mode": 33188,
+        "expectedGitBlob": "23750d9e86a4b54a8965e8524164f762bee6fdb2",
+        "sourceCommit": "c707508c362b24f7d9b616bd2560f38ac1a234da"
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/THIRD_PARTY_NOTICES.md",
+        "bytes": 22386,
+        "identity": {
+          "dev": "16777234",
+          "ino": "176495762",
+          "uid": "501",
+          "mode": "33188",
+          "size": "22386",
+          "mtimeNs": "1792353870931947545",
+          "ctimeNs": "1792353870931947545"
+        }
+      },
+      "readBytes": 22386,
+      "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+      "gitBlob": "23750d9e86a4b54a8965e8524164f762bee6fdb2",
+      "historicalSha256Matched": null,
+      "gitBlobMatched": true,
+      "sha256DerivedFromGitMatchedBytes": true,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "own-generated-metadata",
+        "logicalPath": "package.json",
+        "absolutePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-manifest-value-01.json",
+        "bytes": 1848,
+        "mode": 33152,
+        "expectedSha256": "76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02",
+        "fixedIdentity": {
+          "dev": "16777234",
+          "ino": "522009962",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1848",
+          "mtimeNs": "1793785040138701345",
+          "ctimeNs": "1793785040138701345"
+        }
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-manifest-value-01.json",
+        "bytes": 1848,
+        "sha256": "76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522009962",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1848",
+          "mtimeNs": "1793785040138701345",
+          "ctimeNs": "1793785040138701345"
+        }
+      },
+      "readBytes": 1848,
+      "sha256": "76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    }
+  ]
+}

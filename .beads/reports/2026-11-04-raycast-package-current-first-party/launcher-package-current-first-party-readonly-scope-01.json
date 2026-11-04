@@ -1,0 +1,430 @@
+{
+  "schema": "current-first-party-source-readonly-scope/v1",
+  "task": "tockteam-qwzg.10.5.12.12",
+  "head": "f67d357cfd066aed0c516a3c35aba4e25a9edcde",
+  "purpose": "New current selected-first-party identity and content observation for the chosen historical private-verification set; not a repeat of the earlier ten-file audit for head, context or documentation.",
+  "rootReadOnlyCurrentFirstPartyScopeDecision": true,
+  "concreteStrongCodeReviewStillRequiredBeforeAnySourceRead": true,
+  "inputs": {
+    "policy": {
+      "name": "launcher-package-source-policy-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-candidate-01.json",
+      "bytes": 7642,
+      "sha256": "68a22e1a6a1df7eb0cf9d32dc458d9edc0e8860a75260d6952806e6d076faf6f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009966",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7642",
+        "mtimeNs": "1793785040157972467",
+        "ctimeNs": "1793785040157972467"
+      }
+    },
+    "cpuRows": {
+      "name": "launcher-package-source-policy-cpu-rows-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-cpu-rows-01.json",
+      "bytes": 44463,
+      "sha256": "d701cfa03681666086cf7bad9ed6a8c86fb3636d278001ee173bcc015d76c0c7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009963",
+        "uid": "501",
+        "mode": "33152",
+        "size": "44463",
+        "mtimeNs": "1793785040146027621",
+        "ctimeNs": "1793785040146027621"
+      }
+    },
+    "outsideRequirements": {
+      "name": "launcher-package-source-policy-outside-cpu-requirements-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-outside-cpu-requirements-01.json",
+      "bytes": 5731,
+      "sha256": "046c96d2aca8e376d07ca5dadf2cdebce5574b5c43cfaa49c76549b8ba60aacc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009964",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5731",
+        "mtimeNs": "1793785040150236143",
+        "ctimeNs": "1793785040150236143"
+      }
+    },
+    "generatedManifest": {
+      "name": "launcher-package-source-policy-manifest-value-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-source-policy-manifest-value-01.json",
+      "bytes": 1848,
+      "sha256": "76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522009962",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1848",
+        "mtimeNs": "1793785040138701345",
+        "ctimeNs": "1793785040138701345"
+      }
+    },
+    "historicalAuthority": {
+      "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "bytes": 17121,
+      "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17121",
+        "mtimeNs": "1793748271738551793",
+        "ctimeNs": "1793748271738551793"
+      }
+    },
+    "historicalShapes": {
+      "name": "launcher-package-private-app-manifest-path-shapes-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-path-shapes-01.json",
+      "bytes": 8798,
+      "sha256": "35c41629e8988c86deb1b693965c31fb099d5b508e2263aaed4185d4d827e6ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521968171",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8798",
+        "mtimeNs": "1793747902545892253",
+        "ctimeNs": "1793747902545892253"
+      }
+    },
+    "reader": {
+      "name": "launcher-package-pinned-span-reader-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+      "bytes": 7788,
+      "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521978307",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7788",
+        "mtimeNs": "1793759031939584004",
+        "ctimeNs": "1793759031939584004"
+      }
+    }
+  },
+  "sourceRepository": "/Users/taowang/projects/tockteam",
+  "knownAncestors": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      },
+      "eligibleForShapeLookup": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/bin",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959501",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1788196337885490059",
+        "ctimeNs": "1788196337885490059"
+      },
+      "eligibleForShapeLookup": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521794889",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1152",
+        "mtimeNs": "1793598833896028532",
+        "ctimeNs": "1793598833896028532"
+      },
+      "eligibleForShapeLookup": true
+    }
+  ],
+  "knownTenFileWitnesses": [
+    {
+      "relativePath": "bin/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959502",
+        "uid": "501",
+        "mode": "33261",
+        "size": "859",
+        "mtimeNs": "1788196337885469725",
+        "ctimeNs": "1792706571943431080"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "client.d.ts",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488312",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3197",
+        "mtimeNs": "1791439540590149206",
+        "ctimeNs": "1791439540590149206"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "dist/client-api.js",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1785",
+        "mtimeNs": "1793598832936979986",
+        "ctimeNs": "1793598832936979986"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "dist/client.js",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796172",
+        "uid": "501",
+        "mode": "33188",
+        "size": "669587",
+        "mtimeNs": "1793598833533836288",
+        "ctimeNs": "1793598833533836288"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "dist/cordis.patch.yml",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796247",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1706",
+        "mtimeNs": "1793598833895781653",
+        "ctimeNs": "1793598833895781653"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "dist/host.js",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796107",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6448",
+        "mtimeNs": "1793598832938563761",
+        "ctimeNs": "1793598832938563761"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "dist/main.js",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796163",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4456417",
+        "mtimeNs": "1793598833470888316",
+        "ctimeNs": "1793598833470888316"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "dist/plugin.js",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796141",
+        "uid": "501",
+        "mode": "33188",
+        "size": "67471",
+        "mtimeNs": "1793598832963234785",
+        "ctimeNs": "1793598832963234785"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "host.d.ts",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488313",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22236",
+        "mtimeNs": "1793598833893611993",
+        "ctimeNs": "1793598833893611993"
+      },
+      "nlink": "1",
+      "metadataOnly": false
+    },
+    {
+      "relativePath": "package.json",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      },
+      "nlink": "1",
+      "metadataOnly": true
+    }
+  ],
+  "gitAuthority": {
+    "sourceCommit": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+    "sameBlobRequiredAtCurrentHead": true,
+    "paths": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "onlyModes": [
+      "100644",
+      "100755"
+    ],
+    "metadataCommandsOnly": [
+      "ls-tree",
+      "cat-file -s"
+    ],
+    "maximumEachRootFileBytes": 65536,
+    "noGitBlobBodyRead": true,
+    "physicalReadGitSha1": "sha1 over Git blob header followed by actual physical file bytes, compared with committed blob ID",
+    "sha256DerivedAfterGitBlobMatch": true
+  },
+  "metadataStage": {
+    "beforeAnyPackageSourceBodyRead": true,
+    "requiredGitHeadAndWorktreeChecksExplicitlyAllowed": true,
+    "allKnownAncestorAndTenFileFull7MustMatch": true,
+    "allSelectedFilesOwnedRegularNlink1NoOtherWrite": true,
+    "knownExpectedModesAndSizesRequired": true,
+    "captureOtherIdentitiesForThisRunOnly": true,
+    "fdZeroSpansCloseBeforeBodyStage": true,
+    "distOnlyDirectoryEnumeration": true,
+    "exactDistRows": 225,
+    "exactDistFiles": 207,
+    "exactDistDirectories": 18,
+    "maximumReturnedEntriesBeforeReject": 226,
+    "iteratorBufferSize": 32,
+    "exactNamesAndEofRequired": true,
+    "rejectObservedSymlinks": true,
+    "failFirstUnknownMissingModeIdentityOrType": true,
+    "rootAndBinNoFullDirectoryInventoryClaim": true,
+    "metadataOnlyOriginalManifestPath": "package.json"
+  },
+  "bodyStage": {
+    "filesWithHistoricalSha256": 210,
+    "filesWithPinnedGitBlobAuthority": 2,
+    "ownGeneratedMetadataFiles": 1,
+    "totalSelectedFilesMaximum": 213,
+    "knownCpuBytes": 66656576,
+    "knownOutsideCpuBytes": 26292,
+    "generatedManifestBytes": 1848,
+    "maximumUnsealedRootBytes": 131072,
+    "maximumSelectedPhysicalSpanBytes": 66815788,
+    "maximumOneSourceFileBytes": 9205094,
+    "maximumOneCoreSpanBytes": 65536,
+    "corePerCallBudgetMaximum": 65536,
+    "existingCore8MiBAndRetained65536CapsUnchanged": true,
+    "maximumSpansPerFile": 141,
+    "zeroByteFileOneZeroSpan": true,
+    "onlyContiguousExactFullRange": true,
+    "hashReturnedBytesInOrderIntoFileSha256AndGitSha1AsNeeded": true,
+    "validateAndRehashMutableRetainedSpanReceipt": true,
+    "noWholeHashDerivedFromSpanDigests": true,
+    "dropChunkReferencesAfterUse": true,
+    "noChunkArraysOrFileSizedBuffers": true,
+    "noSingleGlobalBufferReuseOrPeakHeapClaim": true,
+    "allSuccessfulSpansClosedAndFull7Matched": true,
+    "noBeyondRangeEofProbe": true,
+    "declaredFileEndAndFull7SizeChecksInsteadOfExtraByteRead": true,
+    "onFailedSpanReturnedBytesOnlyExactSoPartialActualBytesUnknown": true,
+    "tarAndMapOpaqueHashOnly": true,
+    "noArchiveParseExtractOrModuleEvaluation": true
+  },
+  "metadataOutputs": {
+    "freshOwnObservationDirectoryUnder": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "directoryPrefix": "launcher-package-first-party-observation-",
+    "directoryMode": "0700",
+    "initialEmptyDirectoryFull7BeforeAnyFileCreate": true,
+    "onlyExclusive0600OwnMetadataFiles": true,
+    "maximumFiles": 32,
+    "maximumBytesPerFile": 65536,
+    "maximumShardSerializedBytes": 32768,
+    "maximumTotalOutputBytes": 1048576,
+    "streamWitnessRowsIntoSmallShards": true,
+    "noAllLargeObservedWitnessArraysRetained": true,
+    "fsyncAndCloseWithPrimaryErrorsPreserved": true,
+    "updateParentFull7OnlyForKnownOwnCreates": true,
+    "noCleanupDeletionOrOldRootAdoption": true,
+    "observationalMetadataRootNotPackageOwner": true
+  },
+  "failurePolicy": {
+    "stopFirstMismatch": true,
+    "noFurtherPackageSourceReadsGitQueriesOrSourcePostchecksAfterFailure": true,
+    "closeActiveSourceAndDirectoryHandles": true,
+    "onlyBoundedOwnMetadataIfOwnGuardsPassAfterFailure": true,
+    "otherwiseEmitBoundedFailureAndStop": true,
+    "noRetryOrBaselineAdoption": true,
+    "unknownOwnershipRequiresCoordinationBeforeAnyFurtherTouch": true,
+    "noAtomicSnapshotHostileWriterSandboxOrKernelDeadlineClaim": true
+  },
+  "runtime": {
+    "nodePath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "environmentExactSix": true,
+    "noNodeBinaryBodyRehash": true,
+    "outerDeadlineMs": 60000,
+    "deadlineIsNotKernelLevel": true,
+    "onlyOwnReaderAndCustodyHelperPlusNodeBuiltins": true,
+    "noProductThirdPartyOrNativeAddonLoad": true
+  },
+  "excluded": [
+    "node_modules and dependency/builder trees",
+    "staged runtime resources",
+    "Mac icon and PNG resource",
+    "bin/tockteam.cmd",
+    "resource destination contents",
+    "actual app or package input tree",
+    "package owner, acquisition, copy, build, sign, app, native, GUI or installed action",
+    "original oversized helper, old large graphs, lock/forest/stage archives",
+    "old owners, saved PIDs, process census, native benchmark, completed human actions"
+  ],
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "copyEligible": false,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "completeInspectorAdmitted": false,
+  "wholeGoalComplete": false,
+  "normalRetainedFileCap": 65536
+}

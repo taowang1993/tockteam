@@ -1,0 +1,896 @@
+{
+  "schema": "current-first-party-observation-shard/v1",
+  "scope": {
+    "name": "launcher-package-current-first-party-readonly-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-first-party-readonly-scope-01.json",
+    "bytes": 14301,
+    "sha256": "13ad75a1061a3859aea7d3508259a480a60a8a4876b5b97324551f7236360d0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522012111",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14301",
+      "mtimeNs": "1793788404002942117",
+      "ctimeNs": "1793788404002942117"
+    }
+  },
+  "phase": "content",
+  "index": 1,
+  "rows": [
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/launcher.js",
+        "bytes": 1153844,
+        "mode": 33188,
+        "expectedSha256": "3f9179383e7097d6cf8ba30adf50bb31c5a1b1227e15a8efc79a101f3354feb2",
+        "sourceIndex": 79
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/launcher.js",
+        "bytes": 1153844,
+        "sha256": "3f9179383e7097d6cf8ba30adf50bb31c5a1b1227e15a8efc79a101f3354feb2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796155",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1153844",
+          "mtimeNs": "1793598833341673191",
+          "ctimeNs": "1793598833341673191"
+        }
+      },
+      "readBytes": 1153844,
+      "sha256": "3f9179383e7097d6cf8ba30adf50bb31c5a1b1227e15a8efc79a101f3354feb2",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 18,
+      "sourceReadCalls": 18,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/plugin.js",
+        "bytes": 67471,
+        "mode": 33188,
+        "expectedSha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+        "sourceIndex": 83
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/plugin.js",
+        "bytes": 67471,
+        "sha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796141",
+          "uid": "501",
+          "mode": "33188",
+          "size": "67471",
+          "mtimeNs": "1793598832963234785",
+          "ctimeNs": "1793598832963234785"
+        }
+      },
+      "readBytes": 67471,
+      "sha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 2,
+      "sourceReadCalls": 2,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast-alert-preload.cjs",
+        "bytes": 18873,
+        "mode": 33188,
+        "expectedSha256": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+        "sourceIndex": 215
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast-alert-preload.cjs",
+        "bytes": 18873,
+        "sha256": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796118",
+          "uid": "501",
+          "mode": "33188",
+          "size": "18873",
+          "mtimeNs": "1793598832947463780",
+          "ctimeNs": "1793598832947463780"
+        }
+      },
+      "readBytes": 18873,
+      "sha256": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-can-i-use/resolution.mjs",
+        "bytes": 662,
+        "mode": 33188,
+        "expectedSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "sourceIndex": 149
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-can-i-use/resolution.mjs",
+        "bytes": 662,
+        "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795952",
+          "uid": "501",
+          "mode": "33188",
+          "size": "662",
+          "mtimeNs": "1793598824615330311",
+          "ctimeNs": "1793598824615330311"
+        }
+      },
+      "readBytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-can-i-use/artifact.tar",
+        "bytes": 5954048,
+        "mode": 33188,
+        "expectedSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "sourceIndex": 145
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-can-i-use/artifact.tar",
+        "bytes": 5954048,
+        "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795954",
+          "uid": "501",
+          "mode": "33188",
+          "size": "5954048",
+          "mtimeNs": "1793598824616830461",
+          "ctimeNs": "1793598824616830461"
+        }
+      },
+      "readBytes": 5954048,
+      "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 91,
+      "sourceReadCalls": 91,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-can-i-use/can-i-use.png",
+        "bytes": 280686,
+        "mode": 33188,
+        "expectedSha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+        "sourceIndex": 147
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-can-i-use/can-i-use.png",
+        "bytes": 280686,
+        "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795953",
+          "uid": "501",
+          "mode": "33188",
+          "size": "280686",
+          "mtimeNs": "1793598824616402579",
+          "ctimeNs": "1793598824616402579"
+        }
+      },
+      "readBytes": 280686,
+      "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 5,
+      "sourceReadCalls": 5,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 265331,
+        "mode": 33188,
+        "expectedSha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+        "sourceIndex": 148
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 265331,
+        "sha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795951",
+          "uid": "501",
+          "mode": "33188",
+          "size": "265331",
+          "mtimeNs": "1793598824615796902",
+          "ctimeNs": "1793598824615796902"
+        }
+      },
+      "readBytes": 265331,
+      "sha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 5,
+      "sourceReadCalls": 5,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-can-i-use/build.json",
+        "bytes": 505,
+        "mode": 33188,
+        "expectedSha256": "4001135758d2f8ab4c8f0953deff113f5c6845829d2169f635a4eeb2fb1abaad",
+        "sourceIndex": 146
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-can-i-use/build.json",
+        "bytes": 505,
+        "sha256": "4001135758d2f8ab4c8f0953deff113f5c6845829d2169f635a4eeb2fb1abaad",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795955",
+          "uid": "501",
+          "mode": "33188",
+          "size": "505",
+          "mtimeNs": "1793598824617632141",
+          "ctimeNs": "1793598824617632141"
+        }
+      },
+      "readBytes": 505,
+      "sha256": "4001135758d2f8ab4c8f0953deff113f5c6845829d2169f635a4eeb2fb1abaad",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast/resolution.mjs",
+        "bytes": 662,
+        "mode": 33188,
+        "expectedSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "sourceIndex": 143
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast/resolution.mjs",
+        "bytes": 662,
+        "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795719",
+          "uid": "501",
+          "mode": "33188",
+          "size": "662",
+          "mtimeNs": "1793598824508802429",
+          "ctimeNs": "1793598824508802429"
+        }
+      },
+      "readBytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "mode": 33188,
+        "expectedSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "sourceIndex": 139
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795721",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9031680",
+          "mtimeNs": "1793598824510593918",
+          "ctimeNs": "1793598824510593918"
+        }
+      },
+      "readBytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 138,
+      "sourceReadCalls": 138,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast/child.mjs",
+        "bytes": 423777,
+        "mode": 33188,
+        "expectedSha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+        "sourceIndex": 141
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast/child.mjs",
+        "bytes": 423777,
+        "sha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795718",
+          "uid": "501",
+          "mode": "33188",
+          "size": "423777",
+          "mtimeNs": "1793598824509461440",
+          "ctimeNs": "1793598824509461440"
+        }
+      },
+      "readBytes": 423777,
+      "sha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 7,
+      "sourceReadCalls": 7,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast/google-translate.png",
+        "bytes": 51950,
+        "mode": 33188,
+        "expectedSha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+        "sourceIndex": 142
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast/google-translate.png",
+        "bytes": 51950,
+        "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795720",
+          "uid": "501",
+          "mode": "33188",
+          "size": "51950",
+          "mtimeNs": "1793598824509629818",
+          "ctimeNs": "1793598824509629818"
+        }
+      },
+      "readBytes": 51950,
+      "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast/build.json",
+        "bytes": 516,
+        "mode": 33188,
+        "expectedSha256": "c1bc48d6b17df63d3c50f8de1fc1f5760dd01b61390f412f93a394835eaabce7",
+        "sourceIndex": 140
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast/build.json",
+        "bytes": 516,
+        "sha256": "c1bc48d6b17df63d3c50f8de1fc1f5760dd01b61390f412f93a394835eaabce7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795722",
+          "uid": "501",
+          "mode": "33188",
+          "size": "516",
+          "mtimeNs": "1793598824511005758",
+          "ctimeNs": "1793598824511005758"
+        }
+      },
+      "readBytes": 516,
+      "sha256": "c1bc48d6b17df63d3c50f8de1fc1f5760dd01b61390f412f93a394835eaabce7",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/web/client.js",
+        "bytes": 4663,
+        "mode": 33188,
+        "expectedSha256": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260",
+        "sourceIndex": 218
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/web/client.js",
+        "bytes": 4663,
+        "sha256": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796097",
+          "uid": "501",
+          "mode": "33188",
+          "size": "4663",
+          "mtimeNs": "1793598832927865214",
+          "ctimeNs": "1793598832927865214"
+        }
+      },
+      "readBytes": 4663,
+      "sha256": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/web/client.js.map",
+        "bytes": 8815,
+        "mode": 33188,
+        "expectedSha256": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23",
+        "sourceIndex": 219
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/web/client.js.map",
+        "bytes": 8815,
+        "sha256": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796099",
+          "uid": "501",
+          "mode": "33188",
+          "size": "8815",
+          "mtimeNs": "1793598832927805421",
+          "ctimeNs": "1793598832927805421"
+        }
+      },
+      "readBytes": 8815,
+      "sha256": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/web/cordis.patch.yml",
+        "bytes": 1703,
+        "mode": 33188,
+        "expectedSha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+        "sourceIndex": 220
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/web/cordis.patch.yml",
+        "bytes": 1703,
+        "sha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796249",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1703",
+          "mtimeNs": "1793598833896866129",
+          "ctimeNs": "1793598833896866129"
+        }
+      },
+      "readBytes": 1703,
+      "sha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/web/index.js",
+        "bytes": 2138,
+        "mode": 33188,
+        "expectedSha256": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b",
+        "sourceIndex": 221
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/web/index.js",
+        "bytes": 2138,
+        "sha256": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796096",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2138",
+          "mtimeNs": "1793598832927759962",
+          "ctimeNs": "1793598832927759962"
+        }
+      },
+      "readBytes": 2138,
+      "sha256": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/web/index.js.map",
+        "bytes": 6447,
+        "mode": 33188,
+        "expectedSha256": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e",
+        "sourceIndex": 222
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/web/index.js.map",
+        "bytes": 6447,
+        "sha256": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796094",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6447",
+          "mtimeNs": "1793598832927629877",
+          "ctimeNs": "1793598832927629877"
+        }
+      },
+      "readBytes": 6447,
+      "sha256": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-kaomoji/resolution.mjs",
+        "bytes": 662,
+        "mode": 33188,
+        "expectedSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "sourceIndex": 155
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-kaomoji/resolution.mjs",
+        "bytes": 662,
+        "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795843",
+          "uid": "501",
+          "mode": "33188",
+          "size": "662",
+          "mtimeNs": "1793598824578765652",
+          "ctimeNs": "1793598824578765652"
+        }
+      },
+      "readBytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-kaomoji/artifact.tar",
+        "bytes": 5118976,
+        "mode": 33188,
+        "expectedSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "sourceIndex": 151
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-kaomoji/artifact.tar",
+        "bytes": 5118976,
+        "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795845",
+          "uid": "501",
+          "mode": "33188",
+          "size": "5118976",
+          "mtimeNs": "1793598824579755710",
+          "ctimeNs": "1793598824579755710"
+        }
+      },
+      "readBytes": 5118976,
+      "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 79,
+      "sourceReadCalls": 79,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 337975,
+        "mode": 33188,
+        "expectedSha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+        "sourceIndex": 153
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 337975,
+        "sha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795842",
+          "uid": "501",
+          "mode": "33188",
+          "size": "337975",
+          "mtimeNs": "1793598824579247410",
+          "ctimeNs": "1793598824579247410"
+        }
+      },
+      "readBytes": 337975,
+      "sha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 6,
+      "sourceReadCalls": 6,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+        "bytes": 11912,
+        "mode": 33188,
+        "expectedSha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+        "sourceIndex": 154
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-kaomoji/kaomoji-search.png",
+        "bytes": 11912,
+        "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795844",
+          "uid": "501",
+          "mode": "33188",
+          "size": "11912",
+          "mtimeNs": "1793598824579370954",
+          "ctimeNs": "1793598824579370954"
+        }
+      },
+      "readBytes": 11912,
+      "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/trusted-raycast-kaomoji/build.json",
+        "bytes": 510,
+        "mode": 33188,
+        "expectedSha256": "c8c92cf5b3c9914443819e16334b693cc1663fc6e74ef0d16b94ad8e147e5840",
+        "sourceIndex": 152
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-kaomoji/build.json",
+        "bytes": 510,
+        "sha256": "c8c92cf5b3c9914443819e16334b693cc1663fc6e74ef0d16b94ad8e147e5840",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795846",
+          "uid": "501",
+          "mode": "33188",
+          "size": "510",
+          "mtimeNs": "1793598824580955897",
+          "ctimeNs": "1793598824580955897"
+        }
+      },
+      "readBytes": 510,
+      "sha256": "c8c92cf5b3c9914443819e16334b693cc1663fc6e74ef0d16b94ad8e147e5840",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    }
+  ]
+}

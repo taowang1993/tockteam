@@ -1,0 +1,354 @@
+{
+  "schema": "current-first-party-directories/v1",
+  "scope": {
+    "name": "launcher-package-current-first-party-readonly-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-first-party-readonly-scope-01.json",
+    "bytes": 14301,
+    "sha256": "13ad75a1061a3859aea7d3508259a480a60a8a4876b5b97324551f7236360d0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522012111",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14301",
+      "mtimeNs": "1793788404002942117",
+      "ctimeNs": "1793788404002942117"
+    }
+  },
+  "oldAncestors": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      },
+      "eligibleForShapeLookup": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/bin",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959501",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1788196337885490059",
+        "ctimeNs": "1788196337885490059"
+      },
+      "eligibleForShapeLookup": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521794889",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1152",
+        "mtimeNs": "1793598833896028532",
+        "ctimeNs": "1793598833896028532"
+      },
+      "eligibleForShapeLookup": true
+    }
+  ],
+  "observedDistDirectories": [
+    {
+      "path": "/Users/taowang/projects/tockteam/dist",
+      "relativePath": "dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521794889",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1152",
+        "mtimeNs": "1793598833896028532",
+        "ctimeNs": "1793598833896028532"
+      },
+      "sourceIndex": 0,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-can-i-use",
+      "relativePath": "dist/trusted-raycast-can-i-use",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521795950",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1793598824617602974",
+        "ctimeNs": "1793598824617602974"
+      },
+      "sourceIndex": 144,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast",
+      "relativePath": "dist/trusted-raycast",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521795717",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1793598824510973883",
+        "ctimeNs": "1793598824510973883"
+      },
+      "sourceIndex": 138,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins",
+      "relativePath": "dist/plugins",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796095",
+        "uid": "501",
+        "mode": "16877",
+        "size": "352",
+        "mtimeNs": "1793598832979292670",
+        "ctimeNs": "1793598832979292670"
+      },
+      "sourceIndex": 85,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/web",
+      "relativePath": "dist/web",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796093",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1793598833896140409",
+        "ctimeNs": "1793598833896140409"
+      },
+      "sourceIndex": 217,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/trusted-raycast-kaomoji",
+      "relativePath": "dist/trusted-raycast-kaomoji",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521795841",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1793598824580928480",
+        "ctimeNs": "1793598824580928480"
+      },
+      "sourceIndex": 150,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/launcher-assets",
+      "relativePath": "dist/launcher-assets",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796175",
+        "uid": "501",
+        "mode": "16877",
+        "size": "2176",
+        "mtimeNs": "1793598833565787385",
+        "ctimeNs": "1793598833565787385"
+      },
+      "sourceIndex": 8,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/user-raycast",
+      "relativePath": "dist/user-raycast",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521795956",
+        "uid": "501",
+        "mode": "16877",
+        "size": "352",
+        "mtimeNs": "1793598832923501685",
+        "ctimeNs": "1793598832923501685"
+      },
+      "sourceIndex": 156,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/sidebar",
+      "relativePath": "dist/plugins/sidebar",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796137",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793598833414397491",
+        "ctimeNs": "1793598833414397491"
+      },
+      "sourceIndex": 109,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/trusted-raycast",
+      "relativePath": "dist/plugins/trusted-raycast",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796108",
+        "uid": "501",
+        "mode": "16877",
+        "size": "320",
+        "mtimeNs": "1793598833300272939",
+        "ctimeNs": "1793598833300272939"
+      },
+      "sourceIndex": 119,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/tui",
+      "relativePath": "dist/plugins/tui",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796098",
+        "uid": "501",
+        "mode": "16877",
+        "size": "160",
+        "mtimeNs": "1793598833896947505",
+        "ctimeNs": "1793598833896947505"
+      },
+      "sourceIndex": 128,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/skins",
+      "relativePath": "dist/plugins/skins",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796102",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793598833520248986",
+        "ctimeNs": "1793598833520248986"
+      },
+      "sourceIndex": 114,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/better-sidebar-runtime",
+      "relativePath": "dist/plugins/better-sidebar-runtime",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796143",
+        "uid": "501",
+        "mode": "16877",
+        "size": "128",
+        "mtimeNs": "1793598832979554216",
+        "ctimeNs": "1793598832979554216"
+      },
+      "sourceIndex": 86,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/save-as-image",
+      "relativePath": "dist/plugins/save-as-image",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796134",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793598833427388908",
+        "ctimeNs": "1793598833427388908"
+      },
+      "sourceIndex": 104,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/plugin-marketplace",
+      "relativePath": "dist/plugins/plugin-marketplace",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796124",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793598833509755942",
+        "ctimeNs": "1793598833509755942"
+      },
+      "sourceIndex": 99,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/pinned-summary",
+      "relativePath": "dist/plugins/pinned-summary",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796120",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793598833296214332",
+        "ctimeNs": "1793598833296214332"
+      },
+      "sourceIndex": 94,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/plugins/panel-controls",
+      "relativePath": "dist/plugins/panel-controls",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796128",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793598833523312702",
+        "ctimeNs": "1793598833523312702"
+      },
+      "sourceIndex": 89,
+      "observedForThisRunOnly": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices",
+      "relativePath": "dist/user-raycast/third-party-notices",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521795961",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1632",
+        "mtimeNs": "1793598824707000608",
+        "ctimeNs": "1793598824707000608"
+      },
+      "sourceIndex": 165,
+      "observedForThisRunOnly": true
+    }
+  ],
+  "exactNamesAndEof": true,
+  "rowsSeen": 225,
+  "eofDirectoryCount": 18,
+  "knownTenWitnessesMatched": 10,
+  "gitRootRows": [
+    {
+      "role": "git-root-file",
+      "relativePath": "LICENSE",
+      "bytes": 579,
+      "mode": 33188,
+      "expectedGitBlob": "c488d09cfcc7d1892a1d49e4d6f42d7185200952",
+      "sourceCommit": "c707508c362b24f7d9b616bd2560f38ac1a234da"
+    },
+    {
+      "role": "git-root-file",
+      "relativePath": "THIRD_PARTY_NOTICES.md",
+      "bytes": 22386,
+      "mode": 33188,
+      "expectedGitBlob": "23750d9e86a4b54a8965e8524164f762bee6fdb2",
+      "sourceCommit": "c707508c362b24f7d9b616bd2560f38ac1a234da"
+    }
+  ],
+  "currentRunOnly": true
+}

@@ -1,0 +1,858 @@
+{
+  "schema": "current-first-party-observation-shard/v1",
+  "scope": {
+    "name": "launcher-package-current-first-party-readonly-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-first-party-readonly-scope-01.json",
+    "bytes": 14301,
+    "sha256": "13ad75a1061a3859aea7d3508259a480a60a8a4876b5b97324551f7236360d0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522012111",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14301",
+      "mtimeNs": "1793788404002942117",
+      "ctimeNs": "1793788404002942117"
+    }
+  },
+  "phase": "content",
+  "index": 7,
+  "rows": [
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+        "bytes": 153847,
+        "mode": 33188,
+        "expectedSha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+        "sourceIndex": 207
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+        "bytes": 153847,
+        "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796009",
+          "uid": "501",
+          "mode": "33188",
+          "size": "153847",
+          "mtimeNs": "1793598824706746520",
+          "ctimeNs": "1793598824706746520"
+        }
+      },
+      "readBytes": 153847,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 3,
+      "sourceReadCalls": 3,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+        "bytes": 1099,
+        "mode": 33188,
+        "expectedSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "sourceIndex": 185
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795974",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1099",
+          "mtimeNs": "1793598824698761760",
+          "ctimeNs": "1793598824698761760"
+        }
+      },
+      "readBytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 180
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795999",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824703929431",
+          "ctimeNs": "1793598824703929431"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 187
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796008",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824706026841",
+          "ctimeNs": "1793598824706026841"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+        "bytes": 1099,
+        "mode": 33188,
+        "expectedSha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+        "sourceIndex": 182
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796007",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1099",
+          "mtimeNs": "1793598824705738045",
+          "ctimeNs": "1793598824705738045"
+        }
+      },
+      "readBytes": 1099,
+      "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 193
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795982",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824700421205",
+          "ctimeNs": "1793598824700421205"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+        "bytes": 1059,
+        "mode": 33188,
+        "expectedSha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+        "sourceIndex": 171
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+        "bytes": 1059,
+        "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795968",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1059",
+          "mtimeNs": "1793598824696607557",
+          "ctimeNs": "1793598824696607557"
+        }
+      },
+      "readBytes": 1059,
+      "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 194
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795977",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824699535648",
+          "ctimeNs": "1793598824699535648"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/lucide.LICENSE",
+        "bytes": 880,
+        "mode": 33188,
+        "expectedSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "sourceIndex": 179
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/lucide.LICENSE",
+        "bytes": 880,
+        "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795967",
+          "uid": "501",
+          "mode": "33188",
+          "size": "880",
+          "mtimeNs": "1793598824696393845",
+          "ctimeNs": "1793598824696393845"
+        }
+      },
+      "readBytes": 880,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 203
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795983",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824700587749",
+          "ctimeNs": "1793598824700587749"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+        "bytes": 1056,
+        "mode": 33188,
+        "expectedSha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+        "sourceIndex": 206
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+        "bytes": 1056,
+        "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795965",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1056",
+          "mtimeNs": "1793598824695572415",
+          "ctimeNs": "1793598824695572415"
+        }
+      },
+      "readBytes": 1056,
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+        "bytes": 1381,
+        "mode": 33188,
+        "expectedSha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+        "sourceIndex": 166
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+        "bytes": 1381,
+        "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795963",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1381",
+          "mtimeNs": "1793598824694867736",
+          "ctimeNs": "1793598824694867736"
+        }
+      },
+      "readBytes": 1381,
+      "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+        "bytes": 1099,
+        "mode": 33188,
+        "expectedSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "sourceIndex": 211
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795996",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1099",
+          "mtimeNs": "1793598824703174501",
+          "ctimeNs": "1793598824703174501"
+        }
+      },
+      "readBytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+        "bytes": 1099,
+        "mode": 33188,
+        "expectedSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "sourceIndex": 213
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521796005",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1099",
+          "mtimeNs": "1793598824705079200",
+          "ctimeNs": "1793598824705079200"
+        }
+      },
+      "readBytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 195
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795986",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824701157592",
+          "ctimeNs": "1793598824701157592"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 190
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795985",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824700986298",
+          "ctimeNs": "1793598824700986298"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+        "bytes": 1087,
+        "mode": 33188,
+        "expectedSha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+        "sourceIndex": 168
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+        "bytes": 1087,
+        "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795969",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1087",
+          "mtimeNs": "1793598824696933521",
+          "ctimeNs": "1793598824696933521"
+        }
+      },
+      "readBytes": 1087,
+      "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 192
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795993",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824702562949",
+          "ctimeNs": "1793598824702562949"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 191
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795992",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824702388113",
+          "ctimeNs": "1793598824702388113"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+        "bytes": 1099,
+        "mode": 33188,
+        "expectedSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "sourceIndex": 167
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+        "bytes": 1099,
+        "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795975",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1099",
+          "mtimeNs": "1793598824698982972",
+          "ctimeNs": "1793598824698982972"
+        }
+      },
+      "readBytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 199
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795980",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824700071407",
+          "ctimeNs": "1793598824700071407"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    },
+    {
+      "kind": "content",
+      "expected": {
+        "role": "historical-cpu-output",
+        "relativePath": "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+        "bytes": 1094,
+        "mode": 33188,
+        "expectedSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "sourceIndex": 200
+      },
+      "sourcePin": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521795994",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1094",
+          "mtimeNs": "1793598824702765286",
+          "ctimeNs": "1793598824702765286"
+        }
+      },
+      "readBytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "gitBlob": null,
+      "historicalSha256Matched": true,
+      "gitBlobMatched": null,
+      "sha256DerivedFromGitMatchedBytes": false,
+      "sourceSpanRequests": 1,
+      "sourceReadCalls": 1,
+      "allSuccessfulSpanDescriptorsClosed": true,
+      "allSpanSourceIdentitiesMatched": true,
+      "noPayloadBuffersRetained": true,
+      "atomicSnapshotAttested": false,
+      "sourceProvenanceVerified": false
+    }
+  ]
+}
