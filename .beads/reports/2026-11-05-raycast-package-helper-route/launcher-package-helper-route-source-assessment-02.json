@@ -1,0 +1,768 @@
+{
+  "schema": "app-builder-helper-source-assessment/v1",
+  "head": "f282d0f21271e4ab27707ecbc091cb8dc20631f6",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "purpose": "Static candidate-route assessment of 25 additional app-builder-lib 26.15.3 registry-artifact helper copies. These source texts are data; this assessment is not permission to evaluate packaging code.",
+  "sourceCopies": [
+    {
+      "member": "package/out/electron/electronMac.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-electron-electronMac-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-electron-electronMac-01.txt",
+        "bytes": 14094,
+        "sha256": "ea29a8e86bcd72ba66ccd9cbb244f44b84a0bc7a01d05dc3bee8f0479ab5af55",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057442",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14094",
+          "mtimeNs": "1793825134407283751",
+          "ctimeNs": "1793825134407283751"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/index.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-index-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-index-01.txt",
+        "bytes": 6189,
+        "sha256": "0ba821d5d8f8810479848743dd53b7421c6e7a74f9d7df711a836b406616387e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057444",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6189",
+          "mtimeNs": "1793825134419351433",
+          "ctimeNs": "1793825134419351433"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/packageManager.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-packageManager-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-packageManager-01.txt",
+        "bytes": 5927,
+        "sha256": "ff348915c27c3625f856a2d81b33374361fe5f3871aa5c9a26cfd6ee424b93d2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057446",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5927",
+          "mtimeNs": "1793825134431857319",
+          "ctimeNs": "1793825134431857319"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/moduleManager.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-moduleManager-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-moduleManager-01.txt",
+        "bytes": 14541,
+        "sha256": "111927198ed7a61344194f70512c6cadd3763e236f7034f9cd43fd223cf0c10c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057448",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14541",
+          "mtimeNs": "1793825134443870877",
+          "ctimeNs": "1793825134443870877"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/nodeModulesCollector.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-nodeModulesCollector-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-nodeModulesCollector-01.txt",
+        "bytes": 21617,
+        "sha256": "490b05e03bb2276dea3e965213cb15d088fea796db733c995b1e4a8d67b814c3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057450",
+          "uid": "501",
+          "mode": "33152",
+          "size": "21617",
+          "mtimeNs": "1793825134455995851",
+          "ctimeNs": "1793825134455995851"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/iconConverter.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-iconConverter-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-iconConverter-01.txt",
+        "bytes": 10995,
+        "sha256": "ea059b08989a0fd4231ad57326113ab4d4ead894a85836d3a62c2908cf172e77",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057452",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10995",
+          "mtimeNs": "1793825134468936231",
+          "ctimeNs": "1793825134468936231"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/macosIconComposer.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-macosIconComposer-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-macosIconComposer-01.txt",
+        "bytes": 3844,
+        "sha256": "5ee154e220bbdf547470e6e48cf687defd74d0a036be451d7fb79e7884703d34",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057454",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3844",
+          "mtimeNs": "1793825134482087525",
+          "ctimeNs": "1793825134482087525"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/yarn.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-yarn-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-yarn-01.txt",
+        "bytes": 7316,
+        "sha256": "ca802222639a465070e2c16fabb25abe440c9bca50c771a60aaafe1e2d1ec759",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057456",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7316",
+          "mtimeNs": "1793825134495280069",
+          "ctimeNs": "1793825134495280069"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/electronGet.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-electronGet-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-electronGet-01.txt",
+        "bytes": 28944,
+        "sha256": "3452ca5b9a2f29dd6460f0cc9937be2dc1bbbf36809f410649a015b35a607b48",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057458",
+          "uid": "501",
+          "mode": "33152",
+          "size": "28944",
+          "mtimeNs": "1793825134508691943",
+          "ctimeNs": "1793825134508691943"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/appFileCopier.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-appFileCopier-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-appFileCopier-01.txt",
+        "bytes": 12283,
+        "sha256": "fffe1c6f9e8dd95b47799a88202714dbe0aa55fb1e57255d17090036f6094512",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522057460",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12283",
+          "mtimeNs": "1793825134521883570",
+          "ctimeNs": "1793825134521883570"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/traversalNodeModulesCollector.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-traversalNodeModulesCollector-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-traversalNodeModulesCollector-01.txt",
+        "bytes": 7157,
+        "sha256": "a662f56f3a30207950a9fedc8ef5cc339d8dc8246dc69576f8fcdce1f8eb1f19",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058801",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7157",
+          "mtimeNs": "1793826218277831828",
+          "ctimeNs": "1793826218277831828"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/npmNodeModulesCollector.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-npmNodeModulesCollector-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-npmNodeModulesCollector-01.txt",
+        "bytes": 4422,
+        "sha256": "8cbc8cfbd43092a9da8851711bc82a7ebf0d73a3b4ac5d5faac8ff3bea61dc51",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058803",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4422",
+          "mtimeNs": "1793826218289957431",
+          "ctimeNs": "1793826218289957431"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/pnpmNodeModulesCollector.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-pnpmNodeModulesCollector-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-pnpmNodeModulesCollector-01.txt",
+        "bytes": 10286,
+        "sha256": "fe97fad345b902d13f21eacd027b79aff07cc57357fa6cde64df8f9b3a13f33b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058805",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10286",
+          "mtimeNs": "1793826218301851958",
+          "ctimeNs": "1793826218301851958"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/yarnNodeModulesCollector.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-yarnNodeModulesCollector-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-yarnNodeModulesCollector-01.txt",
+        "bytes": 953,
+        "sha256": "feb90bc91b1bd4469391af7911155015ee0c92120d6bf422e33398c921219a8b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058807",
+          "uid": "501",
+          "mode": "33152",
+          "size": "953",
+          "mtimeNs": "1793826218313644613",
+          "ctimeNs": "1793826218313644613"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/yarnBerryNodeModulesCollector.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-yarnBerryNodeModulesCollector-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-yarnBerryNodeModulesCollector-01.txt",
+        "bytes": 4466,
+        "sha256": "da8f4cfbec00d2613ff442da5b99754bc64fa0d1f90da59a6b57f2a06c0a0847",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058809",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4466",
+          "mtimeNs": "1793826218325768382",
+          "ctimeNs": "1793826218325768382"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/bunNodeModulesCollector.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-bunNodeModulesCollector-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-bunNodeModulesCollector-01.txt",
+        "bytes": 904,
+        "sha256": "67baff83f84f7199a77c2557b5746412695afa3340fe6eae8c42b6fe7debed6a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058811",
+          "uid": "501",
+          "mode": "33152",
+          "size": "904",
+          "mtimeNs": "1793826218337680909",
+          "ctimeNs": "1793826218337680909"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/plist.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-plist-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-plist-01.txt",
+        "bytes": 910,
+        "sha256": "7402cc6cc5abb92469629b5d81b93babc60c3dadb2a2a0033ec4a29bf0400538",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058813",
+          "uid": "501",
+          "mode": "33152",
+          "size": "910",
+          "mtimeNs": "1793826218349719056",
+          "ctimeNs": "1793826218349719056"
+        }
+      }
+    },
+    {
+      "member": "package/out/toolsets/icons.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-toolsets-icons-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-toolsets-icons-01.txt",
+        "bytes": 1823,
+        "sha256": "fc6e3ba1b8a6e0e2b12c60dbc841e4597883ebe2200cc9fa444ff6cebbb3b86e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058815",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1823",
+          "mtimeNs": "1793826218362354475",
+          "ctimeNs": "1793826218362354475"
+        }
+      }
+    },
+    {
+      "member": "package/out/toolsets/7zip.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-toolsets-7zip-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-toolsets-7zip-01.txt",
+        "bytes": 2932,
+        "sha256": "8cb05fdfef799fa7553191f3651da10a2e8532590b05d1782e2c46c445d92272",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058817",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2932",
+          "mtimeNs": "1793826218374688113",
+          "ctimeNs": "1793826218374688113"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/pathManager.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-pathManager-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-pathManager-01.txt",
+        "bytes": 653,
+        "sha256": "1f16986bcceef7ea8d2e4c63a7a948a9f23a18be4be04bed9724894d888e1c45",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058819",
+          "uid": "501",
+          "mode": "33152",
+          "size": "653",
+          "mtimeNs": "1793826218387567399",
+          "ctimeNs": "1793826218387567399"
+        }
+      }
+    },
+    {
+      "member": "package/out/electron/electronVersion.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-electron-electronVersion-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-electron-electronVersion-01.txt",
+        "bytes": 6364,
+        "sha256": "833e21343db85701d9bda30ed4756bd0365819cdecc1778731576ca873cd8aea",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058821",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6364",
+          "mtimeNs": "1793826218400330481",
+          "ctimeNs": "1793826218400330481"
+        }
+      }
+    },
+    {
+      "member": "package/out/appInfo.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-appInfo-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-appInfo-01.txt",
+        "bytes": 7057,
+        "sha256": "d10fa4b8196933d6dd7480d107941671790062f87c81e9a7179463034779fc09",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058823",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7057",
+          "mtimeNs": "1793826218412712492",
+          "ctimeNs": "1793826218412712492"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/AppFileWalker.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-AppFileWalker-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-AppFileWalker-01.txt",
+        "bytes": 2886,
+        "sha256": "5cb6cd95a74b31a8fd16b993e6caa83a7abe9b0f7dbdf5b5c631f87571cf23f9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058825",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2886",
+          "mtimeNs": "1793826218426326754",
+          "ctimeNs": "1793826218426326754"
+        }
+      }
+    },
+    {
+      "member": "package/out/util/NodeModuleCopyHelper.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-util-NodeModuleCopyHelper-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-util-NodeModuleCopyHelper-01.txt",
+        "bytes": 7151,
+        "sha256": "7010cbb479c80bbb9304a13e9c1b56990071b30e9c2c59421e1e26823b3cebc6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058827",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7151",
+          "mtimeNs": "1793826218439685067",
+          "ctimeNs": "1793826218439685067"
+        }
+      }
+    },
+    {
+      "member": "package/out/node-module-collector/hoist.js",
+      "copy": {
+        "name": "launcher-package-artifact-helper-node-module-collector-hoist-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-node-module-collector-hoist-01.txt",
+        "bytes": 38855,
+        "sha256": "41b466e2245944f9492a9f938a2c5a90f5b8fae80c0aa09044c9a2d54862fd6e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522058829",
+          "uid": "501",
+          "mode": "33152",
+          "size": "38855",
+          "mtimeNs": "1793826218453573695",
+          "ctimeNs": "1793826218453573695"
+        }
+      }
+    }
+  ],
+  "artifactAcceptances": [
+    {
+      "name": "launcher-package-artifact-helper-content-caller-acceptance-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-content-caller-acceptance-01.json",
+      "bytes": 16731,
+      "sha256": "1efacd3a10c5f2d6e6889e6ced953e451d7a084f1c989b124c9841e847544bb5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522057463",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16731",
+        "mtimeNs": "1793825134727553543",
+        "ctimeNs": "1793825134727553543"
+      }
+    },
+    {
+      "name": "launcher-package-artifact-helper-content-caller-acceptance-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-artifact-helper-content-caller-acceptance-02.json",
+      "bytes": 23270,
+      "sha256": "9bc9c93bf9a3ed70f11d9b17e063d8ab18bab23c501b3d6f28a3c24641594617",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522058832",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23270",
+        "mtimeNs": "1793826218658476940",
+        "ctimeNs": "1793826218658476940"
+      }
+    }
+  ],
+  "currentPhysicalCorrespondenceAtDraftTime": {
+    "accepted": true,
+    "acceptance": {
+      "name": "launcher-package-current-helper-correspondence-caller-acceptance-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-helper-correspondence-caller-acceptance-01.json",
+      "bytes": 28571,
+      "sha256": "f99ec77b00af5877b28abe97dd52937ea8201e49c659d1cfbc5e92c1f2e27f4d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522059511",
+        "uid": "501",
+        "mode": "33152",
+        "size": "28571",
+        "mtimeNs": "1793827581928176048",
+        "ctimeNs": "1793827581928176048"
+      }
+    },
+    "result": {
+      "name": "launcher-package-current-helper-correspondence-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-helper-correspondence-result-01.json",
+      "bytes": 30573,
+      "sha256": "0333dc01bc2dc1005b0d1930009c879bf007cd9d1d9e0251b0cf5333b606c856",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522059509",
+        "uid": "501",
+        "mode": "33152",
+        "size": "30573",
+        "mtimeNs": "1793827581729186555",
+        "ctimeNs": "1793827581729186555"
+      }
+    },
+    "files": 25,
+    "bytes": 222569,
+    "successfulClosedCoreCalls": 25,
+    "readCalls": 25,
+    "elapsedNsBeforeResultWrite": "340902042",
+    "physicalPostReadVerified": false,
+    "sourceCodeEvaluated": false
+  },
+  "claims": [
+    {
+      "topic": "Public entry imports",
+      "sources": [
+        {
+          "member": "previously observed electron-builder package/out/index.js and package/out/builder.js",
+          "lines": "eager require imports"
+        },
+        {
+          "member": "previously observed app-builder-lib package/out/index.js and platform/packager dependencies",
+          "lines": "eager require imports and cycles"
+        }
+      ],
+      "finding": "The public entry route eagerly imports Windows-related modules, and direct Packager imports do not by themselves remove that import cycle. This does not prove that electron-winstaller or the unresolved windows-sign edge is activated; Squirrel dispatch remains conditional on Windows targets.",
+      "condition": "A macOS-only target does not establish that Windows modules are unloaded. Bind the complete eager import and payload policy, retain the one unavailable optional edge as unresolved, and omit Windows/Squirrel activation; no global nonloading claim."
+    },
+    {
+      "topic": "Mac bundle and plists",
+      "sources": [
+        {
+          "member": "package/out/electron/electronMac.js",
+          "lines": "41-234"
+        },
+        {
+          "member": "package/out/util/plist.js",
+          "lines": "22-29"
+        }
+      ],
+      "finding": "Mac creation mutates output bundle paths, plist fields, helper names, extracted licenses and mtimes. The plist helper uses JavaScript plist parsing/building and filesystem I/O; the observed helper does not invoke plutil.",
+      "condition": "Only a separately owned output bundle may be passed; the complete inputs, selectors, output ownership and mutations still require concrete binding."
+    },
+    {
+      "topic": "Existing ICNS icon",
+      "sources": [
+        {
+          "member": "package/out/util/iconConverter.js",
+          "lines": "177-193"
+        },
+        {
+          "member": "package/out/util/macosIconComposer.js",
+          "lines": "function bodies"
+        }
+      ],
+      "finding": "When the resolved source is a regular file already ending in .icns, the converter returns it directly. A .icon source activates a different composer path with actool. Earlier PlatformPackager commentary about always converting does not override this executable branch.",
+      "condition": "Bind a sealed, absolute, regular .icns input and the actual macOS caller path; do not infer that importing every related dependency is inert."
+    },
+    {
+      "topic": "Tool getters and caches",
+      "sources": [
+        {
+          "member": "package/out/toolsets/icons.js",
+          "lines": "11-35"
+        },
+        {
+          "member": "package/out/toolsets/7zip.js",
+          "lines": "45-70"
+        },
+        {
+          "member": "package/out/util/electronGet.js",
+          "lines": "34-58 and download/extract bodies"
+        }
+      ],
+      "finding": "Icon and 7zip getters may resolve environment overrides or download/execute tools when called. The observed module top levels define constants and functions; getter activation is distinct from import. Electron cache defaults can use the user's Library/Caches, and the cache environment override requires allowEnvVarOverride.",
+      "condition": "Do not activate a downloader/extractor/cache getter under an assumed private cache. Bind an already extracted local Electron distribution or separately admit every activated path."
+    },
+    {
+      "topic": "Exact Electron version",
+      "sources": [
+        {
+          "member": "package/out/electron/electronVersion.js",
+          "lines": "16-23"
+        }
+      ],
+      "finding": "A non-null config.electronVersion is returned before installed-package and remote version fallback.",
+      "condition": "Use the exact literal 42.3.0 and separately sealed local distribution. A version string alone does not bind executable bytes or all bundle resources."
+    },
+    {
+      "topic": "Rebuild suppression",
+      "sources": [
+        {
+          "member": "previously observed package/out/packager.js",
+          "lines": "445-481"
+        },
+        {
+          "member": "package/out/util/yarn.js",
+          "lines": "installOrRebuild and nodeGypRebuild bodies"
+        }
+      ],
+      "finding": "The observed orchestrator calls nodeGypRebuild when true before checking npmRebuild === false. Setting both false avoids those specific install/rebuild and beforeBuild call paths under that orchestrator.",
+      "condition": "Use the programmatic route with both booleans bound, no alternate CLI or custom caller, no user hooks. Dependency collection remains active."
+    },
+    {
+      "topic": "Collector imports and lazy evaluation",
+      "sources": [
+        {
+          "member": "package/out/node-module-collector/index.js",
+          "lines": "5-17 and 34-51"
+        }
+      ],
+      "finding": "All six collector classes are eagerly required by the index. Package-manager and workspace detection occur inside a Lazy callback when awaited.",
+      "condition": "Selecting one collector is not proof of a minimal import closure. No claim that construction alone spawns all discovery commands."
+    },
+    {
+      "topic": "Source-backed traversal selector",
+      "sources": [
+        {
+          "member": "package/out/node-module-collector/packageManager.js",
+          "lines": "49-74"
+        },
+        {
+          "member": "package/out/node-module-collector/index.js",
+          "lines": "30-51"
+        },
+        {
+          "member": "package/out/node-module-collector/traversalNodeModulesCollector.js",
+          "lines": "14-118"
+        }
+      ],
+      "finding": "The packageManager field accepts enum values including traversal, and the traversal collector uses manual filesystem dependency traversal rather than its own package-manager tree-list command.",
+      "condition": "A possible private build-control manifest is separate from the 16-field application manifest. Bind projectDir, appDir, workspaceRoot and any returned root so the intended manifest wins both detection passes. No fabricated command output, graph, placeholder package or monkeypatch."
+    },
+    {
+      "topic": "Workspace command remains",
+      "sources": [
+        {
+          "member": "package/out/node-module-collector/index.js",
+          "lines": "53-128"
+        }
+      ],
+      "finding": "Workspace discovery invokes a package-manager command even for traversal: the default branch runs npm prefix -w. A returned root causes package-manager detection again; failures walk parent package.json files looking for workspaces.",
+      "condition": "The exact real command, private PATH/tool payload, cache/home behavior, output and lifetime must be accounted for. Traversal is not a CLI-free route."
+    },
+    {
+      "topic": "Collector and hoist bounds",
+      "sources": [
+        {
+          "member": "package/out/node-module-collector/traversalNodeModulesCollector.js",
+          "lines": "25-118"
+        },
+        {
+          "member": "package/out/node-module-collector/moduleManager.js",
+          "lines": "fallback search"
+        },
+        {
+          "member": "package/out/node-module-collector/nodeModulesCollector.js",
+          "lines": "68-147 and 314-405"
+        },
+        {
+          "member": "package/out/node-module-collector/hoist.js",
+          "lines": "69-100, 306-346, 658-728 and 843-882"
+        }
+      ],
+      "finding": "Manual traversal, package-manager list parsing, fallback searches and hoist have different bounds. The fallback's 2000/depth-6 bounds and hoist debug-dump 50,000-node cap are not global graph, recursion, file-byte, subprocess or hoist-round limits.",
+      "condition": "Bind the actual closed private production graph and supervised resource limits before activation. Do not advertise general resource bounds from local constants."
+    },
+    {
+      "topic": "Application copy and aliases",
+      "sources": [
+        {
+          "member": "package/out/util/appFileCopier.js",
+          "lines": "37-72 and 178-184"
+        },
+        {
+          "member": "package/out/util/AppFileWalker.js",
+          "lines": "6-9 and 28-36"
+        },
+        {
+          "member": "package/out/util/NodeModuleCopyHelper.js",
+          "lines": "51 onward"
+        }
+      ],
+      "finding": "The copy path can preserve literal symlinks, follow outside-per-module symlinks, select dependency collectors, filter module files, and resolve the onNodeModuleFile hook. FileCopier hardlink behavior is not established by these helper bodies.",
+      "condition": "Bind a fully private input tree with closed aliases, explicit selectors and all hooks omitted, including onNodeModuleFile. Inspect the resulting package independently; not every source input is necessarily copied verbatim."
+    },
+    {
+      "topic": "Metadata and paths",
+      "sources": [
+        {
+          "member": "package/out/appInfo.js",
+          "lines": "constructor and 34-39"
+        },
+        {
+          "member": "package/out/util/pathManager.js",
+          "lines": "whole observed helper"
+        }
+      ],
+      "finding": "AppInfo derives names, identifiers, versions and build numbers from configuration, metadata and selected CI environment values. Path helpers resolve package-relative templates/vendor paths.",
+      "condition": "Seal the final app metadata, output names and sanitized environment, and include all required package-relative resources in the private tool payload."
+    }
+  ],
+  "retainedCandidateConditions": [
+    "Programmatic JavaScript build only; exact macOS/arm64/singleton dir target.",
+    "Standalone sealed JSON config path; extends:null; no package build spread, preset discovery or dynamic config.",
+    "No custom factory/framework, effectiveOptionComputed, prepackaged input or user hooks, including afterSign, afterAllArtifactBuild and onNodeModuleFile.",
+    "nodeGypRebuild:false and npmRebuild:false.",
+    "identity:null, forceCodeSigning:false, notarize:false; no signing, Apple or Keychain credentials/environment; no Electron fuses or alternate ffmpeg.",
+    "publish:'never' and config.publish:null.",
+    "Exact Electron 42.3.0, sealed extracted local Electron distribution, regular sealed .icns.",
+    "The optional Windows dependency edge numbered 279 is one unresolved edge, not 279 missing tools. Conditional Mac dispatch still requires a complete import/payload policy."
+  ],
+  "remainingBeforeBuild": [
+    "The new 25-helper relative source correspondence is accepted. Retain the separate historical 20-source archive comparison; neither observation is a full tool payload or import-closure proof, and neither producer may be replayed for context/publication/new HEAD.",
+    "Bind all required packaging tool payload, resources, exports and imports to a complete private tree and executable policy.",
+    "Bind exact Electron bytes, runtime bodies, production dependencies, aliases, notices and application inputs.",
+    "Seal the actual 16-field application manifest, build-control manifest, standalone configuration and copy selectors.",
+    "Account for every activated subprocess, including workspace discovery, plus copy cost, destination ownership, lifecycle and unique executable identity.",
+    "Perform independently bounded full package inspection before any app run; small-ASAR helper limits do not cover the actual large application archive.",
+    "Actual app build, installed verification, remaining native/UI acceptance and the 735.324 ms pause remain open."
+  ],
+  "reviewPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "fullToolPayloadCorrespondenceVerified": false,
+  "physicalClosureAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "supersedesPrivateDraft": {
+    "name": "launcher-package-helper-route-source-assessment-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-helper-route-source-assessment-01.json",
+    "bytes": 31256,
+    "sha256": "20527aa5f1c2f887bf3ca05917fba8eae121d209fe171f2126f9b9781d7ecf07",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522059525",
+      "uid": "501",
+      "mode": "33152",
+      "size": "31256",
+      "mtimeNs": "1793827615796862075",
+      "ctimeNs": "1793827615796862075"
+    }
+  }
+}
