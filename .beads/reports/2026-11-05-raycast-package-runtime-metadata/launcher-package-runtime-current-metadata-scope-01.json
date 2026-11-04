@@ -1,0 +1,212 @@
+{
+  "schema": "runtime-current-metadata-observation-scope/v1",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "head": "952ba80d86623c10102ad2cd226544170f358aa0",
+  "purpose": "First current stage metadata-only comparison against recovered logical inventory and historical e38d close-order directory-summary digest; no payload read or packaging",
+  "inputs": {
+    "logicalAcceptance": {
+      "name": "launcher-package-runtime-logical-caller-acceptance-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-caller-acceptance-01.json",
+      "bytes": 37265,
+      "sha256": "ee8afb21df238626f694c9d35ce39935e204f36c31573ab194a400eb11eff55f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522033527",
+        "uid": "501",
+        "mode": "33152",
+        "size": "37265",
+        "mtimeNs": "1793803992949667884",
+        "ctimeNs": "1793803992949667884"
+      }
+    },
+    "logicalRaw": {
+      "name": "result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-logical-projection-UxcPop/result.json",
+      "bytes": 36270,
+      "sha256": "33a7aa9cc9bb366676413ee8bc072d14685be843e2aac4b00c9a6954391375bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522033524",
+        "uid": "501",
+        "mode": "33152",
+        "size": "36270",
+        "mtimeNs": "1793803991780510062",
+        "ctimeNs": "1793803991780510062"
+      }
+    },
+    "authority": {
+      "name": "launcher-package-runtime-current-metadata-authority-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-current-metadata-authority-02.json",
+      "bytes": 9561,
+      "sha256": "bbf7f84c0a9fa24c64954e47db50c57fdd71125c7ff21384bb638015b36f58be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522038595",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9561",
+        "mtimeNs": "1793807435419847866",
+        "ctimeNs": "1793807435419847866"
+      }
+    },
+    "activeBounds": {
+      "name": "launcher-package-runtime-current-metadata-active-name-bounds-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-current-metadata-active-name-bounds-01.json",
+      "bytes": 2258,
+      "sha256": "92ce45b9620dd94c469309613dbe419d5763c7d3154d44fa068c941dc4b8ed95",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522038596",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2258",
+        "mtimeNs": "1793807436743156974",
+        "ctimeNs": "1793807436743156974"
+      }
+    },
+    "shape": {
+      "name": "launcher-package-runtime-current-metadata-shape-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-current-metadata-shape-01.json",
+      "bytes": 2240,
+      "sha256": "e40a55c17c49ad7a859e7416531abdd45adf518dad67903e40b20829c96f9df7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522038168",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2240",
+        "mtimeNs": "1793806700107989132",
+        "ctimeNs": "1793806700107989132"
+      }
+    }
+  },
+  "modulePins": [
+    {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs"
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "expected": {
+    "counts": {
+      "entries": 292383,
+      "files": 232813,
+      "directories": 40739,
+      "symlinks": 18831,
+      "fileBytes": 2626608809
+    },
+    "logicalRowsSha256": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+    "recordStreamSha256": "f23c40c157c0a0e14e706c2e5d24c0ec4cd2248a70ea7445115942396633be74",
+    "legacyMetadataSha256": "e38d99dba81374aa2a5b7e14752ba232af9bfa7eb022de16d9adc5740606f9e6",
+    "logicalRecords": 333122,
+    "dataShards": 3615,
+    "indexPages": 76,
+    "knownDirectories": 11,
+    "knownFiles": 8,
+    "publishedFilesPreflight": 4
+  },
+  "limits": {
+    "normalRetainedFileBytes": 65536,
+    "sourceLogicalShardBytes": 32768,
+    "directoryShapeCount": 40739,
+    "directoryShapeEncodedArrayBytes": 12686203,
+    "maxChildrenPerDirectory": 3508,
+    "maxImmediateNameBytes": 56586,
+    "maxPendingNames": 3917,
+    "maxPendingNameBytes": 64091,
+    "maxNameArraySlots": 4402,
+    "maxDepth": 18,
+    "maxLogicalPathBytes": 335,
+    "maxLiteralLinkBytes": 196,
+    "maxNamesReadCalls": 333122,
+    "expectedNamesReadCalls": 333121,
+    "maxDirectoryOpens": 40739,
+    "maxLiteralReadLinks": 18831,
+    "maxSourcePortCalls": 40000000,
+    "maxOwnFiles": 4352,
+    "maxDataShards": 4096,
+    "maxIndexPages": 86,
+    "maxIndexRefsPerPage": 48,
+    "maxShardBytes": 32768,
+    "maxOwnBytes": 100663296,
+    "maxOutputRecords": 351953,
+    "deadlineMs": 300000,
+    "outerDeadlineMs": 310000,
+    "maximumControlsAndModulesBytes": 262144
+  },
+  "inputPasses": {
+    "first": "Authenticate new OWN stream, build only40739directory-shape Map with exact encoded bound",
+    "second": "Authenticate same saved OWN stream while comparing actual filesystem metadata; no original gzip/parser replay"
+  },
+  "sourceProtocol": {
+    "allKnownDirectoriesAndFourPublishedFilesBeforeBroadTreeIO": true,
+    "otherKnownFilesCheckedWhenReachedWithParents": true,
+    "allIdentityValuesProvisionalUntilExactAggregateMatches": true,
+    "sortedNamesEofAndArrayShaSeparateFromLegacyNameLineSha": true,
+    "clearConsumedNameSlots": true,
+    "noDeferredChildMetadataDescriptors": true,
+    "fullActiveAncestorF7BeforeEachRowAndAfterLinksAndNames": true,
+    "leafF7RecheckedAfterEachMetadataRead": true,
+    "knownF7FinalChecksOnSuccessOnly": true,
+    "regularAndDirectoryCanonicalOwnedNoOtherWrite": true,
+    "symlinkLeafLstatAndLiteralReadlinkNoTargetResolution": true,
+    "noHashFile": true,
+    "noPayloadFileOpenReadHash": true,
+    "noOldFullPostReadProtocolClaim": true
+  },
+  "outputs": {
+    "prefix": "launcher-package-runtime-current-metadata-",
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "records": "[0,stageRecordIndex,...sevenIdentityStrings]; [2,stageRecordIndex,literalLink]; [1,directoryStageIndex,path,children,nameBytes,namesArraySHA,namesLineSHA,childrenMetadataSHA,summaryLineSHA]",
+    "rawPendingCallerTerminal": true,
+    "onlyOwnMetadataWritten": true,
+    "oneOffOwnedOutputBudget": true,
+    "noDeleteOrOverwrite": true
+  },
+  "failure": {
+    "firstMismatchStopsAllCurrentStageIOAndGitQueries": true,
+    "closeLiveOwnedDirectoryOnlyAfterFailure": true,
+    "noFlushIndexOrSummaryAfterFailure": true,
+    "oneBoundedFailureJsonIfOriginalOwnGuardsPass": true,
+    "noRetryOrBaselineAdoption": true,
+    "unknownDriftRequiresOwnershipCoordination": true
+  },
+  "rootReadOnlyMetadataObservationScopeDecision": true,
+  "strongConcreteReviewRequiredBeforeCurrentIo": true,
+  "noPeakHeapClaim": true,
+  "noAtomicSnapshotClaim": true,
+  "currentPayloadContentsVerified": false,
+  "postReadVerified": false,
+  "sourcePayloadProvenanceAttested": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
