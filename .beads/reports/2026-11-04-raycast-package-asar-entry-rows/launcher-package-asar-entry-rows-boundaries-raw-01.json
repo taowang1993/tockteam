@@ -1,0 +1,73 @@
+{
+  "schema": "asar-entry-row-test-raw/v1",
+  "phase": "BOUNDARIES01",
+  "module": {
+    "name": "launcher-package-asar-entry-rows-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+    "bytes": 4808,
+    "sha256": "9d95e410e861b17c6b41b58990eade868b048f30c85de62c438ebecc3342dff8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521982093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4808",
+      "mtimeNs": "1793763306053388738",
+      "ctimeNs": "1793763306053388738"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-entry-rows-boundaries-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-boundaries-01.test.mjs",
+      "bytes": 6941,
+      "sha256": "d40fcc2391feb6734ec38e1ee166614c23886de1c92f85da89b8218115544baf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521982597",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6941",
+        "mtimeNs": "1793763896892699479",
+        "ctimeNs": "1793763896892699479"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-boundaries-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: rejects contradictory schemas, invalid flags, and invalid scalar metadata\nok 1 - rejects contradictory schemas, invalid flags, and invalid scalar metadata\n  ---\n  duration_ms: 1.646208\n  type: 'test'\n  ...\n# Subtest: preserves large span counters, empty EOF, safe limits, and legitimate duplicate spans\nok 2 - preserves large span counters, empty EOF, safe limits, and legitimate duplicate spans\n  ---\n  duration_ms: 0.405417\n  type: 'test'\n  ...\n# Subtest: validates virtual path bytes and preserves exact prototype-sensitive and Unicode names\nok 3 - validates virtual path bytes and preserves exact prototype-sensitive and Unicode names\n  ---\n  duration_ms: 0.418292\n  type: 'test'\n  ...\n# Subtest: keeps links unresolved and records explicit unpacked metadata\nok 4 - keeps links unresolved and records explicit unpacked metadata\n  ---\n  duration_ms: 0.427417\n  type: 'test'\n  ...\n# Subtest: enforces root-inclusive node and depth bounds and rejects reused entry or map objects\nok 5 - enforces root-inclusive node and depth bounds and rejects reused entry or map objects\n  ---\n  duration_ms: 3.305125\n  type: 'test'\n  ...\n# Subtest: counts brackets, commas and row bytes at exactly65536 and rejects one byte beyond\nok 6 - counts brackets, commas and row bytes at exactly65536 and rejects one byte beyond\n  ---\n  duration_ms: 1.979458\n  type: 'test'\n  ...\n# Subtest: returns detached frozen metadata without changing the source tree\nok 7 - returns detached frozen metadata without changing the source tree\n  ---\n  duration_ms: 0.113709\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 41.072792\n",
+  "stderr": "",
+  "actualChildPid": 89986,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticInMemoryTreeOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

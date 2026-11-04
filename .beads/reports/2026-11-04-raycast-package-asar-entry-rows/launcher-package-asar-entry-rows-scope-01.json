@@ -1,0 +1,183 @@
+{
+  "schema": "asar-entry-row-preparation-scope/v1",
+  "head": "5378565990f92cbf04ce76065f31b404611e5933",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "api": "collectAsarEntryRows({header,archiveBytes,headerSize})",
+  "purpose": "Pure finite small-tree rows; no archive, path resolution, member I/O or full-inspector acceptance.",
+  "inputTrust": "Caller-authenticated bounded normalized JSON records/scalars, normally from the small JSON decoder; no arbitrary JS/getter/Proxy or concurrent-mutation guarantee.",
+  "root": "Exactly one own files key containing a plain nonarray record.",
+  "counters": "archiveBytes safe nonnegative reject-0; headerSize safe>=12<=uint32 and multiple4; BigInt8+headerSize<=archiveBytes.",
+  "nodePolicy": {
+    "maxNodesIncludingRoot": 4096,
+    "maxChildDepth": 64,
+    "rootDepth": 0,
+    "ownKeysOnly": true,
+    "rejectReusedEntryOrFilesMapObjects": true,
+    "iterativeWalk": true
+  },
+  "namePolicy": {
+    "minComponentBytes": 1,
+    "maxComponentUtf8Bytes": 4096,
+    "maxCompletePathUtf8Bytes": 4096,
+    "forbid": [
+      "empty",
+      ".",
+      "..",
+      "/",
+      "backslash",
+      "NUL",
+      "U+0000..001F",
+      "U+007F"
+    ],
+    "requireUtf8Roundtrip": true,
+    "exactUnicodePreserved": true,
+    "noNormalizationCasefoldOrFilesystemClaim": true
+  },
+  "kinds": {
+    "directory": {
+      "required": [
+        "files"
+      ],
+      "allowed": [
+        "files",
+        "unpacked"
+      ]
+    },
+    "link": {
+      "required": [
+        "link"
+      ],
+      "allowed": [
+        "link",
+        "unpacked"
+      ]
+    },
+    "packed": {
+      "required": [
+        "size",
+        "offset"
+      ],
+      "allowed": [
+        "size",
+        "offset",
+        "unpacked",
+        "executable",
+        "integrity"
+      ],
+      "unpacked": "absent or false"
+    },
+    "unpacked": {
+      "required": [
+        "size",
+        "unpacked"
+      ],
+      "allowed": [
+        "size",
+        "unpacked",
+        "executable",
+        "integrity"
+      ],
+      "unpacked": true,
+      "offsetForbidden": true
+    }
+  },
+  "fieldPolicy": {
+    "unknownOrContradictoryFields": "reject",
+    "optionalFlags": "boolean if present",
+    "size": "nonnegative safe integer reject-0",
+    "integrity": "If present a plain record; return presence only, fields and content UNVERIFIED.",
+    "directoryUnpacked": "Record only; do not infer inheritance.",
+    "link": "Literal normalized root-relative components under the same name/path rules; never resolve/follow or infer existence or absence of cycles."
+  },
+  "packedSpanPolicy": {
+    "helper": {
+      "name": "launcher-package-asar-entry-span-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+      "bytes": 2034,
+      "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521976382",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2034",
+        "mtimeNs": "1793755871678744526",
+        "ctimeNs": "1793755871678744526"
+      }
+    },
+    "mode": "retained ifsize<=65536 else streamed-hash, geometry only",
+    "largeSpans": "No8MiBcountercap; preserve large safe spans as metadata. Actual reader limit and larger-member hashing remain separate/open.",
+    "duplicates": "Keep legitimate equal packed spans; no overlap or non-overlap claim."
+  },
+  "rowShapes": {
+    "directory": [
+      "path",
+      "kind",
+      "unpacked"
+    ],
+    "link": [
+      "path",
+      "kind",
+      "unpacked",
+      "target"
+    ],
+    "file": [
+      "path",
+      "kind",
+      "unpacked",
+      "size",
+      "offset",
+      "executable",
+      "integrityDeclared",
+      "span"
+    ]
+  },
+  "output": {
+    "exactKeys": [
+      "entries",
+      "counts",
+      "serializedBytes"
+    ],
+    "frozenRowsAndArrayAndCounts": true,
+    "sort": "Virtual path JavaScript code-unit order",
+    "maxSerializedRowArrayBytes": 65536,
+    "checkBeforeEveryAppend": true,
+    "noPartialSuccess": true,
+    "counts": "directories/files/links/packedFiles/unpackedFiles; root excluded",
+    "unpackedOffsetAndSpan": null
+  },
+  "verification": [
+    "Meaningful null-stub RED then same main GREEN with all four entry kinds and unsafe-path rejection",
+    "Known/contradictory fields and flags; own/prototype-sensitive names",
+    "Name/path/link containment, UTF8/control/length boundaries",
+    "Node/depth/alias limits and serialized-row cap",
+    "Small/large/EOF packed span arithmetic and legitimate dedup preservation",
+    "Detachment/frozen output and unchanged input"
+  ],
+  "notEstablished": [
+    "Expected inventory equality or source provenance",
+    "Integrity fields or member hashes",
+    "Physical paths, case/Unicode collisions, links or inherited unpacking resolution",
+    "Large-header streaming, large-member hashing or full-inspector readiness",
+    "Copy/materialization/package/app/native/GUI/installed/full-goal acceptance"
+  ],
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "completeInspectorAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "testPolicy": {
+    "syntheticNormalizedRecordsOnly": true,
+    "noFilesystemFixturesOrArchiveReads": true,
+    "maxNegativeRootChildren": 4096,
+    "negativeNodeFixture": "One root with4096 distinct valid empty directories (4097entrynodes inclroot) rejects before enqueue; never serialize it as an oversized source Buffer/file.",
+    "exactRowByteBoundary": "310 zero-size packed rows plus one bounded ASCII directory name produce65536 serialized array bytes; one extra name byte must fail, with all other shapes/path/count limits valid.",
+    "maxSyntheticComponentOrPathBytes": 4100,
+    "oversizePathPurpose": "Only invalid synthetic string input, rejected by4096-byte path limit.",
+    "noBufferOrRetainedFileCapRaise": true
+  }
+}

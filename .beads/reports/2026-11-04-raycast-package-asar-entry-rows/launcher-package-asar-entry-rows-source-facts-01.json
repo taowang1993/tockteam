@@ -1,0 +1,47 @@
+{
+  "schema": "asar-entry-row-source-facts/v1",
+  "officialSource": {
+    "url": "https://raw.githubusercontent.com/electron/asar/main/src/filesystem.ts",
+    "observedLines": [
+      18,
+      33,
+      97,
+      130,
+      176,
+      195,
+      229,
+      246
+    ],
+    "facts": [
+      "Directories can have files and an unpacked marker.",
+      "Packed files declare size and decimal-string offset; executable and integrity metadata may be present.",
+      "Unpacked files declare size and unpacked:true without a packed offset.",
+      "Links declare a literal root-relative target and may be unpacked.",
+      "Packed files with identical content may legitimately reuse an offset."
+    ],
+    "currentProjectDependencyVersionBindingEstablished": false,
+    "noUpstreamModuleLoaded": true
+  },
+  "spanPlanner": {
+    "name": "launcher-package-asar-entry-span-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+    "bytes": 2034,
+    "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521976382",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2034",
+      "mtimeNs": "1793755871678744526",
+      "ctimeNs": "1793755871678744526"
+    }
+  },
+  "rootVerifiedPlannerFromSavedSourceText": true,
+  "plannerHasNoEightMiBSpanLimit": true,
+  "actualReaderEightMiBLimitIsSeparate": true,
+  "purpose": "Classify bounded virtual archive-tree metadata without reading or following any member.",
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

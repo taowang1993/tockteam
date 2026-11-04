@@ -1,0 +1,73 @@
+{
+  "schema": "asar-entry-row-test-raw/v1",
+  "phase": "GREEN01",
+  "module": {
+    "name": "launcher-package-asar-entry-rows-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+    "bytes": 4808,
+    "sha256": "9d95e410e861b17c6b41b58990eade868b048f30c85de62c438ebecc3342dff8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521982093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4808",
+      "mtimeNs": "1793763306053388738",
+      "ctimeNs": "1793763306053388738"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-entry-rows-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.test.mjs",
+      "bytes": 1383,
+      "sha256": "202af7d9b07395f6a7a56266d22326c3bc0c9bdd7eb7c6c422241706dc7c23d9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521982094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1383",
+        "mtimeNs": "1793763003750539355",
+        "ctimeNs": "1793763003750539355"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: collects all four entry kinds and rejects an unsafe virtual path\nok 1 - collects all four entry kinds and rejects an unsafe virtual path\n  ---\n  duration_ms: 1.080166\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.881417\n",
+  "stderr": "",
+  "actualChildPid": 89640,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticInMemoryTreeOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

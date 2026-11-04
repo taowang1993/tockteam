@@ -1,0 +1,90 @@
+{
+  "schema": "asar-entry-rows-final-review/v1",
+  "head": "5378565990f92cbf04ce76065f31b404611e5933",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "materialFindingCount": 0,
+    "preMain": {
+      "fivePinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "firstExactMainRecommended": true,
+      "serializedArrayAccounting": "Two brackets plus each comma and exact JSON.stringify(row) UTF8 bytes before append.",
+      "noPeerExecution": true
+    },
+    "preGreen": {
+      "twoPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "sameMainGreenRecommended": true,
+      "exactBracketsCommasAccounting": true,
+      "plannerReaderLimitsSeparate": true,
+      "noPeerExecution": true
+    },
+    "preBoundary": {
+      "correctedPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "rootTestIsolationFindingResolvedBeforeExecution": true,
+      "exactRowByteFixtureValid": true,
+      "oneExactBoundaryExecutionRecommended": true,
+      "geometryOnlyNotReadAuthority": true,
+      "noPeerExecution": true
+    },
+    "postExecution": {
+      "threeRawPinsMatched": true,
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "sameMainRedGreen": true,
+      "passingCases": 8,
+      "passingChildExecutions": 2,
+      "noCombinedRunClaim": true,
+      "staticCorrectionsBeforeFirstExecutions": true,
+      "geometryAndUnresolvedMetadataOnly": true,
+      "noPeerExecution": true
+    },
+    "resolvedBeforeFirstBoundaryExecution": {
+      "foundBy": "Root static review and independent reviewer",
+      "beforeFirstBoundaryExecution": true,
+      "issue": "Combined wrong files type and unknown root key masked unknown-field rejection.",
+      "fix": "Independent unknown-root-key and files-type cases; also cover unsafe unpacked sizes and directory/link flags.",
+      "noSutExecutionOccurred": true,
+      "notGenuineRed": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "strictKnownKindsOwnKeysAndFlagsVerified": true,
+    "virtualPathUtf8AndContainmentPolicyVerified": true,
+    "rootInclusiveNodeDepthAndAliasLimitsVerified": true,
+    "exact65536ByteArrayAndOneOverVerified": true,
+    "largeSpanMetadataNotReaderAdmission": true,
+    "integrityAndLinksRemainUnverified": true,
+    "noFreshRuntimeBinaryDigestClaim": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 53,
+    "currentPrivate": 40
+  },
+  "passingCases": 8,
+  "passingChildExecutions": 2,
+  "noCombinedRunClaim": true,
+  "allFinishedHandlesRetired": true,
+  "producerOrTestsReplayed": false,
+  "normalRetainedFileCap": 65536,
+  "finiteEntryRowsEvidenceAccepted": true,
+  "completeInspectorAdmitted": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

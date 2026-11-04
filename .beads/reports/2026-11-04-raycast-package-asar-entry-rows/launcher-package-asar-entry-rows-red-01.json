@@ -1,0 +1,73 @@
+{
+  "schema": "asar-entry-row-test-raw/v1",
+  "phase": "RED01",
+  "module": {
+    "name": "launcher-package-asar-entry-rows-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+    "bytes": 55,
+    "sha256": "cc91100b06221187f91de3278e24cc27e7e833751425b0925c777081c1ea9258",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521982093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "55",
+      "mtimeNs": "1793763003746730694",
+      "ctimeNs": "1793763003746730694"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-asar-entry-rows-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.test.mjs",
+      "bytes": 1383,
+      "sha256": "202af7d9b07395f6a7a56266d22326c3bc0c9bdd7eb7c6c422241706dc7c23d9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521982094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1383",
+        "mtimeNs": "1793763003750539355",
+        "ctimeNs": "1793763003750539355"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.test.mjs"
+  ],
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: collects all four entry kinds and rejects an unsafe virtual path\nnot ok 1 - collects all four entry kinds and rejects an unsafe virtual path\n  ---\n  duration_ms: 0.521167\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: 'The bounded collector must return classified virtual rows'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.test.mjs:8:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.229667\n",
+  "stderr": "",
+  "actualChildPid": 89467,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProjectOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "syntheticInMemoryTreeOnly": true,
+  "noFixtureFilesystemIo": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
