@@ -1,0 +1,93 @@
+{
+  "schema": "small-asar-expected-sha256-preparation-scope/v1",
+  "head": "8b2efc632de0985a91b8b770424215ead15cbda5",
+  "task": "tockteam-qwzg.10.5.12.11",
+  "api": "inspectPinnedSmallAsarWithExpectedSha256({sourcePin,byteBudget,guardSource})",
+  "purpose": "Bounded composition of inspected-header/member verification and a separate complete-file comparison with the same captured expected SHA.",
+  "inputTrust": "Caller-authenticated normalized records/scalars and trusted synchronous guard; no arbitrary JS/getter/Proxy, concurrent hostile writer or atomic snapshot guarantee.",
+  "input": "Exactly own sourcePin/byteBudget/guardSource. Source requires own path/bytes/sha256/identity and seven own IDs; safe integerbytes>=28/reject-0, primitive64lowerhex SHA. Snapshot/freeze selected pin/full7/expectedSHA BEFOREcallbacks; budget and callback captured immutable bindings without freezing caller function.",
+  "budget": {
+    "totalMaximum": 8388608,
+    "totalMinimum": 56,
+    "integerAndRejectNegativeZero": true,
+    "beforeAnyCallback": "BigInt(source.bytes)+28n<=BigInt(byteBudget); reserve known source.bytes for complete-file pass before initial inspection.",
+    "membersAllocation": "byteBudget-source.bytes (>=28,<=8MiB), passed to inspectPinnedSmallAsarMembers with same captured pin/guard. Its header/member budget,128member cap and exact escaped-report preflights remain unchanged.",
+    "wholeAllocation": "After successful member view, remaining=byteBudget-membersInspection.consumedBytes; reservation guarantees remaining>=source.bytes and<=8MiB. Pass remaining to whole-file checker using same captured pin/guard.",
+    "consumption": "Validate both receipts and sum ACTUAL member-view consumedBytes plus whole-file bytes. Repeated physical bytes count again. Fail closed on either stage; no acceptance if whole pass or drift fails."
+  },
+  "sequence": [
+    "Capture pin/hash/IDs/budget/guard and reserve full-file pass before callbacks.",
+    "Call owned member compositor7311 and validate frozen closed identity receipt, counts and actual bytes within its allocated budget; preserve explicit unverified counts and nested whole-pin flagfalse.",
+    "Only after member view success, call owned whole-file checker3239 with remaining budget; require complete0..source.bytes range, actualSHA==captured expectedpin, nullcontent,closed/identitytrue,relative-matchtrue,provenance/atomic/completefalse.",
+    "Accept combined only after both succeed; preserve delegated errors/guard identity."
+  ],
+  "result": {
+    "exactKeys": [
+      "membersInspection",
+      "wholeFileCheck",
+      "consumedBytes",
+      "readCalls",
+      "sourceSpanReads",
+      "wholeFileSha256MatchedExpectedPin",
+      "plannedMemberContentsVerified",
+      "sourceReadsClosed",
+      "sourceIdentityMatched",
+      "sourceProvenanceVerified",
+      "atomicSnapshotAttested",
+      "completeInspectorAdmitted"
+    ],
+    "counters": "Actualbytes/readCalls summed across both views; sourceSpanReads=membersInspection.sourceSpanReads+1 for one complete streamed range request, not the whole pass read-call count.",
+    "freeze": "Frozen outer result with already deeply frozen nested member view and whole-file receipt; no mutable input records or payload Buffers.",
+    "wholeFileSha256MatchedExpectedPin": true,
+    "plannedMemberContentsVerified": true,
+    "sourceReadsClosed": true,
+    "sourceIdentityMatched": true,
+    "sourceProvenanceVerified": false,
+    "atomicSnapshotAttested": false,
+    "completeInspectorAdmitted": false
+  },
+  "interpretation": "Combined match is relative to captured caller-supplied expectedSHA only; it does not authenticate pin origin, prove source provenance, resolve links/unpacked content, establish expected inventory/physical closure, or grant package readiness. Existing nested header/member whole-pin-false contracts stay unchanged.",
+  "unverified": "The member view's explicit links/unpackedFiles/packedFilesUnderUnpackedDirectories counts remain unverified even when the whole physical file matches its pin.",
+  "caps": "Existing separate header/rows/plans/report array caps remain unchanged. No combined receipt65536 serialization or process peak-heap claim. No16MiB total-budget expansion; keep8MiB across both passes.",
+  "imports": "Only owned member compositor7311 and whole-file checker3239, transitively reviewed owned modules/Node builtins. No new parser/hash implementation, direct FS/process/network, or thirdparty/product/native imports.",
+  "fixtureIo": {
+    "only": "Fresh OWN private synthetic ASAR files created in this exact child by unchanged10009-byte factory, never preexisting user/package/oldfixture data.",
+    "maximumFilesPerChild": 8,
+    "maximumBytesPerChild": 1048576,
+    "maximumSingleArchiveBytes": 262144,
+    "noFactoryCapChanges": true,
+    "noCleanupOrDeletion": true,
+    "manifest": "Creation locator and full pre-SUT manifest before assertions; after hook compact identities/mutations even after expected semantic failure.",
+    "mutation": "Only one full7-guarded one-byte truncation of a NEW current-owned fixture after its member view closes and before complete-file pass opens.",
+    "noOsProcessCensus": true
+  },
+  "main": "NEW131605-byte archive, Unicode nested131073-byte member/header532 and explicit link/unpacked/ancestorflag counts. Exacttotalbudget263210=two physical coveragepasses. Match independent header/member expected digests and complete-file expectedSHAedfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68; nestedwholepinfalse, combinedrelativeMatchtrue/provenanceAtomicCompletefalse.",
+  "boundaryPlan": [
+    "Exactrequest/hash/budget/reservation preflight before callbacks.",
+    "Totalbudget onebyte below combined requirement fails member preflight after header but before member data or whole pass.",
+    "Wrong valid whole expected SHA fails complete-file pass after valid declared-member view.",
+    "Captured pin/SHA/totalbudget/guard survives callback mutation across BOTH delegated views.",
+    "Owned source drift between closed member view and complete-file pass fails identity.",
+    "A header-only empty ASAR is compared under exact56-byte two-pass budget.",
+    "Maximum totalbudget never extends full-file range or implies actual8MiB empirical read."
+  ],
+  "notEstablished": [
+    "Expected pin authenticity or source provenance",
+    "Hostile-writer atomic snapshot",
+    "Link resolution, unpacked-file verification or complete logical content coverage",
+    "Expected inventory, physical projection/closure, dependency resolution",
+    "Large headers or broader read budgets",
+    "Actual package owner/acquisition/copy/build/sign/app/native/GUI/installed/full-goal authority"
+  ],
+  "verification": "Meaningful nullstubRED then sameexactmainGREEN/newfixture; NEW exact boundary file only after concrete Root+strong review. No completed producer/test replay for docs/context/publication.",
+  "normalRetainedFileCap": 65536,
+  "wholeInventoryAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

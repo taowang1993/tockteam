@@ -1,0 +1,28 @@
+{
+  "schema": "small-asar-expected-sha256-boundary-plan/v1",
+  "testGroups": 8,
+  "freshShort17MemberArchives": 5,
+  "freshHeaderOnlyArchives": 2,
+  "totalFreshFiles": 7,
+  "fixtureMaximumFiles": 8,
+  "fixtureMaximumBytes": 1048576,
+  "fixtureMaximumSingleBytes": 262144,
+  "readerPinSha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+  "stackInstrumentation": {
+    "onlyTest": true,
+    "exactOwnedFunctionAndModulePaths": true,
+    "ambiguousOrAbsentRequiredFramesFailClosed": true,
+    "memberPostCloseCallSiteLine": 108,
+    "descriptorCloseFinallyLine": 104,
+    "wholeBeforeOpenCallSiteLine": 86,
+    "descriptorOpenLine": 87,
+    "noGuardOrdinalAssumption": true,
+    "noGlobalStackSettingChanged": true
+  },
+  "rootCorrectedLunaTextOnlyDraft": true,
+  "preEffectsDraftParserErrorNotAnObservedRed": true,
+  "producerNotExecuted": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}

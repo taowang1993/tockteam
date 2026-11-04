@@ -1,0 +1,115 @@
+{
+  "schema": "small-asar-expected-sha256-final-review/v1",
+  "head": "8b2efc632de0985a91b8b770424215ead15cbda5",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "strongReviews": {
+    "architecture": {
+      "messageOnly": true,
+      "allThreeReferencesApplied": true,
+      "noArchitectureBlocker": true,
+      "conditions": [
+        "Snapshot/freeze pin/full7/SHA andcapturebudget+guard BEFOREcallbacks.",
+        "KeepTOTAL8MiB; require>=filebytes+28, reservefilebytesbeforeinitialmembersview.",
+        "CallmembersInspectorfirstwithbudget-source.bytes; validateclosedidentityactualbytes/frozenreceipt andpreserveunverifiedcounts.",
+        "CallwholeFileCheckerwithremainingbudgetSAMEcapturedpin/guard; acceptcombinedonlyAFTERbothreceiptsvalidate.",
+        "RelativecapturedexpectedSHAcomparisonONLY; provenance/atomicity/completeInspector/packagefalse, no sourceeditorexecutionGO frommessage-onlyreview."
+      ]
+    },
+    "pretest": {
+      "references": [
+        "code simplification",
+        "security and hardening",
+        "performance optimization"
+      ],
+      "findings": [],
+      "recommendation": "No material blocker in the scope or test. Reserve complete-file pass before callbacks, validate members receipt/actual bytes, then same captured pin under remaining budget. Single planned nullstub RED on NEW private synthetic131605 fixture after Root pin checks; no further I/O or package action.",
+      "fourPinsReviewed": true,
+      "onlyFreshSyntheticRedGo": true
+    },
+    "preGreen": {
+      "references": [
+        "code simplification",
+        "security and hardening",
+        "performance optimization"
+      ],
+      "findings": [],
+      "module5398AndSyntax246Pinned": true,
+      "recommendation": "No material blocker under normalized input/trusted guard preconditions. Captured pin and full-file reservation before callbacks, sequential pinned inspectors, receipt checks and actual sum; preserve nestedwholefalse/provenanceAtomicCompletefalse. Same4733 main GREEN on NEW private131605 ASAR exact parent harness only; no additional I/O/package authority."
+    },
+    "preBoundary": {
+      "references": [
+        "code simplification",
+        "security and hardening",
+        "performance optimization"
+      ],
+      "findings": [],
+      "threeNewBoundaryFilesPinnedAsData": true,
+      "eightCasesWithinFreshFixtureCaps": true,
+      "noSpentMainReplay": true,
+      "pinnedStackPostCloseAndPreOpenWitness": true,
+      "ambiguousOrMissingRequiredFramesFailClosed": true,
+      "noGuardOrdinalAssumption": true,
+      "recommendation": "One exact first boundary run on only NEW owned synthetic fixtures under stated harness. No existing archive or package action."
+    },
+    "postExecution": {
+      "allThreeReferencesApplied": true,
+      "materialFindingCount": 0,
+      "same4733MainRedGreen": true,
+      "implementationUnchangedAfterFirstGreen": true,
+      "passingCases": 9,
+      "passingChildExecutions": 2,
+      "noAggregateRunClaim": true,
+      "boundaryFreshFiles": 7,
+      "boundaryCreationBytes": 2181,
+      "boundaryMaximumFileBytes": 417,
+      "budgetShortHeaderOnlyNoMemberOrWholeCallbacks": true,
+      "wrongExpectedShaRejectedAfterClosedMemberView": true,
+      "pinnedStackMemberPostCloseAndWholePreOpenWitness": true,
+      "ownedDrift417To416Rejected": true,
+      "provenanceAtomicityPackageWholeGoalFalse": true,
+      "noPeerEffects": true
+    }
+  },
+  "rootReview": {
+    "materialFindingCount": 0,
+    "sameCapturedSourceShaAndSevenIdsAcrossBothPasses": true,
+    "totalBudgetReservesFullFileBeforeCallbacks": true,
+    "remainingUsesActualMemberConsumption": true,
+    "onlyOwnedCompositionNoNewParserHashOrFs": true,
+    "bothExactClosedIdentityReceiptsValidated": true,
+    "nestedSpanOnlyWholePinFalseUnchanged": true,
+    "explicitUnverifiedEntryCountsPreserved": true,
+    "pinMatchDoesNotAuthenticatePinOrProvenance": true,
+    "pinnedStackWitnessOnlyInTestNoGuardOrdinalAssumption": true,
+    "lunaDraftCorrectedBeforeEffects": true,
+    "noFreshRuntimeBinaryBodyHashClaim": true
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 60,
+    "currentPrivate": 47
+  },
+  "passingCases": 9,
+  "passingChildExecutions": 2,
+  "noAggregateRunClaim": true,
+  "finiteCombinedSyntheticEvidenceAccepted": true,
+  "wholeFileSha256MatchedExpectedPinInFreshSyntheticTests": true,
+  "wholeInventoryAdmitted": false,
+  "finalSelectionAdmitted": false,
+  "actualDependencyResolution": false,
+  "sourcePayloadProvenanceAttested": false,
+  "sourceProjectionAdmitted": false,
+  "physicalClosureAdmitted": false,
+  "copyOrMaterializationAdmitted": false,
+  "copyEligible": false,
+  "completeInspectorAdmitted": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false,
+  "normalRetainedFileCap": 65536,
+  "producerOrTestsReplayed": false
+}

@@ -1,0 +1,657 @@
+{
+  "schema": "small-asar-expected-sha256-main-tdd-history/v1",
+  "head": "8b2efc632de0985a91b8b770424215ead15cbda5",
+  "commonParentBootstrap": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { execFileSync } from 'node:child_process'\nimport { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'\nimport { basename, dirname, join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'\nassert.equal(process.argv.length, 1)\nassert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))\nassert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')\nassert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])\nconst hash = bytes => createHash('sha256').update(bytes).digest('hex')\nconst full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))\nconst helperName = 'saved-menu-snapshot-custody-prepare.mjs'\nconst helperPath = join(work, helperName)\nconst helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'\nconst folderIdentity = () => {\n  assert.equal(realpathSync(work), work)\n  const stat = lstatSync(work, { bigint: true })\n  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)\n  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))\n}\nconst bootstrapFolder = folderIdentity()\nfunction bootstrapHelper() {\n  assert.deepEqual(folderIdentity(), bootstrapFolder)\n  assert.equal(realpathSync(helperPath), helperPath)\n  const before = lstatSync(helperPath, { bigint: true })\n  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)\n  assert.equal(before.size, 12476n)\n  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)\n  const errors = []\n  try {\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    const buffer = Buffer.alloc(12477)\n    let total = 0\n    while (total < buffer.length) {\n      const count = readSync(fd, buffer, total, buffer.length - total, null)\n      if (count === 0) break\n      total += count\n    }\n    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)\n    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)\n    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)\n    assert.deepEqual(folderIdentity(), bootstrapFolder)\n  } catch (error) { errors.push(error) }\n  try { closeSync(fd) } catch (error) { errors.push(error) }\n  if (errors.length === 1) throw errors[0]\n  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })\n  return identity\n}\nconst helperIdentity = bootstrapHelper()\nconst { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)\nassert.deepEqual(bootstrapHelper(), helperIdentity)\n\n\nfunction saveNew(name, content) {\n assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\\n'))\n const bytes=Buffer.from(content),path=join(work,name)\n assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})\n const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]\n let identity\n try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}\n try{closeSync(fd)}catch(error){errors.push(error)}\n if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})\n const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)\n assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)\n return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}\n}\n\nconst gitConfig={\"path\":\"/Users/taowang/projects/tockteam/.git/config\",\"bytes\":1257,\"sha256\":\"75738af72510098712bfa54c54e130401f02debccc91842f05ee0b0e08ca27ab\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"330292769\",\"uid\":\"501\",\"mode\":\"33188\",\"size\":\"1257\",\"mtimeNs\":\"1790957222709405896\",\"ctimeNs\":\"1790957222709473146\"}};\nconst gitEnvironment={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_ATTR_NOSYSTEM:'1',GIT_TERMINAL_PROMPT:'0',GIT_NO_REPLACE_OBJECTS:'1',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'};\nconst gitBase=['--no-pager','--no-optional-locks','--literal-pathspecs','--git-dir='+join(repo,'.git'),'--work-tree='+repo,'-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath=/dev/null','-c','core.attributesFile=/dev/null','-c','core.pager=cat','-c','color.ui=false'];\nfunction checkGitConfig(){const f=checkedFile(gitConfig.path,65536);assert.equal(f.bytes,gitConfig.bytes);assert.equal(f.sha256,gitConfig.sha256);assert.deepEqual(f.identity,gitConfig.identity)}\nfunction git(args,maxBuffer=65536,extraEnv={}){checkGitConfig();const result=execFileSync('/usr/bin/git',[...gitBase,...args],{cwd:repo,env:{...gitEnvironment,...extraEnv},maxBuffer,timeout:30000});checkGitConfig();return result}\n\n\n",
+  "exactParentWrapperTemplate": "\nconst p=__SPAN_CONFIG__;\nfunction check(pin){assert.equal(dirname(pin.path),work);assert.equal(basename(pin.path),pin.name);assert.ok(pin.bytes>0&&pin.bytes<=65536);const f=checkedFile(pin.path,65536);assert.equal(f.bytes,pin.bytes);assert.equal(f.sha256,pin.sha256);assert.deepEqual(f.identity,pin.identity);return f;}\nassert.ok(p.tests.length>=1&&p.tests.length<=2);assert.equal(new Set(p.tests.map(t=>t.path)).size,p.tests.length);for(const pin of[p.module,...p.protectedInputs,...p.tests])check(pin);\nconst runtimeIdentity={dev:'16777234',ino:'469485738',uid:'501',mode:'33261',size:'121911744',mtimeNs:'1787733929000000000',ctimeNs:'1792374337724547415'};assert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);\nconst expectedEnv={HOME:'/Users/taowang',PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C',NODE_DISABLE_COMPILE_CACHE:'1',__CF_USER_TEXT_ENCODING:'0x1F5:0x0:0x52'};assert.deepEqual(Object.keys(process.env).sort(),Object.keys(expectedEnv).sort());for(const[k,v]of Object.entries(expectedEnv))assert.equal(process.env[k],v);\nassert.equal(git(['rev-parse','HEAD']).toString().trim(),'8b2efc632de0985a91b8b770424215ead15cbda5');assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);\nassert.throws(()=>lstatSync(join(work,p.rawName)),{code:'ENOENT'});\nconst args=['--test','--test-reporter=tap','--test-concurrency=4','--test-timeout=30000',...p.tests.map(t=>t.path)],{spawnSync}=await import('node:child_process');\nconst result=spawnSync(process.execPath,args,{cwd:work,env:process.env,maxBuffer:16384,timeout:30000}),stdout=(result.stdout??Buffer.alloc(0)).toString('utf8'),stderr=(result.stderr??Buffer.alloc(0)).toString('utf8');\nconst data={schema:'small-asar-expected-sha256-test-raw/v1',phase:p.phase,module:p.module,tests:p.tests,node:{path:process.execPath,version:process.version,identity:runtimeIdentity,freshBinaryBodyHashClaim:false},args,status:result.status,signal:result.signal,error:result.error?{name:result.error.name,message:String(result.error.message).slice(0,1024),code:result.error.code??null}:null,stdout,stderr,actualChildPid:result.pid??null,actualChildTerminalAndRetired:true,rawSavedBeforeAcceptanceAssertions:true,exactTestFilesOnly:true,noProductOrThirdPartyCodeLoaded:true,noOriginalHelperSourceQuery:true,onlyFreshOwnedSyntheticFiles:true,preexistingUserOrPackageFileRead:false,noOldFixtureOpened:true,noCleanupOrDeletion:true,normalRetainedFileCap:65536,actualPackageOwnerGo:false,wholeGoalComplete:false};\nconst text=JSON.stringify(data,null,2)+'\\n';assert.ok(Buffer.byteLength(text)<=65536);const raw=saveNew(p.rawName,text);console.log(JSON.stringify({raw}));assert.equal(result.error,undefined);assert.equal(result.status,p.expectedStatus);assert.equal(result.signal,null);assert.equal(stderr,'');\nfor(const[label,count]of Object.entries({tests:p.expectedTests,pass:p.expectedPass,fail:p.expectedFail,cancelled:0,skipped:0}))assert.match(stdout,new RegExp('^# '+label+' '+count+'$','m'));\nif(p.expectedStatus===1){assert.match(stdout,/ERR_ASSERTION/);assert.ok(stdout.includes(p.expectedFailureMessage),'Expected semantic test assertion missing');}\nfor(const pin of[p.module,...p.protectedInputs,...p.tests])check(pin);assert.deepEqual(full(lstatSync(process.execPath,{bigint:true})),runtimeIdentity);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']).length,0);console.log(stdout);console.log(JSON.stringify({phase:p.phase,acceptedExpectedOutcome:true,module:p.module,tests:p.expectedTests,passed:p.expectedPass,failed:p.expectedFail,raw}));\n",
+  "redConfig": {
+    "phase": "RED01",
+    "module": {
+      "name": "launcher-package-small-asar-expected-sha256-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.mjs",
+      "bytes": 72,
+      "sha256": "31e50fffd5e5fcfd6ee94bb497c40200bcd4f474acbd5b41becb64c8ee2d8fd4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521998797",
+        "uid": "501",
+        "mode": "33152",
+        "size": "72",
+        "mtimeNs": "1793777268213330637",
+        "ctimeNs": "1793777268213330637"
+      }
+    },
+    "protectedInputs": [
+      {
+        "name": "launcher-package-small-asar-expected-sha256-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-scope-01.json",
+        "bytes": 7279,
+        "sha256": "d37129db7f636dffbc456b2e8cc335222fc5cabf1e5aac89ea7d0e49d6eb2349",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521998686",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7279",
+          "mtimeNs": "1793776923442926751",
+          "ctimeNs": "1793776923442926751"
+        }
+      },
+      {
+        "name": "launcher-package-asar-member-digest-oracle-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-digest-oracle-01.json",
+        "bytes": 1724,
+        "sha256": "9d5e3f8ce49cf35249daab082045cb1d98c4baf9902225019d3bbc6922c1c0ec",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521991901",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1724",
+          "mtimeNs": "1793769309775626978",
+          "ctimeNs": "1793769309775626978"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-header-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.mjs",
+        "bytes": 3879,
+        "sha256": "e484b12bb613fce9cb76c180b1dadc81a222d28bd0024834e4eef4d1ed89f46e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521983904",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3879",
+          "mtimeNs": "1793765995469109508",
+          "ctimeNs": "1793765995469109508"
+        }
+      },
+      {
+        "name": "launcher-package-pinned-span-reader-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+        "bytes": 7788,
+        "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521978307",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7788",
+          "mtimeNs": "1793759031939584004",
+          "ctimeNs": "1793759031939584004"
+        }
+      },
+      {
+        "name": "launcher-package-asar-header-frame-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.mjs",
+        "bytes": 1819,
+        "sha256": "7408b25a5eb58355159c7c07771f3fe625182fda8cf3f6ba400861217157c192",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521979985",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1819",
+          "mtimeNs": "1793760865147214251",
+          "ctimeNs": "1793760865147214251"
+        }
+      },
+      {
+        "name": "launcher-package-asar-header-json-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-json-01.mjs",
+        "bytes": 2577,
+        "sha256": "bced3f1deb5a9c1123b2b9eab8756eaecb842abd20906dc0f98f527a189898c4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521980887",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2577",
+          "mtimeNs": "1793761696370910919",
+          "ctimeNs": "1793761696370910919"
+        }
+      },
+      {
+        "name": "launcher-package-asar-entry-rows-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+        "bytes": 4808,
+        "sha256": "9d95e410e861b17c6b41b58990eade868b048f30c85de62c438ebecc3342dff8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521982093",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4808",
+          "mtimeNs": "1793763306053388738",
+          "ctimeNs": "1793763306053388738"
+        }
+      },
+      {
+        "name": "launcher-package-asar-entry-span-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+        "bytes": 2034,
+        "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521976382",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2034",
+          "mtimeNs": "1793755871678744526",
+          "ctimeNs": "1793755871678744526"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-fixture-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-fixture-01.mjs",
+        "bytes": 10009,
+        "sha256": "8709dc7cce4f217258ec6709b54537081d55a63579f5f13dba0571e10d2c768c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521983834",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10009",
+          "mtimeNs": "1793765518504935765",
+          "ctimeNs": "1793765518504935765"
+        }
+      },
+      {
+        "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+        "bytes": 2665,
+        "sha256": "95bf2dc4cf53dc3237ddea3f642a65108accc9e5c014ee9281b0d9dc4c7c70b2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521993205",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2665",
+          "mtimeNs": "1793770953171251421",
+          "ctimeNs": "1793770953171251421"
+        }
+      },
+      {
+        "name": "launcher-package-asar-member-verifier-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-verifier-01.mjs",
+        "bytes": 5144,
+        "sha256": "5d5cacf2771f70ec57f9609d26b90816992713e968d42b4082f5198ff18a1f72",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521991937",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5144",
+          "mtimeNs": "1793769649656848765",
+          "ctimeNs": "1793769649656848765"
+        }
+      },
+      {
+        "name": "launcher-package-asar-integrity-declaration-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+        "bytes": 2195,
+        "sha256": "092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990275",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2195",
+          "mtimeNs": "1793768221639083886",
+          "ctimeNs": "1793768221639083886"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-members-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.mjs",
+        "bytes": 7311,
+        "sha256": "e763ec0f9ef1b9405814e0cbb99a8e0e5a9cecc9e7717754d693b3f15d2c421c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521994363",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7311",
+          "mtimeNs": "1793772162679010284",
+          "ctimeNs": "1793772162679010284"
+        }
+      },
+      {
+        "name": "launcher-package-whole-file-sha256-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs",
+        "bytes": 3239,
+        "sha256": "fe7a2d4c1f8cf3b9ba320b9750aab2b3f18783a316e5306ae545d4e37cfef776",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521996698",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3239",
+          "mtimeNs": "1793774890194950445",
+          "ctimeNs": "1793774890194950445"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-expected-sha256-pretest-syntax-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-pretest-syntax-01.json",
+        "bytes": 450,
+        "sha256": "678a85d87a9218e2750197cad72338298bff6768b006479170716981babe401f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521998799",
+          "uid": "501",
+          "mode": "33152",
+          "size": "450",
+          "mtimeNs": "1793777268265497217",
+          "ctimeNs": "1793777268265497217"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "name": "launcher-package-small-asar-expected-sha256-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.test.mjs",
+        "bytes": 4733,
+        "sha256": "7267913d780b04e4915053401cd88c52a4ec60fba2bad28ea0484f22d0ecdc6d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521998798",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4733",
+          "mtimeNs": "1793777268217700046",
+          "ctimeNs": "1793777268217700046"
+        }
+      }
+    ],
+    "rawName": "launcher-package-small-asar-expected-sha256-red-01.json",
+    "expectedStatus": 1,
+    "expectedTests": 1,
+    "expectedPass": 0,
+    "expectedFail": 1,
+    "expectedFailureMessage": "The combined inspector must validate both the member view and complete-file expected SHA"
+  },
+  "greenConfig": {
+    "phase": "GREEN01",
+    "module": {
+      "name": "launcher-package-small-asar-expected-sha256-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.mjs",
+      "bytes": 5398,
+      "sha256": "583107f4dfaedd6166eff243a44027882202e01d6d2bd84bfe27452984be8ece",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521998797",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5398",
+        "mtimeNs": "1793781972976951154",
+        "ctimeNs": "1793781972976951154"
+      }
+    },
+    "protectedInputs": [
+      {
+        "name": "launcher-package-small-asar-expected-sha256-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-scope-01.json",
+        "bytes": 7279,
+        "sha256": "d37129db7f636dffbc456b2e8cc335222fc5cabf1e5aac89ea7d0e49d6eb2349",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521998686",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7279",
+          "mtimeNs": "1793776923442926751",
+          "ctimeNs": "1793776923442926751"
+        }
+      },
+      {
+        "name": "launcher-package-asar-member-digest-oracle-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-digest-oracle-01.json",
+        "bytes": 1724,
+        "sha256": "9d5e3f8ce49cf35249daab082045cb1d98c4baf9902225019d3bbc6922c1c0ec",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521991901",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1724",
+          "mtimeNs": "1793769309775626978",
+          "ctimeNs": "1793769309775626978"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-header-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-header-01.mjs",
+        "bytes": 3879,
+        "sha256": "e484b12bb613fce9cb76c180b1dadc81a222d28bd0024834e4eef4d1ed89f46e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521983904",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3879",
+          "mtimeNs": "1793765995469109508",
+          "ctimeNs": "1793765995469109508"
+        }
+      },
+      {
+        "name": "launcher-package-pinned-span-reader-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+        "bytes": 7788,
+        "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521978307",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7788",
+          "mtimeNs": "1793759031939584004",
+          "ctimeNs": "1793759031939584004"
+        }
+      },
+      {
+        "name": "launcher-package-asar-header-frame-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.mjs",
+        "bytes": 1819,
+        "sha256": "7408b25a5eb58355159c7c07771f3fe625182fda8cf3f6ba400861217157c192",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521979985",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1819",
+          "mtimeNs": "1793760865147214251",
+          "ctimeNs": "1793760865147214251"
+        }
+      },
+      {
+        "name": "launcher-package-asar-header-json-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-json-01.mjs",
+        "bytes": 2577,
+        "sha256": "bced3f1deb5a9c1123b2b9eab8756eaecb842abd20906dc0f98f527a189898c4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521980887",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2577",
+          "mtimeNs": "1793761696370910919",
+          "ctimeNs": "1793761696370910919"
+        }
+      },
+      {
+        "name": "launcher-package-asar-entry-rows-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-rows-01.mjs",
+        "bytes": 4808,
+        "sha256": "9d95e410e861b17c6b41b58990eade868b048f30c85de62c438ebecc3342dff8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521982093",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4808",
+          "mtimeNs": "1793763306053388738",
+          "ctimeNs": "1793763306053388738"
+        }
+      },
+      {
+        "name": "launcher-package-asar-entry-span-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-entry-span-01.mjs",
+        "bytes": 2034,
+        "sha256": "df75a207c73dcce8ee96938a017cc964059976c4e8d84b60e4e2f2697c42bf4e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521976382",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2034",
+          "mtimeNs": "1793755871678744526",
+          "ctimeNs": "1793755871678744526"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-fixture-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-fixture-01.mjs",
+        "bytes": 10009,
+        "sha256": "8709dc7cce4f217258ec6709b54537081d55a63579f5f13dba0571e10d2c768c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521983834",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10009",
+          "mtimeNs": "1793765518504935765",
+          "ctimeNs": "1793765518504935765"
+        }
+      },
+      {
+        "name": "launcher-package-asar-packed-integrity-plan-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-packed-integrity-plan-01.mjs",
+        "bytes": 2665,
+        "sha256": "95bf2dc4cf53dc3237ddea3f642a65108accc9e5c014ee9281b0d9dc4c7c70b2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521993205",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2665",
+          "mtimeNs": "1793770953171251421",
+          "ctimeNs": "1793770953171251421"
+        }
+      },
+      {
+        "name": "launcher-package-asar-member-verifier-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-member-verifier-01.mjs",
+        "bytes": 5144,
+        "sha256": "5d5cacf2771f70ec57f9609d26b90816992713e968d42b4082f5198ff18a1f72",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521991937",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5144",
+          "mtimeNs": "1793769649656848765",
+          "ctimeNs": "1793769649656848765"
+        }
+      },
+      {
+        "name": "launcher-package-asar-integrity-declaration-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-integrity-declaration-01.mjs",
+        "bytes": 2195,
+        "sha256": "092c68e7e8a87512c9cfc849673046854488d76ff097c7a8cc679b0c91ce0084",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521990275",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2195",
+          "mtimeNs": "1793768221639083886",
+          "ctimeNs": "1793768221639083886"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-members-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-members-01.mjs",
+        "bytes": 7311,
+        "sha256": "e763ec0f9ef1b9405814e0cbb99a8e0e5a9cecc9e7717754d693b3f15d2c421c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521994363",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7311",
+          "mtimeNs": "1793772162679010284",
+          "ctimeNs": "1793772162679010284"
+        }
+      },
+      {
+        "name": "launcher-package-whole-file-sha256-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-whole-file-sha256-01.mjs",
+        "bytes": 3239,
+        "sha256": "fe7a2d4c1f8cf3b9ba320b9750aab2b3f18783a316e5306ae545d4e37cfef776",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521996698",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3239",
+          "mtimeNs": "1793774890194950445",
+          "ctimeNs": "1793774890194950445"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-expected-sha256-pretest-syntax-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-pretest-syntax-01.json",
+        "bytes": 450,
+        "sha256": "678a85d87a9218e2750197cad72338298bff6768b006479170716981babe401f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521998799",
+          "uid": "501",
+          "mode": "33152",
+          "size": "450",
+          "mtimeNs": "1793777268265497217",
+          "ctimeNs": "1793777268265497217"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-expected-sha256-stub-before-green-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-stub-before-green-01.mjs",
+        "bytes": 72,
+        "sha256": "31e50fffd5e5fcfd6ee94bb497c40200bcd4f474acbd5b41becb64c8ee2d8fd4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522006474",
+          "uid": "501",
+          "mode": "33152",
+          "size": "72",
+          "mtimeNs": "1793781972972076938",
+          "ctimeNs": "1793781972972076938"
+        }
+      },
+      {
+        "name": "launcher-package-small-asar-expected-sha256-implementation-syntax-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-implementation-syntax-01.json",
+        "bytes": 246,
+        "sha256": "67e95fcfffb24dfd494ccbcd362bb98794a0e1ec99123a92ecc0e167f2f45be6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522006475",
+          "uid": "501",
+          "mode": "33152",
+          "size": "246",
+          "mtimeNs": "1793781973005777037",
+          "ctimeNs": "1793781973005777037"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "name": "launcher-package-small-asar-expected-sha256-01.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.test.mjs",
+        "bytes": 4733,
+        "sha256": "7267913d780b04e4915053401cd88c52a4ec60fba2bad28ea0484f22d0ecdc6d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521998798",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4733",
+          "mtimeNs": "1793777268217700046",
+          "ctimeNs": "1793777268217700046"
+        }
+      }
+    ],
+    "rawName": "launcher-package-small-asar-expected-sha256-green-01.json",
+    "expectedStatus": 0,
+    "expectedTests": 1,
+    "expectedPass": 1,
+    "expectedFail": 0,
+    "expectedFailureMessage": "The combined inspector must validate both the member view and complete-file expected SHA"
+  },
+  "actualScopeWriterReturn": {
+    "chunk_id": "03f88c",
+    "wall_time_seconds": 0.000005916,
+    "exit_code": 0,
+    "original_token_count": 110,
+    "output": "{\"scope\":{\"name\":\"launcher-package-small-asar-expected-sha256-scope-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-scope-01.json\",\"bytes\":7279,\"sha256\":\"d37129db7f636dffbc456b2e8cc335222fc5cabf1e5aac89ea7d0e49d6eb2349\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521998686\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7279\",\"mtimeNs\":\"1793776923442926751\",\"ctimeNs\":\"1793776923442926751\"}}}\n"
+  },
+  "actualStubAndMainWriterReturn": {
+    "chunk_id": "e27892",
+    "wall_time_seconds": 0.00000525,
+    "exit_code": 0,
+    "original_token_count": 328,
+    "output": "{\"module\":{\"name\":\"launcher-package-small-asar-expected-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.mjs\",\"bytes\":72,\"sha256\":\"31e50fffd5e5fcfd6ee94bb497c40200bcd4f474acbd5b41becb64c8ee2d8fd4\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521998797\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"72\",\"mtimeNs\":\"1793777268213330637\",\"ctimeNs\":\"1793777268213330637\"}},\"test\":{\"name\":\"launcher-package-small-asar-expected-sha256-01.test.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.test.mjs\",\"bytes\":4733,\"sha256\":\"7267913d780b04e4915053401cd88c52a4ec60fba2bad28ea0484f22d0ecdc6d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521998798\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4733\",\"mtimeNs\":\"1793777268217700046\",\"ctimeNs\":\"1793777268217700046\"}},\"syntax\":{\"name\":\"launcher-package-small-asar-expected-sha256-pretest-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-pretest-syntax-01.json\",\"bytes\":450,\"sha256\":\"678a85d87a9218e2750197cad72338298bff6768b006479170716981babe401f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521998799\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"450\",\"mtimeNs\":\"1793777268265497217\",\"ctimeNs\":\"1793777268265497217\"}}}\n"
+  },
+  "actualRedReturn": {
+    "chunk_id": "bee1bc",
+    "wall_time_seconds": 0.248994875,
+    "exit_code": 0,
+    "original_token_count": 1038,
+    "output": "{\"raw\":{\"name\":\"launcher-package-small-asar-expected-sha256-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-red-01.json\",\"bytes\":5326,\"sha256\":\"a7ba23a8786e5f67fcdfad63674ee99052b7be78cf0282653330a7792334adc9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006263\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5326\",\"mtimeNs\":\"1793781912569517856\",\"ctimeNs\":\"1793781912569517856\"}}}\nTAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-693LVj\",\"fixtureRetained\":true}\n# {\"fixtureBeforeCombinedCheck\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-693LVj\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006261\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793781912554747875\",\"ctimeNs\":\"1793781912554747875\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-693LVj/archive.asar\",\"bytes\":131605,\"sha256\":\"edfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006262\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793781912556707320\",\"ctimeNs\":\"1793781912556707320\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006262\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793781912556707320\",\"ctimeNs\":\"1793781912556707320\"},\"expected\":{\"headerSize\":524,\"headerEnd\":532,\"jsonBytes\":515,\"paddingBytes\":1,\"payloadBytes\":131073,\"headerSha256\":\"96c2da22829acbcf806ad4b7540bf3489f0a83134f177d49dfd902af22e29b50\",\"headerJsonSha256\":\"67ff44a1f3cfe0e34da3e9acfcd1d7b1104d89a3fce4c32605fdf84176273cb0\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131605,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-693LVj\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006262\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793781912556707320\",\"ctimeNs\":\"1793781912556707320\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: combines inspected members and a complete expected-SHA pass under one reserved budget\nnot ok 1 - combines inspected members and a complete expected-SHA pass under one reserved budget\n  ---\n  duration_ms: 10.237333\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.test.mjs:11:1'\n  failureType: 'testCodeFailure'\n  error: 'The combined inspector must validate both the member view and complete-file expected SHA'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.test.mjs:25:10)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.start (node:internal/test_runner/test:1257:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.989083\n\n{\"phase\":\"RED01\",\"acceptedExpectedOutcome\":true,\"module\":{\"name\":\"launcher-package-small-asar-expected-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.mjs\",\"bytes\":72,\"sha256\":\"31e50fffd5e5fcfd6ee94bb497c40200bcd4f474acbd5b41becb64c8ee2d8fd4\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521998797\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"72\",\"mtimeNs\":\"1793777268213330637\",\"ctimeNs\":\"1793777268213330637\"}},\"tests\":1,\"passed\":0,\"failed\":1,\"raw\":{\"name\":\"launcher-package-small-asar-expected-sha256-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-red-01.json\",\"bytes\":5326,\"sha256\":\"a7ba23a8786e5f67fcdfad63674ee99052b7be78cf0282653330a7792334adc9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006263\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5326\",\"mtimeNs\":\"1793781912569517856\",\"ctimeNs\":\"1793781912569517856\"}}}\n"
+  },
+  "actualImplementationWriterReturn": {
+    "chunk_id": "31521a",
+    "wall_time_seconds": 0.118486083,
+    "exit_code": 0,
+    "original_token_count": 339,
+    "output": "{\"preimage\":{\"name\":\"launcher-package-small-asar-expected-sha256-stub-before-green-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-stub-before-green-01.mjs\",\"bytes\":72,\"sha256\":\"31e50fffd5e5fcfd6ee94bb497c40200bcd4f474acbd5b41becb64c8ee2d8fd4\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006474\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"72\",\"mtimeNs\":\"1793781972972076938\",\"ctimeNs\":\"1793781972972076938\"}},\"module\":{\"name\":\"launcher-package-small-asar-expected-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.mjs\",\"bytes\":5398,\"sha256\":\"583107f4dfaedd6166eff243a44027882202e01d6d2bd84bfe27452984be8ece\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521998797\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5398\",\"mtimeNs\":\"1793781972976951154\",\"ctimeNs\":\"1793781972976951154\"}},\"syntax\":{\"name\":\"launcher-package-small-asar-expected-sha256-implementation-syntax-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-implementation-syntax-01.json\",\"bytes\":246,\"sha256\":\"67e95fcfffb24dfd494ccbcd362bb98794a0e1ec99123a92ecc0e167f2f45be6\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006475\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"246\",\"mtimeNs\":\"1793781973005777037\",\"ctimeNs\":\"1793781973005777037\"}}}\n"
+  },
+  "actualGreenReturn": {
+    "chunk_id": "574978",
+    "wall_time_seconds": 0.152363041,
+    "exit_code": 0,
+    "original_token_count": 977,
+    "output": "{\"raw\":{\"name\":\"launcher-package-small-asar-expected-sha256-green-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-green-01.json\",\"bytes\":5099,\"sha256\":\"7b2bb47e1a289cce551f333106aaf566ada39d927a0b50ddf6dabd625aec88e3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006552\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5099\",\"mtimeNs\":\"1793782066711841002\",\"ctimeNs\":\"1793782066711841002\"}}}\nTAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE\",\"fixtureRetained\":true}\n# {\"fixtureBeforeCombinedCheck\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006550\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793782066693182212\",\"ctimeNs\":\"1793782066693182212\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE/archive.asar\",\"bytes\":131605,\"sha256\":\"edfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006551\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793782066694703994\",\"ctimeNs\":\"1793782066694703994\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006551\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793782066694703994\",\"ctimeNs\":\"1793782066694703994\"},\"expected\":{\"headerSize\":524,\"headerEnd\":532,\"jsonBytes\":515,\"paddingBytes\":1,\"payloadBytes\":131073,\"headerSha256\":\"96c2da22829acbcf806ad4b7540bf3489f0a83134f177d49dfd902af22e29b50\",\"headerJsonSha256\":\"67ff44a1f3cfe0e34da3e9acfcd1d7b1104d89a3fce4c32605fdf84176273cb0\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131605,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"combinedCheck\":{\"headerBytes\":532,\"memberBytes\":131073,\"completeFileBytes\":131605,\"consumedBytes\":263210,\"memberSha256\":\"dd84db969f4ff2abb79c8c2fbc06e8d8e02c46d6481c958e057f7ad7a24c58a7\",\"wholeSha256\":\"edfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68\",\"unverifiedCounts\":{\"links\":1,\"unpackedFiles\":1,\"packedFilesUnderUnpackedDirectories\":1},\"matchExpectedPin\":true,\"sourceProvenanceVerified\":false,\"atomicSnapshotAttested\":false,\"completeInspectorAdmitted\":false},\"guardCalls\":42}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006551\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793782066694703994\",\"ctimeNs\":\"1793782066694703994\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: combines inspected members and a complete expected-SHA pass under one reserved budget\nok 1 - combines inspected members and a complete expected-SHA pass under one reserved budget\n  ---\n  duration_ms: 15.833791\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.174416\n\n{\"phase\":\"GREEN01\",\"acceptedExpectedOutcome\":true,\"module\":{\"name\":\"launcher-package-small-asar-expected-sha256-01.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.mjs\",\"bytes\":5398,\"sha256\":\"583107f4dfaedd6166eff243a44027882202e01d6d2bd84bfe27452984be8ece\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521998797\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5398\",\"mtimeNs\":\"1793781972976951154\",\"ctimeNs\":\"1793781972976951154\"}},\"tests\":1,\"passed\":1,\"failed\":0,\"raw\":{\"name\":\"launcher-package-small-asar-expected-sha256-green-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-green-01.json\",\"bytes\":5099,\"sha256\":\"7b2bb47e1a289cce551f333106aaf566ada39d927a0b50ddf6dabd625aec88e3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006552\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5099\",\"mtimeNs\":\"1793782066711841002\",\"ctimeNs\":\"1793782066711841002\"}}}\n"
+  },
+  "strongPretest": {
+    "references": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "findings": [],
+    "recommendation": "No material blocker in the scope or test. Reserve complete-file pass before callbacks, validate members receipt/actual bytes, then same captured pin under remaining budget. Single planned nullstub RED on NEW private synthetic131605 fixture after Root pin checks; no further I/O or package action.",
+    "fourPinsReviewed": true,
+    "onlyFreshSyntheticRedGo": true
+  },
+  "strongPreGreen": {
+    "references": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "findings": [],
+    "module5398AndSyntax246Pinned": true,
+    "recommendation": "No material blocker under normalized input/trusted guard preconditions. Captured pin and full-file reservation before callbacks, sequential pinned inspectors, receipt checks and actual sum; preserve nestedwholefalse/provenanceAtomicCompletefalse. Same4733 main GREEN on NEW private131605 ASAR exact parent harness only; no additional I/O/package authority."
+  },
+  "rootPretest": {
+    "references": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "findings": [],
+    "scope": "One fresh synthetic131605-byte ASAR, unchanged4733 main,72 nullstub; no imports of product/thirdparty; fixed8MiB total/64KiB retained caps,15 guarded metadata/code/oracle/syntax pins, exact test args, expected semantic null return assertion, raw persisted before assertions, no actual package authority.",
+    "effectGoPendingStrong": true
+  },
+  "rootImplementation": {
+    "references": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "findings": [],
+    "codeCharacters": 5398,
+    "notes": "Only2owned imports; same immutable selected source/hash/7IDs plus captured budget/guard across both synchronous calls. Reserve full-file bytes before callbacks; validate exact15frozen member receipt/partial counts/scalar accounting; then exact11 whole receipt, complete range/capturedSHA/nullbody/flags.8MiB total kept; no directFS/parser/hashcopy/combinedserializationclaim. Errors propagate. Trusted internal components deepfreeze descendants; no duplicate traversal."
+  },
+  "genuineCycles": {
+    "new": 1,
+    "global": 60,
+    "currentPrivate": 47
+  },
+  "sameMain4733Bytes": true,
+  "noCompletedProducerReplay": true,
+  "noActualPackageAuthority": true,
+  "normalRetainedFileCap": 65536
+}

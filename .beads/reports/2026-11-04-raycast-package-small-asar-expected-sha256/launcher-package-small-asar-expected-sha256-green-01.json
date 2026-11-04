@@ -1,0 +1,75 @@
+{
+  "schema": "small-asar-expected-sha256-test-raw/v1",
+  "phase": "GREEN01",
+  "module": {
+    "name": "launcher-package-small-asar-expected-sha256-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.mjs",
+    "bytes": 5398,
+    "sha256": "583107f4dfaedd6166eff243a44027882202e01d6d2bd84bfe27452984be8ece",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521998797",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5398",
+      "mtimeNs": "1793781972976951154",
+      "ctimeNs": "1793781972976951154"
+    }
+  },
+  "tests": [
+    {
+      "name": "launcher-package-small-asar-expected-sha256-01.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.test.mjs",
+      "bytes": 4733,
+      "sha256": "7267913d780b04e4915053401cd88c52a4ec60fba2bad28ea0484f22d0ecdc6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521998798",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4733",
+        "mtimeNs": "1793777268217700046",
+        "ctimeNs": "1793777268217700046"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "freshBinaryBodyHashClaim": false
+  },
+  "args": [
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=4",
+    "--test-timeout=30000",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-small-asar-expected-sha256-01.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# {\"fixtureRootCreated\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE\",\"fixtureRetained\":true}\n# {\"fixtureBeforeCombinedCheck\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE\",\"rootIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006550\",\"uid\":\"501\",\"mode\":\"16832\",\"size\":\"96\",\"mtimeNs\":\"1793782066693182212\",\"ctimeNs\":\"1793782066693182212\"},\"sourcePin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE/archive.asar\",\"bytes\":131605,\"sha256\":\"edfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522006551\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793782066694703994\",\"ctimeNs\":\"1793782066694703994\"}},\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006551\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793782066694703994\",\"ctimeNs\":\"1793782066694703994\"},\"expected\":{\"headerSize\":524,\"headerEnd\":532,\"jsonBytes\":515,\"paddingBytes\":1,\"payloadBytes\":131073,\"headerSha256\":\"96c2da22829acbcf806ad4b7540bf3489f0a83134f177d49dfd902af22e29b50\",\"headerJsonSha256\":\"67ff44a1f3cfe0e34da3e9acfcd1d7b1104d89a3fce4c32605fdf84176273cb0\"},\"mutations\":[],\"fileCount\":1,\"totalSyntheticBytes\":131605,\"creationShaReadbackClaim\":false},\"fixtureRetained\":true}\n# {\"combinedCheck\":{\"headerBytes\":532,\"memberBytes\":131073,\"completeFileBytes\":131605,\"consumedBytes\":263210,\"memberSha256\":\"dd84db969f4ff2abb79c8c2fbc06e8d8e02c46d6481c958e057f7ad7a24c58a7\",\"wholeSha256\":\"edfa2d6867d384856fc403af168b2bff6d06c884ea6dcc4113e3fdf621c52c68\",\"unverifiedCounts\":{\"links\":1,\"unpackedFiles\":1,\"packedFilesUnderUnpackedDirectories\":1},\"matchExpectedPin\":true,\"sourceProvenanceVerified\":false,\"atomicSnapshotAttested\":false,\"completeInspectorAdmitted\":false},\"guardCalls\":42}\n# {\"fixtureFinal\":{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-small-asar-fixture-ivUgHE\",\"currentOwnedIdentity\":{\"dev\":\"16777234\",\"ino\":\"522006551\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"131605\",\"mtimeNs\":\"1793782066694703994\",\"ctimeNs\":\"1793782066694703994\"},\"mutations\":[]},\"fixtureRetained\":true}\n# Subtest: combines inspected members and a complete expected-SHA pass under one reserved budget\nok 1 - combines inspected members and a complete expected-SHA pass under one reserved budget\n  ---\n  duration_ms: 15.833791\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.174416\n",
+  "stderr": "",
+  "actualChildPid": 1561,
+  "actualChildTerminalAndRetired": true,
+  "rawSavedBeforeAcceptanceAssertions": true,
+  "exactTestFilesOnly": true,
+  "noProductOrThirdPartyCodeLoaded": true,
+  "noOriginalHelperSourceQuery": true,
+  "onlyFreshOwnedSyntheticFiles": true,
+  "preexistingUserOrPackageFileRead": false,
+  "noOldFixtureOpened": true,
+  "noCleanupOrDeletion": true,
+  "normalRetainedFileCap": 65536,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
