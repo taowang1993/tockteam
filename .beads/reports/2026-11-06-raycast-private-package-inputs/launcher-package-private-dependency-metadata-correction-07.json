@@ -1,0 +1,55 @@
+{
+  "schema": "private-dependency-copy-metadata-correction/v1",
+  "prior04": {
+    "name": "launcher-package-private-dependency-copy-startup-failure-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-startup-failure-04.json",
+    "bytes": 3888,
+    "sha256": "052fffc55a3db49ebebc7946ef95c9990094fc32bd64c265a3c95811faef8a55",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554668",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3888",
+      "mtimeNs": "1793897984723475503",
+      "ctimeNs": "1793897984723475503"
+    }
+  },
+  "actual05": {
+    "native": {
+      "chunk_id": "903a48",
+      "wall_time_seconds": 0.310883542,
+      "exit_code": 1,
+      "original_token_count": 199,
+      "output": "{\"phase\":\"private-dependency-copy-starting\",\"pid\":88641,\"codeSha256\":\"0c460537ae2c7d2efd1284384e9f24e50967e36f0531525728a4cc7d14e555a5\"}\nfile:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-05.mjs:50\nconst comparisons=new Map(production.builderComparisons.map(r=>[r[0],r]));let shared=0,added=0\n                                                        ^\n\nTypeError: Cannot read properties of undefined (reading 'map')\n    at runPrivateDependencyCopy (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-05.mjs:50:57)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:84:18\n\nNode.js v24.20.0\n"
+    },
+    "pid": 88641,
+    "retired": true,
+    "failedPhase": "Saved metadata joins before original dependency/destination I/O",
+    "cause": "A production candidate pin descriptor was used as the candidate value."
+  },
+  "diagnostic06": {
+    "native": {
+      "chunk_id": "823210",
+      "wall_time_seconds": 0.222005,
+      "exit_code": 1,
+      "original_token_count": 306,
+      "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   ctimeNs: undefined,\n+   dev: undefined,\n+   ino: undefined,\n+   mode: undefined,\n+   mtimeNs: undefined,\n+   size: undefined,\n+   uid: undefined\n-   ctimeNs: '1792706542528741336',\n-   dev: '16777234',\n-   ino: '482667161',\n-   mode: '41453',\n-   mtimeNs: '1792706542528726503',\n-   size: '46',\n-   uid: '501'\n  }\n\n    at diagnoseOwnMetadata (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:50:580)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:77:28 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: {\n    dev: undefined,\n    ino: undefined,\n    uid: undefined,\n    mode: undefined,\n    size: undefined,\n    mtimeNs: undefined,\n    ctimeNs: undefined\n  },\n  expected: {\n    dev: '16777234',\n    ino: '482667161',\n    uid: '501',\n    mode: '41453',\n    size: '46',\n    mtimeNs: '1792706542528726503',\n    ctimeNs: '1792706542528741336'\n  },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+    },
+    "cause": "Saved builder alias F7 already is an object; applying tuple conversion erased its fields."
+  },
+  "diagnostic07": {
+    "native": {
+      "chunk_id": "ddc82e",
+      "wall_time_seconds": 0.23969225,
+      "exit_code": 0,
+      "original_token_count": 67,
+      "output": "{\"metadataOnly\":true,\"roots\":330,\"presentAliases\":548,\"uncapturedAliasParents\":12,\"yamlSavedEntries\":45,\"allPreludeConstructed\":true,\"originalDependencyPayloadRead\":false,\"destinationQueriedOrWritten\":false,\"dependencyCopyGo\":false,\"packageExecutionAdmitted\":false}\n"
+    },
+    "purpose": "Literal prelude through all330/548/12/YAML constructions, stopping before physical dependency/destination operations.",
+    "originalDependencyPayloadRead": false,
+    "destinationQueriedOrWritten": false
+  },
+  "workParentPolicy": "Shared WORK is canonical, same-owner and fixed-identity guarded; mutable mtime is not treated as exclusive ownership. All private destination directories retain strict full identities.",
+  "wholeGoalComplete": false
+}

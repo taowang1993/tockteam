@@ -1,0 +1,85 @@
+{
+  "schema": "private-dependency-copy-native-return/v1",
+  "chunks": [
+    {
+      "chunk_id": "aacaf7",
+      "wall_time_seconds": 1.002807375,
+      "session_id": 36834,
+      "original_token_count": 35,
+      "output": "{\"phase\":\"private-dependency-copy-starting\",\"pid\":89110,\"codeSha256\":\"568f70e4adeb2f6bb5880d76f662ba34ab761c63691790ceede5a6e91f46c3dc\"}\n"
+    },
+    {
+      "chunk_id": "c44d92",
+      "wall_time_seconds": 5.002608167,
+      "session_id": 36834,
+      "original_token_count": 22,
+      "output": "{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":25,\"files\":411,\"bytes\":3327631}\n"
+    },
+    {
+      "chunk_id": "f4b4c6",
+      "wall_time_seconds": 5.0030175,
+      "session_id": 36834,
+      "original_token_count": 180,
+      "output": "{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":50,\"files\":3517,\"bytes\":15832104}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":75,\"files\":3857,\"bytes\":16577106}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":100,\"files\":5170,\"bytes\":23238992}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":125,\"files\":6399,\"bytes\":34081683}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":150,\"files\":6683,\"bytes\":35105815}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":175,\"files\":8500,\"bytes\":41670704}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":200,\"files\":9186,\"bytes\":79274312}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":225,\"files\":9463,\"bytes\":81289684}\n"
+    },
+    {
+      "chunk_id": "7d110e",
+      "wall_time_seconds": 0.000005167,
+      "exit_code": 0,
+      "original_token_count": 747,
+      "output": "{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":250,\"files\":9691,\"bytes\":82184576}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":275,\"files\":10252,\"bytes\":84794355}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":300,\"files\":10466,\"bytes\":85397287}\n{\"phase\":\"source-metadata-and-whole-file-hash\",\"roots\":325,\"files\":10740,\"bytes\":85943671}\n{\"phase\":\"copy-package-files\",\"files\":500,\"bytes\":8264876}\n{\"phase\":\"copy-package-files\",\"files\":1000,\"bytes\":8797761}\n{\"phase\":\"copy-package-files\",\"files\":1500,\"bytes\":10040704}\n{\"phase\":\"copy-package-files\",\"files\":2000,\"bytes\":11283407}\n{\"phase\":\"copy-package-files\",\"files\":2500,\"bytes\":11670695}\n{\"phase\":\"copy-package-files\",\"files\":3000,\"bytes\":13380473}\n{\"phase\":\"copy-package-files\",\"files\":3500,\"bytes\":15789465}\n{\"phase\":\"copy-package-files\",\"files\":4000,\"bytes\":16716740}\n{\"phase\":\"copy-package-files\",\"files\":4500,\"bytes\":19644900}\n{\"phase\":\"copy-package-files\",\"files\":5000,\"bytes\":22806031}\n{\"phase\":\"copy-package-files\",\"files\":5500,\"bytes\":24871209}\n{\"phase\":\"copy-package-files\",\"files\":6000,\"bytes\":31425928}\n{\"phase\":\"copy-package-files\",\"files\":6500,\"bytes\":34449604}\n{\"phase\":\"copy-package-files\",\"files\":7000,\"bytes\":38799724}\n{\"phase\":\"copy-package-files\",\"files\":7500,\"bytes\":39888407}\n{\"phase\":\"copy-package-files\",\"files\":8000,\"bytes\":40223918}\n{\"phase\":\"copy-package-files\",\"files\":8500,\"bytes\":41670704}\n{\"phase\":\"copy-package-files\",\"files\":9000,\"bytes\":78174307}\n{\"phase\":\"copy-package-files\",\"files\":9500,\"bytes\":81336218}\n{\"phase\":\"copy-package-files\",\"files\":10000,\"bytes\":84209076}\n{\"phase\":\"copy-package-files\",\"files\":10500,\"bytes\":85443799}\n{\"phase\":\"complete\",\"result\":{\"name\":\"launcher-package-private-dependency-copy-result-08.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-result-08.json\",\"bytes\":7154,\"sha256\":\"64acfde9eb9de6e24078ba47d7c887fe6175c60b6a509972536e0aa1e222cc66\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522568452\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7154\",\"mtimeNs\":\"1793898942891204340\",\"ctimeNs\":\"1793898942891204340\"}},\"counts\":{\"roots\":330,\"entries\":12088,\"files\":10790,\"directories\":1298,\"sourceSymlinks\":0,\"aliases\":548,\"fileBytes\":86031275,\"copiedFiles\":10790,\"copiedBytes\":86031275,\"destinationBytesHashed\":86031275}}\n{\"phase\":\"private-dependency-copy-complete\",\"result\":{\"name\":\"launcher-package-private-dependency-copy-result-08.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-result-08.json\",\"bytes\":7154,\"sha256\":\"64acfde9eb9de6e24078ba47d7c887fe6175c60b6a509972536e0aa1e222cc66\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522568452\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7154\",\"mtimeNs\":\"1793898942891204340\",\"ctimeNs\":\"1793898942891204340\"}},\"counts\":{\"roots\":330,\"entries\":12088,\"files\":10790,\"directories\":1298,\"sourceSymlinks\":0,\"aliases\":548,\"fileBytes\":86031275,\"copiedFiles\":10790,\"copiedBytes\":86031275,\"destinationBytesHashed\":86031275}}\n"
+    }
+  ],
+  "pid": 89110,
+  "sessionRetired": 36834,
+  "actualTerminalObserved": true,
+  "noRetiredActorReprobe": true,
+  "code": {
+    "name": "launcher-package-private-dependency-copy-08.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-08.mjs",
+    "bytes": 46761,
+    "sha256": "568f70e4adeb2f6bb5880d76f662ba34ab761c63691790ceede5a6e91f46c3dc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522555010",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46761",
+      "mtimeNs": "1793898707757009407",
+      "ctimeNs": "1793898707757009407"
+    }
+  },
+  "scope": {
+    "name": "launcher-package-private-dependency-copy-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-scope-02.json",
+    "bytes": 57733,
+    "sha256": "364525152811e1dabf86098eedd53742bb141af38d9be63879fe7402bfbe2d50",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522555011",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57733",
+      "mtimeNs": "1793898707761661613",
+      "ctimeNs": "1793898707761661613"
+    }
+  },
+  "review": {
+    "name": "launcher-package-private-dependency-copy-review-08.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-review-08.json",
+    "bytes": 5166,
+    "sha256": "b82b49c675dda230329bd953925b3a7bdd5d834250c848960159977e916ad3ca",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522555044",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5166",
+      "mtimeNs": "1793898794718002580",
+      "ctimeNs": "1793898794718002580"
+    }
+  },
+  "privateDependencyCopyComplete": true,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "private-electron-copy-review/v1",
+  "head": "6e458cc691a3545270f4bbfaf01b8ea53b2374b3",
+  "scopePin": {
+    "name": "launcher-package-private-electron-copy-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-scope-04.json",
+    "bytes": 5056,
+    "sha256": "6e301ec3803af422a1fce6a18a3964df6da87382edad3b0eb764d1f54286678c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522553523",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5056",
+      "mtimeNs": "1793896979463133415",
+      "ctimeNs": "1793896979463133415"
+    }
+  },
+  "codePin": {
+    "name": "launcher-package-private-electron-copy-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-04.mjs",
+    "bytes": 35992,
+    "sha256": "1e6af704017613214c08005e380acefa48869480aaab2802a13043373849941d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522553522",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35992",
+      "mtimeNs": "1793896979458778115",
+      "ctimeNs": "1793896979458778115"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "electronCopyGo": true,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false,
+  "rootFullSourceAndScopeReviewed": true,
+  "independentReviewer": "selection_application_review",
+  "independentReview": "GO for private copy only; 14 OWN-inventory link terminals checked; no original payload I/O during review.",
+  "launchContract": "const previousUmask=process.umask(0o022); try { await runPrivateElectronCopy(cfg) } finally { process.umask(previousUmask) }",
+  "limitations": [
+    "Ordinary drift checks; no atomic snapshot or official upstream provenance claim.",
+    "Fresh stable intermediate source-parent metadata; historical full physical chain is not attested."
+  ]
+}

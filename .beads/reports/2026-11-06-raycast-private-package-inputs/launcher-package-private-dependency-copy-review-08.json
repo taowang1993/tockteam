@@ -1,0 +1,115 @@
+{
+  "schema": "private-dependency-copy-review/v1",
+  "head": "6e458cc691a3545270f4bbfaf01b8ea53b2374b3",
+  "scopePin": {
+    "name": "launcher-package-private-dependency-copy-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-scope-02.json",
+    "bytes": 57733,
+    "sha256": "364525152811e1dabf86098eedd53742bb141af38d9be63879fe7402bfbe2d50",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522555011",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57733",
+      "mtimeNs": "1793898707761661613",
+      "ctimeNs": "1793898707761661613"
+    }
+  },
+  "code": {
+    "name": "launcher-package-private-dependency-copy-08.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-08.mjs",
+    "bytes": 46761,
+    "sha256": "568f70e4adeb2f6bb5880d76f662ba34ab761c63691790ceede5a6e91f46c3dc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522555010",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46761",
+      "mtimeNs": "1793898707757009407",
+      "ctimeNs": "1793898707757009407"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "dependencyCopyGo": true,
+  "actualPackageOwnerGo": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false,
+  "metadataParserInitializationAdmitted": true,
+  "metadataParserScope": "Only the exact scope-pinned npm jsonparse package.json and jsonparse.js may be read and initialized through the existing pinned loader after exact Node/environment checks; no package manager, build tool, or application entry is executed.",
+  "rootFullSourceAndScopeReviewed": true,
+  "independentReviewer": "selection_application_review",
+  "independentReview": "GO for private dependency copy08; only invalid cross-format metadata digest equality removed. Accepted namespace summary/count/full identity checks, captured tree whole-file hash/post-read verification, manifest digest and destination verification remain. New root and08 controls preserve previous attempt.",
+  "sourceParentPolicy": "Exactly12 previously uncaptured alias-parent directories may receive fresh canonical same-owner read-only full identities under already pinned ancestors; keep those identities stable and mark them nonhistorical. All existing saved identities, aliases, literals and target roots remain strict.",
+  "launchContract": "const previousUmask=process.umask(0o022); try { await runPrivateDependencyCopy(cfg) } finally { process.umask(previousUmask) }",
+  "limitations": [
+    "Ordinary drift checks; no atomic snapshot or upstream source provenance claim.",
+    "Destination aliases use the pinned layout and actual physical closure; no separately persisted per-alias destination F7 inventory claim."
+  ],
+  "startupFailurePreserved": {
+    "name": "launcher-package-private-dependency-copy-startup-failure-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-startup-failure-04.json",
+    "bytes": 3888,
+    "sha256": "052fffc55a3db49ebebc7946ef95c9990094fc32bd64c265a3c95811faef8a55",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554668",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3888",
+      "mtimeNs": "1793897984723475503",
+      "ctimeNs": "1793897984723475503"
+    }
+  },
+  "metadataCorrection": {
+    "name": "launcher-package-private-dependency-metadata-correction-07.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-metadata-correction-07.json",
+    "bytes": 4338,
+    "sha256": "71ae43c24bac849bb205e028c53bf5dde1b1241cd4173c187f863dd8ed2615f3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554846",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4338",
+      "mtimeNs": "1793898383266084388",
+      "ctimeNs": "1793898383266084388"
+    }
+  },
+  "metadataDiagnostic": {
+    "name": "launcher-package-private-dependency-own-metadata-diagnostic-07.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-own-metadata-diagnostic-07.mjs",
+    "bytes": 25297,
+    "sha256": "e225c1c5f27f380dc24112b39fa7928d7bd562d46260f599a98a3d51564171b5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554845",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25297",
+      "mtimeNs": "1793898383262321840",
+      "ctimeNs": "1793898383262321840"
+    }
+  },
+  "digestDomainCorrection": {
+    "name": "launcher-package-private-dependency-digest-domain-correction-08.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-digest-domain-correction-08.json",
+    "bytes": 5574,
+    "sha256": "b69be910b4f2b1333feb6bec906a9c576669ad772c98ad399eb70ba6584a56db",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522555012",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5574",
+      "mtimeNs": "1793898707765362620",
+      "ctimeNs": "1793898707765362620"
+    }
+  }
+}

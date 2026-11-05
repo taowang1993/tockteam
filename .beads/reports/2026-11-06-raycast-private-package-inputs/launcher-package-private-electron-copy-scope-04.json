@@ -1,0 +1,148 @@
+{
+  "schema": "private-electron-copy-scope/v2",
+  "task": "tockteam-qwzg.10.5.12.17",
+  "expectedHead": "6e458cc691a3545270f4bbfaf01b8ea53b2374b3",
+  "copyGo": false,
+  "source": {
+    "repo": "/Users/taowang/projects/tockteam",
+    "historicalRepoIdentity": {
+      "dev": "16777234",
+      "ino": "1959328",
+      "uid": "501",
+      "mode": "16877",
+      "size": "1504",
+      "mtimeNs": "1793598824127554712",
+      "ctimeNs": "1793598824127554712"
+    },
+    "sourceHeader": {
+      "name": "launcher-package-private-electron-source-header-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-source-header-01.json",
+      "bytes": 4633,
+      "sha256": "2645c8e4f6dad652ee5101f102b5abd9392565a6f3b0f3cb7b52cc4841d4917e"
+    },
+    "runtimeScope": {
+      "name": "launcher-package-runtime-private-copy-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-private-copy-scope-02.json",
+      "bytes": 17321,
+      "sha256": "6243597fb9d009cb07e9b2a0b6cc415a51a8c7ec1413d0eb64028037440c705b"
+    },
+    "expected": {
+      "packageName": "electron",
+      "packageVersion": "42.3.0",
+      "entries": 602,
+      "files": 274,
+      "directories": 314,
+      "symlinks": 14,
+      "fileBytes": 301152514,
+      "metadataSha256": "bb3c7adda7979552823a28a197d4c837ad5558ef37b00854d2d835d66eda7941"
+    },
+    "inventoryPin": {
+      "name": "launcher-package-tool-electron-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-01.json",
+      "bytes": 207124,
+      "sha256": "06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521835303",
+        "uid": "501",
+        "mode": "33152",
+        "size": "207124",
+        "mtimeNs": "1793632657695427817",
+        "ctimeNs": "1793632657695427817"
+      }
+    }
+  },
+  "destination": {
+    "ownerTemplate": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-",
+    "ownerMode": "0700",
+    "packageRelativePath": "electron",
+    "electronDistRelativePath": "electron/dist",
+    "startedName": "launcher-package-private-electron-copy-started-04.json",
+    "resultName": "launcher-package-private-electron-copy-result-04.json",
+    "failureName": "launcher-package-private-electron-copy-failure-04.json",
+    "ownerMarkerName": "owner.json",
+    "markerMode": "0600",
+    "exclusiveFreshOwner": true,
+    "preservePartialFailureOutput": true,
+    "retryOrCleanup": false
+  },
+  "limits": {
+    "deadlineMs": 600000,
+    "minimumFreeBytes": 1073741824,
+    "maxRecordsBytes": 4194304,
+    "maxRecordBytes": 65536,
+    "maxSingleFileBytes": 536870912,
+    "maxPayloadHashBytes": 2147483648,
+    "chunkBytes": 65536,
+    "maxSpanBytes": 8388608,
+    "minimumMemoryFreeBytes": 1073741824
+  },
+  "runtime": {
+    "node": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485738",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1787733929000000000",
+        "ctimeNs": "1792374337724547415"
+      }
+    },
+    "version": "v24.20.0",
+    "modules": "137",
+    "v8": "13.6.233.17-node.53",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+    }
+  },
+  "codePins": [
+    {
+      "name": "launcher-package-runtime-file-copy-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-file-copy-01.mjs",
+      "bytes": 10863,
+      "sha256": "bc18022a9be63fffb8a0c30e7e2cb852ba4c527429c26d6aa5264311777b776d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522111316",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10863",
+        "mtimeNs": "1793876505116724423",
+        "ctimeNs": "1793876505116724423"
+      }
+    },
+    {
+      "name": "launcher-package-pinned-span-reader-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+      "bytes": 7788,
+      "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521978307",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7788",
+        "mtimeNs": "1793759031939584004",
+        "ctimeNs": "1793759031939584004"
+      }
+    }
+  ],
+  "reviewContract": {
+    "schema": "private-electron-copy-review/v1",
+    "materialFindings": 0,
+    "electronCopyGo": true,
+    "actualPackageOwnerGo": false,
+    "packageExecutionAdmitted": false,
+    "wholeGoalComplete": false,
+    "bindScopeCodeReviewRefs": true
+  }
+}

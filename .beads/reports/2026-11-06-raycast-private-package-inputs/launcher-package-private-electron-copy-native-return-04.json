@@ -1,0 +1,100 @@
+{
+  "schema": "private-electron-copy-native-return/v1",
+  "started": {
+    "chunk_id": "c6fada",
+    "wall_time_seconds": 1.003225042,
+    "session_id": 30065,
+    "original_token_count": 36,
+    "output": "{\"phase\":\"private-electron-copy-starting\",\"pid\":88004,\"sourceCodeSha256\":\"1e6af704017613214c08005e380acefa48869480aaab2802a13043373849941d\"}\n"
+  },
+  "terminal": {
+    "chunk_id": "04bdb1",
+    "wall_time_seconds": 0.000005209,
+    "exit_code": 0,
+    "original_token_count": 230,
+    "output": "{\"phase\":\"private-electron-copy-complete\",\"resultReceipt\":{\"name\":\"launcher-package-private-electron-copy-result-04.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-result-04.json\",\"bytes\":5399,\"sha256\":\"2c680ef897b53db18d54ac92d1d42681f0cd8883b082042bbaafff462b3b6bde\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522554236\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5399\",\"mtimeNs\":\"1793897248614716531\",\"ctimeNs\":\"1793897248614716531\"},\"elapsedMs\":17627.138082999998},\"ownerRoot\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-abl360\",\"electronDist\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-abl360/electron/dist\",\"counts\":{\"entries\":602,\"files\":274,\"directories\":314,\"symlinks\":14,\"fileBytes\":301152514},\"privateElectronCopyComplete\":true,\"packageExecutionAdmitted\":false,\"wholeGoalComplete\":false}\n"
+  },
+  "pid": 88004,
+  "sessionRetired": 30065,
+  "actualTerminalObserved": true,
+  "noOldActorReprobe": true,
+  "code": {
+    "name": "launcher-package-private-electron-copy-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-04.mjs",
+    "bytes": 35992,
+    "sha256": "1e6af704017613214c08005e380acefa48869480aaab2802a13043373849941d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522553522",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35992",
+      "mtimeNs": "1793896979458778115",
+      "ctimeNs": "1793896979458778115"
+    }
+  },
+  "scope": {
+    "name": "launcher-package-private-electron-copy-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-scope-04.json",
+    "bytes": 5056,
+    "sha256": "6e301ec3803af422a1fce6a18a3964df6da87382edad3b0eb764d1f54286678c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522553523",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5056",
+      "mtimeNs": "1793896979463133415",
+      "ctimeNs": "1793896979463133415"
+    }
+  },
+  "review": {
+    "name": "launcher-package-private-electron-copy-review-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-review-04.json",
+    "bytes": 2008,
+    "sha256": "df64261b815a5afaaed9da3720569f297b9f865761711f49fee9d41be58fb779",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522553606",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2008",
+      "mtimeNs": "1793897219380034875",
+      "ctimeNs": "1793897219380034875"
+    }
+  },
+  "result": {
+    "phase": "private-electron-copy-complete",
+    "resultReceipt": {
+      "name": "launcher-package-private-electron-copy-result-04.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-result-04.json",
+      "bytes": 5399,
+      "sha256": "2c680ef897b53db18d54ac92d1d42681f0cd8883b082042bbaafff462b3b6bde",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522554236",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5399",
+        "mtimeNs": "1793897248614716531",
+        "ctimeNs": "1793897248614716531"
+      },
+      "elapsedMs": 17627.138082999998
+    },
+    "ownerRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-abl360",
+    "electronDist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-abl360/electron/dist",
+    "counts": {
+      "entries": 602,
+      "files": 274,
+      "directories": 314,
+      "symlinks": 14,
+      "fileBytes": 301152514
+    },
+    "privateElectronCopyComplete": true,
+    "packageExecutionAdmitted": false,
+    "wholeGoalComplete": false
+  },
+  "privateElectronCopyComplete": true,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

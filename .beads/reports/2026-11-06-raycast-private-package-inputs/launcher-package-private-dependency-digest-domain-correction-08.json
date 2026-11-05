@@ -1,0 +1,52 @@
+{
+  "schema": "private-dependency-copy-digest-domain-correction/v1",
+  "code07": {
+    "name": "launcher-package-private-dependency-copy-07.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-07.mjs",
+    "bytes": 46771,
+    "sha256": "5fc728da5b670a8acf999ad5ce36c80a00aa688a8f097cc6b227804ff9e501c7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554844",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46771",
+      "mtimeNs": "1793898383257865590",
+      "ctimeNs": "1793898383257865590"
+    }
+  },
+  "review07": {
+    "name": "launcher-package-private-dependency-copy-review-07.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-review-07.json",
+    "bytes": 4569,
+    "sha256": "feac506e7f375d23ae50ab7d26f2c88e7f09103b6ce5deafbcb9b88f33f04c54",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554897",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4569",
+      "mtimeNs": "1793898478039371784",
+      "ctimeNs": "1793898478039371784"
+    }
+  },
+  "actual07": {
+    "chunk_id": "869b7d",
+    "wall_time_seconds": 0.363172041,
+    "exit_code": 1,
+    "original_token_count": 801,
+    "output": "{\"phase\":\"private-dependency-copy-starting\",\"pid\":88930,\"codeSha256\":\"5fc728da5b670a8acf999ad5ce36c80a00aa688a8f097cc6b227804ff9e501c7\"}\n{\"schema\":\"private-dependency-copy-failure/v1\",\"scopePin\":{\"name\":\"launcher-package-private-dependency-copy-scope-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-scope-01.json\",\"bytes\":57727,\"sha256\":\"ae2be747f74650db6dc73bc75f15f1dee27f0be78b70177efb0ad3fba71acb98\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522551369\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"57727\",\"mtimeNs\":\"1793894881594471005\",\"ctimeNs\":\"1793894881594471005\"}},\"code\":{\"name\":\"launcher-package-private-dependency-copy-07.mjs\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-07.mjs\",\"bytes\":46771,\"sha256\":\"5fc728da5b670a8acf999ad5ce36c80a00aa688a8f097cc6b227804ff9e501c7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522554844\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"46771\",\"mtimeNs\":\"1793898383257865590\",\"ctimeNs\":\"1793898383257865590\"}},\"review\":{\"name\":\"launcher-package-private-dependency-copy-review-07.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-review-07.json\",\"bytes\":4569,\"sha256\":\"feac506e7f375d23ae50ab7d26f2c88e7f09103b6ce5deafbcb9b88f33f04c54\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522554897\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4569\",\"mtimeNs\":\"1793898478039371784\",\"ctimeNs\":\"1793898478039371784\"}},\"phase\":\"source-metadata-and-whole-file-hash\",\"activeRoot\":\"node_modules/.pnpm/color@4.2.3/node_modules/color\",\"error\":{\"name\":\"AssertionError\",\"message\":\"Expected values to be strictly equal:\\n+ actual - expected\\n\\n+ '402c06241c59aa3284ec007108e906090ec7d5f69626481c8deb8db622df5b71'\\n- '400ebc76c4f00c6d99118e3d35cebf9179fb646b7b7ceaf46ad941071aae4293'\\n\"},\"operations\":{\"roots\":0,\"entries\":0,\"files\":0,\"directories\":0,\"fileBytes\":0,\"symlinks\":0,\"sourceMetadataPasses\":2,\"sourceHashBytes\":0,\"copiedFiles\":0,\"copiedBytes\":0,\"destinationBytesHashed\":0,\"createdDirectories\":0,\"createdAliases\":0,\"verifiedAliases\":0},\"partialRoot\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-dependencies-6e458cc6\",\"partialPreserved\":true,\"actualPackageOwnerGo\":false,\"packageExecutionAdmitted\":false,\"wholeGoalComplete\":false}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '402c06241c59aa3284ec007108e906090ec7d5f69626481c8deb8db622df5b71'\n- '400ebc76c4f00c6d99118e3d35cebf9179fb646b7b7ceaf46ad941071aae4293'\n\n    at runPrivateDependencyCopy (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-07.mjs:102:162)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:84:18 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '402c06241c59aa3284ec007108e906090ec7d5f69626481c8deb8db622df5b71',\n  expected: '400ebc76c4f00c6d99118e3d35cebf9179fb646b7b7ceaf46ad941071aae4293',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "pid": 88930,
+  "pidRetired": true,
+  "sourceNamespaceMatchedAcceptedExpectedDigest": true,
+  "sourceNamespaceSha256": "400ebc76c4f00c6d99118e3d35cebf9179fb646b7b7ceaf46ad941071aae4293",
+  "sourceCaptureDirectorySummarySha256": "402c06241c59aa3284ec007108e906090ec7d5f69626481c8deb8db622df5b71",
+  "cause": "Consumer compared digests from different metadata serialization formats. Namespace summary hashes DFS entry records; tree verifier hashes per-directory summaries and child metadata.",
+  "sourceDriftObserved": false,
+  "newCode08": "Removes only cross-domain equality. Preserves accepted namespace digest/counts/F7 comparisons, capture's full file hash/post-read verifier and all destination checks.",
+  "priorPartialControlsPreserved": true,
+  "privatePayloadFilesCopied": 0,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "private-dependency-copy-startup-failure/v1",
+  "code": {
+    "name": "launcher-package-private-dependency-copy-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-04.mjs",
+    "bytes": 46687,
+    "sha256": "8853bad585d443c8b2ee1d8e987574a84613aecd340de7946f4fab17cc5cb991",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554600",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46687",
+      "mtimeNs": "1793897798823022746",
+      "ctimeNs": "1793897798823022746"
+    }
+  },
+  "scope": {
+    "name": "launcher-package-private-dependency-copy-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-scope-01.json",
+    "bytes": 57727,
+    "sha256": "ae2be747f74650db6dc73bc75f15f1dee27f0be78b70177efb0ad3fba71acb98",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522551369",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57727",
+      "mtimeNs": "1793894881594471005",
+      "ctimeNs": "1793894881594471005"
+    }
+  },
+  "review": {
+    "name": "launcher-package-private-dependency-copy-review-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-review-04.json",
+    "bytes": 2771,
+    "sha256": "b24228544941a609e4709e81dc570df1eaa47ca00f282da3d8d67a96368f21b7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522554639",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2771",
+      "mtimeNs": "1793897890129199013",
+      "ctimeNs": "1793897890129199013"
+    }
+  },
+  "native": {
+    "chunk_id": "005a0e",
+    "wall_time_seconds": 0.284104292,
+    "exit_code": 1,
+    "original_token_count": 362,
+    "output": "{\"phase\":\"private-dependency-copy-starting\",\"pid\":88541,\"codeSha256\":\"8853bad585d443c8b2ee1d8e987574a84613aecd340de7946f4fab17cc5cb991\"}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Inputs must be native JSON data\n\n[Object: null prototype] {}\n\n    at copy (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-plan-01.mjs:30:10)\n    at copy (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-plan-01.mjs:39:14)\n    at copy (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-plan-01.mjs:45:42)\n    at nativeSnapshot (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-plan-01.mjs:50:15)\n    at prepareToolPayloadPlan (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-payload-plan-01.mjs:71:13)\n    at runPrivateDependencyCopy (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-04.mjs:39:139)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:84:18 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: [Object: null prototype] {},\n  expected: [Object: null prototype] {},\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "pid": 88541,
+  "pidRetired": true,
+  "failedPhase": "Saved metadata join before original dependency/destination I/O and before started marker",
+  "cause": "Pinned streaming JSON parser creates row objects in a VM realm; strict planner requires native JSON data.",
+  "originalDependencyPayloadRead": false,
+  "destinationQueriedOrWritten": false,
+  "privateDependencyCopyComplete": false,
+  "packageExecutionAdmitted": false,
+  "wholeGoalComplete": false,
+  "automaticProducerReplay": false,
+  "nextAction": "New reviewed code05 bridges each <=65536-byte JSON row into host native data before the planner."
+}
