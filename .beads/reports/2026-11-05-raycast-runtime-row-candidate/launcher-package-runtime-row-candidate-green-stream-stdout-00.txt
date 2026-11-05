@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: file candidate carries historical SHA and seven-field identity metadata
+ok 1 - file candidate carries historical SHA and seven-field identity metadata
+  ---
+  duration_ms: 1.341958
+  type: 'test'
+  ...
+# Subtest: directory candidates cover the structural stage and both selected roots
+ok 2 - directory candidates cover the structural stage and both selected roots
+  ---
+  duration_ms: 0.198166
+  type: 'test'
+  ...
+# Subtest: symlink candidates preserve literal targets and require the matching alias witness
+ok 3 - symlink candidates preserve literal targets and require the matching alias witness
+  ---
+  duration_ms: 0.775458
+  type: 'test'
+  ...
+# Subtest: mismatched index, mode, size, uid, and row type are rejected
+ok 4 - mismatched index, mode, size, uid, and row type are rejected
+  ---
+  duration_ms: 3.594375
+  type: 'test'
+  ...
+# Subtest: lookalike roots, traversal, invalid UTF-8, NUL, and oversized paths or links reject
+ok 5 - lookalike roots, traversal, invalid UTF-8, NUL, and oversized paths or links reject
+  ---
+  duration_ms: 0.575708
+  type: 'test'
+  ...
+# Subtest: request, record, and row use own keys; output is detached and deeply frozen
+ok 6 - request, record, and row use own keys; output is detached and deeply frozen
+  ---
+  duration_ms: 0.650375
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43.2365

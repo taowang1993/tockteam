@@ -1,0 +1,4 @@
+// Initial behavior retained for the genuine six-case RED check. No filesystem I/O.
+export function planRuntimeRowCandidate(_request) {
+  return null
+}
