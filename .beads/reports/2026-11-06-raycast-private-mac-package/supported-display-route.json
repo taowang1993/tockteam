@@ -1,0 +1,9 @@
+{
+  "source": "current tool metadata inventory",
+  "observationClock": "2026-11-05 18:04:14 UTC",
+  "matchingExtendedOrVirtualDisplayOrOwnedCdpOrIntercomTools": [],
+  "supportedExtendedDisplayToolAvailableInSession": false,
+  "requiredBy": "Repository AGENTS.md and tockteam-qwzg.10.5.12 acceptance",
+  "disposition": "Packaged GUI/storage/screenshot/installed acceptance remains open. No fallback app launch.",
+  "confirmedProductBug": false
+}

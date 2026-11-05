@@ -1,0 +1,57 @@
+{
+  "schema": "private-mac-package-final-review/v1",
+  "reviewer": "/root/selection_application_review",
+  "confirmedMaterialFindings": 0,
+  "confirmedProductFindings": 0,
+  "review": "The actual build succeeded with code 0, no signal, a stopped process tree and untruncated logs. Static inspection reports matching ten direct dependency manifests after only builder metadata removal, prior streamed ASAR and ten critical file hashes, Node and five extra-resource hashes, and runtime namespace/mode/size/alias targets. The incorrect initial raw-manifest equality was an inspector defect, corrected without a product build failure.",
+  "limitations": [
+    "App not launched, signed, installed or signature-verified",
+    "Not every runtime file body was rehashed in the post-build namespace pass",
+    "No atomic snapshot or whole-goal completion claim"
+  ],
+  "reviewedArtifacts": {
+    "buildResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/build-result.json",
+      "bytes": 2909,
+      "sha256": "f412e32d847188125bfc2799a925df71219a5b13094cae21c70ed4624d6495b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522869024",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2909",
+        "mtimeNs": "1793900737494041623",
+        "ctimeNs": "1793900737494041623"
+      }
+    },
+    "staticResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-static-inspection-02.json",
+      "bytes": 10760,
+      "sha256": "4ee0af62ed98b7b12b89dce4878365a49f1ec5517b05c3d62bac5c0fa1fc12f5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522869466",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10760",
+        "mtimeNs": "1793901694801133004",
+        "ctimeNs": "1793901694801133004"
+      }
+    },
+    "archiveEvidence": {
+      "name": "launcher-package-private-mac-archive-evidence-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-archive-evidence-01.json",
+      "bytes": 53788,
+      "sha256": "fa8d3d1f5bdfe5636bce70cf66c01a8e3fbf8183ecd26f2d3822cc4575aeb0db",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522869410",
+        "uid": "501",
+        "mode": "33152",
+        "size": "53788",
+        "mtimeNs": "1793901601437499731",
+        "ctimeNs": "1793901601437499731"
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "private-package-tuple-metadata-verification/v1",
+  "originalPreludeFailure": {
+    "chunk_id": "a4a0d5",
+    "wall_time_seconds": 0.000010209,
+    "exit_code": 1,
+    "original_token_count": 275,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Selected inventory rows must be objects\n\n3 !== 1\n\n    at parser.onToken (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:120:14)\n    at proto.write (/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js:136:34)\n    at Object.write (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:189:37)\n    at readPinnedJsonArray (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs:79:31)\n    at diagnoseWiringMetadata (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:187:24)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:214:28 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 3,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "test": {
+    "name": "launcher-build-inventory-projector-tuples-01.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs",
+    "bytes": 2152,
+    "sha256": "9383b31d61f3d5c1959737f5ab940c98a5a5c6d58b965e15306232a2f2d558f8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575148",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2152",
+      "mtimeNs": "1793899633909340898",
+      "ctimeNs": "1793899633909340898"
+    }
+  },
+  "red": {
+    "exit_code": 1,
+    "stdout": "✖ emits compact inventory tuples across UTF-8 chunk boundaries (1.559709ms)\n✖ rejects an object where a tuple is required (0.331417ms)\n✖ rejects truncated input and excess rows (0.415541ms)\n✖ enforces row byte limits and sensitive nested keys (0.1655ms)\nℹ tests 4\nℹ suites 0\nℹ pass 0\nℹ fail 4\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 40.490209\n\n✖ failing tests:\n\ntest at work/launcher-build-inventory-projector-tuples-01.test.mjs:19:1\n✖ emits compact inventory tuples across UTF-8 chunk boundaries (1.559709ms)\n  AssertionError [ERR_ASSERTION]: Selected inventory rows must be objects\n  \n  3 !== 1\n  \n      at parser.onToken (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:120:14)\n      at proto.write (/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js:136:34)\n      at Object.write (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:189:37)\n      at read (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:16:47)\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:21:19)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 3,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at work/launcher-build-inventory-projector-tuples-01.test.mjs:23:1\n✖ rejects an object where a tuple is required (0.331417ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:23:63)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /rows must be arrays/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at work/launcher-build-inventory-projector-tuples-01.test.mjs:24:1\n✖ rejects truncated input and excess rows (0.415541ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /too many rows/. Input:\n  \n  'AssertionError [ERR_ASSERTION]: Selected inventory rows must be objects\\n' +\n    '\\n' +\n    '3 !== 1\\n'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:26:9)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: AssertionError [ERR_ASSERTION]: Selected inventory rows must be objects\n    \n    3 !== 1\n    \n        at parser.onToken (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:120:14)\n        at proto.write (/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js:136:34)\n        at Object.write (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:189:37)\n        at read (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:16:47)\n        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:26:20\n        at getActual (node:assert:611:5)\n        at strict.throws (node:assert:759:24)\n        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:26:9)\n        at Test.runInAsyncScope (node:async_hooks:227:14)\n        at Test.run (node:internal/test_runner/test:1397:25),\n    expected: /too many rows/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n\ntest at work/launcher-build-inventory-projector-tuples-01.test.mjs:28:1\n✖ enforces row byte limits and sensitive nested keys (0.1655ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /bound/. Input:\n  \n  'AssertionError [ERR_ASSERTION]: Selected inventory rows must be objects\\n' +\n    '\\n' +\n    '3 !== 1\\n'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:29:9)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: AssertionError [ERR_ASSERTION]: Selected inventory rows must be objects\n    \n    3 !== 1\n    \n        at parser.onToken (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:120:14)\n        at proto.write (/Users/taowang/projects/tockteam/.stage/node-runtime/lib/node_modules/npm/node_modules/jsonparse/jsonparse.js:136:34)\n        at Object.write (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs:189:37)\n        at read (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:16:47)\n        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:29:20\n        at getActual (node:assert:611:5)\n        at strict.throws (node:assert:759:24)\n        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.test.mjs:29:9)\n        at Test.runInAsyncScope (node:async_hooks:227:14)\n        at Test.run (node:internal/test_runner/test:1397:25),\n    expected: /bound/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "green": {
+    "exit_code": 0,
+    "stdout": "✔ emits compact inventory tuples across UTF-8 chunk boundaries (1.697083ms)\n✔ rejects an object where a tuple is required (0.5895ms)\n✔ rejects truncated input and excess rows (0.306833ms)\n✔ enforces row byte limits and sensitive nested keys (0.243417ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 40.50075\n"
+  },
+  "tupleProjector": {
+    "name": "launcher-build-inventory-projector-tuples-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-tuples-01.mjs",
+    "bytes": 10980,
+    "sha256": "13e2fab79fd9b0902f5b61a6cc93323ca141e072ed7e3b71dd4db2ef8f78ca59",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575153",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10980",
+      "mtimeNs": "1793899661308866726",
+      "ctimeNs": "1793899661308866726"
+    }
+  },
+  "tupleReader": {
+    "name": "launcher-build-sealed-json-tuples-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-tuples-01.mjs",
+    "bytes": 5004,
+    "sha256": "f20ccf801bd4e2cc6724c8942995abf46d4fb4f26db62d8854d2282851e80ce0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575154",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5004",
+      "mtimeNs": "1793899661313201424",
+      "ctimeNs": "1793899661313201424"
+    }
+  },
+  "literalMetadataPreludeGreen": {
+    "chunk_id": "d445db",
+    "wall_time_seconds": 0.459163,
+    "exit_code": 0,
+    "original_token_count": 390,
+    "output": "{\"metadataOnly\":true,\"mounts\":330,\"selected\":[{\"dependency\":\"color\",\"index\":0,\"manifestSha256\":\"d53949e5e17ef2fb51ba0a6221c5e71c9feae36854d6c81e8a35863f7407fd02\"},{\"dependency\":\"electron-updater\",\"index\":6,\"manifestSha256\":\"0c2b8e2b7a81902332cb13cb683730a4f4955b836acf8d157d46411f4afffa53\"},{\"dependency\":\"fast-xml-parser\",\"index\":24,\"manifestSha256\":\"780db54d3f5d0719c17c97fb1f2f4e14770179b38421ef3eeb4446bc140e21dc\"},{\"dependency\":\"fuse.js\",\"index\":30,\"manifestSha256\":\"ef3ec2fe3e9badd40169f528b0718d0f9089b4b62494ae107b9f5f4472081243\"},{\"dependency\":\"fuzzysort\",\"index\":31,\"manifestSha256\":\"bf40b7bf4b6e59ca1b113ccaf87f3724527e7fc1ab683c6b713ca0e189eaf633\"},{\"dependency\":\"mathjs\",\"index\":32,\"manifestSha256\":\"f642d607732be885dff89005d596eb4b24bc37bb33ad6b94f1bd12a36556682a\"},{\"dependency\":\"mdast-util-from-markdown\",\"index\":42,\"manifestSha256\":\"4f7c4700c78d6781af46eb12b2f908b0503d8beefa8b2cea0fbfe9de8444e438\"},{\"dependency\":\"mdast-util-gfm-table\",\"index\":74,\"manifestSha256\":\"8ab7c1402602e721347f377b537374d4f2dfdef7794f4c7b0711ad1f39e2239f\"},{\"dependency\":\"micromark-extension-gfm-table\",\"index\":83,\"manifestSha256\":\"77614bfc3e826a49007c78569df530d2a0832188cce1b54dd4fe81b056540dc2\"},{\"dependency\":\"uuid\",\"index\":84,\"manifestSha256\":\"732c7c55a61c0058109a05e05a4784264725ea376cacf0dff5dfa084594ef50d\"}],\"inventoryCounts\":{\"rows\":12088,\"directories\":1298,\"files\":10790,\"bytes\":86031275},\"selectedManifests\":10,\"originalDependencyPayloadRead\":false,\"privateAppOrDependencyRootsQueried\":false,\"dependencyWiringGo\":false,\"packageExecutionAdmitted\":false}\n"
+  },
+  "originalDependencyPayloadRead": false,
+  "privateAppPayloadQueried": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "scopePin": {
+    "name": "launcher-package-private-mac-build-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-build-scope-01.json",
+    "bytes": 12757,
+    "sha256": "857cbf7d18257394c2ac0eda2b0e549c2b9ff89cea191c4d8727baac34079e0b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575674",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12757",
+      "mtimeNs": "1793900440373482525",
+      "ctimeNs": "1793900440373482525"
+    }
+  },
+  "codePin": {
+    "name": "launcher-package-private-mac-supervisor-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-supervisor-03.mjs",
+    "bytes": 7810,
+    "sha256": "a7036327971ecbdf3d0567f4e5f5b1c446d26659c33310ce97413ab9097934b9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575720",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7810",
+      "mtimeNs": "1793900504806674104",
+      "ctimeNs": "1793900504806674104"
+    }
+  },
+  "worker": {
+    "name": "launcher-package-private-mac-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-worker-01.mjs",
+    "bytes": 2249,
+    "sha256": "965f3407aafc199745ccadad6eae40ac0eda33dc3fcdf01bb2de79ac2721f094",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575300",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2249",
+      "mtimeNs": "1793899993707123081",
+      "ctimeNs": "1793899993707123081"
+    }
+  },
+  "cleanup": {
+    "name": "launcher-package-process-cleanup-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-process-cleanup-01.mjs",
+    "bytes": 7090,
+    "sha256": "b3c0e97351034918a0efa502ea3e508af34f2b19f5b0254c13a3e4d4ced4edaa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575299",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7090",
+      "mtimeNs": "1793899993702730758",
+      "ctimeNs": "1793899993702730758"
+    }
+  },
+  "configModule": {
+    "name": "launcher-package-private-mac-config-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-config-01.mjs",
+    "bytes": 2054,
+    "sha256": "716bac93937c464b62610231ab932e700fcc1d720026786297e80c9254434a11",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522553161",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2054",
+      "mtimeNs": "1793896549475422055",
+      "ctimeNs": "1793896549475422055"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "packageBuildGo": true,
+  "actualPackageOwnerGo": true,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "signingGo": false,
+  "publishGo": false,
+  "wholeGoalComplete": false,
+  "rootFullSourceScopeAndConfigurationReviewed": true,
+  "independentReviewer": "selection_application_review",
+  "independentReview": "GO for exact supervisor03/worker01/cleanup01/config01/build-scope01. Private roots/actual npm/no hooks/rebuild/sign/publish/owned full-process cleanup reviewed.",
+  "inputEvidence": {
+    "privateFileAndDirectoryRecords": 12088,
+    "privateAliases": 548,
+    "privateNodeWholeHashVerified": true,
+    "copiedNpmVersion": "11.19.0"
+  },
+  "limits": {
+    "wallMs": 1800000,
+    "stdoutBytes": 65536,
+    "stderrBytes": 65536
+  },
+  "trust": "Existing locally installed build-tool closure, now privately copied and hash/identity checked; no official upstream payload provenance or filesystem sandbox claim."
+}

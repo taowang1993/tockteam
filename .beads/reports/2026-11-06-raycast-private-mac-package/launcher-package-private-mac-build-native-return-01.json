@@ -1,0 +1,26 @@
+{
+  "schema": "private-mac-build-native-return/v1",
+  "initial": {
+    "chunk_id": "9e3155",
+    "wall_time_seconds": 1.002488542,
+    "session_id": 73678,
+    "original_token_count": 83,
+    "output": "{\"phase\":\"private-package-controller-starting\",\"pid\":90247}\n{\"phase\":\"private-package-build-started\",\"pid\":90257,\"project\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01\",\"output\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output\"}\n"
+  },
+  "terminal": {
+    "chunk_id": "4722fc",
+    "wall_time_seconds": 0.000010833,
+    "exit_code": 0,
+    "original_token_count": 239,
+    "output": "{\"phase\":\"private-package-build-finished\",\"resultPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/build-result.json\",\"bytes\":2909,\"sha256\":\"f412e32d847188125bfc2799a925df71219a5b13094cae21c70ed4624d6495b2\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522869024\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2909\",\"mtimeNs\":\"1793900737494041623\",\"ctimeNs\":\"1793900737494041623\"}},\"builderSucceeded\":true,\"ownedProcessTreeStopped\":true}\n{\"phase\":\"private-package-controller-complete\",\"resultPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/build-result.json\",\"bytes\":2909,\"sha256\":\"f412e32d847188125bfc2799a925df71219a5b13094cae21c70ed4624d6495b2\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522869024\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2909\",\"mtimeNs\":\"1793900737494041623\",\"ctimeNs\":\"1793900737494041623\"}},\"builderSucceeded\":true,\"ownedProcessTreeStopped\":true}\n"
+  },
+  "controllerPid": 90247,
+  "workerPid": 90257,
+  "sessionRetired": 73678,
+  "actualTerminalObserved": true,
+  "ownedProcessTreeStopped": true,
+  "noRetiredActorReprobe": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

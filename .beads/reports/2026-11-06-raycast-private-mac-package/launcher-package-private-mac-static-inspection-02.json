@@ -1,0 +1,333 @@
+{
+  "schema": "private-mac-package-static-inspection/v2",
+  "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output/mac-arm64/TockTeam Desktop.app",
+  "buildResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/build-result.json",
+    "bytes": 2909,
+    "sha256": "f412e32d847188125bfc2799a925df71219a5b13094cae21c70ed4624d6495b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522869024",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2909",
+      "mtimeNs": "1793900737494041623",
+      "ctimeNs": "1793900737494041623"
+    }
+  },
+  "archiveEvidence": {
+    "name": "launcher-package-private-mac-archive-evidence-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-archive-evidence-01.json",
+    "bytes": 53788,
+    "sha256": "fa8d3d1f5bdfe5636bce70cf66c01a8e3fbf8183ecd26f2d3822cc4575aeb0db",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522869410",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53788",
+      "mtimeNs": "1793901601437499731",
+      "ctimeNs": "1793901601437499731"
+    }
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37176226,
+    "identity": {
+      "dev": "16777234",
+      "ino": "522576383",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37176226",
+      "mtimeNs": "1793900690512981056",
+      "ctimeNs": "1793900690512981056"
+    },
+    "sha256": "f2f568bd5ea4859855b6bfa801731f4c62d68bf7050c1ccc499624ef2763673e",
+    "headerSha256": "eaae5e798dff426a7059d293abc24f9643b8a22060219f75a3e11c8e000d9dc4",
+    "headerIntegrityMatchesPlist": true,
+    "wholeArchiveStreamChunkBytes": 65536
+  },
+  "criticalFiles": [
+    {
+      "path": "dist/main.js",
+      "bytes": 4456417,
+      "sha256": "63b799873d93d01d34536f708fe43fef8e33af6a03e68b11f7e3b67347e1e052",
+      "unpacked": false
+    },
+    {
+      "path": "dist/preload.cjs",
+      "bytes": 169003,
+      "sha256": "fb687135fcab50a72fa66e92be0c90ea23c55a7a4342546d061b673bd9221ff2",
+      "unpacked": false
+    },
+    {
+      "path": "dist/launcher.html",
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "unpacked": false
+    },
+    {
+      "path": "dist/launcher.js",
+      "bytes": 1153844,
+      "sha256": "3f9179383e7097d6cf8ba30adf50bb31c5a1b1227e15a8efc79a101f3354feb2",
+      "unpacked": false
+    },
+    {
+      "path": "dist/launcher.css",
+      "bytes": 1567383,
+      "sha256": "b4ff024a37df175f74ac71dc52bb8159b31587c97fbc7a732460e873bde42b5b",
+      "unpacked": false
+    },
+    {
+      "path": "dist/launcher-preload.cjs",
+      "bytes": 248126,
+      "sha256": "a045ce57b4e3e226a2b9d9f30821df1492a6a958a7e4ffca807a2f2e2de201ba",
+      "unpacked": false
+    },
+    {
+      "path": "dist/user-raycast-alert-preload.cjs",
+      "bytes": 18873,
+      "sha256": "a490c6e963892431740bdb8a237e3b60cebab37684a8b30a27699dc285bde6fa",
+      "unpacked": false
+    },
+    {
+      "path": "dist/splash.html",
+      "bytes": 1542616,
+      "sha256": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+      "unpacked": false
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 579,
+      "sha256": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+      "unpacked": false
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 22386,
+      "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+      "unpacked": false
+    }
+  ],
+  "directDependencyManifests": [
+    {
+      "path": "node_modules/color/package.json",
+      "name": "color",
+      "version": "4.2.3",
+      "bytes": 561,
+      "sha256": "b8ae18b5d6b1bce2da45a56bb025858fd699676fa37d8a18e15fdebbefe34a8c",
+      "removedMetadataKeys": [
+        "keywords",
+        "xo",
+        "scripts"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/electron-updater/package.json",
+      "name": "electron-updater",
+      "version": "6.8.3",
+      "bytes": 1037,
+      "sha256": "56ec47314a18014dfc51874f224d2aa4e311c446b62d44f267b1fd6bc54a0807",
+      "removedMetadataKeys": [
+        "bugs"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/fast-xml-parser/package.json",
+      "name": "fast-xml-parser",
+      "version": "5.7.0",
+      "bytes": 1533,
+      "sha256": "631a2d6c87196fd3607184695d35519177ac28a571b1d4af24f9563be29f9863",
+      "removedMetadataKeys": [
+        "scripts",
+        "keywords"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/fuse.js/package.json",
+      "name": "fuse.js",
+      "version": "7.1.0",
+      "bytes": 2833,
+      "sha256": "fb968c43da5f62765e809dbcbf5aea83798ca31501f422acd33faa58acad9015",
+      "removedMetadataKeys": [
+        "keywords",
+        "scripts"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/fuzzysort/package.json",
+      "name": "fuzzysort",
+      "version": "3.1.0",
+      "bytes": 386,
+      "sha256": "dd2c8d70db2bcf666b44e4b1a7c8efea02b9998a75fd7c392adc943dd843a50f",
+      "removedMetadataKeys": [
+        "keywords",
+        "scripts"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/mathjs/package.json",
+      "name": "mathjs",
+      "version": "15.2.0",
+      "bytes": 3853,
+      "sha256": "5e3cd3ad6bdcb9b7a201cee7e081ef5a96f998308e109979822037d3525aabcd",
+      "removedMetadataKeys": [
+        "keywords",
+        "scripts",
+        "bugs"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/mdast-util-from-markdown/package.json",
+      "name": "mdast-util-from-markdown",
+      "version": "2.0.3",
+      "bytes": 1890,
+      "sha256": "c5e5768493521b48b6e7253050597ff799d69bb1cae03c4cfac1190e834af88b",
+      "removedMetadataKeys": [
+        "bugs",
+        "contributors",
+        "keywords",
+        "scripts"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/mdast-util-gfm-table/package.json",
+      "name": "mdast-util-gfm-table",
+      "version": "2.0.0",
+      "bytes": 1417,
+      "sha256": "1c1ef9eaebbab3e630b4ac3fed2f0a27b0d05da72aace7855ad12de86350773f",
+      "removedMetadataKeys": [
+        "keywords",
+        "bugs",
+        "contributors",
+        "scripts",
+        "xo"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/micromark-extension-gfm-table/package.json",
+      "name": "micromark-extension-gfm-table",
+      "version": "2.1.1",
+      "bytes": 1444,
+      "sha256": "66bbd2fc42c507d3f39e67f081e65f676b9adb26c8cbb140f9fd2311efc3d2bc",
+      "removedMetadataKeys": [
+        "bugs",
+        "contributors",
+        "keywords",
+        "scripts",
+        "xo"
+      ],
+      "allRemainingFieldsMatch": true
+    },
+    {
+      "path": "node_modules/uuid/package.json",
+      "name": "uuid",
+      "version": "14.0.0",
+      "bytes": 1686,
+      "sha256": "ead6cf01cd70d43097bc79445d7f1ec65b3b416840eed7624e95cfb3ecc1ecbb",
+      "removedMetadataKeys": [
+        "keywords",
+        "scripts"
+      ],
+      "allRemainingFieldsMatch": true
+    }
+  ],
+  "plist": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist",
+    "bytes": 5282,
+    "sha256": "c505b4afbd5588ff4b693b15daed5f4dc5c21ed24b66409f7a46d8e3e0dbc383",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575829",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5282",
+      "mtimeNs": "1793900696390104471",
+      "ctimeNs": "1793900696390104471"
+    }
+  },
+  "executable": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "fileInfo": "Mach-O 64-bit executable arm64\n",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575835",
+      "uid": "501",
+      "mode": "33261",
+      "size": "33968",
+      "mtimeNs": "1793900687285537527",
+      "ctimeNs": "1793900696390570850"
+    },
+    "arm64": true
+  },
+  "node": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522582928",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1793900697478924103",
+      "ctimeNs": "1793900697483322968"
+    }
+  },
+  "extraResources": [
+    {
+      "path": "bin/tockteam",
+      "bytes": 859,
+      "sha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133"
+    },
+    {
+      "path": "bin/tockteam.cmd",
+      "bytes": 563,
+      "sha256": "c6422edba878b8fe0bea4d55d92ea65b62549a0da7246c67004434ebab4fc961"
+    },
+    {
+      "path": "lib/tockteam/cli.js",
+      "bytes": 39590,
+      "sha256": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7"
+    },
+    {
+      "path": "lib/tockteam/package.json",
+      "bytes": 11121,
+      "sha256": "7e17fd012ccfcbbdcd1f5a6cf69f9db83679bdc52b18a7cd1a21a3d8512f4fac"
+    },
+    {
+      "path": "tockteam-desktop.png",
+      "bytes": 23740,
+      "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+    }
+  ],
+  "runtimeNamespace": {
+    "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-runtime-v2-J5CUX8/.stage",
+    "destination": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output/mac-arm64/TockTeam Desktop.app/Contents/Resources",
+    "counts": {
+      "files": 232812,
+      "directories": 40738,
+      "aliases": 18831,
+      "fileBytes": 2626608809
+    },
+    "namespaceModesSizesAliasTargetsMatch": true,
+    "namespaceDigest": "be1c077c2f1558d33695e12840a47e86fd0dc410eb2d8cb14f3f9f16184324e8",
+    "sourceObservedMetadataDigest": "9e17784306c867bafe2d6e039597e116c24c37d0c006db37a0ba2f5108227b65",
+    "destinationObservedMetadataDigest": "6384cb761a4cce62911fde7292a12e605b1ec3016af2a0793576f3fee7e85f62",
+    "elapsedMs": 14159,
+    "allRuntimeFileContentsRehashed": false,
+    "comparisonIsAtomicSnapshot": false
+  },
+  "appLaunched": false,
+  "installed": false,
+  "signatureVerificationPerformed": false,
+  "wholeGoalComplete": false
+}

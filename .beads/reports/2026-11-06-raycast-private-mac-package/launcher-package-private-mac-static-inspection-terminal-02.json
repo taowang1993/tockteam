@@ -1,0 +1,10 @@
+{
+  "tool": "write_stdin",
+  "sessionId": 48744,
+  "chunkId": "95186e",
+  "exitCode": 0,
+  "retired": true,
+  "receiptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-static-inspection-02.json",
+  "receiptBytes": 10760,
+  "receiptSha256": "4ee0af62ed98b7b12b89dce4878365a49f1ec5517b05c3d62bac5c0fa1fc12f5"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "private-app-dependency-wiring-native-return/v1",
+  "native": {
+    "chunk_id": "303699",
+    "wall_time_seconds": 0.635273542,
+    "exit_code": 0,
+    "original_token_count": 224,
+    "output": "{\"phase\":\"private-app-dependency-wiring-starting\",\"pid\":89769}\n{\"phase\":\"private-app-dependency-wiring-complete\",\"resultReceipt\":{\"name\":\"launcher-package-private-app-dependency-wiring-result-05.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-dependency-wiring-result-05.json\",\"bytes\":24049,\"sha256\":\"15ead6228d3fcb2214563d7116b025f58658463fb4f4833c8d83243eddcd7f88\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522575269\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"24049\",\"mtimeNs\":\"1793899818355527586\",\"ctimeNs\":\"1793899818355527586\"}},\"appRoot\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/app\",\"dependencyNodeModules\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-dependencies-v2-6e458cc6/payload/node_modules\",\"selectorCount\":10,\"wholeGoalComplete\":false,\"packageExecutionAdmitted\":false}\n"
+  },
+  "pid": 89769,
+  "pidRetired": true,
+  "actualTerminalObserved": true,
+  "wholeGoalComplete": false
+}
