@@ -1,0 +1,218 @@
+{
+  "schema": "complete-current-packaging-tool-source-scope/v1",
+  "head": "ca2cc4c653384192643b5986002d3ff94389b6d2",
+  "task": "tockteam-qwzg.10.5.12.13",
+  "purpose": "NEW complete262-package physical source prerequisite for private packaging-tool input materialization. Compare every selected directory and file to pre-existing known identities, names and hashes. No build, package code evaluation, install, source mutation, baseline adoption or documentation-only observer replay.",
+  "inputs": {
+    "expectations": {
+      "name": "launcher-package-complete-tool-expectation-index-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-complete-tool-expectation-index-01.json",
+      "bytes": 55552,
+      "sha256": "91e89ef4129eb2d1a84ffae3d8e6254f0f55080f0191b02452915cd9478c84b0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522062029",
+        "uid": "501",
+        "mode": "33152",
+        "size": "55552",
+        "mtimeNs": "1793830441370051414",
+        "ctimeNs": "1793830441370051414"
+      }
+    },
+    "knownAncestors": {
+      "name": "launcher-package-tool-ancestor-projection-index-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-ancestor-projection-index-01.json",
+      "bytes": 16322,
+      "sha256": "043533165107fd79e187c66519e9fea08af3605d72179ceb0b47e5956851a5c9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522061662",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16322",
+        "mtimeNs": "1793829765101624955",
+        "ctimeNs": "1793829765101624955"
+      }
+    }
+  },
+  "modules": [
+    {
+      "name": "launcher-package-tree-verifier-01.mjs",
+      "bytes": 14360,
+      "sha256": "8cf7c7982d63b2bb766073691fe100750282cd1c689d5ddb8b9f177b4e99b4c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521812408",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14360",
+        "mtimeNs": "1793616418298784799",
+        "ctimeNs": "1793616418298784799"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tree-verifier-01.mjs"
+    },
+    {
+      "name": "launcher-build-tree-node-ports-01.mjs",
+      "bytes": 7904,
+      "sha256": "1897c4bea813bfeb389de720cad2d87a9211d2e6192490b405f859258c02a206",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521778917",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7904",
+        "mtimeNs": "1793590588486366197",
+        "ctimeNs": "1793590588486366197"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-tree-node-ports-01.mjs"
+    }
+  ],
+  "knownOuterDirectories": [
+    {
+      "path": "/Users/taowang/projects/tockteam",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959328",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1504",
+        "mtimeNs": "1793598824127554712",
+        "ctimeNs": "1793598824127554712"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482664119",
+        "uid": "501",
+        "mode": "16877",
+        "size": "960",
+        "mtimeNs": "1793240512646988279",
+        "ctimeNs": "1793240512646988279"
+      }
+    }
+  ],
+  "knownPnpmDirectory": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482664120",
+      "uid": "501",
+      "mode": "16877",
+      "size": "36096",
+      "mtimeNs": "1793240498802647719",
+      "ctimeNs": "1793240498802647719"
+    }
+  },
+  "expected": {
+    "roots": 262,
+    "entries": 7769,
+    "files": 6820,
+    "directories": 949,
+    "symlinks": 0,
+    "logicalFileBytes": 70493976,
+    "maxFileBytes": 8589312,
+    "knownRootAndAncestorDirectories": 815,
+    "nonRootAncestors": 553,
+    "maximumDistinctPayloadPathsAndAncestors": 8322,
+    "outerControls": 2
+  },
+  "limits": {
+    "normalRetainedFileAndSavedMetadataCap": 65536,
+    "expectedMetadataRecordShardMaximum": 32768,
+    "expectedRootMetadataShardMaximum": 32768,
+    "maximumMetadataInputFiles": 160,
+    "maximumDistinctSerializedMetadataInputBytes": 4194304,
+    "maximumExpectedRecords": 7769,
+    "perFileCallerScopedByteLimit": 8589312,
+    "maximumSourceBodyReturnedBytes": 70493976,
+    "maximumSourceReadCalls": 131072,
+    "maximumDirectoryOpenCalls": 2847,
+    "maximumDirectoryReadCalls": 25368,
+    "maximumDirectoryHandleCloses": 2847,
+    "maximumSimultaneousPayloadFds": 1,
+    "maximumSimultaneousDirectoryHandles": 1,
+    "maximumLogicalPortCalls": 2000000,
+    "maximumSourceCoreFsMethodCallsIncludingGuards": 4000000,
+    "maximumNameBytes": 42,
+    "maximumActiveNameBytesPerRoot": 12523,
+    "maximumRelativeDepth": 7,
+    "maximumPathBytes": 4096,
+    "sourceGlobalDeadlineMs": 60000,
+    "callerWatchdogMs": 75000,
+    "maximumOwnOutputFiles": 160,
+    "maximumOwnOutputBytes": 4194304,
+    "ownDataShardMaximum": 32768
+  },
+  "sourcePolicy": {
+    "authenticateAllOwnInputsAndModulesBeforeSourceQueries": true,
+    "normalCapsAndReusableModulesUnchanged": true,
+    "readPinnedFileSpan8MiBLimitNotUsedOrRaised": true,
+    "nodeTreePortsHashFileStreams65536AndHasNo8MiBLimit": true,
+    "all815KnownDirectoryIdentitiesMustMatchBeforePayloadIo": true,
+    "all7769LeafAndDirectoryMetadataBeforeAnyBody": true,
+    "all949ExactNamesEofAndCloseBeforeAnyBody": true,
+    "allExpectedIdentitiesArePreviouslyRecordedFull7NoFirstCapture": true,
+    "requireOwnedCanonicalNonSymlinkNo022NoSetIdOrSticky": true,
+    "regularSourceFilesRequireOneLinkForExistingCopier": true,
+    "requireExactKnownMetadataByEveryPathAndFd": true,
+    "onlySelected949DirectoriesEnumerated": true,
+    "noOuterNodeModulesPnpmOrAncestorDirectoryEnumeration": true,
+    "noPhysicalAliasesInSelectedPayloadRoots": true,
+    "internalAliasWiringIsSeparateStillPending": true,
+    "activeSourceAncestorsKnownAndGuardedAroundEveryPayloadAndDirectoryIo": true,
+    "nativeIoWrapperEnforcesDeadlineAndFiniteReadAndOperationCounts": true,
+    "lateOpenOrDirectoryOpenClosedBeforeThrow": true,
+    "firstFailureStopsAllFurtherSourceIoExceptOwnedHandleClose": true,
+    "successfulCloseAndAttemptsCountedSeparately": true,
+    "closeErrorOrReadByteUncertaintyPreserved": true,
+    "oneBodyHashPerFile": true,
+    "treeVerifierFinishThenVerifyPostReadPerRootRequired": true,
+    "finalAll8322KnownPayloadAndAncestorIdentitiesRecheckedOnSuccessOnly": true,
+    "prior45CompiledAndManifestLeavesReadOnlyAsPartOfNewCompleteInputPrerequisite": true,
+    "priorCompletedObserverControllerEntrypointsNotImportedOrInvoked": true,
+    "noThirdPartyPackagingOrParserCodeEvaluated": true,
+    "noNativeHelperOrPackageManagerInvoked": true,
+    "noNewByteCopiesOrInputOwnerCreated": true,
+    "noSourceAppOrInstalledMutation": true,
+    "noAtomicSnapshotHostileWriterSandboxKernelDeadlineOrPeakHeapClaim": true
+  },
+  "expectedMetadataProof": {
+    "normalizedRecordsMustBeDfsBySortedChildName": true,
+    "tool245Historical7529RowsPlusShared17SavedCurrent240Rows": true,
+    "oldToolDatasetAndParserNotReopened": true,
+    "appDirectoryWitnessNamesHashIsJsonArrayNoLf": true,
+    "treeVerifierNamesDigestIsJsonStringNamePlusLfSeparateEncoding": true,
+    "sourceStatPortMustMatchPreRecordedFull7RatherThanAcceptNewId": true,
+    "treeVerifierMetadataDigestIsDfsDirectoryCloseOrderSixFieldSummaryJsonLines": true,
+    "callerOnlyNewOwnMetadataAndSourceInputShardsNoPhysicalPostRequery": true
+  },
+  "outputs": {
+    "freshOwnDirectoryUnder": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "prefix": "launcher-package-current-complete-tool-source-",
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "exclusive": true,
+    "noDeletionOrOverwriteOnFailure": true,
+    "provisionalUntilChildAndCallerAccepted": true
+  },
+  "claimLimits": {
+    "onlyFiniteCompleteSelectedToolSourceObservationIfAccepted": true,
+    "completeNpmArtifactOrSignatureCorrespondenceEstablished": false,
+    "completeRuntimeImportClosureEstablished": false,
+    "packageToolExecutionAdmitted": false,
+    "policyAccepted": false,
+    "sourceProjectionAdmitted": false,
+    "physicalClosureAdmitted": false,
+    "destinationInventoryAdmitted": false,
+    "copyEligible": false,
+    "packageExecutionAdmitted": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  },
+  "rootScopeDraftDecision": true,
+  "independentNormalizedInputVerificationPending": true,
+  "strongLiteralControllerAndCallerReviewPending": true,
+  "currentPhysicalSourceObservationAdmitted": false
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "complete-current-tool-source-preexecution-review/v1",
+  "scope": {
+    "name": "launcher-package-current-complete-tool-source-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-complete-tool-source-scope-01.json",
+    "bytes": 8656,
+    "sha256": "2c102dde0d0fef8fc84e4ad4658522c3ab0605f6c0f116f76f1d8ed4f0a2af2a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522062150",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8656",
+      "mtimeNs": "1793830771899609407",
+      "ctimeNs": "1793830771899609407"
+    }
+  },
+  "controller": {
+    "source": {
+      "name": "launcher-package-current-complete-tool-source-controller-03.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-complete-tool-source-controller-03.mjs",
+      "bytes": 38939,
+      "sha256": "b9372a9e338e16c5d6b693b8773016e81028864319f898856f6822b2c7b3e870",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522063184",
+        "uid": "501",
+        "mode": "33152",
+        "size": "38939",
+        "mtimeNs": "1793832557852231067",
+        "ctimeNs": "1793832557852231067"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-current-complete-tool-source-controller-syntax-03.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-complete-tool-source-controller-syntax-03.json",
+      "bytes": 1043,
+      "sha256": "ac46c0765bbd91f70f25fb5d6ad66c788257b8333f092527594b7d6dbf82cc0e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522063185",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1043",
+        "mtimeNs": "1793832557882517015",
+        "ctimeNs": "1793832557882517015"
+      }
+    }
+  },
+  "caller": {
+    "source": {
+      "name": "launcher-package-current-complete-tool-source-caller-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-complete-tool-source-caller-02.mjs",
+      "bytes": 32295,
+      "sha256": "7f1ec2b153f5581349b768c4206ca0bb53a3242bfdc162b53508881cc9e0ac86",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522063261",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32295",
+        "mtimeNs": "1793832721341881057",
+        "ctimeNs": "1793832721341881057"
+      }
+    },
+    "syntax": {
+      "name": "launcher-package-current-complete-tool-source-caller-syntax-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-complete-tool-source-caller-syntax-02.json",
+      "bytes": 1962,
+      "sha256": "21bb03b4b65f14e938ae60ff1546c4ba2122507fd39a48c1e4396937167a17f0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522063262",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1962",
+        "mtimeNs": "1793832721370660739",
+        "ctimeNs": "1793832721370660739"
+      }
+    }
+  },
+  "head": "ca2cc4c653384192643b5986002d3ff94389b6d2",
+  "purpose": "Exactly one new complete-selected-262-tool source observation needed before private input materialization.",
+  "rootReview": {
+    "perspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "remainingMaterialFindings": 0,
+    "decision": "GO for exactly one finite selected-source observation through caller02 and controller03",
+    "normalCapsUnchanged": true,
+    "noFirstBaselineAdoption": true,
+    "knownFull7AndExpectedNamesBeforeAllBodies": true,
+    "lateAcquiredHandlesOwnedBeforePostDeadlineFailure": true,
+    "actualReadBytesAccountedBeforePostDeadlineFailure": true,
+    "coreCallBudgetReservesOwnedCloses": true,
+    "allMetadataAncestorChainsGuarded": true,
+    "statAdapterRemovesOnlyRedundantBaseStats": true
+  },
+  "strongReview": {
+    "agent": "/root/tool_namespace_leaf_review_fresh",
+    "perspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "remainingMaterialFindings": 0,
+    "recommendation": "GO for exactly this one observation with controller03/caller02 under the stated harness",
+    "elapsedQualifier": "sourceElapsedNsBeforeResultWrite is not a benchmark",
+    "withdrawnFalseFinding": "Module bodies are authenticated with raw checkedFile/readInput; they are not JSON-parsed."
+  },
+  "mechanicalEnvelopeReview": {
+    "agent": "/root/selector_budget_fixture",
+    "metadataFiles": 132,
+    "metadataBytes": 3371969,
+    "maximumOwnFilesReserved": 77,
+    "maximumOwnBytesReserved": 2082031,
+    "maximumWitnessShards": 57,
+    "maximumRootSummaryShards": 9,
+    "maximumFileIndexShards": 3,
+    "maximumResultBytes": 26735,
+    "sourceQueries": 0,
+    "filesWritten": 0,
+    "agentHarnessCorrections": [
+      "Nanosecond numeric literal lost precision; corrected to string before controller read.",
+      "Controller text was briefly sent to JSON.parse; corrected to treat as text."
+    ]
+  },
+  "rootMetadataPreflight": {
+    "metadataOnly": true,
+    "normalizedRecords": 7769,
+    "roots": 262,
+    "knownFsPaths": 8324,
+    "directories": 949,
+    "metadataInputFiles": 136,
+    "metadataInputBytes": 3434215,
+    "independentlyDerivedRootMetadataSha256": "38f322cad521f02bb2a1b8054c48f741a2cd8e4428ac0cba766c20b6b8cb8b96",
+    "allRootDigestsComputed": true,
+    "currentPackageFilesystemQueries": 0,
+    "childLaunched": false,
+    "filesWritten": 0
+  },
+  "preparationHistory": {
+    "controllers01and02PreservedUnexecuted": true,
+    "caller01PreservedUnexecuted": true,
+    "sourceGlobalDeadlineBudgetAndPostIoChecksAdded": true,
+    "all132OwnInputsAndOutputEnvelopeBeforeSelectedPackageFilesystemQueries": true,
+    "initialV8TransformationMatchGuardFailedBeforeEffects": true,
+    "rootMetadataPreflight01": {
+      "exitCode": 1,
+      "reason": "Incorrect compact JSON requirement for pre-existing indented scope JSON.",
+      "sourceQueries": 0,
+      "filesWritten": 0,
+      "childLaunched": false,
+      "stdoutToolTruncated": true,
+      "completeOriginalRawNotClaimed": true,
+      "notTestRedOrPhysicalProducerAttempt": true
+    },
+    "rootMetadataPreflight02": {
+      "exitCode": 0,
+      "sourceQueries": 0,
+      "filesWritten": 0,
+      "childLaunched": false
+    },
+    "priorCompletedSourceProducersNotReplayed": true,
+    "genuineHelperCheckCountsUnchanged": {
+      "global": 60,
+      "private": 47
+    }
+  },
+  "finiteSelectedToolSourceObservationGo": true,
+  "completeNpmArtifactCorrespondenceVerified": false,
+  "completeRuntimeImportClosureEstablished": false,
+  "policyAccepted": false,
+  "toolExecutionAdmitted": false,
+  "sourceProjectionAdmitted": false,
+  "physicalClosureAdmitted": false,
+  "destinationInventoryAdmitted": false,
+  "copyEligible": false,
+  "packageExecutionAdmitted": false,
+  "actualPackageOwnerGo": false,
+  "wholeGoalComplete": false
+}
