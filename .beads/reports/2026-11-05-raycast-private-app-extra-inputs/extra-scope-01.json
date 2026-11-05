@@ -1,0 +1,468 @@
+{
+  "schema": "private-app-extra-copy-scope/v1",
+  "head": "a093a2ae6f590484a85a7e45cf5ae32ec8db1e75",
+  "acceptedCpuHead": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "productSourceHead": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "purpose": "Copy exactly eight approved first-party extra files into the existing private app while preserving dist, package.json and owner.json.",
+  "inputs": {
+    "distResult": {
+      "schema": "private-app-dist-copy-result/v1",
+      "head": "e41b8d176a95b7b7547ce7a5ee65ca0495ec3f37",
+      "scope": {
+        "name": "launcher-package-private-app-dist-copy-scope-02.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-dist-copy-scope-02.json",
+        "bytes": 7082,
+        "sha256": "d1db47b3ca434e1c0cfb185dbbbc8a8d99aa8c9ed07dc5a1d95a0a11b8201ab6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522361918",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7082",
+          "mtimeNs": "1793889539837528828",
+          "ctimeNs": "1793889539837528828"
+        }
+      },
+      "code": {
+        "name": "launcher-package-private-app-dist-copy-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-dist-copy-02.mjs",
+        "bytes": 24727,
+        "sha256": "3e4aea7af5f474bfa0f6784f63e8ed48ad4086b3e239d5979f0153f544f04e6e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522361916",
+          "uid": "501",
+          "mode": "33152",
+          "size": "24727",
+          "mtimeNs": "1793889570646299114",
+          "ctimeNs": "1793889570646353406"
+        }
+      },
+      "review": {
+        "name": "launcher-package-private-app-dist-copy-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-dist-copy-review-01.json",
+        "bytes": 1928,
+        "sha256": "bf097a624e96bdf2d688988c42a34ac8aec2983468d329a5e82ea3fb831dfcfe",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522417529",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1928",
+          "mtimeNs": "1793889801220829914",
+          "ctimeNs": "1793889801220829914"
+        }
+      },
+      "started": {
+        "name": "launcher-package-private-app-dist-copy-started-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-dist-copy-started-01.json",
+        "bytes": 2361,
+        "sha256": "3ec1eb7f7ff0edea3193d875d0da37e63d4071cbe5b32f38b67244c212a59595",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522418881",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2361",
+          "mtimeNs": "1793889809272122675",
+          "ctimeNs": "1793889809272122675"
+        }
+      },
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg",
+      "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/app",
+      "rootIdentity": {
+        "dev": "16777234",
+        "ino": "522207848",
+        "uid": "501",
+        "mode": "16832",
+        "size": "128",
+        "mtimeNs": "1793888292338433152",
+        "ctimeNs": "1793888292338433152"
+      },
+      "appIdentity": {
+        "dev": "16777234",
+        "ino": "522207849",
+        "uid": "501",
+        "mode": "16832",
+        "size": "128",
+        "mtimeNs": "1793889809427006585",
+        "ctimeNs": "1793889809427006585"
+      },
+      "owner": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/owner.json",
+        "bytes": 785,
+        "sha256": "3bb712f4f681989f5dcc0f57bba51694ed0811a8f9841e230c2dbda4f163adb8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522207850",
+          "uid": "501",
+          "mode": "33152",
+          "size": "785",
+          "mtimeNs": "1793888292338491403",
+          "ctimeNs": "1793888292338491403"
+        }
+      },
+      "manifest": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/app/package.json",
+        "bytes": 1848,
+        "sha256": "76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522207852",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1848",
+          "mtimeNs": "1793888292342014935",
+          "ctimeNs": "1793888292342014935"
+        }
+      },
+      "counts": {
+        "entries": 225,
+        "files": 207,
+        "directories": 18,
+        "symlinks": 0,
+        "bytes": 66656576
+      },
+      "sourceMetadataSha256": "ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6",
+      "destinationMetadataSha256": "9ff2569e8aaeb82ecbb119667960f78ac67398ad80c46d77b83e243824642236",
+      "sourcePostReadVerified": true,
+      "destinationPostReadVerified": true,
+      "sourceBytesHashed": 66656576,
+      "destinationBytesHashed": 66656576,
+      "copyOperations": {
+        "sourceEntries": 225,
+        "sourceBytesHashed": 66656576,
+        "copiedFiles": 207,
+        "copiedBytes": 66656576,
+        "destinationBytesHashed": 66656576,
+        "createdDirectories": 18,
+        "sourceIdentityChecks": 6305,
+        "destinationIdentityChecks": 6305
+      },
+      "ownerAndManifestUnchanged": true,
+      "exactAppNamespaceVerified": true,
+      "allDestinationFilesIndependentlyWholeHashed": true,
+      "allNewDirectoriesSyncedAndClosed": true,
+      "privateAppDistCopied": true,
+      "appInputComplete": false,
+      "packageExecutionAdmitted": false,
+      "actualPackageOwnerGo": false,
+      "wholeGoalComplete": false
+    },
+    "distScope": {
+      "name": "launcher-package-private-app-dist-copy-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-dist-copy-scope-02.json",
+      "bytes": 7082,
+      "sha256": "d1db47b3ca434e1c0cfb185dbbbc8a8d99aa8c9ed07dc5a1d95a0a11b8201ab6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522361918",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7082",
+        "mtimeNs": "1793889539837528828",
+        "ctimeNs": "1793889539837528828"
+      }
+    },
+    "runtimeScope": {
+      "name": "launcher-package-runtime-private-copy-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-private-copy-scope-02.json",
+      "bytes": 17321,
+      "sha256": "6243597fb9d009cb07e9b2a0b6cc415a51a8c7ec1413d0eb64028037440c705b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522158259",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17321",
+        "mtimeNs": "1793887580303376265",
+        "ctimeNs": "1793887580303376265"
+      }
+    },
+    "currentFirstPartyScope": {
+      "name": "launcher-package-current-first-party-readonly-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-first-party-readonly-scope-01.json",
+      "bytes": 14301,
+      "sha256": "13ad75a1061a3859aea7d3508259a480a60a8a4876b5b97324551f7236360d0a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522012111",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14301",
+        "mtimeNs": "1793788404002942117",
+        "ctimeNs": "1793788404002942117"
+      }
+    },
+    "currentFirstPartyCatalog": {
+      "name": "launcher-package-current-first-party-catalog-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-first-party-catalog-01.json",
+      "bytes": 24198,
+      "sha256": "1ac56e15056248b6da57e217ea65c47ad5cf92289ca7f950e77ba032f3a24289",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522013154",
+        "uid": "501",
+        "mode": "33152",
+        "size": "24198",
+        "mtimeNs": "1793790297590624012",
+        "ctimeNs": "1793790297590624012"
+      }
+    },
+    "currentFirstPartyCallerAcceptance": {
+      "name": "launcher-package-current-first-party-caller-acceptance-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-current-first-party-caller-acceptance-01.json",
+      "bytes": 12194,
+      "sha256": "d2cfaeab11bf96e0dbf57f24043cd7859e627dbaed6868c18e126c41dbedd949",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522012858",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12194",
+        "mtimeNs": "1793789668609731505",
+        "ctimeNs": "1793789668609731505"
+      }
+    },
+    "currentFirstPartyContentShard": {
+      "name": "content-09.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-first-party-observation-qCnKdS/content-09.json",
+      "bytes": 10883,
+      "sha256": "23d8c47eea46d5df6877090530edfabfe36aaa47c970e0460e8c1888f43794be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522012855",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10883",
+        "mtimeNs": "1793789668367756441",
+        "ctimeNs": "1793789668367756441"
+      }
+    },
+    "payloadHashRaw": {
+      "name": "launcher-package-private-app-manifest-payload-hashes-raw-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-hashes-raw-01.json",
+      "bytes": 16258,
+      "sha256": "d7401dbb6cf341c6b14934ab6befa7664b19ce9071b82dc4c8f829576d099054",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521970291",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16258",
+        "mtimeNs": "1793748828386481795",
+        "ctimeNs": "1793748828386481795"
+      }
+    },
+    "payloadAuthorityCandidate": {
+      "name": "launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-manifest-payload-authority-candidate-01.json",
+      "bytes": 17121,
+      "sha256": "aa6069554d1382b43694a9b5b9d33074f8e0804e5bdaad3110566be316a7b5ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521969818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17121",
+        "mtimeNs": "1793748271738551793",
+        "ctimeNs": "1793748271738551793"
+      }
+    },
+    "gitBlobInputs": {
+      "name": "launcher-package-private-app-extra-git-inputs-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-extra-git-inputs-01.json",
+      "bytes": 1109,
+      "sha256": "813556f17fa9b6f9a2e8c0b3c06a57f5f1431d48aa472ab2da7d11f8b5bb230e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522549513",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1109",
+        "mtimeNs": "1793891044564998653",
+        "ctimeNs": "1793891044564998653"
+      }
+    },
+    "cpuOutputs": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-reviewed-source-cpu-build/actual/outputs.json",
+      "bytes": 35153,
+      "sha256": "5b63690a3957c052193940f10377c5079f9cd60bae4fcae052788b935fed6450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796756",
+        "uid": "501",
+        "mode": "33152",
+        "size": "35153",
+        "mtimeNs": "1793599665036374608",
+        "ctimeNs": "1793599665036374608"
+      }
+    },
+    "modules": {
+      "launcher-package-runtime-file-copy-01.mjs": {
+        "name": "launcher-package-runtime-file-copy-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-file-copy-01.mjs",
+        "bytes": 10863,
+        "sha256": "bc18022a9be63fffb8a0c30e7e2cb852ba4c527429c26d6aa5264311777b776d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522111316",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10863",
+          "mtimeNs": "1793876505116724423",
+          "ctimeNs": "1793876505116724423"
+        }
+      },
+      "launcher-package-pinned-span-reader-01.mjs": {
+        "name": "launcher-package-pinned-span-reader-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-pinned-span-reader-01.mjs",
+        "bytes": 7788,
+        "sha256": "0e9c4bdb1f688a238d7cb5b77e41341d28974e388b84cc027bb37a358f3fa23a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521978307",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7788",
+          "mtimeNs": "1793759031939584004",
+          "ctimeNs": "1793759031939584004"
+        }
+      }
+    }
+  },
+  "destination": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg",
+    "app": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/app",
+    "rootIdentity": {
+      "dev": "16777234",
+      "ino": "522207848",
+      "uid": "501",
+      "mode": "16832",
+      "size": "128",
+      "mtimeNs": "1793888292338433152",
+      "ctimeNs": "1793888292338433152"
+    },
+    "appIdentity": {
+      "dev": "16777234",
+      "ino": "522207849",
+      "uid": "501",
+      "mode": "16832",
+      "size": "128",
+      "mtimeNs": "1793889809427006585",
+      "ctimeNs": "1793889809427006585"
+    },
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/owner.json",
+      "bytes": 785,
+      "sha256": "3bb712f4f681989f5dcc0f57bba51694ed0811a8f9841e230c2dbda4f163adb8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522207850",
+        "uid": "501",
+        "mode": "33152",
+        "size": "785",
+        "mtimeNs": "1793888292338491403",
+        "ctimeNs": "1793888292338491403"
+      }
+    },
+    "manifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/app/package.json",
+      "bytes": 1848,
+      "sha256": "76f048299c9fa32791f55bc54a75b8947c76f12e2da67d3677c045482f1cfa02",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522207852",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1848",
+        "mtimeNs": "1793888292342014935",
+        "ctimeNs": "1793888292342014935"
+      }
+    },
+    "initialRootNames": [
+      "app",
+      "owner.json"
+    ],
+    "initialAppNames": [
+      "dist",
+      "package.json"
+    ],
+    "finalRootNames": [
+      "app",
+      "owner.json"
+    ],
+    "finalAppNames": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "assets",
+      "bin",
+      "client.d.ts",
+      "dist",
+      "host.d.ts",
+      "package.json"
+    ]
+  },
+  "source": {
+    "repo": "/Users/taowang/projects/tockteam",
+    "historicalRepoIdentity": {
+      "dev": "16777234",
+      "ino": "1959328",
+      "uid": "501",
+      "mode": "16877",
+      "size": "1504",
+      "mtimeNs": "1793598824127554712",
+      "ctimeNs": "1793598824127554712"
+    },
+    "requiredDirectoryPaths": [
+      "bin",
+      "assets",
+      "assets/icons"
+    ],
+    "oldPaths": [
+      "bin/tockteam",
+      "client.d.ts",
+      "host.d.ts",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "gitPaths": [
+      "bin/tockteam.cmd",
+      "assets/TockTeam-Desktop.icns",
+      "assets/icons/512x512.png"
+    ],
+    "expectedFiles": 8,
+    "expectedBytes": 313190
+  },
+  "copy": {
+    "deadlineMs": 300000,
+    "expectedFiles": 8,
+    "expectedBytes": 313190,
+    "expectedNewDirectories": 3,
+    "newDirectories": [
+      {
+        "path": "bin",
+        "mode": 16877
+      },
+      {
+        "path": "assets",
+        "mode": 16877
+      },
+      {
+        "path": "assets/icons",
+        "mode": 16877
+      }
+    ],
+    "startedName": "launcher-package-private-app-extra-copy-started-01.json",
+    "resultName": "launcher-package-private-app-extra-copy-result-01.json",
+    "failureName": "launcher-package-private-app-extra-copy-failure-01.json",
+    "effects": "Creates only bin, assets, assets/icons and eight listed files under the existing app; never writes dist, package.json or owner.json; preserves partial outputs without retry, deletion or cleanup."
+  },
+  "authority": {
+    "privateAppExtraCopyOnly": true,
+    "extraCopyGo": false,
+    "appInputComplete": false,
+    "actualPackageOwnerGo": false,
+    "wholeGoalComplete": false
+  }
+}
