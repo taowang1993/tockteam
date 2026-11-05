@@ -1,0 +1,127 @@
+{
+  "schema": "runtime-inventory-full-stream-budget-result/v1",
+  "model": {
+    "name": "launcher-package-runtime-full-stream-budget-model-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-full-stream-budget-model-01.mjs",
+    "bytes": 4122,
+    "sha256": "65623c30b28ed1b0f83e19b14a1c9e5671e9819bee075098cf909235a400cfec",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522076967",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4122",
+      "mtimeNs": "1793847638036733155",
+      "ctimeNs": "1793847638036850446"
+    }
+  },
+  "syntax": {
+    "exitCode": 0,
+    "signal": null,
+    "stdoutBytes": 0,
+    "stderrBytes": 0,
+    "evaluated": false
+  },
+  "pureModelExecution": {
+    "exitCode": 0,
+    "signal": null,
+    "stderrBytes": 0,
+    "filesystemOrSourceQueries": 0
+  },
+  "budget": {
+    "schema": "runtime-inventory-full-stream-budget/v1",
+    "outputRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-join-plan-XXXXXX",
+    "sourceOwnTotalBytes": 169241320,
+    "events": 333122,
+    "metadataRecords": 351953,
+    "maxEventBytes": 4096,
+    "shardBytes": 32768,
+    "shardWrapperBytes": 256,
+    "maxDataShards": 8192,
+    "indexPageRefs": 24,
+    "maxIndexPages": 342,
+    "catalogPageRefs": 32,
+    "maxCatalogPages": 11,
+    "controlCount": 3,
+    "controlBytes": 65536,
+    "maxOwnFiles": 8548,
+    "ownCapBytes": 184549376,
+    "calculated": {
+      "dataWrapperBytes": 137,
+      "dataPinJsonBytes": 573,
+      "indexPageBytes": 13894,
+      "indexPinJsonBytes": 620,
+      "catalogPageBytes": 19996,
+      "catalogPinJsonBytes": 580,
+      "topCatalogPinsJsonBytes": 6392,
+      "contentDrivenDataShards": 5165,
+      "ownBytes": 183102184,
+      "headroomBytes": 1447192,
+      "unknownF7LengthProof": {
+        "inodeDigits": 64,
+        "mtimeNsDigits": 64,
+        "ctimeNsDigits": 64,
+        "includedInPinSizeBounds": true
+      }
+    },
+    "samplePins": {
+      "data": {
+        "name": "plan-8191.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-join-plan-XXXXXX/plan-8191.json",
+        "bytes": 32768,
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "identity": {
+          "dev": "16777234",
+          "ino": "9999999999999999999999999999999999999999999999999999999999999999",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32768",
+          "mtimeNs": "9999999999999999999999999999999999999999999999999999999999999999",
+          "ctimeNs": "9999999999999999999999999999999999999999999999999999999999999999"
+        },
+        "firstEventIndex": 333122,
+        "events": 333122
+      },
+      "index": {
+        "name": "plan-index-0341.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-join-plan-XXXXXX/plan-index-0341.json",
+        "bytes": 32768,
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "identity": {
+          "dev": "16777234",
+          "ino": "9999999999999999999999999999999999999999999999999999999999999999",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32768",
+          "mtimeNs": "9999999999999999999999999999999999999999999999999999999999999999",
+          "ctimeNs": "9999999999999999999999999999999999999999999999999999999999999999"
+        },
+        "firstShardIndex": 8192,
+        "shards": 24,
+        "firstEventIndex": 333122,
+        "events": 333122
+      },
+      "catalog": {
+        "name": "plan-catalog-0010.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-runtime-join-plan-XXXXXX/plan-catalog-0010.json",
+        "bytes": 32768,
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "identity": {
+          "dev": "16777234",
+          "ino": "9999999999999999999999999999999999999999999999999999999999999999",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32768",
+          "mtimeNs": "9999999999999999999999999999999999999999999999999999999999999999",
+          "ctimeNs": "9999999999999999999999999999999999999999999999999999999999999999"
+        },
+        "firstPageIndex": 342,
+        "pages": 11
+      }
+    },
+    "finalResultBoundNotYetEstablished": true,
+    "allDriverRecordsBounded": false,
+    "actualStreamJoinGo": false,
+    "filesystemOrSourceQueries": 0
+  }
+}
