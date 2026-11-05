@@ -1,0 +1,17 @@
+{
+  "initialReturn": {
+    "chunk_id": "7bb5e8",
+    "wall_time_seconds": 1.002703959,
+    "session_id": 64628,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminalReturn": {
+    "chunk_id": "cd0c63",
+    "wall_time_seconds": 0.000006958,
+    "exit_code": 0,
+    "original_token_count": 437,
+    "output": "{\"pin\":{\"name\":\"launcher-current-member-reference-refresh-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-reference-refresh-result-01.json\",\"bytes\":4363,\"sha256\":\"7a4d4b500875e58c5b98e96151f4db30f699b7241d8049be7b71279298766b68\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522870572\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4363\",\"mtimeNs\":\"1793903366715952678\",\"ctimeNs\":\"1793903366715952678\"}},\"summary\":{\"groups\":37,\"clauses\":131,\"referenceLinks\":610,\"uniqueEvidence\":497,\"inheritedByteIdenticalEvidence\":370,\"refreshedSourceEvidence\":85,\"refreshedTestEvidence\":42,\"changedInputFiles\":33,\"currentPrimaryReferenceFiles\":215,\"supportingFixtureFiles\":1,\"independentlyWholeHashedCurrentFiles\":35,\"exactGitAnchorQueries\":248,\"manuallyReviewedSourceRefactors\":8,\"manuallyReviewedTestAmbiguities\":3,\"unresolvedReferences\":0},\"sourceOverlay\":{\"name\":\"launcher-current-member-source-reference-overlay-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-source-reference-overlay-01.json\",\"bytes\":57295,\"sha256\":\"f27f62e90e575666b90d1ec4c4f0ccefce919711d4cc29245c432bbd72e50178\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522870570\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"57295\",\"mtimeNs\":\"1793903366707142455\",\"ctimeNs\":\"1793903366707142455\"}},\"testOverlay\":{\"name\":\"launcher-current-member-test-reference-overlay-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-test-reference-overlay-01.json\",\"bytes\":54211,\"sha256\":\"a32243a70cc07b886d9f4b4d2850b1861b1fd4eb7e69960bfe82c840d1fb75a7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"522870571\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"54211\",\"mtimeNs\":\"1793903366712383430\",\"ctimeNs\":\"1793903366712383430\"}}}"
+  },
+  "sessionRetired": true
+}

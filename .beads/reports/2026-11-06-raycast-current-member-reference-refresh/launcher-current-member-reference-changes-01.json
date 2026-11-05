@@ -1,0 +1,1528 @@
+{
+  "schema": "raycast-member-reference-change-inventory/v1",
+  "source": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-current-member-evidence.json",
+    "bytes": 612730,
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "510965491",
+      "uid": "501",
+      "mode": "33152",
+      "size": "612730",
+      "mtimeNs": "1793284456343681121",
+      "ctimeNs": "1793284456343681121"
+    }
+  },
+  "baseline": "af3fd45ba206bbd15727fc4788d4991e23b6563e",
+  "current": "788efa2f12dee44e4fa8f43b9183c47d3fa8104b",
+  "productSourceReference": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "readers": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-sealed-json-array-01.mjs",
+      "bytes": 4997,
+      "sha256": "36f38faab34e9933f8d2d2cc0ddc1741ff6f8c463e248ba2883c051ef3e2917b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521784128",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4997",
+        "mtimeNs": "1793593211409221673",
+        "ctimeNs": "1793593211409221673"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-json-parser-loader-01.mjs",
+      "bytes": 2672,
+      "sha256": "f6b2a7ee885a343d26f8adef36fec379e18f3a78575af2303cde3bcdef8f37df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2672",
+        "mtimeNs": "1793585294243749705",
+        "ctimeNs": "1793585294243749705"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-inventory-projector-01.mjs",
+      "bytes": 11023,
+      "sha256": "3ee6a4c6ba4aa8d401e2a0055513097ad487c101d7175cb7364c01390f6a13b8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521775006",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11023",
+        "mtimeNs": "1793586097442201191",
+        "ctimeNs": "1793586097442201191"
+      }
+    }
+  ],
+  "clauseRead": {
+    "rows": 131,
+    "bytes": 612730,
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "complete": true
+  },
+  "evidenceRead": {
+    "rows": 497,
+    "bytes": 612730,
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "complete": true
+  },
+  "summary": {
+    "groups": 37,
+    "clauses": 131,
+    "referenceLinks": 610,
+    "uniqueEvidence": 497,
+    "uniqueFiles": 214,
+    "referenceLinksByKind": {
+      "source": 324,
+      "test": 286
+    },
+    "uniqueReferenceStates": {
+      "unchanged": 370,
+      "changed": 127,
+      "missing": 0
+    },
+    "changedFiles": 33,
+    "clausesNeedingReferenceRefresh": 89,
+    "clausesWithByteIdenticalReferenceFiles": 42
+  },
+  "groups": {
+    "collections-core": {
+      "clauses": 5,
+      "needReferenceRefresh": 5
+    },
+    "collection-dropdown": {
+      "clauses": 6,
+      "needReferenceRefresh": 4
+    },
+    "collection-accessories": {
+      "clauses": 3,
+      "needReferenceRefresh": 2
+    },
+    "grid-artwork": {
+      "clauses": 2,
+      "needReferenceRefresh": 2
+    },
+    "detail-markdown": {
+      "clauses": 3,
+      "needReferenceRefresh": 0
+    },
+    "detail-metadata": {
+      "clauses": 3,
+      "needReferenceRefresh": 3
+    },
+    "forms-basic": {
+      "clauses": 3,
+      "needReferenceRefresh": 2
+    },
+    "forms-choices": {
+      "clauses": 3,
+      "needReferenceRefresh": 2
+    },
+    "forms-date": {
+      "clauses": 3,
+      "needReferenceRefresh": 1
+    },
+    "forms-files": {
+      "clauses": 4,
+      "needReferenceRefresh": 2
+    },
+    "forms-presentation": {
+      "clauses": 3,
+      "needReferenceRefresh": 3
+    },
+    "forms-remembered": {
+      "clauses": 3,
+      "needReferenceRefresh": 0
+    },
+    "actions-variants": {
+      "clauses": 3,
+      "needReferenceRefresh": 1
+    },
+    "actions-open-with": {
+      "clauses": 3,
+      "needReferenceRefresh": 0
+    },
+    "actions-panel": {
+      "clauses": 4,
+      "needReferenceRefresh": 4
+    },
+    "common-shortcuts": {
+      "clauses": 4,
+      "needReferenceRefresh": 4
+    },
+    "navigation": {
+      "clauses": 4,
+      "needReferenceRefresh": 4
+    },
+    "storage": {
+      "clauses": 3,
+      "needReferenceRefresh": 1
+    },
+    "cache": {
+      "clauses": 3,
+      "needReferenceRefresh": 2
+    },
+    "preferences": {
+      "clauses": 4,
+      "needReferenceRefresh": 3
+    },
+    "feedback": {
+      "clauses": 4,
+      "needReferenceRefresh": 3
+    },
+    "environment": {
+      "clauses": 5,
+      "needReferenceRefresh": 4
+    },
+    "clipboard-selection": {
+      "clauses": 4,
+      "needReferenceRefresh": 3
+    },
+    "application-reads": {
+      "clauses": 3,
+      "needReferenceRefresh": 2
+    },
+    "application-file-effects": {
+      "clauses": 3,
+      "needReferenceRefresh": 3
+    },
+    "arguments-context": {
+      "clauses": 3,
+      "needReferenceRefresh": 2
+    },
+    "command-launch-metadata": {
+      "clauses": 3,
+      "needReferenceRefresh": 2
+    },
+    "menu-api": {
+      "clauses": 3,
+      "needReferenceRefresh": 1
+    },
+    "menu-lifecycle": {
+      "clauses": 4,
+      "needReferenceRefresh": 4
+    },
+    "background-refresh": {
+      "clauses": 4,
+      "needReferenceRefresh": 4
+    },
+    "oauth-pkce": {
+      "clauses": 4,
+      "needReferenceRefresh": 3
+    },
+    "images-enums": {
+      "clauses": 4,
+      "needReferenceRefresh": 1
+    },
+    "install-recovery": {
+      "clauses": 4,
+      "needReferenceRefresh": 4
+    },
+    "native-helpers": {
+      "clauses": 3,
+      "needReferenceRefresh": 3
+    },
+    "node-runtime": {
+      "clauses": 3,
+      "needReferenceRefresh": 3
+    },
+    "unsupported-services": {
+      "clauses": 3,
+      "needReferenceRefresh": 1
+    },
+    "final-product-gates": {
+      "clauses": 5,
+      "needReferenceRefresh": 1
+    }
+  },
+  "changedFiles": [
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "baseline": {
+        "mode": "100644",
+        "blob": "12276bfc21cd9afd482eb281985c7bbfe4d7b334"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "837bedfc07b32f65d93450b44428538586765c78"
+      },
+      "state": "changed",
+      "sourceRefs": 1,
+      "testRefs": 0
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "baseline": {
+        "mode": "100644",
+        "blob": "d07697f5cd29afdb54a4f49532a0cc028d9d752f"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "4ad9a45f3e888be7b08d0364aa376ebf53c8bd61"
+      },
+      "state": "changed",
+      "sourceRefs": 2,
+      "testRefs": 0
+    },
+    {
+      "path": "src/launcher-command-inputs.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "85bb43f8fe1ce6f3f04d39ed955b319f4a6cca37"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "4786c0c8cad31363cac44f7962226c2e0157efcd"
+      },
+      "state": "changed",
+      "sourceRefs": 2,
+      "testRefs": 0
+    },
+    {
+      "path": "src/launcher.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "0cdb6030700d92c6a850ea859e8b6fa856d932da"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "8fa25179ab404cc7b8d7deec54cd40d1b5f8ddfd"
+      },
+      "state": "changed",
+      "sourceRefs": 1,
+      "testRefs": 0
+    },
+    {
+      "path": "src/main.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "fbc62aca06b9c79da6f590ed40d7b1ef0de519cc"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "598963154c8f61758cb31927b8758abc1528adc6"
+      },
+      "state": "changed",
+      "sourceRefs": 11,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-catalog.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "2d2f3ff664fd7427f389d9e8733cec62194dd29d"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "64291dc2c17f1561cbe02d8249151a8f6dc1462d"
+      },
+      "state": "changed",
+      "sourceRefs": 1,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "8a519bb1e0713c091cab57481baa994d679775e2"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "32a85f2d0e9a5b7dd1b4d79b30e35ed33bd5d77a"
+      },
+      "state": "changed",
+      "sourceRefs": 1,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-desktop-menus.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "9e5013a15477c60b134a42b2361b9396ce6be6a6"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "5afe23d9571c4be504a63a6e4473b9fe5785a40b"
+      },
+      "state": "changed",
+      "sourceRefs": 3,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "87607e6c1b92de6017709a30523ce7bb76084add"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "5a9417c4958a1d9a9a0ecaf294634e07c4563d43"
+      },
+      "state": "changed",
+      "sourceRefs": 16,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "6ffad6787162352d27b2321ad8f9cef869b88432"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "3ff7856279093781578d2608530ecdd86c517293"
+      },
+      "state": "changed",
+      "sourceRefs": 15,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "baseline": {
+        "mode": "100644",
+        "blob": "db1db5a1c737fa71e21bb70ff3268e4f39bbd8b2"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "083d1e326cadec6b8d29395f44d7dcce5febcbb9"
+      },
+      "state": "changed",
+      "sourceRefs": 2,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "460715b43fd418af65f486b422711180f8f1678c"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "3049ccd7188e082dfd6e3a00b9a1a5ec574872dd"
+      },
+      "state": "changed",
+      "sourceRefs": 6,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "a0956b1e03a70a30b2601ea37d3fc748c12ab4da"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "2a8929b4f8d82ec421daf2e6698a2b5c51abf0f2"
+      },
+      "state": "changed",
+      "sourceRefs": 18,
+      "testRefs": 0
+    },
+    {
+      "path": "src/user-raycast-source-build.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "9ce2b4bb70d49a5d6989165635d98594c915a2d7"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "798a5cf481346dc98bd95260c4f911aee59aa577"
+      },
+      "state": "changed",
+      "sourceRefs": 6,
+      "testRefs": 0
+    },
+    {
+      "path": "tests/launcher-command-inputs.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "73c84d435b652e72dc5a6314d8a01e703c92225a"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "9d1f7ead37a9a2fe598f7fde5a5ce241950e8e0f"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 2
+    },
+    {
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "e20ae72d4432678f3b3b692340aa798ad18316a1"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "ed3bb96f52676e683bc496fbabaf4509761f0afb"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 4
+    },
+    {
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "c1360bb7bf69dadbc980b39a43a13a8079440fb0"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "02bf874e0ee34fd3505840afda2af73ed85542b8"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "62902d359a22b9ef540f19f098239990e5f8af4c"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "071772834153e3f064f7feedf57285b2db55fd0f"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 6
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "2310bb7bb351c40ccc8f63dcd4d04654d403e2a0"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "cbee26034fca20d53b68f56eab7e79588c1c9993"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 4
+    },
+    {
+      "path": "tests/user-raycast-desktop-menus.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "148e88ed298222db93ca82eb6fa839fe46627b84"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "4c160b7ae62992b1c306cf02c287f0519dde5cc1"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 2
+    },
+    {
+      "path": "tests/user-raycast-detail-api.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "12985ea2258eb1653b334f42ec82f5ce1f1bb97e"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "a7b51f164201e436ef2a78dd0694454fa0a704ed"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 2
+    },
+    {
+      "path": "tests/user-raycast-detail-limits.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "dded5f6ff31bb1a761265d5408cca15d06973e11"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "48a3731e031f26b58404baeb5033bd42c30fbb76"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "60d38e52ee5dcffbb67be94be67a78e26856d77a"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "aa601de63394b26e5c3e1c1f3f7c7326fbd35ab8"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 2
+    },
+    {
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "04f845efad6bbb649abcaee856a0efd177b3acd2"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "24de4cb212705f484298758dbdea2ac36d23174f"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-form-presentation.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "16991f4ec88351ad912071628cf0c055d7b95365"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "e501b27ef927bd90c87e833834d428f4eda4a786"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "3b1bf0d145c7bf577e79e382fbe8b1d3ab2735b0"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "cf060caeb645297d26d86127e9d9a5723a553970"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "ac8f9a4921d1c994555a1876adaae6ab6539afe1"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-main.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "862d53298a9115e3c9067a3ef8de4b42c78ca9bf"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "956e7e979822fa1f6b3442c16a9ff1279d98defe"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "ea2432abb54536d0ad132150164d6e34e86d685a"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "d8fe573d391367e9ee80bf37f70c4d08cc549d09"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 4
+    },
+    {
+      "path": "tests/user-raycast-navigation.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "b15137733032f876c0dd97cfe423ac682434f88b"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "3e6814d6bb65f57c4b4bafa80953c830654b6633"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 4
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "c0ace530cca84c8b54fb4908e4fd2ea89f0f1383"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "918421e3d9937988b314d37114141c66bf1e4b81"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 1
+    },
+    {
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "8858ebdd8ebbb7788ab021aed05d62056070e4ca"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "a1df53001a23ee890faf508100d38117264aae1b"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 2
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "baseline": {
+        "mode": "100644",
+        "blob": "0defac6ca905c4885d201261edc7496632f460c5"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "f22d56b9650cc4ba8536d5b5e9db209168f1db6a"
+      },
+      "state": "changed",
+      "sourceRefs": 0,
+      "testRefs": 2
+    }
+  ],
+  "affectedClauses": [
+    {
+      "group": "collections-core",
+      "clause": "List/Grid items and sections",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "group": "collections-core",
+      "clause": "default/custom filtering, title/subtitle/keywords",
+      "changedSourceRefs": [
+        "e5"
+      ],
+      "changedTestRefs": [
+        "e6",
+        "e3"
+      ]
+    },
+    {
+      "group": "collections-core",
+      "clause": "visible IDs and selection/null callbacks",
+      "changedSourceRefs": [
+        "e8"
+      ],
+      "changedTestRefs": [
+        "e9",
+        "e10"
+      ]
+    },
+    {
+      "group": "collections-core",
+      "clause": "loading/empty/error states",
+      "changedSourceRefs": [
+        "e11",
+        "e12"
+      ],
+      "changedTestRefs": [
+        "e13",
+        "e14"
+      ]
+    },
+    {
+      "group": "collections-core",
+      "clause": "finite paging and geometry",
+      "changedSourceRefs": [
+        "e15",
+        "e16"
+      ],
+      "changedTestRefs": [
+        "e17",
+        "e18"
+      ]
+    },
+    {
+      "group": "collection-dropdown",
+      "clause": "controlled versus single initial notification",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e28"
+      ]
+    },
+    {
+      "group": "collection-dropdown",
+      "clause": "opt-in remembered choice and cold reopen",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e32"
+      ]
+    },
+    {
+      "group": "collection-dropdown",
+      "clause": "independent search, keyboard/pointer/IME, pending acknowledgement",
+      "changedSourceRefs": [
+        "e34"
+      ],
+      "changedTestRefs": [
+        "e32"
+      ]
+    },
+    {
+      "group": "collection-dropdown",
+      "clause": "Back and retired-owner rejection",
+      "changedSourceRefs": [
+        "e37"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "collection-accessories",
+      "clause": "List.Item accessories in ordinary/detail mode",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e41",
+        "e42"
+      ]
+    },
+    {
+      "group": "collection-accessories",
+      "clause": "Grid.Item optional icon/tooltip accessory",
+      "changedSourceRefs": [
+        "e47"
+      ],
+      "changedTestRefs": [
+        "e48"
+      ]
+    },
+    {
+      "group": "grid-artwork",
+      "clause": "Grid content color/raster/vector",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e48"
+      ]
+    },
+    {
+      "group": "grid-artwork",
+      "clause": "light/dark variants, mask, fallback, fit/inset",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e48"
+      ]
+    },
+    {
+      "group": "detail-metadata",
+      "clause": "Label, Link, Separator, TagList/Item",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e66"
+      ]
+    },
+    {
+      "group": "detail-metadata",
+      "clause": "owned callbacks",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e69"
+      ]
+    },
+    {
+      "group": "detail-metadata",
+      "clause": "full icon/color styling",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e73"
+      ]
+    },
+    {
+      "group": "forms-basic",
+      "clause": "TextField, PasswordField, TextArea, Checkbox",
+      "changedSourceRefs": [
+        "e75"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-basic",
+      "clause": "reset/focus refs, blur, validation, draft/caret/backpressure",
+      "changedSourceRefs": [
+        "e82",
+        "e75"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-choices",
+      "clause": "search/default/custom filtering, ordered tags",
+      "changedSourceRefs": [
+        "e34",
+        "e88"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-choices",
+      "clause": "live icons/ranking and rich keyboard popup",
+      "changedSourceRefs": [
+        "e91"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-date",
+      "clause": "bounds/reset/focus/typed callbacks/submission",
+      "changedSourceRefs": [
+        "e75"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-files",
+      "clause": "refs/change/focus/blur/typed submit and private paths",
+      "changedSourceRefs": [
+        "e75"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-files",
+      "clause": "owned user selection/cancel/close",
+      "changedSourceRefs": [
+        "e113"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-presentation",
+      "clause": "Description/Separator",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e117"
+      ]
+    },
+    {
+      "group": "forms-presentation",
+      "clause": "labels, help/error/loading",
+      "changedSourceRefs": [
+        "e82",
+        "e118"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "forms-presentation",
+      "clause": "focus order, Tab wrap, Enter/Cmd+Enter, checkbox/picker keys",
+      "changedSourceRefs": [
+        "e121",
+        "e82"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "actions-variants",
+      "clause": "documented legacy aliases and callback acknowledgement",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e135"
+      ]
+    },
+    {
+      "group": "actions-panel",
+      "clause": "sections and flattened submenus",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e149"
+      ]
+    },
+    {
+      "group": "actions-panel",
+      "clause": "primary Enter and Cmd+K action UI",
+      "changedSourceRefs": [
+        "e121",
+        "e150"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "actions-panel",
+      "clause": "fuzzy search/no-results and full ImageLike icons",
+      "changedSourceRefs": [
+        "e153"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "actions-panel",
+      "clause": "shortcut dispatch and destructive presentation",
+      "changedSourceRefs": [
+        "e121",
+        "e150"
+      ],
+      "changedTestRefs": [
+        "e155"
+      ]
+    },
+    {
+      "group": "common-shortcuts",
+      "clause": "all 17 public Common names with macOS and Windows records",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e135"
+      ]
+    },
+    {
+      "group": "common-shortcuts",
+      "clause": "deeply immutable serializable tuples for selected commands",
+      "changedSourceRefs": [
+        "e121"
+      ],
+      "changedTestRefs": [
+        "e159"
+      ]
+    },
+    {
+      "group": "common-shortcuts",
+      "clause": "exact original six mutable bundled values preserved",
+      "changedSourceRefs": [
+        "e121"
+      ],
+      "changedTestRefs": [
+        "e155"
+      ]
+    },
+    {
+      "group": "common-shortcuts",
+      "clause": "command dispatch from focused search/Form without stealing native editing, caret or zoom",
+      "changedSourceRefs": [
+        "e121",
+        "e121"
+      ],
+      "changedTestRefs": [
+        "e161"
+      ]
+    },
+    {
+      "group": "navigation",
+      "clause": "mounted push/pop and callbacks",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e18"
+      ]
+    },
+    {
+      "group": "navigation",
+      "clause": "root/clearSearchBar/Escape/Backspace",
+      "changedSourceRefs": [
+        "e121"
+      ],
+      "changedTestRefs": [
+        "e18"
+      ]
+    },
+    {
+      "group": "navigation",
+      "clause": "query/page/scroll/selection/focus retention",
+      "changedSourceRefs": [
+        "e37",
+        "e168"
+      ],
+      "changedTestRefs": [
+        "e14"
+      ]
+    },
+    {
+      "group": "navigation",
+      "clause": "closeMainWindow",
+      "changedSourceRefs": [
+        "e170"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "storage",
+      "clause": "extension separation and cold reopen",
+      "changedSourceRefs": [
+        "e176",
+        "e178"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "cache",
+      "clause": "capacity/LRU/directory and interrupted-publication preservation",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e187"
+      ]
+    },
+    {
+      "group": "cache",
+      "clause": "default/legacy data and command separation",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e193"
+      ]
+    },
+    {
+      "group": "preferences",
+      "clause": "required/type validation and editable UI",
+      "changedSourceRefs": [
+        "e199"
+      ],
+      "changedTestRefs": [
+        "e203"
+      ]
+    },
+    {
+      "group": "preferences",
+      "clause": "user overrides, cold reopen, openExtensionPreferences",
+      "changedSourceRefs": [
+        "e205",
+        "e199"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "preferences",
+      "clause": "password/sensitive preference ownership",
+      "changedSourceRefs": [],
+      "changedTestRefs": [
+        "e212"
+      ]
+    },
+    {
+      "group": "feedback",
+      "clause": "showHUD and owned completion",
+      "changedSourceRefs": [
+        "e219"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "feedback",
+      "clause": "confirmAlert/cancel/session preservation",
+      "changedSourceRefs": [
+        "e219"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "feedback",
+      "clause": "menu/background suppression",
+      "changedSourceRefs": [
+        "e219"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "environment",
+      "clause": "immutable identity/author/mode/launch type",
+      "changedSourceRefs": [
+        "e231",
+        "e232"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "environment",
+      "clause": "assets/support paths",
+      "changedSourceRefs": [
+        "e238",
+        "e239"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "environment",
+      "clause": "immutable appearance/theme captured once from app theme owner",
+      "changedSourceRefs": [
+        "e245",
+        "e232"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "environment",
+      "clause": "truthful text size/isDevelopment and complete launch metadata",
+      "changedSourceRefs": [
+        "e251"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "clipboard-selection",
+      "clause": "Clipboard copy/read/readText/clear/paste supported forms",
+      "changedSourceRefs": [
+        "e258"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "clipboard-selection",
+      "clause": "frontmost pre-launch ownership and cancellation",
+      "changedSourceRefs": [
+        "e267"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "clipboard-selection",
+      "clause": "actual native results and permission failures",
+      "changedSourceRefs": [
+        "e258"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "application-reads",
+      "clause": "immutable bounded private replies and cancellation",
+      "changedSourceRefs": [
+        "e278"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "application-reads",
+      "clause": "view-captured versus menu-current frontmost",
+      "changedSourceRefs": [
+        "e282"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "application-file-effects",
+      "clause": "open HTTP(S)/local paths/application selectors",
+      "changedSourceRefs": [
+        "e284"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "application-file-effects",
+      "clause": "showInFinder and recoverable trash",
+      "changedSourceRefs": [
+        "e290"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "application-file-effects",
+      "clause": "current-owner/action cancellation and real callbacks",
+      "changedSourceRefs": [
+        "e293"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "arguments-context",
+      "clause": "required-field blocking and inline keyboard entry",
+      "changedSourceRefs": [
+        "e304",
+        "e306"
+      ],
+      "changedTestRefs": [
+        "e307"
+      ]
+    },
+    {
+      "group": "arguments-context",
+      "clause": "launchContext JSON, fallbackText, draft and launch type",
+      "changedSourceRefs": [
+        "e309"
+      ],
+      "changedTestRefs": [
+        "e310",
+        "e311"
+      ]
+    },
+    {
+      "group": "command-launch-metadata",
+      "clause": "launchCommand preserves source namespace, type, arguments/context",
+      "changedSourceRefs": [
+        "e314"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "command-launch-metadata",
+      "clause": "updateCommandMetadata changes only executing command subtitle",
+      "changedSourceRefs": [
+        "e320",
+        "e321"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "menu-api",
+      "clause": "left/right clicks, async actions and disabled empty rows",
+      "changedSourceRefs": [
+        "e337",
+        "e338"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "menu-lifecycle",
+      "clause": "explicit activation, no install-time execution",
+      "changedSourceRefs": [
+        "e341"
+      ],
+      "changedTestRefs": [
+        "e344"
+      ]
+    },
+    {
+      "group": "menu-lifecycle",
+      "clause": "saved snapshot without live child; fresh handlers on open",
+      "changedSourceRefs": [
+        "e345",
+        "e346"
+      ],
+      "changedTestRefs": [
+        "e349"
+      ]
+    },
+    {
+      "group": "menu-lifecycle",
+      "clause": "serialization/deadlines/coalescing/context isolation",
+      "changedSourceRefs": [
+        "e352"
+      ],
+      "changedTestRefs": [
+        "e356"
+      ]
+    },
+    {
+      "group": "menu-lifecycle",
+      "clause": "disable/update/uninstall/quit teardown",
+      "changedSourceRefs": [
+        "e357",
+        "e359"
+      ],
+      "changedTestRefs": [
+        "e360",
+        "e361",
+        "e362"
+      ]
+    },
+    {
+      "group": "background-refresh",
+      "clause": "no-view and menu interval parsing/floors",
+      "changedSourceRefs": [
+        "e364"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "background-refresh",
+      "clause": "explicit activation/metadata/last error state",
+      "changedSourceRefs": [
+        "e364",
+        "e367"
+      ],
+      "changedTestRefs": [
+        "e369",
+        "e370"
+      ]
+    },
+    {
+      "group": "background-refresh",
+      "clause": "one due loop, deterministic phase, coalescing/backoff",
+      "changedSourceRefs": [
+        "e371",
+        "e372",
+        "e373"
+      ],
+      "changedTestRefs": [
+        "e375",
+        "e376"
+      ]
+    },
+    {
+      "group": "background-refresh",
+      "clause": "foreground preemption, deadlines and complete cancellation",
+      "changedSourceRefs": [
+        "e379",
+        "e380"
+      ],
+      "changedTestRefs": [
+        "e383",
+        "e384"
+      ]
+    },
+    {
+      "group": "oauth-pkce",
+      "clause": "provider-approved independent S256 callbacks",
+      "changedSourceRefs": [
+        "e390",
+        "e391"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "oauth-pkce",
+      "clause": "per-extension credentials, cold token restoration and uninstall",
+      "changedSourceRefs": [
+        "e405",
+        "e406"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "oauth-pkce",
+      "clause": "truthful cleanup diagnostics",
+      "changedSourceRefs": [
+        "e414",
+        "e415"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "images-enums",
+      "clause": "tint/mask/theme changes across list/actions/metadata/pickers",
+      "changedSourceRefs": [
+        "e433"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "install-recovery",
+      "clause": "inert local/public-source prepare",
+      "changedSourceRefs": [
+        "e444"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "install-recovery",
+      "clause": "source/build/built approvals distinct and digest-bound",
+      "changedSourceRefs": [
+        "e447",
+        "e448",
+        "e449",
+        "e450"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "install-recovery",
+      "clause": "apply/enable/disable/remove/previous recovery",
+      "changedSourceRefs": [
+        "e450",
+        "e453",
+        "e454"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "install-recovery",
+      "clause": "multiple selected commands, arguments/preferences and data roots",
+      "changedSourceRefs": [
+        "e454",
+        "e314",
+        "e205",
+        "e238"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "native-helpers",
+      "clause": "approved assets and exact helper identity",
+      "changedSourceRefs": [
+        "e460",
+        "e461",
+        "e462"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "native-helpers",
+      "clause": "executable-mode preservation without silent lifecycle scripts",
+      "changedSourceRefs": [
+        "e466"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "native-helpers",
+      "clause": "build/helper failure preserves current and previous/data",
+      "changedSourceRefs": [
+        "e469",
+        "e470",
+        "e450"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "node-runtime",
+      "clause": "real Node built-ins including streaming fs/http/child processes",
+      "changedSourceRefs": [
+        "e473",
+        "e474"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "node-runtime",
+      "clause": "sockets/WebSockets, WASM and cancellation",
+      "changedSourceRefs": [
+        "e473"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "node-runtime",
+      "clause": "owned descendant teardown and command limits",
+      "changedSourceRefs": [
+        "e480",
+        "e470"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "unsupported-services",
+      "clause": "tool/AI entry points and Raycast sign-in proxy unavailable",
+      "changedSourceRefs": [
+        "e488",
+        "e489"
+      ],
+      "changedTestRefs": []
+    },
+    {
+      "group": "final-product-gates",
+      "clause": "notices/licensing/reference reconciliation and human acceptance",
+      "changedSourceRefs": [
+        "e497"
+      ],
+      "changedTestRefs": []
+    }
+  ],
+  "method": "Inherit the authenticated October29 evidence where tracked Git file object and mode are byte-identical. Inventory changed/missing reference files for focused anchor revalidation; no source/test/application execution and no new SHA256 of every current file is claimed.",
+  "referenceChangeInventoryComplete": true,
+  "currentFullMemberAuditComplete": false,
+  "confirmedProductFindings": 0,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

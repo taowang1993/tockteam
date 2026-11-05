@@ -1,0 +1,1345 @@
+{
+  "schema": "current-member-source-reference-overlay/v1",
+  "current": "788efa2f12dee44e4fa8f43b9183c47d3fa8104b",
+  "base": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-current-member-evidence.json",
+    "bytes": 612730,
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "510965491",
+      "uid": "501",
+      "mode": "33152",
+      "size": "612730",
+      "mtimeNs": "1793284456343681121",
+      "ctimeNs": "1793284456343681121"
+    }
+  },
+  "files": [
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 146129,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281802842",
+        "uid": "501",
+        "mode": "33188",
+        "size": "146129",
+        "mtimeNs": "1793438601307932072",
+        "ctimeNs": "1793438601307932072"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "2a8929b4f8d82ec421daf2e6698a2b5c51abf0f2"
+      }
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 101744,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281701528",
+        "uid": "501",
+        "mode": "33188",
+        "size": "101744",
+        "mtimeNs": "1793444250083689144",
+        "ctimeNs": "1793444250083689144"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "3ff7856279093781578d2608530ecdd86c517293"
+      }
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "62476",
+        "mtimeNs": "1793364340943653851",
+        "ctimeNs": "1793364340943653851"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "5a9417c4958a1d9a9a0ecaf294634e07c4563d43"
+      }
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 320020,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320020",
+        "mtimeNs": "1793582752359089370",
+        "ctimeNs": "1793582752359089370"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "598963154c8f61758cb31927b8758abc1528adc6"
+      }
+    },
+    {
+      "path": "src/launcher-command-inputs.ts",
+      "bytes": 11063,
+      "sha256": "6b8df77edbb6598677963ef717aded2df9ca6128cd263752fddeebaf0d2cd676",
+      "identity": {
+        "dev": "16777234",
+        "ino": "457094755",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11063",
+        "mtimeNs": "1793380388254650583",
+        "ctimeNs": "1793380388254650583"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "4786c0c8cad31363cac44f7962226c2e0157efcd"
+      }
+    },
+    {
+      "path": "src/launcher.ts",
+      "bytes": 83986,
+      "sha256": "86fdcf5f67a9518fd8768800b23ad2c6c0f572313df7622c668852305160b72b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882354",
+        "uid": "501",
+        "mode": "33188",
+        "size": "83986",
+        "mtimeNs": "1793380982562346797",
+        "ctimeNs": "1793380982562346797"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "8fa25179ab404cc7b8d7deec54cd40d1b5f8ddfd"
+      }
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "bytes": 33639,
+      "sha256": "1f774ceb43596ca54ed33263e390b2b7f5fdfeef8026643ae653a796f081c62c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964512",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33639",
+        "mtimeNs": "1793362158005106487",
+        "ctimeNs": "1793362158005106487"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "083d1e326cadec6b8d29395f44d7dcce5febcbb9"
+      }
+    },
+    {
+      "path": "src/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511786",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7430",
+        "mtimeNs": "1793325353795358195",
+        "ctimeNs": "1793325353795358195"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "5afe23d9571c4be504a63a6e4473b9fe5785a40b"
+      }
+    },
+    {
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "bytes": 20459,
+      "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400077524",
+        "uid": "501",
+        "mode": "33188",
+        "size": "20459",
+        "mtimeNs": "1793284059284413977",
+        "ctimeNs": "1793284059284413977"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "3049ccd7188e082dfd6e3a00b9a1a5ec574872dd"
+      }
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "bytes": 47430,
+      "sha256": "8e2f4a81b9ff88342557d7d95c0d5f6b834c4f8f07e27ff0b17042093105cdca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281738624",
+        "uid": "501",
+        "mode": "33188",
+        "size": "47430",
+        "mtimeNs": "1793382113078452522",
+        "ctimeNs": "1793382113078452522"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "32a85f2d0e9a5b7dd1b4d79b30e35ed33bd5d77a"
+      }
+    },
+    {
+      "path": "src/user-raycast-source-build.ts",
+      "bytes": 7064,
+      "sha256": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38",
+      "identity": {
+        "dev": "16777234",
+        "ino": "285211769",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7064",
+        "mtimeNs": "1793392740225810176",
+        "ctimeNs": "1793392740225810176"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "798a5cf481346dc98bd95260c4f911aee59aa577"
+      }
+    },
+    {
+      "path": "src/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "384487730",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22445",
+        "mtimeNs": "1793364340943974213",
+        "ctimeNs": "1793364340943974213"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "64291dc2c17f1561cbe02d8249151a8f6dc1462d"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 11844,
+      "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496063",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11844",
+        "mtimeNs": "1793456564412475742",
+        "ctimeNs": "1793456564412475742"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "837bedfc07b32f65d93450b44428538586765c78"
+      }
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "bytes": 6358,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281698877",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6358",
+        "mtimeNs": "1793401172923050594",
+        "ctimeNs": "1793401172923050594"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "4ad9a45f3e888be7b08d0364aa376ebf53c8bd61"
+      }
+    },
+    {
+      "path": "src/user-raycast-build-tools.ts",
+      "bytes": 7161,
+      "sha256": "c2f9cd26e1a0fa9d3e50380869743e192f124a4b307c56e9daefa9e0f5d5fa25",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519529620",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7161",
+        "mtimeNs": "1793444584193959093",
+        "ctimeNs": "1793444584193959093"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "8ee20912df979bbf9e11f8904709b660e1e24e5e"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "e5",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1498,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const query = collection?.props.filtering === true ? searchText.trim() : ''",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1333,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e8",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 2,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "import { createUserRaycastActionPanel } from './user-raycast-action-panel.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 2,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e11",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1454,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const results = document.createElement('div'), loading = document.createElement('p')",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1289,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e12",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1655,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "if (!total && collection?.props.isLoading !== true) {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1490,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e15",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1425,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const gridLayout = (section?: Node) => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1260,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e16",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1531,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const selected = group.items.filter(() => { const position = index++; return position >= collectionPage * 64 && position < (collectionPage + 1) * 64 })",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1366,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e34",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 585,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const query = field.searchText?.trim() ?? '', filtering = select.multiple || field.node.props.filtering !== false",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 429,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e37",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1386,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "screenPositions[navigationDepth] = { scroll, page: collectionPage, item: selectedItem, ...(selectionSeed === undefined ? {} : { seed: selectionSeed }), ...(searchAccessory ? { accessory: { id: String(searchAccessory.node.props.fieldEventId), query: searchAccessory.search?.value ?? '', seeded: search",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1221,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e47",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1598,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const gridAccessories = isGrid ? item.children.filter((child): child is Node => typeof child !== 'string' && child.type === 'raycast-grid-accessory') : []",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1433,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e75",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 719,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const fieldValue = (field: Field): UserRaycastFieldValue => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 563,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e82",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 674,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const orderedFormFields = (formId: string, sessionId: string): Field[] => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 518,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e88",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 603,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const match = query && filtering ? fuzzysort.single(query, [option.textContent, ...(select.multiple ? [] : keywords)].join(' ')) : undefined",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 447,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e91",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 604,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const matched = !filtering || !query || Boolean(match)",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 448,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e118",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 620,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "if (field.results) { field.results.textContent = field.node.props.isLoading === true ? 'Loading Options…' : query && matches === 0 ? 'No Matching Options' : ''; field.results.hidden = !field.results.textContent }",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 464,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e121",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1783,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const shortcutKeydown = (event: KeyboardEvent): void => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1613,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e150",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 903,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 747,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e153",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 382,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "icon.dataset.actionIconError = 'true'; icon.textContent = '?'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 277,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e168",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1388,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "sourceExcerpt": "scroll = screenPositions[nextDepth]?.scroll ?? 0; collectionPage = screenPositions[nextDepth]?.page ?? 0",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1223,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e113",
+      "path": "src/user-raycast-manager.ts",
+      "line": 464,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "const copy = message.kind === 'copy', finder = message.kind === 'showInFinder', trash = message.kind === 'trash', app = message.kind === 'openApplication', filesystem = finder || message.kind === 'openFile', action = acceptedAction(session, message.eventId)",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 465,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e170",
+      "path": "src/user-raycast-manager.ts",
+      "line": 426,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "if (message.type === 'window-close') {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 427,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e199",
+      "path": "src/user-raycast-manager.ts",
+      "line": 18,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "import { resolveUserRaycastPreferenceApplications } from './user-raycast-preference-applications.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 19,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e219",
+      "path": "src/user-raycast-manager.ts",
+      "line": 14,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "import type { UserRaycastAlertChoices, UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 15,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e232",
+      "path": "src/user-raycast-manager.ts",
+      "line": 200,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "private readonly options: Readonly<{ presentOAuth?: OAuthPresentationProvider; oauthRegistration?: (origin: UserRaycastCommandLaunchOrigin, query: import('./user-raycast-oauth-credential-contract.ts').UserRaycastOAuthRegistrationQuery, current: () => boolean) => unknown; oauthCredentials?: (origin: ",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 201,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e239",
+      "path": "src/user-raycast-manager.ts",
+      "line": 25,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 26,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e251",
+      "path": "src/user-raycast-manager.ts",
+      "line": 35,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "import { isUserRaycastDetailMetadataProjection } from './user-raycast-detail-metadata.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 36,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e278",
+      "path": "src/user-raycast-manager.ts",
+      "line": 352,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "if (Object.keys(message).sort().join(',') !== 'extensionId,requestId,revision,sessionId,type' || !Number.isSafeInteger(sequence) || sequence > session.metadataSequence || message.revision > Math.max(0, session.revision)) throw new Error('Unowned command metadata cancellation')",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 353,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e293",
+      "path": "src/user-raycast-manager.ts",
+      "line": 73,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "type AcceptedAction = { eventId: string; revision: number; nativeUsed: boolean }",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 74,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e320",
+      "path": "src/user-raycast-manager.ts",
+      "line": 359,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "try { subtitle = this.options.install.updateCommandMetadata(chosen.extensionId, chosen.command, chosen.digest, request); succeeded = true }",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 360,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e337",
+      "path": "src/user-raycast-manager.ts",
+      "line": 696,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "const menuClick = event.kind === 'menuAction' && session.candidate.mode === 'menu-bar'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 697,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e391",
+      "path": "src/user-raycast-manager.ts",
+      "line": 328,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "...(this.options.oauthRegistration ? { registration: (query: import('./user-raycast-oauth-credential-contract.ts').UserRaycastOAuthRegistrationQuery, current: () => boolean) => this.options.oauthRegistration!(launchOrigin, query, current) } : {}),",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 329,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e414",
+      "path": "src/user-raycast-manager.ts",
+      "line": 546,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "// timeout. Only an explicit non-admission can reach this branch.",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 547,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e473",
+      "path": "src/user-raycast-manager.ts",
+      "line": 273,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 274,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e480",
+      "path": "src/user-raycast-manager.ts",
+      "line": 885,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "const cleanup = await Promise.allSettled([session.oauth?.close(), stopOwnedChild(session.child, session.candidate.extensionId === 'linear' ? 2000 : 250, true), session.hud?.close(), session.alerts?.close()])",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 886,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e176",
+      "path": "src/user-raycast-install.ts",
+      "line": 33,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 32,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e178",
+      "path": "src/user-raycast-install.ts",
+      "line": 722,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "cacheLocators(extensionId: string, expectedDigest: string): UserRaycastCacheLocators {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 698,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e205",
+      "path": "src/user-raycast-install.ts",
+      "line": 561,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "updatePreferences(command: string, expectedDigest: string, revision: string | null, patch: unknown): ReturnType<UserRaycastInstall['preferences']> {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 537,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e231",
+      "path": "src/user-raycast-install.ts",
+      "line": 511,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "// The whole installed bundle was authenticated once above, not once per command.",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 487,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e238",
+      "path": "src/user-raycast-install.ts",
+      "line": 732,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "prepareSupportDirectory(extensionId: string, expectedDigest: string): Readonly<{ path: string; discardIfEmpty(): void }> {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 708,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e314",
+      "path": "src/user-raycast-install.ts",
+      "line": 567,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "prepareCommandLaunch(selectedCommand?: string, input?: UserRaycastLaunchInput, expectedDigest?: string): UserRaycastPreparedCommand {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 543,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e321",
+      "path": "src/user-raycast-install.ts",
+      "line": 589,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "updateCommandMetadata(extensionId: string, command: string, expectedDigest: string, value: unknown): string | null | undefined {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 565,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e341",
+      "path": "src/user-raycast-install.ts",
+      "line": 434,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "/** Explicit Host activation only; enablement and discovery never call this method. */",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 411,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e345",
+      "path": "src/user-raycast-install.ts",
+      "line": 399,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "menuRecords(): readonly UserRaycastSavedMenu[] {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 394,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e364",
+      "path": "src/user-raycast-install.ts",
+      "line": 460,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "/** Bounded Host-derived timing, bound to the existing explicit activation; never activates code. */",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 437,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e405",
+      "path": "src/user-raycast-install.ts",
+      "line": 19,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "import { createUserRaycastOAuthCredentialStore, snapshotUserRaycastOAuthCredentialIdentity } from './user-raycast-oauth-credentials.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 19,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e444",
+      "path": "src/user-raycast-install.ts",
+      "line": 632,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "prepare(folder: string, command?: string): UserRaycastCandidate {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 608,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e450",
+      "path": "src/user-raycast-install.ts",
+      "line": 657,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "approve(expectedDigest: string): void {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 633,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e453",
+      "path": "src/user-raycast-install.ts",
+      "line": 673,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "enable(): void {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 649,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e461",
+      "path": "src/user-raycast-install.ts",
+      "line": 91,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "export function digestFiles(files: Map<string, Buffer>): string {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 86,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e462",
+      "path": "src/user-raycast-install.ts",
+      "line": 759,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "sourceExcerpt": "snapshotTo(directory: string, selectedCommand?: string): UserRaycastCandidate {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 735,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e245",
+      "path": "src/main.ts",
+      "line": 959,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "const launcherThemeProjector = createLauncherThemeProjector()",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 921,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e258",
+      "path": "src/main.ts",
+      "line": 2912,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "clipboardRead: (owner, request, readIsCurrent, signal) => readUserRaycastClipboard(request, {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 2769,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e267",
+      "path": "src/main.ts",
+      "line": 50,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 43,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e282",
+      "path": "src/main.ts",
+      "line": 196,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "import { createLauncherProviderInvalidator } from './launcher-provider-lifecycle.ts'",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 188,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e284",
+      "path": "src/main.ts",
+      "line": 2748,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "// preference, consent and native-effect providers keep their deny guards.",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 2608,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e290",
+      "path": "src/main.ts",
+      "line": 997,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "reveal: path => { revealDesktopPath(path) },",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 959,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "The existing reveal callback now calls the guarded Desktop wrapper; the wrapper still delegates to shell.showItemInFolder.",
+      "supportingAnchors": [
+        {
+          "line": 1554,
+          "code": "  return shell.showItemInFolder(...args)"
+        }
+      ]
+    },
+    {
+      "id": "e359",
+      "path": "src/main.ts",
+      "line": 2695,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "close: async reason => { if (reason === 'preferences') syncCommandShortcuts(); else clearCommandShortcutAvailability(); await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 2567,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "The same refresh stop, manager close and menu destruction sequence now includes shortcut availability bookkeeping."
+    },
+    {
+      "id": "e390",
+      "path": "src/main.ts",
+      "line": 37,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "import { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 30,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "The import list adds a type; the manager import remains the source entry anchor."
+    },
+    {
+      "id": "e406",
+      "path": "src/main.ts",
+      "line": 2841,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "oauthCredentials: (origin, providerId, isCurrent) => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 2698,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e447",
+      "path": "src/main.ts",
+      "line": 3846,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "title: 'Build a Public Extension', type: 'warning', buttons: ['Build Reviewed Source', 'Cancel'], defaultId: 1, cancelId: 1,",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 3417,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e448",
+      "path": "src/main.ts",
+      "line": 3887,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "title: 'Approve a Local Extension', type: 'warning', buttons: ['Approve and Install', 'Cancel'], defaultId: 1, cancelId: 1,",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/main.ts",
+      "previousLine": 3443,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e304",
+      "path": "src/launcher-command-inputs.ts",
+      "line": 175,
+      "sha256": "6b8df77edbb6598677963ef717aded2df9ca6128cd263752fddeebaf0d2cd676",
+      "sourceExcerpt": "const keydown = (event: KeyboardEvent): void => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/launcher-command-inputs.ts",
+      "previousLine": 164,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e309",
+      "path": "src/launcher-command-inputs.ts",
+      "line": 36,
+      "sha256": "6b8df77edbb6598677963ef717aded2df9ca6128cd263752fddeebaf0d2cd676",
+      "sourceExcerpt": "const saveDraft = (): void => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/launcher-command-inputs.ts",
+      "previousLine": 30,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e306",
+      "path": "src/launcher.ts",
+      "line": 1512,
+      "sha256": "86fdcf5f67a9518fd8768800b23ad2c6c0f572313df7622c668852305160b72b",
+      "sourceExcerpt": "if (!event.metaKey && !event.ctrlKey && !event.altKey && (event.key === 'Tab' || !event.shiftKey && event.key === 'ArrowRight' && search.selectionStart === search.value.length && search.selectionEnd === search.value.length)) {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/launcher.ts",
+      "previousLine": 1323,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e338",
+      "path": "src/user-raycast-menu-native.mm",
+      "line": 290,
+      "sha256": "1f774ceb43596ca54ed33263e390b2b7f5fdfeef8026643ae653a796f081c62c",
+      "sourceExcerpt": "item.title = desired.title; item.attributedTitle = desired.attributedTitle; item.toolTip = desired.toolTip; item.image = desired.image;",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-native.mm",
+      "previousLine": 289,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e433",
+      "path": "src/user-raycast-menu-native.mm",
+      "line": 173,
+      "sha256": "1f774ceb43596ca54ed33263e390b2b7f5fdfeef8026643ae653a796f081c62c",
+      "sourceExcerpt": "static NSImage *artworkImage(id raw, NSImage *fallback) {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-native.mm",
+      "previousLine": 172,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e346",
+      "path": "src/user-raycast-desktop-menus.ts",
+      "line": 41,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "sourceExcerpt": "restore: async (isCurrent: () => boolean = () => true): Promise<boolean> => {",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-desktop-menus.ts",
+      "previousLine": 39,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "Restoration now has asynchronous cancellation/currentness and authenticated batch publication; performance acceptance remains open."
+    },
+    {
+      "id": "e352",
+      "path": "src/user-raycast-desktop-menus.ts",
+      "line": 103,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "sourceExcerpt": "const target = entry.target, saved = target.install.menuRecords().find(saved => saved.command === target.command && saved.digest === target.digest && JSON.stringify(saved.launch) === JSON.stringify(target.launch))",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-desktop-menus.ts",
+      "previousLine": 68,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e357",
+      "path": "src/user-raycast-desktop-menus.ts",
+      "line": 113,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "sourceExcerpt": "close: (sessionId?: string): void => {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-desktop-menus.ts",
+      "previousLine": 78,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e367",
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "line": 181,
+      "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+      "sourceExcerpt": "recordRun(target: UserRaycastMenuCommand): ((error?: unknown) => void) | undefined {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-refresh-scheduler.ts",
+      "previousLine": 132,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e371",
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "line": 25,
+      "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+      "sourceExcerpt": "/** One Desktop timer and scheduled flight over opted-in commands; the existing Owner remains the runtime. */",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-refresh-scheduler.ts",
+      "previousLine": 24,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e372",
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "line": 164,
+      "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+      "sourceExcerpt": "const phase = 1 + createHash('sha256').update(key).digest().readUInt32BE(0) % 1000, saved = history(captured)",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-refresh-scheduler.ts",
+      "previousLine": 90,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e373",
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "line": 274,
+      "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+      "sourceExcerpt": "// Sleep/wake and a delayed event loop coalesce missed periods into one phased run per command.",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-refresh-scheduler.ts",
+      "previousLine": 215,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e379",
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "line": 281,
+      "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+      "sourceExcerpt": "const controller = new AbortController(), flight: Flight = { origin: 'scheduled', entry, controller, pending: Promise.resolve(),",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-refresh-scheduler.ts",
+      "previousLine": 222,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e380",
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "line": 311,
+      "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+      "sourceExcerpt": "async stop(): Promise<void> {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-menu-refresh-scheduler.ts",
+      "previousLine": 251,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e415",
+      "path": "src/user-raycast-contract.ts",
+      "line": 66,
+      "sha256": "8e2f4a81b9ff88342557d7d95c0d5f6b834c4f8f07e27ff0b17042093105cdca",
+      "sourceExcerpt": "export type UserRaycastOAuthCleanupDiagnostic = Readonly<{ type: 'oauth-cleanup'; extensionId: 'linear'; sessionId: string; reasons: readonly UserRaycastOAuthCleanupReason[]; counts?: UserRaycastOAuthCleanupCounts }>",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-contract.ts",
+      "previousLine": 61,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e449",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 14,
+      "sha256": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38",
+      "sourceExcerpt": "export async function buildUserRaycastSource(options: Readonly<{ source: string; candidate: UserRaycastSourceCandidate; workspace: string; nodePath: string; npmPath?: string; signal?: AbortSignal; tools?: UserRaycastBuildToolOwner }>): Promise<string> {",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-source-build.ts",
+      "previousLine": 36,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "The signature now accepts the optional owned build-tool coordinator."
+    },
+    {
+      "id": "e460",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 59,
+      "sha256": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38",
+      "sourceExcerpt": "const result = readUserRaycastBuildOutput(output, commands, Buffer.from(JSON.stringify({ ...builtManifest, repository: candidate.source })))",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-source-build.ts",
+      "previousLine": 77,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e466",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 49,
+      "sha256": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38",
+      "sourceExcerpt": "await tools.run({ stage: 'install', file: npmPath, args: ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd: sourceCopy, env, timeout: 180_000, signal })",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-source-build.ts",
+      "previousLine": 67,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "The npm ci invocation is delegated to the owned tool coordinator with the same disabled lifecycle scripts, flags, signal and timeout."
+    },
+    {
+      "id": "e469",
+      "path": "src/user-raycast-build-tools.ts",
+      "line": 83,
+      "sha256": "c2f9cd26e1a0fa9d3e50380869743e192f124a4b307c56e9daefa9e0f5d5fa25",
+      "sourceExcerpt": "await Promise.race([result, aborted])",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-source-build.ts",
+      "previousLine": 32,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "Cancellation/tool supervision moved into the owned tool coordinator. Its finally awaits child cleanup; the source builder delegates to it.",
+      "supportingAnchors": [
+        {
+          "line": 32,
+          "code": "      await stop(entry.child)"
+        },
+        {
+          "line": 90,
+          "code": "        if (entry) await cleanup(entry)"
+        }
+      ]
+    },
+    {
+      "id": "e488",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 34,
+      "sha256": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38",
+      "sourceExcerpt": "const { tools: _tools, ...commandManifest } = manifest",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-source-build.ts",
+      "previousLine": 54,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e489",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 36,
+      "sha256": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38",
+      "sourceExcerpt": "const { modelProvider: _provider, ...ai } = commandManifest.ai as Record<string, unknown>",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-source-build.ts",
+      "previousLine": 56,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e454",
+      "path": "src/user-raycast-catalog.ts",
+      "line": 50,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "sourceExcerpt": "export class UserRaycastInstallCatalog {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "src/user-raycast-catalog.ts",
+      "previousLine": 49,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e470",
+      "path": "scripts/trusted-raycast-process.mjs",
+      "line": 153,
+      "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993",
+      "sourceExcerpt": "export function stopOwnedChild(child, graceMs = 500, group = false) {",
+      "excerptMayBeTruncated": false,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "scripts/trusted-raycast-process.mjs",
+      "previousLine": 1,
+      "method": "Root reviewed refactor and verified exact current Git line",
+      "refactorReview": "The export returns the retained asynchronous stopping promise; the ownership protocol now avoids signalling retired groups.",
+      "supportingAnchors": [
+        {
+          "line": 201,
+          "code": "  return stopping"
+        }
+      ]
+    },
+    {
+      "id": "e474",
+      "path": "scripts/user-raycast-build.mjs",
+      "line": 80,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+      "sourceExcerpt": "build({ absWorkingDir: root, entryPoints: [join(root, 'src/user-raycast-child.ts')], outfile: join(output, 'child.mjs'), bundle: true, packages: 'bundle', external: ['react', 'react-reconciler', './api.mjs'], alias: aliases, format: 'esm', platform: 'node', target: 'node24', metafile: true, logLevel",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "scripts/user-raycast-build.mjs",
+      "previousLine": 80,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    },
+    {
+      "id": "e497",
+      "path": "scripts/user-raycast-build.mjs",
+      "line": 17,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+      "sourceExcerpt": "function retainNotices(output, entries, retainedOnly = []) {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-reference-refreshed",
+      "previousPath": "scripts/user-raycast-build.mjs",
+      "previousLine": 17,
+      "method": "unique exact sourceExcerpt in pinned Git blob"
+    }
+  ],
+  "unresolved": [],
+  "testExecutionPerformed": false,
+  "wholeGoalComplete": false
+}

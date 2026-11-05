@@ -1,0 +1,123 @@
+{
+  "schema": "current-member-reference-refresh/v1",
+  "baseline": "af3fd45ba206bbd15727fc4788d4991e23b6563e",
+  "current": "788efa2f12dee44e4fa8f43b9183c47d3fa8104b",
+  "base": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-current-member-evidence.json",
+    "bytes": 612730,
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "510965491",
+      "uid": "501",
+      "mode": "33152",
+      "size": "612730",
+      "mtimeNs": "1793284456343681121",
+      "ctimeNs": "1793284456343681121"
+    }
+  },
+  "impact": {
+    "name": "launcher-current-member-reference-changes-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-reference-changes-01.json",
+    "bytes": 36978,
+    "sha256": "9fbcfd6b78d4004eb2cd26e584d084dc34d96c280ff8dd51104c18d61ef79a12",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522870270",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36978",
+      "mtimeNs": "1793902551144126562",
+      "ctimeNs": "1793902551144126562"
+    }
+  },
+  "candidates": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-source-anchor-candidates-01.json",
+      "bytes": 32624,
+      "sha256": "ab5662e4e6ba893090d1612c68e4b1a5f0d562062e6c3df284755d671c8657eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522870424",
+        "uid": "501",
+        "mode": "33152",
+        "size": "32624",
+        "mtimeNs": "1793902975092566802",
+        "ctimeNs": "1793902975092566802"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-test-anchor-candidates-01.json",
+      "bytes": 30447,
+      "sha256": "8b521dd95f467b48b7e6d4d54c6e9cebc0d1439807f0cba1ab168140684cc9d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522870435",
+        "uid": "501",
+        "mode": "33152",
+        "size": "30447",
+        "mtimeNs": "1793903013160062610",
+        "ctimeNs": "1793903013160062610"
+      }
+    }
+  ],
+  "sourceOverlay": {
+    "name": "launcher-current-member-source-reference-overlay-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-source-reference-overlay-01.json",
+    "bytes": 57295,
+    "sha256": "f27f62e90e575666b90d1ec4c4f0ccefce919711d4cc29245c432bbd72e50178",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522870570",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57295",
+      "mtimeNs": "1793903366707142455",
+      "ctimeNs": "1793903366707142455"
+    }
+  },
+  "testOverlay": {
+    "name": "launcher-current-member-test-reference-overlay-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-test-reference-overlay-01.json",
+    "bytes": 54211,
+    "sha256": "a32243a70cc07b886d9f4b4d2850b1861b1fd4eb7e69960bfe82c840d1fb75a7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522870571",
+      "uid": "501",
+      "mode": "33152",
+      "size": "54211",
+      "mtimeNs": "1793903366712383430",
+      "ctimeNs": "1793903366712383430"
+    }
+  },
+  "summary": {
+    "groups": 37,
+    "clauses": 131,
+    "referenceLinks": 610,
+    "uniqueEvidence": 497,
+    "inheritedByteIdenticalEvidence": 370,
+    "refreshedSourceEvidence": 85,
+    "refreshedTestEvidence": 42,
+    "changedInputFiles": 33,
+    "currentPrimaryReferenceFiles": 215,
+    "supportingFixtureFiles": 1,
+    "independentlyWholeHashedCurrentFiles": 35,
+    "exactGitAnchorQueries": 248,
+    "manuallyReviewedSourceRefactors": 8,
+    "manuallyReviewedTestAmbiguities": 3,
+    "unresolvedReferences": 0
+  },
+  "currentReferenceIndexComplete": true,
+  "currentFullMemberAuditComplete": false,
+  "requirementAuditComplete": false,
+  "testExecutionPerformed": false,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false,
+  "limits": [
+    "This refresh validates source/test reference locations and file identities, not all implementation semantics or runtime behavior.",
+    "Inherited historical root-selection metadata remains at its original captured date; changed test records do not claim current execution.",
+    "Packaged GUI/native/installed/fidelity/provider/human and735.324ms acceptance remain open."
+  ]
+}

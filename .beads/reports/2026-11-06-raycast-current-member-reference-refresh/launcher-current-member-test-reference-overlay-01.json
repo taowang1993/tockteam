@@ -1,0 +1,1405 @@
+{
+  "schema": "current-member-test-reference-overlay/v1",
+  "current": "788efa2f12dee44e4fa8f43b9183c47d3fa8104b",
+  "base": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-current-member-evidence.json",
+    "bytes": 612730,
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "510965491",
+      "uid": "501",
+      "mode": "33152",
+      "size": "612730",
+      "mtimeNs": "1793284456343681121",
+      "ctimeNs": "1793284456343681121"
+    }
+  },
+  "files": [
+    {
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "bytes": 34701,
+      "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "343088817",
+        "uid": "501",
+        "mode": "33188",
+        "size": "34701",
+        "mtimeNs": "1793389166220359088",
+        "ctimeNs": "1793389166220359088"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "071772834153e3f064f7feedf57285b2db55fd0f"
+      }
+    },
+    {
+      "path": "tests/user-raycast-navigation.test.ts",
+      "bytes": 35550,
+      "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "342953189",
+        "uid": "501",
+        "mode": "33188",
+        "size": "35550",
+        "mtimeNs": "1793450038804488538",
+        "ctimeNs": "1793450038804488538"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "3e6814d6bb65f57c4b4bafa80953c830654b6633"
+      }
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "bytes": 23844,
+      "sha256": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379343276",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23844",
+        "mtimeNs": "1793389241688609040",
+        "ctimeNs": "1793389241688609040"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "f22d56b9650cc4ba8536d5b5e9db209168f1db6a"
+      }
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "bytes": 15669,
+      "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "428692830",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15669",
+        "mtimeNs": "1793389241646620947",
+        "ctimeNs": "1793389241646620947"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+      }
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "bytes": 45901,
+      "sha256": "a24c616d575eb63935afa38728e8810a5fc4b542ac5cdda129d3e62d74106fe2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "350213620",
+        "uid": "501",
+        "mode": "33188",
+        "size": "45901",
+        "mtimeNs": "1793389171701415774",
+        "ctimeNs": "1793389171701415774"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "cf060caeb645297d26d86127e9d9a5723a553970"
+      }
+    },
+    {
+      "path": "tests/user-raycast-detail-api.test.ts",
+      "bytes": 16206,
+      "sha256": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "349613080",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16206",
+        "mtimeNs": "1793450038803366531",
+        "ctimeNs": "1793450038803366531"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "a7b51f164201e436ef2a78dd0694454fa0a704ed"
+      }
+    },
+    {
+      "path": "tests/user-raycast-detail-limits.test.ts",
+      "bytes": 9885,
+      "sha256": "4c5bd4cd9dd86499e89e9ba087cd0188d23973fb37f30947e2180892d98bd0af",
+      "identity": {
+        "dev": "16777234",
+        "ino": "349890168",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9885",
+        "mtimeNs": "1793450038803572442",
+        "ctimeNs": "1793450038803572442"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "48a3731e031f26b58404baeb5033bd42c30fbb76"
+      }
+    },
+    {
+      "path": "tests/user-raycast-form-presentation.test.ts",
+      "bytes": 12712,
+      "sha256": "99ec6afd9b182653b732859ccf6e066325c68b22f541e7aeea855fcf3bbd3c55",
+      "identity": {
+        "dev": "16777234",
+        "ino": "306108647",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12712",
+        "mtimeNs": "1793450038803894390",
+        "ctimeNs": "1793450038803894390"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "e501b27ef927bd90c87e833834d428f4eda4a786"
+      }
+    },
+    {
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "bytes": 20315,
+      "sha256": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "361268592",
+        "uid": "501",
+        "mode": "33188",
+        "size": "20315",
+        "mtimeNs": "1793389166219886174",
+        "ctimeNs": "1793389166219886174"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "ed3bb96f52676e683bc496fbabaf4509761f0afb"
+      }
+    },
+    {
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "bytes": 9856,
+      "sha256": "ee344ae7ab7919f7a68f1beaf971262d779efb8b5a87bf4aac173fb4a6b04155",
+      "identity": {
+        "dev": "16777234",
+        "ino": "359451625",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9856",
+        "mtimeNs": "1793450038804759654",
+        "ctimeNs": "1793450038804759654"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "02bf874e0ee34fd3505840afda2af73ed85542b8"
+      }
+    },
+    {
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "bytes": 69556,
+      "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "341375888",
+        "uid": "501",
+        "mode": "33188",
+        "size": "69556",
+        "mtimeNs": "1793448477550018871",
+        "ctimeNs": "1793448477550018871"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "aa601de63394b26e5c3e1c1f3f7c7326fbd35ab8"
+      }
+    },
+    {
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "bytes": 23527,
+      "sha256": "5716658fbd5ec34ec9ca1ece28b35877557ab8b5c30e0c98ddf5327932138467",
+      "identity": {
+        "dev": "16777234",
+        "ino": "449400401",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23527",
+        "mtimeNs": "1793389241669708649",
+        "ctimeNs": "1793389241669708649"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "a1df53001a23ee890faf508100d38117264aae1b"
+      }
+    },
+    {
+      "path": "tests/launcher-command-inputs.test.ts",
+      "bytes": 20902,
+      "sha256": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57",
+      "identity": {
+        "dev": "16777234",
+        "ino": "457086325",
+        "uid": "501",
+        "mode": "33188",
+        "size": "20902",
+        "mtimeNs": "1793379998932471632",
+        "ctimeNs": "1793379998932471632"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "9d1f7ead37a9a2fe598f7fde5a5ce241950e8e0f"
+      }
+    },
+    {
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "bytes": 5816,
+      "sha256": "2bb44e4980eb2dd341c262fc4d4113224ffabe4290e8075ceee65184cbba37d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "459267483",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5816",
+        "mtimeNs": "1793379831087302910",
+        "ctimeNs": "1793379831087302910"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "24de4cb212705f484298758dbdea2ac36d23174f"
+      }
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "bytes": 27129,
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388966220",
+        "uid": "501",
+        "mode": "33188",
+        "size": "27129",
+        "mtimeNs": "1793278269901108420",
+        "ctimeNs": "1793278269901108420"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "cbee26034fca20d53b68f56eab7e79588c1c9993"
+      }
+    },
+    {
+      "path": "tests/user-raycast-desktop-menus.test.ts",
+      "bytes": 24504,
+      "sha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511994",
+        "uid": "501",
+        "mode": "33188",
+        "size": "24504",
+        "mtimeNs": "1793325480341347754",
+        "ctimeNs": "1793325480341347754"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "4c160b7ae62992b1c306cf02c287f0519dde5cc1"
+      }
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "bytes": 9081,
+      "sha256": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400077314",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9081",
+        "mtimeNs": "1793283968462235431",
+        "ctimeNs": "1793283968462235431"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "d8fe573d391367e9ee80bf37f70c4d08cc549d09"
+      }
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-main.test.ts",
+      "bytes": 8906,
+      "sha256": "fb9b63f22ef02d62b5ad20160d6dd284664632dbd4c06f4d514fbedd0ba220c0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400085304",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8906",
+        "mtimeNs": "1793283897079130331",
+        "ctimeNs": "1793283897079130331"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "956e7e979822fa1f6b3442c16a9ff1279d98defe"
+      }
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+      "bytes": 10042,
+      "sha256": "4d0cb59b11f62aa2f0e0412bf4920eaf583c1b293df93542ab60689242a6fcf3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "476540676",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10042",
+        "mtimeNs": "1793285064720189391",
+        "ctimeNs": "1793285064720189391"
+      },
+      "gitEntry": {
+        "mode": "100644",
+        "blob": "918421e3d9937988b314d37114141c66bf1e4b81"
+      }
+    }
+  ],
+  "supportingFixture": {
+    "path": "tests/fixtures/user-raycast-media-queries.ts",
+    "bytes": 1481,
+    "sha256": "c4a5814c2a5ecbe03f5eabddea95845c08e9e3534d295bec884056eda4c9d21b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "519475658",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1481",
+      "mtimeNs": "1793389097938132938",
+      "ctimeNs": "1793389097938132938"
+    },
+    "gitEntry": {
+      "mode": "100644",
+      "blob": "8b03e21b41fe09506a009884d3a34c8cf386f42f"
+    }
+  },
+  "rows": [
+    {
+      "id": "e2",
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "line": 35,
+      "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "testName": "List and Grid show the declared search hint without losing drafts or treating it as HTML",
+      "assertions": [
+        {
+          "line": 39,
+          "code": "assert.equal(f.input().placeholder, 'Search Applications…')"
+        },
+        {
+          "line": 42,
+          "code": "assert.equal(f.input().placeholder, '<img>Literal Hint'); assert.equal(f.input().value, 'Co'); assert.equal(f.media.querySelector('img'), null)",
+          "referenceReview": "The reviewed media fixture exempts only the pre-existing inert settings preview and retains global media guards."
+        },
+        {
+          "line": 43,
+          "code": "f.emit(frame([item('Cobalt')], {}, grid)); assert.equal(f.input().placeholder, '')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 34,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e3",
+      "path": "tests/user-raycast-navigation.test.ts",
+      "line": 209,
+      "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+      "testName": "List and Grid publish bounded native filtering rules and searchable keywords without a custom callback",
+      "freshness": "current-reference-refreshed",
+      "previousLine": 206,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e6",
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "line": 166,
+      "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "testName": "native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret",
+      "assertions": [
+        {
+          "line": 170,
+          "code": "assert.deepEqual(f.names(), ['Windows', 'Linux'])"
+        },
+        {
+          "line": 172,
+          "code": "assert.deepEqual(f.names(), ['Windows']); assert.equal(f.input(), input); assert.equal(f.document.activeElement, input); assert.equal(input.selectionStart, 1)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 165,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e9",
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "line": 247,
+      "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "testName": "selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus",
+      "assertions": [
+        {
+          "line": 252,
+          "code": "assert.ok(f.document.querySelector('[role=\"grid\"] [role=\"row\"] [role=\"gridcell\"]'), 'Interactive row actions belong in a grid, not inside presentational listbox options')"
+        },
+        {
+          "line": 253,
+          "code": "assert.equal(selected(), 'second'); assert.equal(f.events.at(-1)?.kind, 'selectionChanged'); assert.equal(f.events.at(-1)?.value, 'second')"
+        },
+        {
+          "line": 254,
+          "code": "f.document.querySelector<HTMLElement>('[data-item-id=\"first\"]')!.click(); await flush(); assert.equal(selected(), 'first'); assert.equal(f.events.at(-1)?.value, 'first')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 246,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e10",
+      "path": "tests/user-raycast-navigation.test.ts",
+      "line": 288,
+      "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+      "testName": "visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority",
+      "freshness": "current-reference-refreshed",
+      "previousLine": 285,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e13",
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "line": 180,
+      "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "testName": "custom filtering retains extension results while explicit native filtering and empty states are truthful",
+      "assertions": [
+        {
+          "line": 184,
+          "code": "f.search('Unrelated'); assert.deepEqual(f.names(), ['Server Result'])"
+        },
+        {
+          "line": 185,
+          "code": "f.emit(frame([item('Server Result'), empty], { filtering: true })); assert.deepEqual(f.names(), [])"
+        },
+        {
+          "line": 186,
+          "code": "assert.ok(f.document.body.textContent?.includes('Nothing Found')); assert.ok(f.document.body.textContent?.includes('Try another query.'))"
+        },
+        {
+          "line": 187,
+          "code": "f.emit(frame([], { isLoading: true })); assert.equal(f.document.querySelector('[data-slot=\"collection-loading\"]')?.textContent, 'Loading…'); assert.equal(f.document.querySelector<HTMLElement>('[data-slot=\"collection-loading\"]')?.hidden, false)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 179,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e14",
+      "path": "tests/user-raycast-navigation.test.ts",
+      "line": 80,
+      "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+      "testName": "clearSearchBar awaits the active search callback and publishes an owned empty query",
+      "freshness": "current-reference-refreshed",
+      "previousLine": 77,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e17",
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "line": 132,
+      "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "testName": "Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back",
+      "assertions": [
+        {
+          "line": 139,
+          "code": "await key('ArrowDown'); assert.equal(selected(), 'tile-64'); assert.equal(f.names()[0], 'Tile 64')"
+        },
+        {
+          "line": 140,
+          "code": "await key('ArrowDown'); assert.equal(selected(), 'tile-67')"
+        },
+        {
+          "line": 142,
+          "code": "f.emit(root); await flush(); assert.equal(selected(), 'tile-67'); assert.equal(f.names()[0], 'Tile 64')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 131,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e18",
+      "path": "tests/user-raycast-navigation.test.ts",
+      "line": 49,
+      "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+      "testName": "push and pop preserve mounted root state while only the visible screen owns actions and search",
+      "assertions": [
+        {
+          "line": 67,
+          "code": "assert.deepEqual(f.title(), ['Root 0 / Mount 1 / Query '])"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 46,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e28",
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "line": 93,
+      "sha256": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f",
+      "testName": "a replacement command never reuses a disposed filter with the same local handle or misses its initial callback",
+      "assertions": [
+        {
+          "line": 96,
+          "code": "const retired = f.trigger(); assert.equal(f.events.filter(event => event.kind === 'fieldChanged').length, 1)"
+        },
+        {
+          "line": 98,
+          "code": "assert.notEqual(f.trigger(), retired, 'The old field belongs to its old command even when local IDs match')"
+        },
+        {
+          "line": 99,
+          "code": "assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged').map(event => [event.sessionId, event.value]), [['dropdown-session', 'fr'], ['replacement-session', 'en']])"
+        },
+        {
+          "line": 100,
+          "code": "f.trigger().click(); assert.equal(f.trigger().getAttribute('aria-expanded'), 'true'); assert.equal(f.document.activeElement, f.search())"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 92,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e32",
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "line": 50,
+      "sha256": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f",
+      "testName": "List and Grid display their filter, seed its owned choice once, and keep search independent",
+      "assertions": [
+        {
+          "line": 54,
+          "code": "assert.match(f.trigger().textContent!, /French/); assert.equal(f.trigger().getAttribute('aria-label'), 'Language')"
+        },
+        {
+          "line": 55,
+          "code": "assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged').map(event => event.value), ['fr'])"
+        },
+        {
+          "line": 57,
+          "code": "assert.equal(seed.kind === 'fieldChanged' && seed.initialSelection, true)"
+        },
+        {
+          "line": 59,
+          "code": "assert.equal(f.events.filter(event => event.kind === 'fieldChanged').length, 1)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 49,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e41",
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "line": 47,
+      "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+      "testName": "List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden",
+      "assertions": [
+        {
+          "line": 58,
+          "code": "assert.equal(cells.length, 3, 'Supplied accessories must reach the visible row')"
+        },
+        {
+          "line": 59,
+          "code": "assert.equal(cells[0]!.textContent, literal); assert.equal(cells[0]!.title, literal)"
+        },
+        {
+          "line": 60,
+          "code": "assert.equal(cells[0]!.querySelector('img'), null)"
+        },
+        {
+          "line": 61,
+          "code": "assert.equal(cells[1]!.textContent, 'Review'); assert.equal(cells[1]!.dataset.accessoryTag, 'true')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 46,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e42",
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "line": 88,
+      "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "testName": "Grid defaults, legacy item sizes and invalid geometry remain bounded while List layout stays unchanged",
+      "assertions": [
+        {
+          "line": 93,
+          "code": "assert.equal(f.document.querySelector<HTMLElement>('ul[role=\"grid\"]')!.style.gridTemplateColumns, `repeat(${columns}, minmax(0, 1fr))`)"
+        },
+        {
+          "line": 98,
+          "code": "assert.equal(ratioValue(f.document.querySelector<HTMLElement>('[data-item-id]')!.style.aspectRatio), ratioValue(ratio))"
+        },
+        {
+          "line": 102,
+          "code": "assert.equal(f.document.querySelector<HTMLElement>('[data-item-id]')!.style.padding, padding)"
+        },
+        {
+          "line": 106,
+          "code": "assert.equal(ratioValue(tile.style.aspectRatio), 1); assert.equal(tile.style.padding, '0%'); assert.equal(tile.style.display, '')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 87,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e48",
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "line": 62,
+      "sha256": "a24c616d575eb63935afa38728e8810a5fc4b542ac5cdda129d3e62d74106fe2",
+      "testName": "public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips",
+      "assertions": [
+        {
+          "line": 67,
+          "code": "assert.ok(row, 'The public API tile must have reached the view')"
+        },
+        {
+          "line": 69,
+          "code": "assert.ok(content, 'Grid color content must be visible, not silently discarded')"
+        },
+        {
+          "line": 70,
+          "code": "assert.equal(content.style.aspectRatio, '4/3'); assert.equal(content.style.padding, '10%')"
+        },
+        {
+          "line": 72,
+          "code": "assert.ok(swatch); assert.equal(swatch.style.backgroundColor, 'rgb(255, 0, 0)')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 61,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e66",
+      "path": "tests/user-raycast-detail-api.test.ts",
+      "line": 64,
+      "sha256": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f",
+      "testName": "shared Detail metadata projects ordered static labels, separators and text tags",
+      "freshness": "current-reference-refreshed",
+      "previousLine": 61,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e69",
+      "path": "tests/user-raycast-detail-api.test.ts",
+      "line": 82,
+      "sha256": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f",
+      "testName": "public Detail tags register owned callbacks while static tags remain inert",
+      "freshness": "current-reference-refreshed",
+      "previousLine": 79,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e73",
+      "path": "tests/user-raycast-detail-limits.test.ts",
+      "line": 34,
+      "sha256": "4c5bd4cd9dd86499e89e9ba087cd0188d23973fb37f30947e2180892d98bd0af",
+      "testName": "Detail admits its exact UTF-8 text, metadata-row and tag-count boundaries",
+      "freshness": "current-reference-refreshed",
+      "previousLine": 31,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e117",
+      "path": "tests/user-raycast-form-presentation.test.ts",
+      "line": 46,
+      "sha256": "99ec6afd9b182653b732859ccf6e066325c68b22f541e7aeea855fcf3bbd3c55",
+      "testName": "public descriptions and both separator names render in Form order without becoming submitted or saved fields",
+      "assertions": [
+        {
+          "line": 51,
+          "code": "assert.deepEqual(order, ['OverviewPlain <button onclick=\"bad()\">text</button>\\n**Not Markdown**', 'Name', 'Separator', 'Choose a fake notification.', 'NotificationsEnable Notifications', 'Separator', 'Result', ''])"
+        },
+        {
+          "line": 52,
+          "code": "assert.equal(form.querySelectorAll('hr').length, 2); assert.equal(form.querySelector('button[onclick]'), null); assert.equal(form.querySelector('strong'), null)"
+        },
+        {
+          "line": 56,
+          "code": "assert.equal(f.document.querySelector('input[aria-label=\"Name\"]'), name); assert.equal(f.document.activeElement, name); assert.equal(name.selectionStart, 3)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 43,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e135",
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "line": 104,
+      "sha256": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+      "testName": "documented special keys and modifier aliases use native key names without replay",
+      "assertions": [
+        {
+          "line": 110,
+          "code": "assert.equal(event.defaultPrevented, true, declared); assert.equal(f.events.length, index + 1, declared)"
+        },
+        {
+          "line": 111,
+          "code": "assert.deepEqual(f.events.at(-1), { sessionId: 'session', revision: index + 8, eventId: 'special', kind: 'action' })"
+        },
+        {
+          "line": 116,
+          "code": "assert.equal(event.defaultPrevented, true); assert.equal(f.events.at(-1).eventId, 'alias')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 103,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e149",
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "line": 36,
+      "sha256": "ee344ae7ab7919f7a68f1beaf971262d779efb8b5a87bf4aac173fb4a6b04155",
+      "testName": "public static action submenus expose both names and preserve nested child order and callbacks",
+      "freshness": "current-reference-refreshed",
+      "previousLine": 33,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e155",
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "line": 28,
+      "sha256": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+      "testName": "a modified shortcut activates its visible action using the current session and revision",
+      "assertions": [
+        {
+          "line": 32,
+          "code": "assert.deepEqual(f.events, [{ sessionId: 'session', revision: 7, eventId: 'action-1', kind: 'action' }])"
+        },
+        {
+          "line": 33,
+          "code": "assert.equal(event.defaultPrevented, true)"
+        },
+        {
+          "line": 35,
+          "code": "assert.equal(button.getAttribute('aria-keyshortcuts'), 'Control+Alt+K')"
+        },
+        {
+          "line": 36,
+          "code": "assert.equal(button.getAttribute('aria-label'), 'Run Current')"
+        },
+        {
+          "line": 37,
+          "code": "assert.equal(button.querySelector('kbd')?.getAttribute('aria-hidden'), 'true')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 27,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e159",
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "line": 66,
+      "sha256": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+      "testName": "platform editing stays native while non-editing Copy commands work in a focused form field",
+      "assertions": [
+        {
+          "line": 74,
+          "code": "assert.equal(f.key(key, options, input).defaultPrevented, true); await flush(); assert.equal(f.events.at(-1)?.eventId, id)"
+        },
+        {
+          "line": 77,
+          "code": "assert.equal(f.key('a', { metaKey: true }, input).defaultPrevented, false); assert.equal(f.key('e', { ctrlKey: true }, input).defaultPrevented, false)"
+        },
+        {
+          "line": 79,
+          "code": "assert.equal(f.key('C', { ctrlKey: true, shiftKey: true }, input).defaultPrevented, true); await flush(); assert.equal(f.events.at(-1)?.eventId, 'Copy')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 65,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e161",
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "line": 41,
+      "sha256": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+      "testName": "documented command gestures work from primary search without taking native editing or browser zoom",
+      "assertions": [
+        {
+          "line": 56,
+          "code": "assert.equal(search.isConnected, true); assert.equal(f.document.querySelector('[aria-label=\"Search Extension\"]'), search)"
+        },
+        {
+          "line": 57,
+          "code": "assert.equal(event.defaultPrevented, true, `${name}: ${f.document.querySelector(`[data-user-raycast-action=\"${name}\"]`)?.getAttribute('aria-keyshortcuts')}`); assert.equal(f.events.at(-1)?.eventId, name); assert.equal(f.document.activeElement, search)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 40,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e187",
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "line": 126,
+      "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+      "testName": "the shared live-entry ceiling evicts the oldest new entry without discarding its candidate",
+      "assertions": [
+        {
+          "line": 130,
+          "code": "assert.equal(first.has('key-0'), false); assert.equal(first.has('key-1'), true); assert.equal(first.has('key-255'), true)"
+        },
+        {
+          "line": 131,
+          "code": "assert.equal(f.open()('last', { directory: join(f.locators.root, 'custom') }).get('candidate'), 'Retained')"
+        },
+        {
+          "line": 132,
+          "code": "assert.equal(f.inspect(database => database.prepare('SELECT count(*) AS n FROM entries').get()!.n), 256)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 127,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e193",
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "line": 684,
+      "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+      "testName": "named and approved custom Cache directories persist exact strings without importing legacy values",
+      "assertions": [
+        {
+          "line": 686,
+          "code": "assert.equal(existsSync(f.locators.root), false)"
+        },
+        {
+          "line": 688,
+          "code": "assert.equal(custom.get('legacy'), undefined)"
+        },
+        {
+          "line": 689,
+          "code": "for (const value of ['', '\\ud800', '\\udfff', '\\0', '\"\\\\', '🪴']) { first.set('key', value); assert.equal(f.open()('name\\ud800').get('key'), value) }"
+        },
+        {
+          "line": 691,
+          "code": "assert.equal(first.get('key'), '🪴'); assert.equal(second.get('key'), 'Different namespace'); assert.equal(custom.get('key'), 'Different parent')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 685,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e203",
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "line": 54,
+      "sha256": "5716658fbd5ec34ec9ca1ece28b35877557ab8b5c30e0c98ddf5327932138467",
+      "testName": "a preference chooser returns a draft that is saved only by Save Preferences",
+      "assertions": [
+        {
+          "line": 61,
+          "code": "assert.ok(choose, 'File, folder and application fields need an explicit chooser')"
+        },
+        {
+          "line": 63,
+          "code": "assert.equal(f.field(name)?.value, paths[name as keyof typeof paths]); assert.equal(f.document.activeElement, choose)"
+        },
+        {
+          "line": 65,
+          "code": "assert.deepEqual(f.picks, Object.keys(paths).map(name => ({ ...selection, revision: digest, name })))"
+        },
+        {
+          "line": 66,
+          "code": "assert.deepEqual(f.updates, []); assert.deepEqual(f.opens, []); assert.deepEqual(f.mutations, [])"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 53,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e212",
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "line": 113,
+      "sha256": "5716658fbd5ec34ec9ca1ece28b35877557ab8b5c30e0c98ddf5327932138467",
+      "testName": "disposing preferences clears passwords and discards a late chooser result",
+      "assertions": [
+        {
+          "line": 119,
+          "code": "f.view.dispose(); assert.equal(secret.value, '')"
+        },
+        {
+          "line": 121,
+          "code": "assert.equal(f.preferences()!.hidden, true); assert.equal(f.fields().length, 0); assert.deepEqual(f.updates, [])"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 112,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e307",
+      "path": "tests/launcher-command-inputs.test.ts",
+      "line": 259,
+      "sha256": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57",
+      "testName": "field keyboard navigation returns to search at the boundary and Enter respects native editing rules",
+      "assertions": [
+        {
+          "line": 265,
+          "code": "query.dispatchEvent(left); assert.equal(left.defaultPrevented, true); assert.equal(f.document.activeElement, f.search); assert.equal(f.search.selectionStart, 0); assert.equal(f.search.selectionEnd, f.search.value.length)",
+          "referenceReview": "The reviewed Git diff adds 56 lines before this otherwise unchanged test body, resolving repeated assertion occurrences by original position."
+        },
+        {
+          "line": 268,
+          "code": "assert.equal(f.document.activeElement, f.search)",
+          "referenceReview": "The reviewed Git diff adds 56 lines before this otherwise unchanged test body, resolving repeated assertion occurrences by original position."
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 203,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e310",
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "line": 37,
+      "sha256": "2bb44e4980eb2dd341c262fc4d4113224ffabe4290e8075ceee65184cbba37d1",
+      "testName": "production Main forwards a chosen fallback with exact transient query and arguments",
+      "assertions": [
+        {
+          "line": 44,
+          "code": "assert.equal(f.provider.inspect(f.actions.inspect({ actionId: id, resultSetId: published.resultSetId, owner: f.owner })).fallback, true)"
+        },
+        {
+          "line": 47,
+          "code": "assert.equal(f.calls.length, 1)"
+        },
+        {
+          "line": 48,
+          "code": "assert.deepEqual(f.calls[0]![0], f.owner); assert.equal(f.calls[0]![2], 'run')"
+        },
+        {
+          "line": 49,
+          "code": "assert.deepEqual(f.calls[0]![3], input); assert.equal(f.calls[0]![4], f.installed.install.status().digest)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 36,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e311",
+      "path": "tests/launcher-command-inputs.test.ts",
+      "line": 136,
+      "sha256": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57",
+      "testName": "switching targets preserves only bounded non-password drafts and success clears live passwords",
+      "assertions": [
+        {
+          "line": 142,
+          "code": "assert.equal(password.value, '', 'A different installation row clears the live password before metadata resolves')",
+          "referenceReview": "The reviewed Git diff adds 56 lines before this otherwise unchanged test body, resolving repeated assertion occurrences by original position."
+        },
+        {
+          "line": 144,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"secret\"]')!.value, '')",
+          "referenceReview": "The reviewed Git diff adds 56 lines before this otherwise unchanged test body, resolving repeated assertion occurrences by original position."
+        },
+        {
+          "line": 146,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"query\"]')!.value, 'draft')",
+          "referenceReview": "The reviewed Git diff adds 56 lines before this otherwise unchanged test body, resolving repeated assertion occurrences by original position."
+        },
+        {
+          "line": 147,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"secret\"]')!.value, '')",
+          "referenceReview": "The reviewed Git diff adds 56 lines before this otherwise unchanged test body, resolving repeated assertion occurrences by original position."
+        },
+        {
+          "line": 150,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"secret\"]')!.value, '')",
+          "referenceReview": "The reviewed Git diff adds 56 lines before this otherwise unchanged test body, resolving repeated assertion occurrences by original position."
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 80,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e344",
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "line": 209,
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "testName": "an SDK ${launchType} menu is usable but does not return after restart unless enabled in Settings",
+      "assertions": [
+        {
+          "line": 214,
+          "code": "assert.deepEqual(f.install.menuRecords(), [])"
+        },
+        {
+          "line": 215,
+          "code": "assert.equal(f.owner.liveCommandCount, 2)"
+        },
+        {
+          "line": 217,
+          "code": "assert.equal(live.title, 'SDK SDK ' + launchType)"
+        },
+        {
+          "line": 218,
+          "code": "assert.equal(live.rows[0]!.title, 'SDK Action', 'The opened SDK menu must expose a usable action')"
+        },
+        {
+          "line": 221,
+          "code": "assert.deepEqual(f.install.menuRecords(), [])"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 209,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e349",
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "line": 13,
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "testName": "production restoration is cold and native opening starts a fresh owned session with the saved launch unchanged",
+      "assertions": [
+        {
+          "line": 23,
+          "code": "assert.equal(f.menuSnapshots.length, 1); assert.equal(f.menuSnapshots[0]!.title, 'Saved Button')"
+        },
+        {
+          "line": 24,
+          "code": "assert.equal(f.menuSnapshots[0]!.rows[0]!.eventId, ''); assert.equal(f.managers.length, 0); assert.equal(f.owner.busy, false); assert.deepEqual(f.runtimeMessages, [])"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 13,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e356",
+      "path": "tests/user-raycast-desktop-menus.test.ts",
+      "line": 308,
+      "sha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+      "testName": "a same-command and digest target from another install cannot borrow a restored menu",
+      "assertions": [
+        {
+          "line": 311,
+          "code": "assert.equal(candidate.digest, f.candidate.digest)"
+        },
+        {
+          "line": 315,
+          "code": "assert.equal(view.natives.length, 2)"
+        },
+        {
+          "line": 316,
+          "code": "assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')"
+        },
+        {
+          "line": 317,
+          "code": "assert.equal(view.natives[1]!.snapshots.at(-1)!.title, 'Borrowed')"
+        },
+        {
+          "line": 318,
+          "code": "assert.deepEqual(view.sends, [])"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 83,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e360",
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "line": 37,
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "testName": "Disable removes a restored cold button and re-enabling restores it without starting code",
+      "assertions": [
+        {
+          "line": 41,
+          "code": "f.restoreMenus(); assert.equal(f.menuSnapshots.length, 1)"
+        },
+        {
+          "line": 42,
+          "code": "await f.mutate('disable'); assert.equal(f.menusClosed(), 1); assert.equal(f.owner.busy, false)"
+        },
+        {
+          "line": 43,
+          "code": "f.menuTracking(true); assert.equal(f.managers.length, 0)"
+        },
+        {
+          "line": 44,
+          "code": "await f.mutate('enable'); assert.equal(f.menuSnapshots.length, 2); assert.equal(f.managers.length, 0)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 37,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e361",
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "line": 98,
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "testName": "Disable cancels the running and queued menu work before any later callback can publish metadata",
+      "assertions": [
+        {
+          "line": 106,
+          "code": "assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.managers[0]!.childPid, undefined); assert.equal(f.menusClosed(), 1)"
+        },
+        {
+          "line": 107,
+          "code": "assert.equal(f.runtimeMessages.some(message => message.type === 'metadata' || message.type === 'outcome'), false)"
+        },
+        {
+          "line": 108,
+          "code": "f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click'); assert.equal(f.owner.liveCommandCount, 0)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 98,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e362",
+      "path": "tests/user-raycast-desktop-menus.test.ts",
+      "line": 321,
+      "sha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+      "testName": "close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable",
+      "assertions": [
+        {
+          "line": 326,
+          "code": "view.menus.restore(); assert.equal(view.natives.length, 2)"
+        },
+        {
+          "line": 330,
+          "code": "assert.throws(() => view.menus.close(), /close failed/)"
+        },
+        {
+          "line": 331,
+          "code": "assert.equal(view.natives[0]!.closes, 1); assert.equal(view.natives[1]!.closes, 1)"
+        },
+        {
+          "line": 332,
+          "code": "coldTracking(true); await Promise.resolve(); assert.equal(view.opens.length, openedBeforeClose)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 96,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e369",
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "line": 47,
+      "sha256": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a",
+      "testName": "failed refreshes keep their start time, back off, and clear failure state after a successful retry",
+      "assertions": [
+        {
+          "line": 51,
+          "code": "assert.deepEqual(f.saved().refresh, { lastRun: 111_000, failures: 1, lastError: 'The menu refresh failed. Try again later.' })"
+        },
+        {
+          "line": 52,
+          "code": "await f.tick(20_000); assert.equal(f.calls(), 1)"
+        },
+        {
+          "line": 53,
+          "code": "await f.tick(1000); assert.equal(f.calls(), 2); f.begin(); await f.finish()"
+        },
+        {
+          "line": 54,
+          "code": "assert.deepEqual(f.saved().refresh, { lastRun: 132_000, failures: 0 })"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 42,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e370",
+      "path": "tests/user-raycast-menu-refresh-main.test.ts",
+      "line": 20,
+      "sha256": "fb9b63f22ef02d62b5ad20160d6dd284664632dbd4c06f4d514fbedd0ba220c0",
+      "testName": "actual Main schedules only an activated interval menu and its native opening adopts the background child",
+      "assertions": [
+        {
+          "line": 22,
+          "code": "assert.equal(time.timers.size, 0); await time.advance(100_000); assert.equal(f.managers.length, 0)"
+        },
+        {
+          "line": 24,
+          "code": "assert.deepEqual(f.install.menuRecords()[0]!.refresh, { lastRun: 200_000, failures: 0 }); assert.equal(time.timers.size, 1)"
+        },
+        {
+          "line": 29,
+          "code": "assert.equal(f.managers.length, 2); assert.equal(f.install.menuRecords()[0]!.refresh!.lastRun, 211_000)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 20,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e375",
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "line": 33,
+      "sha256": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a",
+      "testName": "only opted-in interval menus arm one timer and the run waits for its actual start and completion",
+      "assertions": [
+        {
+          "line": 34,
+          "code": "const absent = fixture(null); absent.scheduler.sync(); assert.equal(absent.timers.size, 0); await absent.scheduler.stop()"
+        },
+        {
+          "line": 35,
+          "code": "const f = fixture(); f.scheduler.sync(); f.scheduler.sync(); assert.equal(f.timers.size, 1)"
+        },
+        {
+          "line": 37,
+          "code": "await f.tick(10_000); assert.equal(f.calls(), 0)"
+        },
+        {
+          "line": 38,
+          "code": "await f.tick(1000); assert.equal(f.calls(), 1); assert.equal(f.saved().refresh, undefined, 'Queued work is not a run')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 28,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e376",
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "line": 95,
+      "sha256": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a",
+      "testName": "waking far past the deadline phases one run and never replays missed periods",
+      "assertions": [
+        {
+          "line": 98,
+          "code": "await f.tick(1_000_000); assert.equal(f.calls(), 0); assert.equal(f.timers.size, 1)"
+        },
+        {
+          "line": 99,
+          "code": "await f.tick(1000); assert.equal(f.calls(), 1); f.begin()"
+        },
+        {
+          "line": 100,
+          "code": "await f.tick(1_000_000); assert.equal(f.calls(), 1); await f.finish()"
+        },
+        {
+          "line": 101,
+          "code": "assert.equal(f.timers.size, 1); assert.equal(f.peakTimers(), 1)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 90,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e383",
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "line": 58,
+      "sha256": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a",
+      "testName": "disable cancels queued work, and stop cancels its only timer without replaying work",
+      "assertions": [
+        {
+          "line": 60,
+          "code": "f.disable(); f.scheduler.sync(); assert.equal(f.signal()!.aborted, true)"
+        },
+        {
+          "line": 62,
+          "code": "assert.equal(f.saved().refresh, undefined); assert.equal(f.timers.size, 0)"
+        },
+        {
+          "line": 63,
+          "code": "await f.tick(1_000_000); assert.equal(f.calls(), 1)"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 53,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    },
+    {
+      "id": "e384",
+      "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+      "line": 105,
+      "sha256": "4d0cb59b11f62aa2f0e0412bf4920eaf583c1b293df93542ab60689242a6fcf3",
+      "testName": "a due no-view tick leaves an already open foreground command alone until the next interval",
+      "assertions": [
+        {
+          "line": 115,
+          "code": "assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => process.kill(-pid, 0))"
+        },
+        {
+          "line": 116,
+          "code": "assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, saved, 'A skipped tick is not a run')"
+        },
+        {
+          "line": 119,
+          "code": "assert.equal(f.managers.length, 1, 'Busy work waits for the next phased due time')"
+        }
+      ],
+      "freshness": "current-reference-refreshed",
+      "previousLine": 105,
+      "includedInCurrentRootSelection": false,
+      "testExecution": "not-reexecuted-in-this-reference-audit"
+    }
+  ],
+  "unresolved": [],
+  "testExecutionPerformed": false,
+  "wholeGoalComplete": false
+}
