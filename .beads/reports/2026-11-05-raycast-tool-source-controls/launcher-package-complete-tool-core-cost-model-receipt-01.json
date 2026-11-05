@@ -1,0 +1,88 @@
+{
+  "schema": "complete-tool-core-method-cost-simulation/v1",
+  "totals": {
+    "old": 6574814,
+    "optimized": 3927040
+  },
+  "parts": {
+    "knownParentPreflight": {
+      "old": 28979,
+      "optimized": 18983
+    },
+    "portsConstruction": {
+      "old": 12070,
+      "optimized": 7738
+    },
+    "allMetadataPreflight": {
+      "old": 474051,
+      "optimized": 279755
+    },
+    "namesPreflight": {
+      "old": 466983,
+      "optimized": 276933
+    },
+    "verifierStats": {
+      "old": 2060438,
+      "optimized": 1224004
+    },
+    "verifierNames": {
+      "old": 933966,
+      "optimized": 553866
+    },
+    "fileHashes": {
+      "old": 2104111,
+      "optimized": 1272609
+    },
+    "rootEndGuard": {
+      "old": 2676,
+      "optimized": 1600
+    },
+    "finalIdentityPass": {
+      "old": 491540,
+      "optimized": 291552
+    }
+  },
+  "counts": {
+    "stat": 77514,
+    "names": 1898,
+    "hashFile": 6820
+  },
+  "rootsByBaseParentDepth": {
+    "4": 234,
+    "5": 28
+  },
+  "statsByBaseParentDepth": {
+    "4": 67511,
+    "5": 10003
+  },
+  "idealReads": 14301,
+  "fileBytes": 70493976,
+  "first3960Bytes": 24458933,
+  "first3960Reads": 8057,
+  "optimizedHeadroom": 72960,
+  "unchangedLimit": 4000000,
+  "originalPackageFilesystemQueries": 0,
+  "originalPackageFileBytesRead": 0,
+  "physicalSourceVerified": false,
+  "shortReadsMayIncreaseCost": true,
+  "toolExecutionAdmitted": false,
+  "wholeGoalComplete": false,
+  "modelSource": {
+    "name": "launcher-package-complete-tool-root-cost-model-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-complete-tool-root-cost-model-01.mjs",
+    "bytes": 12904,
+    "sha256": "452f296ed87cd0b385da6e3a7b41e653c02eba15504f6af4504c7bacfe40b83a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522064189",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12904",
+      "mtimeNs": "1793834463549880956",
+      "ctimeNs": "1793834463549880956"
+    }
+  },
+  "independentlyRecomputedByRoot": true,
+  "lunaIndependentCorrectedTotalsMatched": true,
+  "earlierRawStatAndUniformDepthEstimatesWithdrawn": true
+}

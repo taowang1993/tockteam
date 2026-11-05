@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict'
+
+// Trusted synchronous ports must compare each directory with its already-known
+// full identity. This helper neither captures a new baseline nor owns handles.
+export function guardKnownCanonicalAncestors(path,parentChain,validateSourceStat,nativeCall,deadline){
+ for(const current of parentChain(path)){deadline();validateSourceStat(current,nativeCall('lstatSync',[current,{bigint:true}]));assert.equal(nativeCall('realpathSync',[current]),current);deadline()}
+}
