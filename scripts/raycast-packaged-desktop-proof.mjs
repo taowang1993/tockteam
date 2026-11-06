@@ -14,10 +14,11 @@ import { commandOwnerCommands } from './user-raycast-command-owner-proof.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
 import { createPrivateMacInstallation } from './raycast-private-installation.mjs'
-import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
+import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
 const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const fileHash = path => fingerprintMacBundleFile(path).sha256
 function privateProofDirectory(root) {
   const stat=lstatSync(root)
   assert.ok(stat.isDirectory()&&!stat.isSymbolicLink()&&stat.uid===process.getuid()&&(stat.mode&0o077)===0,'Proof progress requires an owned private directory')
@@ -100,7 +101,7 @@ export function installPackagedNativeLoad(electron, path, expectedSha256, writeP
 export function readPrivateMacProof(path, expectedSha256, options = {}) {
   const root=dirname(path)
   assert.ok(dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json'),'Require a private package proof')
-  assert.equal(hash(readFileSync(path)),expectedSha256,'Private package proof changed')
+  assert.equal(fileHash(path),expectedSha256,'Private package proof changed')
   const proof=read(path)
   assert.equal(proof.built,true);assert.equal(proof.installed,false);assert.equal(proof.work,realpathSync(root))
   const app=realpathSync(proof.privateApp)
@@ -117,14 +118,14 @@ const census=()=>execFileSync('/bin/ps',['-axo','pid=,ppid=,pgid=,lstart=,comman
 // Capture links as links; never traverse profile links during a transition check.
 const profileInventory = root => {
   const entries=[]
-  const visit=relative=>{const path=join(root,relative),stat=lstatSync(path);if(stat.isSymbolicLink())entries.push({path:relative,link:readlinkSync(path)});else if(stat.isDirectory()){entries.push({path:relative,directory:true});for(const name of readdirSync(path).sort())visit(join(relative,name))}else{assert.ok(stat.isFile(),'Unexpected private profile entry');entries.push({path:relative,sha256:hash(readFileSync(path))})}}
+  const visit=relative=>{const path=join(root,relative),stat=lstatSync(path);if(stat.isSymbolicLink())entries.push({path:relative,link:readlinkSync(path)});else if(stat.isDirectory()){entries.push({path:relative,directory:true});for(const name of readdirSync(path).sort())visit(join(relative,name))}else{assert.ok(stat.isFile(),'Unexpected private profile entry');entries.push({path:relative,sha256:fileHash(path)})}}
   visit('');return entries
 }
 
 async function main(){
   const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'}}})
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
-  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true}),sourceAsar=pkg.inspection.appPath,asarSha256=hash(readFileSync(sourceAsar)),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=hash(readFileSync(sourceNative)),binding=resolvePlaywrightBinding(values['playwright-module'])
+  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
   const privateInstall=values['disposable-installed']?createPrivateMacInstallation({root:realpathSync(mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))),source:pkg.privateApp,asarSha256,bundle:pkg.bundle}):undefined
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
@@ -135,7 +136,7 @@ async function main(){
   for(const[name,source]of Object.entries(commandOwnerCommands()))writeFileSync(join(fixture,name),source,{mode:0o600,flag:'wx'})
   const install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install')),candidate=install.prepare(fixture,'show');install.approve(candidate.digest);install.enable()
   const tracked=execFileSync('git',['ls-files','-z'],{cwd:repo}).toString().split('\0').filter(Boolean),outputs=execFileSync('rg',['--files','--hidden','--no-ignore','dist'],{cwd:repo,encoding:'utf8'}).trim().split('\n')
-  const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:hash(readFileSync(join(repo,path)))}))
+  const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:fileHash(join(repo,path))}))
   save(join(root,'protected-files.json'),protectedFiles)
   const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,sameArtifactReinstall:true,transactions:[]}:undefined,commandDigest:candidate.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   let child,launched,browser,page,cdp,securityAgentAppeared=false
@@ -168,7 +169,7 @@ async function main(){
   const shutdown=async session=>{phase(`launch-${session.index}-quitting`);await cdp?.detach().catch(()=>{});cdp=undefined;await browser?.close().catch(()=>{});browser=undefined;launched.workbench.close();await launched.focus.shutdownAndWait();await waitFor(()=>collectInstalledProcesses(census(),observed).length,count=>count===0,10000);session.cleanQuit=true;session.output=launched.output();session.placement=read(session.placementPath);assert.equal(session.placement.armedBeforeWindows,true);assert.ok(session.placement.windows.every(window=>window.focusable===false&&window.primaryDisplayId===window.displayId));launched=undefined;phase(`launch-${session.index}-stopped`)}
   console.log(JSON.stringify({phase:'starting-composed-private-app',root,privateApp:runtimeApp,disposableInstalled:Boolean(privateInstall)}))
   try{await superviseMainDisplayCapture({inspect,stop,capture:async signal=>{try{
-    if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(hash(readFileSync(nativePath)),nativeSha256)}
+    if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(fileHash(nativePath),nativeSha256)}
     const first=await start(signal,1);phase('first-command-flow');const search=page.locator('#launcher-search');await search.fill('Primary Command');await page.getByRole('option').filter({hasText:'Primary Command'}).first().waitFor();await search.press('Enter');const query=page.getByRole('textbox',{name:'Primary Query',exact:true}),password=page.getByLabel('Primary Password',{exact:true});await query.waitFor();await query.fill('Full Desktop Draft');await password.fill('Not a Real Password');await shot('packaged-command-inputs.png');await query.press('Enter');await page.getByRole('button',{name:'Actions',exact:true}).waitFor();assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false);await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('button',{name:'Start Background',exact:true}).waitFor();await shot('packaged-actions-open.png');await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Start Background',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-item-id="source"]')?.textContent==='Source CommandBackground Started');await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Open Sibling View',exact:true}).click();const draft=page.getByRole('textbox',{name:'Draft',exact:true});await draft.waitFor();await draft.fill('Packaged Target Only 李');await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Start Background',exact:true}).count(),0);report.actionPanelVisibility=await page.locator('[data-slot="action-panel"]').evaluate(element=>({hidden:element.hidden,display:getComputedStyle(element).display,containerHidden:element.parentElement.hidden,containerDisplay:getComputedStyle(element.parentElement).display}));assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false,'A target with no actions must not show an Actions popup');assert.equal(await page.getByRole('button',{name:'Actions',exact:true}).isVisible(),false,'A target with no actions must not show an Actions trigger');await shot('packaged-command-handoff.png');await waitFor(()=>install.launchInfo('background')?.subtitle,value=>value==='Background Finished',15000);assert.equal(install.launchInfo().command,'show');assert.equal(install.launchInfo('target').subtitle,'Target Draft: Packaged Target Only 李');assert.notEqual(install.launchInfo('show').subtitle,'RETIRED SOURCE RESUMED');report.firstRun={backgroundComplete:true,primaryPreserved:true,targetSubtitle:install.launchInfo('target').subtitle};first.afterCommands=await launched.focus.checkpoint('after-real-command-flow');await page.getByRole('button',{name:'Back to Search',exact:true}).click();await search.waitFor();await shutdown(first)
     if(privateInstall){
       inspect();assert.equal(collectInstalledProcesses(census(),observed).length,0,'Install transitions require a fully stopped app')
@@ -177,20 +178,20 @@ async function main(){
       phase('forced-rollback');report.privateInstallation.transactions.push({phase:'forced-final-validation-rollback',...await privateInstall.forceRollback(signal)})
       assert.deepEqual(profileInventory(userData),profileBefore,'Private profile changed during app replacement')
       report.privateInstallation.profilePreserved={entries:profileBefore.length,sha256:hash(JSON.stringify(profileBefore))}
-      assert.equal(hash(readFileSync(nativePath)),nativeSha256)
+      assert.equal(fileHash(nativePath),nativeSha256)
     }
     const second=await start(signal,2);phase('reopen-metadata-check');const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);await page.locator('#launcher-search').fill('Target Command');await page.getByRole('option').filter({hasText:'Target Command'}).first().waitFor();await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();await shot('packaged-command-reopened.png');report.reopened={selectedPrimary:state.launch.command,installed:true,enabled:true,metadataPreserved:true,commandDidNotAutoRun:true};second.afterReopen=await launched.focus.checkpoint('after-reopen');await shutdown(second);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[]);report.checksPassed=true
   }catch(error){if(page&&!page.isClosed())report.failureVisibleText=await page.locator('body').innerText({timeout:1000}).catch(()=>null);report.failureOutput=launched?.output();throw error}}})}catch(error){report.failure=error.stack??String(error)}finally{
     await progress.finalize(report,async()=>{
     try{await stop();for(let phase=0;phase<3;phase++){const rows=collectInstalledProcesses(census(),observed);if(!rows.length)break;for(const row of rows)try{process.kill(row.pid,phase<2?'SIGTERM':'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error}await pause(phase<2?800:300)}const rows=census();report.processTree=[...observed.values()];report.remainingOwned=collectInstalledProcesses(rows,observed);report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(root));report.cleanupPassed=report.remainingOwned.length===0&&report.unownedMarkerMatches.length===0}catch(error){report.cleanupFailure=String(error)}
     // Copy removal is allowed only after the complete observed app tree has stopped.
-    report.asarUnchanged=existsSync(asar)&&hash(readFileSync(asar))===asarSha256
-    report.nativeUnchanged=existsSync(nativePath)&&hash(readFileSync(nativePath))===nativeSha256
+    report.asarUnchanged=existsSync(asar)&&fileHash(asar)===asarSha256
+    report.nativeUnchanged=existsSync(nativePath)&&fileHash(nativePath)===nativeSha256
     if(privateInstall&&report.cleanupPassed&&!securityAgentAppeared){try{cleanupPhase('cleanup-remove-owned-copies');if(existsSync(runtimeApp))assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before removal');const beforeRemoval=profileInventory(userData);report.privateInstallation.removal=await privateInstall.removeOwnedCopies();assert.deepEqual(profileInventory(userData),beforeRemoval,'Private profile changed during copy removal');report.privateInstallation.removal.profilePreserved={entries:beforeRemoval.length,sha256:hash(JSON.stringify(beforeRemoval))}}catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}}
-    cleanupPhase('cleanup-source-payload-validation');report.sourceAsarUnchanged=hash(readFileSync(sourceAsar))===asarSha256
-    report.sourceNativeUnchanged=hash(readFileSync(sourceNative))===nativeSha256
+    cleanupPhase('cleanup-source-payload-validation');report.sourceAsarUnchanged=fileHash(sourceAsar)===asarSha256
+    report.sourceNativeUnchanged=fileHash(sourceNative)===nativeSha256
     if(pkg.bundle)try{cleanupPhase('cleanup-source-bundle-validation');assert.deepEqual(fingerprintMacBundle(pkg.privateApp),pkg.bundle,'Source bundle changed');report.sourceBundleMatches=true}catch(error){report.sourceBundleMatches=false;report.payloadFailure=String(error)}
-    cleanupPhase('cleanup-protected-files');report.securityAgentAppeared=securityAgentAppeared;report.changedProtectedFiles=protectedFiles.filter(file=>!existsSync(file.path)||hash(readFileSync(file.path))!==file.sha256);report.endedAt=new Date().toISOString()
+    cleanupPhase('cleanup-protected-files');report.securityAgentAppeared=securityAgentAppeared;report.changedProtectedFiles=protectedFiles.filter(file=>!existsSync(file.path)||fileHash(file.path)!==file.sha256);report.endedAt=new Date().toISOString()
     })
     console.log(JSON.stringify({phase:'terminal',result:join(root,'result.json'),checksPassed:report.checksPassed,cleanupPassed:report.cleanupPassed,failure:report.failure}))
   }

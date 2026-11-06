@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { constants, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
+import { constants, existsSync, lstatSync, mkdirSync, readdirSync, realpathSync } from 'node:fs'
 import { cp, rm } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { replaceMacBundle, validateMacBundle } from './install-mac.mjs'
-import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
+import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const identity = path => {
@@ -17,7 +16,7 @@ const asarDigest = app => {
   const path = join(app, 'Contents/Resources/app.asar'), stat = lstatSync(path)
   assert.ok(stat.isFile() && !stat.isSymbolicLink(), 'Private install ASAR must be a regular file')
   assert.equal(realpathSync(path), path, 'Private install ASAR must not traverse links')
-  return createHash('sha256').update(readFileSync(path)).digest('hex')
+  return fingerprintMacBundleFile(path).sha256
 }
 
 /** An opt-in proof adapter over the real installer; every mutation stays in one fresh owned cache root. */

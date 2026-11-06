@@ -3,6 +3,7 @@ import { chmodSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, sym
 import { cp } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import test from 'node:test'
 
 const repo=resolve(import.meta.dirname,'..')
@@ -102,6 +103,62 @@ test('private bundle fingerprint rejects a file changed while sealing and closes
     assert.throws(()=>fingerprintMacBundle(app),/changed|identity|grew/iu)
     assert.equal(changed,true,'The file changed at the actual read boundary')
     assert.equal(handles.size,0,'Failed sealing must close its file descriptor')
+  `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
+  assert.equal(probe.status,0,probe.stderr||probe.error?.message)
+})
+
+test('private bundle fingerprint rejects a directory changed while sealing',t=>{
+  const f=privateBundle(t)
+  const probe=spawnSync(process.execPath,['--input-type=module','-e',`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { syncBuiltinESMExports } from 'node:module'
+    const { fingerprintMacBundle } = await import(${JSON.stringify(new URL('../scripts/raycast-private-bundle.mjs',import.meta.url).href)})
+    const target=${JSON.stringify(f.asar)},app=${JSON.stringify(f.app)},added=${JSON.stringify(join(f.resources,'added-during-seal.bin'))},handles=new Set()
+    const open=fs.openSync,read=fs.readSync
+    let changed=false
+    fs.openSync=(path,...args)=>{const fd=open(path,...args);if(path===target)handles.add(fd);return fd}
+    fs.readSync=(fd,...args)=>{const n=read(fd,...args);if(handles.has(fd)&&n>0&&!changed){changed=true;fs.writeFileSync(added,'added while sealing',{flag:'wx'})}return n}
+    syncBuiltinESMExports()
+    assert.throws(()=>fingerprintMacBundle(app),/changed|identity|namespace/iu)
+    assert.equal(changed,true,'The directory changed at an actual file-read boundary')
+  `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
+  assert.equal(probe.status,0,probe.stderr||probe.error?.message)
+})
+
+test('private bundle fingerprint preserves its legacy format while bounding large-file reads',t=>{
+  const f=privateBundle(t),chunk=Buffer.alloc(65536,0xa5),body=Buffer.concat([chunk,chunk,chunk,Buffer.from('tail')])
+  writeFileSync(f.asar,body)
+  const sha=(bytes:Buffer|string)=>createHash('sha256').update(bytes).digest('hex')
+  const mode=(path:string)=>lstatSync(path).mode&0o777
+  const entries=[
+    ['', 'directory', mode(f.app)],
+    ['Contents', 'directory', mode(join(f.app,'Contents'))],
+    [join('Contents','MacOS'), 'directory', mode(resolve(f.executable,'..'))],
+    [join('Contents','MacOS','TockTeam Desktop'), 'file', mode(f.executable), Buffer.byteLength('inert executable payload'), sha('inert executable payload')],
+    [join('Contents','Resources'), 'directory', mode(f.resources)],
+    [join('Contents','Resources','alternate.bin'), 'file', mode(f.alternate), Buffer.byteLength('alternate inert payload'), sha('alternate inert payload')],
+    [join('Contents','Resources','app.asar'), 'file', mode(f.asar), body.length, sha(body)],
+    [join('Contents','Resources','executable-link'), 'symlink', mode(join(f.resources,'executable-link')), '../MacOS/TockTeam Desktop'],
+  ]
+  const expected=sha(entries.map(entry=>JSON.stringify(entry)+'\n').join(''))
+  const probe=spawnSync(process.execPath,['--input-type=module','-e',`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { syncBuiltinESMExports } from 'node:module'
+    const { fingerprintMacBundle, fingerprintMacBundleFile } = await import(${JSON.stringify(new URL('../scripts/raycast-private-bundle.mjs',import.meta.url).href)})
+    const target=${JSON.stringify(f.asar)},app=${JSON.stringify(f.app)},handles=new Set()
+    const open=fs.openSync,read=fs.readSync,readFile=fs.readFileSync,close=fs.closeSync
+    let reads=0,largestRead=0
+    fs.openSync=(path,...args)=>{const fd=open(path,...args);if(path===target)handles.add(fd);return fd}
+    fs.readSync=(fd,buffer,offset,length,...args)=>{if(handles.has(fd)){reads++;largestRead=Math.max(largestRead,length);assert.ok(length<=65536)}return read(fd,buffer,offset,length,...args)}
+    fs.readFileSync=(path,...args)=>{assert.notEqual(path,target,'Large bundle files must not use the whole-file reader');return readFile(path,...args)}
+    fs.closeSync=fd=>{try{return close(fd)}finally{handles.delete(fd)}}
+    syncBuiltinESMExports()
+    assert.equal(fingerprintMacBundle(app).sha256,${JSON.stringify(expected)})
+    assert.deepEqual(fingerprintMacBundleFile(target),{bytes:${body.length},sha256:${JSON.stringify(sha(body))}})
+    assert.ok(reads>1&&largestRead<=65536)
+    assert.equal(handles.size,0)
   `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
   assert.equal(probe.status,0,probe.stderr||probe.error?.message)
 })
