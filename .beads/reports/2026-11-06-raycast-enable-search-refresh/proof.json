@@ -1,0 +1,239 @@
+{
+  "schema": "enable-search-refresh-source-proof/v1",
+  "baseRevision": "f539b1885deead57c06a88bdf683c800a7cd0244",
+  "sourcePins": [
+    {
+      "path": "src/main.ts",
+      "bytes": 320528,
+      "sha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320528",
+        "mtimeNs": "1793972611060495445",
+        "ctimeNs": "1793972611060495445"
+      }
+    },
+    {
+      "path": "tests/user-raycast-installation-main.test.ts",
+      "bytes": 37712,
+      "sha256": "8f7d45b5bcbd32625064b571ca66cf4c771d783476e6596a25393951c342d44c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "386768204",
+        "uid": "501",
+        "mode": "33188",
+        "size": "37712",
+        "mtimeNs": "1793972893072628576",
+        "ctimeNs": "1793972893072628576"
+      }
+    }
+  ],
+  "allCheckInputPins": [
+    {
+      "path": "src/main.ts",
+      "bytes": 320528,
+      "sha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320528",
+        "mtimeNs": "1793972611060495445",
+        "ctimeNs": "1793972611060495445"
+      }
+    },
+    {
+      "path": "tests/user-raycast-installation-main.test.ts",
+      "bytes": 37712,
+      "sha256": "8f7d45b5bcbd32625064b571ca66cf4c771d783476e6596a25393951c342d44c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "386768204",
+        "uid": "501",
+        "mode": "33188",
+        "size": "37712",
+        "mtimeNs": "1793972893072628576",
+        "ctimeNs": "1793972893072628576"
+      }
+    },
+    {
+      "path": "src/launcher-core-search.ts",
+      "bytes": 32448,
+      "sha256": "c348a1955caa25e3488efbd15cc3ce49f2b7bae57f59934621e981f8395bdb0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882335",
+        "uid": "501",
+        "mode": "33188",
+        "size": "32448",
+        "mtimeNs": "1793370238197406983",
+        "ctimeNs": "1793370238197406983"
+      }
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 146129,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281802842",
+        "uid": "501",
+        "mode": "33188",
+        "size": "146129",
+        "mtimeNs": "1793438601307932072",
+        "ctimeNs": "1793438601307932072"
+      }
+    },
+    {
+      "path": "src/user-raycast-install-selection.ts",
+      "bytes": 39041,
+      "sha256": "b94b3a5b27d3b4cacfcf14dd32e06188bdde155d5b6d40c7a0278c8382d7d20a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "386725435",
+        "uid": "501",
+        "mode": "33188",
+        "size": "39041",
+        "mtimeNs": "1793385925936707483",
+        "ctimeNs": "1793385925936707483"
+      }
+    },
+    {
+      "path": "src/user-raycast-launcher-search.ts",
+      "bytes": 18163,
+      "sha256": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234",
+      "identity": {
+        "dev": "16777234",
+        "ino": "459263222",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18163",
+        "mtimeNs": "1793379873493388757",
+        "ctimeNs": "1793379873493388757"
+      }
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "520336650",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1068",
+        "mtimeNs": "1793449280340992443",
+        "ctimeNs": "1793449280340992443"
+      }
+    }
+  ],
+  "focused": {
+    "tests": 86,
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "receiptSha256": "1406c03c1678baeb1da54655f78a8af5775b3434b61cb2e7caf26f50d337c1ed"
+  },
+  "types": {
+    "exitCode": 0,
+    "emptyDiagnostics": true,
+    "receiptSha256": "14caa4d09203d73d28f2f647f6c2a7fb610dbe4764fe55174790e8ae736297fe"
+  },
+  "regressionCases": 6,
+  "originalTestStatementsPreserved": 18,
+  "allOriginalAssertionsUnchanged": true,
+  "reviews": {
+    "rootAllThreeReferences": true,
+    "independentAllThreeReferences": true,
+    "materialFindings": 0
+  },
+  "packagedCurrentMainVerified": false,
+  "issue": "tockteam-qwzg.8.13.8.2",
+  "issueRemainsOpenForFreshPackagedCheck": true,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": "enable-search-refresh-red-02-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-red-02-result.json",
+      "bytes": 4638,
+      "sha256": "7caababceb9686d56aaa81a71efff5cbf8627143301b41f9d463e23031ae1ff5"
+    },
+    {
+      "path": "enable-search-refresh-green-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-green-01-result.json",
+      "bytes": 4644,
+      "sha256": "30bc8eff0f92845dbe6d25fc5b31a9aba52de8d8ab4023af6c0fa8d0a3b78c4e"
+    },
+    {
+      "path": "enable-search-overlap-red-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-overlap-red-01-result.json",
+      "bytes": 4639,
+      "sha256": "1a711052329d0c619ccecd612f0522dc158243dabe84a85763378649eba2911a"
+    },
+    {
+      "path": "enable-search-overlap-green-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-overlap-green-01-result.json",
+      "bytes": 4645,
+      "sha256": "1335f49ab4406778a0521e7c5f821f47414b45a5fa60d25675f4664a07e25182"
+    },
+    {
+      "path": "enable-search-refresh-focused-03-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-focused-03-result.json",
+      "bytes": 4759,
+      "sha256": "1406c03c1678baeb1da54655f78a8af5775b3434b61cb2e7caf26f50d337c1ed"
+    },
+    {
+      "path": "enable-search-refresh-types-02-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-types-02-result.json",
+      "bytes": 4547,
+      "sha256": "14caa4d09203d73d28f2f647f6c2a7fb610dbe4764fe55174790e8ae736297fe"
+    },
+    {
+      "path": "enable-search-baseline-comparison-01.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-baseline-comparison-01.json",
+      "bytes": 2157,
+      "sha256": "500ac6bf7ff7ac7e61c442b666725fc1d81d7993491ab1cf911f4dd58bfb9017"
+    },
+    {
+      "path": "enable-search-refresh-focused-03-stdout.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-focused-03-stdout.txt",
+      "bytes": 8507,
+      "sha256": "d67dcb5eb1b29a653c5f0382027cbb3fe88a292a79a11940ad2dce45b0d38f8a"
+    },
+    {
+      "path": "enable-search-refresh-focused-03-stderr.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-focused-03-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "enable-search-refresh-types-02-stdout.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-types-02-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "enable-search-refresh-types-02-stderr.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-types-02-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "report.md",
+      "source": "Root publication text",
+      "bytes": 3469,
+      "sha256": "e09944a6a8c532cd6673f2c3fbbee1d4f5831be77bd159acc7818932cf1d343d"
+    },
+    {
+      "path": "review.md",
+      "source": "Root publication text",
+      "bytes": 1128,
+      "sha256": "c4557fa936433481843d52e7d283ce39739bae98d39548af3fac567f1d9479f4"
+    }
+  ]
+}

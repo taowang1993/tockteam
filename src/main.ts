@@ -3680,6 +3680,7 @@ function initializeLauncher(): void {
       for (const release of remove.reverse()) release()
     }
   }
+  let userRaycastMutationReady: Promise<void> = Promise.resolve()
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     buildStorageList: (owner, request, isCurrent) => runUserRaycastBuildStorageRequest(owner, isCurrent, (controller, context) => controller.list(context, request.after)),
@@ -3913,15 +3914,19 @@ function initializeLauncher(): void {
       restoreUserRaycastMenus()
       return userRaycastState(state, current)
     },
-    mutate: async (action, selection, owner, command) => {
-      if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
-      const generation = launcherOwnerGeneration
-      const current = () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
-      let state: UserRaycastStatus
-      try { state = await userRaycastSelection.mutate(action, selection, current, command) }
-      finally { if (!userRaycastSelection.busy && !userRaycastSourceBusy) restoreUserRaycastMenus() }
-      await rescan()
-      return userRaycastState(state, current)
+    mutate: (action, selection, owner, command) => {
+      const changing = (async () => {
+        if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
+        const generation = launcherOwnerGeneration
+        const current = () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+        let state: UserRaycastStatus
+        try { state = await userRaycastSelection.mutate(action, selection, current, command) }
+        finally { if (!userRaycastSelection.busy && !userRaycastSourceBusy) restoreUserRaycastMenus() }
+        await rescan()
+        return userRaycastState(state, current)
+      })()
+      userRaycastMutationReady = Promise.allSettled([userRaycastMutationReady, changing]).then(() => undefined)
+      return changing
     },
     open: async (owner, request) => {
       if (!userRaycast || !userRaycastSelection || userRaycastSelection.busy || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
@@ -3959,6 +3964,10 @@ function initializeLauncher(): void {
       },
       search: async (searchTerm) => {
         await launcherOwnerReady
+        // Back can leave management after its write but before its index refresh finishes.
+        let mutation: Promise<void>
+        do { mutation = userRaycastMutationReady; await mutation }
+        while (mutation !== userRaycastMutationReady)
         const surface = launcherSurfaceSettings()
         return await coreSearch.search(searchTerm, {
           fuzziness: surface.fuzziness,

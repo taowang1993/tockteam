@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
 import { test, type TestContext } from 'node:test'
 import ts from 'typescript'
@@ -20,6 +21,13 @@ import { createLauncherExtensionAppearanceStore } from '../src/launcher-extensio
 import { projectUserRaycastCommandShortcutState } from '../src/user-raycast-command-shortcut-state.ts'
 import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from '../src/launcher-command-shortcuts.ts'
 import type { LauncherCommandShortcutRegistration } from '../src/launcher-command-shortcut-registrations.ts'
+import { createLauncherCoreSearch } from '../src/launcher-core-search.ts'
+import { createUserRaycastLauncherSearch } from '../src/user-raycast-launcher-search.ts'
+import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
+import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
+
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
+const flush = () => new Promise<void>(resolve => setImmediate(resolve))
 
 function productionBindings() {
   const source = ts.createSourceFile('main.ts', readFileSync(resolve('src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true)
@@ -33,6 +41,9 @@ function productionBindings() {
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'presentCommandShortcuts') presentations.push(node.initializer!.getText(source))
     if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
       for (const property of (node.arguments[0] as ts.ObjectLiteralExpression).properties) if (ts.isPropertyAssignment(property)) callbacks.set(property.name.getText(source), property.initializer.getText(source))
+    }
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerLauncherIpcHandlers') {
+      for (const property of (node.arguments[0] as ts.ObjectLiteralExpression).properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'search') callbacks.set('rootSearch', property.initializer.getText(source))
     }
     ts.forEachChild(node, visit)
   }
@@ -57,6 +68,7 @@ function fixture(t: TestContext) {
   const syncCommandShortcuts = () => {}
   let closes = 0, current = true, chooseCount = 0, reply = async (_options: any) => ({ response: 0 }), stop = async () => {}
   const owner = { webContentsId: 31 }, window = { isDestroyed: () => !current, webContents: { id: 31, isDestroyed: () => !current } }, warnings: any[] = [], starts: unknown[] = []
+  const dialog = { showOpenDialog: async () => { chooseCount++; return { canceled: false, filePaths: [secondSource] } }, showMessageBox: async (actual: unknown, options: any) => { assert.equal(actual, window); warnings.push(options); return reply(options) } }
   const context = { join, UserRaycastInstallCatalog, UserRaycastInstallSelection, UserRaycastCommandOwner: class { constructor(options: object) { return options } },
     repository, commandSettingsOperations, commandFallbacks, syncCommandShortcuts, clearCommandShortcutAvailability: () => {},
     runLauncherSettingsOperation: (operation: () => Promise<void>) => operation(), launcherInvalidationController: new AbortController(),
@@ -71,7 +83,9 @@ function fixture(t: TestContext) {
     userRaycast: { busy: false, menuActive: false, close: async () => { closes++; await stop() }, start: async (...args: unknown[]) => { starts.push(args) } },
     BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined as { restore: (current?: () => boolean) => Promise<boolean> } | undefined,
     restoreUserRaycastMenus: undefined as (() => Promise<void>) | undefined, userRaycastRefresh: undefined as { sync: () => void } | undefined, appendLog: () => {}, rescan: async () => {},
-    dialog: { showOpenDialog: async () => { chooseCount++; return { canceled: false, filePaths: [secondSource] } }, showMessageBox: async (actual: unknown, options: any) => { assert.equal(actual, window); warnings.push(options); return reply(options) } },
+    userRaycastMutationReady: Promise.resolve(), launcherOwnerReady: Promise.resolve(), coreSearch: undefined as ReturnType<typeof createLauncherCoreSearch> | undefined,
+    launcherSurfaceSettings: () => ({ fuzziness: 0.5, maxSearchResultItems: 10, searchEngineId: 'fuzzysort' as const }),
+    dialog, showDesktopOpenDialog: dialog.showOpenDialog, showDesktopMessageBox: dialog.showMessageBox,
   }
   const evaluate = (value: string): any => runInNewContext(ts.transpileModule(`(${value})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))
   context.presentCommandShortcuts = evaluate(binding.presentation)
@@ -333,4 +347,123 @@ test('production owner resolves exact installed namespaces and captures the newl
   assert.equal(options.resolveInstall({ extensionName: 'first-extension', ownerOrAuthorName: 'Wrong Author' }), undefined)
   const request = { id: 'legacy', digest: f.first.digest }; await f.call('select')(f.owner, request)
   assert.equal(options.install.runtimeDir(), f.legacy.runtimeDir()); assert.notEqual(applied.selectedId, 'legacy'); assert.equal(existsSync(f.marker), false)
+})
+
+for (const navigation of ['button', 'Escape', 'Backspace'] as const) test(`root search after early Back waits for Enable indexing (${navigation})`, async t => {
+  const f = fixture(t), request = { id: 'legacy', digest: f.first.digest }, original = readFileSync(f.privatePath)
+  await f.call('mutate')('disable', request, f.owner)
+  const installedSearch = createUserRaycastLauncherSearch(() => f.catalog)
+  const core = createLauncherCoreSearch({ loadIndexedItems: signal => installedSearch.loadIndexedItems(signal), platform: 'macOS' })
+  t.after(async () => await core.close())
+  await core.rescan()
+  assert.equal((await core.search('run', f.context.launcherSurfaceSettings())).sections.flatMap(section => section.items).length, 0)
+  f.context.coreSearch = core
+  const entered = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
+  f.context.rescan = async () => { entered.resolve(); await release.promise; await core.rescan() }
+  const initialState = await f.state()
+  assert.equal(initialState.installed, true); assert.equal(initialState.enabled, false)
+  const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
+  let enabling: Promise<UserRaycastStatus> | undefined, searching: ReturnType<typeof core.search> | undefined, replied = false, closes = 0
+  const bridge = {
+    userRaycastState: async () => initialState,
+    userRaycastMutate: (action: string, selection: unknown) => enabling = f.call('mutate')(action, selection, f.owner),
+    userRaycastClose: async () => { closes++ }, onUserRaycastView: () => () => {},
+  } as unknown as LauncherPreloadBridge
+  const view = createUserRaycastView(document, bridge, () => {
+    view.dispose(); view.element.remove()
+    searching = f.call('rootSearch')('run').then((result: Awaited<ReturnType<typeof core.search>>) => { replied = true; return result })
+  })
+  t.after(() => { view.dispose(); dom.window.close() })
+  document.body.append(view.element); await flush()
+  const enable = document.querySelector<HTMLButtonElement>('[data-user-raycast-action="enable"]')!
+  assert.ok(enable, view.element.textContent ?? '')
+  assert.equal(enable?.disabled, false)
+  try {
+    enable.click(); await entered.promise
+    assert.equal(f.legacy.status().enabled, true, 'Enable already committed while its search refresh is pending')
+    if (navigation === 'button') [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Back to Search')!.click()
+    else view.element.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: navigation, bubbles: true, cancelable: true }))
+    await flush()
+    assert.equal(closes, 1, 'Back remains responsive during the refresh')
+    assert.ok(searching, 'Closing the editor requested a root search')
+    assert.equal(replied, false, 'Root search must not publish the old disabled-command index')
+  } finally { release.resolve(); await enabling; await flush() }
+  const result = await searching!
+  assert.deepEqual(result.sections.flatMap(section => section.items).map(item => item.id), ['user-raycast:legacy:run'])
+  assert.deepEqual(readFileSync(f.privatePath), original)
+  assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
+})
+
+test('a rejected overlapping mutation cannot release the committed Enable refresh', async t => {
+  const f = fixture(t), request = { id: 'legacy', digest: f.first.digest }
+  await f.call('mutate')('disable', request, f.owner)
+  const installedSearch = createUserRaycastLauncherSearch(() => f.catalog)
+  const core = createLauncherCoreSearch({ loadIndexedItems: signal => installedSearch.loadIndexedItems(signal), platform: 'macOS' })
+  t.after(async () => await core.close()); await core.rescan(); f.context.coreSearch = core
+  const entered = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
+  f.context.rescan = async () => { entered.resolve(); await release.promise; await core.rescan() }
+  const enabling = f.call('mutate')('enable', request, f.owner)
+  let searching: ReturnType<typeof core.search> | undefined, replied = false
+  try {
+    await entered.promise
+    await assert.rejects(f.call('mutate')('disable', { ...request, digest: '0'.repeat(64) }, f.owner), /changed/i)
+    searching = f.call('rootSearch')('run').then((result: Awaited<ReturnType<typeof core.search>>) => { replied = true; return result })
+    await flush()
+    assert.equal(replied, false, 'A later rejected write must not publish the old disabled-command index')
+  } finally { release.resolve(); await enabling }
+  assert.deepEqual((await searching!).sections.flatMap(section => section.items).map(item => item.id), ['user-raycast:legacy:run'])
+  assert.equal(existsSync(f.marker), false); assert.deepEqual(f.starts, [])
+})
+
+test('failed Enable refresh releases root search and permits later successful indexing', async t => {
+  const f = fixture(t), request = { id: 'legacy', digest: f.first.digest }
+  await f.call('mutate')('disable', request, f.owner)
+  const installedSearch = createUserRaycastLauncherSearch(() => f.catalog)
+  const core = createLauncherCoreSearch({ loadIndexedItems: signal => installedSearch.loadIndexedItems(signal), platform: 'macOS' })
+  t.after(async () => await core.close()); await core.rescan(); f.context.coreSearch = core
+  const entered = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
+  f.context.rescan = async () => { entered.resolve(); await release.promise; throw Error('Fixture scan failed') }
+  const failed = assert.rejects(f.call('mutate')('enable', request, f.owner), /Fixture scan failed/)
+  let searching: ReturnType<typeof core.search> | undefined, replied = false
+  try {
+    await entered.promise
+    searching = f.call('rootSearch')('run').then((result: Awaited<ReturnType<typeof core.search>>) => { replied = true; return result })
+    await flush(); assert.equal(replied, false)
+  } finally { release.resolve(); await failed }
+  assert.deepEqual((await searching!).sections.flatMap(section => section.items), [])
+  await core.rescan()
+  assert.deepEqual((await f.call('rootSearch')('run')).sections.flatMap((section: { items: { id: string }[] }) => section.items).map((item: { id: string }) => item.id), ['user-raycast:legacy:run'])
+  assert.equal(existsSync(f.marker), false); assert.deepEqual(f.starts, [])
+})
+
+test('root search also waits for a newer mutation refresh started during its first wait', async t => {
+  const f = fixture(t), request = { id: 'legacy', digest: f.first.digest }
+  await f.call('mutate')('disable', request, f.owner)
+  const installedSearch = createUserRaycastLauncherSearch(() => f.catalog)
+  const entered = [Promise.withResolvers<void>(), Promise.withResolvers<void>()], release = [Promise.withResolvers<void>(), Promise.withResolvers<void>()]
+  let hold = false, scans = 0
+  const core = createLauncherCoreSearch({
+    loadIndexedItems: async signal => {
+      const items = await installedSearch.loadIndexedItems(signal)
+      if (hold) { const index = scans++; entered[index]!.resolve(); await release[index]!.promise }
+      return items
+    }, platform: 'macOS',
+  })
+  t.after(async () => await core.close()); await core.rescan(); f.context.coreSearch = core
+  f.context.rescan = async () => { await core.rescan() }; hold = true
+  const enabling = f.call('mutate')('enable', request, f.owner)
+  let disabling: Promise<UserRaycastStatus> | undefined, searching: ReturnType<typeof core.search> | undefined, replied = false
+  try {
+    await entered[0]!.promise
+    searching = f.call('rootSearch')('run').then((result: Awaited<ReturnType<typeof core.search>>) => { replied = true; return result })
+    await flush(); assert.equal(replied, false)
+    disabling = f.call('mutate')('disable', request, f.owner)
+    await entered[1]!.promise
+    release[0]!.resolve(); await enabling; await flush()
+    assert.equal(replied, false, 'Completing the old refresh must not publish while the newer refresh is pending')
+  } finally { for (const gate of release) gate.resolve(); await Promise.allSettled([enabling, disabling]) }
+  assert.equal(scans, 2)
+  assert.deepEqual((await searching!).sections.flatMap(section => section.items), [])
+  assert.equal(f.legacy.status().enabled, false)
+  assert.equal(existsSync(f.marker), false); assert.deepEqual(f.starts, [])
 })

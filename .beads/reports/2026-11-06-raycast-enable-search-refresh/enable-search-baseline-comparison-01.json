@@ -1,0 +1,34 @@
+{
+  "baselineMainRevision": "f539b1885deead57c06a88bdf683c800a7cd0244",
+  "baselineMainSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+  "baselineReceiptSha256": "a1c2ae18b58f454d7fb38573e2890c2f08bbb3d1dee6655919151877bcab5846",
+  "actualBaselineTotal": 33,
+  "actualBaselinePassed": 19,
+  "actualBaselineFailed": 14,
+  "baselineReadCount": 32,
+  "oldFailures": [
+    "approval can restore inert saved menus while its source rescan is still pending",
+    "fault in another installation",
+    "held native install approval locks competing selection, management and launch without consuming the candidate",
+    "private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC",
+    "production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule",
+    "production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities",
+    "production owner resolves exact installed namespaces and captures the newly selected install instead of legacy",
+    "production selection and mutation drain failures retain the active identity and data"
+  ],
+  "newRegressionFailures": [
+    "a rejected overlapping mutation cannot release the committed Enable refresh",
+    "failed Enable refresh releases root search and permits later successful indexing",
+    "root search after early Back waits for Enable indexing (Backspace)",
+    "root search after early Back waits for Enable indexing (Escape)",
+    "root search after early Back waits for Enable indexing (button)",
+    "root search also waits for a newer mutation refresh started during its first wait"
+  ],
+  "originalTopLevelTestStatementsPreserved": 18,
+  "allOriginalAssertionsUnchanged": true,
+  "fixtureCause": "Two first-party dialog wrapper names absent from the existing fake native boundary; one consent case catches the missing wrapper as false",
+  "baselineFilterDidNotExcludeNewCases": true,
+  "postprocessingExpectedEightTotalWasIncorrect": true,
+  "baselineReceiptPreserved": true,
+  "noCheckoutRevertOrNativeEffects": true
+}

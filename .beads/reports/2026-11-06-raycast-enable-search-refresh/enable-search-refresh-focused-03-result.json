@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "scope": "First-party selected Main/UI/root-search ordering checks only",
+  "startedAt": "2026-11-06T13:48:13.138Z",
+  "endedAt": "2026-11-06T13:48:16.163Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "tests/user-raycast-installation-main.test.ts",
+    "tests/user-raycast-renderer.test.ts",
+    "tests/user-raycast-root-search-main.test.ts",
+    "tests/launcher-core-search.test.ts",
+    "tests/user-raycast-install-selection.test.ts"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "src/main.ts",
+      "bytes": 320528,
+      "sha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320528",
+        "mtimeNs": "1793972611060495445",
+        "ctimeNs": "1793972611060495445"
+      }
+    },
+    {
+      "path": "tests/user-raycast-installation-main.test.ts",
+      "bytes": 37712,
+      "sha256": "8f7d45b5bcbd32625064b571ca66cf4c771d783476e6596a25393951c342d44c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "386768204",
+        "uid": "501",
+        "mode": "33188",
+        "size": "37712",
+        "mtimeNs": "1793972893072628576",
+        "ctimeNs": "1793972893072628576"
+      }
+    },
+    {
+      "path": "src/launcher-core-search.ts",
+      "bytes": 32448,
+      "sha256": "c348a1955caa25e3488efbd15cc3ce49f2b7bae57f59934621e981f8395bdb0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882335",
+        "uid": "501",
+        "mode": "33188",
+        "size": "32448",
+        "mtimeNs": "1793370238197406983",
+        "ctimeNs": "1793370238197406983"
+      }
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 146129,
+      "sha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281802842",
+        "uid": "501",
+        "mode": "33188",
+        "size": "146129",
+        "mtimeNs": "1793438601307932072",
+        "ctimeNs": "1793438601307932072"
+      }
+    },
+    {
+      "path": "src/user-raycast-install-selection.ts",
+      "bytes": 39041,
+      "sha256": "b94b3a5b27d3b4cacfcf14dd32e06188bdde155d5b6d40c7a0278c8382d7d20a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "386725435",
+        "uid": "501",
+        "mode": "33188",
+        "size": "39041",
+        "mtimeNs": "1793385925936707483",
+        "ctimeNs": "1793385925936707483"
+      }
+    },
+    {
+      "path": "src/user-raycast-launcher-search.ts",
+      "bytes": 18163,
+      "sha256": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234",
+      "identity": {
+        "dev": "16777234",
+        "ino": "459263222",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18163",
+        "mtimeNs": "1793379873493388757",
+        "ctimeNs": "1793379873493388757"
+      }
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "520336650",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1068",
+        "mtimeNs": "1793449280340992443",
+        "ctimeNs": "1793449280340992443"
+      }
+    }
+  ],
+  "childPid": 64523,
+  "exitCode": 0,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "enable-search-refresh-focused-03-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-focused-03-stdout.txt",
+    "bytes": 8507,
+    "sha256": "d67dcb5eb1b29a653c5f0382027cbb3fe88a292a79a11940ad2dce45b0d38f8a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524987145",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8507",
+      "mtimeNs": "1793972896156208673",
+      "ctimeNs": "1793972896156208673"
+    }
+  },
+  "stderr": {
+    "name": "enable-search-refresh-focused-03-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/enable-search-refresh-focused-03-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524987146",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793972896160323036",
+      "ctimeNs": "1793972896160361368"
+    }
+  }
+}
