@@ -99,6 +99,18 @@ export async function verifyPackagedNativeOwner(nativePath, nativeSha256, module
   check(packet && typeof packet.pngBase64 === 'string' && packet.pngBase64.length <= 87384 && /^[a-f0-9]{64}$/u.test(packet.sha256), 'Invalid owner fixture')
   const png = Buffer.from(packet.pngBase64, 'base64')
   check(png.length >= 45 && png.length <= 65536 && png.toString('base64') === packet.pngBase64 && hash(png) === packet.sha256 && png.readUInt32BE(16) === 12 && png.readUInt32BE(20) === 20, 'Owner fixture changed')
+  let quitConfig, quitDirectoryStat
+  if (packet.quit !== undefined) {
+    const q = packet.quit
+    check(q && typeof q === 'object' && !Array.isArray(q) && JSON.stringify(Object.keys(q).sort()) === JSON.stringify(['delayMs', 'directory', 'nonce', 'ownerUrl']), 'Invalid pending-quit options')
+    check(typeof q.directory === 'string' && /^\/private\/tmp\/raycast-packaged-desktop\.noindex-[A-Za-z0-9]+\/unpublished$/u.test(q.directory), 'Invalid private pending-quit output directory')
+    check(fs.realpathSync(q.directory) === q.directory, 'Pending-quit output directory is not canonical')
+    quitDirectoryStat = fs.lstatSync(q.directory, { bigint: true })
+    check(quitDirectoryStat.isDirectory() && !quitDirectoryStat.isSymbolicLink() && quitDirectoryStat.uid === BigInt(process.getuid()) && (Number(quitDirectoryStat.mode) & 0o777) === 0o700, 'Invalid pending-quit output directory owner')
+    const expectedUrl = process.getBuiltinModule('url').pathToFileURL(paths.resolve(paths.dirname(nativePath), '../../../app.asar/dist/launcher.html')).href
+    check(q.ownerUrl === expectedUrl && q.delayMs === 5000 && typeof q.nonce === 'string' && /^[a-f0-9]{64}$/u.test(q.nonce), 'Invalid pending-quit owner or nonce')
+    quitConfig = q
+  }
   check(process.features?.require_module === true, 'Synchronous owner module loading is unavailable')
   const require = process.getBuiltinModule('module').createRequire(process.execPath)
   const loaded = require(paths.join(root, manifest.entry))
@@ -116,6 +128,70 @@ export async function verifyPackagedNativeOwner(nativePath, nativeSha256, module
     return true
   }
   const messages = [...Array(4).fill('The extension symbol is no longer current.'), ...Array(4).fill('The extension icon is no longer current.')]
+  if (quitConfig) {
+    const q = quitConfig, { app, BrowserWindow } = require('electron')
+    check(app.isReady(), 'Pending-quit application is not ready')
+    const window = BrowserWindow.getAllWindows().find(w => !w.isDestroyed() && !w.webContents.isDestroyed() && w.webContents.getURL() === q.ownerUrl)
+    check(window, 'Pending-quit owner window is missing')
+    const alive = () => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.getURL() === q.ownerUrl
+    const fixed = stat => ['dev', 'ino', 'uid', 'mode'].map(key => String(stat[key])).join(':')
+    const directoryId = fixed(quitDirectoryStat), path = paths.join(q.directory, 'native-pending-quit-' + q.nonce + '.jsonl')
+    const fd = fs.openSync(path, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, 0o600)
+    const fileId = fixed(fs.fstatSync(fd, { bigint: true }))
+    let closed = false, sequence = 0, bytesWritten = 0, pending = 0, settled = 0, staleRejections = 0, attempts = 0, quitObserved = false
+    const guard = () => {
+      const file = fs.fstatSync(fd, { bigint: true })
+      check(fs.realpathSync(q.directory) === q.directory && fixed(fs.lstatSync(q.directory, { bigint: true })) === directoryId, 'Pending-quit output directory changed')
+      check(fs.realpathSync(path) === path && fixed(file) === fileId && fixed(fs.lstatSync(path, { bigint: true })) === fileId && file.nlink === 1n && (Number(file.mode) & 0o777) === 0o600, 'Pending-quit event file changed')
+    }
+    const close = () => { if (closed) return; closed = true; try { fs.closeSync(fd) } catch { /* Parent rejects incomplete output. */ } }
+    const record = (event, details) => {
+      if (closed) return
+      guard()
+      const bytes = Buffer.from(JSON.stringify({ schema: 'native-pending-quit-event/v1', nonce: q.nonce, pid: process.pid, sequence: sequence + 1, timeNs: process.hrtime.bigint().toString(), event, details }) + '\n')
+      check(sequence < 64 && bytes.length <= 4096 && bytesWritten + bytes.length <= 65536, 'Pending-quit event budget exceeded')
+      let offset = 0
+      while (offset < bytes.length) { const n = fs.writeSync(fd, bytes, offset, bytes.length - offset); check(n > 0, 'Pending-quit event write stopped'); offset += n }
+      fs.fsyncSync(fd); sequence++; bytesWritten += bytes.length; guard()
+    }
+    const failure = error => { try { record('error', { message: String(error?.message ?? error).slice(0, 512) }) } catch { close() } }
+    const observe = operation => (...args) => { try { operation(...args) } catch (error) { failure(error) } }
+    try {
+      record('armed', { windowId: window.id, delayMs: q.delayMs, nodeVersion: process.version, helperSha256: moduleProof.sha256, nativeSha256, menuAbiVersion: 6, ownerAlive: true })
+      const initialIdentity = Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(fs.fstatSync(fd, { bigint: true })[key])]))
+      app.on('before-quit', observe(() => { quitObserved = true; attempts++; record('before-quit', { attempt: attempts, pending, ownerAlive: alive() }) }))
+      app.on('will-quit', observe(() => record('will-quit', { pending, ownerAlive: alive() })))
+      app.on('quit', observe((_event, code) => record('quit', { pending, ownerAlive: alive(), code })))
+      process.once('exit', code => { try { record('process-exit', { pending, ownerAlive: alive(), code }) } catch { /* The parent requires a complete app quit and real exit status. */ } finally { close() } })
+      setTimeout(() => {
+        try {
+          check(!quitObserved && alive(), 'Pending-quit owner changed before submission')
+          const current = () => !quitObserved && alive()
+          for (let index = 0; index < 8; index++) {
+            pending++
+            const promise = track(index < 4 ? renderer.render({ symbol: 'star.fill', tint: tints[index] }, current) : renderer.renderArtwork(png, current))
+            const onSettled = (status, error) => {
+              pending--; settled++
+              const message = status === 'rejected' ? String(error?.message ?? error) : ''
+              if (status === 'rejected' && message === messages[index]) staleRejections++
+              record('job-settled', { index, kind: index < 4 ? 'symbol' : 'artwork', status, message, pending, ownerAlive: alive() })
+              if (settled === 8) record('all-settled', { jobs: 8, pending, staleRejections })
+            }
+            void promise.then(() => onSettled('fulfilled'), error => onSettled('rejected', error)).catch(failure)
+          }
+          record('queued', { jobs: 8, pending })
+          check(busy(), 'Pending native queue was not full')
+          record('busy', { symbolRefused: true, artworkRefused: true, pending })
+        } catch (error) { failure(error) }
+        // Observe the existing normal shutdown; do not delay it or prevent its events.
+        app.quit()
+      }, q.delayMs)
+      return { succeeded: true, pid: process.pid, executable: process.execPath, sha256: nativeSha256, moduleProof,
+        nodeVersion: process.version, synchronousModuleLoading: true, nativePendingQuitArmed: true, nativeQueuedJobsAtArm: 0,
+        nonce: q.nonce, ownerWindowId: window.id, delayMs: q.delayMs, eventFile: { path, initialIdentity, directoryIdentity: Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(quitDirectoryStat[key])])) },
+        ownerPredicateBoundToRealAppEvents: true, productionUiOwnerLifecycleVerified: false, nativeWorkCancelled: false, exactEnvironmentDestroyedWhileJobsPending: false, fullNativeArtworkMatrix: false }
+    } catch (error) { close(); throw error }
+  }
   try {
     let current = true, ownerChecks = 0
     const owner = () => { ownerChecks++; return current }

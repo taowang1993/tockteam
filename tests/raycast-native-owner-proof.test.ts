@@ -77,11 +77,14 @@ test('serialized native owner loader works in a context without a dynamic import
       : 'export const fixture = true;\n'), relative: 'src/' + name + '.js' }))
     const moduleProof = write(join(moduleRoot, 'manifest.json'), JSON.stringify({ schema: 'private-native-owner-module/v1', root: moduleRoot, rootIdentity: fileIdentity(moduleRoot), sourceDirectoryIdentity: fileIdentity(join(moduleRoot, 'src')), entry: 'src/launcher-mac-symbol-renderer.js', outputs, package: packagePin }))
     const png = Buffer.alloc(45); png.writeUInt32BE(12, 16); png.writeUInt32BE(20, 20)
-    const pending = runInNewContext('(' + verifyPackagedNativeOwner.toString() + ')(nativePath,nativeSha256,moduleProof,packet)', {
+    const context = {
       process: { platform: 'darwin', type: 'browser', execPath: process.execPath, getuid: () => process.getuid!(), getBuiltinModule: process.getBuiltinModule.bind(process), features: process.features },
-      Buffer, nativePath: native.path, nativeSha256: native.sha256, moduleProof, packet: { pngBase64: png.toString('base64'), sha256: hash(png) },
-    }, { timeout: 1000 })
-    await assert.rejects(pending, /Owner proof loader reached the factory/u)
+      Buffer, nativePath: native.path, nativeSha256: native.sha256, moduleProof,
+    }
+    const packet = { pngBase64: png.toString('base64'), sha256: hash(png) }
+    const evaluate = (value: unknown) => runInNewContext('(' + verifyPackagedNativeOwner.toString() + ')(nativePath,nativeSha256,moduleProof,packet)', { ...context, packet: value }, { timeout: 1000 })
+    await assert.rejects(evaluate(packet), /Owner proof loader reached the factory/u)
+    await assert.rejects(evaluate({ ...packet, quit: { directory: '/not/an/owned/output', nonce: 'a'.repeat(64), delayMs: 5000, ownerUrl: 'file:///not/an/owner' } }), /private pending-quit output directory/u)
   } finally {
     assert.equal(realpathSync(root), root)
     const current = fileIdentity(root)
