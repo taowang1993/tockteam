@@ -5,7 +5,7 @@ import { MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES, snapshotUserRaycastClipboardWri
 
 type Options = Readonly<{
   nodePath: string; workerPath: string; timeoutMs?: number
-  onProcess?: (pid: number) => void
+  onProcess?: (pid: number, child: ChildProcess) => void
   stop?: (child: ChildProcess) => Promise<void>
 }>
 const IMAGE_BYTES = 32 * 1024 * 1024, HEADER_BYTES = 12
@@ -87,7 +87,7 @@ export function createUserRaycastClipboardPreparer(options: Options): Readonly<{
           try { resolve(imageFromFrame(Buffer.concat(chunks))) } catch (error) { reject(error) }
         })
       })
-      const observed = Promise.resolve().then(() => { if (child.pid !== undefined) options.onProcess?.(child.pid) })
+      const observed = Promise.resolve().then(() => { if (child.pid !== undefined) options.onProcess?.(child.pid, child) })
       void completed.catch(() => {}); void cancelled.promise.catch(() => {}); void observed.catch(() => {})
       try {
         current()

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import type { ChildProcess } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -6,6 +7,7 @@ import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import ts from 'typescript'
 import { createUserRaycastClipboardPreparer } from '../src/user-raycast-clipboard-preparer.ts'
+import { hasOwnedChildRetired, stopOwnedChild } from '../src/user-raycast-process.ts'
 // @ts-expect-error First-party Main binding helper is JavaScript-only.
 import { commandLinkMainBinding, commandLinkMainEvent } from '../scripts/user-raycast-deep-link-proof.mjs'
 
@@ -39,29 +41,27 @@ test('the actual focus-proof emergency timer also waits for owned Clipboard reti
 
 test('quit cleanup gate retries refused worker retirement before resolving', { timeout: 15_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-quit-'))
-  const workerPath = join(root, 'clipboard-preparer.mjs'), pids: number[] = []
+  const workerPath = join(root, 'clipboard-preparer.mjs'), children: ChildProcess[] = []
   writeFileSync(workerPath, `process.stdin.resume();process.stdin.on('end',()=>setInterval(()=>{},1000))`)
   let stopCalls = 0, allowRetirement = false
-  const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, onProcess: pid => pids.push(pid), stop: async child => {
+  const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, onProcess: (_pid: number, child: ChildProcess) => children.push(child), stop: async child => {
     stopCalls++
     if (!allowRetirement) throw Error('fixture refuses retirement')
-    // @ts-expect-error First-party process cleanup helper is JavaScript-only.
-    const { stopOwnedChild } = await import('../scripts/trusted-raycast-process.mjs')
     await stopOwnedChild(child, 250, true)
   } })
   t.after(async () => {
     allowRetirement = true
-    try {
-      await preparer.close()
-      for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-      t.diagnostic(`Stopped Clipboard preparation groups: ${pids.join(',')}`)
-    } finally { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false) }
+    await preparer.close()
+    const retired = children.length === 1 && children.every(child => Boolean(child?.pid) && hasOwnedChildRetired(child, { group: true }))
+    if (retired) { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false); t.diagnostic(`Removed Clipboard quit root=${root}; worker PIDs=${children.map(child => child.pid).join(',')} are publicly retired`) }
+    else t.diagnostic(`Preserved Clipboard quit root=${root}; worker handles were incomplete or not publicly retired`)
+    assert.equal(retired, true, 'The quit worker must have public group-retired proof')
   })
   const wire = JSON.stringify({ kind: 'copy', content: { file: '/fixture/image.png' }, concealed: false })
   const pending = preparer.prepareImage(wire, () => true)
   void pending.catch(() => {})
-  for (let tries = 0; tries < 100 && pids.length === 0; tries++) await pause(5)
-  assert.equal(pids.length, 1)
+  for (let tries = 0; tries < 100 && children.length === 0; tries++) await pause(5)
+  assert.equal(children.length, 1)
   const closeBeforeQuit = (preparer as typeof preparer & { closeBeforeQuit?: () => Promise<void> }).closeBeforeQuit
   assert.equal(typeof closeBeforeQuit, 'function', 'the broker must expose a retrying cleanup gate for secure quit')
   let finished = false
@@ -73,7 +73,7 @@ test('quit cleanup gate retries refused worker retirement before resolving', { t
   await gate
   await assert.rejects(pending, /no longer current|cleanup is still pending/)
   await assert.rejects(preparer.prepareImage(wire, () => true), /closed/)
-  assert.throws(() => process.kill(-pids[0]!, 0), /ESRCH/)
+  assert.equal(hasOwnedChildRetired(children[0]!, { group: true }), true)
 })
 
 function quitContext(gate: Promise<void>, options: { flushFails?: boolean; workflowFails?: boolean } = {}) {

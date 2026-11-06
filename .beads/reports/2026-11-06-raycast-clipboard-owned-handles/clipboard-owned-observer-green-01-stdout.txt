@@ -1,0 +1,10 @@
+✔ optional Clipboard image preparation uses one owned process and retires it before returning bytes (92.189125ms)
+ℹ Removed Clipboard fixture root=/tmp/tockteam-clipboard-preparer-NVR72Y; worker PIDs=48963 are publicly retired
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.590292

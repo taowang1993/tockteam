@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "sourceCheckpointBefore": "368eb7b09a99fe8930e51291fb43d9d964cbabe9",
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-clipboard-preparer.ts",
+      "bytes": 8943,
+      "sha256": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-preparer.test.ts",
+      "bytes": 7438,
+      "sha256": "d56abda86a810c4d4bf5bb5ceb731f064381324365c3871bcfde7b0ee712925e"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "bytes": 9320,
+      "sha256": "1a7fc9923ab8634bcab8372d9f250f8b0fb3bf2ba725e64fab2bcbcc502c221f"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-quit.test.ts",
+      "bytes": 9072,
+      "sha256": "d2b86653e4395666b48bf97dc74bb21bdc65cbdc7d59804fa071cd8e7d7a10df"
+    }
+  ],
+  "entries": [
+    {
+      "path": "clipboard-owned-observer-red-01-result.json",
+      "bytes": 3521,
+      "sha256": "dc19dfbda58b9b3931d5a2ed0a6e1b5f99c52e949e2331efc6f9c2fc7af1ab22"
+    },
+    {
+      "path": "clipboard-owned-observer-red-01-stdout.txt",
+      "bytes": 1167,
+      "sha256": "0d925accfc4191a74596cf43db20f4f954d1fd4ae84fd812c70880f8a371ecd7"
+    },
+    {
+      "path": "clipboard-owned-observer-red-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-owned-observer-green-01-result.json",
+      "bytes": 3527,
+      "sha256": "240723e25560c975bfa417cb29596c77275cef4917c204b753a11643a1fe8ef0"
+    },
+    {
+      "path": "clipboard-owned-observer-green-01-stdout.txt",
+      "bytes": 346,
+      "sha256": "3afa146befaf48084de2106dff3015317042277f9142987ff2f85a6a6a03aa40"
+    },
+    {
+      "path": "clipboard-owned-observer-green-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-owned-suite-01-result.json",
+      "bytes": 3478,
+      "sha256": "c6128b2f26ca3b2455acf8128c1638cb8e9a634886689ca44b525954a0ca4e78"
+    },
+    {
+      "path": "clipboard-owned-suite-01-stdout.txt",
+      "bytes": 3826,
+      "sha256": "d3df7086823ddb56a9d17016b20ae29b01230653e521ce0e85f5e82b7ce7d79a"
+    },
+    {
+      "path": "clipboard-owned-suite-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-owned-types-01-result.json",
+      "bytes": 3418,
+      "sha256": "68bc3b40411fc1a552a3c59e065c6f36c584ebdbc8ed69b0be3438d40f7a41d5"
+    },
+    {
+      "path": "clipboard-owned-types-01-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-owned-types-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-owned-producer-delta-01.json",
+      "bytes": 801,
+      "sha256": "6bd1ddab0d48d87d2f1aebe81f4c08a27ce6dd868d4be9df9d1a3b0eecbf20ea"
+    },
+    {
+      "path": "clipboard-owned-root-review-before-red-01.json",
+      "bytes": 1294,
+      "sha256": "7ba47426f5fd3d9c264bc22d03540e106ae0e810b908608f97689fe1451eb434"
+    },
+    {
+      "path": "clipboard-preparer-owned-review-01.md",
+      "bytes": 1854,
+      "sha256": "f96a5f2261c21f47edc15e05ebcf34b74c4c8f470fda160bddf67a11ba6da102"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3005,
+      "sha256": "c96e43c72c65dcb9f3d539ae936931303d38a6892c054725cd9bd455f71041cc"
+    }
+  ]
+}

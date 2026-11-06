@@ -1,0 +1,43 @@
+✔ deadline resolves without an image only after the complete worker group is retired (573.366834ms)
+ℹ Owned descendant PID: 49059
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-QCRSne; worker PIDs=49058 are publicly retired
+✔ staleness during a stalled worker rejects and retires the group (85.334458ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-KbQCBn; worker PIDs=49064 are publicly retired
+✔ close aborts active work, retires its group and rejects future requests (73.504416ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-afhJO8; worker PIDs=49069 are publicly retired
+✔ cleanup failure retains custody and blocks replacement until close retries successfully (169.078959ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-x8eQL6; worker PIDs=49074 are publicly retired
+✔ two pending workers share the capacity limit and close retires both (89.859875ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-LCypra; worker PIDs=49079,49080 are publicly retired
+✔ invalid request wires are refused without starting a worker (0.99175ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-JExxXu; worker PIDs= are publicly retired
+✔ stdout frame overflow and stderr diagnostic overflow reject after cleanup (185.283417ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-0fbKEB; worker PIDs=49086,49091 are publicly retired
+✔ throwing process observer still retires the just-started worker (66.21025ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-lifecycle-rCnwjo; worker PIDs=49096 are publicly retired
+✔ worker startup failure rejects without an unhandled rejection or leaked process (1.450292ms)
+ℹ Removed Clipboard lifecycle root=/tmp/tockteam-clipboard-preparer-startup-tnJFh0; worker PIDs= are publicly retired
+✔ optional Clipboard image preparation uses one owned process and retires it before returning bytes (94.855792ms)
+ℹ Removed Clipboard fixture root=/tmp/tockteam-clipboard-preparer-qI9C0i; worker PIDs=49103 are publicly retired
+✔ worker environment excludes unrelated parent secrets while preserving HOME (93.300625ms)
+ℹ Removed Clipboard fixture root=/tmp/tockteam-clipboard-preparer-env-bC6Hq6; worker PIDs=49108 are publicly retired
+✔ worker retirement cannot publish an image after its original action becomes stale (90.620916ms)
+ℹ Removed Clipboard fixture root=/tmp/tockteam-clipboard-preparer-retire-5W6040; worker PIDs=49113 are publicly retired
+✔ worker protocol distinguishes no image from an empty or malformed success (710.917833ms)
+ℹ Removed Clipboard fixture root=/tmp/tockteam-clipboard-preparer-wire-JGiNff; worker PIDs=49118,49123,49128,49133,49138,49143,49148,49153 are publicly retired
+✔ a failed stop retains native receipt cleanup until process retirement is confirmed (119.11725ms)
+ℹ Removed Clipboard fixture root=/tmp/tockteam-clipboard-preparer-custody-y9zReP; worker PIDs=49158 are publicly retired
+✔ the actual focus-proof emergency timer also waits for owned Clipboard retirement (53.64625ms)
+✔ quit cleanup gate retries refused worker retirement before resolving (1077.702416ms)
+ℹ Removed Clipboard quit root=/tmp/tockteam-clipboard-quit-iuAO0z; worker PIDs=49164 are publicly retired
+✔ ordinary secure quit waits for clipboard retirement even if launcher flush fails (28.147334ms)
+✔ secure quit catch path also waits for clipboard retirement before exiting (30.277208ms)
+✔ native before-quit keeps preventing exit until secure teardown is ready (15.51525ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3812.471875

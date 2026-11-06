@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
+import type { ChildProcess } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { test } from 'node:test'
 import { createUserRaycastClipboardPreparer } from '../src/user-raycast-clipboard-preparer.ts'
-// @ts-expect-error First-party process-group cleanup is JavaScript-only.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { hasOwnedChildRetired, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 const request = JSON.stringify({ kind: 'copy', content: { file: '/fixture/private.png' }, concealed: true })
 const image = Buffer.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0])
@@ -17,25 +17,32 @@ function frame(value = image): Buffer {
 const output = (value: Buffer): string => `process.stdout.write(Buffer.from(${JSON.stringify([...value])}));process.exit(0)`
 const hang = `process.stdin.resume();process.stdin.on('end',()=>{});setInterval(()=>{},1000)`
 
-function fixture(t: { after: (fn: () => void | Promise<void>) => void; diagnostic: (message: string) => void }, source: string | ((root: string) => string), options: { timeoutMs?: number; stop?: (child: import('node:child_process').ChildProcess) => Promise<void>; onProcess?: (pid: number) => void } = {}) {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-preparer-lifecycle-'))
-  const workerPath = join(root, 'clipboard-preparer.mjs')
-  const pids: number[] = []
-  writeFileSync(workerPath, typeof source === 'function' ? source(root) : source)
-  const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, ...options, onProcess: pid => { pids.push(pid); options.onProcess?.(pid) } })
-  t.after(async () => {
-    try {
-      await preparer.close()
-      for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-      t.diagnostic(`Stopped Clipboard preparation groups: ${pids.join(',') || '(none)'}`)
-    } finally { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false) }
-  })
-  return { pids, preparer, root, workerPath }
+function removeRootAfterRetirement(root: string, children: ChildProcess[], expectedCount: number, t: { diagnostic: (message: string) => void }): void {
+  const retired = children.length === expectedCount && children.every(child => Boolean(child?.pid) && hasOwnedChildRetired(child, { group: true }))
+  if (retired) {
+    rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false)
+    t.diagnostic(`Removed Clipboard lifecycle root=${root}; worker PIDs=${children.map(child => child.pid).join(',')} are publicly retired`)
+  } else t.diagnostic(`Preserved Clipboard lifecycle root=${root}; worker handles were incomplete or not publicly retired`)
+  assert.equal(retired, true, 'All expected worker handles must have public group-retired proof')
 }
 
-async function waitForPids(pids: number[], count: number): Promise<void> {
-  for (let attempt = 0; attempt < 100 && pids.length < count; attempt++) await new Promise(resolve => setTimeout(resolve, 5))
-  assert.equal(pids.length, count)
+function fixture(t: { after: (fn: () => void | Promise<void>) => void; diagnostic: (message: string) => void }, source: string | ((root: string) => string), options: { timeoutMs?: number; stop?: (child: ChildProcess) => Promise<void>; onProcess?: (pid: number, child: ChildProcess) => void; expectedChildren?: number } = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-preparer-lifecycle-'))
+  const workerPath = join(root, 'clipboard-preparer.mjs')
+  const children: ChildProcess[] = []
+  const { expectedChildren = 1, ...preparerOptions } = options
+  writeFileSync(workerPath, typeof source === 'function' ? source(root) : source)
+  const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, ...preparerOptions, onProcess: (pid: number, child: ChildProcess) => { children.push(child); options.onProcess?.(pid, child) } })
+  t.after(async () => {
+    await preparer.close(); removeRootAfterRetirement(root, children, expectedChildren, t)
+  })
+  return { children, preparer, root, workerPath }
+}
+
+async function waitForChildren(children: ChildProcess[], count: number): Promise<void> {
+  for (let attempt = 0; attempt < 100 && children.length < count; attempt++) await new Promise(resolve => setTimeout(resolve, 5))
+  assert.equal(children.length, count)
 }
 
 async function waitForFile(path: string): Promise<void> {
@@ -50,34 +57,35 @@ test('deadline resolves without an image only after the complete worker group is
     return `import { spawn } from 'node:child_process';import { writeFileSync } from 'node:fs';process.stdin.resume();process.stdin.on('end',()=>{const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{detached:false,stdio:'ignore'});writeFileSync(${JSON.stringify(pidFile)},String(child.pid));setInterval(()=>{},1000)})`
   }, { timeoutMs: 500 })
   const pending = f.preparer.prepareImage(request, () => true)
-  await waitForPids(f.pids, 1)
+  await waitForChildren(f.children, 1)
   const pidFile = join(f.root, 'descendant.pid')
   await waitForFile(pidFile); descendantPid = Number(readFileSync(pidFile, 'utf8'))
   assert.ok(Number.isInteger(descendantPid) && descendantPid > 0)
   t.diagnostic(`Owned descendant PID: ${descendantPid}`)
   assert.equal(await pending, undefined)
-  assert.equal(f.pids.length, 1)
-  assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)
-  assert.throws(() => process.kill(descendantPid, 0), /ESRCH/)
+  assert.equal(f.children.length, 1)
+  const worker = f.children[0]
+  assert.ok(worker)
+  assert.equal(hasOwnedChildRetired(worker, { group: true }), true)
 })
 
 test('staleness during a stalled worker rejects and retires the group', { timeout: 15_000 }, async t => {
   const f = fixture(t, hang)
   let live = true
   const pending = f.preparer.prepareImage(request, () => live)
-  await waitForPids(f.pids, 1); live = false
+  await waitForChildren(f.children, 1); live = false
   await assert.rejects(pending, /no longer current/)
-  assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)
+  assert.equal(hasOwnedChildRetired(f.children[0]!, { group: true }), true)
 })
 
 test('close aborts active work, retires its group and rejects future requests', { timeout: 15_000 }, async t => {
   const f = fixture(t, hang)
   const pending = f.preparer.prepareImage(request, () => true)
-  await waitForPids(f.pids, 1)
+  await waitForChildren(f.children, 1)
   await f.preparer.close()
   await assert.rejects(pending, /no longer current/)
   await assert.rejects(f.preparer.prepareImage(request, () => true), /closed/)
-  assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)
+  assert.equal(hasOwnedChildRetired(f.children[0]!, { group: true }), true)
 })
 
 test('cleanup failure retains custody and blocks replacement until close retries successfully', { timeout: 15_000 }, async t => {
@@ -87,53 +95,55 @@ test('cleanup failure retains custody and blocks replacement until close retries
     await stopOwnedChild(child, 250, true)
   } })
   await assert.rejects(f.preparer.prepareImage(request, () => true), /cleanup is still pending/)
-  assert.equal(f.pids.length, 1)
+  assert.equal(f.children.length, 1)
   await assert.rejects(f.preparer.prepareImage(request, () => true), /cleanup is still pending/)
   await f.preparer.close()
-  assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)
+  assert.equal(hasOwnedChildRetired(f.children[0]!, { group: true }), true)
   await assert.rejects(f.preparer.prepareImage(request, () => true), /closed/)
 })
 
 test('two pending workers share the capacity limit and close retires both', { timeout: 15_000 }, async t => {
-  const f = fixture(t, hang)
+  const f = fixture(t, hang, { expectedChildren: 2 })
   const first = f.preparer.prepareImage(request, () => true), second = f.preparer.prepareImage(request, () => true)
-  await waitForPids(f.pids, 2)
+  await waitForChildren(f.children, 2)
   await assert.rejects(f.preparer.prepareImage(request, () => true), /busy/)
   await f.preparer.close()
   await Promise.all([assert.rejects(first, /no longer current/), assert.rejects(second, /no longer current/)])
-  for (const pid of f.pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+  for (const child of f.children) assert.equal(hasOwnedChildRetired(child, { group: true }), true)
 })
 
 test('invalid request wires are refused without starting a worker', async t => {
-  const f = fixture(t, output(frame()))
+  const f = fixture(t, output(frame()), { expectedChildren: 0 })
   for (const wire of ['', '{}', JSON.stringify({ kind: 'copy', content: { text: 'not a file' }, concealed: false }), ' '.repeat(65_537)]) {
     await assert.rejects(f.preparer.prepareImage(wire, () => true), /Invalid Clipboard image preparation request/)
   }
-  assert.deepEqual(f.pids, [])
+  assert.deepEqual(f.children, [])
 })
 
 test('stdout frame overflow and stderr diagnostic overflow reject after cleanup', { timeout: 15_000 }, async t => {
-  const f = fixture(t, `process.stdin.resume();process.stdin.on('end',()=>{process.stdout.write(Buffer.alloc(33_554_445));setInterval(()=>{},1000)})`)
+  const f = fixture(t, `process.stdin.resume();process.stdin.on('end',()=>{process.stdout.write(Buffer.alloc(33_554_445));setInterval(()=>{},1000)})`, { expectedChildren: 2 })
   await assert.rejects(f.preparer.prepareImage(request, () => true), /output exceeded its bound/)
-  assert.equal(f.pids.length, 1); assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)
+  assert.equal(f.children.length, 1); assert.equal(hasOwnedChildRetired(f.children[0]!, { group: true }), true)
   writeFileSync(f.workerPath, `process.stdin.resume();process.stdin.on('end',()=>{process.stderr.write(Buffer.alloc(65_537));setInterval(()=>{},1000)})`)
   await assert.rejects(f.preparer.prepareImage(request, () => true), /diagnostics exceeded their bound/)
-  assert.equal(f.pids.length, 2); assert.throws(() => process.kill(-f.pids[1]!, 0), /ESRCH/)
+  assert.equal(f.children.length, 2); assert.equal(hasOwnedChildRetired(f.children[1]!, { group: true }), true)
 })
 
 test('throwing process observer still retires the just-started worker', { timeout: 15_000 }, async t => {
   const f = fixture(t, hang, { onProcess: () => { throw Error('controlled observer failure') } })
   await assert.rejects(f.preparer.prepareImage(request, () => true), /controlled observer failure/)
-  assert.equal(f.pids.length, 1)
-  assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)
+  assert.equal(f.children.length, 1)
+  assert.equal(hasOwnedChildRetired(f.children[0]!, { group: true }), true)
 })
 
 test('worker startup failure rejects without an unhandled rejection or leaked process', { timeout: 15_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-preparer-startup-'))
   const workerPath = join(root, 'clipboard-preparer.mjs')
+  const children: ChildProcess[] = []
   writeFileSync(workerPath, hang)
-  const preparer = createUserRaycastClipboardPreparer({ nodePath: join(root, 'missing-node'), workerPath })
-  t.after(async () => { try { await preparer.close() } finally { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false) } })
+  const preparer = createUserRaycastClipboardPreparer({ nodePath: join(root, 'missing-node'), workerPath, onProcess: (_pid: number, child: ChildProcess) => children.push(child) })
+  t.after(async () => { await preparer.close(); removeRootAfterRetirement(root, children, 0, t) })
   await assert.rejects(preparer.prepareImage(request, () => true), /worker failed/)
   await preparer.close()
+  assert.deepEqual(children, [])
 })

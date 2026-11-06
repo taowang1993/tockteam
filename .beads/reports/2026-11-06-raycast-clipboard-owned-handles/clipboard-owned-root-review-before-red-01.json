@@ -1,0 +1,29 @@
+{
+  "sourceStillUnchanged": true,
+  "testPins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-clipboard-preparer.test.ts",
+      "bytes": 7438,
+      "sha256": "d56abda86a810c4d4bf5bb5ceb731f064381324365c3871bcfde7b0ee712925e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "bytes": 9320,
+      "sha256": "1a7fc9923ab8634bcab8372d9f250f8b0fb3bf2ba725e64fab2bcbcc502c221f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-clipboard-quit.test.ts",
+      "bytes": 9072,
+      "sha256": "d2b86653e4395666b48bf97dc74bb21bdc65cbdc7d59804fa071cd8e7d7a10df"
+    }
+  ],
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "resolvedDraftFinding": "Diagnostics alone would weaken prior teardown assertions; explicit retirement assertions restored. Root removal now follows successful close and proof, and dummy environment restoration stays unconditional.",
+  "materialFindingsRemaining": 0,
+  "realClipboardNativeGUIOrCompilerExecuted": false,
+  "plannedRedScope": "First optional-image Node fixture only, missing actualChild observer after existing owned stop; no old numeric process checks remain."
+}

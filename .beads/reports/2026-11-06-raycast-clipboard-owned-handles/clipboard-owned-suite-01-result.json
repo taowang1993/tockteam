@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "scope": "First-party synthetic Clipboard worker fixtures only",
+  "startedAt": "2026-11-06T10:44:46.622Z",
+  "endedAt": "2026-11-06T10:44:50.538Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--test",
+    "--test-concurrency=1",
+    "tests/user-raycast-clipboard-preparer.test.ts",
+    "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+    "tests/user-raycast-clipboard-quit.test.ts"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-clipboard-preparer.ts",
+      "bytes": 8943,
+      "sha256": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474420685",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8943",
+        "mtimeNs": "1793961835749861669",
+        "ctimeNs": "1793961835749861669"
+      }
+    },
+    {
+      "path": "tests/user-raycast-clipboard-preparer.test.ts",
+      "bytes": 7438,
+      "sha256": "d56abda86a810c4d4bf5bb5ceb731f064381324365c3871bcfde7b0ee712925e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474420686",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7438",
+        "mtimeNs": "1793961602187335022",
+        "ctimeNs": "1793961602187335022"
+      }
+    },
+    {
+      "path": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "bytes": 9320,
+      "sha256": "1a7fc9923ab8634bcab8372d9f250f8b0fb3bf2ba725e64fab2bcbcc502c221f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474421594",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9320",
+        "mtimeNs": "1793961602207073261",
+        "ctimeNs": "1793961602207073261"
+      }
+    },
+    {
+      "path": "tests/user-raycast-clipboard-quit.test.ts",
+      "bytes": 9072,
+      "sha256": "d2b86653e4395666b48bf97dc74bb21bdc65cbdc7d59804fa071cd8e7d7a10df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474551041",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9072",
+        "mtimeNs": "1793961602226992839",
+        "ctimeNs": "1793961602226992839"
+      }
+    }
+  ],
+  "childPid": 49055,
+  "exitCode": 0,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "clipboard-owned-suite-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-owned-suite-01-stdout.txt",
+    "bytes": 3826,
+    "sha256": "d3df7086823ddb56a9d17016b20ae29b01230653e521ce0e85f5e82b7ce7d79a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524955333",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3826",
+      "mtimeNs": "1793961890528309938",
+      "ctimeNs": "1793961890528309938"
+    }
+  },
+  "stderr": {
+    "name": "clipboard-owned-suite-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-owned-suite-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524955334",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793961890535438735",
+      "ctimeNs": "1793961890535478570"
+    }
+  }
+}
