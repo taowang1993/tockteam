@@ -1,0 +1,59 @@
+✔ Git and compiler cleanup retains roots and routes helper cancellation through its owner (83.906459ms)
+ℹ TAP version 13
+# (node:47886) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:47886) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# Subtest: Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again
+ok 1 - Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again
+  ---
+  duration_ms: 5.349334
+  type: 'test'
+  ...
+# Subtest: Applications builder retains compiler temp after stop failure and retries cleanup before new work
+ok 2 - Applications builder retains compiler temp after stop failure and retries cleanup before new work
+  ---
+  duration_ms: 1.50975
+  type: 'test'
+  ...
+# Subtest: Clipboard builder retains compiler temp after stop failure and retries cleanup before new work
+ok 3 - Clipboard builder retains compiler temp after stop failure and retries cleanup before new work
+  ---
+  duration_ms: 1.298917
+  type: 'test'
+  ...
+# Subtest: a replaced ino temp root after failed retirement is preserved and fences later builds
+ok 4 - a replaced ino temp root after failed retirement is preserved and fences later builds
+  ---
+  duration_ms: 1.048959
+  type: 'test'
+  ...
+# Subtest: a replaced canonical temp root after failed retirement is preserved and fences later builds
+ok 5 - a replaced canonical temp root after failed retirement is preserved and fences later builds
+  ---
+  duration_ms: 0.988167
+  type: 'test'
+  ...
+# Subtest: application helper cancellation triggers owner retirement without passing a signal to spawn
+ok 6 - application helper cancellation triggers owner retirement without passing a signal to spawn
+  ---
+  duration_ms: 1.810792
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.176708
+
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.647875

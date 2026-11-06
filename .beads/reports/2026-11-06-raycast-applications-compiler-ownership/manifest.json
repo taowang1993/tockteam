@@ -1,0 +1,104 @@
+{
+  "schema": "applications-compiler-ownership-evidence/v1",
+  "parentCheckpoint": "a2637aa30083c2d74b7b030f1c1b37814ce561c3",
+  "changedSources": [
+    {
+      "path": "scripts/user-raycast-applications-build.mjs",
+      "bytes": 3622,
+      "sha256": "dec64bc15afe93106ea900424580b5a44809a6a7ce01d4fb4c0b29fff141535e"
+    },
+    {
+      "path": "tests/user-raycast-applications-build.test.ts",
+      "bytes": 5762,
+      "sha256": "1289b15daf0ef9f60562214c243e02ff1e78b3c89bac443c4f0916c7da8aa518"
+    }
+  ],
+  "files": [
+    {
+      "path": "before-test.ts.txt",
+      "bytes": 4879,
+      "sha256": "2b6f1c1f57f2bbfbea61ee4d06253f050e0144b4a553ccef1d491cd12daeb4cf"
+    },
+    {
+      "path": "root-launch-review.json",
+      "bytes": 1533,
+      "sha256": "01928f24ce4be9af1ec0cbf133c05e1a9ce647b33cce42b44474e36efcaa8720"
+    },
+    {
+      "path": "independent-review.md",
+      "bytes": 1212,
+      "sha256": "dee281fec4f528e2c1f07a59e99f9699b3d0952c07a6e6a4b0363a7c86b1cfa1"
+    },
+    {
+      "path": "applications-build-owned-red-01.json",
+      "bytes": 1731,
+      "sha256": "4c64ba2c77c787315485583185a1ab1d3d72ed4f17e16a9303616339990a84cf"
+    },
+    {
+      "path": "applications-build-owned-red-01.stdout.txt",
+      "bytes": 1185,
+      "sha256": "cd92564334a55780f575bff8fc2953e1c323ec0c18d2c6d8af300c50b6b8b686"
+    },
+    {
+      "path": "applications-build-owned-red-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "applications-build-owned-green-01.json",
+      "bytes": 3673,
+      "sha256": "487bf9c5c6bdfe49c337a8a37952da01fca59e59bd6df65f2469047dd1e1bd69"
+    },
+    {
+      "path": "applications-build-owned-green-01.stdout.txt",
+      "bytes": 416,
+      "sha256": "eb1ea284add6c8305ce92e251ea273a07d13d6798120b3ff98bbdf2e8b96c49e"
+    },
+    {
+      "path": "applications-build-owned-green-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "applications-build-owned-types-01.json",
+      "bytes": 3658,
+      "sha256": "a7161098b7ffd649cd69594f4aec8be8bb8c19ca90b329034bfac7b5df3b1e02"
+    },
+    {
+      "path": "applications-build-owned-types-01.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "applications-build-owned-types-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "applications-build-owned-integration-01.json",
+      "bytes": 1714,
+      "sha256": "256774b8c643f9393bf2b7261429d66943ebea29a36b39387c02739db52a9414"
+    },
+    {
+      "path": "applications-build-owned-integration-01.stdout.txt",
+      "bytes": 2211,
+      "sha256": "7b8d90bbf6ec57b6da663d0ee97cfbd439999efc4fdbd000be873ac2899f5637"
+    },
+    {
+      "path": "applications-build-owned-integration-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "report.md",
+      "bytes": 1875,
+      "sha256": "5b3118dfb60d5898eff32b48efa9f8addf18883380e87e99c5123c0f810972ad"
+    },
+    {
+      "path": "publication.json",
+      "bytes": 624,
+      "sha256": "15fe46f8455ac086f903fc53cbc95c09bd7f7eae1db6e2d6a1589e37ec64c24f"
+    }
+  ],
+  "wholeGoalComplete": false
+}

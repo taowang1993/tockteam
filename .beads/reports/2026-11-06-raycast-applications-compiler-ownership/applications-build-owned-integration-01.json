@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=^Git and compiler cleanup retains roots and routes helper cancellation through its owner$",
+    "tests/user-raycast-process-ownership.test.ts"
+  ],
+  "startedAt": "2026-11-06T10:18:02.854Z",
+  "endedAt": "2026-11-06T10:18:03.078Z",
+  "childPid": 47883,
+  "actual": {
+    "code": 0,
+    "signal": null
+  },
+  "error": null,
+  "ownedGroupRetired": true,
+  "scope": "Only existing six-case in-memory fake Git/compiler/application-helper integration. No actual compiler/native/app/OS numeric operation in simulated ports.",
+  "stdout": {
+    "name": "applications-build-owned-integration-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/applications-build-owned-integration-01.stdout.txt",
+    "bytes": 2211,
+    "sha256": "7b8d90bbf6ec57b6da663d0ee97cfbd439999efc4fdbd000be873ac2899f5637",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524953672",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2211",
+      "mtimeNs": "1793960283070983638",
+      "ctimeNs": "1793960283070983638"
+    }
+  },
+  "stderr": {
+    "name": "applications-build-owned-integration-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/applications-build-owned-integration-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524953673",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793960283075041135",
+      "ctimeNs": "1793960283075074344"
+    }
+  }
+}

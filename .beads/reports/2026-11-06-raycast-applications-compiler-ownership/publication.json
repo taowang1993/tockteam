@@ -1,0 +1,16 @@
+{
+  "schema": "application-build-observer-publication/v1",
+  "rootAllThreeReviewPerspectivesApplied": true,
+  "materialFindingsRemaining": 0,
+  "whitespaceException": {
+    "path": "applications-build-owned-red-01.stdout.txt",
+    "sha256": "cd92564334a55780f575bff8fc2953e1c323ec0c18d2c6d8af300c50b6b8b686",
+    "lines": [
+      17,
+      19
+    ],
+    "reason": "Exact original assertion diagnostic bytes preserved; all other staged paths checked."
+  },
+  "actualScope": "Universal helper build and unchanged six malformed input refusals only; no valid application or selection operation.",
+  "wholeGoalComplete": false
+}

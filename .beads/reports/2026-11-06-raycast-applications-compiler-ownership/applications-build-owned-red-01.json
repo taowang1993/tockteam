@@ -1,0 +1,51 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/user-raycast-applications-build.test.ts"
+  ],
+  "startedAt": "2026-11-06T10:11:27.747Z",
+  "endedAt": "2026-11-06T10:11:27.958Z",
+  "childPid": 47493,
+  "actual": {
+    "code": 1,
+    "signal": null
+  },
+  "error": null,
+  "ownedGroupRetired": true,
+  "expectedMissingHandle": true,
+  "expected": "Old builder onProcess has no second ChildProcess argument; observer abort cleanup occurs before this assertion.",
+  "testSha256": "1289b15daf0ef9f60562214c243e02ff1e78b3c89bac443c4f0916c7da8aa518",
+  "builderSha256": "4c9b583f3fda2874cb767c4357e6e7cbf30200c2f9ea63f89e658fdc58d0d5a4",
+  "stdout": {
+    "name": "applications-build-owned-red-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/applications-build-owned-red-01.stdout.txt",
+    "bytes": 1185,
+    "sha256": "cd92564334a55780f575bff8fc2953e1c323ec0c18d2c6d8af300c50b6b8b686",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524949046",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1185",
+      "mtimeNs": "1793959887950107715",
+      "ctimeNs": "1793959887950107715"
+    }
+  },
+  "stderr": {
+    "name": "applications-build-owned-red-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/applications-build-owned-red-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524949047",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793959887955155616",
+      "ctimeNs": "1793959887955183367"
+    }
+  }
+}

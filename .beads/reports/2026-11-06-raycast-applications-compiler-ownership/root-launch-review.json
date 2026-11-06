@@ -1,0 +1,36 @@
+{
+  "schema": "applications-build-owned-observer-review/v1",
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/user-raycast-applications-build.test.ts",
+    "bytes": 5762,
+    "sha256": "1289b15daf0ef9f60562214c243e02ff1e78b3c89bac443c4f0916c7da8aa518"
+  },
+  "builder": {
+    "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs",
+    "bytes": 3615,
+    "sha256": "4c9b583f3fda2874cb767c4357e6e7cbf30200c2f9ea63f89e658fdc58d0d5a4"
+  },
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/src/user-raycast-applications.m",
+    "bytes": 18673,
+    "sha256": "0d6880dee8237fcc4352caa700cd00e15b611029f661d88782ad4c58ac795a0e"
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootFindingsRemaining": 0,
+  "scope": "One existing test only; oldbuilder observer abort uses existing registered-child compiler cleanup before the expected missing-handle assertion. No helper request can be reached on expectedRED.",
+  "forbiddenNumericProcessCallsAbsent": true,
+  "promisesObservedBeforeObserverCanFail": true,
+  "originalMalformedRequestsAndAssertionsPreserved": true,
+  "compiledInputValidationRead": true,
+  "invalidRequestsRejectBeforeNSWorkspaceAXFinderOrPathRead": true,
+  "noNSApplicationInitializedByMain": true,
+  "privateRootPreservedUnlessAllHandlesRetired": true,
+  "actualCompilerAuthorized": true,
+  "actualValidApplicationQueryAuthorized": false,
+  "appLaunch": false,
+  "wholeGoalComplete": false
+}

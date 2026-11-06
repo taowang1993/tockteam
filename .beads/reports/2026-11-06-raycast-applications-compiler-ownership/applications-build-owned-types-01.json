@@ -1,0 +1,121 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "startedAt": "2026-11-06T10:14:26.388Z",
+  "endedAt": "2026-11-06T10:14:33.449Z",
+  "childPid": 47664,
+  "actual": {
+    "code": 0,
+    "signal": null
+  },
+  "error": null,
+  "ownedGroupRetired": true,
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs",
+      "bytes": 3622,
+      "sha256": "dec64bc15afe93106ea900424580b5a44809a6a7ce01d4fb4c0b29fff141535e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379299945",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3622",
+        "mtimeNs": "1793959912751302490",
+        "ctimeNs": "1793959912751302490"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-applications-build.test.ts",
+      "bytes": 5762,
+      "sha256": "1289b15daf0ef9f60562214c243e02ff1e78b3c89bac443c4f0916c7da8aa518",
+      "identity": {
+        "dev": "16777234",
+        "ino": "472613506",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5762",
+        "mtimeNs": "1793959853880783131",
+        "ctimeNs": "1793959853880783131"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-applications.m",
+      "bytes": 18673,
+      "sha256": "0d6880dee8237fcc4352caa700cd00e15b611029f661d88782ad4c58ac795a0e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379293435",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18673",
+        "mtimeNs": "1793234336837005286",
+        "ctimeNs": "1793234336837005286"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-process-target.h",
+      "bytes": 3928,
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473330101",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3928",
+        "mtimeNs": "1792391906528400483",
+        "ctimeNs": "1792391906528400483"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-finder-selection.h",
+      "bytes": 7309,
+      "sha256": "9adc1d5e790840ca99a5db529b4a8f3cb0b8c310055d6d0f24354ab30eed91b0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473112845",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7309",
+        "mtimeNs": "1792390602501904789",
+        "ctimeNs": "1792390602501904789"
+      }
+    }
+  ],
+  "sourcePinsUnchanged": true,
+  "stdout": {
+    "name": "applications-build-owned-types-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/applications-build-owned-types-01.stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524953610",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793960073441275202",
+      "ctimeNs": "1793960073441318911"
+    }
+  },
+  "stderr": {
+    "name": "applications-build-owned-types-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/applications-build-owned-types-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524953611",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793960073445879007",
+      "ctimeNs": "1793960073445907674"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+✔ the universal applications helper build owns compiler cleanup and rejects malformed selection input (3254.339833ms)
+ℹ private output root=/tmp/tockteam-applications-build.noindex-wswHth removed; compiler PIDs=47667,47672 and helper PIDs=47693,47698,47703,47708,47713,47718 are publicly retired
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3304.566541

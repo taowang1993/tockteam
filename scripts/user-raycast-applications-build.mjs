@@ -53,7 +53,7 @@ export async function buildUserRaycastApplications(output, options = {}) {
       child.once('close', code => code === 0 ? resolve() : reject(new Error(`Application helper compiler failed (${code}): ${diagnostics}`)))
     })
     try {
-      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid))]),
+      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid, child))]),
         new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Application helper compilation timed out')), 60_000) })])
     } finally { clearTimeout(timer) }
     await retire()
