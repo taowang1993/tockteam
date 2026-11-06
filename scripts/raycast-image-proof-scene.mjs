@@ -95,7 +95,7 @@ function Root() {
     React.createElement(Action, { title: 'Show Picker Images', onAction: () => push(React.createElement(PickerScene)) }))
   return React.createElement(Grid, { columns: 4, inset: 'md', actions },
     React.createElement(Grid.Item, { id: 'pair', title: 'Pair Image', content: pair }),
-    React.createElement(Grid.Item, { id: 'fallback', title: 'Fallback Image', content: { source: { dark: blue }, fallback: green } }),
+    React.createElement(Grid.Item, { id: 'fallback', title: 'Fallback Image', content: { source: { light: 'missing-owned.png', dark: blue }, fallback: green } }),
     React.createElement(Grid.Item, { id: 'asset', title: 'Owned Asset', content: 'owned-red.png' }),
     React.createElement(Grid.Item, { id: 'data', title: 'Inline Data', content: ${JSON.stringify(`data:image/png;base64,${redPNG.toString('base64')}`)} }),
     React.createElement(Grid.Item, { id: 'url', title: 'Loopback URL', content: remoteURL }),
