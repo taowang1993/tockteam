@@ -1,0 +1,86 @@
+{
+  "schema": "private-icon-editor-publication-independent-review/v1",
+  "target": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reportPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh/report.md",
+    "bytes": 5297,
+    "sha256": "917541f93556d9972650b3b9910f7f3a45e0c6eef6b85da656c4af84ceccae6c"
+  },
+  "publicationInputsPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh/publication-inputs.json",
+    "bytes": 18519,
+    "sha256": "8f8be9ac2e761df8005a65998dfe5bb7d51f486bafc1674d1e996990656a072e"
+  },
+  "checksumsPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh/SHA256SUMS",
+    "bytes": 3418,
+    "sha256": "0a0884c4bf436e000be27c735fafb1851d54ac296977c82a8860c583a669e985"
+  },
+  "preReviewReceiptPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-icon-proof-publication-pre-review-04.json",
+    "bytes": 18894,
+    "sha256": "d8556b9c66bf03a4d239c10f31a3f3269cd254cb86803330be0bc8adefcadf8b"
+  },
+  "rootAdmissionPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh/proof/refresh-grid-icon-proof-root-admission-04.json",
+    "bytes": 5790,
+    "sha256": "821c8f73016c0e801fcf0e35a19a3835694b7ee06fbed935e34e2a42ee6cab8e"
+  },
+  "consumerResultPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh/proof/consumer-result.json",
+    "bytes": 60564,
+    "sha256": "4107ac1226f02c1dbd8926db3567326119bc2c5ec51f9654a2a59acc362c2223"
+  },
+  "supervisorResultPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh/proof/supervisor-result.json",
+    "bytes": 25767,
+    "sha256": "eb7efe912c70c5b7bae3b9a63cd6cade31ad8564b11a10b0b5b49b4ba3d6b3aa"
+  },
+  "sourceMapPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-icon-editor-refresh/proof/icon-editor-selected-packaged-source-map-match-02.json",
+    "bytes": 10135,
+    "sha256": "5700c906ee953e5f58312995c4bbf6144fde8f3fb7a8de79108964d97cfc0a34"
+  },
+  "publicationReviewDisposition": "GO",
+  "materialFindings": 0,
+  "allThreeReferencesApplied": true,
+  "checks": {
+    "reportClaimsMatchConsumerSupervisorAndRootAdmission": true,
+    "twoPreviouslyReportedFindingsAreQualifiedAsFixed": true,
+    "dispatchUnavailableDiagnosticIsPreservedAndNotDismissed": true,
+    "zeroErrorsQualificationAppliesOnlyToLauncher": true,
+    "actorCountsAreReportedSeparately": true,
+    "fourOriginalCapturesAreHashBoundAndRootReviewed": true,
+    "sixCurrentSourceExportsAndMainMapLimitAreClear": true,
+    "nativeCoverageAndOpenArtworkMatrixAreScoped": true,
+    "protectedFileAndCleanupClaimsMatchAdmission": true,
+    "publishedFileAndChecksumCountsMatch": true,
+    "originalConsumerPublicationFlagFalseAndRawBytesPreserved": true,
+    "wholeGoalComplete": false
+  },
+  "publication": {
+    "files": 33,
+    "bytes": 6013950,
+    "sha256Entries": 32,
+    "allSha256EntriesVerified": true,
+    "originalConsumerPublicationFlag": false,
+    "rawConsumerBytesPreserved": true,
+    "wholeGoalComplete": false
+  },
+  "details": [
+    "The report matches the saved consumer, supervisor, and root admission records for the same-task Enable/Back search flow, four-column 32-item symbol grid, persistence/reset flow, native slot checks, actor counts, handled dispatch diagnostic, and cleanup. The zero-errors qualification is limited to the Launcher page, console, and requests.",
+    "The report names the two verified fixes and does not claim a full artwork matrix, human acceptance, installation, or whole-goal completion. The Main map is explicitly described as external to the archive, and the saved captures are bound to the original consumer PNG hashes and marked Root-reviewed.",
+    "The publication contains 33 files; all 32 SHA256SUMS entries verified. Publication inputs distinguish the original consumer publication flag as false from preservation of raw consumer bytes as true."
+  ],
+  "remaining": [
+    "Human acceptance, full native artwork coverage, provider/installed acceptance, the saved-menu restore pause, and the complete 37-group / 131-clause / EXACT3-plus-extras goal remain open."
+  ],
+  "reviewLimits": [
+    "All three review perspectives were applied. I did not rerun the app, tests, producers, or process queries; I relied on the pinned Root admission record for screenshot visual review."
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "schema": "current-icon-editor-root-admission/v1",
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/result.json",
+    "bytes": 60564,
+    "sha256": "4107ac1226f02c1dbd8926db3567326119bc2c5ec51f9654a2a59acc362c2223",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525589697",
+      "uid": "501",
+      "mode": "33152",
+      "size": "60564",
+      "mtimeNs": "1793985641142060680",
+      "ctimeNs": "1793985641142060680"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-gYEVLX/supervisor-result.json",
+    "bytes": 25767,
+    "sha256": "eb7efe912c70c5b7bae3b9a63cd6cade31ad8564b11a10b0b5b49b4ba3d6b3aa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525589698",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25767",
+      "mtimeNs": "1793985641341790474",
+      "ctimeNs": "1793985641341790474"
+    }
+  },
+  "actualNativeToolSession92840Terminal0Retired": true,
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "allFivePayloadIntegrityFlagsTrue": true,
+  "securityAgentAppeared": false,
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "changedProtectedFiles": [],
+  "protectedFiles": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/protected-files.json",
+    "bytes": 3323500,
+    "sha256": "08a81ccd552ba645e2c5b1dc6abdaedd55a4f844cd3181426b891d852f97b582",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586802",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3323500",
+      "mtimeNs": "1793985515179454041",
+      "ctimeNs": "1793985515179454041"
+    },
+    "count": 14178
+  },
+  "consumerObservedActors": 60,
+  "supervisorObservedActors": 57,
+  "actorCountsAreNotAdded": true,
+  "earlyNavigation": {
+    "enablePendingBeforeBack": true,
+    "actionsInOneTask": [
+      "enable",
+      "back"
+    ]
+  },
+  "symbolGrid": {
+    "tag": "UL",
+    "display": "grid",
+    "columns": 4,
+    "listStyleType": "none",
+    "listStyleImage": "none",
+    "itemCount": 32,
+    "itemListStyleTypes": [
+      "none"
+    ],
+    "itemListStyleImages": [
+      "none"
+    ]
+  },
+  "gridAlsoVerifiedAfterReopen": true,
+  "captures": [
+    {
+      "file": "packaged-icon-editor-saved-red.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-saved-red.png",
+      "bytes": 460919,
+      "sha256": "976b4292db132190ef2b9b101c7a033da0f865166f6a0e4483cea9c19ae200eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525589463",
+        "uid": "501",
+        "mode": "33152",
+        "size": "460919",
+        "mtimeNs": "1793985570114925688",
+        "ctimeNs": "1793985570114925688"
+      },
+      "rootViewedOriginal": true
+    },
+    {
+      "file": "packaged-icon-editor-preferences-hidden.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-preferences-hidden.png",
+      "bytes": 631171,
+      "sha256": "bd0d4041b774947d66b779780b3ce4d2e419dcd9278e69ba61574ee28e6d0c93",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525589465",
+        "uid": "501",
+        "mode": "33152",
+        "size": "631171",
+        "mtimeNs": "1793985570410305682",
+        "ctimeNs": "1793985570410305682"
+      },
+      "rootViewedOriginal": true
+    },
+    {
+      "file": "packaged-icon-editor-enabled-results.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-enabled-results.png",
+      "bytes": 463603,
+      "sha256": "3b4068a117334ff57776d555951ee1d33956888025fba8461d0d7d9314d19268",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525589471",
+        "uid": "501",
+        "mode": "33152",
+        "size": "463603",
+        "mtimeNs": "1793985570969715301",
+        "ctimeNs": "1793985570969715301"
+      },
+      "rootViewedOriginal": true
+    },
+    {
+      "file": "packaged-icon-editor-original-results.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-original-results.png",
+      "bytes": 463868,
+      "sha256": "50f4bd652d8eced089f95c9c890a45735128787a6b5d6f843e8fecfde50b1b6b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525589656",
+        "uid": "501",
+        "mode": "33152",
+        "size": "463868",
+        "mtimeNs": "1793985610645863540",
+        "ctimeNs": "1793985610645863540"
+      },
+      "rootViewedOriginal": true
+    }
+  ],
+  "rootVisuallyInspectedAllFourOriginalPngs": true,
+  "rootVisualNotes": "Four-column symbol grid has no outside bullets; saved red-star preview, hidden editor during Preferences, inherited red result and retained green command icon, and original-icon reset are visible. The saved-editor capture is scrolled to the editor. No whole-layout or human acceptance claim.",
+  "pixelSamples": 6,
+  "retainedChannelTolerance": 2,
+  "diagnostics": [
+    {
+      "session": 1,
+      "handledMainDispatchUnavailableCount": 1,
+      "rawOutputPreservedInConsumer": true
+    },
+    {
+      "session": 2,
+      "handledMainDispatchUnavailableCount": 1,
+      "rawOutputPreservedInConsumer": true
+    }
+  ],
+  "zeroErrorsClaimAppliesToLauncherOnly": true,
+  "nativeEightSharedSlotsAndRefusedNinthBothTypes": true,
+  "nativeInvalidNameRejectedAndDrawingRecovered": true,
+  "twoUnusedAbi6ConstructorsClosed": true,
+  "twoCleanQuitsAndNoAutoRun": true,
+  "sourceFixesVerified": [
+    "240e67e6a768bf3e2a88ea6a83ed53a1fcb7b47e",
+    "0d7fa867c4d41db8055d5fa60e7e314a98204558"
+  ],
+  "finiteProductBugAcceptance": true,
+  "publicationReadyForFourAllowlistedImages": true,
+  "systemInstallation": false,
+  "humanAcceptance": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false
+}

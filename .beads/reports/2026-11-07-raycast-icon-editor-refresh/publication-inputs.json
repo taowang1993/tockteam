@@ -1,0 +1,558 @@
+{
+  "schema": "finite-icon-editor-publication/v1",
+  "sourceRevision": "abf5f1981e5486b4e9835ef2d04dd8059d04f632",
+  "publicationBase": "c44786c3f0766b389066fc381589e1e8d11e68e4",
+  "files": [
+    {
+      "relative": "proof/launcher-icon-editor-scope-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-scope-04.json",
+        "bytes": 32828,
+        "sha256": "fad93a85d9b7b73c16f7fddc18f162c0ec02429db3deb51df46147f2a0b160e2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586593",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32828",
+          "mtimeNs": "1793985245648554274",
+          "ctimeNs": "1793985245648554274"
+        }
+      }
+    },
+    {
+      "relative": "proof/launcher-icon-editor-launch-04.mjs",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-launch-04.mjs",
+        "bytes": 8341,
+        "sha256": "1dac829fe2b648ea60f0d1bec20765a6c8cb40dfa6fa04acd683ddad73edc3d3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586609",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8341",
+          "mtimeNs": "1793985278431904038",
+          "ctimeNs": "1793985278431904038"
+        }
+      }
+    },
+    {
+      "relative": "proof/icon-editor-refresh-root-review-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-refresh-root-review-04.json",
+        "bytes": 2654,
+        "sha256": "484c857e6a2b3d26f39a745a5931d971f1b563190872b82df36c328511c9e2e5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586610",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2654",
+          "mtimeNs": "1793985278461707613",
+          "ctimeNs": "1793985278461707613"
+        }
+      }
+    },
+    {
+      "relative": "proof/icon-editor-refresh-independent-review-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-refresh-independent-review-04.json",
+        "bytes": 4756,
+        "sha256": "3fd08f561bff6479dbe91ccd8112936ef9225d208aac9279728a435cc52154d8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586681",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4756",
+          "mtimeNs": "1793985395866757594",
+          "ctimeNs": "1793985395866757594"
+        }
+      }
+    },
+    {
+      "relative": "proof/icon-editor-refresh-launch-review-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-refresh-launch-review-04.json",
+        "bytes": 3591,
+        "sha256": "ae176647a2afd4de5b72629221cc76167eb57561f4bb5e699e8147cd94873cfe",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586718",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3591",
+          "mtimeNs": "1793985444052930973",
+          "ctimeNs": "1793985444052930973"
+        }
+      }
+    },
+    {
+      "relative": "proof/launcher-icon-editor-active-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-active-04.json",
+        "bytes": 1189,
+        "sha256": "457eb44b003beb8ff4977e631bd210705142b74b8d7c991ddfd2a9eb0b0cb92e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586720",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1189",
+          "mtimeNs": "1793985452382980738",
+          "ctimeNs": "1793985452382980738"
+        }
+      }
+    },
+    {
+      "relative": "proof/launcher-icon-editor-terminal-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-terminal-04.json",
+        "bytes": 1136,
+        "sha256": "d1b1efac495c22d9c01d2592ee6a601661ddee633f766534a64e777b9895def7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589699",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1136",
+          "mtimeNs": "1793985641560518278",
+          "ctimeNs": "1793985641560518278"
+        }
+      }
+    },
+    {
+      "relative": "proof/refresh-grid-icon-proof-native-tool-history-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-icon-proof-native-tool-history-04.json",
+        "bytes": 2724,
+        "sha256": "4da8347757b5ec23e35bf78bfd40cc62bc1eb285d03ebc498867628090e9d2d8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589721",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2724",
+          "mtimeNs": "1793985702824264162",
+          "ctimeNs": "1793985702824264162"
+        }
+      }
+    },
+    {
+      "relative": "proof/refresh-grid-icon-proof-root-admission-04.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-icon-proof-root-admission-04.json",
+        "bytes": 5790,
+        "sha256": "821c8f73016c0e801fcf0e35a19a3835694b7ee06fbed935e34e2a42ee6cab8e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589786",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5790",
+          "mtimeNs": "1793985873571188160",
+          "ctimeNs": "1793985873571188160"
+        }
+      }
+    },
+    {
+      "relative": "proof/icon-editor-selected-packaged-source-map-match-02.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-selected-packaged-source-map-match-02.json",
+        "bytes": 10135,
+        "sha256": "5700c906ee953e5f58312995c4bbf6144fde8f3fb7a8de79108964d97cfc0a34",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586353",
+          "uid": "501",
+          "mode": "33152",
+          "size": "10135",
+          "mtimeNs": "1793984784494345771",
+          "ctimeNs": "1793984784494345771"
+        }
+      }
+    },
+    {
+      "relative": "proof/launcher-refresh-grid-cpu-root-admission-03.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-root-admission-03.json",
+        "bytes": 7782,
+        "sha256": "2a3619c32ec48824346c37eb5d75536000a7cd45b28782eb4cffe5f5c00c60f6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "524994420",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7782",
+          "mtimeNs": "1793979965211816095",
+          "ctimeNs": "1793979965211816095"
+        }
+      }
+    },
+    {
+      "relative": "proof/consumer-result.json",
+      "source": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/result.json",
+        "bytes": 60564,
+        "sha256": "4107ac1226f02c1dbd8926db3567326119bc2c5ec51f9654a2a59acc362c2223",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589697",
+          "uid": "501",
+          "mode": "33152",
+          "size": "60564",
+          "mtimeNs": "1793985641142060680",
+          "ctimeNs": "1793985641142060680"
+        }
+      }
+    },
+    {
+      "relative": "proof/supervisor-result.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-gYEVLX/supervisor-result.json",
+        "bytes": 25767,
+        "sha256": "eb7efe912c70c5b7bae3b9a63cd6cade31ad8564b11a10b0b5b49b4ba3d6b3aa",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589698",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25767",
+          "mtimeNs": "1793985641341790474",
+          "ctimeNs": "1793985641341790474"
+        }
+      }
+    },
+    {
+      "relative": "proof/protected-files.json",
+      "source": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/protected-files.json",
+        "bytes": 3323500,
+        "sha256": "08a81ccd552ba645e2c5b1dc6abdaedd55a4f844cd3181426b891d852f97b582",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586802",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3323500",
+          "mtimeNs": "1793985515179454041",
+          "ctimeNs": "1793985515179454041"
+        }
+      }
+    },
+    {
+      "relative": "captures/packaged-icon-editor-saved-red.png",
+      "source": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-saved-red.png",
+        "bytes": 460919,
+        "sha256": "976b4292db132190ef2b9b101c7a033da0f865166f6a0e4483cea9c19ae200eb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589463",
+          "uid": "501",
+          "mode": "33152",
+          "size": "460919",
+          "mtimeNs": "1793985570114925688",
+          "ctimeNs": "1793985570114925688"
+        }
+      }
+    },
+    {
+      "relative": "captures/packaged-icon-editor-preferences-hidden.png",
+      "source": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-preferences-hidden.png",
+        "bytes": 631171,
+        "sha256": "bd0d4041b774947d66b779780b3ce4d2e419dcd9278e69ba61574ee28e6d0c93",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589465",
+          "uid": "501",
+          "mode": "33152",
+          "size": "631171",
+          "mtimeNs": "1793985570410305682",
+          "ctimeNs": "1793985570410305682"
+        }
+      }
+    },
+    {
+      "relative": "captures/packaged-icon-editor-enabled-results.png",
+      "source": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-enabled-results.png",
+        "bytes": 463603,
+        "sha256": "3b4068a117334ff57776d555951ee1d33956888025fba8461d0d7d9314d19268",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589471",
+          "uid": "501",
+          "mode": "33152",
+          "size": "463603",
+          "mtimeNs": "1793985570969715301",
+          "ctimeNs": "1793985570969715301"
+        }
+      }
+    },
+    {
+      "relative": "captures/packaged-icon-editor-original-results.png",
+      "source": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-zpDIF9/unpublished/packaged-icon-editor-original-results.png",
+        "bytes": 463868,
+        "sha256": "50f4bd652d8eced089f95c9c890a45735128787a6b5d6f843e8fecfde50b1b6b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525589656",
+          "uid": "501",
+          "mode": "33152",
+          "size": "463868",
+          "mtimeNs": "1793985610645863540",
+          "ctimeNs": "1793985610645863540"
+        }
+      }
+    },
+    {
+      "relative": "proof/package-result.json",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+        "bytes": 2878,
+        "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586549",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2878",
+          "mtimeNs": "1793985117742819693",
+          "ctimeNs": "1793985117742819693"
+        }
+      }
+    },
+    {
+      "relative": "proof/launcher-packaged-command-worker-03.mjs",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs",
+        "bytes": 1571,
+        "sha256": "a6284fcff9433863955748c31459df46656effe2b1c8e0090ddc26b295c298b0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "524550693",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1571",
+          "mtimeNs": "1793942070560124147",
+          "ctimeNs": "1793942070560124147"
+        }
+      }
+    },
+    {
+      "relative": "proof/launcher-packaged-command-supervisor-06.mjs",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+        "bytes": 8138,
+        "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534",
+        "identity": {
+          "dev": "16777234",
+          "ino": "524619061",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8138",
+          "mtimeNs": "1793942367100085034",
+          "ctimeNs": "1793942367100085034"
+        }
+      }
+    },
+    {
+      "relative": "proof/process-cleanup.mjs",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/scripts/process-cleanup.mjs",
+        "bytes": 7090,
+        "sha256": "b3c0e97351034918a0efa502ea3e508af34f2b19f5b0254c13a3e4d4ced4edaa",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496046",
+          "uid": "501",
+          "mode": "33188",
+          "size": "7090",
+          "mtimeNs": "1789243414203637826",
+          "ctimeNs": "1789243414203637826"
+        }
+      }
+    },
+    {
+      "relative": "proof/worker-stdout.log",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-gYEVLX/worker-stdout.log",
+        "bytes": 406,
+        "sha256": "cce9d26b8d47ca740051b6f1fe90a3efffc2c77886e2f73832c21c660f4643fe",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "406",
+          "mtimeNs": "1793985641142477849",
+          "ctimeNs": "1793985641142477849"
+        }
+      }
+    },
+    {
+      "relative": "proof/worker-stderr.log",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-gYEVLX/worker-stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525586723",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1793985452966589283",
+          "ctimeNs": "1793985452966600741"
+        }
+      }
+    },
+    {
+      "relative": "source/raycast-icon-editor-proof-scene.mjs",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-icon-editor-proof-scene.mjs",
+        "bytes": 27058,
+        "sha256": "d71505051c34ddc325c0706393982645f22f73beac272d67f26377190f830c6e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "524963035",
+          "uid": "501",
+          "mode": "33188",
+          "size": "27058",
+          "mtimeNs": "1793980994234089453",
+          "ctimeNs": "1793980994234089453"
+        }
+      },
+      "sourceGitPath": "scripts/raycast-icon-editor-proof-scene.mjs"
+    },
+    {
+      "relative": "source/raycast-packaged-desktop-proof.mjs",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+        "bytes": 41405,
+        "sha256": "43fe265ea61deb09fbb5a76c37fceb83b8563ee88b584c27fa72287956994c30",
+        "identity": {
+          "dev": "16777234",
+          "ino": "499576965",
+          "uid": "501",
+          "mode": "33188",
+          "size": "41405",
+          "mtimeNs": "1793968474882853823",
+          "ctimeNs": "1793968474882853823"
+        }
+      },
+      "sourceGitPath": "scripts/raycast-packaged-desktop-proof.mjs"
+    },
+    {
+      "relative": "source/main.ts",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/src/main.ts",
+        "bytes": 320528,
+        "sha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "235488532",
+          "uid": "501",
+          "mode": "33188",
+          "size": "320528",
+          "mtimeNs": "1793972611060495445",
+          "ctimeNs": "1793972611060495445"
+        }
+      },
+      "sourceGitPath": "src/main.ts"
+    },
+    {
+      "relative": "source/launcher-user-raycast-extension-appearance.ts",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/src/launcher-user-raycast-extension-appearance.ts",
+        "bytes": 27361,
+        "sha256": "6dd25e0b38037c6c10b499921905ac0371982e6b487bfb073683e2fd7ec80eeb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "519137427",
+          "uid": "501",
+          "mode": "33188",
+          "size": "27361",
+          "mtimeNs": "1793973149659535158",
+          "ctimeNs": "1793973149659535158"
+        }
+      },
+      "sourceGitPath": "src/launcher-user-raycast-extension-appearance.ts"
+    },
+    {
+      "relative": "source/raycast-icon-editor-proof-interactions.test.ts",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/tests/raycast-icon-editor-proof-interactions.test.ts",
+        "bytes": 2251,
+        "sha256": "317369612cccd8a1e69f461713d955be6a668380c4fe95463b0a7d06dbdc628f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "524995305",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2251",
+          "mtimeNs": "1793980881024322142",
+          "ctimeNs": "1793980881024322142"
+        }
+      },
+      "sourceGitPath": "tests/raycast-icon-editor-proof-interactions.test.ts"
+    },
+    {
+      "relative": "source/user-raycast-installation-main.test.ts",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts",
+        "bytes": 37712,
+        "sha256": "8f7d45b5bcbd32625064b571ca66cf4c771d783476e6596a25393951c342d44c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "386768204",
+          "uid": "501",
+          "mode": "33188",
+          "size": "37712",
+          "mtimeNs": "1793972893072628576",
+          "ctimeNs": "1793972893072628576"
+        }
+      },
+      "sourceGitPath": "tests/user-raycast-installation-main.test.ts"
+    },
+    {
+      "relative": "publication-review.json",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-icon-proof-publication-independent-review-04.json",
+        "bytes": 4726,
+        "sha256": "2c920c771ff6f3b2ab1d6e625585c321f9027961bb13b55987a8ea20521fced3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525591117",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4726",
+          "mtimeNs": "1793987137614608838",
+          "ctimeNs": "1793987137614608838"
+        }
+      }
+    }
+  ],
+  "report": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-current-app-report-final-04.md",
+    "bytes": 5297,
+    "sha256": "917541f93556d9972650b3b9910f7f3a45e0c6eef6b85da656c4af84ceccae6c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525590959",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5297",
+      "mtimeNs": "1793986810308224490",
+      "ctimeNs": "1793986810308224490"
+    }
+  },
+  "fourOriginalCapturesRootReviewed": true,
+  "wholeGoalComplete": false,
+  "originalConsumerPublicationFlag": false,
+  "rawConsumerBytesPreserved": true
+}

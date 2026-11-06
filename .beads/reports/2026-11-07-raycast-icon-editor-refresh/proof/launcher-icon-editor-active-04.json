@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "launcher-icon-editor-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-scope-04.json",
+    "bytes": 32828,
+    "sha256": "fad93a85d9b7b73c16f7fddc18f162c0ec02429db3deb51df46147f2a0b160e2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586593",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32828",
+      "mtimeNs": "1793985245648554274",
+      "ctimeNs": "1793985245648554274"
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-refresh-launch-review-04.json",
+    "bytes": 3591,
+    "sha256": "ae176647a2afd4de5b72629221cc76167eb57561f4bb5e699e8147cd94873cfe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586718",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3591",
+      "mtimeNs": "1793985444052930973",
+      "ctimeNs": "1793985444052930973"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-gYEVLX",
+  "startedAt": "2026-11-06T17:17:32.378Z",
+  "activeAtThisObservationOnly": true,
+  "ownInactiveAppOnly": true,
+  "systemInstallation": false
+}

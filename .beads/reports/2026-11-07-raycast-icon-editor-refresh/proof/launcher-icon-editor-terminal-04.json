@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "launcher-icon-editor-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-scope-04.json",
+    "bytes": 32828,
+    "sha256": "fad93a85d9b7b73c16f7fddc18f162c0ec02429db3deb51df46147f2a0b160e2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586593",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32828",
+      "mtimeNs": "1793985245648554274",
+      "ctimeNs": "1793985245648554274"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-gYEVLX/supervisor-result.json",
+    "bytes": 25767,
+    "sha256": "eb7efe912c70c5b7bae3b9a63cd6cade31ad8564b11a10b0b5b49b4ba3d6b3aa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525589698",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25767",
+      "mtimeNs": "1793985641341790474",
+      "ctimeNs": "1793985641341790474"
+    }
+  },
+  "complete": true,
+  "finishedAt": "2026-11-06T17:20:41.559Z",
+  "externalToolExitZeroStillRequired": true,
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}

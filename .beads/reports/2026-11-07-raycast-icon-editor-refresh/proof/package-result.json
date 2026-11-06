@@ -1,0 +1,75 @@
+{
+  "built": true,
+  "launched": false,
+  "installed": false,
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app",
+  "inspection": {
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "archive": {
+      "bytes": 37176673,
+      "sha256": "5fd038787bc1aea4322075ab993d7a81734d59ef6e023eedf8044de84f943e03"
+    },
+    "native": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "bytes": 1226224,
+      "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610"
+    }
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101943222
+  },
+  "homePreserved": true,
+  "adHoc": true,
+  "notarized": false,
+  "sourceBuildResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/build-result.json",
+    "bytes": 2736,
+    "sha256": "09f57eb38066c35c1647683d48836841a6f864ad982d48303ca08ee27a9de39b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586069",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2736",
+      "mtimeNs": "1793984415644800963",
+      "ctimeNs": "1793984415644800963"
+    }
+  },
+  "sourceStaticInspection": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-static-inspection-02.json",
+    "bytes": 40624,
+    "sha256": "265dd3dab49cb8e5d503f89dd736b8872e8419a13edc6b8342d6dc98a0d4c816",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586113",
+      "uid": "501",
+      "mode": "33152",
+      "size": "40624",
+      "mtimeNs": "1793984439880861989",
+      "ctimeNs": "1793984439880861989"
+    }
+  },
+  "signing": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/signing-result.json",
+    "bytes": 1215,
+    "sha256": "30e2353d5d57c59b9e06f6773212f4de78eb2885e3c06fd3df90967b1cb022c3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586548",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1215",
+      "mtimeNs": "1793985117738748745",
+      "ctimeNs": "1793985117738748745"
+    }
+  },
+  "signatureVerified": true,
+  "wholeGoalComplete": false
+}
