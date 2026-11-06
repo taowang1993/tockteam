@@ -537,3 +537,25 @@ test('packaged Desktop proof accepts only pinned private app evidence', t => {
   assert.throws(()=>readPrivateMacProof(path,'0'.repeat(64)),/proof changed/)
   assert.throws(()=>readPrivateMacProof('/Applications/TockTeam Desktop.app/result.json',sha),/private package/)
 })
+
+test('packaged Desktop proof accepts and strictly validates private signed-copy evidence', t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-private-mac-package.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const app=join(root,'output/TockTeam Desktop.app'),executable=join(app,'Contents/MacOS/TockTeam Desktop'),asar=join(app,'Contents/Resources/app.asar'),path=join(root,'result.json')
+  mkdirSync(join(app,'Contents/MacOS'),{recursive:true});mkdirSync(join(app,'Contents/Resources'),{recursive:true})
+  writeFileSync(executable,'inert fixture, never execute');writeFileSync(asar,'inert archive')
+  const proof={schema:'private-mac-signed-copy/v1',copyAndSignComplete:true,buildPerformed:false,installed:false,launched:false,adHoc:true,notarized:false,homePreserved:true,sourceUnchanged:true,copyMatchedSourceBeforeSigning:true,signatureVerified:true,
+    sourceBuildResult:{path:join(root,'source-build-result.json'),sha256:'a'.repeat(64)},sourceStaticInspection:{path:join(root,'source-inspection.json'),sha256:'b'.repeat(64)},sourceBundle:{schemaVersion:1,sha256:'c'.repeat(64)},
+    work:root,privateApp:app,executable,inspection:{appPath:asar},bundle:fingerprintMacBundle(app)}
+  const writeProof=(value:Record<string,unknown>)=>{writeFileSync(path,JSON.stringify(value));return createHash('sha256').update(readFileSync(path)).digest('hex')}
+  const sha=writeProof(proof)
+  assert.equal(readPrivateMacProof(path,sha).schema,'private-mac-signed-copy/v1')
+  for(const flag of ['copyAndSignComplete','buildPerformed','installed','launched','adHoc','notarized','homePreserved','sourceUnchanged','copyMatchedSourceBeforeSigning','signatureVerified'] as const) {
+    assert.throws(()=>readPrivateMacProof(path,writeProof({...proof,[flag]:flag==='buildPerformed'||flag==='installed'||flag==='launched'||flag==='notarized'?true:false})))
+  }
+  const {sourceBundle:_sourceBundle,...withoutSourceBundle}=proof
+  assert.throws(()=>readPrivateMacProof(path,writeProof(withoutSourceBundle)))
+  const {bundle:_bundle,...withoutBundle}=proof
+  assert.throws(()=>readPrivateMacProof(path,writeProof(withoutBundle)))
+  assert.throws(()=>readPrivateMacProof(path,writeProof({...proof,schema:'private-mac-signed-copy/v2'})),/schema/u)
+})

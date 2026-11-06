@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { launchPackaged, freePort, waitFor } from './launcher-packaged-smoke.mjs'
@@ -103,13 +103,29 @@ export function readPrivateMacProof(path, expectedSha256, options = {}) {
   assert.ok(dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json'),'Require a private package proof')
   assert.equal(fileHash(path),expectedSha256,'Private package proof changed')
   const proof=read(path)
-  assert.equal(proof.built,true);assert.equal(proof.installed,false);assert.equal(proof.work,realpathSync(root))
+  const signedCopy=proof.schema==='private-mac-signed-copy/v1'
+  if(proof.schema===undefined)assert.equal(proof.built,true)
+  else {
+    assert.equal(proof.schema,'private-mac-signed-copy/v1','Unsupported private Mac proof schema')
+    assert.equal(proof.copyAndSignComplete,true);assert.equal(proof.buildPerformed,false);assert.equal(proof.installed,false);assert.equal(proof.launched,false)
+    assert.equal(proof.adHoc,true);assert.equal(proof.notarized,false);assert.equal(proof.homePreserved,true);assert.equal(proof.sourceUnchanged,true)
+    assert.equal(proof.copyMatchedSourceBeforeSigning,true);assert.equal(proof.signatureVerified,true)
+    for(const name of ['sourceBuildResult','sourceStaticInspection']) {
+      const reference=proof[name]
+      assert.ok(reference&&typeof reference==='object'&&!Array.isArray(reference),`${name} must be an object`)
+      assert.ok(typeof reference.path==='string'&&isAbsolute(reference.path),`${name} path must be absolute`)
+      assert.match(reference.sha256??'',/^[a-f0-9]{64}$/u,`${name} requires a SHA-256 digest`)
+    }
+    assert.equal(proof.sourceBundle?.schemaVersion,1,'Source bundle requires schema version 1')
+    assert.match(proof.sourceBundle?.sha256??'',/^[a-f0-9]{64}$/u,'Source bundle requires a SHA-256 digest')
+  }
+  assert.equal(proof.installed,false);assert.equal(proof.work,realpathSync(root))
   const app=realpathSync(proof.privateApp)
   assert.ok(app.startsWith(root+'/')&&app.endsWith('.app'))
   assert.equal(proof.executable,join(app,'Contents/MacOS/TockTeam Desktop'))
   assert.equal(proof.inspection.appPath,join(app,'Contents/Resources/app.asar'))
   for(const name of [proof.executable,proof.inspection.appPath]){assert.equal(lstatSync(name).isFile(),true);assert.equal(lstatSync(name).isSymbolicLink(),false);assert.equal(realpathSync(name),name)}
-  if(options.requireBundleSeal)assert.match(proof.bundle?.sha256??'',/^[a-f0-9]{64}$/u,'Installed proof requires a producer-sealed bundle')
+  if(options.requireBundleSeal||signedCopy)assert.match(proof.bundle?.sha256??'',/^[a-f0-9]{64}$/u,signedCopy?'Signed-copy proof requires a producer-sealed bundle':'Installed proof requires a producer-sealed bundle')
   if(proof.bundle)assert.deepEqual(fingerprintMacBundle(app),proof.bundle,'Private package bundle differs from its producer seal')
   return proof
 }
