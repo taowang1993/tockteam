@@ -1,0 +1,40 @@
+{
+  "schema": "raycast-packaged-command-launch-review/v1",
+  "scope": {
+    "name": "launcher-packaged-command-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-scope-01.json",
+    "bytes": 18508,
+    "sha256": "89706c72108d34d55acc37b94b61612b96671c692f77fddd161d569104b0b484",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524620569",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18508",
+      "mtimeNs": "1793943865177316066",
+      "ctimeNs": "1793943865177316066"
+    }
+  },
+  "sourceRevision": "e7d0eceb56ef695901dfb9318237656d01f4a5e0",
+  "rootReviewedWorkerAndController": true,
+  "allThreeReviewReferencesApplied": true,
+  "independentReview": {
+    "agent": "/root/selection_application_review",
+    "materialFindings": 0,
+    "concreteScopeMatches": true
+  },
+  "sourceClean": true,
+  "freshSignedAppMarkerCensusEmpty": true,
+  "ownInactiveMainDisplayAuthorization": "User October26 approval persists",
+  "scopeLimits": {
+    "firstPartySyntheticCommandsOnly": true,
+    "nativeConstructorCloseOnly": true,
+    "install": false,
+    "copy": false,
+    "globalInput": false,
+    "accounts": false,
+    "clipboard": false,
+    "KeychainInteraction": false
+  },
+  "decision": "GO"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "raycast-packaged-command-prelaunch-failure/v1",
+  "scopePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-scope-01.json",
+  "scopeSha256": "89706c72108d34d55acc37b94b61612b96671c692f77fddd161d569104b0b484",
+  "actualNative": {
+    "chunk_id": "928baa",
+    "wall_time_seconds": 0.508198125,
+    "exit_code": 1,
+    "original_token_count": 184,
+    "output": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   dev: '16777234',\n+   ino: '524620567',\n+   mode: '16832',\n+   uid: '501'\n-   dev: 16777234,\n-   ino: 524620567,\n-   mode: 16832,\n-   uid: 501\n  }\n\n    at guard (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:24:158)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:27:44\n    at Array.map (<anonymous>)\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:27:33)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:85:1\n"
+  },
+  "appStarted": false,
+  "workerStarted": false,
+  "logFilesOpened": false,
+  "reason": "Root generated numeric four-field directory pins; controller correctly requires full string identities. Guard refused before any log open/spawn. Correct scope serialization only; preserve failed scope/root."
+}

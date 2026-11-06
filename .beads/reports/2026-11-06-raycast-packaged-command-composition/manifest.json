@@ -1,0 +1,124 @@
+{
+  "schema": "raycast-packaged-command-composition-publication/v1",
+  "createdAt": "2026-11-06T05:53:52.404Z",
+  "verificationSourceRevision": "e7d0eceb56ef695901dfb9318237656d01f4a5e0",
+  "finiteTask": "tockteam-qwzg.8.4.8",
+  "strictPass": true,
+  "wholeGoalComplete": false,
+  "screenshotVisualReview": {
+    "allFourInspected": true,
+    "allHashesAndPngDimensionsMatched": true,
+    "geometryEmulated": true
+  },
+  "confirmedProductFindings": 0,
+  "correctedLaunchInputSerializationIssue": 1,
+  "files": [
+    {
+      "name": "result.json",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/result.json",
+      "bytes": 50990,
+      "sha256": "28c21bc39d957aaa8132fc05db39aaef37bf2be671014f08eb5b350ca539bfa4"
+    },
+    {
+      "name": "supervisor-result.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-command-supervision.noindex-37SBYn/supervisor-result.json",
+      "bytes": 32115,
+      "sha256": "903dd77ff3e6059ccfe8a10a50b055f7442f61faf04fa0f939abb501fdc0bd84"
+    },
+    {
+      "name": "checks-before-cleanup.json",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/checks-before-cleanup.json",
+      "bytes": 20001,
+      "sha256": "dac2f39a2227cf0d2a89790f1b0de5807e01eb57704a78756df3b1473eed0455"
+    },
+    {
+      "name": "protected-files.json",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/protected-files.json",
+      "bytes": 3228431,
+      "sha256": "c69b1e3bc458ce1d41d98bd036f4ed3c8b101ab6f0306c7ffb8d273f05aa1e4b"
+    },
+    {
+      "name": "launch-scope.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-scope-02.json",
+      "bytes": 19304,
+      "sha256": "8038bcd3cdba6a6aec4eaaa04d3356c84b136b73d75a823eb9c1ec2052c53e51"
+    },
+    {
+      "name": "launch-review.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-launch-review-02.json",
+      "bytes": 1579,
+      "sha256": "1d70229b39fb8edba8cad209e0094648f8f54d6cc3597e680ed0a2ef397c342b"
+    },
+    {
+      "name": "worker.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs",
+      "bytes": 1571,
+      "sha256": "a6284fcff9433863955748c31459df46656effe2b1c8e0090ddc26b295c298b0"
+    },
+    {
+      "name": "supervisor.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+      "bytes": 8138,
+      "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534"
+    },
+    {
+      "name": "package-proof.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/result.json",
+      "bytes": 2861,
+      "sha256": "cc2b97cf2e39258801ff81395e401b5e444017ddf1624d6278babe0037d68ae1"
+    },
+    {
+      "name": "attempt01-prelaunch-failure.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-attempt01-prelaunch-failure.json",
+      "bytes": 1470,
+      "sha256": "77d6cb581cc6f666246246b5670d39cbd65f4827c1f573ec33e6737da89a1286"
+    },
+    {
+      "name": "attempt01-scope.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-scope-01.json",
+      "bytes": 18508,
+      "sha256": "89706c72108d34d55acc37b94b61612b96671c692f77fddd161d569104b0b484"
+    },
+    {
+      "name": "attempt01-launch-review.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-launch-review-01.json",
+      "bytes": 1272,
+      "sha256": "1e5222822d6f840183e0f05c73272e7d78eea2fe7ce9b5cb32d1e6aa55d4bcba"
+    },
+    {
+      "name": "packaged-command-inputs.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/unpublished/packaged-command-inputs.png",
+      "bytes": 472324,
+      "sha256": "d5a8e1daf5fa40de2730f8c7f529f5d3f6be2a3f5f0c6e887a1cb3cf62c70181"
+    },
+    {
+      "name": "packaged-actions-open.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/unpublished/packaged-actions-open.png",
+      "bytes": 482517,
+      "sha256": "536aef7e92314c8bb958ad57b59f1e02a6a10768c5fd2525a8e1fa85b3392f46"
+    },
+    {
+      "name": "packaged-command-handoff.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/unpublished/packaged-command-handoff.png",
+      "bytes": 484266,
+      "sha256": "734a202e068e1e5d998ed55b3cea5e6c5dde1c0e12a8b59f05562685d768b83e"
+    },
+    {
+      "name": "packaged-command-reopened.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/unpublished/packaged-command-reopened.png",
+      "bytes": 478234,
+      "sha256": "7ed8a9ab3aae521be7134487345119091e8f542fc39a98bfed08df42b14b6cd8"
+    },
+    {
+      "name": "report.md",
+      "bytes": 5449,
+      "sha256": "6e7f7e43751be664e60903d5af44014b33beada7ce0c8ae29105713d1f459e94"
+    }
+  ],
+  "publicationReview": {
+    "rootAllThreeReferencesApplied": true,
+    "independentMaterialFindings": 0,
+    "artifactConsistencyVerified": true,
+    "editorialSpacingCorrected": true
+  }
+}

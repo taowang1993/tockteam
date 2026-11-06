@@ -1,0 +1,494 @@
+{
+  "startedAt": "2026-11-06T05:48:58.840Z",
+  "sourceRevision": "e7d0eceb56ef695901dfb9318237656d01f4a5e0",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/result.json",
+    "sha256": "cc2b97cf2e39258801ff81395e401b5e444017ddf1624d6278babe0037d68ae1",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "f2f568bd5ea4859855b6bfa801731f4c62d68bf7050c1ccc499624ef2763673e",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "3ab7a401f39d4a58dc9958fe57b5df3fec7ef81102f579a0cd72e84223e1a759",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "7490ae89c8c6803eda210daa4cbcd4cba948a1aa9cd824c8e915847a605ee334",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3101942583
+    }
+  },
+  "storageOnly": false,
+  "commandDigest": "5fafe4e24dd6fae4e5a4cd77f04139ddf71b36790d74f3a17471d3f4b65c09ad",
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 24983,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=56744",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-06T05:49:26.297Z",
+        "focusReadyAfterMs": 19639,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "3ab7a401f39d4a58dc9958fe57b5df3fec7ef81102f579a0cd72e84223e1a759",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "afterCommands": {
+        "checkpoint": "after-real-command-flow",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:56773/d8bde3bb-fabe-4af5-8342-cecf89522236\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:56773/d8bde3bb-fabe-4af5-8342-cecf89522236\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:56744/devtools/browser/1c0cbf91-6312-4903-a8b3-7a832a97853d\nError occurred in handler for 'user-raycast:event': Error: Extension closed before the field callback completed\n    at UserRaycastManager.close (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:34175:29)\n    at UserRaycastCommandOwner.retire (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:34681:54)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:34720:184\n    at Array.map (<anonymous>)\n    at UserRaycastCommandOwner.closeOwner (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:34720:165)\n    at Object.close (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:109482:100)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:40339:18\n    at invoke (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:11926:12)\n    at ownedHandler (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:11928:76)\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:110975:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111079:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 381,
+                "y": 146,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "rootPid": 27387,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=56872",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-06T05:50:40.270Z",
+        "focusReadyAfterMs": 761,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/placement-2.json",
+      "focus": {
+        "checkpoint": "ready-2",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "3ab7a401f39d4a58dc9958fe57b5df3fec7ef81102f579a0cd72e84223e1a759",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "afterReopen": {
+        "checkpoint": "after-reopen",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:56873/b4ed9d0b-c0a3-42bf-bda8-9b133b6b36e5\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:56873/b4ed9d0b-c0a3-42bf-bda8-9b133b6b36e5\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:56872/devtools/browser/32b80325-09c1-4f6f-964e-540a6a38718c\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:110975:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111079:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "packaged-command-inputs.png",
+      "sha256": "d5a8e1daf5fa40de2730f8c7f529f5d3f6be2a3f5f0c6e887a1cb3cf62c70181",
+      "bytes": 472324,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nSearch TockTeam\n\nCommand Arguments — Primary Command\nPrimary Query\nRequired\nPrimary Password\nRequired\nResults\nPrimary Command\nOffline Full Desktop Proof\n⌘\n1\nPrimary Command\nLocal Extensions\n\n215 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher"
+    },
+    {
+      "file": "packaged-actions-open.png",
+      "sha256": "536aef7e92314c8bb958ad57b59f1e02a6a10768c5fd2525a8e1fa85b3392f46",
+      "bytes": 482517,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nPrimary Command\n\nSource Command\nReady for a Sibling\nPrimary Query\n\"Full Desktop Draft\"\nStart Background\nOpen Sibling View\nActions⌘ K\nActions\nStart BackgroundOpen Sibling View"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher"
+    },
+    {
+      "file": "packaged-command-handoff.png",
+      "sha256": "734a202e068e1e5d998ed55b3cea5e6c5dde1c0e12a8b59f05562685d768b83e",
+      "bytes": 484266,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nTarget Command\n\nTarget Draft: Packaged Target Only 李\n\nDraft\n\nThe source command has stopped. This draft belongs only to the target.\n\nOwned Handoff\n\nApproved sibling command, exact inputs and a new runtime. The saved primary command is unchanged."
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher"
+    },
+    {
+      "file": "packaged-command-reopened.png",
+      "sha256": "7ed8a9ab3aae521be7134487345119091e8f542fc39a98bfed08df42b14b6cd8",
+      "bytes": 478234,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nSearch TockTeam\n\nCommand Arguments — Target Command\nquery\nRequired\nResults\nTarget Command\nTarget Draft: Packaged Target Only 李\n⌘\n1\nTarget Command\nLocal Extensions\n\n215 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": false,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-06T05:48:58.883Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-06T05:48:58.914Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-06T05:49:26.266Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-06T05:49:52.006Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0004.json"
+    },
+    {
+      "phase": "first-command-flow",
+      "sequence": 5,
+      "recordedAt": "2026-11-06T05:49:52.006Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0005.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 6,
+      "recordedAt": "2026-11-06T05:50:04.538Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0006.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 7,
+      "recordedAt": "2026-11-06T05:50:04.762Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0007.json"
+    },
+    {
+      "phase": "launch-2-bundle-validation",
+      "sequence": 8,
+      "recordedAt": "2026-11-06T05:50:04.762Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0008.json"
+    },
+    {
+      "phase": "launch-2-starting",
+      "sequence": 9,
+      "recordedAt": "2026-11-06T05:50:40.239Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0009.json"
+    },
+    {
+      "phase": "launch-2-ready",
+      "sequence": 10,
+      "recordedAt": "2026-11-06T05:50:44.306Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0010.json"
+    },
+    {
+      "phase": "reopen-metadata-check",
+      "sequence": 11,
+      "recordedAt": "2026-11-06T05:50:44.306Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0011.json"
+    },
+    {
+      "phase": "launch-2-quitting",
+      "sequence": 12,
+      "recordedAt": "2026-11-06T05:50:44.508Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0012.json"
+    },
+    {
+      "phase": "launch-2-stopped",
+      "sequence": 13,
+      "recordedAt": "2026-11-06T05:50:44.736Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TPfGFz/proof-phase-0013.json"
+    }
+  ],
+  "actionPanelVisibility": {
+    "hidden": true,
+    "display": "none",
+    "containerHidden": true,
+    "containerDisplay": "none"
+  },
+  "firstRun": {
+    "backgroundComplete": true,
+    "primaryPreserved": true,
+    "targetSubtitle": "Target Draft: Packaged Target Only 李"
+  },
+  "reopened": {
+    "selectedPrimary": "show",
+    "installed": true,
+    "enabled": true,
+    "metadataPreserved": true,
+    "commandDidNotAutoRun": true
+  }
+}
