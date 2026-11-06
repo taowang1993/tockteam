@@ -1,0 +1,21 @@
+{
+  "execSession": 7540,
+  "retired": true,
+  "replay": false,
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-Az3GNe/result.json",
+    "bytes": 30687,
+    "sha256": "04245656a7196c5db6a91687bd4530c9478c15eb84727983e8b3e9d0498d3690",
+    "checksPassed": false,
+    "cleanupPassed": true
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-SYHR9w/supervisor-result.json",
+    "bytes": 18680,
+    "sha256": "1db59c77f3020355b3079b369828547b3c76572c9fb131535d32a7defc687eb2",
+    "stopped": true
+  },
+  "failureKind": "ambiguous-hidden-and-visible-preferences-locator",
+  "sourceFinding": false,
+  "privateRootsAndUnpublishedCapturePreserved": true
+}

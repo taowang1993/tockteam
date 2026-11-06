@@ -1,0 +1,629 @@
+{
+  "schema": "icon-editor-final-inspection/v1",
+  "sourceRevision": "e5b9452055749c2344ed8bfaf2dcc98c40b1faa0",
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/result.json",
+    "bytes": 59898,
+    "sha256": "47caef321f9b444b4524b982311f0ebbc06975b553c6d7f10f53cf7bb147ab94"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-nJpChO/supervisor-result.json",
+    "bytes": 24433,
+    "sha256": "1d7876d5c4fc03300010a5c717388d6edf5b72ae98cc5c1ab51411c6a3cad074"
+  },
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "sessions": [
+    {
+      "index": 1,
+      "cleanQuit": true,
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "afterIconEditor": {
+        "checkpoint": "after-icon-editor-flow",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "cleanQuit": true,
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "focus": {
+        "checkpoint": "ready-2",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "afterIconEditor": {
+        "checkpoint": "after-icon-editor-reopen",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    }
+  ],
+  "firstRun": {
+    "installed": true,
+    "enabled": true,
+    "reopened": false,
+    "catalog": {
+      "source": "system",
+      "hasStarFill": true,
+      "total": 3
+    },
+    "suggestedPageSize": 32,
+    "paginationVisited": [
+      "suggested-next",
+      "suggested-previous"
+    ],
+    "latestQuery": "star",
+    "selected": {
+      "symbol": "star.fill",
+      "tint": "red"
+    },
+    "persisted": {
+      "symbol": "star.fill",
+      "tint": "red"
+    },
+    "savedFocus": {
+      "insideEditor": true,
+      "tag": "INPUT",
+      "label": "Symbol",
+      "text": "",
+      "disabled": false,
+      "visible": true
+    },
+    "editorPixels": {
+      "corner": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tile": [
+        220,
+        38,
+        38,
+        255
+      ],
+      "center": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    "editorPreviewSha256": "11ab37d9032eae3cf53f4c9413ab2b6c73934fc400651fda34b727c612831657",
+    "unsavedDraftAfterPreferences": {
+      "tint": "blue",
+      "persistedTint": "red",
+      "previewDimensions": [
+        80,
+        80
+      ]
+    },
+    "preferencesHiddenScreenshotSha256": "bd0d4041b774947d66b779780b3ce4d2e419dcd9278e69ba61574ee28e6d0c93",
+    "editorScreenshotSha256": "ab01aa5dbf8e282d2d2b3e35a82fba69457d203900b0c977705046e4b8089666",
+    "editorScreenshotSamples": [
+      {
+        "name": "preview-tile",
+        "x": 54,
+        "y": 1440,
+        "rgba": [
+          220,
+          38,
+          39,
+          255
+        ]
+      },
+      {
+        "name": "preview-center",
+        "x": 114,
+        "y": 1440,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "inheritedMarker": {
+      "dimensions": [
+        80,
+        80
+      ],
+      "sourceSha256": "11ab37d9032eae3cf53f4c9413ab2b6c73934fc400651fda34b727c612831657",
+      "pixels": {
+        "corner": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tile": [
+          220,
+          38,
+          38,
+          255
+        ],
+        "center": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    "ownMarker": {
+      "dimensions": [
+        80,
+        80
+      ],
+      "sourceSha256": "aca7344c8d21260b1a414ec21d09a45de5b03d556dd8ac9d7ff11e40b3d69846",
+      "pixels": {
+        "corner": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tile": [
+          24,
+          216,
+          48,
+          255
+        ],
+        "center": [
+          24,
+          216,
+          48,
+          255
+        ]
+      }
+    },
+    "screenshot": {
+      "sha256": "9a50e175813bf431c4a3d15ae4fcfbe96bb3224c62eea5e05d45c4f1bd88a4ae",
+      "samples": [
+        {
+          "name": "inherited-tile",
+          "x": 46,
+          "y": 292,
+          "rgba": [
+            220,
+            38,
+            39,
+            255
+          ]
+        },
+        {
+          "name": "inherited-center",
+          "x": 64,
+          "y": 292,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "own-center",
+          "x": 64,
+          "y": 208,
+          "rgba": [
+            24,
+            216,
+            49,
+            255
+          ]
+        }
+      ]
+    },
+    "commandExecutionRequested": false,
+    "nativeJobCapacityClaimed": false,
+    "humanAcceptanceClaimed": false,
+    "ownedRaycastChildren": 0
+  },
+  "reopened": {
+    "installed": true,
+    "enabled": true,
+    "reopened": true,
+    "persistedBeforeReset": {
+      "symbol": "star.fill",
+      "tint": "red",
+      "previewSha256": "11ab37d9032eae3cf53f4c9413ab2b6c73934fc400651fda34b727c612831657"
+    },
+    "resetToOriginal": true,
+    "extensionAppearance": null,
+    "resetFocus": {
+      "insideEditor": true,
+      "tag": "INPUT",
+      "label": "Symbol",
+      "text": "",
+      "disabled": false,
+      "visible": true
+    },
+    "originalMarker": {
+      "tag": "IMG",
+      "sourceKind": "packaged-default",
+      "sourceURLSha256": "d24e79621c5be8ded25b53de3ff3511bd29fa0facbff58599463b6d07c3ad91d",
+      "dimensions": [
+        960,
+        960
+      ]
+    },
+    "ownMarker": {
+      "tag": "IMG",
+      "dimensions": [
+        80,
+        80
+      ],
+      "sourceSha256": "aca7344c8d21260b1a414ec21d09a45de5b03d556dd8ac9d7ff11e40b3d69846",
+      "pixels": {
+        "corner": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tile": [
+          24,
+          216,
+          48,
+          255
+        ],
+        "center": [
+          24,
+          216,
+          48,
+          255
+        ]
+      }
+    },
+    "screenshot": {
+      "sha256": "50f4bd652d8eced089f95c9c890a45735128787a6b5d6f843e8fecfde50b1b6b",
+      "samples": [
+        {
+          "name": "own-center",
+          "x": 64,
+          "y": 208,
+          "rgba": [
+            24,
+            216,
+            49,
+            255
+          ]
+        }
+      ]
+    },
+    "commandExecutionRequested": false,
+    "nativeJobCapacityClaimed": false,
+    "humanAcceptanceClaimed": false,
+    "ownedRaycastChildren": 0,
+    "commandDidNotAutoRun": true
+  },
+  "nativeSymbolJobs": {
+    "succeeded": true,
+    "pid": 60345,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "abiVersion": 6,
+    "launcherSymbolAbiVersion": 1,
+    "launcherArtworkAbiVersion": 1,
+    "admitted": 8,
+    "symbolBusy": true,
+    "artworkBusy": true,
+    "initialCompleted": 8,
+    "pngs": [
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      },
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      },
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      },
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      },
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      },
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      },
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      },
+      {
+        "bytes": 1847,
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "pixels": [
+          80,
+          80
+        ]
+      }
+    ],
+    "invalidNameRejected": true,
+    "recoveredPNG": {
+      "bytes": 1847,
+      "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+      "pixels": [
+        80,
+        80
+      ]
+    },
+    "artworkPNG": {
+      "bytes": 2608,
+      "sha256": "128947c1f3d886dbf8d6ef31ef1553e9e688b291493e396fdaddcea5c10126a5",
+      "pixels": [
+        80,
+        80
+      ]
+    },
+    "allQueuedJobsSettled": true,
+    "visibleMenuCreated": false,
+    "globalInputPosted": false
+  },
+  "screenshotSamples": [
+    {
+      "name": "preview-tile",
+      "x": 54,
+      "y": 1440,
+      "rgba": [
+        220,
+        38,
+        39,
+        255
+      ]
+    },
+    {
+      "name": "preview-center",
+      "x": 114,
+      "y": 1440,
+      "rgba": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "inherited-tile",
+      "x": 46,
+      "y": 292,
+      "rgba": [
+        220,
+        38,
+        39,
+        255
+      ]
+    },
+    {
+      "name": "inherited-center",
+      "x": 64,
+      "y": 292,
+      "rgba": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "own-center",
+      "x": 64,
+      "y": 208,
+      "rgba": [
+        24,
+        216,
+        49,
+        255
+      ]
+    },
+    {
+      "name": "own-center",
+      "x": 64,
+      "y": 208,
+      "rgba": [
+        24,
+        216,
+        49,
+        255
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-saved-red.png",
+      "file": "packaged-icon-editor-saved-red.png",
+      "bytes": 463597,
+      "sha256": "ab01aa5dbf8e282d2d2b3e35a82fba69457d203900b0c977705046e4b8089666",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-preferences-hidden.png",
+      "file": "packaged-icon-editor-preferences-hidden.png",
+      "bytes": 631171,
+      "sha256": "bd0d4041b774947d66b779780b3ce4d2e419dcd9278e69ba61574ee28e6d0c93",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-enabled-results.png",
+      "file": "packaged-icon-editor-enabled-results.png",
+      "bytes": 463612,
+      "sha256": "9a50e175813bf431c4a3d15ae4fcfbe96bb3224c62eea5e05d45c4f1bd88a4ae",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-original-results.png",
+      "file": "packaged-icon-editor-original-results.png",
+      "bytes": 463868,
+      "sha256": "50f4bd652d8eced089f95c9c890a45735128787a6b5d6f843e8fecfde50b1b6b",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "observedConsumerProcesses": 78,
+  "observedSupervisorProcesses": 36,
+  "observationsAreNotSummed": true,
+  "allFivePayloadChecksTrue": true,
+  "noSecurityAgent": true,
+  "retiredExecSession": 87273,
+  "retiredWorker": 60020,
+  "earlyBackConcernIssue": "tockteam-qwzg.8.13.8.2",
+  "wholeGoalComplete": false,
+  "zeroLauncherPageErrorsFailedRequestsAndIntegrityChanges": true,
+  "mainDiagnostics": [
+    {
+      "session": 1,
+      "guardedDispatchNextRejections": 1,
+      "rawOutputPreservedInOriginalReceipt": true,
+      "diagnostic": "Desktop IPC sender is unavailable",
+      "endpoint": "desktop:tocktutor-dispatch-next"
+    },
+    {
+      "session": 2,
+      "guardedDispatchNextRejections": 1,
+      "rawOutputPreservedInOriginalReceipt": true,
+      "diagnostic": "Desktop IPC sender is unavailable",
+      "endpoint": "desktop:tocktutor-dispatch-next"
+    }
+  ],
+  "mainDiagnosticsInterpretedAsProductDefect": false,
+  "uncaughtMainFaultRecorded": false,
+  "errorScope": "Only Launcher page/console errors and its failed requests are monitored in report.errors/failedRequests; handled Main IPC diagnostics remain in raw session outputs. No whole-app error-free claim.",
+  "rootImageInspection": {
+    "allFourOriginalPNGsReviewed": true,
+    "displayPreviewResizedOnly": true,
+    "originalDimensions": [
+      3024,
+      1898
+    ],
+    "previewAndResultSampledRegionsVisible": true,
+    "iconEditorScrolledToPreview": true,
+    "preferencesHidesIconEditor": true,
+    "commandOwnArtworkPreserved": true,
+    "originalDefaultRestored": true,
+    "humanAcceptanceClaimed": false,
+    "existingSymbolGridListMarkersVisible": true
+  },
+  "nativeSymbolBuildBinding": {
+    "buildReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-menu-srgb-addon-yqN9H8.noindex/result.json",
+      "bytes": 22117,
+      "sha256": "006e1a621349730b24d06882d9f7924c72eaf4bab949d8369b0af2e11c3b22f7"
+    },
+    "symbolHeader": {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-symbol-native.h",
+      "bytes": 13959,
+      "sha256": "52b6ed6fd6006fd0a76a36bd36c8968d746626466bda412d5a24aa82ecf6fca6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519070283",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13959",
+        "mtimeNs": "1793365254290150719",
+        "ctimeNs": "1793365254290150719"
+      }
+    },
+    "currentHeaderF7AndHashMatch": true,
+    "loadedNativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610"
+  }
+}

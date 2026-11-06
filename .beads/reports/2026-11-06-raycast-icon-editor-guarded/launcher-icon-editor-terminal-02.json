@@ -1,0 +1,31 @@
+{
+  "retiredExecSession": 83620,
+  "retiredWorker": 57555,
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-KU4myH/result.json",
+    "bytes": 28515,
+    "sha256": "d55405a50243bd3478dcedd77e04cad672e0369eaee12ca66256a96ba6ce72d8"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-E0uNOo/supervisor-result.json",
+    "bytes": 18468,
+    "sha256": "b1c4962898214c8f29c97cb1f5470beee0167b4c6a99b923f25a39d2b53016b6"
+  },
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "sourceAndPayloadUnchanged": true,
+  "unpublishedCaptures": [
+    {
+      "file": "packaged-icon-editor-saved-red.png",
+      "bytes": 463597,
+      "sha256": "ab01aa5dbf8e282d2d2b3e35a82fba69457d203900b0c977705046e4b8089666"
+    },
+    {
+      "file": "packaged-icon-editor-preferences-hidden.png",
+      "bytes": 631120,
+      "sha256": "72e2c4950ed119fd18ed1a5717bbc317a2f6bff87188105b6f4a1c15d6d4db68"
+    }
+  ],
+  "failure": "No fixture command search results after enabling; diagnosis pending",
+  "preserved": true
+}

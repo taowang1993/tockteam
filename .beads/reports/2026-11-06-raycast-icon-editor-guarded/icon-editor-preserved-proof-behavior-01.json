@@ -1,0 +1,39 @@
+{
+  "schema": "unchanged-proof-bodies/v1",
+  "sourceCheckpoint": "b93cf75e5bff7293d1ed145f5c60ac8212c90711",
+  "baseline": "bc11b9413c6341d1c43bf0193b0b9692495ff26f",
+  "originalTestFileBytesPreservedExceptNamedImportAndTwoAddedTests": true,
+  "unchangedExportedHelpers": [
+    {
+      "name": "createPackagedProofProgress",
+      "bytes": 2520,
+      "sha256": "42b5f31e46126e117154216e3c5d544a27c81561e7a08cc881cce8b89a8ac8e4"
+    },
+    {
+      "name": "supervisePackagedProof",
+      "bytes": 510,
+      "sha256": "ccf1508d4ba42142c9bd033b0cf5b2502a2f95812318cb39435ca5c37d00f85e"
+    },
+    {
+      "name": "recordPackagedMainFaults",
+      "bytes": 239,
+      "sha256": "c4c183f0ec3886303543dfb53a2bdc41d091c064d2e15baf739517be295c2769"
+    },
+    {
+      "name": "installPackagedNativeLoad",
+      "bytes": 1338,
+      "sha256": "ed46381c6618b9bbc51f0127930045524448d7f6da4dea024cb9c988ada79c3f"
+    },
+    {
+      "name": "readPrivateMacProof",
+      "bytes": 2597,
+      "sha256": "27ecdbef066d8bc9e6e7c9262abb582c4ed6c739e2a0ce868a54d17cf7f11580"
+    },
+    {
+      "name": "packagedProofFiles",
+      "bytes": 468,
+      "sha256": "ebe654bb04a44f9339b82f86c3775ca34cda55ff47622a80555665850269b9c2"
+    }
+  ],
+  "appRun": false
+}

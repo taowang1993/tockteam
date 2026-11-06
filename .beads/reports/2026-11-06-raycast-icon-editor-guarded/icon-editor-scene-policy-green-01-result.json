@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope": "First-party packaged Icon Editor policy checks only",
+  "startedAt": "2026-11-06T12:23:19.659Z",
+  "endedAt": "2026-11-06T12:23:20.067Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-name-pattern=^packaged icon editor proof selects an exclusive scene before launching$",
+    "tests/raycast-packaged-desktop-proof.test.ts"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 34590,
+      "sha256": "203850e36c081737ab1eefc532e6ab2338a84ed58c68aef70d23e0578e654264",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "34590",
+        "mtimeNs": "1793967799593505762",
+        "ctimeNs": "1793967799593505762"
+      }
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 42505,
+      "sha256": "ea0e20fd4ec5a2cf2ffa84414f53796a2a0805737317b5b012d1ade59e997f91",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576966",
+        "uid": "501",
+        "mode": "33188",
+        "size": "42505",
+        "mtimeNs": "1793967763590831161",
+        "ctimeNs": "1793967763590831161"
+      }
+    }
+  ],
+  "childPid": 54522,
+  "exitCode": 0,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "icon-editor-scene-policy-green-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-policy-green-01-stdout.txt",
+    "bytes": 203,
+    "sha256": "536b406b42805385eafa88ca2c1b6ebb2f4fa48c00b07c1e37207189735688f7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524962615",
+      "uid": "501",
+      "mode": "33152",
+      "size": "203",
+      "mtimeNs": "1793967800058800704",
+      "ctimeNs": "1793967800058800704"
+    }
+  },
+  "stderr": {
+    "name": "icon-editor-scene-policy-green-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-policy-green-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524962616",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793967800063909269",
+      "ctimeNs": "1793967800063937893"
+    }
+  }
+}

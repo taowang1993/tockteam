@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "scope": "First-party packaged Icon Editor policy checks only",
+  "startedAt": "2026-11-06T13:09:43.375Z",
+  "endedAt": "2026-11-06T13:09:51.507Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 41405,
+      "sha256": "43fe265ea61deb09fbb5a76c37fceb83b8563ee88b584c27fa72287956994c30",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "41405",
+        "mtimeNs": "1793968474882853823",
+        "ctimeNs": "1793968474882853823"
+      }
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 42794,
+      "sha256": "2a00c0bdcf16d5be74e758f03633d5daee66e9ff0c5da829c50d81cbc3b32244",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576966",
+        "uid": "501",
+        "mode": "33188",
+        "size": "42794",
+        "mtimeNs": "1793968329291707962",
+        "ctimeNs": "1793968329291707962"
+      }
+    },
+    {
+      "path": "scripts/raycast-icon-editor-proof-scene.mjs",
+      "bytes": 25671,
+      "sha256": "e60f9e6355f4681a3c45c140b0b78f0f51555f7551624a80a86d069560a87925",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524963035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "25671",
+        "mtimeNs": "1793970582423442671",
+        "ctimeNs": "1793970582423442671"
+      }
+    }
+  ],
+  "childPid": 59850,
+  "exitCode": 0,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "icon-editor-scene-types-03-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-types-03-stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524971327",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793970591498763582",
+      "ctimeNs": "1793970591498908625"
+    }
+  },
+  "stderr": {
+    "name": "icon-editor-scene-types-03-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-types-03-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524971328",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793970591503575955",
+      "ctimeNs": "1793970591503665956"
+    }
+  }
+}

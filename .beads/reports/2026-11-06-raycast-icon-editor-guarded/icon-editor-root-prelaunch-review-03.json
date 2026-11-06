@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "name": "launcher-icon-editor-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-scope-03.json",
+    "bytes": 24926,
+    "sha256": "7404ed3b868a7266c0f7a841d70807e2b54365125378270b2aaf442c922b7183",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524971464",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24926",
+      "mtimeNs": "1793970754612581035",
+      "ctimeNs": "1793970754612581035"
+    }
+  },
+  "onlySceneSynchronizationChanged": true,
+  "other27CodePinsUnchanged": true,
+  "authorityAppArgsExpectedUnchanged": true,
+  "freshProfileAndSupervisor": true,
+  "previousFailuresPreservedUnadmitted": true,
+  "earlyBackConcernIssue": "tockteam-qwzg.8.13.8.2",
+  "rootAllThreeReferenceFindings": [],
+  "independentScopeBaseSha256": "7a653e1bf474f65c91afdeee24026857114b0a10fcd94cdfffb488446da5d77b",
+  "independentSelectorReviewSha256": "eb91a34cf0f6a6452da9c719ffbf215aac14081d9a47991aaec08d936107e405",
+  "independentWaitReviewSha256": "eabf9d78af1d9630ae985204c29a281d2220bd914b492175b220c470218973e1",
+  "freshChecks": "45/45,types0,syntax0; sourceF7/SHA unchanged and all groups retired",
+  "wholeGoalComplete": false
+}

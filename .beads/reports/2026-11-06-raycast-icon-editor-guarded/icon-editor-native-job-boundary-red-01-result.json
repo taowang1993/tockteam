@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope": "First-party packaged Icon Editor policy checks only",
+  "startedAt": "2026-11-06T12:32:09.358Z",
+  "endedAt": "2026-11-06T12:32:09.770Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-name-pattern=^packaged symbol job proof refuses plain Node before reading files$",
+    "tests/raycast-packaged-desktop-proof.test.ts"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 35934,
+      "sha256": "b3c107736f836d2608216f77eeec8c12a327b3dbd4eea1b738b59594affd111c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "35934",
+        "mtimeNs": "1793968004825361652",
+        "ctimeNs": "1793968004825361652"
+      }
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 42794,
+      "sha256": "2a00c0bdcf16d5be74e758f03633d5daee66e9ff0c5da829c50d81cbc3b32244",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576966",
+        "uid": "501",
+        "mode": "33188",
+        "size": "42794",
+        "mtimeNs": "1793968329291707962",
+        "ctimeNs": "1793968329291707962"
+      }
+    }
+  ],
+  "childPid": 54911,
+  "exitCode": 1,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "icon-editor-native-job-boundary-red-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-native-job-boundary-red-01-stdout.txt",
+    "bytes": 1032,
+    "sha256": "0e707a3638c49dabbf1b2f686631e186cdf3d83664f479fa922e2744a6185d97",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524963002",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1032",
+      "mtimeNs": "1793968329761582665",
+      "ctimeNs": "1793968329761582665"
+    }
+  },
+  "stderr": {
+    "name": "icon-editor-native-job-boundary-red-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-native-job-boundary-red-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524963003",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793968329766621982",
+      "ctimeNs": "1793968329766645731"
+    }
+  }
+}

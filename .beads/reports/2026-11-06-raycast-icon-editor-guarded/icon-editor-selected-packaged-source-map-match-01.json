@@ -1,0 +1,192 @@
+{
+  "schema": "selected-packaged-source-map-match/v1",
+  "sourceCheckpoint": "bc11b9413c6341d1c43bf0193b0b9692495ff26f",
+  "asar": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37176226,
+    "sha256": "b88bea9c5e4d0b9d9802ef2b782ac4a43c094631c927359b17a364d065932ffc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524649005",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37176226",
+      "mtimeNs": "1793955965444236279",
+      "ctimeNs": "1793955965444236279"
+    }
+  },
+  "maps": [
+    {
+      "member": "dist/launcher.js.map",
+      "bytes": 2207986,
+      "sha256": "e8d8a8b01a271c54d2d8bdb2c41883399f4526ea266e519e027d921304a5f965"
+    },
+    {
+      "member": "dist/launcher-preload.cjs.map",
+      "bytes": 510250,
+      "sha256": "1dc577e6c48631d1eb233fb28927563e05d790d9a0d1ab7f7b95bbd1ccdb476b"
+    }
+  ],
+  "rows": [
+    {
+      "path": "src/launcher-extension-appearances.ts",
+      "member": "dist/launcher.js.map",
+      "sourceBytes": 3973,
+      "sourceSha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050908",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3973",
+        "mtimeNs": "1793572079736010823",
+        "ctimeNs": "1793572079736010823"
+      }
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "member": "dist/launcher.js.map",
+      "sourceBytes": 146129,
+      "sourceSha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "281802842",
+        "uid": "501",
+        "mode": "33188",
+        "size": "146129",
+        "mtimeNs": "1793438601307932072",
+        "ctimeNs": "1793438601307932072"
+      }
+    },
+    {
+      "path": "src/user-raycast-extension-appearance-contract.ts",
+      "member": "dist/launcher.js.map",
+      "sourceBytes": 2081,
+      "sourceSha256": "66d759b772df9042876ec644a9ce63eaa535ce0f9d40707d1c487c8eab6ef326",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050909",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2081",
+        "mtimeNs": "1793360759727901649",
+        "ctimeNs": "1793360759727901649"
+      }
+    },
+    {
+      "path": "src/user-raycast-symbol-picker-contract.ts",
+      "member": "dist/launcher.js.map",
+      "sourceBytes": 6823,
+      "sourceSha256": "8042600ed30cbd8875f64439e3db95d40be4873ef32f620ad8cfc3d836d5a6ac",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519132762",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6823",
+        "mtimeNs": "1793371165703715725",
+        "ctimeNs": "1793371165703715725"
+      }
+    },
+    {
+      "path": "src/launcher-user-raycast-extension-appearance.ts",
+      "member": "dist/launcher.js.map",
+      "sourceBytes": 27351,
+      "sourceSha256": "e117495a93febecf46ddf49775e6ee76b3a2f2292d279fa498bfab3af63279ba",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519137427",
+        "uid": "501",
+        "mode": "33188",
+        "size": "27351",
+        "mtimeNs": "1793373370108035365",
+        "ctimeNs": "1793373370108035365"
+      }
+    },
+    {
+      "path": "src/launcher.ts",
+      "member": "dist/launcher.js.map",
+      "sourceBytes": 83986,
+      "sourceSha256": "86fdcf5f67a9518fd8768800b23ad2c6c0f572313df7622c668852305160b72b",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "234882354",
+        "uid": "501",
+        "mode": "33188",
+        "size": "83986",
+        "mtimeNs": "1793380982562346797",
+        "ctimeNs": "1793380982562346797"
+      }
+    },
+    {
+      "path": "src/launcher-extension-appearances.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "sourceBytes": 3973,
+      "sourceSha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050908",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3973",
+        "mtimeNs": "1793572079736010823",
+        "ctimeNs": "1793572079736010823"
+      }
+    },
+    {
+      "path": "src/user-raycast-extension-appearance-contract.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "sourceBytes": 2081,
+      "sourceSha256": "66d759b772df9042876ec644a9ce63eaa535ce0f9d40707d1c487c8eab6ef326",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050909",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2081",
+        "mtimeNs": "1793360759727901649",
+        "ctimeNs": "1793360759727901649"
+      }
+    },
+    {
+      "path": "src/user-raycast-symbol-picker-contract.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "sourceBytes": 6823,
+      "sourceSha256": "8042600ed30cbd8875f64439e3db95d40be4873ef32f620ad8cfc3d836d5a6ac",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519132762",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6823",
+        "mtimeNs": "1793371165703715725",
+        "ctimeNs": "1793371165703715725"
+      }
+    },
+    {
+      "path": "src/launcher-preload-bridge.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "sourceBytes": 49083,
+      "sourceSha256": "e1c15fe1e3a99a8badc3756a2d5bc1938bf2e78e95d2be1f27184a90b40a2bb1",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "234882344",
+        "uid": "501",
+        "mode": "33188",
+        "size": "49083",
+        "mtimeNs": "1793437748173234469",
+        "ctimeNs": "1793437748173234469"
+      }
+    }
+  ],
+  "selectedSourceBodiesMatch": true,
+  "mainSourceMapPresent": false,
+  "unmappedHostSource": [
+    "src/main.ts",
+    "src/launcher-extension-icons.ts",
+    "src/launcher-extension-icon-assets.ts"
+  ],
+  "wholeBuildCurrentHeadClaimed": false,
+  "appExecuted": false,
+  "note": "Seven selected renderer/preload bodies match the sealed embedded map contents. Earlier draft incorrectly expected a Host-only module in renderer maps, failed before saving, and is not a product/test failure. Main provenance is not inferred from source maps."
+}

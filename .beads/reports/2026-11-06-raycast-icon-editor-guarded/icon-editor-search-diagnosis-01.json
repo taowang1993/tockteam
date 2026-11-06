@@ -1,0 +1,110 @@
+{
+  "kind": "private-readonly-search-diagnosis",
+  "privateInstallEnabled": true,
+  "commands": [
+    {
+      "command": "show",
+      "mode": "view",
+      "launch": {
+        "digest": "23e97ff33e50f81a72f4b17127aebecda69770540e5b87db3eb15877dc84a2ed",
+        "command": "show",
+        "title": "Inherited Icon Command",
+        "arguments": []
+      },
+      "inheritsExtensionIcon": true
+    },
+    {
+      "command": "own",
+      "mode": "view",
+      "launch": {
+        "digest": "23e97ff33e50f81a72f4b17127aebecda69770540e5b87db3eb15877dc84a2ed",
+        "command": "own",
+        "title": "Own Icon Command",
+        "arguments": []
+      },
+      "artworkBytes": 105,
+      "inheritsExtensionIcon": false
+    }
+  ],
+  "results": [
+    {
+      "engine": "fuzzysort",
+      "query": "Icon Command",
+      "matches": [
+        {
+          "id": "user-raycast:legacy:own",
+          "name": "Own Icon Command"
+        },
+        {
+          "id": "user-raycast:legacy:show",
+          "name": "Inherited Icon Command"
+        }
+      ]
+    },
+    {
+      "engine": "fuzzysort",
+      "query": "Inherited Icon Command",
+      "matches": [
+        {
+          "id": "user-raycast:legacy:show",
+          "name": "Inherited Icon Command"
+        }
+      ]
+    },
+    {
+      "engine": "fuzzysort",
+      "query": "Own Icon Command",
+      "matches": [
+        {
+          "id": "user-raycast:legacy:own",
+          "name": "Own Icon Command"
+        }
+      ]
+    },
+    {
+      "engine": "Fuse.js",
+      "query": "Icon Command",
+      "matches": [
+        {
+          "id": "user-raycast:legacy:own",
+          "name": "Own Icon Command"
+        },
+        {
+          "id": "user-raycast:legacy:show",
+          "name": "Inherited Icon Command"
+        }
+      ]
+    },
+    {
+      "engine": "Fuse.js",
+      "query": "Inherited Icon Command",
+      "matches": [
+        {
+          "id": "user-raycast:legacy:show",
+          "name": "Inherited Icon Command"
+        },
+        {
+          "id": "user-raycast:legacy:own",
+          "name": "Own Icon Command"
+        }
+      ]
+    },
+    {
+      "engine": "Fuse.js",
+      "query": "Own Icon Command",
+      "matches": [
+        {
+          "id": "user-raycast:legacy:own",
+          "name": "Own Icon Command"
+        },
+        {
+          "id": "user-raycast:legacy:show",
+          "name": "Inherited Icon Command"
+        }
+      ]
+    }
+  ],
+  "profileInputsUnchanged": true,
+  "noCommandImportedOrExecuted": true,
+  "noNativeOrAppOrOSProcessControl": true
+}

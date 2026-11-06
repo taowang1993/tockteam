@@ -1,0 +1,263 @@
+{
+  "schema": "packaged-icon-editor-publication/v1",
+  "sourceRevision": "e5b9452055749c2344ed8bfaf2dcc98c40b1faa0",
+  "wholeGoalComplete": false,
+  "rawReceiptsCopied": false,
+  "rawReceiptPins": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/result.json",
+      "bytes": 59898,
+      "sha256": "47caef321f9b444b4524b982311f0ebbc06975b553c6d7f10f53cf7bb147ab94"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-nJpChO/supervisor-result.json",
+      "bytes": 24433,
+      "sha256": "1d7876d5c4fc03300010a5c717388d6edf5b72ae98cc5c1ab51411c6a3cad074"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 41405,
+      "sha256": "43fe265ea61deb09fbb5a76c37fceb83b8563ee88b584c27fa72287956994c30",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "41405",
+        "mtimeNs": "1793968474882853823",
+        "ctimeNs": "1793968474882853823"
+      }
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 42794,
+      "sha256": "2a00c0bdcf16d5be74e758f03633d5daee66e9ff0c5da829c50d81cbc3b32244",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576966",
+        "uid": "501",
+        "mode": "33188",
+        "size": "42794",
+        "mtimeNs": "1793968329291707962",
+        "ctimeNs": "1793968329291707962"
+      }
+    },
+    {
+      "path": "scripts/raycast-icon-editor-proof-scene.mjs",
+      "bytes": 25671,
+      "sha256": "e60f9e6355f4681a3c45c140b0b78f0f51555f7551624a80a86d069560a87925",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524963035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "25671",
+        "mtimeNs": "1793970582423442671",
+        "ctimeNs": "1793970582423442671"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "report.md",
+      "source": "Root reviewed report text",
+      "bytes": 6787,
+      "sha256": "d459b47d685651d99baaa378b91c83aace48e6a962a580c7526e22fc96ec73b3"
+    },
+    {
+      "path": "final-inspection-02.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-guarded-final-inspection-02.json",
+      "bytes": 15301,
+      "sha256": "e4d3d057cb66a17e1790146d47333a3d12acd283d8d47282fb7ef87e3ec328a1"
+    },
+    {
+      "path": "icon-editor-guarded-final-review-01.md",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-guarded-final-review-01.md",
+      "bytes": 2106,
+      "sha256": "cc2524732eb487b950caa6a93a1290a997cc17319ae6f3013750c34a98e2e6cc"
+    },
+    {
+      "path": "icon-editor-selected-packaged-source-map-match-01.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-selected-packaged-source-map-match-01.json",
+      "bytes": 6274,
+      "sha256": "88a5b45ff9fe9a564f744a75e81bcc4e2cdfe52de8d5e095d0cd972529d47256"
+    },
+    {
+      "path": "icon-editor-preserved-proof-behavior-01.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-preserved-proof-behavior-01.json",
+      "bytes": 1240,
+      "sha256": "2bab546ff6fea2263b1574b5c20363c000744630de2c9cab7a078fd5c4de9fd0"
+    },
+    {
+      "path": "launcher-icon-editor-scope-03.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-scope-03.json",
+      "bytes": 24926,
+      "sha256": "7404ed3b868a7266c0f7a841d70807e2b54365125378270b2aaf442c922b7183"
+    },
+    {
+      "path": "icon-editor-root-prelaunch-review-03.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-root-prelaunch-review-03.json",
+      "bytes": 1219,
+      "sha256": "d770366cc93979d5e68104c5937d5366b4d9ef2964fe98602208c4f3c14c850f"
+    },
+    {
+      "path": "icon-editor-guarded-prelaunch-review-01.md",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-guarded-prelaunch-review-01.md",
+      "bytes": 1785,
+      "sha256": "7a653e1bf474f65c91afdeee24026857114b0a10fcd94cdfffb488446da5d77b"
+    },
+    {
+      "path": "icon-editor-guarded-selector-review-02.md",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-guarded-selector-review-02.md",
+      "bytes": 834,
+      "sha256": "eb91a34cf0f6a6452da9c719ffbf215aac14081d9a47991aaec08d936107e405"
+    },
+    {
+      "path": "icon-editor-guarded-enable-wait-review-03.md",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-guarded-enable-wait-review-03.md",
+      "bytes": 781,
+      "sha256": "eabf9d78af1d9630ae985204c29a281d2220bd914b492175b220c470218973e1"
+    },
+    {
+      "path": "icon-editor-scene-focused-03-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-focused-03-result.json",
+      "bytes": 2963,
+      "sha256": "66d973ebb4c2a593ff3e8bd92429ab941527b5469713491611fab4864e217418"
+    },
+    {
+      "path": "icon-editor-scene-types-03-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-types-03-result.json",
+      "bytes": 2939,
+      "sha256": "c8c24ebdfcb74c19a8e0dbb26b706eda122773d5d9c43ef825f35051f99b68b8"
+    },
+    {
+      "path": "icon-editor-scene-syntax-03-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-syntax-03-result.json",
+      "bytes": 2925,
+      "sha256": "7223ecd0b1224f651ecc327f2a9b8b665fc644b1a14d703ca1ee7e75b51d1302"
+    },
+    {
+      "path": "icon-editor-scene-policy-red-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-policy-red-01-result.json",
+      "bytes": 2657,
+      "sha256": "badfc812af560a8a1433396aad7ed99265fc77f42fd1ba2066af426f42e40831"
+    },
+    {
+      "path": "icon-editor-scene-policy-green-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-policy-green-01-result.json",
+      "bytes": 2663,
+      "sha256": "6e0a03149251bae6d72a000e64fd4c903c4a256e50f7be59ac2d47d115503379"
+    },
+    {
+      "path": "icon-editor-native-job-boundary-red-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-native-job-boundary-red-01-result.json",
+      "bytes": 2680,
+      "sha256": "a63cfcde2c4c5803a0a311d40263fcd821eca15e6c175c23ea243ae82e4e8575"
+    },
+    {
+      "path": "icon-editor-native-job-boundary-green-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-native-job-boundary-green-01-result.json",
+      "bytes": 2686,
+      "sha256": "e4cbff9bc75a18afdeeaf06b27766641f8902c9446ac6407563e7036b1c1640c"
+    },
+    {
+      "path": "icon-editor-scene-cli-mixed-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-cli-mixed-01-result.json",
+      "bytes": 2649,
+      "sha256": "02f870652835af250af6cbd704c5fd2ee07431a22cce9fbb0c3011c0e8259381"
+    },
+    {
+      "path": "icon-editor-scene-cli-installed-01-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-cli-installed-01-result.json",
+      "bytes": 2675,
+      "sha256": "f54350dac22f878b0501e91694ab08896887e9c523f8e655ecc3b9f634f1d23d"
+    },
+    {
+      "path": "launcher-icon-editor-terminal-01.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-terminal-01.json",
+      "bytes": 739,
+      "sha256": "0172cdbe9e6767b60a45d764a1695b3d2c216754deca08c52c9f0236bf915bbd"
+    },
+    {
+      "path": "launcher-icon-editor-terminal-02.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-terminal-02.json",
+      "bytes": 1085,
+      "sha256": "e357452d26ae004dd2dbe965e108139ac29fd3a2590d678ac1b1ee52aa4e11bc"
+    },
+    {
+      "path": "launcher-icon-editor-terminal-03.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-icon-editor-terminal-03.json",
+      "bytes": 1213,
+      "sha256": "73f43ae64c33e626b95056fffd5995753622eeaba51aace35dcfb6d847284fe5"
+    },
+    {
+      "path": "icon-editor-search-diagnosis-01.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-search-diagnosis-01.json",
+      "bytes": 2525,
+      "sha256": "d3d1a7e5cb620f3f0f956079708f9e6b8d1429273bbe19d2e27905fe207991e1"
+    },
+    {
+      "path": "icon-editor-scene-focused-03-stdout.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-focused-03-stdout.txt",
+      "bytes": 4249,
+      "sha256": "ba5cfe2f0f1b16b2fd611b1ac97db65dfaa741d79980a9b1fa8d7bfaf2573525"
+    },
+    {
+      "path": "icon-editor-scene-focused-03-stderr.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-focused-03-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "icon-editor-scene-types-03-stdout.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-types-03-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "icon-editor-scene-types-03-stderr.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-types-03-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "icon-editor-scene-syntax-03-stdout.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-syntax-03-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "icon-editor-scene-syntax-03-stderr.txt",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-scene-syntax-03-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaged-icon-editor-saved-red.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-saved-red.png",
+      "bytes": 463597,
+      "sha256": "ab01aa5dbf8e282d2d2b3e35a82fba69457d203900b0c977705046e4b8089666"
+    },
+    {
+      "path": "packaged-icon-editor-preferences-hidden.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-preferences-hidden.png",
+      "bytes": 631171,
+      "sha256": "bd0d4041b774947d66b779780b3ce4d2e419dcd9278e69ba61574ee28e6d0c93"
+    },
+    {
+      "path": "packaged-icon-editor-enabled-results.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-enabled-results.png",
+      "bytes": 463612,
+      "sha256": "9a50e175813bf431c4a3d15ae4fcfbe96bb3224c62eea5e05d45c4f1bd88a4ae"
+    },
+    {
+      "path": "packaged-icon-editor-original-results.png",
+      "source": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/unpublished/packaged-icon-editor-original-results.png",
+      "bytes": 463868,
+      "sha256": "50f4bd652d8eced089f95c9c890a45735128787a6b5d6f843e8fecfde50b1b6b"
+    }
+  ],
+  "fileCountIncludingManifest": 34
+}

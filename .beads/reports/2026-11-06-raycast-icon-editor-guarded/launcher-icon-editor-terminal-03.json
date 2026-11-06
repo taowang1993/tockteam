@@ -1,0 +1,34 @@
+{
+  "retiredExecSession": 87273,
+  "retiredWorker": 60020,
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-XASALw/result.json",
+    "bytes": 59898,
+    "sha256": "47caef321f9b444b4524b982311f0ebbc06975b553c6d7f10f53cf7bb147ab94"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-icon-editor-supervision.noindex-nJpChO/supervisor-result.json",
+    "bytes": 24433,
+    "sha256": "1d7876d5c4fc03300010a5c717388d6edf5b72ae98cc5c1ab51411c6a3cad074"
+  },
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "allFourOriginalImagesRootInspected": true,
+  "successInspection": {
+    "name": "icon-editor-guarded-final-inspection-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-guarded-final-inspection-02.json",
+    "bytes": 15301,
+    "sha256": "e4d3d057cb66a17e1790146d47333a3d12acd283d8d47282fb7ef87e3ec328a1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524974566",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15301",
+      "mtimeNs": "1793971334731082784",
+      "ctimeNs": "1793971334731082784"
+    }
+  },
+  "earlyBackConcernIssue": "tockteam-qwzg.8.13.8.2",
+  "wholeGoalComplete": false
+}
