@@ -1,0 +1,545 @@
+{
+  "startedAt": "2026-11-06T19:31:31.756Z",
+  "sourceRevision": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+    "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "5fd038787bc1aea4322075ab993d7a81734d59ef6e023eedf8044de84f943e03",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3101943222
+    }
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeOwnerOnly": true,
+  "nativeOwnerModule": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+    "bytes": 12664,
+    "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598510",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12664",
+      "mtimeNs": "1793992376789506855",
+      "ctimeNs": "1793992376789506855"
+    }
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 91116,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=60755",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-06T19:31:59.862Z",
+        "focusReadyAfterMs": 808,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-06T19:31:31.799Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-06T19:31:31.830Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-06T19:31:59.829Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-06T19:32:06.280Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0004.json"
+    },
+    {
+      "phase": "native-owner-first-state-check",
+      "sequence": 5,
+      "recordedAt": "2026-11-06T19:32:06.280Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0005.json"
+    },
+    {
+      "phase": "native-owner-invalidation-jobs",
+      "sequence": 6,
+      "recordedAt": "2026-11-06T19:32:06.323Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0006.json"
+    },
+    {
+      "phase": "native-owner-drawing-jobs",
+      "sequence": 7,
+      "recordedAt": "2026-11-06T19:32:06.323Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 8,
+      "recordedAt": "2026-11-06T19:32:06.491Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 9,
+      "recordedAt": "2026-11-06T19:32:06.563Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 10,
+      "recordedAt": "2026-11-06T19:32:06.596Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0010.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 11,
+      "recordedAt": "2026-11-06T19:32:06.627Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0011.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 12,
+      "recordedAt": "2026-11-06T19:32:06.705Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0012.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 13,
+      "recordedAt": "2026-11-06T19:32:06.719Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0013.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 14,
+      "recordedAt": "2026-11-06T19:32:44.409Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0014.json"
+    }
+  ],
+  "firstRun": {
+    "installed": false,
+    "enabled": false,
+    "ownedRaycastChildren": 0
+  },
+  "failureVisibleText": "TockLauncher\nSearch TockTeam\nCommands\nBrowse TockTeam extensions\nTockLauncher Command\n⌘\n1\nCenter TockLauncher window\nTockLauncher Command\n⌘\n2\nDisable Hotkey\nTockLauncher Command\n⌘\n3\nOpen TockTeam settings\nTockLauncher Command\n⌘\n4\nQuit TockTeam\nTockLauncher Command\n⌘\n5\nRescan Extensions\nTockLauncher Command\n⌘\n6\nTockCoder\nOpen the TockTeam coding workspace\n⌘\n7\nTockTutor\nOpen the TockTeam notes workspace\n⌘\n8\nApplications\nAbout This Mac\nApplication\n⌘\n9\nAccessibility Reader\nApplication\nAccessibilityUIServer\nApplication\nActivity Monitor\nApplication\nAddPrinter\nApplication\nAddressBookUrlForwarder\nApplication\nAirPlayUIAgent\nApplication\nAirPort Base Station Agent\nApplication\nAirPort Utility\nApplication\nAOSUIPrefPaneLauncher\nApplication\nApp Store\nApplication\nApple Diagnostics\nApplication\nAppleScript Utility\nApplication\nApps\nApplication\nArchive Utility\nApplication\nARDAgent\nApplication\nAstar\nApplication\nAudio MIDI Setup\nApplication\nAutomator\nApplication\nAutomator Application Stub\nApplication\nAutomator Installer\nApplication\nAVB Configuration\nApplication\nBatteries\nApplication\nBluetooth File Exchange\nApplication\nBluetoothSetupAssistant\nApplication\nBluetoothUIServer\nApplication\nBluetoothUIService\nApplication\nBooks\nApplication\nBoot Camp Assistant\nApplication\nCalculator\nApplication\nCalendar\nApplication\nCalendarFileHandler\nApplication\nCaptive Network Assistant\nApplication\nCertificate Assistant\nApplication\nChatGPT\nApplication\nChess\nApplication\nClock\nApplication\nColorSync Utility\nApplication\nConsole\nApplication\nContacts\nApplication\nControlCenter\nApplication\nControlStrip\nApplication\nBrowse TockTeam extensions\nLocal Extensions\n\n212 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK",
+  "failureOutput": "\nDebugger listening on ws://127.0.0.1:60756/a2808ec4-39ce-4125-a38c-bddf0d56e5ca\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:60756/a2808ec4-39ce-4125-a38c-bddf0d56e5ca\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:60755/devtools/browser/46cbb68e-6479-4e09-ae37-269b0efe3080\nDebugger attached.\nDebugger ending on ws://127.0.0.1:60756/a2808ec4-39ce-4125-a38c-bddf0d56e5ca\nFor help, see: https://nodejs.org/en/docs/inspector\n",
+  "failure": "AssertionError [ERR_ASSERTION]: Packaged native drawing jobs failed\n+ actual - expected\n\n+ {\n+   columnNumber: 0,\n+   exception: {\n+     className: 'TypeError',\n+     description: 'TypeError: A dynamic import callback was not specified.\\n' +\n+       '    at importModuleDynamicallyCallback (node:internal/modules/esm/utils:279:9)\\n' +\n+       '    at verifyPackagedNativeOwner (<anonymous>:42:83)\\n' +\n+       '    at <anonymous>:93:3',\n+     objectId: '1888246368553060036.1.1',\n+     subtype: 'error',\n+     type: 'object'\n+   },\n+   exceptionId: 1,\n+   lineNumber: 0,\n+   text: 'Uncaught (in promise) TypeError: A dynamic import callback was not specified.'\n+ }\n- undefined\n\n    at evaluateOwnedNativeMain (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:287:14)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at Module.runNativeOwnerProof (file:///Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs:171:18)\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:300:1198)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:297:7)",
+  "processTree": [
+    {
+      "pid": 91116,
+      "parent": 90905,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:31:59 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --remote-debugging-address=127.0.0.1 --remote-debugging-port=60755 --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 91128,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:00 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,12868818022101243253,10639554283388501556,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17261557536234186501,1347764986051362698,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 91129,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:00 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data --shared-files --field-trial-handle=1718379636,r,12868818022101243253,10639554283388501556,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17261557536234186501,1347764986051362698,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=39"
+    },
+    {
+      "pid": 91130,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:00 2026",
+      "command": "/usr/bin/tar xf - -C /private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data/tmp/tockteam-trusted-raycast-82YIT9"
+    },
+    {
+      "pid": 91132,
+      "parent": 91116,
+      "group": 91132,
+      "birth": "Sat Nov  7 03:32:00 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 91134,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:00 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 91139,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:01 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 91176,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 91177,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=60755 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780659795127 --launch-time-ticks=4212864666059 --shared-files --field-trial-handle=1718379636,r,12868818022101243253,10639554283388501556,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17261557536234186501,1347764986051362698,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=88"
+    },
+    {
+      "pid": 91362,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91363,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91364,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91365,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91366,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91367,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91368,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91369,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91432,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91433,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91434,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91435,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91436,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91437,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91438,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91439,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 91444,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:04 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=60755 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780659795127 --launch-time-ticks=4212865110353 --shared-files --field-trial-handle=1718379636,r,12868818022101243253,10639554283388501556,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17261557536234186501,1347764986051362698,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=89"
+    },
+    {
+      "pid": 91652,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 91654,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 91655,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 91656,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 91657,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 91741,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91742,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91743,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91744,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91745,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91746,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91747,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91748,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91830,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91909,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91910,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91911,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91912,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91913,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91914,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91915,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91916,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 91923,
+      "parent": 91116,
+      "group": 91116,
+      "birth": "Sat Nov  7 03:32:05 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=60755 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=9 --time-ticks-at-unix-epoch=-1789780659795127 --launch-time-ticks=4212866051389 --shared-files --field-trial-handle=1718379636,r,12868818022101243253,10639554283388501556,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17261557536234186501,1347764986051362698,4 --trace-process-track-uuid=3190708994745248135 --seatbelt-client=95"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-06T19:32:47.252Z"
+}

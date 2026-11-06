@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "native-owner-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-02.json",
+    "bytes": 57496,
+    "sha256": "b38620cd4583ac36771088c29a433701396b32eca4767517020fec47e0b06782",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603233",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57496",
+      "mtimeNs": "1793994091690188400",
+      "ctimeNs": "1793994091690188400"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-supervision.noindex-AqXIhj/supervisor-result.json",
+    "bytes": 25013,
+    "sha256": "aa8b6922e306bb0455a340b0f3f52b2b675750092b3cf7655cfb49ee8d98c220",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525606139",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25013",
+      "mtimeNs": "1793994512853391786",
+      "ctimeNs": "1793994512853391786"
+    }
+  },
+  "complete": true,
+  "finishedAt": "2026-11-06T19:48:33.073Z",
+  "externalToolExitZeroStillRequired": true,
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "private-native-owner-module-build/v1",
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+    "bytes": 12664,
+    "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598510",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12664",
+      "mtimeNs": "1793992376789506855",
+      "ctimeNs": "1793992376789506855"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd",
+  "sourceRevision": "cf422715e776313f4d17ea89d628f6c06e6edbfe",
+  "sourceFiles": 9,
+  "sourceBytes": 49059,
+  "outputFiles": 9,
+  "outputBytes": 49801,
+  "allSourcesAndCompilerUnchanged": true,
+  "transpileDiagnostics": [],
+  "compiledImportClosureVerified": true,
+  "plainNodeFactoryRefusedBeforeNativeLoad": true,
+  "sourceAndIndexClean": true,
+  "appLaunchPerformed": false,
+  "nativeLoaded": false,
+  "wholeGoalComplete": false
+}

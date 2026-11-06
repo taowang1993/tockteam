@@ -1,0 +1,157 @@
+{
+  "schema": "private-native-owner-launch-independent-review/v2",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "sourceRevision": "4bfac8f9807a9c95fd37057f6d756234ee212932",
+  "scopePin": {
+    "name": "native-owner-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-02.json",
+    "bytes": 57496,
+    "sha256": "b38620cd4583ac36771088c29a433701396b32eca4767517020fec47e0b06782",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603233",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57496",
+      "mtimeNs": "1793994091690188400",
+      "ctimeNs": "1793994091690188400"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-owner-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-02.mjs",
+    "bytes": 8303,
+    "sha256": "43ebfd19712bda508b92cbc75d4c40778398b260a9b17b49be576d630a1373d7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603234",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8303",
+      "mtimeNs": "1793994091694340270",
+      "ctimeNs": "1793994091694340270"
+    }
+  },
+  "controller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+    "bytes": 8138,
+    "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524619061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8138",
+      "mtimeNs": "1793942367100085034",
+      "ctimeNs": "1793942367100085034"
+    }
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs",
+    "bytes": 1571,
+    "sha256": "a6284fcff9433863955748c31459df46656effe2b1c8e0090ddc26b295c298b0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524550693",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1571",
+      "mtimeNs": "1793942070560124147",
+      "ctimeNs": "1793942070560124147"
+    }
+  },
+  "sourceReviewPin": {
+    "name": "native-owner-source-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-review-02.json",
+    "bytes": 3700,
+    "sha256": "2647eadbd9e26ab139bc1878ebd0189ca1a89c7bc34a0774a31a3f28bb206aec"
+  },
+  "rootReviewPin": {
+    "name": "native-owner-launch-root-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-root-review-02.json",
+    "bytes": 2137,
+    "sha256": "26dd80a7d661c20fed6ce034b1fcca53e29182193740a56345f3994800c9b9c3"
+  },
+  "sourceRootReviewPin": {
+    "name": "native-owner-source-root-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-root-review-02.json",
+    "bytes": 2361,
+    "sha256": "deed00bc145f9d43ff27a2b49d83e844f3c629a2cdc357fb3fbba6a31423616c"
+  },
+  "privatePackageProofPin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+    "bytes": 2878,
+    "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39"
+  },
+  "privateTranspiledModulePin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+    "bytes": 12664,
+    "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157"
+  },
+  "sourceMapBindingPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-production-source-map-binding-01.json",
+    "bytes": 3217,
+    "sha256": "83a0c78970843e75730724351f56fcf29a8406ba8b70f3ac556f5c99c55c1f83"
+  },
+  "loaderFixReceiptPin": {
+    "name": "native-owner-inspector-loader-fix-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-inspector-loader-fix-01.json",
+    "bytes": 2004,
+    "sha256": "b8217739c7f9f5d1160d70c1678f22fdabd2a893485ae73a94d198a93e10e862"
+  },
+  "failedRunAdmissionPin": {
+    "name": "native-owner-failed-run-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-failed-run-admission-01.json",
+    "bytes": 2550,
+    "sha256": "6d9103fc389d5ed767523d4f39af2c58cb488935653625ceb764ecb59a2f7775"
+  },
+  "scopeReviewGo": true,
+  "appLaunchGo": true,
+  "rootFinalGoStillRequired": true,
+  "materialFindings": 0,
+  "findings": [],
+  "systemInstallation": false,
+  "globalInput": false,
+  "wholeGoalComplete": false,
+  "deltaChecks": {
+    "newSingleUseScopeAndTemporaryRootBound": true,
+    "newSourceRevisionAndLoaderReviewBound": true,
+    "newLoaderFixAndPriorFailureBound": true,
+    "oldFailureRemainsFailureAndIsNotReplayed": true,
+    "sameSignedPrivatePackageAndTranspiledModuleBound": true,
+    "sameInactiveOwnedAppCdpAndCleanupRoute": true,
+    "sameNativeOwnerOnlyEffectsAndJobCaps": true,
+    "synchronousLoaderFeatureAndNodeVersionExpected": true,
+    "sourceAndControllerLogicOtherwiseUnchanged": true
+  },
+  "limits": {
+    "sessions": 2,
+    "captures": 0,
+    "nativeQueuedJobs": 16,
+    "rendererRequests": 18,
+    "peakPendingNativeJobs": 8,
+    "inputPngFiles": 1,
+    "outputPngFiles": 8,
+    "maximumPngBytes": 65536,
+    "rendererDecodedImageLimit": 8,
+    "syntheticOwnerPredicates": true,
+    "productionUiOwnerLifecycleVerified": false,
+    "literalPackagedRendererClosureExecution": false,
+    "nativeWorkCancelled": false,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "wholeGoalComplete": false
+  },
+  "details": [
+    "Compared with scope 01, wrapper 02 changes only the exact scope pin, single-use GO path, and active/terminal receipt names. The new scope uses a fresh private root and TMPDIR, binds the current committed source and source/root reviews, records the synchronous loader mode, and adds the original failed-run admission and loader-fix evidence among its pinned inputs.",
+    "The prior app attempt remains a strict failure before owner drawing jobs because the inspector context had no dynamic-import callback. The new regression reproduced that failure and passed after switching to feature-gated synchronous require; no post-fix app run is claimed here.",
+    "The same accepted signed package, private transpiled module, inactive own-app/CDP route, preserved HOME, mock Keychain, pre-entry placement, SecurityAgent monitoring, and owned cleanup remain in scope. Effects remain limited to offscreen native owner jobs, with no extension install/execution, menu application, screenshots, or global input.",
+    "This is an independent technical recommendation for Root's separate single-use GO. No app, test, or process query was run by this reviewer."
+  ]
+}

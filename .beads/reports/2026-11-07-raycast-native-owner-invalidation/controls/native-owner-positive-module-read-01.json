@@ -1,0 +1,64 @@
+{
+  "modulePin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+    "bytes": 12664,
+    "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598510",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12664",
+      "mtimeNs": "1793992376789506855",
+      "ctimeNs": "1793992376789506855"
+    }
+  },
+  "positiveMetadataReadPassed": true,
+  "sourceSyntaxChecksPassed": true,
+  "nativeLoaded": false,
+  "appLaunchPerformed": false,
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18222,
+      "sha256": "24e2b3c244c8ed454489aa170e2a174f74fe26efff343e230f28819336811dfd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18222",
+        "mtimeNs": "1793992808379246428",
+        "ctimeNs": "1793992808379246428"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 43977,
+      "sha256": "22e5a4e0f15dd5b2b977d1ac8f5ec6f2e167ba140309feabe63a2ebae5e8b4f0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "43977",
+        "mtimeNs": "1793992749613107349",
+        "ctimeNs": "1793992749613107349"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 2592,
+      "sha256": "8ba7c94dc35e0a2324bfe186cba6b5f2c75e4dce47f680e920f1b6a215738c40",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598535",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2592",
+        "mtimeNs": "1793992563619667425",
+        "ctimeNs": "1793992563619667425"
+      }
+    }
+  ]
+}

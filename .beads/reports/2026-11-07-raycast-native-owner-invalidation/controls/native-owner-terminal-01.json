@@ -1,0 +1,23 @@
+{
+  "scopePin": {
+    "name": "native-owner-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-01.json",
+    "bytes": 49598,
+    "sha256": "5ebddadcd5f387e5e4e8b82b9f890fa442ccb19d75e013d8bd6ef8a91375e971",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599319",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49598",
+      "mtimeNs": "1793993113589727478",
+      "ctimeNs": "1793993113589727478"
+    }
+  },
+  "complete": false,
+  "error": "Error: Packaged-command supervision failed\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:58:33)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///Users/taowang/projects/tockteam/[eval1]:84:98",
+  "finishedAt": "2026-11-06T19:32:47.554Z",
+  "externalToolExitZeroStillRequired": true,
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}

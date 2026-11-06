@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "native-owner-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-01.json",
+    "bytes": 49598,
+    "sha256": "5ebddadcd5f387e5e4e8b82b9f890fa442ccb19d75e013d8bd6ef8a91375e971",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599319",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49598",
+      "mtimeNs": "1793993113589727478",
+      "ctimeNs": "1793993113589727478"
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-review-01.json",
+    "bytes": 4506,
+    "sha256": "8655ff3c33790bd7b961e1735471c5cc37d29fbfc7de997a1723b02f8d88a32c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599486",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4506",
+      "mtimeNs": "1793993415683579900",
+      "ctimeNs": "1793993415683579900"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-supervision.noindex-gtyslf",
+  "startedAt": "2026-11-06T19:30:26.118Z",
+  "activeAtThisObservationOnly": true,
+  "ownInactiveAppOnly": true,
+  "systemInstallation": false
+}

@@ -1,0 +1,11 @@
+✔ native owner proof has an exclusive scene with no extension effects (1.095542ms)
+✔ native owner CLI refuses installation before reading a package (295.422959ms)
+✔ native owner proof refuses plain Node before reading any helper or native file (0.151292ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 623.505541

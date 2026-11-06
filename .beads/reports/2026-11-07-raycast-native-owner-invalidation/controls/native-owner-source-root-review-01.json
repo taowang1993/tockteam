@@ -1,0 +1,124 @@
+{
+  "schema": "private-native-owner-root-source-review/v1",
+  "head": "cf422715e776313f4d17ea89d628f6c06e6edbfe",
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18222,
+      "sha256": "24e2b3c244c8ed454489aa170e2a174f74fe26efff343e230f28819336811dfd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18222",
+        "mtimeNs": "1793992808379246428",
+        "ctimeNs": "1793992808379246428"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 43977,
+      "sha256": "22e5a4e0f15dd5b2b977d1ac8f5ec6f2e167ba140309feabe63a2ebae5e8b4f0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "43977",
+        "mtimeNs": "1793992749613107349",
+        "ctimeNs": "1793992749613107349"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 2592,
+      "sha256": "8ba7c94dc35e0a2324bfe186cba6b5f2c75e4dce47f680e920f1b6a215738c40",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598535",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2592",
+        "mtimeNs": "1793992563619667425",
+        "ctimeNs": "1793992563619667425"
+      }
+    }
+  ],
+  "moduleProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+    "bytes": 12664,
+    "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598510",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12664",
+      "mtimeNs": "1793992376789506855",
+      "ctimeNs": "1793992376789506855"
+    }
+  },
+  "moduleBuild": {
+    "name": "native-owner-module-build-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-module-build-01.json",
+    "bytes": 1039,
+    "sha256": "68a70f5ff5f3185e9fb7b51605428ab309727075c85e1ae60e4f3c741ab35dbf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598511",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1039",
+      "mtimeNs": "1793992376876744806",
+      "ctimeNs": "1793992376876744806"
+    }
+  },
+  "binding": {
+    "name": "native-owner-production-source-map-binding-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-production-source-map-binding-01.json",
+    "bytes": 3217,
+    "sha256": "83a0c78970843e75730724351f56fcf29a8406ba8b70f3ac556f5c99c55c1f83",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599223",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3217",
+      "mtimeNs": "1793992951869926311",
+      "ctimeNs": "1793992951869926311"
+    }
+  },
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "currentMaterialFindings": 0,
+  "findings": [],
+  "rootLiteralReviewPassed": true,
+  "sourceAndRuntimeBoundary": "Reuses the common current owned Main inspector. New exclusive uninstalled scene requires the separately authenticated private helper before package reads and has no extension, install, capture or global-input effect.",
+  "helperLineage": "Private TypeScript6.0.3 CPU transpilation of9 unchanged source modules; compiled runtime closure limited to those9 and four builtins. All9 original bodies match the accepted external Main source map; helper is separate from the packaged closure.",
+  "ownerProtocol": "First8 real native jobs queue synchronously and occupy all8slots; revoke owner before promise continuation and require8 exact stale-owner rejections. Fresh8 occupy all8slots;2 stale-before-native requests must reject currentness rather than native busy/draw failure. All18 renderer promises are tracked and finally settled;16 native jobs finish.",
+  "bounds": {
+    "nativeQueuedJobs": 16,
+    "rendererPromises": 18,
+    "peakNativeJobs": 8,
+    "pngInputs": 1,
+    "pngOutputs": 8,
+    "maximumPngBytes": 65536
+  },
+  "focusedTests": {
+    "passed": 66,
+    "logSha256": "ecb44ec21aac4cb6eb5fce6617e3977ccb0093c4997fddf6f9c75b5300a63bbd"
+  },
+  "strictTypeCheckExitCode": 0,
+  "nativeOwnerProtocolExecuted": false,
+  "ownerInvalidationVerified": false,
+  "nativeWorkCancelled": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "launchApproval": false,
+  "wholeGoalComplete": false
+}

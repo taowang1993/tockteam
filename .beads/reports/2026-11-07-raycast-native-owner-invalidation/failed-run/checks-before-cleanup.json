@@ -1,0 +1,160 @@
+{
+  "startedAt": "2026-11-06T19:31:31.756Z",
+  "sourceRevision": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+    "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "5fd038787bc1aea4322075ab993d7a81734d59ef6e023eedf8044de84f943e03",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3101943222
+    }
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeOwnerOnly": true,
+  "nativeOwnerModule": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+    "bytes": 12664,
+    "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598510",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12664",
+      "mtimeNs": "1793992376789506855",
+      "ctimeNs": "1793992376789506855"
+    }
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 91116,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=60755",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-06T19:31:59.862Z",
+        "focusReadyAfterMs": 808,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": false,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-06T19:31:31.799Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-06T19:31:31.830Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-06T19:31:59.829Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-06T19:32:06.280Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0004.json"
+    },
+    {
+      "phase": "native-owner-first-state-check",
+      "sequence": 5,
+      "recordedAt": "2026-11-06T19:32:06.280Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0005.json"
+    },
+    {
+      "phase": "native-owner-invalidation-jobs",
+      "sequence": 6,
+      "recordedAt": "2026-11-06T19:32:06.323Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0006.json"
+    },
+    {
+      "phase": "native-owner-drawing-jobs",
+      "sequence": 7,
+      "recordedAt": "2026-11-06T19:32:06.323Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 8,
+      "recordedAt": "2026-11-06T19:32:06.491Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 9,
+      "recordedAt": "2026-11-06T19:32:06.563Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/proof-phase-0009.json"
+    }
+  ],
+  "firstRun": {
+    "installed": false,
+    "enabled": false,
+    "ownedRaycastChildren": 0
+  },
+  "failureVisibleText": "TockLauncher\nSearch TockTeam\nCommands\nBrowse TockTeam extensions\nTockLauncher Command\n⌘\n1\nCenter TockLauncher window\nTockLauncher Command\n⌘\n2\nDisable Hotkey\nTockLauncher Command\n⌘\n3\nOpen TockTeam settings\nTockLauncher Command\n⌘\n4\nQuit TockTeam\nTockLauncher Command\n⌘\n5\nRescan Extensions\nTockLauncher Command\n⌘\n6\nTockCoder\nOpen the TockTeam coding workspace\n⌘\n7\nTockTutor\nOpen the TockTeam notes workspace\n⌘\n8\nApplications\nAbout This Mac\nApplication\n⌘\n9\nAccessibility Reader\nApplication\nAccessibilityUIServer\nApplication\nActivity Monitor\nApplication\nAddPrinter\nApplication\nAddressBookUrlForwarder\nApplication\nAirPlayUIAgent\nApplication\nAirPort Base Station Agent\nApplication\nAirPort Utility\nApplication\nAOSUIPrefPaneLauncher\nApplication\nApp Store\nApplication\nApple Diagnostics\nApplication\nAppleScript Utility\nApplication\nApps\nApplication\nArchive Utility\nApplication\nARDAgent\nApplication\nAstar\nApplication\nAudio MIDI Setup\nApplication\nAutomator\nApplication\nAutomator Application Stub\nApplication\nAutomator Installer\nApplication\nAVB Configuration\nApplication\nBatteries\nApplication\nBluetooth File Exchange\nApplication\nBluetoothSetupAssistant\nApplication\nBluetoothUIServer\nApplication\nBluetoothUIService\nApplication\nBooks\nApplication\nBoot Camp Assistant\nApplication\nCalculator\nApplication\nCalendar\nApplication\nCalendarFileHandler\nApplication\nCaptive Network Assistant\nApplication\nCertificate Assistant\nApplication\nChatGPT\nApplication\nChess\nApplication\nClock\nApplication\nColorSync Utility\nApplication\nConsole\nApplication\nContacts\nApplication\nControlCenter\nApplication\nControlStrip\nApplication\nBrowse TockTeam extensions\nLocal Extensions\n\n212 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK",
+  "failureOutput": "\nDebugger listening on ws://127.0.0.1:60756/a2808ec4-39ce-4125-a38c-bddf0d56e5ca\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:60756/a2808ec4-39ce-4125-a38c-bddf0d56e5ca\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:60755/devtools/browser/46cbb68e-6479-4e09-ae37-269b0efe3080\nDebugger attached.\nDebugger ending on ws://127.0.0.1:60756/a2808ec4-39ce-4125-a38c-bddf0d56e5ca\nFor help, see: https://nodejs.org/en/docs/inspector\n",
+  "failure": "AssertionError [ERR_ASSERTION]: Packaged native drawing jobs failed\n+ actual - expected\n\n+ {\n+   columnNumber: 0,\n+   exception: {\n+     className: 'TypeError',\n+     description: 'TypeError: A dynamic import callback was not specified.\\n' +\n+       '    at importModuleDynamicallyCallback (node:internal/modules/esm/utils:279:9)\\n' +\n+       '    at verifyPackagedNativeOwner (<anonymous>:42:83)\\n' +\n+       '    at <anonymous>:93:3',\n+     objectId: '1888246368553060036.1.1',\n+     subtype: 'error',\n+     type: 'object'\n+   },\n+   exceptionId: 1,\n+   lineNumber: 0,\n+   text: 'Uncaught (in promise) TypeError: A dynamic import callback was not specified.'\n+ }\n- undefined\n\n    at evaluateOwnedNativeMain (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:287:14)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at Module.runNativeOwnerProof (file:///Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs:171:18)\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:300:1198)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:297:7)"
+}

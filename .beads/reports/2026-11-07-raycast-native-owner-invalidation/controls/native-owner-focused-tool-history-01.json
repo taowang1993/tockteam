@@ -1,0 +1,22 @@
+{
+  "sessionId": 25382,
+  "terminalExitCode": 0,
+  "retired": true,
+  "neverQueryAgain": true,
+  "returns": [
+    {
+      "chunk_id": "00aea4",
+      "wall_time_seconds": 1.003244792,
+      "session_id": 25382,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "7ec2e7",
+      "wall_time_seconds": 0.000009875,
+      "exit_code": 0,
+      "original_token_count": 313,
+      "output": "{\"phase\":\"focused-terminal\",\"exitCode\":0,\"testLog\":{\"name\":\"native-owner-focused-integration-01.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-focused-integration-01.log\",\"bytes\":6060,\"sha256\":\"ecb44ec21aac4cb6eb5fce6617e3977ccb0093c4997fddf6f9c75b5300a63bbd\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525599192\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6060\",\"mtimeNs\":\"1793992854463900048\",\"ctimeNs\":\"1793992854463900048\"}}}\n{\"phase\":\"types-terminal\",\"exitCode\":0,\"typeLog\":{\"name\":\"native-owner-types-01.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-types-01.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525599197\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1793992862544269099\",\"ctimeNs\":\"1793992862544478731\"}}}\n{\"receipt\":{\"name\":\"native-owner-focused-types-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-focused-types-01.json\",\"bytes\":1460,\"sha256\":\"025fdd1ab615f56b40fc4f3a9f69199bc6c2f4e1923d67a29f8d41c9351cbfee\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525599198\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1460\",\"mtimeNs\":\"1793992862549140502\",\"ctimeNs\":\"1793992862549140502\"}}}\n"
+    }
+  ]
+}

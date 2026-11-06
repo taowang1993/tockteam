@@ -1,0 +1,57 @@
+{
+  "log": {
+    "name": "native-owner-inspector-loader-green-01.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-inspector-loader-green-01.log",
+    "bytes": 754,
+    "sha256": "1cb9901cf7a3273ace4702f4604d42ce076f3e2e94752bc7e2c515ad28582b7c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525602557",
+      "uid": "501",
+      "mode": "33152",
+      "size": "754",
+      "mtimeNs": "1793993806133731071",
+      "ctimeNs": "1793993806133731071"
+    }
+  },
+  "genuineRegressionRedSha256": "0a6136c3ce28fd631e3296e8f3560b1e4eef2afa2d9c994c469a35eeca4ac46d",
+  "regressionPasses": 7,
+  "wholeSerializedHelperTestedInVmWithoutDynamicImportCallback": true,
+  "fakeNativeFileWasInertText": true,
+  "noNativeLoadInRegression": true,
+  "realPrivateProductionHelperRequiredInPlainNode": true,
+  "plainNodeFactoryGuardStillRefused": true,
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18342,
+      "sha256": "0572192d0b858322275cf49520d7758d08c4d15d55ea45674970b7ed84cf9c29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18342",
+        "mtimeNs": "1793993805155330686",
+        "ctimeNs": "1793993805155330686"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 6381,
+      "sha256": "541aeb1f1a681e237cfa88a3d349df1cbec374a70ebe4bc24bf24c4481f56524",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598535",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6381",
+        "mtimeNs": "1793993776586109112",
+        "ctimeNs": "1793993776586109112"
+      }
+    }
+  ],
+  "officialApi": "https://nodejs.org/download/release/v24.20.0/docs/api/modules.html#loading-ecmascript-modules-using-require",
+  "actualAppOwnerProbeStillUnverified": true,
+  "failedRun70055Preserved": true
+}

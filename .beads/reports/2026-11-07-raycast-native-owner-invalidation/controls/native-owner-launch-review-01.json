@@ -1,0 +1,134 @@
+{
+  "schema": "private-native-owner-launch-review/v1",
+  "scopePin": {
+    "name": "native-owner-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-01.json",
+    "bytes": 49598,
+    "sha256": "5ebddadcd5f387e5e4e8b82b9f890fa442ccb19d75e013d8bd6ef8a91375e971",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599319",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49598",
+      "mtimeNs": "1793993113589727478",
+      "ctimeNs": "1793993113589727478"
+    }
+  },
+  "wrapper": {
+    "name": "native-owner-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-01.mjs",
+    "bytes": 8303,
+    "sha256": "18d8d04a017bf3874aa98ef11cf6776ea87be80ef310c64551e158d45871c155",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599320",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8303",
+      "mtimeNs": "1793993113596031367",
+      "ctimeNs": "1793993113596031367"
+    }
+  },
+  "controller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+    "bytes": 8138,
+    "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524619061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8138",
+      "mtimeNs": "1793942367100085034",
+      "ctimeNs": "1793942367100085034"
+    }
+  },
+  "rootReview": {
+    "name": "native-owner-launch-root-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-root-review-01.json",
+    "bytes": 2234,
+    "sha256": "c85958d23583c2058c5de743ecb3a6425a2b32638af210296dfa09f951eb3dca",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599383",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2234",
+      "mtimeNs": "1793993202043163945",
+      "ctimeNs": "1793993202043163945"
+    }
+  },
+  "independentReview": {
+    "name": "native-owner-launch-independent-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-independent-review-01.json",
+    "bytes": 6062,
+    "sha256": "01b68668e6cdc106165f2287df6abe193da313002b8a132ce26811a359d96880",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599475",
+      "uid": "501",
+      "mode": "33188",
+      "size": "6062",
+      "mtimeNs": "1793993379463929754",
+      "ctimeNs": "1793993379463929754"
+    }
+  },
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "appLaunchGo": true,
+  "singleUse": true,
+  "ownInactiveAppOnly": true,
+  "preserveHome": true,
+  "mockKeychainRequired": true,
+  "securityAgentStopThroughCleanupRequired": true,
+  "systemInstallation": false,
+  "globalInput": false,
+  "syntheticOwnerPredicates": true,
+  "productionUiOwnerLifecycleVerified": false,
+  "nativeWorkCancelled": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "sourceRevision": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "expected": {
+    "sourceAsar": "5fd038787bc1aea4322075ab993d7a81734d59ef6e023eedf8044de84f943e03",
+    "nativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "bundleSha256": "960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8",
+    "nativeABI": 6,
+    "nativeConstructorCloses": 2,
+    "sessions": 2,
+    "captures": 0,
+    "extensionInstalls": 0,
+    "extensionExecutions": 0,
+    "nativeMenuApply": false,
+    "nativeDrawing": true,
+    "installed": false,
+    "nativeInputs": 1,
+    "nativeOutputPngs": 8,
+    "paletteColors": 4,
+    "nativeQueuedJobs": 16,
+    "rendererRequests": 18,
+    "nativeSharedSlots": 8,
+    "staleCompletionRefusals": 8,
+    "stalePreNativeRefusals": 2,
+    "fullCapacityRecoveredAfterOwnerRevocation": true,
+    "symbolAndArtworkBusyVerifiedInBothBatches": true,
+    "ownerInvalidationVerified": true,
+    "syntheticOwnerPredicates": true,
+    "productionUiOwnerLifecycleVerified": false,
+    "typedSourceHelperIsSeparateFromPackagedClosure": true,
+    "symbolGlyphIdentityVerified": false,
+    "nativeWorkCancelled": false,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "wholeBuildCurrentHeadClaimed": false,
+    "wholeGoalComplete": false
+  }
+}

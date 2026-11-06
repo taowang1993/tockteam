@@ -1,0 +1,49 @@
+{
+  "files": [
+    "tests/raycast-packaged-desktop-proof.test.ts",
+    "tests/raycast-native-artwork-proof.test.ts",
+    "tests/raycast-native-artwork-fixtures.test.ts",
+    "tests/raycast-native-artwork-pixels.test.ts",
+    "tests/raycast-native-owner-proof.test.ts"
+  ],
+  "tests": {
+    "exitCode": 0,
+    "log": {
+      "name": "native-owner-focused-integration-02.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-focused-integration-02.log",
+      "bytes": 6143,
+      "sha256": "c54951a0a13c29eef8aa86836a493e263652bb18393c96fd38cfd19bccc67c3c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525603032",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6143",
+        "mtimeNs": "1793993852746547000",
+        "ctimeNs": "1793993852746547000"
+      }
+    }
+  },
+  "types": {
+    "exitCode": 0,
+    "log": {
+      "name": "native-owner-types-02.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-types-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525603035",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1793993860779404268",
+        "ctimeNs": "1793993860779449018"
+      }
+    }
+  },
+  "sourceSyntaxExitCode": 0,
+  "appLaunchPerformed": false,
+  "nativeLoaded": false,
+  "fullNativeArtworkMatrix": false
+}

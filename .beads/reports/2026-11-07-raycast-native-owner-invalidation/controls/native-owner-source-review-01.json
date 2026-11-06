@@ -1,0 +1,62 @@
+{
+  "schema": "private-native-owner-source-review/v1",
+  "sourceRevision": "cf422715e776313f4d17ea89d628f6c06e6edbfe",
+  "allThreeReferencesApplied": true,
+  "perspectives": ["code simplification", "security and hardening", "performance optimization"],
+  "disposition": "no material source findings",
+  "materialFindingCount": 0,
+  "findings": [],
+  "launchApproval": false,
+  "reviewedPins": {
+    "nativeOwnerScene": {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18222,
+      "sha256": "24e2b3c244c8ed454489aa170e2a174f74fe26efff343e230f28819336811dfd"
+    },
+    "packagedDesktopProof": {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 43977,
+      "sha256": "22e5a4e0f15dd5b2b977d1ac8f5ec6f2e167ba140309feabe63a2ebae5e8b4f0"
+    },
+    "nativeOwnerTest": {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 2592,
+      "sha256": "8ba7c94dc35e0a2324bfe186cba6b5f2c75e4dce47f680e920f1b6a215738c40"
+    },
+    "transpiledModuleManifest": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+      "bytes": 12664,
+      "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157"
+    },
+    "productionSourceMapBinding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-production-source-map-binding-01.json",
+      "bytes": 3217,
+      "sha256": "83a0c78970843e75730724351f56fcf29a8406ba8b70f3ac556f5c99c55c1f83"
+    }
+  },
+  "reviewSummary": {
+    "sceneModeIsExclusiveAndUninstalled": true,
+    "privateTranspilationClosureIsBounded": true,
+    "thirdPartyRuntimeImports": 0,
+    "nativeAddonIsTheAcceptedPackagedBinary": true,
+    "staleCompletionAndPreNativeGuardsAreExercised": true,
+    "twoEightJobCapacityBatchesAndBusyRefusalsAreExplicit": true,
+    "all18RendererPromisesAreCollectedAndSettled": true,
+    "outputsAreBoundedAndIndependentlyDecoded": true,
+    "syntheticOwnerPredicateNotActualUiLifecycle": true,
+    "nativeWorkCancellationClaimed": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "wholeGoalComplete": false
+  },
+  "verificationReceipts": {
+    "focusedSelectorsPassed": 66,
+    "strictNoEmitExitCode": 0,
+    "reviewerReranChecks": false
+  },
+  "limits": [
+    "This source review is not approval to launch the app; a separate concrete scope and review are required.",
+    "The helper exercises the renderer's supplied currentness callback with synthetic predicates; it does not prove the production UI owner lifecycle or cancel native work.",
+    "The copied TypeScript-to-JavaScript module is bound by its private manifest and mapped source bodies, but is not claimed to be the literal module loaded from the packaged app.",
+    "The run covers bounded star.fill rendering with four tints and artwork using one fixture; it does not establish the full native artwork or symbol compatibility matrix."
+  ]
+}

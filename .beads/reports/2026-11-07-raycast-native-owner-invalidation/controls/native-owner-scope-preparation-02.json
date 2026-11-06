@@ -1,0 +1,55 @@
+{
+  "scopePin": {
+    "name": "native-owner-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-02.json",
+    "bytes": 57496,
+    "sha256": "b38620cd4583ac36771088c29a433701396b32eca4767517020fec47e0b06782",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603233",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57496",
+      "mtimeNs": "1793994091690188400",
+      "ctimeNs": "1793994091690188400"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-owner-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-02.mjs",
+    "bytes": 8303,
+    "sha256": "43ebfd19712bda508b92cbc75d4c40778398b260a9b17b49be576d630a1373d7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603234",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8303",
+      "mtimeNs": "1793994091694340270",
+      "ctimeNs": "1793994091694340270"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-supervision.noindex-AqXIhj",
+  "sourceRevision": "4bfac8f9807a9c95fd37057f6d756234ee212932",
+  "codePins": 90,
+  "currentSourceReview": {
+    "name": "native-owner-source-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-review-02.json",
+    "bytes": 3700,
+    "sha256": "2647eadbd9e26ab139bc1878ebd0189ca1a89c7bc34a0774a31a3f28bb206aec",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603104",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3700",
+      "mtimeNs": "1793993996560956746",
+      "ctimeNs": "1793993996560956746"
+    }
+  },
+  "preservedFailedOwnerRun01": true,
+  "appLaunchPerformed": false,
+  "singleUseGoStillRequired": true,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false
+}

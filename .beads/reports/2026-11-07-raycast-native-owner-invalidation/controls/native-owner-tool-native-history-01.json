@@ -1,0 +1,43 @@
+{
+  "sessionId": 70055,
+  "terminalExitCode": 1,
+  "retired": true,
+  "neverQueryAgain": true,
+  "returns": [
+    {
+      "chunk_id": "bb711d",
+      "wall_time_seconds": 1.003083875,
+      "session_id": 70055,
+      "original_token_count": 143,
+      "output": "{\"phase\":\"native-owner-proof-started\",\"started\":{\"name\":\"native-owner-active-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-active-01.json\",\"bytes\":1167,\"sha256\":\"91cd684a60808867206328dbae4a438fbd01dd7da0970cd69934cf0a22830b9a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525599496\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1167\",\"mtimeNs\":\"1793993426119602063\",\"ctimeNs\":\"1793993426119602063\"}}}\n{\"phase\":\"packaged-command-worker-started\",\"pid\":90905,\"root\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-owner-supervision.noindex-gtyslf\"}\n"
+    },
+    {
+      "chunk_id": "10e648",
+      "wall_time_seconds": 20.003598833,
+      "session_id": 70055,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "a81c4a",
+      "wall_time_seconds": 20.002646,
+      "session_id": 70055,
+      "original_token_count": 67,
+      "output": "{\"phase\":\"starting-composed-private-app\",\"root\":\"/private/tmp/raycast-packaged-desktop.noindex-2H0gKu\",\"privateApp\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app\",\"disposableInstalled\":false}\n"
+    },
+    {
+      "chunk_id": "6e5e65",
+      "wall_time_seconds": 20.003524792,
+      "session_id": 70055,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "8c3831",
+      "wall_time_seconds": 0.000010834,
+      "exit_code": 1,
+      "original_token_count": 683,
+      "output": "{\"phase\":\"terminal\",\"result\":\"/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/result.json\",\"checksPassed\":false,\"cleanupPassed\":true,\"failure\":\"AssertionError [ERR_ASSERTION]: Packaged native drawing jobs failed\\n+ actual - expected\\n\\n+ {\\n+   columnNumber: 0,\\n+   exception: {\\n+     className: 'TypeError',\\n+     description: 'TypeError: A dynamic import callback was not specified.\\\\n' +\\n+       '    at importModuleDynamicallyCallback (node:internal/modules/esm/utils:279:9)\\\\n' +\\n+       '    at verifyPackagedNativeOwner (<anonymous>:42:83)\\\\n' +\\n+       '    at <anonymous>:93:3',\\n+     objectId: '1888246368553060036.1.1',\\n+     subtype: 'error',\\n+     type: 'object'\\n+   },\\n+   exceptionId: 1,\\n+   lineNumber: 0,\\n+   text: 'Uncaught (in promise) TypeError: A dynamic import callback was not specified.'\\n+ }\\n- undefined\\n\\n    at evaluateOwnedNativeMain (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:287:14)\\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at Module.runNativeOwnerProof (file:///Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs:171:18)\\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:300:1198)\\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:297:7)\"}\n{\"phase\":\"packaged-command-supervisor-terminal\",\"terminal\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-owner-supervision.noindex-gtyslf/supervisor-result.json\",\"bytes\":19228,\"sha256\":\"bb6077509bba5b367e2a66d06d4ad844bd032528daa02b856517bdc151dd1d7d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525602267\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"19228\",\"mtimeNs\":\"1793993567550003883\",\"ctimeNs\":\"1793993567550003883\"}},\"success\":false}\n{\"phase\":\"native-owner-proof-terminal\",\"saved\":{\"name\":\"native-owner-terminal-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-terminal-01.json\",\"bytes\":987,\"sha256\":\"80cc8a494297caf289960e5419fc467e927bf4df14640d50af6900e32a5b00e9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525602268\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"987\",\"mtimeNs\":\"1793993567554705644\",\"ctimeNs\":\"1793993567554705644\"}},\"complete\":false,\"error\":\"Error: Packaged-command supervision failed\\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:58:33)\\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at file:///Users/taowang/projects/tockteam/[eval1]:84:98\"}\n"
+    }
+  ]
+}

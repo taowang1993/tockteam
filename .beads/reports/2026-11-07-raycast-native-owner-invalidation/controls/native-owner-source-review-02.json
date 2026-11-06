@@ -1,0 +1,72 @@
+{
+  "schema": "private-native-owner-source-review/v2",
+  "sourceRevision": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "disposition": "no material findings in the loader fix",
+  "materialFindingCount": 0,
+  "findings": [],
+  "launchApproval": false,
+  "pins": {
+    "scene": {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18342,
+      "sha256": "0572192d0b858322275cf49520d7758d08c4d15d55ea45674970b7ed84cf9c29"
+    },
+    "test": {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 6381,
+      "sha256": "541aeb1f1a681e237cfa88a3d349df1cbec374a70ebe4bc24bf24c4481f56524"
+    },
+    "unchangedProofModule": {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 43977,
+      "sha256": "22e5a4e0f15dd5b2b977d1ac8f5ec6f2e167ba140309feabe63a2ebae5e8b4f0"
+    },
+    "privateTranspiledModuleManifest": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+      "bytes": 12664,
+      "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157"
+    },
+    "preservedFailedRunAdmission": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-failed-run-admission-01.json",
+      "bytes": 2550,
+      "sha256": "6d9103fc389d5ed767523d4f39af2c58cb488935653625ceb764ecb59a2f7775"
+    },
+    "loaderFixReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-inspector-loader-fix-01.json",
+      "sha256": "b8217739c7f9f5d1160d70c1678f22fdabd2a893485ae73a94d198a93e10e862"
+    }
+  },
+  "verified": {
+    "onlyLoaderAndRegressionTestChanged": true,
+    "featureGatePrecedesSynchronousRequire": true,
+    "samePrivateRootManifestAndOutputPinsRemainValidated": true,
+    "nativeRequireStillFollowsFactoryConstruction": true,
+    "ownerJobProtocolAndQueueBoundsUnchanged": true,
+    "vmFixtureHasNoDynamicImportCallback": true,
+    "fixtureSentinelThrowsBeforeInertNativeFileCanLoad": true,
+    "regressionRedGreenPreserved": true,
+    "actualOriginalFailureWasImportCallbackBeforeOwnerJobs": true,
+    "originalFailureCleanupAndIntegrityPassed": true,
+    "fixedActualAppOwnerProbeCompleted": false,
+    "reviewerReranTestsOrRuntime": false
+  },
+  "regressionEvidence": {
+    "oldBehaviorRedSha256": "0a6136c3ce28fd631e3296e8f3560b1e4eef2afa2d9c994c469a35eeca4ac46d",
+    "fixedBehaviorGreenSha256": "1cb9901cf7a3273ace4702f4604d42ce076f3e2e94752bc7e2c515ad28582b7c",
+    "greenPasses": 7,
+    "inertNativeFixture": true,
+    "realNativeLoadInFixture": false
+  },
+  "limits": [
+    "The original app run failed before owner drawing jobs because its CDP execution context had no dynamic-import callback. Its failure receipt is retained and not reclassified as a pass.",
+    "The new regression exercises the serialized helper in a VM context without a dynamic-import callback and uses a sentinel factory plus inert .node text; it does not load the actual native addon or prove an app run after this fix.",
+    "Synchronous ESM require is guarded by process.features.require_module. The target runtime and all modules in the graph must support synchronous loading; nodeVersion and the loading mode are now returned for the later app result.",
+    "Owner predicates remain synthetic; production UI owner lifecycle, native-work cancellation, pending-environment teardown, full artwork coverage, and whole-goal completion remain unverified."
+  ]
+}

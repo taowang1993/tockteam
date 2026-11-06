@@ -1,0 +1,40 @@
+{
+  "args": [
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/raycast-native-owner-proof.test.ts"
+  ],
+  "exitCode": 1,
+  "log": {
+    "name": "native-owner-mode-red-01.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-mode-red-01.log",
+    "bytes": 3273,
+    "sha256": "a7d626de7484d9a31ad26432b1ee8ccb7dbff16e9c215bdb04394e8868e38641",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598548",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3273",
+      "mtimeNs": "1793992475505436887",
+      "ctimeNs": "1793992475505436887"
+    }
+  },
+  "testFile": {
+    "bytes": 1231,
+    "sha256": "099f32b11daf219eca76553a8e05684303fcb878a1bf2a9077fb02a612fa648e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598535",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1231",
+      "mtimeNs": "1793992459454795768",
+      "ctimeNs": "1793992459454795768"
+    }
+  },
+  "genuineBehaviourFailures": true,
+  "appLaunchPerformed": false,
+  "nativeLoaded": false
+}

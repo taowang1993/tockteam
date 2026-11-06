@@ -1,0 +1,47 @@
+✔ native owner proof has an exclusive scene with no extension effects (1.216625ms)
+✔ native owner CLI refuses installation before reading a package (295.95325ms)
+✔ native owner proof refuses plain Node before reading any helper or native file (0.320417ms)
+✔ native owner module requires a bounded digest before any filesystem read (0.289375ms)
+✔ native owner module refuses paths outside its private cache before any read (0.132083ms)
+✔ native owner CLI requires its authenticated helper before reading a package (292.803584ms)
+✖ serialized native owner loader works in a context without a dynamic import callback (5.350541ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1126.207125
+
+✖ failing tests:
+
+test at tests/raycast-native-owner-proof.test.ts:52:1
+✖ serialized native owner loader works in a context without a dynamic import callback (5.350541ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Owner proof loader reached the factory/u. Input:
+  
+  'TypeError [ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING]: A dynamic import callback was not specified.'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts:84:5)
+      at Test.run (node:internal/test_runner/test:1404:7)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: A dynamic import callback was not specified.
+        at importModuleDynamicallyCallback (node:internal/modules/esm/utils:280:9)
+        at verifyPackagedNativeOwner (evalmachine.<anonymous>:42:83)
+        at evalmachine.<anonymous>:93:3
+        at Script.runInContext (node:vm:149:12)
+        at Script.runInNewContext (node:vm:154:17)
+        at runInNewContext (node:vm:310:38)
+        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts:80:21)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19)
+        at Test.run (node:internal/test_runner/test:1462:12)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /Owner proof loader reached the factory/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }

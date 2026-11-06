@@ -1,0 +1,82 @@
+✔ creates the asymmetric tight PNG with the requested four quadrant colors (1.840917ms)
+✔ creates the padded and blank fixtures with transparent zero-alpha pixels (0.580917ms)
+✔ creates a CRC-valid header-only malformed PNG for native decoder rejection (0.229042ms)
+✔ returns fresh arrays and independent mutable PNG buffers on every call (0.338709ms)
+✔ rejects symbol artwork whose sampled quadrant orientation is flipped (1.437208ms)
+✔ accepts the full three-artwork and 18-symbol palette (0.761916ms)
+✔ rejects different native-output hashes for trimmed identical artwork (0.390292ms)
+✔ rejects missing, duplicate, and extra output rows (0.247416ms)
+✔ rejects miscentered or incorrectly sized alpha geometry (0.3395ms)
+✔ requires the blank output to be all transparent with null bounds (0.152084ms)
+✔ rejects wrong artwork colors, symbol colors, and non-sRGB rows (0.288666ms)
+✔ rejects malformed palette colors and missing palette entries (0.091334ms)
+✔ native artwork proof selects its own scene without combining app effects (1.044666ms)
+✔ native artwork proof refuses plain Node before reading the native file (0.224083ms)
+✔ native artwork CLI rejects installation before reading a package or launching an app (321.962667ms)
+✔ native owner proof has an exclusive scene with no extension effects (1.170583ms)
+✔ native owner CLI refuses installation before reading a package (311.901125ms)
+✔ native owner proof refuses plain Node before reading any helper or native file (0.322667ms)
+✔ native owner module requires a bounded digest before any filesystem read (0.308916ms)
+✔ native owner module refuses paths outside its private cache before any read (0.140417ms)
+✔ native owner CLI requires its authenticated helper before reading a package (295.32025ms)
+✔ serialized native owner loader works in a context without a dynamic import callback (4.727709ms)
+✔ packaged symbol job proof refuses plain Node before reading files (0.532167ms)
+✔ packaged icon editor proof selects an exclusive scene before launching (0.749125ms)
+✔ packaged image proof selects an exclusive scene before launching (0.218792ms)
+✔ private Mac installation preserves its source and profile through reinstall and forced rollback (38.593ms)
+▶ private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+  ✔ non-private root (1.920125ms)
+  ✔ symlink root (1.49875ms)
+  ✔ replaced owner root (2.148ms)
+✔ private installation rejects non-private, symlinked, or replaced owner roots before touching their data (5.797375ms)
+▶ private installation refuses foreign Applications and Backups entries without deleting them
+  ✔ Applications entry (7.543875ms)
+  ✔ Backups entry (14.483583ms)
+✔ private installation refuses foreign Applications and Backups entries without deleting them (22.260833ms)
+▶ private installation validates source and installed ASAR before reinstall or removal
+  ✔ source payload (13.817125ms)
+  ✔ installed payload (7.765916ms)
+✔ private installation validates source and installed ASAR before reinstall or removal (21.827ms)
+✔ a failed bundle copy preserves the existing private installation and profile (8.088292ms)
+✔ aborting an in-flight bundle copy waits for transaction settlement before owned removal (11.693792ms)
+✔ aborting final validation rolls back to the original private installation (13.326375ms)
+✔ owned removal excludes a new install while its destination validation is pending (9.199083ms)
+✔ packaged native loader refuses plain Node before reading files or scheduling app work (0.182584ms)
+✔ packaged proof progress records phases and detects only new SecurityAgent identities (1.262ms)
+✔ packaged proof progress preserves a replaced evidence root (0.957625ms)
+✔ packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite (0.595ms)
+✔ packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up (0.776916ms)
+✔ packaged proof finalization waits for cleanup and preserves an existing terminal receipt (0.487542ms)
+▶ packaged proof finalization refuses replaced evidence roots after completing process stop
+  ✔ directory (0.818209ms)
+  ✔ symlink (0.924334ms)
+✔ packaged proof finalization refuses replaced evidence roots after completing process stop (1.853458ms)
+▶ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+  ✔ the supervisor stop sees the already persisted event (0.431333ms)
+  ✔ a receipt write failure still interrupts and reaches supervised stop (0.369417ms)
+✔ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt (1.25825ms)
+✔ packaged outer supervision records the consumer phase before stopping during final cleanup (1.824209ms)
+✔ packaged outer supervision keeps recording while a failed consumer stops (21.645542ms)
+▶ packaged outer supervision retains inspection failures when cleanup is absent or fails
+  ✔ omitted / during-stop (21.8085ms)
+  ✔ omitted / terminal-only (0.759084ms)
+  ✔ throws / during-stop (20.633958ms)
+  ✔ throws / terminal-only (0.783125ms)
+✔ packaged outer supervision retains inspection failures when cleanup is absent or fails (44.265417ms)
+▶ packaged cleanup failures still stop and cannot become a successful result
+  ✔ undefined (0.08225ms)
+  ✔ Error: Cleanup failed (0.03875ms)
+✔ packaged cleanup failures still stop and cannot become a successful result (0.223ms)
+✔ packaged outer interruption preserves process evidence when its consumer phase is unreadable (0.382875ms)
+✔ packaged fault recorder preserves fatal exception behavior (21.28975ms)
+✔ packaged Desktop proof accepts only pinned private app evidence (3.987958ms)
+✔ packaged Desktop proof accepts and strictly validates private signed-copy evidence (4.262833ms)
+✔ packaged protected-file enumeration includes sorted regular files and skips links (1.577709ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2236.247542

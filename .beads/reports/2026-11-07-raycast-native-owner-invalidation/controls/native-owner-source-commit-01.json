@@ -1,0 +1,89 @@
+{
+  "previousHead": "cf422715e776313f4d17ea89d628f6c06e6edbfe",
+  "head": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18222,
+      "sha256": "24e2b3c244c8ed454489aa170e2a174f74fe26efff343e230f28819336811dfd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18222",
+        "mtimeNs": "1793992808379246428",
+        "ctimeNs": "1793992808379246428"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 43977,
+      "sha256": "22e5a4e0f15dd5b2b977d1ac8f5ec6f2e167ba140309feabe63a2ebae5e8b4f0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "43977",
+        "mtimeNs": "1793992749613107349",
+        "ctimeNs": "1793992749613107349"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 2592,
+      "sha256": "8ba7c94dc35e0a2324bfe186cba6b5f2c75e4dce47f680e920f1b6a215738c40",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598535",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2592",
+        "mtimeNs": "1793992563619667425",
+        "ctimeNs": "1793992563619667425"
+      }
+    }
+  ],
+  "reviewPin": {
+    "name": "native-owner-source-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-review-01.json",
+    "bytes": 3044,
+    "sha256": "4cbd6e2ecf0c5d313a0c8a7699ee56ff3e892fbbd0248da83292d0ad3ad001fd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599251",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3044",
+      "mtimeNs": "1793993011236553859",
+      "ctimeNs": "1793993011236553859"
+    }
+  },
+  "rootReview": {
+    "name": "native-owner-source-root-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-root-review-01.json",
+    "bytes": 4655,
+    "sha256": "6ef03b5103ba48027f831f5c968d55f41c172304d111f1d91f8d1159853ca7be",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599246",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4655",
+      "mtimeNs": "1793993001752325349",
+      "ctimeNs": "1793993001752325349"
+    }
+  },
+  "focusedTests": 66,
+  "strictTypesExitCode": 0,
+  "whitespaceExitCode": 0,
+  "all3CommittedBodiesVerified": true,
+  "sourceAndIndexClean": true,
+  "appOwnerProbeExecuted": false,
+  "nativeWorkCancelled": false,
+  "actualProductionUiOwnerLifecycleVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "commitOutput": "[main 76e138a5] Add native drawing owner proof\n 3 files changed, 246 insertions(+), 9 deletions(-)\n create mode 100644 scripts/raycast-native-owner-proof-scene.mjs\n create mode 100644 tests/raycast-native-owner-proof.test.ts\n"
+}

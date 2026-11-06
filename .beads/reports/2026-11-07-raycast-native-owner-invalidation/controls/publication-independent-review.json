@@ -1,0 +1,64 @@
+{
+  "schema": "private-native-owner-publication-independent-review/v1",
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "disposition": "reviewed",
+  "materialFindingCount": 0,
+  "findings": [],
+  "pins": {
+    "inventory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-publication-inventory-01.json",
+      "bytes": 41765,
+      "sha256": "60b85946706e0ac8a477c807196e59f470f4887a3618719d45e52f4dc8715cec"
+    },
+    "report": {
+      "path": "2026-11-07-raycast-native-owner-invalidation/report.md",
+      "bytes": 5525,
+      "sha256": "85ba057f17bfe05775929145d95bff4d86adb8ed9f5a2d316dbdbf4531d60498"
+    },
+    "manifest": {
+      "path": "2026-11-07-raycast-native-owner-invalidation/manifest.json",
+      "bytes": 24724,
+      "sha256": "4e6c0a08227b0f608ae9af8430a7c0ff3ee309b09c7982ab731d6c4a0168fb5d"
+    },
+    "successfulConsumer": {
+      "path": "2026-11-07-raycast-native-owner-invalidation/successful-run/result.json",
+      "bytes": 55653,
+      "sha256": "ef96a3527c6f663ffc48df88a04fab0e6d283e694ef4547118318e1fdff3da46"
+    },
+    "successfulSupervisor": {
+      "path": "2026-11-07-raycast-native-owner-invalidation/successful-run/supervisor-result.json",
+      "bytes": 25013,
+      "sha256": "aa8b6922e306bb0455a340b0f3f52b2b675750092b3cf7655cfb49ee8d98c220"
+    },
+    "rootAdmission": {
+      "path": "2026-11-07-raycast-native-owner-invalidation/controls/native-owner-root-admission-02.json",
+      "bytes": 8706,
+      "sha256": "5c19a68f1d02b6e9619f2643d397d6b50be452b9904a079586915752b412068a"
+    },
+    "failedConsumerPreserved": {
+      "path": "2026-11-07-raycast-native-owner-invalidation/failed-run/result.json",
+      "sha256": "b40aa88939295960177529de3c8653db386ebc802bda0a9149a957786c64d157"
+    },
+    "failedSupervisorPreserved": {
+      "path": "2026-11-07-raycast-native-owner-invalidation/failed-run/supervisor-result.json",
+      "sha256": "bb6077509bba5b367e2a66d06d4ad844bd032528daa02b856517bdc151dd1d7d"
+    }
+  },
+  "reviewDetails": {
+    "publicationIntegrity": "Report, manifest and compact inventory agree on 140 files and 7418853 total bytes; report SHA matches its manifest entry.",
+    "successfulRun": "The published result supports the bounded owner-invalidation run, including 16 native jobs, 18 settled renderer promises, peak queue depth 8, 8 stale-completion refusals, 2 pre-native refusals, and 8 retained PNG outputs. The separate supervisor and root-admission records support cleanup, integrity checks, process-observation accounting, and the stated two clean quits.",
+    "failureCustody": "The initial failed attempt remains separately identified and preserved; its cleanup and constructor-close evidence are not presented as a successful owner-invalidation run.",
+    "diagnostics": "The report retains the two observed Main diagnostics per session and does not claim that the launcher was error-free or infer a confirmed cause.",
+    "limits": "The report keeps production UI owner lifecycle, literal packaged-closure execution, native-work cancellation, pending environment teardown, exhaustive artwork coverage, and whole-goal completion unverified."
+  },
+  "verification": {
+    "reviewerReranTestsOrBuild": false,
+    "reviewerQueriedProcessesOrApps": false,
+    "basis": "Read-only review of the pinned report, manifest, inventory and saved run/admission records."
+  }
+}

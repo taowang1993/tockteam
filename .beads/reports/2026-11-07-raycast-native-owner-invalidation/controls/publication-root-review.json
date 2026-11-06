@@ -1,0 +1,42 @@
+{
+  "schema": "private-native-owner-root-publication-review/v1",
+  "inventoryPin": {
+    "name": "native-owner-publication-inventory-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-publication-inventory-01.json",
+    "bytes": 41765,
+    "sha256": "60b85946706e0ac8a477c807196e59f470f4887a3618719d45e52f4dc8715cec",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525606478",
+      "uid": "501",
+      "mode": "33152",
+      "size": "41765",
+      "mtimeNs": "1793994878184968564",
+      "ctimeNs": "1793994878184968564"
+    }
+  },
+  "sourceRevision": "4bfac8f9807a9c95fd37057f6d756234ee212932",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "findings": [],
+  "all140BodiesAndFull7Verified": true,
+  "exactNamespaceVerified": true,
+  "actualRunAndFailedRunPinsMatchAdmissions": true,
+  "all8OriginalOutputsRootViewed": true,
+  "sourceCopyAndSyntheticOwnerLimitsExplicit": true,
+  "originalFailedRunRemainsStrictFailure": true,
+  "rawMainDiagnosticsPreservedAndUnclassified": true,
+  "source67AndTypeExitZeroRetained": true,
+  "originalConsumerPublicationFalsePreserved": true,
+  "productionUiOwnerLifecycleVerified": false,
+  "nativeWorkCancelled": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "independentPublicationReviewStillRequired": true
+}

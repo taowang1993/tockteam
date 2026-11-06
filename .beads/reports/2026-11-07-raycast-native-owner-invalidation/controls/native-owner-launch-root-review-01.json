@@ -1,0 +1,67 @@
+{
+  "schema": "private-native-owner-root-launch-review/v1",
+  "scopePin": {
+    "name": "native-owner-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-01.json",
+    "bytes": 49598,
+    "sha256": "5ebddadcd5f387e5e4e8b82b9f890fa442ccb19d75e013d8bd6ef8a91375e971",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599319",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49598",
+      "mtimeNs": "1793993113589727478",
+      "ctimeNs": "1793993113589727478"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-owner-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-01.mjs",
+    "bytes": 8303,
+    "sha256": "18d8d04a017bf3874aa98ef11cf6776ea87be80ef310c64551e158d45871c155",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599320",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8303",
+      "mtimeNs": "1793993113596031367",
+      "ctimeNs": "1793993113596031367"
+    }
+  },
+  "sourceRevision": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "findings": [],
+  "rootReviewPassed": true,
+  "all79InputPinsAndFull7Verified": true,
+  "closedE7PreservesHomeAndPrivateTmp": true,
+  "sameAcceptedSignedPackage": true,
+  "reusedControllerAndWorker": true,
+  "ownInactivePreEntryCdpOnly": true,
+  "mockKeychainAndSecurityAgentThroughCleanupRequired": true,
+  "limits": {
+    "sessions": 2,
+    "nativeQueuedJobs": 16,
+    "rendererRequests": 18,
+    "peakNativeJobs": 8,
+    "pngInputs": 1,
+    "pngOutputs": 8,
+    "captures": 0,
+    "extensionEffects": 0
+  },
+  "scopeInterpretation": "Production renderer source copy with synthetic currentness callbacks and real native jobs. No literal packaged renderer closure or actual UI owner lifecycle claim.",
+  "productionUiOwnerLifecycleVerified": false,
+  "nativeWorkCancelled": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "independentLaunchReviewStillRequired": true,
+  "appLaunchPerformed": false
+}

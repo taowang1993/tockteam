@@ -1,0 +1,58 @@
+{
+  "schema": "private-native-owner-root-source-review/v1",
+  "head": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18342,
+      "sha256": "0572192d0b858322275cf49520d7758d08c4d15d55ea45674970b7ed84cf9c29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18342",
+        "mtimeNs": "1793993805155330686",
+        "ctimeNs": "1793993805155330686"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 6381,
+      "sha256": "541aeb1f1a681e237cfa88a3d349df1cbec374a70ebe4bc24bf24c4481f56524",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598535",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6381",
+        "mtimeNs": "1793993776586109112",
+        "ctimeNs": "1793993776586109112"
+      }
+    }
+  ],
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "currentMaterialFindings": 0,
+  "findings": [],
+  "rootLiteralDiffReviewPassed": true,
+  "change": "Feature-gated createRequire loading of the same fully synchronous, privately pinned ESM helper replaces unsupported inspector-context import(). Both helper and native require use the same local loader.",
+  "regression": "Whole serialized Main function runs in a VM with no dynamic import callback. Inert ASCII .node fixture is never loaded because the ESM factory sentinel throws first; exact file bodies/full7 checked before own fixture cleanup. Actual callback error reproduced RED, then same test GREEN.",
+  "realHelperRequiredInFixedNodeWithoutNativeLoad": true,
+  "focusedTests": 67,
+  "strictTypesExitCode": 0,
+  "failedRun70055Preserved": true,
+  "originalFailedRunCleanupTrue": true,
+  "ownerInvalidationVerified": false,
+  "productionUiOwnerLifecycleVerified": false,
+  "nativeWorkCancelled": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "launchApproval": false,
+  "wholeGoalComplete": false,
+  "officialSource": "https://nodejs.org/download/release/v24.20.0/docs/api/modules.html#loading-ecmascript-modules-using-require"
+}

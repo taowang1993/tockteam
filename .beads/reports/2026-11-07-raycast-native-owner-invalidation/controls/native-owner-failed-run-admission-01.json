@@ -1,0 +1,80 @@
+{
+  "schema": "private-native-owner-failed-run-admission/v1",
+  "history": {
+    "name": "native-owner-tool-native-history-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-tool-native-history-01.json",
+    "bytes": 4719,
+    "sha256": "ced0558c42b6c99d1624cf43b5628076be71d04c62e66845c74aa04f15da42c0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525602459",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4719",
+      "mtimeNs": "1793993720053854062",
+      "ctimeNs": "1793993720053854062"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/result.json",
+    "bytes": 25524,
+    "sha256": "b40aa88939295960177529de3c8653db386ebc802bda0a9149a957786c64d157",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525602265",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25524",
+      "mtimeNs": "1793993567252437641",
+      "ctimeNs": "1793993567252437641"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-supervision.noindex-gtyslf/supervisor-result.json",
+    "bytes": 19228,
+    "sha256": "bb6077509bba5b367e2a66d06d4ad844bd032528daa02b856517bdc151dd1d7d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525602267",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19228",
+      "mtimeNs": "1793993567550003883",
+      "ctimeNs": "1793993567550003883"
+    }
+  },
+  "scope": {
+    "name": "native-owner-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-01.json",
+    "bytes": 49598,
+    "sha256": "5ebddadcd5f387e5e4e8b82b9f890fa442ccb19d75e013d8bd6ef8a91375e971",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599319",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49598",
+      "mtimeNs": "1793993113589727478",
+      "ctimeNs": "1793993113589727478"
+    }
+  },
+  "failed": true,
+  "terminalExitCode": 1,
+  "cleanupPassed": true,
+  "supervisorStopped": true,
+  "oneUnusedNativeConstructorClosed": true,
+  "ownerJobsNotReachedByFailureLocation": true,
+  "ownerJobEvidenceAbsent": true,
+  "moduleImportCallbackFailure": true,
+  "all79InputBodiesAndFull7Unchanged": true,
+  "allFivePayloadFlagsPassed": true,
+  "protectedChanges": 0,
+  "remainingOwned": 0,
+  "unownedMarkers": 0,
+  "securityAgentAppeared": false,
+  "cleanQuitNotClaimed": true,
+  "sourceAndIndexClean": true,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "originalFailurePreserved": true
+}

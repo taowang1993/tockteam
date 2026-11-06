@@ -1,0 +1,60 @@
+{
+  "schema": "private-native-owner-root-launch-review/v1",
+  "scopePin": {
+    "name": "native-owner-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-02.json",
+    "bytes": 57496,
+    "sha256": "b38620cd4583ac36771088c29a433701396b32eca4767517020fec47e0b06782",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603233",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57496",
+      "mtimeNs": "1793994091690188400",
+      "ctimeNs": "1793994091690188400"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-owner-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-02.mjs",
+    "bytes": 8303,
+    "sha256": "43ebfd19712bda508b92cbc75d4c40778398b260a9b17b49be576d630a1373d7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603234",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8303",
+      "mtimeNs": "1793994091694340270",
+      "ctimeNs": "1793994091694340270"
+    }
+  },
+  "sourceRevision": "4bfac8f9807a9c95fd37057f6d756234ee212932",
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "findings": [],
+  "rootReviewPassed": true,
+  "all90PinsAndFull7Verified": true,
+  "deltaFrom01": "Fresh supervision root, TMP and controls02; current committed synchronous-loader fix, regression, source/CPU reviews and preserved failed-run receipts. Same signed app/helper/job bounds and cleanup guards.",
+  "singleUseGoStillRequired": true,
+  "preserveHome": true,
+  "mockKeychainAndSecurityAgentThroughoutCleanupRequired": true,
+  "systemInstallation": false,
+  "globalInput": false,
+  "syntheticOwnerPredicates": true,
+  "productionUiOwnerLifecycleVerified": false,
+  "literalPackagedRendererClosureExecuted": false,
+  "nativeWorkCancelled": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "failed70055Preserved": true,
+  "independentLaunchReviewStillRequired": true,
+  "postFixAppLaunched": false
+}

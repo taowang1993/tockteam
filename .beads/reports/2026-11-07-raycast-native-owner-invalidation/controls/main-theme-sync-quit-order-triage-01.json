@@ -1,0 +1,30 @@
+{
+  "schema": "private-main-theme-sync-triage/v1",
+  "sourcePath": "/Users/taowang/projects/tockteam/src/main.ts",
+  "sourceSha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+  "observedConsumerSha256": "9c5fe064acefb6ce52831b6cadb7bee65e70fc585251b16a14ea340009e00a80",
+  "observedPerSession": {
+    "themeSyncMissingHandler": 1,
+    "desktopDispatchUnavailable": 1
+  },
+  "registration": {
+    "workbenchHandlersLine": 4068,
+    "syncThemeSuppliedLine": 4147,
+    "installedFirstUseFlagDoesNotSkipRegistration": true
+  },
+  "quitOrdering": {
+    "quittingTrueLine": 5179,
+    "controllerDisposedLine": 5186,
+    "workbenchHandlersDisposedLines": [
+      5189,
+      5190
+    ],
+    "awaitedCleanupContinuesFromLine": 5192,
+    "appQuitLine": 5218
+  },
+  "inference": "Handler removal while the workbench still exists during asynchronous secure quit could explain a late client theme request. Existing raw output has no per-message timestamp, so it does not establish startup versus teardown timing.",
+  "causeConfirmed": false,
+  "benignClassified": false,
+  "productChangeMade": false,
+  "actualDiagnosticTimingProbeRun": false
+}

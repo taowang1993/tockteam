@@ -1,0 +1,76 @@
+{
+  "previousHead": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "head": "4bfac8f9807a9c95fd37057f6d756234ee212932",
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 18342,
+      "sha256": "0572192d0b858322275cf49520d7758d08c4d15d55ea45674970b7ed84cf9c29",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18342",
+        "mtimeNs": "1793993805155330686",
+        "ctimeNs": "1793993805155330686"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 6381,
+      "sha256": "541aeb1f1a681e237cfa88a3d349df1cbec374a70ebe4bc24bf24c4481f56524",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598535",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6381",
+        "mtimeNs": "1793993776586109112",
+        "ctimeNs": "1793993776586109112"
+      }
+    }
+  ],
+  "independent": {
+    "name": "native-owner-source-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-review-02.json",
+    "bytes": 3700,
+    "sha256": "2647eadbd9e26ab139bc1878ebd0189ca1a89c7bc34a0774a31a3f28bb206aec",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603104",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3700",
+      "mtimeNs": "1793993996560956746",
+      "ctimeNs": "1793993996560956746"
+    }
+  },
+  "rootReview": {
+    "name": "native-owner-source-root-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-root-review-02.json",
+    "bytes": 2361,
+    "sha256": "deed00bc145f9d43ff27a2b49d83e844f3c629a2cdc357fb3fbba6a31423616c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525603091",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2361",
+      "mtimeNs": "1793993955390145404",
+      "ctimeNs": "1793993955390145404"
+    }
+  },
+  "focusedTests": 67,
+  "strictTypesExitCode": 0,
+  "whitespaceExitCode": 0,
+  "all2CommittedBodiesVerified": true,
+  "sourceAndIndexClean": true,
+  "failedRun70055Preserved": true,
+  "postFixAppOwnerProbeExecuted": false,
+  "nativeWorkCancelled": false,
+  "actualProductionUiOwnerLifecycleVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "commitOutput": "[main 4bfac8f9] Load native owner proof modules synchronously\n 2 files changed, 53 insertions(+), 4 deletions(-)\n"
+}

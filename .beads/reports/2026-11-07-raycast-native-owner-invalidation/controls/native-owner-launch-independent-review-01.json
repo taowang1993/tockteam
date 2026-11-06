@@ -1,0 +1,142 @@
+{
+  "schema": "private-native-owner-launch-independent-review/v1",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "sourceRevision": "76e138a584ca3b5dd5f4690e191ff709e2ff8544",
+  "scopePin": {
+    "name": "native-owner-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-scope-01.json",
+    "bytes": 49598,
+    "sha256": "5ebddadcd5f387e5e4e8b82b9f890fa442ccb19d75e013d8bd6ef8a91375e971",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599319",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49598",
+      "mtimeNs": "1793993113589727478",
+      "ctimeNs": "1793993113589727478"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-owner-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-01.mjs",
+    "bytes": 8303,
+    "sha256": "18d8d04a017bf3874aa98ef11cf6776ea87be80ef310c64551e158d45871c155",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525599320",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8303",
+      "mtimeNs": "1793993113596031367",
+      "ctimeNs": "1793993113596031367"
+    }
+  },
+  "controller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+    "bytes": 8138,
+    "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524619061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8138",
+      "mtimeNs": "1793942367100085034",
+      "ctimeNs": "1793942367100085034"
+    }
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs",
+    "bytes": 1571,
+    "sha256": "a6284fcff9433863955748c31459df46656effe2b1c8e0090ddc26b295c298b0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524550693",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1571",
+      "mtimeNs": "1793942070560124147",
+      "ctimeNs": "1793942070560124147"
+    }
+  },
+  "sourceReviewPin": {
+    "name": "native-owner-source-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-review-01.json",
+    "bytes": 3044,
+    "sha256": "4cbd6e2ecf0c5d313a0c8a7699ee56ff3e892fbbd0248da83292d0ad3ad001fd"
+  },
+  "rootReviewPin": {
+    "name": "native-owner-launch-root-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-launch-root-review-01.json",
+    "bytes": 2234,
+    "sha256": "c85958d23583c2058c5de743ecb3a6425a2b32638af210296dfa09f951eb3dca"
+  },
+  "privatePackageProofPin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+    "bytes": 2878,
+    "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39"
+  },
+  "privateTranspiledModulePin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+    "bytes": 12664,
+    "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157"
+  },
+  "sourceMapBindingPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-production-source-map-binding-01.json",
+    "bytes": 3217,
+    "sha256": "83a0c78970843e75730724351f56fcf29a8406ba8b70f3ac556f5c99c55c1f83"
+  },
+  "scopeReviewGo": true,
+  "appLaunchGo": true,
+  "rootFinalGoStillRequired": true,
+  "materialFindings": 0,
+  "findings": [],
+  "systemInstallation": false,
+  "globalInput": false,
+  "wholeGoalComplete": false,
+  "checks": {
+    "oneExclusiveNativeOwnerScene": true,
+    "freshPrivateSupervisionRootAndEmptyPrivateTmp": true,
+    "ClosedEnvironmentAndHomePreserved": true,
+    "ExactCurrentSourceAndSignedPackageBound": true,
+    "AcceptedPrivateTranspiledModuleAndInputBound": true,
+    "ExistingInactiveAppOwnedCdpAndPreEntryPlacementReused": true,
+    "SecurityAgentMonitoringAndOwnedCleanupReused": true,
+    "NoExtensionInstallationOrExecution": true,
+    "NoNativeMenuApplyGlobalInputOrScreenshotCapture": true,
+    "TwoSessionsAndTwoConstructorCloseProbes": true,
+    "BoundedOwnerInvalidationAndSharedQueueScenario": true,
+    "NoNativeWorkCancellationOrFullMatrixClaim": true
+  },
+  "limits": {
+    "sessions": 2,
+    "captures": 0,
+    "nativeQueuedJobs": 16,
+    "rendererRequests": 18,
+    "peakPendingNativeJobs": 8,
+    "inputPngFiles": 1,
+    "outputPngFiles": 8,
+    "maximumPngBytes": 65536,
+    "rendererDecodedImageLimit": 8,
+    "syntheticOwnerPredicates": true,
+    "productionUiOwnerLifecycleVerified": false,
+    "literalPackagedRendererClosureExecution": false,
+    "nativeWorkCancelled": false,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "wholeGoalComplete": false
+  },
+  "details": [
+    "The wrapper binds the exact scope, environment, fixed Node runtime, clean source revision, 79 source and runtime pins, package proof, and previously reviewed source record before invoking the retained controller and worker. The private proof tree and its empty TMPDIR are identity checked.",
+    "Only --native-owner-only is selected. The reused route launches the accepted signed private copy inactive with mock Keychain, preserved HOME, own CDP, and pre-entry placement; it does not install an extension or run its commands. SecurityAgent monitoring and owned process cleanup remain required.",
+    "The serialized Main helper executes a privately transpiled, source-mapped copy of the production renderer against the accepted native addon. It checks same-turn owner invalidation, completion refusals, pre-native refusals, shared queue saturation, and recovery. The owner predicate is synthetic, and native work is not cancelled.",
+    "This is a technical recommendation for Root's separate single-use launch GO record. No app was launched and no tests or process queries were run by this reviewer."
+  ]
+}
