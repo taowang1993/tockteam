@@ -1,0 +1,71 @@
+{
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "publicRetainedGroupRetired": true,
+  "remaining": [],
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-icon-editor-proof-scene.mjs",
+      "bytes": 25973,
+      "sha256": "4ee2f98593daeea4a2ed0a54c71cab514cd37c77497ca2eaa3a9de16e355b642",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524963035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "25973",
+        "mtimeNs": "1793980881020486844",
+        "ctimeNs": "1793980881020486844"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-icon-editor-proof-interactions.test.ts",
+      "bytes": 2251,
+      "sha256": "317369612cccd8a1e69f461713d955be6a668380c4fe95463b0a7d06dbdc628f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524995305",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2251",
+        "mtimeNs": "1793980881024322142",
+        "ctimeNs": "1793980881024322142"
+      }
+    }
+  ],
+  "sourceStable": true,
+  "stdout": {
+    "name": "icon-editor-early-interaction-red-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-early-interaction-red-01-stdout.txt",
+    "bytes": 3135,
+    "sha256": "d856b50f5a1170bde9736616dbcf0cead98d40dcb60f8dd50a040f7d05aa2e70",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524995341",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3135",
+      "mtimeNs": "1793980949399453517",
+      "ctimeNs": "1793980949399453517"
+    }
+  },
+  "stderr": {
+    "name": "icon-editor-early-interaction-red-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-early-interaction-red-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524995342",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793980949404856950",
+      "ctimeNs": "1793980949404967032"
+    }
+  },
+  "appLaunch": false,
+  "wholeGoalComplete": false
+}

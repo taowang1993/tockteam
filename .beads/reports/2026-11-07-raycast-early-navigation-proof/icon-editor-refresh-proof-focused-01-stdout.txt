@@ -1,0 +1,63 @@
+✔ Enable and Back dispatch before the acknowledgement microtask (0.576583ms)
+✔ Enable and Back dispatch before the acknowledgement microtask after the pending control is replaced (0.065084ms)
+✔ unready controls are refused before either action dispatches (0.364208ms)
+✔ packaged symbol job proof refuses plain Node before reading files (0.57575ms)
+✔ packaged icon editor proof selects an exclusive scene before launching (0.807875ms)
+✔ packaged image proof selects an exclusive scene before launching (0.239791ms)
+✔ private Mac installation preserves its source and profile through reinstall and forced rollback (45.688917ms)
+▶ private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+  ✔ non-private root (2.02075ms)
+  ✔ symlink root (1.75175ms)
+  ✔ replaced owner root (3.288708ms)
+✔ private installation rejects non-private, symlinked, or replaced owner roots before touching their data (7.323625ms)
+▶ private installation refuses foreign Applications and Backups entries without deleting them
+  ✔ Applications entry (9.598666ms)
+  ✔ Backups entry (18.673083ms)
+✔ private installation refuses foreign Applications and Backups entries without deleting them (28.560417ms)
+▶ private installation validates source and installed ASAR before reinstall or removal
+  ✔ source payload (17.541666ms)
+  ✔ installed payload (11.931625ms)
+✔ private installation validates source and installed ASAR before reinstall or removal (29.851042ms)
+✔ a failed bundle copy preserves the existing private installation and profile (20.978375ms)
+✔ aborting an in-flight bundle copy waits for transaction settlement before owned removal (16.924375ms)
+✔ aborting final validation rolls back to the original private installation (21.780167ms)
+✔ owned removal excludes a new install while its destination validation is pending (12.176458ms)
+✔ packaged native loader refuses plain Node before reading files or scheduling app work (0.185625ms)
+✔ packaged proof progress records phases and detects only new SecurityAgent identities (1.901875ms)
+✔ packaged proof progress preserves a replaced evidence root (1.339709ms)
+✔ packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite (0.661917ms)
+✔ packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up (0.841375ms)
+✔ packaged proof finalization waits for cleanup and preserves an existing terminal receipt (0.6965ms)
+▶ packaged proof finalization refuses replaced evidence roots after completing process stop
+  ✔ directory (1.260417ms)
+  ✔ symlink (1.389334ms)
+✔ packaged proof finalization refuses replaced evidence roots after completing process stop (2.800875ms)
+▶ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+  ✔ the supervisor stop sees the already persisted event (0.718792ms)
+  ✔ a receipt write failure still interrupts and reaches supervised stop (0.511583ms)
+✔ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt (1.803375ms)
+✔ packaged outer supervision records the consumer phase before stopping during final cleanup (3.172792ms)
+✔ packaged outer supervision keeps recording while a failed consumer stops (21.07575ms)
+▶ packaged outer supervision retains inspection failures when cleanup is absent or fails
+  ✔ omitted / during-stop (20.6175ms)
+  ✔ omitted / terminal-only (0.857042ms)
+  ✔ throws / during-stop (21.936916ms)
+  ✔ throws / terminal-only (0.926291ms)
+✔ packaged outer supervision retains inspection failures when cleanup is absent or fails (44.660292ms)
+▶ packaged cleanup failures still stop and cannot become a successful result
+  ✔ undefined (0.094167ms)
+  ✔ Error: Cleanup failed (0.041166ms)
+✔ packaged cleanup failures still stop and cannot become a successful result (0.2515ms)
+✔ packaged outer interruption preserves process evidence when its consumer phase is unreadable (0.433916ms)
+✔ packaged fault recorder preserves fatal exception behavior (24.751125ms)
+✔ packaged Desktop proof accepts only pinned private app evidence (4.887708ms)
+✔ packaged Desktop proof accepts and strictly validates private signed-copy evidence (5.474ms)
+✔ packaged protected-file enumeration includes sorted regular files and skips links (2.987042ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 919.358125

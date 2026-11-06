@@ -1,0 +1,11 @@
+✔ Enable and Back dispatch before the acknowledgement microtask (0.567667ms)
+✔ Enable and Back dispatch before the acknowledgement microtask after the pending control is replaced (0.075292ms)
+✔ unready controls are refused before either action dispatches (0.424166ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.332583

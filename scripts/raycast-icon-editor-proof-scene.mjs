@@ -145,6 +145,18 @@ async function focusEvidence(page) {
 }
 
 /** App-scoped proof through the real launcher renderer and public preload bridge. */
+export function enableAndBackBeforeAcknowledgement(back) {
+  const document = back.ownerDocument
+  const enable = document.querySelector('button[data-user-raycast-action="enable"]')
+  if (!enable?.isConnected || enable.disabled || !back.isConnected || back.disabled) throw new Error('Enable and Back controls must be ready')
+  enable.click()
+  // paint() may replace the Enable button synchronously; inspect its current replacement.
+  const pending = document.querySelector('button[data-user-raycast-action="enable"]')
+  if (!pending?.isConnected || !pending.disabled || !back.isConnected || back.disabled) throw new Error('Enable must be pending while Back remains available')
+  back.click()
+  return { enablePendingBeforeBack: true, actionsInOneTask: ['enable', 'back'] }
+}
+
 export async function runIconEditorProof(page, { phase, shot, reopened = false }) {
   const status = () => page.evaluate(() => window.tockteamLauncher.userRaycastState())
   const initial = await status()
@@ -158,6 +170,14 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
     const root = document.querySelector('[aria-label="Extension Icon"]')
     return root?.getAttribute('aria-busy') === 'false' && root.querySelectorAll('button[data-symbol]').length === 32
   })
+  const symbolGridLayout = await editor.locator('ul').first().evaluate(grid => {
+    const style = grid.ownerDocument.defaultView.getComputedStyle(grid)
+    const items = Array.from(grid.children)
+    return { tag: grid.tagName, display: style.display, columns: style.gridTemplateColumns.trim().split(/\s+/u).length, listStyleType: style.listStyleType, listStyleImage: style.listStyleImage, itemCount: items.length, itemListStyleTypes: [...new Set(items.map(item => grid.ownerDocument.defaultView.getComputedStyle(item).listStyleType))], itemListStyleImages: [...new Set(items.map(item => grid.ownerDocument.defaultView.getComputedStyle(item).listStyleImage))] }
+  })
+  assert.equal(symbolGridLayout.tag, 'UL'); assert.equal(symbolGridLayout.display, 'grid'); assert.equal(symbolGridLayout.columns, 4); assert.equal(symbolGridLayout.itemCount, 32)
+  assert.equal(symbolGridLayout.listStyleType, 'none'); assert.equal(symbolGridLayout.listStyleImage, 'none')
+  assert.deepEqual(symbolGridLayout.itemListStyleTypes, ['none']); assert.deepEqual(symbolGridLayout.itemListStyleImages, ['none'])
   const state = await status()
   assert.equal(state.installed, true); assert.equal(state.enabled, reopened)
   assert.deepEqual(state.extensionAppearance, reopened ? { symbol: 'star.fill', tint: 'red' } : null)
@@ -194,7 +214,7 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
     const bytes = await shot('packaged-icon-editor-original-results.png')
     const samples = await screenshotSamples(page, bytes, [{ name: 'own-center', x: own.bounds.x + own.bounds.width / 2, y: own.bounds.y + own.bounds.height / 2 }])
     assertPixel(samples[0].rgba, [24, 216, 48, 255], 'Reopened own-icon screenshot center')
-    return { installed: true, enabled: true, reopened: true, persistedBeforeReset: { symbol: 'star.fill', tint: 'red', previewSha256: previewHash }, resetToOriginal: true, extensionAppearance: null, resetFocus, originalMarker: { tag: inherited.tag, sourceKind: inherited.sourceKind, sourceURLSha256: inherited.sourceURLSha256, dimensions: inherited.dimensions }, ownMarker: { tag: own.tag, dimensions: own.dimensions, sourceSha256: own.sourceSha256, pixels: own.pixels }, screenshot: { sha256: hash(bytes), samples }, commandExecutionRequested: false, nativeJobCapacityClaimed: false, humanAcceptanceClaimed: false }
+    return { installed: true, enabled: true, reopened: true, symbolGridLayout, persistedBeforeReset: { symbol: 'star.fill', tint: 'red', previewSha256: previewHash }, resetToOriginal: true, extensionAppearance: null, resetFocus, originalMarker: { tag: inherited.tag, sourceKind: inherited.sourceKind, sourceURLSha256: inherited.sourceURLSha256, dimensions: inherited.dimensions }, ownMarker: { tag: own.tag, dimensions: own.dimensions, sourceSha256: own.sourceSha256, pixels: own.pixels }, screenshot: { sha256: hash(bytes), samples }, commandExecutionRequested: false, nativeJobCapacityClaimed: false, humanAcceptanceClaimed: false }
   }
 
   const catalog = await page.evaluate(async () => {
@@ -271,13 +291,10 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
   const bluePreview = await readPreview(page); assert.deepEqual(bluePreview.dimensions, [80, 80])
 
   const enable = page.locator('button[data-user-raycast-action="enable"]')
-  await enable.waitFor({ state: 'visible' }); await enable.click()
-  await page.waitForFunction(async () => { const state = await window.tockteamLauncher.userRaycastState(); return state.installed && state.enabled && JSON.stringify(state.extensionAppearance) === JSON.stringify({ symbol: 'star.fill', tint: 'red' }) })
-  // The persisted flag precedes Main's awaited index refresh and UI confirmation.
-  await page.getByRole('button', { name: 'Disable', exact: true }).waitFor({ state: 'visible' })
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('[data-user-raycast-action="disable"]')).some(button => !button.disabled && button.getClientRects().length > 0 && !button.closest('[hidden]')))
-  assert.deepEqual((await status()).extensionAppearance, { symbol: 'star.fill', tint: 'red' })
-  await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
+  await enable.waitFor({ state: 'visible' })
+  phase('icon-editor-enable-and-back-before-acknowledgement')
+  const earlyNavigation = await page.getByRole('button', { name: 'Back to Search', exact: true }).evaluate(enableAndBackBeforeAcknowledgement)
+  assert.deepEqual(earlyNavigation, { enablePendingBeforeBack: true, actionsInOneTask: ['enable', 'back'] })
   const search = page.locator('#launcher-search'); await search.fill('Icon Command')
   await page.getByRole('option').filter({ hasText: 'Icon Command' }).first().waitFor()
   await page.waitForFunction(() => {
@@ -301,5 +318,5 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
   assertPixel(samples[0].rgba, [220, 38, 38, 255], 'Enabled inherited-icon screenshot tile')
   assertPixel(samples[1].rgba, [255, 255, 255, 255], 'Enabled inherited-icon screenshot center')
   assertPixel(samples[2].rgba, [24, 216, 48, 255], 'Enabled own-icon screenshot center')
-  return { installed: true, enabled: true, reopened: false, catalog, suggestedPageSize: 32, paginationVisited: ['suggested-next', 'suggested-previous'], latestQuery: 'star', selected: { symbol: 'star.fill', tint: 'red' }, persisted: (await status()).extensionAppearance, savedFocus, editorPixels: redPreview.pixels, editorPreviewSha256: savedPreviewHash, unsavedDraftAfterPreferences: { tint: 'blue', persistedTint: 'red', previewDimensions: bluePreview.dimensions }, preferencesHiddenScreenshotSha256: hash(preferencesShot), editorScreenshotSha256: hash(editorShot), editorScreenshotSamples: editorSamples, inheritedMarker: { dimensions: inherited.dimensions, sourceSha256: inherited.sourceSha256, pixels: inherited.pixels }, ownMarker: { dimensions: own.dimensions, sourceSha256: own.sourceSha256, pixels: own.pixels }, screenshot: { sha256: hash(resultShot), samples }, commandExecutionRequested: false, nativeJobCapacityClaimed: false, humanAcceptanceClaimed: false }
+  return { installed: true, enabled: true, reopened: false, symbolGridLayout, earlyNavigation, catalog, suggestedPageSize: 32, paginationVisited: ['suggested-next', 'suggested-previous'], latestQuery: 'star', selected: { symbol: 'star.fill', tint: 'red' }, persisted: (await status()).extensionAppearance, savedFocus, editorPixels: redPreview.pixels, editorPreviewSha256: savedPreviewHash, unsavedDraftAfterPreferences: { tint: 'blue', persistedTint: 'red', previewDimensions: bluePreview.dimensions }, preferencesHiddenScreenshotSha256: hash(preferencesShot), editorScreenshotSha256: hash(editorShot), editorScreenshotSamples: editorSamples, inheritedMarker: { dimensions: inherited.dimensions, sourceSha256: inherited.sourceSha256, pixels: inherited.pixels }, ownMarker: { dimensions: own.dimensions, sourceSha256: own.sourceSha256, pixels: own.pixels }, screenshot: { sha256: hash(resultShot), samples }, commandExecutionRequested: false, nativeJobCapacityClaimed: false, humanAcceptanceClaimed: false }
 }

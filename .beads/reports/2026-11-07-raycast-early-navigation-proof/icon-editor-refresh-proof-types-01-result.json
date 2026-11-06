@@ -1,0 +1,133 @@
+{
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "args": [
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "publicRetainedGroupRetired": true,
+  "remaining": [],
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-icon-editor-proof-scene.mjs",
+      "bytes": 27058,
+      "sha256": "d71505051c34ddc325c0706393982645f22f73beac272d67f26377190f830c6e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524963035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "27058",
+        "mtimeNs": "1793980994234089453",
+        "ctimeNs": "1793980994234089453"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-icon-editor-proof-interactions.test.ts",
+      "bytes": 2251,
+      "sha256": "317369612cccd8a1e69f461713d955be6a668380c4fe95463b0a7d06dbdc628f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524995305",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2251",
+        "mtimeNs": "1793980881024322142",
+        "ctimeNs": "1793980881024322142"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 41405,
+      "sha256": "43fe265ea61deb09fbb5a76c37fceb83b8563ee88b584c27fa72287956994c30",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "41405",
+        "mtimeNs": "1793968474882853823",
+        "ctimeNs": "1793968474882853823"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 42794,
+      "sha256": "2a00c0bdcf16d5be74e758f03633d5daee66e9ff0c5da829c50d81cbc3b32244",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576966",
+        "uid": "501",
+        "mode": "33188",
+        "size": "42794",
+        "mtimeNs": "1793968329291707962",
+        "ctimeNs": "1793968329291707962"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tsconfig.json",
+      "bytes": 579,
+      "sha256": "2995cae3e6bab644c160010945b68b4fc5533cd0834b17357edb935997f07497",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960821",
+        "uid": "501",
+        "mode": "33188",
+        "size": "579",
+        "mtimeNs": "1788196337980659157",
+        "ctimeNs": "1788196337980659157"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc",
+      "bytes": 45,
+      "sha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482726292",
+        "uid": "501",
+        "mode": "33261",
+        "size": "45",
+        "mtimeNs": "1788131116852258936",
+        "ctimeNs": "1792706577120846731"
+      }
+    }
+  ],
+  "sourceStable": true,
+  "stdout": {
+    "name": "icon-editor-refresh-proof-types-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-refresh-proof-types-01-stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524996253",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793981253353444111",
+      "ctimeNs": "1793981253353695023"
+    }
+  },
+  "stderr": {
+    "name": "icon-editor-refresh-proof-types-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-refresh-proof-types-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524996254",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793981253357554903",
+      "ctimeNs": "1793981253357650651"
+    }
+  },
+  "appLaunch": false,
+  "wholeGoalComplete": false
+}
