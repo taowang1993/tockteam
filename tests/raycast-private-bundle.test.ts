@@ -82,3 +82,26 @@ test('private bundle fingerprint rejects noncanonical roots, escaping links, and
   assert.equal(lstatSync(fifo).isFIFO(),true)
   assert.throws(()=>fingerprint(f.app),/special|regular|file|bundle/iu)
 })
+
+test('private bundle fingerprint rejects a file changed while sealing and closes its descriptor',t=>{
+  const f=privateBundle(t)
+  const probe=spawnSync(process.execPath,['--input-type=module','-e',`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { syncBuiltinESMExports } from 'node:module'
+    const { fingerprintMacBundle } = await import(${JSON.stringify(new URL('../scripts/raycast-private-bundle.mjs',import.meta.url).href)})
+    const target=${JSON.stringify(f.asar)},app=${JSON.stringify(f.app)},handles=new Set()
+    const open=fs.openSync,read=fs.readSync,readFile=fs.readFileSync,close=fs.closeSync
+    let changed=false
+    const change=()=>{if(!changed){changed=true;fs.writeFileSync(target,'changed while the bundle was being sealed')}}
+    fs.openSync=(path,...args)=>{const fd=open(path,...args);if(path===target)handles.add(fd);return fd}
+    fs.readSync=(fd,...args)=>{const n=read(fd,...args);if(handles.has(fd)&&n>0)change();return n}
+    fs.readFileSync=(path,...args)=>{const bytes=readFile(path,...args);if(path===target)change();return bytes}
+    fs.closeSync=fd=>{try{return close(fd)}finally{handles.delete(fd)}}
+    syncBuiltinESMExports()
+    assert.throws(()=>fingerprintMacBundle(app),/changed|identity|grew/iu)
+    assert.equal(changed,true,'The file changed at the actual read boundary')
+    assert.equal(handles.size,0,'Failed sealing must close its file descriptor')
+  `],{cwd:repo,env:process.env,encoding:'utf8',timeout:15000,maxBuffer:65536})
+  assert.equal(probe.status,0,probe.stderr||probe.error?.message)
+})
