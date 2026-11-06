@@ -1,0 +1,15 @@
+✔ native owner proof has an exclusive scene with no extension effects (1.026208ms)
+✔ native owner CLI refuses installation before reading a package (296.486291ms)
+✔ native owner proof refuses plain Node before reading any helper or native file (0.453166ms)
+✔ native owner module requires a bounded digest before any filesystem read (0.346416ms)
+✔ native owner module refuses paths outside its private cache before any read (0.146584ms)
+✔ native owner CLI requires its authenticated helper before reading a package (296.82425ms)
+✔ serialized native owner loader works in a context without a dynamic import callback (5.761916ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 916.108625

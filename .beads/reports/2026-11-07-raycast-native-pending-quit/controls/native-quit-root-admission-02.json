@@ -1,0 +1,180 @@
+{
+  "schema": "native-quit-root-admission/v1",
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-NJjP7V/result.json",
+    "bytes": 47244,
+    "sha256": "23fdda67b1fecf46bc87733068940443344074c7cc5bc92c06e2487bfb1d5343",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525616923",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47244",
+      "mtimeNs": "1793999243388400456",
+      "ctimeNs": "1793999243388400456"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-KwIs5I/supervisor-result.json",
+    "bytes": 27375,
+    "sha256": "84414dbf2cb0e4fc3bae1c4e71f1055d327d58048e02b1f508d2a2eab428f7ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525616924",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27375",
+      "mtimeNs": "1793999243604669189",
+      "ctimeNs": "1793999243604669189"
+    }
+  },
+  "event": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-NJjP7V/unpublished/native-pending-quit-bcd842792ffa95df7ac07dc1dff5ab2edc52d3160a2a8cdb9185347d1b7ba8f9.jsonl",
+    "bytes": 4807,
+    "sha256": "30697506c4bde80cc6f12071e8db525557e983f427e491ac3a6bde8225801924",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525616735",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4807",
+      "mtimeNs": "1793999159981831001",
+      "ctimeNs": "1793999159981831001"
+    }
+  },
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-02.json",
+    "bytes": 53188,
+    "sha256": "7ba1cb36f1b5baf0af4cfd08723e87ae8bab3292ca61791a6ed9413d7d94d249",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525613867",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53188",
+      "mtimeNs": "1793998825684106275",
+      "ctimeNs": "1793998825684106275"
+    }
+  },
+  "nativeToolHistory": {
+    "name": "native-quit-tool-native-history-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-tool-native-history-02.json",
+    "bytes": 2808,
+    "sha256": "b9b119b37a705f81ff8aedc890a70e79dc3d614cdc5482eab561402536d8ceca",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525616951",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2808",
+      "mtimeNs": "1793999331055552069",
+      "ctimeNs": "1793999331055552069"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-terminal-02.json",
+    "bytes": 1118,
+    "sha256": "b13a63d6af84f430c451b839751df5dff8a3a78adefb5172110bf201b34a8845",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525616925",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1118",
+      "mtimeNs": "1793999243828479981",
+      "ctimeNs": "1793999243828479981"
+    }
+  },
+  "externalNativeSessionId": 74110,
+  "externalExitCode": 0,
+  "retired": true,
+  "neverQueryAgain": true,
+  "accepted": true,
+  "sourceRevision": "f517fbd6ef9b7468244bf2f94cb8b507c2814a66",
+  "codePinsUnchanged": 115,
+  "protectedFilesUnchanged": 14524,
+  "payloadFlagsAllTrue": true,
+  "securityAgentAppeared": false,
+  "remainingOwned": 0,
+  "unownedMarkerMatches": 0,
+  "sessions": 2,
+  "cleanQuits": 2,
+  "unusedConstructorsClosed": 2,
+  "firstNativeMainClose": {
+    "code": 0,
+    "signal": null
+  },
+  "assessment": {
+    "passed": true,
+    "nativeJobs": 8,
+    "peakPendingNativeJobs": 8,
+    "pendingAtFirstQuit": 8,
+    "beforeQuitAttempts": 2,
+    "settledJobs": 8,
+    "staleCompletionRefusals": 8,
+    "pendingAtWillQuit": 0,
+    "pendingAtQuit": 0,
+    "pendingAtLastObservation": 0,
+    "nodeVersion": "v24.15.0",
+    "ownerWindowId": 2,
+    "ownerWindowClosedBeforeWillQuit": true,
+    "nativeWorkCancelled": false,
+    "quitRequestedWhileNativeJobsPending": true,
+    "nativeJobsDrainedBeforeEnvironmentExit": true,
+    "nativeJobsDrainedBeforeWillQuit": true,
+    "exactEnvironmentDestroyedWhileJobsPending": false,
+    "fullNativeArtworkMatrix": false,
+    "wholeGoalComplete": false
+  },
+  "processObservations": {
+    "consumer": 83,
+    "supervisor": 59,
+    "overlap": 17,
+    "union": 125,
+    "notSummed": true
+  },
+  "mainDiagnostics": [
+    {
+      "index": 1,
+      "handlers": [
+        "desktop:tocktutor-dispatch-next"
+      ],
+      "rawOutputRetained": true,
+      "causeClassified": false
+    },
+    {
+      "index": 2,
+      "handlers": [
+        "launcher:theme-sync",
+        "desktop:tocktutor-dispatch-next"
+      ],
+      "rawOutputRetained": true,
+      "causeClassified": false
+    }
+  ],
+  "extensionInstalls": 0,
+  "extensionExecutions": 0,
+  "menuApply": false,
+  "outputPngs": 0,
+  "captures": 0,
+  "inputPng": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-NJjP7V/unpublished/native-quit-input.png",
+    "bytes": 111,
+    "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525616732",
+      "uid": "501",
+      "mode": "33152",
+      "size": "111",
+      "mtimeNs": "1793999154644627574",
+      "ctimeNs": "1793999154644627574"
+    }
+  },
+  "sourceCopySeparateFromPackagedUiClosure": true,
+  "exactEnvironmentDestroyedWhileJobsPending": false,
+  "nativeWorkCancelled": false,
+  "productionUiOwnerLifecycleVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false
+}

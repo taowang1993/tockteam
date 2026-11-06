@@ -1,0 +1,7 @@
+[main 9b70f1ef] test(launcher): verify normal quit with pending native drawing
+ 8 files changed, 825 insertions(+), 19 deletions(-)
+ create mode 100644 scripts/raycast-native-quit-events.d.mts
+ create mode 100644 scripts/raycast-native-quit-events.mjs
+ create mode 100644 scripts/raycast-native-quit-proof-scene.mjs
+ create mode 100644 tests/raycast-native-quit-events.test.ts
+ create mode 100644 tests/raycast-native-quit-proof.test.ts

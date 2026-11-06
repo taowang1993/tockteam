@@ -1,0 +1,36 @@
+{
+  "schema": "native-quit-source-review/v2",
+  "referencesApplied": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedFiles": [
+    { "path": "scripts/raycast-native-owner-proof-scene.mjs", "sha256": "07e3daf5b70d77d06b53da7ca394e1e094e578d71240669936323ee7b4d9409e" },
+    { "path": "scripts/raycast-packaged-desktop-proof.mjs", "sha256": "b8deb2b1ed8b672a12873dfe336066f940c211c5fca2b10dff3eefb8fba9df11" },
+    { "path": "tests/raycast-native-owner-proof.test.ts", "sha256": "e3878493ad91608a605c77867aa7c3f493aad0fc267edd071c9dc86628151726" },
+    { "path": "scripts/raycast-native-quit-proof-scene.mjs", "sha256": "b7f6bf03fb6c47f030e3e62647e08c4149a21c47bcdd7adc4c57ebfc923b4253" },
+    { "path": "scripts/raycast-native-quit-events.mjs", "sha256": "b42c80d51d3fd799796d9956ff802c141c9b0dc300f68b6c9f2d71c879b3abc6" },
+    { "path": "scripts/raycast-native-quit-events.d.mts", "sha256": "6f7feef09bb513e78097930c3efcfaa43c60553e6bfd9680080d8cee2ed0948e" },
+    { "path": "tests/raycast-native-quit-proof.test.ts", "sha256": "4b0db7a39f5dab1f5c204331c97b8b5ee15c3eb6b4ff51aa2672e7f2ec6208bd" },
+    { "path": "tests/raycast-native-quit-events.test.ts", "sha256": "f65a839a5552d276c4f5cc0b0445c98b0889a0163c82ccd89846222ca1aca22a" }
+  ],
+  "verification": {
+    "receiptPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-types-03.json",
+    "receiptSha256": "5b7d50b3cebf81eaa997d7a272cf84df58b4e39f9b41c5559f12ad2468c34256",
+    "reportedFocusedTests": "86/86 passed; 0 skipped; 0 cancelled",
+    "reportedStrictTypecheck": "TypeScript 6.0.3 noEmit passed with empty stdout/stderr",
+    "reportedSyntaxAndDiffChecks": "4 syntax checks and diff check passed",
+    "reviewerReranChecks": false
+  },
+  "disposition": "source review complete; no material findings",
+  "remainingFindings": [],
+  "launchApproval": false,
+  "notes": [
+    "The fix removes the child-side process 'exit' observer that closed the event file before the later app 'quit' observer could record its row. Electron v42.3 registers an app 'quit' listener during browser initialization that synchronously emits Node's 'exit' event (https://github.com/electron/electron/blob/v42.3.0/lib/browser/init.ts#L35-L40). Recording and closing in the app 'quit' observer is the smallest correct fix; the retained ChildProcess close/status remains the real process-exit evidence.",
+    "The VM regression uses the actual serialized observer function and a Node EventEmitter fixture whose earlier app 'quit' listener emits a fake Node exit. It verifies that the later observer still writes the app 'quit' row and closes the owned file. It is not a substitute for rerunning the packaged app after this fix.",
+    "The packaged-proof wrapper now saves the actual retained Main close status before event assessment can throw, so failed assessments preserve the exit evidence for cleanup and diagnosis.",
+    "The parent Beads task .10.3.3.3 still requires actual native image and lifecycle receipts. The existing pixel checkpoint covers its finite sampled image cases; owner invalidation uses controlled currentness callbacks and does not claim production UI ownership or native cancellation. The new quit branch is a normal graceful quit requested while eight native requests are pending. Its explicit false flags remain false for native-work cancellation, exact environment destruction while work is pending, production UI owner lifecycle, and the full artwork matrix. Settlement count and drain timing are observations, not mandatory gates for this child; the report must not claim a drain or teardown property when the corresponding observation is false.",
+    "This review is source-only. The earlier actual attempt failed before this fix and remains a failure; no corrected app run, native execution, or launch approval is claimed."
+  ]
+}

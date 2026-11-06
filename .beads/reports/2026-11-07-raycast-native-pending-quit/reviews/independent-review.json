@@ -1,0 +1,37 @@
+{
+  "schema": "native-quit-publication-independent-review/v1",
+  "referencesApplied": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "candidate": {
+    "name": "native-quit-publication-prepared-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-publication-prepared-02.json",
+    "bytes": 36456,
+    "sha256": "9cd0fb99c53c3776fd3dc565e4b60cc6e0d845a8b4763f67df6d522e6c09852d"
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-native-pending-quit/report.md",
+    "bytes": 6996,
+    "sha256": "cefd4615e31904f593965d50ce4dd516c0cd963ff9ba1cb8c41692a73b81de0e"
+  },
+  "rootAdmission": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-root-admission-02.json",
+    "bytes": 5368,
+    "sha256": "b163767f18d54098c24e3f76a4814a13d59499b30691cbb0291dbb992da6c6c1"
+  },
+  "sourceRevision": "f517fbd6ef9b7468244bf2f94cb8b507c2814a66",
+  "materialFindings": 0,
+  "findings": [],
+  "notes": [
+    "The report agrees with the saved event log and consumer: eight requests were pending at the first before-quit; all eight rejected with the recorded currentness messages after the owner window closed; all settled before the second before-quit, will-quit and quit; app quit code and retained Main close were zero. The successful result also records an empty reopen and two clean quits.",
+    "I independently checked the candidate's complete publication directory against its 146-entry inventory: 7,530,079 bytes, 146 unique paths, exact namespace, 145 source-backed body hashes and the generated report hash all matched. Child directories and files had the stated 0700/0600 modes with no symlinks. Direct hashes of the successful consumer, supervisor and event log, and preserved failed consumer, supervisor and event log, match the inventory.",
+    "The report accurately distinguishes 83 consumer and 59 supervisor observations with 17 overlaps and a 125-identity union; it does not sum them. Protected-file and launch-pin counts, cleanup, SecurityAgent status, the one input PNG, and the zero install/extension/menu/capture/output-PNG limits agree with the root admission. The per-session Main warnings are retained and described as unclassified; the empty error list is scoped to the Launcher page.",
+    "The prior attempt 85126 remains a strict failure with its original receipts and controls preserved; it is not reclassified. The report retains publication=false from the original consumer and does not claim whole-goal completion.",
+    "The accepted claim is limited to the normal pending-quit slice. Native-work cancellation, exact environment destruction while work is pending, production UI owner-lifecycle semantics, exhaustive artwork or glyph fidelity and the broader acceptance goal remain explicitly unverified. The pixel and controlled owner-invalidation checkpoints are linked as separate prior evidence, not replayed.",
+    "This was a read-only publication review. I did not rerun tests or launch an app. The report and source evidence are ready for the root-owned final manifest and publication step."
+  ],
+  "independentPublicationApproval": false,
+  "wholeGoalComplete": false
+}

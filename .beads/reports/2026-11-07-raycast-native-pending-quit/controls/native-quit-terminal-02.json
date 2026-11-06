@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "native-quit-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-02.json",
+    "bytes": 53188,
+    "sha256": "7ba1cb36f1b5baf0af4cfd08723e87ae8bab3292ca61791a6ed9413d7d94d249",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525613867",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53188",
+      "mtimeNs": "1793998825684106275",
+      "ctimeNs": "1793998825684106275"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-KwIs5I/supervisor-result.json",
+    "bytes": 27375,
+    "sha256": "84414dbf2cb0e4fc3bae1c4e71f1055d327d58048e02b1f508d2a2eab428f7ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525616924",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27375",
+      "mtimeNs": "1793999243604669189",
+      "ctimeNs": "1793999243604669189"
+    }
+  },
+  "complete": true,
+  "finishedAt": "2026-11-06T21:07:23.826Z",
+  "externalToolExitZeroStillRequired": true,
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}

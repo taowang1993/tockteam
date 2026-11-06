@@ -1,0 +1,23 @@
+{
+  "scopePin": {
+    "name": "native-quit-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-01.json",
+    "bytes": 52503,
+    "sha256": "067785ffbf900e9596e3218f9837af77840eb5c9c8e638010f1c4b0c4e149fbc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609365",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52503",
+      "mtimeNs": "1793997567104890679",
+      "ctimeNs": "1793997567104890679"
+    }
+  },
+  "complete": false,
+  "error": "Error: Packaged-command supervision failed\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:58:33)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:83:98",
+  "finishedAt": "2026-11-06T20:45:15.427Z",
+  "externalToolExitZeroStillRequired": true,
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,43 @@
+{
+  "nativeSessionId": 85126,
+  "terminalExitCode": 1,
+  "sessionRetired": true,
+  "neverQueryAgain": true,
+  "returns": [
+    {
+      "chunk_id": "c8eaa5",
+      "wall_time_seconds": 1.002897416,
+      "session_id": 85126,
+      "original_token_count": 142,
+      "output": "{\"phase\":\"native-quit-proof-started\",\"started\":{\"name\":\"native-quit-active-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-active-01.json\",\"bytes\":1163,\"sha256\":\"b3df35b74624df694290bb9201d94a719f20ce10a04f3fc5f4a9a801e097a759\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525609592\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1163\",\"mtimeNs\":\"1793997769635213640\",\"ctimeNs\":\"1793997769635213640\"}}}\n{\"phase\":\"packaged-command-worker-started\",\"pid\":98960,\"root\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-Aed0Ah\"}\n"
+    },
+    {
+      "chunk_id": "7c1996",
+      "wall_time_seconds": 30.003631959,
+      "session_id": 85126,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "311197",
+      "wall_time_seconds": 30.002174625,
+      "session_id": 85126,
+      "original_token_count": 67,
+      "output": "{\"phase\":\"starting-composed-private-app\",\"root\":\"/private/tmp/raycast-packaged-desktop.noindex-0nrTvK\",\"privateApp\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app\",\"disposableInstalled\":false}\n"
+    },
+    {
+      "chunk_id": "85a662",
+      "wall_time_seconds": 30.002479292,
+      "session_id": 85126,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "ca19b4",
+      "wall_time_seconds": 0.000010541,
+      "exit_code": 1,
+      "original_token_count": 509,
+      "output": "{\"phase\":\"terminal\",\"result\":\"/private/tmp/raycast-packaged-desktop.noindex-0nrTvK/result.json\",\"checksPassed\":false,\"cleanupPassed\":true,\"failure\":\"AssertionError [ERR_ASSERTION]: process-exit must follow quit\\n\\nfalse !== true\\n\\n    at assessNativeQuitEvents (file:///Users/taowang/projects/tockteam/scripts/raycast-native-quit-events.mjs:231:16)\\n    at Module.runNativeQuitProof (file:///Users/taowang/projects/tockteam/scripts/raycast-native-quit-proof-scene.mjs:68:22)\\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:324:1537)\\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:321:7)\"}\n{\"phase\":\"packaged-command-supervisor-terminal\",\"terminal\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-Aed0Ah/supervisor-result.json\",\"bytes\":16675,\"sha256\":\"eff816bcaee85389b2d0e036261519b2c0fbf1807756213ad4ca12aa38526702\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525612287\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"16675\",\"mtimeNs\":\"1793997915423790752\",\"ctimeNs\":\"1793997915423790752\"}},\"success\":false}\n{\"phase\":\"native-quit-proof-terminal\",\"saved\":{\"name\":\"native-quit-terminal-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-terminal-01.json\",\"bytes\":999,\"sha256\":\"0c5aacc420ce33c640340872d71cc0f1f4a6664e9784a8b09eaa884acdcd9e02\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525612288\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"999\",\"mtimeNs\":\"1793997915427937032\",\"ctimeNs\":\"1793997915427937032\"}},\"complete\":false,\"error\":\"Error: Packaged-command supervision failed\\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:58:33)\\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:83:98\"}\n"
+    }
+  ]
+}

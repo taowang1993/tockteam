@@ -1,0 +1,127 @@
+✔ rejects a nonzero process exit even with a complete event sequence (0.495375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.202458
+
+MINIMUM_GREEN_EXIT_CODE=0
+FULL VALIDATION TEST RUN
+✔ rejects a nonzero process exit even with a complete event sequence (1.158333ms)
+✔ accepts the complete quit sequence with two before-quit attempts and pending work (0.815709ms)
+✔ allows up to four before-quit attempts including retries after settlement (0.231959ms)
+✔ rejects byte, UTF-8, line, and row-count violations (0.31925ms)
+✔ rejects unexpected fields, unknown events, and error events (0.571417ms)
+✔ rejects identity, sequence, and nonmonotonic timestamp changes (0.328792ms)
+✔ rejects invalid identities and nonzero or signaled process exits (0.170458ms)
+✔ rejects invalid quit ordering and first pending count (0.452375ms)
+✖ rejects duplicate jobs, incorrect job results, and pending-count errors (0.429208ms)
+✖ rejects missing settlement, premature will-quit, and pending quit details (0.212625ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.637833
+
+✖ failing tests:
+
+test at tests/raycast-native-quit-events.test.ts:181:1
+✖ rejects duplicate jobs, incorrect job results, and pending-count errors (0.429208ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts:192:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /kind/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/raycast-native-quit-events.test.ts:201:1
+✖ rejects missing settlement, premature will-quit, and pending quit details (0.212625ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts:204:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /all-settled|settled jobs/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+EXIT_CODE=1
+FINAL FULL VALIDATION RERUN
+✔ rejects a nonzero process exit even with a complete event sequence (1.197167ms)
+✔ accepts the complete quit sequence with two before-quit attempts and pending work (1.015417ms)
+✔ allows up to four before-quit attempts including retries after settlement (0.20825ms)
+✔ rejects byte, UTF-8, line, and row-count violations (0.303125ms)
+✔ rejects unexpected fields, unknown events, and error events (0.541333ms)
+✔ rejects identity, sequence, and nonmonotonic timestamp changes (0.321167ms)
+✔ rejects invalid identities and nonzero or signaled process exits (0.165083ms)
+✔ rejects invalid quit ordering and first pending count (0.457416ms)
+✔ rejects duplicate jobs, incorrect job results, and pending-count errors (0.619208ms)
+✖ rejects missing settlement, premature will-quit, and pending quit details (0.266666ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.644792
+
+✖ failing tests:
+
+test at tests/raycast-native-quit-events.test.ts:201:1
+✖ rejects missing settlement, premature will-quit, and pending quit details (0.266666ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /all-settled|settled jobs/i. Input:
+  
+  'AssertionError [ERR_ASSERTION]: job-settled pending must decrement by one\n' +
+    '\n' +
+    '6 !== 7\n'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts:207:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: job-settled pending must decrement by one
+    
+    6 !== 7
+    
+        at assessNativeQuitEvents (file:///Users/taowang/projects/tockteam/scripts/raycast-native-quit-events.mjs:186:16)
+        at assess (file:///Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts:72:171)
+        at file:///Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts:207:23
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts:207:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19),
+    expected: /all-settled|settled jobs/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+EXIT_CODE=1

@@ -1,0 +1,54 @@
+{
+  "schema": "private-native-quit-launch-root-review/v1",
+  "scopePin": {
+    "name": "native-quit-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-01.json",
+    "bytes": 52503,
+    "sha256": "067785ffbf900e9596e3218f9837af77840eb5c9c8e638010f1c4b0c4e149fbc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609365",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52503",
+      "mtimeNs": "1793997567104890679",
+      "ctimeNs": "1793997567104890679"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-quit-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-launch-01.mjs",
+    "bytes": 8294,
+    "sha256": "58bc3bbde7672cad00d2650277f049fd949f6a3b7c983dc985019af80b2f4eb1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609366",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8294",
+      "mtimeNs": "1793997567110603345",
+      "ctimeNs": "1793997567110603345"
+    }
+  },
+  "sourceRevision": "9b70f1efbcd33a8c17bd2c5f119ae3a6123b46fc",
+  "checkedPins": 119,
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "materialFindings": 0,
+  "syntaxExitCode": 0,
+  "appLaunchGo": false,
+  "requiresIndependentConcreteReview": true,
+  "checks": [
+    "Same accepted signed payload15f/native154cf and private helperc7cf; current source commit only external verifier changes",
+    "Fresh uninstalled root and empty private TMP, exact E7 HOME preserved",
+    "Exactly eight drawing jobs and two synchronous ninth refusals; 5s arm delay, actual owned Main close0, secondempty reopen and ordinary quit",
+    "119 code/input/receipt pins match bytes SHA256 and full filesystem identity",
+    "Pre-entry mock-keychain/inactive placement/ownCDP process birth/lsof authentication and SA500ms guards retained through full cleanup",
+    "No quit listener delays, forced exit, native cancellation, UI closure, exact NAPI destruction or full-matrix claim",
+    "Finite logs/rows/phase/time limits; exclusive single-use controls; post-run source/payload/protected/actor checks required"
+  ],
+  "wholeGoalComplete": false
+}

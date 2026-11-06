@@ -1,0 +1,28 @@
+{
+  "scope": {
+    "name": "native-quit-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-01.json",
+    "bytes": 52503,
+    "sha256": "067785ffbf900e9596e3218f9837af77840eb5c9c8e638010f1c4b0c4e149fbc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609365",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52503",
+      "mtimeNs": "1793997567104890679",
+      "ctimeNs": "1793997567104890679"
+    }
+  },
+  "startedAt": "2026-11-06T20:42:49.997Z",
+  "worker": {
+    "pid": 98960,
+    "parent": 98949,
+    "group": 98960,
+    "birth": "Sat Nov  7 04:42:50 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs /Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-01.json 067785ffbf900e9596e3218f9837af77840eb5c9c8e638010f1c4b0c4e149fbc"
+  },
+  "appLaunchAuthorized": true,
+  "inactiveOnly": true,
+  "systemInstallAuthorized": false
+}

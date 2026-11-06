@@ -1,0 +1,94 @@
+{
+  "schema": "private-native-quit-launch-independent-review/v1",
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "disposition": "narrow-launch-review-zero-findings",
+  "materialFindings": 0,
+  "findings": [],
+  "narrowLaunchReview": true,
+  "rootLaunchGo": false,
+  "scopePin": {
+    "name": "native-quit-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-01.json",
+    "bytes": 52503,
+    "sha256": "067785ffbf900e9596e3218f9837af77840eb5c9c8e638010f1c4b0c4e149fbc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609365",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52503",
+      "mtimeNs": "1793997567104890679",
+      "ctimeNs": "1793997567104890679"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-quit-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-launch-01.mjs",
+    "bytes": 8294,
+    "sha256": "58bc3bbde7672cad00d2650277f049fd949f6a3b7c983dc985019af80b2f4eb1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609366",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8294",
+      "mtimeNs": "1793997567110603345",
+      "ctimeNs": "1793997567110603345"
+    }
+  },
+  "boundLaunchComponents": {
+    "sourceRevision": "9b70f1efbcd33a8c17bd2c5f119ae3a6123b46fc",
+    "controller": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+      "bytes": 8138,
+      "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534"
+    },
+    "worker": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs",
+      "bytes": 1571,
+      "sha256": "a6284fcff9433863955748c31459df46656effe2b1c8e0090ddc26b295c298b0"
+    },
+    "proofModule": {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 46372,
+      "sha256": "8c0f4e802287a9c3e2d2323150e96d08cd58d5f804db36c9ef0cc98f5de811ea"
+    },
+    "nativeOwnerModuleManifest": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+      "bytes": 12664,
+      "sha256": "c7cfb43584c8e916817620609b62cc91c64e51c59e5a28ead324a97c2aa88157"
+    },
+    "signedPackageResult": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+      "bytes": 2878,
+      "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39"
+    },
+    "sourceReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-review-01.json",
+      "bytes": 3543,
+      "sha256": "c8cdd1e483081fcfe9be20c7a8f3c5d32f59395dd960ddbaece9e498622c1d97"
+    },
+    "rootReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-launch-root-review-01.json",
+      "bytes": 2210,
+      "sha256": "332357dbb318f069732e6bbe51fb0d60c38534d912f80ca853cf9563db3ccf10"
+    },
+    "pinnedCodeAndInputFileCount": 119
+  },
+  "reviewDetails": {
+    "binding": "The scope and wrapper pins match the saved root review. The wrapper binds the native-quit-only app arguments, source revision, exact environment, package and helper manifests, code pins, and a single-use root/review record before invoking the unchanged controller and worker.",
+    "security": "The run is confined to the fresh 0700 private supervision root and its private TMPDIR, preserves HOME, uses the reviewed signed private app and mock-keychain launch path, and keeps the inactive app-scoped CDP, process-identity, SecurityAgent, protected-file, and cleanup guards. System installation, extension activity, global input, clipboard, and accounts are disabled.",
+    "boundedScope": "The first session queues eight native jobs, checks two busy refusals, waits for the retained Main to exit normally, then opens a second empty session and quits normally. The scope limits work to two sessions, ten native calls, one input PNG, no output PNGs or captures, a five-second arm delay, 64 event rows, 4 KiB rows, 64 KiB logs, and the stated close/deadline bounds.",
+    "limits": "The scope explicitly does not claim native-work cancellation, exact environment destruction while work is pending, exhaustive artwork coverage, whole-build-current-head provenance, or whole-goal completion. This review assesses launch scope and binding only; no app or native launch was performed."
+  },
+  "verification": {
+    "reviewerRanTestsOrLaunch": false,
+    "reviewerQueriedProcesses": false,
+    "basis": "Read-only inspection of the exact scope, wrapper, root review, and bound source/launch records."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "native-quit-events-liveness-receipt/v1",
+  "scope": "Allow owner destruction after the first prevented quit and before will-quit; no app/native/process execution.",
+  "files": [
+    {
+      "path": "scripts/raycast-native-quit-events.mjs",
+      "bytes": 13967,
+      "sha256": "b42c80d51d3fd799796d9956ff802c141c9b0dc300f68b6c9f2d71c879b3abc6"
+    },
+    {
+      "path": "tests/raycast-native-quit-events.test.ts",
+      "bytes": 13824,
+      "sha256": "f65a839a5552d276c4f5cc0b0445c98b0889a0163c82ccd89846222ca1aca22a"
+    },
+    {
+      "path": "scripts/raycast-native-quit-events.d.mts",
+      "bytes": 1271,
+      "sha256": "6f7feef09bb513e78097930c3efcfaa43c60553e6bfd9680080d8cee2ed0948e"
+    }
+  ],
+  "red": {
+    "path": "native-quit-events-red-02.log",
+    "sha256": "f8df795214508b641249359bf343afd472d42502baee3153bc0f1bafa0298d03",
+    "result": "Focused owner-destruction fixture failed before fix because the assessor required ownerAlive=true on all pre-will-quit attempts."
+  },
+  "green": {
+    "path": "native-quit-events-green-04.log",
+    "sha256": "4defbaa433e7c54e1515de77fd0b32f7a76202b4cd8fcb65fec2b691292efea5",
+    "result": "15 tests passed, 0 failed."
+  },
+  "typecheck": {
+    "path": "native-quit-events-types-03.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "result": "TypeScript 6.0.3 --noEmit exited zero."
+  },
+  "rules": {
+    "firstBeforeQuitRequiresOwnerAlive": true,
+    "laterLivenessIsBooleanAndCannotResurrect": true,
+    "livenessCanBecomeFalseBeforeWillQuit": true,
+    "settlementMayBeObservedBeforeWillQuitAfterOwnerDestruction": true,
+    "pendingAtFirstBeforeQuitStillEight": true,
+    "normalExitAndSettlementDrainReportingUnchanged": true
+  }
+}

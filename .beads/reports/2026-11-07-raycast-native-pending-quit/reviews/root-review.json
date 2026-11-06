@@ -1,0 +1,56 @@
+{
+  "schema": "native-quit-publication-root-review/v1",
+  "candidate": {
+    "name": "native-quit-publication-prepared-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-publication-prepared-02.json",
+    "bytes": 36456,
+    "sha256": "9cd0fb99c53c3776fd3dc565e4b60cc6e0d845a8b4763f67df6d522e6c09852d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525617548",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36456",
+      "mtimeNs": "1793999981417451596",
+      "ctimeNs": "1793999981417451596"
+    }
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-native-pending-quit/report.md",
+    "bytes": 6996,
+    "sha256": "cefd4615e31904f593965d50ce4dd516c0cd963ff9ba1cb8c41692a73b81de0e"
+  },
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "materialFindings": 0,
+  "checkedFiles": 146,
+  "checkedBytes": 7530079,
+  "allOriginalCopiedAndIndexedBodiesMatch": true,
+  "exactPrivateNamespaceVerified": true,
+  "sourceRevision": "f517fbd6ef9b7468244bf2f94cb8b507c2814a66",
+  "whitespace": {
+    "strictExitCode": 2,
+    "output": ".beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-event-sink-red-01.log:17: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-event-sink-red-01.log:20: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-green-01.log:95: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-green-01.log:99: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-green-01.log:110: trailing whitespace.\n+    \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-green-01.log:112: trailing whitespace.\n+    \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-red-02.log:16: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-red-02.log:18: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-mode-red-01.log:19: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-mode-red-01.log:22: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-mode-red-01.log:39: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-mode-red-01.log:49: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-mode-red-01.log:68: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-mode-red-01.log:78: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-output-guard-red-01.log:22: trailing whitespace.\n+  \n.beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-output-guard-red-01.log:24: trailing whitespace.\n+  \n",
+    "rawLogExceptions": [
+      ".beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-event-sink-red-01.log",
+      ".beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-green-01.log",
+      ".beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-events-red-02.log",
+      ".beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-mode-red-01.log",
+      ".beads/reports/2026-11-07-raycast-native-pending-quit/controls/native-quit-output-guard-red-01.log"
+    ]
+  },
+  "allOtherFilesDiffCheckExitCode": 0,
+  "checks": [
+    "Actual corrected run74110 terminal0 accepted by independent pure reassessment and Rootadmissionb163;2cleanquits/8pendingfirstquit/8exactstale refusals/drain0beforewillquit/normalMainclose0",
+    "Original85126strictfailednativeattempt remainsfailed; original logs/source/controls/profiles unchanged; only reviewed fileallowlist copied",
+    "83consumer59supervisor overlap17union125 explicitly notsummed;14524protected/115pins/5flagsunchanged/noSA/remaining0",
+    "Main warning messages preserved and unclassified; page error list scoped explicitly",
+    "Private source-copy/literalUI/nativecancel/directpendingenv/fullmatrix/fullgoal limitations explicit; no installer/extension/menuapply/screenshot/outputPNG claim",
+    "Only new owned report files staged; source/product/native payload unchanged"
+  ],
+  "publicationCommitPendingIndependentReview": true,
+  "wholeGoalComplete": false
+}

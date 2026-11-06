@@ -1,0 +1,55 @@
+{
+  "schema": "native-quit-events-receipt/v1",
+  "task": "Pure event assessor for safe normal quit while native work may remain pending",
+  "sourceFiles": [
+    {
+      "path": "scripts/raycast-native-quit-events.mjs",
+      "bytes": 13513,
+      "sha256": "2d9868a1eae7e0c31d06d6a2a8705a97dfdcb46790c41b1d5d958005866e811a"
+    },
+    {
+      "path": "scripts/raycast-native-quit-events.d.mts",
+      "bytes": 1271,
+      "sha256": "6f7feef09bb513e78097930c3efcfaa43c60553e6bfd9680080d8cee2ed0948e"
+    },
+    {
+      "path": "tests/raycast-native-quit-events.test.ts",
+      "bytes": 12931,
+      "sha256": "0bae7542f1a9e8c50e7b026833f1883e8953b273f5d1c906aaeb81460d3a6488"
+    }
+  ],
+  "tdd": {
+    "red": {
+      "path": "native-quit-events-red-01.log",
+      "sha256": "318834fc7d21c2cd0e5ff726a1c2515a7b75e23f166db906a0fc99e8af62ebd7",
+      "result": "1 behavioral test failed because the stub did not reject a nonzero process exit"
+    },
+    "initialGreen": {
+      "path": "native-quit-events-green-01.log",
+      "sha256": "68bf694b396505f2e3143a3bda7d3cb16271845eececda5911b3230a518c27b0",
+      "result": "Early minimal implementation run; superseded by the revised contract and final focused run"
+    },
+    "finalGreen": {
+      "path": "native-quit-events-green-02.log",
+      "sha256": "d88f1991917f8febd4c35915dfe4ac258efa83420a11116fa2e4a91381f461f2",
+      "result": "13 tests passed, 0 failed"
+    },
+    "typecheck": {
+      "path": "native-quit-events-types-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "Canonical TypeScript 6.0.3 --noEmit check exited zero"
+    },
+    "commands": [
+      "node --test --test-concurrency=1 tests/raycast-native-quit-events.test.ts",
+      "node /Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc --noEmit --pretty false --incremental false"
+    ]
+  },
+  "contract": {
+    "acceptsNormalQuitWithEightPendingAtFirstBeforeQuit": true,
+    "allowsZeroToEightObservedStaleRejectionsBeforeOrAfterQuit": true,
+    "drainStatusReportedSeparatelyFromQuitSuccess": true,
+    "optionalFinalProcessExitObservation": true,
+    "noNativeAppOrProcessExecution": true,
+    "nativeMatrixOrWholeGoalClaimed": false
+  }
+}

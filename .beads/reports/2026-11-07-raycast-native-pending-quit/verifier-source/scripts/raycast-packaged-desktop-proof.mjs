@@ -1,0 +1,355 @@
+// Actual composed private Mac app, first-party commands, no global input or real accounts.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from 'node:fs'
+import { dirname, isAbsolute, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { parseArgs } from 'node:util'
+import { CdpPage, launchPackaged, freePort, waitFor } from './launcher-packaged-smoke.mjs'
+import { armInstalledBeforeEntry, installInstalledPrimaryPlacement, collectInstalledProcesses, stopInstalledChild } from './tocktutor-installed-proof.mjs'
+import { superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
+import { stopChildProcess } from './process-cleanup.mjs'
+import { commandOwnerCommands } from './user-raycast-command-owner-proof.mjs'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
+import { createPrivateMacInstallation } from './raycast-private-installation.mjs'
+import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
+import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-storage-proof-scene.mjs'
+export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
+
+export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false } = {}) {
+  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+  return nativeQuitOnly ? 'native-quit' : nativeOwnerOnly ? 'native-owner' : artworkOnly ? 'native-artwork' : iconEditorOnly ? 'icon-editor' : nativeOnly ? 'native' : imageOnly ? 'images' : storageOnly ? 'storage' : 'commands'
+}
+
+const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const fileHash = path => fingerprintMacBundleFile(path).sha256
+function privateProofDirectory(root) {
+  const stat=lstatSync(root)
+  assert.ok(stat.isDirectory()&&!stat.isSymbolicLink()&&stat.uid===process.getuid()&&(stat.mode&0o077)===0,'Proof progress requires an owned private directory')
+  assert.equal(realpathSync(root),root,'Proof progress requires a canonical root')
+  return stat
+}
+/** Write diagnostic evidence before throwing, so an external guard can stop this process safely. */
+export function createPackagedProofProgress(root, { baseline = [], now = () => new Date(), readConsumerPhase } = {}) {
+  const stat=privateProofDirectory(root)
+  const security=row=>/\/SecurityAgent(?:\s|$)/u.test(row.command)
+  const existing=new Set(baseline.filter(security).map(identity))
+  const record=(path,event)=>{
+    const current=lstatSync(root)
+    assert.ok(current.isDirectory()&&!current.isSymbolicLink()&&current.dev===stat.dev&&current.ino===stat.ino&&current.uid===stat.uid&&current.mode===stat.mode&&realpathSync(root)===root,'Proof progress directory changed')
+    save(path,event)
+  }
+  let lastPhase,sequence=0,interruption
+  return {
+    phase: name => {
+      if(interruption)throw interruption
+      assert.ok(typeof name==='string'&&name.length>0&&name.length<=120,'Invalid proof phase')
+      assert.ok(sequence<128,'Too many proof phases')
+      const next=sequence+1,path=join(root,`proof-phase-${String(next).padStart(4,'0')}.json`)
+      const event=Object.freeze({phase:name,sequence:next,recordedAt:now().toISOString(),path})
+      record(path,event)
+      lastPhase=event;sequence=next
+      return event
+    },
+    checkpoint: report => {
+      const path=join(root,'checks-before-cleanup.json')
+      record(path,JSON.parse(JSON.stringify(report)))
+      return path
+    },
+    inspectSecurityAgent: rows => {
+      if(interruption)throw interruption
+      const processes=rows.filter(row=>security(row)&&!existing.has(identity(row))).map(row=>Object.freeze({...row}))
+      if(!processes.length)return
+      let consumer={}
+      if(readConsumerPhase)try{consumer={consumerPhase:JSON.parse(JSON.stringify(readConsumerPhase()))}}
+      catch(error){consumer={consumerPhase:null,consumerPhaseFailure:String(error)}}
+      const event=Object.freeze({kind:'security-agent',detectedAt:now().toISOString(),phase:lastPhase?.phase??'not-started',phaseReceipt:lastPhase??null,processes:Object.freeze(processes),...consumer})
+      interruption=Object.assign(new Error('SecurityAgent appeared; stopping owned proof'),{proofInterruption:event})
+      try{record(join(root,'security-agent-interruption.json'),event)}
+      catch(error){interruption=Object.assign(new AggregateError([interruption,error],'SecurityAgent appeared; interruption evidence could not be saved'),{proofInterruption:event})}
+      throw interruption
+    },
+    finalize: async (report, cleanup) => {
+      await cleanup()
+      const path=join(root,'result.json')
+      record(path,report)
+      return path
+    },
+  }
+}
+/** Outer guard only: capture supplies an owned consumer, never launch or attachment authority. */
+export function supervisePackagedProof({ root, baseline, now, readConsumerPhase, capture, inspect, stop, cleanup, intervalMs }) {
+  privateProofDirectory(root)
+  const progressRoot=join(root,'supervisor-progress')
+  mkdirSync(progressRoot,{mode:0o700})
+  const progress=createPackagedProofProgress(progressRoot,{baseline,now,readConsumerPhase})
+  progress.phase('supervisor-started')
+  return superviseMainDisplayCapture({capture,stop,cleanup,intervalMs,inspect:()=>progress.inspectSecurityAgent(inspect())})
+}
+export function recordPackagedMainFaults(process, writeProof) {
+  process.on('uncaughtExceptionMonitor', (error, origin) => {
+    writeProof({ origin, message: String(error?.message ?? error), stack: String(error?.stack ?? error) })
+  })
+}
+export function installPackagedNativeLoad(electron, path, expectedSha256, writeProof) {
+  if (process.platform !== 'darwin' || process.type !== 'browser') throw Error('Native load proof requires macOS Electron Main')
+  return electron.app.whenReady().then(() => {
+    const fs=process.getBuiltinModule('fs'),paths=process.getBuiltinModule('path'),crypto=process.getBuiltinModule('crypto')
+    if(!paths.isAbsolute(path)||paths.basename(path)!=='menu-native.node')throw Error('Invalid packaged native path')
+    const file=fs.lstatSync(path)
+    if(!file.isFile()||file.isSymbolicLink()||file.size<=0||file.size>8*1024*1024)throw Error('Invalid packaged native file')
+    const sha256=crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex')
+    if(sha256!==expectedSha256)throw Error('Packaged native file changed')
+    const module=process.getBuiltinModule('module').createRequire(process.execPath)(path)
+    if(module.abiVersion!==6||typeof module.create!=='function')throw Error('Packaged native ABI mismatch')
+    const unexpected=()=>{throw Error('Unused native controller emitted a callback')},controller=module.create(unexpected,unexpected)
+    controller.close()
+    writeProof({succeeded:true,path,sha256,abiVersion:module.abiVersion,constructorClosed:true,visibleMenuCreated:false,globalInputPosted:false})
+  })
+}
+/** Runs only inside an already authenticated owned Main inspector; draws offscreen. */
+export async function verifyPackagedSymbolJobs(path, expectedSha256) {
+  if (process.platform !== 'darwin' || process.type !== 'browser') throw Error('Symbol job proof requires macOS Electron Main')
+  const fs=process.getBuiltinModule('fs'),paths=process.getBuiltinModule('path'),crypto=process.getBuiltinModule('crypto')
+  const check=(value,message)=>{if(!value)throw Error(message)}
+  check(paths.isAbsolute(path)&&paths.basename(path)==='menu-native.node','Invalid packaged native path')
+  const stat=fs.lstatSync(path)
+  check(stat.isFile()&&!stat.isSymbolicLink()&&stat.size>0&&stat.size<=8*1024*1024,'Invalid packaged native file')
+  const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
+  check(digest(fs.readFileSync(path))===expectedSha256,'Packaged native file changed')
+  const module=process.getBuiltinModule('module').createRequire(process.execPath)(path)
+  check(module.abiVersion===6&&module.launcherSymbolAbiVersion===1&&module.launcherArtworkAbiVersion===1,'Packaged symbol ABI mismatch')
+  check(typeof module.renderLauncherSymbol==='function'&&typeof module.renderLauncherArtwork==='function','Packaged drawing exports missing')
+  const queued=[]
+  const describe=bytes=>{
+    check(Buffer.isBuffer(bytes)&&bytes.length>=33&&bytes.length<=65536,'Invalid native PNG body')
+    check(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&bytes.toString('ascii',12,16)==='IHDR','Invalid native PNG header')
+    check(bytes.readUInt32BE(16)===80&&bytes.readUInt32BE(20)===80,'Native PNG geometry changed')
+    return{bytes:bytes.length,sha256:digest(bytes),pixels:[80,80]}
+  }
+  const expectBusy=(operation,expected)=>{
+    let value
+    try{value=operation()}catch(error){check(error?.message===expected,'Unexpected capacity refusal: '+String(error));return true}
+    if(value&&typeof value.then==='function')queued.push(value)
+    throw Error('Native shared capacity did not refuse a ninth job')
+  }
+  try{
+    // Completion callbacks cannot run during this synchronous admission loop.
+    for(let index=0;index<8;index++)queued.push(module.renderLauncherSymbol('star.fill','#dc2626'))
+    const symbolBusy=expectBusy(()=>module.renderLauncherSymbol('star.fill','#dc2626'),'Extension symbol rendering is busy.')
+    const artworkBusy=expectBusy(()=>module.renderLauncherArtwork(Buffer.alloc(0)),'Extension icon rendering is busy.')
+    const initial=await Promise.allSettled(queued)
+    check(initial.length===8&&initial.every(result=>result.status==='fulfilled'),'An admitted native symbol job failed')
+    const pngs=initial.map(result=>describe(result.value))
+    const missing=module.renderLauncherSymbol('tockteam.proof.missing.symbol.20261106','#dc2626');queued.push(missing)
+    let invalidNameRejected=false
+    try{await missing}catch(error){invalidNameRejected=error?.message==='The extension icon could not be drawn.'}
+    check(invalidNameRejected,'A missing native symbol must reject')
+    const recovered=module.renderLauncherSymbol('star.fill','#dc2626');queued.push(recovered)
+    const recoveredPNG=describe(await recovered)
+    const artwork=module.renderLauncherArtwork(initial[0].value);queued.push(artwork)
+    const artworkPNG=describe(await artwork)
+    return{succeeded:true,pid:process.pid,executable:process.execPath,sha256:expectedSha256,abiVersion:6,launcherSymbolAbiVersion:1,launcherArtworkAbiVersion:1,admitted:8,symbolBusy,artworkBusy,initialCompleted:8,pngs,invalidNameRejected,recoveredPNG,artworkPNG,allQueuedJobsSettled:true,visibleMenuCreated:false,globalInputPosted:false}
+  }finally{await Promise.allSettled(queued)}
+}
+export function readPrivateMacProof(path, expectedSha256, options = {}) {
+  const root=dirname(path)
+  assert.ok(dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json'),'Require a private package proof')
+  assert.equal(fileHash(path),expectedSha256,'Private package proof changed')
+  const proof=read(path)
+  const signedCopy=proof.schema==='private-mac-signed-copy/v1'
+  if(proof.schema===undefined)assert.equal(proof.built,true)
+  else {
+    assert.equal(proof.schema,'private-mac-signed-copy/v1','Unsupported private Mac proof schema')
+    assert.equal(proof.copyAndSignComplete,true);assert.equal(proof.buildPerformed,false);assert.equal(proof.installed,false);assert.equal(proof.launched,false)
+    assert.equal(proof.adHoc,true);assert.equal(proof.notarized,false);assert.equal(proof.homePreserved,true);assert.equal(proof.sourceUnchanged,true)
+    assert.equal(proof.copyMatchedSourceBeforeSigning,true);assert.equal(proof.signatureVerified,true)
+    for(const name of ['sourceBuildResult','sourceStaticInspection']) {
+      const reference=proof[name]
+      assert.ok(reference&&typeof reference==='object'&&!Array.isArray(reference),`${name} must be an object`)
+      assert.ok(typeof reference.path==='string'&&isAbsolute(reference.path),`${name} path must be absolute`)
+      assert.match(reference.sha256??'',/^[a-f0-9]{64}$/u,`${name} requires a SHA-256 digest`)
+    }
+    assert.equal(proof.sourceBundle?.schemaVersion,1,'Source bundle requires schema version 1')
+    assert.match(proof.sourceBundle?.sha256??'',/^[a-f0-9]{64}$/u,'Source bundle requires a SHA-256 digest')
+  }
+  assert.equal(proof.installed,false);assert.equal(proof.work,realpathSync(root))
+  const app=realpathSync(proof.privateApp)
+  assert.ok(app.startsWith(root+'/')&&app.endsWith('.app'))
+  assert.equal(proof.executable,join(app,'Contents/MacOS/TockTeam Desktop'))
+  assert.equal(proof.inspection.appPath,join(app,'Contents/Resources/app.asar'))
+  for(const name of [proof.executable,proof.inspection.appPath]){assert.equal(lstatSync(name).isFile(),true);assert.equal(lstatSync(name).isSymbolicLink(),false);assert.equal(realpathSync(name),name)}
+  if(options.requireBundleSeal||signedCopy)assert.match(proof.bundle?.sha256??'',/^[a-f0-9]{64}$/u,signedCopy?'Signed-copy proof requires a producer-sealed bundle':'Installed proof requires a producer-sealed bundle')
+  if(proof.bundle)assert.deepEqual(fingerprintMacBundle(app),proof.bundle,'Private package bundle differs from its producer seal')
+  return proof
+}
+export function packagedProofFiles(root) {
+  assert.equal(resolve(root),root);assert.equal(realpathSync(root),root);assert.ok(lstatSync(root).isDirectory(),'Protected output root must be a canonical directory')
+  const files=[]
+  const visit=directory=>{for(const entry of readdirSync(directory,{withFileTypes:true})){const path=join(directory,entry.name);if(entry.isDirectory())visit(path);else if(entry.isFile())files.push(path)}}
+  visit(root);return files.sort()
+}
+const identity=row=>`${row.pid}:${row.birth}`
+const census=()=>execFileSync('/bin/ps',['-axo','pid=,ppid=,pgid=,lstart=,command='],{encoding:'utf8',timeout:5000,env:{...process.env,LC_ALL:'C'}}).split('\n').flatMap(line=>{const m=line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\S+)\s+(.+)$/u);return m?[{pid:+m[1],parent:+m[2],group:+m[3],birth:m[4],command:m[5]}]:[]})
+// Capture links as links; never traverse profile links during a transition check.
+const profileInventory = root => {
+  const entries=[]
+  const visit=relative=>{const path=join(root,relative),stat=lstatSync(path);if(stat.isSymbolicLink())entries.push({path:relative,link:readlinkSync(path)});else if(stat.isDirectory()){entries.push({path:relative,directory:true});for(const name of readdirSync(path).sort())visit(join(relative,name))}else{assert.ok(stat.isFile(),'Unexpected private profile entry');entries.push({path:relative,sha256:fileHash(path)})}}
+  visit('');return entries
+}
+
+async function main(){
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'}}})
+  const singleInstall=values['single-install']===true
+  assert.ok(!singleInstall||values['disposable-installed']===true,'Single-install mode requires --disposable-installed')
+  assert.ok(!(values['native-owner-only']===true&&values['disposable-installed']===true),'--native-owner-only cannot be combined with --disposable-installed')
+  assert.ok(!(values['native-quit-only']===true&&values['disposable-installed']===true),'--native-quit-only cannot be combined with --disposable-installed')
+  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
+  const emptyNative=nativeOnly||artworkOnly||nativeOwnerOnly||nativeQuitOnly
+  assert.ok(!((emptyNative||iconEditorOnly)&&values['disposable-installed']===true),'--native-only, --icon-editor-only, and --artwork-only cannot be combined with --disposable-installed')
+  assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
+  assert.ok(nativeOwnerOnly||nativeQuitOnly||(values['native-owner-module']===undefined&&values['native-owner-module-sha256']===undefined),'Native owner module options require --native-owner-only or --native-quit-only')
+  if(nativeQuitOnly)assert.ok(typeof values['native-owner-module']==='string'&&typeof values['native-owner-module-sha256']==='string','A native quit module proof is required')
+  if(nativeOwnerOnly)assert.ok(typeof values['native-owner-module']==='string'&&typeof values['native-owner-module-sha256']==='string','A native owner module proof is required')
+  const nativeOwnerScene=(nativeOwnerOnly||nativeQuitOnly)?await import('./raycast-native-owner-proof-scene.mjs'):undefined
+  const nativeOwnerModule=(nativeOwnerOnly||nativeQuitOnly)?nativeOwnerScene.readPrivateNativeOwnerModule(values['native-owner-module'],values['native-owner-module-sha256']):undefined
+  const nativeQuitScene=nativeQuitOnly?await import('./raycast-native-quit-proof-scene.mjs'):undefined
+  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=resolvePlaywrightBinding(values['playwright-module'])
+  execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
+  const privateInstall=values['disposable-installed']?createPrivateMacInstallation({root:realpathSync(mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))),source:pkg.privateApp,asarSha256,bundle:pkg.bundle}):undefined
+  const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
+  const root=privateInstall?.root??realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')),userData=join(root,'user-data'),fixture=join(root,'first-party-command'),output=join(root,'unpublished'),deadline=Date.now()+(privateInstall?1800000:600000)
+  for(const path of emptyNative?[userData,output]:[userData,fixture,output])mkdirSync(path,{mode:0o700})
+  if(!emptyNative)save(join(userData,'skins.json'),{activeId:null,fallbackTheme:'dark'})
+  const storageFixtures=storageOnly?prepareBuildStorageProof(userData):undefined
+  const imageScene=imageOnly?await import('./raycast-image-proof-scene.mjs'):undefined
+  const imageFixtures=imageOnly?imageScene.prepareImageProofFixture(fixture,'http://127.0.0.1:'+await freePort()+'/image.png'):undefined
+  const iconScene=iconEditorOnly?await import('./raycast-icon-editor-proof-scene.mjs'):undefined
+  const iconFixtures=iconEditorOnly?iconScene.prepareIconEditorProofFixture(fixture):undefined
+  const artworkScene=artworkOnly?await import('./raycast-native-artwork-proof-scene.mjs'):undefined
+  let install,candidate
+  if(!storageOnly&&!emptyNative){
+  if(!imageOnly&&!iconEditorOnly){
+  save(join(fixture,'package.json'),{name:'command-owner-proof',title:'Offline Full Desktop Proof',author:'Fixture Author',commands:[{name:'show',title:'Primary Command',mode:'view',arguments:[{name:'query',type:'text',placeholder:'Primary Query',required:true},{name:'secret',type:'password',placeholder:'Primary Password',required:true}]},{name:'target',title:'Target Command',mode:'view',arguments:[{name:'query',type:'text',required:true}]},{name:'background',title:'Background Command',mode:'no-view',arguments:[{name:'query',type:'text',required:true}]}]})
+  for(const[name,source]of Object.entries(commandOwnerCommands()))writeFileSync(join(fixture,name),source,{mode:0o600,flag:'wx'})
+  }
+  install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install'));candidate=install.prepare(fixture,'show');install.approve(candidate.digest);if(!iconEditorOnly)install.enable()
+  }
+  const tracked=execFileSync('/usr/bin/git',['ls-files','-z'],{cwd:repo,maxBuffer:4*1024*1024,timeout:30000}).toString().split('\0').filter(Boolean),outputs=packagedProofFiles(join(repo,'dist')).map(path=>path.slice(repo.length+1))
+  const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:fileHash(join(repo,path))}))
+  save(join(root,'protected-files.json'),protectedFiles)
+  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
+  let child,launched,browser,page,cdp,imageServer,securityAgentAppeared=false
+  const appExits=new WeakMap(),observed=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
+  const phase=name=>{const event=progress.phase(name);(report.progress??=[]).push(event)}
+  const cleanupPhase=name=>{try{if(!securityAgentAppeared)phase(name)}catch(error){report.progressFailure??=String(error)}}
+  phase('prepared')
+  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
+  const stop=async()=>{cleanupPhase('cleanup-stop-processes');await browser?.close().catch(()=>{});launched?.workbench.close();await stopInstalledChild(child,observed,census(),stopChildProcess);await imageServer?.close();cleanupPhase('cleanup-settle-installation');await privateInstall?.settle()}
+  const start=async(signal,index)=>{
+    phase(`launch-${index}-bundle-validation`);signal.throwIfAborted();if(pkg.bundle)assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before launch');const port=await freePort(),placementPath=join(root,`placement-${index}.json`),nativeProofPath=join(root,`native-load-${index}.json`)
+    const writePlacement=`proof=>{const fs=process.getBuiltinModule('fs'),path=${JSON.stringify(placementPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
+    const writeFault=`proof=>{process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(join(root,`main-fault-${index}.json`))},JSON.stringify(proof),{mode:0o600,flag:'wx'})}`
+    const writeNative=`proof=>{process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(nativeProofPath)},JSON.stringify(proof),{mode:0o600,flag:'wx'})}`
+    const beforeEntryNative=storageOnly||imageOnly?'':`void (${installPackagedNativeLoad.toString()})(electron,${JSON.stringify(nativePath)},${JSON.stringify(nativeSha256)},${writeNative}).catch(error=>(${writeNative})({succeeded:false,message:String(error)}));`
+    phase(`launch-${index}-starting`)
+    launched=await launchPackaged(executable,userData,port,['--inspect-brk=127.0.0.1:0','--lang=en-US'],{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;const exit=new Promise((resolve,reject)=>{const onError=error=>reject(error);actual.once('error',onError);actual.once('close',(code,signal)=>{actual.removeListener('error',onError);resolve({code,signal})})});exit.catch(()=>{});appExits.set(actual,exit);const row=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid);assert.ok(row,'Fresh packaged app identity missing');observed.set(identity(row),row);inspect();await armInstalledBeforeEntry(child,0,`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');const placement=(${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement});${beforeEntryNative}return placement})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
+    const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};if(!storageOnly&&!imageOnly){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
+    assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)
+    await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')
+    browser=await binding.chromium.connectOverCDP(`http://127.0.0.1:${port}/`,{timeout:10000})
+    await waitFor(()=>browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html')),Boolean,30000)
+    page=browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html'));assert.ok(page);page.setDefaultTimeout(15000)
+    page.on('pageerror',error=>report.errors.push(String(error)));page.on('console',message=>{if(message.type()==='error')report.errors.push(message.text())});page.on('requestfailed',request=>report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}))
+    cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:true});await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false})
+    await page.waitForFunction(()=>document.documentElement.dataset.launcherReady==='true')
+    phase(`launch-${index}-ready`)
+    return session
+  }
+  const shot=async (name,theme='dark')=>{const state=await page.evaluate(async()=>{await document.fonts.ready;return{geometry:[innerWidth,innerHeight,devicePixelRatio],route:location.pathname,colorScheme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,node:typeof window.require,text:document.body.innerText}});assert.deepEqual(state.geometry,[1512,949,2]);assert.ok(theme==='dark'||theme==='light');assert.equal(state.colorScheme,theme);assert.equal(state.skin,null);assert.equal(state.bodySkin,null);assert.equal(state.node,'undefined');assert.ok(page.url().startsWith(pathToFileURL(asar).href+'/'));const bytes=await page.screenshot({type:'png',animations:'disabled',scale:'device'});assert.deepEqual(pngDimensions(bytes),[3024,1898]);assert.ok(bytes.length<=8*1024*1024);writeFileSync(join(output,name),bytes,{mode:0o600,flag:'wx'});report.captures.push({file:name,sha256:hash(bytes),bytes:bytes.length,pixels:[3024,1898],state,geometryEmulated:true,mode:'composed-packaged-launcher',canonicalDark:theme==='dark'});return bytes}
+  const assertNativeOnlyEmptyState=async name=>{phase(name);const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,false);assert.equal(state.enabled,false);const ownedChildren=collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command));assert.equal(ownedChildren.length,0);return{installed:false,enabled:false,ownedRaycastChildren:0}}
+  const evaluateOwnedNativeMain=async(proofFunction,extraArgs,phaseName,signal)=>{
+    phase(phaseName);signal.throwIfAborted();inspect()
+    assert.equal(typeof proofFunction,'function');assert.ok(Array.isArray(extraArgs)&&extraArgs.length<=2)
+    assert.ok(child&&child.exitCode===null&&child.signalCode===null,'Native job proof requires the current live app handle')
+    const live=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid&&observed.has(identity(row)))
+    assert.ok(live,'Current owned Main identity missing')
+    const endpoint=launched.output().match(/Debugger listening on (ws:\/\/127\.0\.0\.1:\d+\/[-a-f0-9]+)/u)?.[1]
+    assert.ok(endpoint,'Current app inspector endpoint missing')
+    const port=Number(new URL(endpoint).port)
+    const listeners=execFileSync('/usr/sbin/lsof',['-nP','-a','-p',String(child.pid),'-iTCP:'+port,'-sTCP:LISTEN','-Fpn'],{encoding:'utf8',timeout:5000})
+    assert.ok(listeners.includes('p'+child.pid+'\n')&&listeners.includes('n127.0.0.1:'+port+'\n'),'Inspector listener is not owned by this live app')
+    let client
+    try{
+      client=await CdpPage.connect(endpoint)
+      const args=[nativePath,nativeSha256,...extraArgs].map(value=>JSON.stringify(value)).join(',')
+      const expression='('+proofFunction.toString()+')('+args+')';assert.ok(Buffer.byteLength(expression)<=512*1024)
+      const response=await client.call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true})
+      assert.equal(response.exceptionDetails,undefined,'Packaged native drawing jobs failed')
+      const value=response.result?.value;assert.equal(value?.succeeded,true);assert.equal(value.pid,child.pid);assert.equal(value.executable,executable);assert.equal(value.sha256,nativeSha256)
+      assert.ok(census().some(row=>identity(row)===identity(live)),'Main identity changed during native job proof');signal.throwIfAborted();inspect()
+      return value
+    }finally{client?.close()}
+  }
+  const verifyIconEditorJobs=async signal=>{report.symbolJobs=await evaluateOwnedNativeMain(verifyPackagedSymbolJobs,[],'icon-editor-native-job-capacity',signal)}
+  const assertIconEditorCommandsInactive=()=>{const rows=collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command));assert.equal(rows.length,0,'Icon Editor proof must not execute an extension command');return rows.length}
+  const waitForNativeQuit=async signal=>{
+    const actual=child,exit=appExits.get(actual);assert.ok(exit,'Missing retained Main close observation')
+    let timer,onAbort
+    const interrupted=new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Error('Owned Main did not finish its requested normal quit')),60000)
+      onAbort=()=>reject(signal.reason??Error('Native quit proof interrupted'))
+      signal.addEventListener('abort',onAbort,{once:true});if(signal.aborted)onAbort()
+    })
+    try{const status=await Promise.race([exit,interrupted]);assert.deepEqual(status,{code:0,signal:null},'Owned Main must quit normally');assert.equal(child,actual);inspect();return status}
+    finally{clearTimeout(timer);signal.removeEventListener('abort',onAbort)}
+  }
+  const shutdown=async(session,normalExit)=>{
+    phase(`launch-${session.index}-quitting`)
+    await cdp?.detach().catch(()=>{});cdp=undefined;await browser?.close().catch(()=>{});browser=undefined
+    launched.workbench.close()
+    if(normalExit){assert.deepEqual(normalExit,{code:0,signal:null});session.normalExit=normalExit}
+    else await launched.focus.shutdownAndWait()
+    await waitFor(()=>collectInstalledProcesses(census(),observed).length,count=>count===0,10000)
+    session.cleanQuit=true;session.output=launched.output();session.placement=read(session.placementPath)
+    assert.equal(session.placement.armedBeforeWindows,true);assert.ok(session.placement.windows.every(window=>window.focusable===false&&window.primaryDisplayId===window.displayId))
+    launched=undefined;phase(`launch-${session.index}-stopped`)
+  }
+  console.log(JSON.stringify({phase:'starting-composed-private-app',root,privateApp:runtimeApp,disposableInstalled:Boolean(privateInstall)}))
+  try{await superviseMainDisplayCapture({inspect,stop,capture:async signal=>{try{
+    if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(fileHash(nativePath),nativeSha256)}
+    if(imageOnly){imageServer=await imageScene.startImageProofServer(imageFixtures.remoteURL,readFileSync(join(fixture,'assets/owned-red.png')));report.imageRequests=imageServer.requests}
+    const first=await start(signal,1);if(storageOnly){report.firstRun=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot});first.afterStorage=await launched.focus.checkpoint('after-storage-flow');await shutdown(first)}else if(imageOnly){report.firstRun=await imageScene.runImageProof(page,{phase,shot,theme:'dark'});first.afterImages=await launched.focus.checkpoint('after-image-flow');await shutdown(first)}else if(iconEditorOnly){assertIconEditorCommandsInactive();report.firstRun=await iconScene.runIconEditorProof(page,{phase,shot});report.firstRun.ownedRaycastChildren=assertIconEditorCommandsInactive();await verifyIconEditorJobs(signal);first.afterIconEditor=await launched.focus.checkpoint('after-icon-editor-flow');await shutdown(first)}else if(emptyNative){report.firstRun=await assertNativeOnlyEmptyState(nativeQuitOnly?'native-quit-first-state-check':nativeOwnerOnly?'native-owner-first-state-check':artworkOnly?'native-artwork-first-state-check':'native-only-first-state-check');if(artworkOnly)report.artwork=await artworkScene.runNativeArtworkProof(page,{evaluateMain:(proof,args,name)=>evaluateOwnedNativeMain(proof,args,name,signal),nativePath,nativeSha256,output,phase});if(nativeOwnerOnly)report.nativeOwner=await nativeOwnerScene.runNativeOwnerProof(page,{evaluateMain:(proof,args,name)=>evaluateOwnedNativeMain(proof,args,name,signal),moduleProof:nativeOwnerModule,output,phase});first.afterNativeOnly=await launched.focus.checkpoint('after-native-only-check');if(nativeQuitOnly){report.nativeQuit=await nativeQuitScene.runNativeQuitProof(page,{evaluateMain:(proof,args,name)=>evaluateOwnedNativeMain(proof,args,name,signal),waitForExit:async()=>{const exit=await waitForNativeQuit(signal);first.normalExit=exit;return exit},expectedPid:child.pid,nativePath,nativeSha256,moduleProof:nativeOwnerModule,output,phase});await shutdown(first,report.nativeQuit.normalExit)}else await shutdown(first)}else{phase('first-command-flow');const search=page.locator('#launcher-search');await search.fill('Primary Command');await page.getByRole('option').filter({hasText:'Primary Command'}).first().waitFor();await search.press('Enter');const query=page.getByRole('textbox',{name:'Primary Query',exact:true}),password=page.getByLabel('Primary Password',{exact:true});await query.waitFor();await query.fill('Full Desktop Draft');await password.fill('Not a Real Password');await shot('packaged-command-inputs.png');await query.press('Enter');await page.getByRole('button',{name:'Actions',exact:true}).waitFor();assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false);await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('button',{name:'Start Background',exact:true}).waitFor();await shot('packaged-actions-open.png');await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Start Background',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-item-id="source"]')?.textContent==='Source CommandBackground Started');await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Open Sibling View',exact:true}).click();const draft=page.getByRole('textbox',{name:'Draft',exact:true});await draft.waitFor();await draft.fill('Packaged Target Only 李');await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Start Background',exact:true}).count(),0);report.actionPanelVisibility=await page.locator('[data-slot="action-panel"]').evaluate(element=>({hidden:element.hidden,display:getComputedStyle(element).display,containerHidden:element.parentElement.hidden,containerDisplay:getComputedStyle(element.parentElement).display}));assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false,'A target with no actions must not show an Actions popup');assert.equal(await page.getByRole('button',{name:'Actions',exact:true}).isVisible(),false,'A target with no actions must not show an Actions trigger');await shot('packaged-command-handoff.png');await waitFor(()=>install.launchInfo('background')?.subtitle,value=>value==='Background Finished',15000);assert.equal(install.launchInfo().command,'show');assert.equal(install.launchInfo('target').subtitle,'Target Draft: Packaged Target Only 李');assert.notEqual(install.launchInfo('show').subtitle,'RETIRED SOURCE RESUMED');report.firstRun={backgroundComplete:true,primaryPreserved:true,targetSubtitle:install.launchInfo('target').subtitle};first.afterCommands=await launched.focus.checkpoint('after-real-command-flow');await page.getByRole('button',{name:'Back to Search',exact:true}).click();await search.waitFor();await shutdown(first)}
+    if(privateInstall){
+      inspect();assert.equal(collectInstalledProcesses(census(),observed).length,0,'Install transitions require a fully stopped app')
+      const profileBefore=profileInventory(userData)
+      if(!singleInstall){
+        phase('reinstall-app');report.privateInstallation.transactions.push({phase:'reinstall',...await privateInstall.install(signal)})
+        phase('forced-rollback');report.privateInstallation.transactions.push({phase:'forced-final-validation-rollback',...await privateInstall.forceRollback(signal)})
+      }
+      assert.deepEqual(profileInventory(userData),profileBefore,'Private profile changed during app replacement')
+      report.privateInstallation.profilePreserved={entries:profileBefore.length,sha256:hash(JSON.stringify(profileBefore))}
+      assert.equal(fileHash(nativePath),nativeSha256)
+    }
+    if(imageOnly){const themeFile=join(userData,'skins.json'),themeStat=lstatSync(themeFile);assert.ok(themeStat.isFile()&&!themeStat.isSymbolicLink()&&themeStat.uid===process.getuid());assert.equal(read(themeFile).activeId,null);writeFileSync(themeFile,JSON.stringify({activeId:null,fallbackTheme:'light'})+'\n',{mode:0o600})}
+    const second=await start(signal,2);if(storageOnly){report.reopened=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot,reopened:true});second.afterReopen=await launched.focus.checkpoint('after-storage-reopen')}else if(imageOnly){const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);report.reopened=await imageScene.runImageProof(page,{phase,shot,theme:'light'});report.reopened.commandDidNotAutoRun=true;assert.ok(imageServer.requests.some(request=>request.status===200));assert.ok(imageServer.requests.every(request=>request.status===200));second.afterImages=await launched.focus.checkpoint('after-image-reopen')}else if(iconEditorOnly){assertIconEditorCommandsInactive();report.reopened=await iconScene.runIconEditorProof(page,{phase,shot,reopened:true});report.reopened.ownedRaycastChildren=assertIconEditorCommandsInactive();report.reopened.commandDidNotAutoRun=true;second.afterIconEditor=await launched.focus.checkpoint('after-icon-editor-reopen')}else if(emptyNative){report.reopened=await assertNativeOnlyEmptyState(nativeQuitOnly?'native-quit-reopen-state-check':nativeOwnerOnly?'native-owner-reopen-state-check':artworkOnly?'native-artwork-reopen-state-check':'native-only-reopen-state-check');if(artworkOnly||nativeOwnerOnly||nativeQuitOnly)report.reopened.drawingMatrixReplayed=false;second.afterNativeOnly=await launched.focus.checkpoint('after-native-only-reopen')}else{phase('reopen-metadata-check');const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);await page.locator('#launcher-search').fill('Target Command');await page.getByRole('option').filter({hasText:'Target Command'}).first().waitFor();await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();await shot('packaged-command-reopened.png');report.reopened={selectedPrimary:state.launch.command,installed:true,enabled:true,metadataPreserved:true,commandDidNotAutoRun:true};second.afterReopen=await launched.focus.checkpoint('after-reopen')}await shutdown(second);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[]);report.checksPassed=true
+  }catch(error){if(page&&!page.isClosed())report.failureVisibleText=await page.locator('body').innerText({timeout:1000}).catch(()=>null);report.failureOutput=launched?.output();throw error}}})}catch(error){report.failure=error.stack??String(error)}finally{
+    try{progress.checkpoint(report)}catch(error){report.progressFailure??=String(error)}
+    await progress.finalize(report,async()=>{
+    try{await stop();for(let phase=0;phase<3;phase++){const rows=collectInstalledProcesses(census(),observed);if(!rows.length)break;for(const row of rows)try{process.kill(row.pid,phase<2?'SIGTERM':'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error}await pause(phase<2?800:300)}const rows=census();report.processTree=[...observed.values()];report.remainingOwned=collectInstalledProcesses(rows,observed);report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(root));report.cleanupPassed=report.remainingOwned.length===0&&report.unownedMarkerMatches.length===0}catch(error){report.cleanupFailure=String(error)}
+    // Copy removal is allowed only after the complete observed app tree has stopped.
+    report.asarUnchanged=existsSync(asar)&&fileHash(asar)===asarSha256
+    report.nativeUnchanged=existsSync(nativePath)&&fileHash(nativePath)===nativeSha256
+    if(privateInstall&&report.cleanupPassed&&!securityAgentAppeared){try{cleanupPhase('cleanup-remove-owned-copies');if(existsSync(runtimeApp))assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before removal');const beforeRemoval=profileInventory(userData);report.privateInstallation.removal=await privateInstall.removeOwnedCopies();assert.deepEqual(profileInventory(userData),beforeRemoval,'Private profile changed during copy removal');report.privateInstallation.removal.profilePreserved={entries:beforeRemoval.length,sha256:hash(JSON.stringify(beforeRemoval))}}catch(error){report.cleanupPassed=false;report.cleanupFailure=String(error)}}
+    cleanupPhase('cleanup-source-payload-validation');report.sourceAsarUnchanged=fileHash(sourceAsar)===asarSha256
+    report.sourceNativeUnchanged=fileHash(sourceNative)===nativeSha256
+    if(pkg.bundle)try{cleanupPhase('cleanup-source-bundle-validation');assert.deepEqual(fingerprintMacBundle(pkg.privateApp),pkg.bundle,'Source bundle changed');report.sourceBundleMatches=true}catch(error){report.sourceBundleMatches=false;report.payloadFailure=String(error)}
+    cleanupPhase('cleanup-protected-files');report.securityAgentAppeared=securityAgentAppeared;report.changedProtectedFiles=protectedFiles.filter(file=>!existsSync(file.path)||fileHash(file.path)!==file.sha256);report.endedAt=new Date().toISOString()
+    })
+    console.log(JSON.stringify({phase:'terminal',result:join(root,'result.json'),checksPassed:report.checksPassed,cleanupPassed:report.cleanupPassed,failure:report.failure}))
+  }
+  if(!report.checksPassed||!report.cleanupPassed||report.progressFailure||securityAgentAppeared||report.changedProtectedFiles.length||!report.asarUnchanged||!report.nativeUnchanged||!report.sourceAsarUnchanged||!report.sourceNativeUnchanged||report.sourceBundleMatches===false)process.exitCode=1
+}
+if(resolve(process.argv[1]??'')===import.meta.filename)main().catch(error=>{console.error(error);process.exitCode=1})

@@ -1,0 +1,11 @@
+✔ native pending-quit proof has an exclusive uninstalled scene (1.267792ms)
+✔ native pending-quit CLI refuses installation before package reads (290.859958ms)
+✔ native pending-quit CLI requires its helper before package reads (288.9135ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 891.659083

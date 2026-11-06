@@ -1,0 +1,30 @@
+✖ records the app quit event after the early quit listener emits fake Node exit (31.787083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.211292
+
+✖ failing tests:
+
+test at tests/raycast-native-owner-proof.test.ts:97:1
+✖ records the app quit event after the early quit listener emits fake Node exit (31.787083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'process-exit'
+  - 'quit'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts:245:12)
+      at Test.run (node:internal/test_runner/test:1404:7)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'process-exit',
+    expected: 'quit',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

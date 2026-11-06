@@ -1,0 +1,1 @@
+tests/raycast-native-owner-proof.test.ts(179,45): error TS2503: Cannot find namespace 'fs'.

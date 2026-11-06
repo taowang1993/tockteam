@@ -1,0 +1,44 @@
+✔ native owner proof has an exclusive scene with no extension effects (1.008833ms)
+✔ native owner CLI refuses installation before reading a package (290.035708ms)
+✔ native owner proof refuses plain Node before reading any helper or native file (0.367833ms)
+✔ native owner module requires a bounded digest before any filesystem read (0.31875ms)
+✔ native owner module refuses paths outside its private cache before any read (0.1365ms)
+✔ native owner CLI requires its authenticated helper before reading a package (289.741583ms)
+✖ serialized native owner loader works in a context without a dynamic import callback (6.523708ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 910.678041
+
+✖ failing tests:
+
+test at tests/raycast-native-owner-proof.test.ts:52:1
+✖ serialized native owner loader works in a context without a dynamic import callback (6.523708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /private pending-quit output directory/u. Input:
+  
+  'Error: Owner proof loader reached the factory'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts:87:5)
+      at Test.run (node:internal/test_runner/test:1404:7)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Owner proof loader reached the factory
+        at Module.createLauncherMacSymbolRenderer (file:///private/tmp/tockteam-owner-loader-ElYEFi/.cache/raycast-native-owner-module.noindex-fixture/src/launcher-mac-symbol-renderer.js:1:59)
+        at verifyPackagedNativeOwner (evalmachine.<anonymous>:46:27)
+        at evalmachine.<anonymous>:95:3
+        at Script.runInContext (node:vm:149:12)
+        at Script.runInNewContext (node:vm:154:17)
+        at runInNewContext (node:vm:310:38)
+        at evaluate (file:///Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts:85:42)
+        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts:87:26)
+        at Test.run (node:internal/test_runner/test:1404:7)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /private pending-quit output directory/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }

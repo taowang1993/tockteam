@@ -1,0 +1,24 @@
+{
+  "unexecutedDraft": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-gates-01.mjs",
+    "sha256": "4141b446ea84d7d3abbd0e644ca0bd5543be2b6c076925d60c374e54c820bb78"
+  },
+  "script": {
+    "name": "native-quit-source-gates-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-gates-02.mjs",
+    "bytes": 9825,
+    "sha256": "76db94b8f4f7ee5a37e78d618055350f04b396d28d8c73a1486750034236579a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525608596",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9825",
+      "mtimeNs": "1793997270340846860",
+      "ctimeNs": "1793997270340846860"
+    }
+  },
+  "correction": "Replaced literal backslash-n in receipt serialization with a newline before any gate execution",
+  "testsReplayed": false,
+  "appLaunched": false
+}

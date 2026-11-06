@@ -1,0 +1,573 @@
+{
+  "schema": "native-quit-failed-run/v1",
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-0nrTvK/result.json",
+    "bytes": 24859,
+    "sha256": "f6900ce735698bec6eb40daa5a0be3641a13d0a9a7dc678cb90b01bd615df434",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525612286",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24859",
+      "mtimeNs": "1793997915122689970",
+      "ctimeNs": "1793997915122689970"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-Aed0Ah/supervisor-result.json",
+    "bytes": 16675,
+    "sha256": "eff816bcaee85389b2d0e036261519b2c0fbf1807756213ad4ca12aa38526702",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525612287",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16675",
+      "mtimeNs": "1793997915423790752",
+      "ctimeNs": "1793997915423790752"
+    }
+  },
+  "event": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-0nrTvK/unpublished/native-pending-quit-0f599891ebc7213c183f1d4c0f63d3bfdd6fe0c5f33770464f51d19f026692f9.jsonl",
+    "bytes": 4831,
+    "sha256": "a403d56416cbb82485f846263d16534e16efbb8a673ff209849952abaddb7f42",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525612215",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4831",
+      "mtimeNs": "1793997874310981681",
+      "ctimeNs": "1793997874310981681"
+    }
+  },
+  "externalNativeSessionId": 85126,
+  "externalExitCode": 1,
+  "retired": true,
+  "neverQueryAgain": true,
+  "accepted": false,
+  "reclassifiedAsPass": false,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "payloadFlagsAllTrue": true,
+  "protectedCount": 14524,
+  "protectedUnchanged": true,
+  "securityAgentAppeared": false,
+  "remainingOwned": 0,
+  "unownedMarkerMatches": 0,
+  "sessions": 1,
+  "unusedNativeConstructorsClosed": 1,
+  "cleanQuitNotClaimed": true,
+  "firstBeforeQuitPending": 8,
+  "observedStaleRejections": 8,
+  "allSettled": {
+    "jobs": 8,
+    "pending": 0,
+    "staleRejections": 8
+  },
+  "willQuit": {
+    "pending": 0,
+    "ownerAlive": false
+  },
+  "lastObservation": {
+    "schema": "native-pending-quit-event/v1",
+    "nonce": "0f599891ebc7213c183f1d4c0f63d3bfdd6fe0c5f33770464f51d19f026692f9",
+    "pid": 99246,
+    "sequence": 16,
+    "timeNs": "4222467293743416",
+    "event": "process-exit",
+    "details": {
+      "pending": 0,
+      "ownerAlive": false,
+      "code": 0
+    }
+  },
+  "appQuitEventCaptured": false,
+  "actualMainCloseZeroInferredFromReachedParentAssessment": true,
+  "postPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-build-storage-proof-scene.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-bundle.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-installation.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-installed-proof.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/process-cleanup.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/capture-tocktutor.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@playwright/cli/0.1.23/a4b36c5189e958916fbcb33a8a1a079310085d463dfa5f423e04dc63ff907422/node_modules/@playwright/cli/package.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/index.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-command-owner-proof.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-argument-proof.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-search-dropdown-proof.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-command-metadata-proof.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-image-proof-scene.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-packaged-desktop-proof.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-icon-editor-proof-scene.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-selected-packaged-source-map-match-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-static-inspection-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-root-admission-03.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/icon-editor-refresh-proof-final-review-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-icon-editor-proof-interactions.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-extension-appearances.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-extension-appearance-contract.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-symbol-picker-contract.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-user-raycast-extension-appearance.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-preload-bridge.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-extension-icons.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-extension-icon-assets.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-proof-scene.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-fixtures.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-fixtures.d.mts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-pixels.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-pixels.d.mts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-proof.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-fixtures.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-pixels.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-symbol-native.h",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-mac-symbol-renderer.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-source-review-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-review-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-root-review-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-commit-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-module-build-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-production-source-map-binding-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-launcher-artwork.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-image-data.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-file-icon.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-file-icon-contract.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-files.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/launcher-mac-symbol-renderer.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/launcher-extension-appearances.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/user-raycast-launcher-artwork.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/user-raycast-menu-image-data.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/user-raycast-file-icon.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/user-raycast-grid-content.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/user-raycast-menu-raster.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/user-raycast-file-icon-contract.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/src/user-raycast-files.js",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-module.noindex-A02OGd/package.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-commit-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-review-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-source-root-review-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-inspector-loader-fix-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-failed-run-admission-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2H0gKu/result.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-owner-supervision.noindex-gtyslf/supervisor-result.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-focused-types-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-focused-tool-history-02.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-tool-native-history-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-owner-terminal-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-quit-proof-scene.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-quit-events.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-quit-events.d.mts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-quit-proof.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-review-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-root-review-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-commit-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-commit-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-types-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-stderr-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-types-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-types-stderr-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-tool-history-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-gates-01.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-gates-02.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-source-gate-preflight-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-events-receipt-01.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-events-receipt-03.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-events-red-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-events-red-02.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-events-green-02.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-events-green-04.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-events-types-03.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-mode-red-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-mode-green-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-output-guard-red-01.log",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-output-guard-green-01.log",
+      "unchanged": true
+    }
+  ],
+  "diagnosis": {
+    "primarySource": "https://github.com/electron/electron/blob/v42.3.0/lib/browser/init.ts#L35-L40",
+    "confirmedSourceFact": "Electron registers an early app quit listener that synchronously emits the Node process exit event before subsequently registered app quit listeners run.",
+    "rootCause": "Verifier process exit observer closed its own evidence descriptor before its later app quit observer could write. No product or native defect confirmed.",
+    "remedy": "Remove the optional Node exit observer and close the evidence descriptor after recording the app quit event. Retain actual owned ChildProcess close as the OS exit authority."
+  },
+  "wholeGoalComplete": false
+}

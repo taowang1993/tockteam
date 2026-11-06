@@ -1,0 +1,40 @@
+{
+  "gate02": {
+    "nativeSessionId": 54768,
+    "first": {
+      "chunk_id": "979ea8",
+      "wall_time_seconds": 1.00241825,
+      "session_id": 54768,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "terminal": {
+      "chunk_id": "c661ed",
+      "wall_time_seconds": 0.000010042,
+      "exit_code": 1,
+      "original_token_count": 508,
+      "output": "{\"phase\":\"focused\",\"exitCode\":0,\"signal\":null,\"stdout\":{\"name\":\"native-quit-focused-02.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-02.log\",\"bytes\":7775,\"sha256\":\"b27282c4ed7c5f01a18f9427a1685a01453f78e3225c186d1d62812289b522be\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613161\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7775\",\"mtimeNs\":\"1793998403785136389\",\"ctimeNs\":\"1793998403785136389\"}},\"stderr\":{\"name\":\"native-quit-focused-stderr-02.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-stderr-02.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613162\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1793998403789586671\",\"ctimeNs\":\"1793998403789619671\"}}}\n{\"phase\":\"types\",\"exitCode\":2,\"signal\":null,\"stdout\":{\"name\":\"native-quit-types-02.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-types-02.log\",\"bytes\":92,\"sha256\":\"e7a6de07022d4cfffe182f244825159584cb837bb77130ab50479af2095106b8\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613171\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"92\",\"mtimeNs\":\"1793998411834596107\",\"ctimeNs\":\"1793998411834596107\"}},\"stderr\":{\"name\":\"native-quit-types-stderr-02.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-types-stderr-02.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613172\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1793998411839702685\",\"ctimeNs\":\"1793998411839742477\"}}}\n{\"phase\":\"source-gates-complete\",\"receipt\":{\"name\":\"native-quit-focused-types-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-types-02.json\",\"bytes\":7144,\"sha256\":\"408010b17db1737c932e498772ffcb930d0b14a75f4e65f07bad1b20e045bc6d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613173\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7144\",\"mtimeNs\":\"1793998411844421927\",\"ctimeNs\":\"1793998411844421927\"}}}\n"
+    },
+    "retired": true,
+    "neverQueryAgain": true
+  },
+  "gate03": {
+    "nativeSessionId": 95397,
+    "first": {
+      "chunk_id": "606633",
+      "wall_time_seconds": 1.003006,
+      "session_id": 95397,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "terminal": {
+      "chunk_id": "b3ab46",
+      "wall_time_seconds": 0.000009375,
+      "exit_code": 0,
+      "original_token_count": 507,
+      "output": "{\"phase\":\"focused\",\"exitCode\":0,\"signal\":null,\"stdout\":{\"name\":\"native-quit-focused-03.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-03.log\",\"bytes\":7775,\"sha256\":\"a929d2eda0b64b08f984354a53f867f109ed993dcf6671afda2c5acbeb8b0ec9\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613674\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7775\",\"mtimeNs\":\"1793998484162506739\",\"ctimeNs\":\"1793998484162506739\"}},\"stderr\":{\"name\":\"native-quit-focused-stderr-03.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-stderr-03.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613675\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1793998484166798603\",\"ctimeNs\":\"1793998484166829061\"}}}\n{\"phase\":\"types\",\"exitCode\":0,\"signal\":null,\"stdout\":{\"name\":\"native-quit-types-03.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-types-03.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613681\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1793998492154633167\",\"ctimeNs\":\"1793998492154683042\"}},\"stderr\":{\"name\":\"native-quit-types-stderr-03.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-types-stderr-03.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613682\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1793998492160227832\",\"ctimeNs\":\"1793998492160266791\"}}}\n{\"phase\":\"source-gates-complete\",\"receipt\":{\"name\":\"native-quit-focused-types-03.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-types-03.json\",\"bytes\":7142,\"sha256\":\"5b7d50b3cebf81eaa997d7a272cf84df58b4e39f9b41c5559f12ad2468c34256\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525613683\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7142\",\"mtimeNs\":\"1793998492165325660\",\"ctimeNs\":\"1793998492165325660\"}}}\n"
+    },
+    "retired": true,
+    "neverQueryAgain": true
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "private-native-quit-launch-review/v1",
+  "scopePin": {
+    "name": "native-quit-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-01.json",
+    "bytes": 52503,
+    "sha256": "067785ffbf900e9596e3218f9837af77840eb5c9c8e638010f1c4b0c4e149fbc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609365",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52503",
+      "mtimeNs": "1793997567104890679",
+      "ctimeNs": "1793997567104890679"
+    }
+  },
+  "wrapper": {
+    "name": "native-quit-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-launch-01.mjs",
+    "bytes": 8294,
+    "sha256": "58bc3bbde7672cad00d2650277f049fd949f6a3b7c983dc985019af80b2f4eb1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609366",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8294",
+      "mtimeNs": "1793997567110603345",
+      "ctimeNs": "1793997567110603345"
+    }
+  },
+  "controller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+    "bytes": 8138,
+    "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524619061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8138",
+      "mtimeNs": "1793942367100085034",
+      "ctimeNs": "1793942367100085034"
+    }
+  },
+  "independentReview": {
+    "name": "native-quit-launch-independent-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-launch-independent-review-01.json",
+    "bytes": 4792,
+    "sha256": "a8af4b7bc9a8cf4447bbb6d9993602d7e711b7fef48ddcaa81f30a810f1d76bd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609570",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4792",
+      "mtimeNs": "1793997715229927114",
+      "ctimeNs": "1793997715229927114"
+    }
+  },
+  "rootReview": {
+    "name": "native-quit-launch-root-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-launch-root-review-01.json",
+    "bytes": 2210,
+    "sha256": "332357dbb318f069732e6bbe51fb0d60c38534d912f80ca853cf9563db3ccf10",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609384",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2210",
+      "mtimeNs": "1793997593895795301",
+      "ctimeNs": "1793997593895795301"
+    }
+  },
+  "appLaunchGo": true,
+  "singleUse": true,
+  "materialFindings": 0,
+  "allThreeReferencesApplied": true,
+  "authorization": "Existing explicit October26 main-display authorization plus current Continue; own inactive private app/CDP only",
+  "systemInstallation": false,
+  "globalInput": false,
+  "normalQuitWithPendingNativeRequestsOnly": true,
+  "exactNapiEnvironmentDestructionClaim": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false
+}

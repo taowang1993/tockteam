@@ -1,0 +1,57 @@
+{
+  "schema": "native-quit-event-sink-fix/v1",
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+    "bytes": 15592,
+    "sha256": "60d3ccf439ac6a589088a72945df5720fc301e755fde41c99f5521dd40cb8e94",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598535",
+      "uid": "501",
+      "mode": "33188",
+      "size": "15592",
+      "mtimeNs": "1793998216665318708",
+      "ctimeNs": "1793998216665318708"
+    }
+  },
+  "source": {
+    "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+    "bytes": 25162,
+    "sha256": "07e3daf5b70d77d06b53da7ca394e1e094e578d71240669936323ee7b4d9409e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525598603",
+      "uid": "501",
+      "mode": "33188",
+      "size": "25162",
+      "mtimeNs": "1793998298299730629",
+      "ctimeNs": "1793998298299730629"
+    }
+  },
+  "redLogSha256": "089646f24f87be42882fb9bcb47100fab50e902a2b3a6d6a98fb7850075f917b",
+  "sameRedGreenTestBody": true,
+  "green": {
+    "exitCode": 0,
+    "signal": null,
+    "log": {
+      "name": "native-quit-event-sink-green-01.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-event-sink-green-01.log",
+      "bytes": 211,
+      "sha256": "589e9d7a118c620f13e6926347d40d0b6cbd1f45e7ed2098dfb3d67183a6280a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525612517",
+        "uid": "501",
+        "mode": "33152",
+        "size": "211",
+        "mtimeNs": "1793998298724858260",
+        "ctimeNs": "1793998298724858260"
+      }
+    }
+  },
+  "primarySource": "https://github.com/electron/electron/blob/v42.3.0/lib/browser/init.ts#L35-L40",
+  "fix": "Removed optional Node exit observer; private evidence descriptor now closes after app quit is recorded. Actual retained ChildProcess close remains the OS exit authority.",
+  "appOrNativeExecuted": false,
+  "oldRunStillStrictFailure": true,
+  "wholeGoalComplete": false
+}

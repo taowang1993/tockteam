@@ -1,0 +1,2 @@
+[main f517fbd6] test(launcher): record app quit before closing native evidence
+ 3 files changed, 167 insertions(+), 3 deletions(-)

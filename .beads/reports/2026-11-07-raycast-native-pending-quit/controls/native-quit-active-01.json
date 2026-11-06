@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "native-quit-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-scope-01.json",
+    "bytes": 52503,
+    "sha256": "067785ffbf900e9596e3218f9837af77840eb5c9c8e638010f1c4b0c4e149fbc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609365",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52503",
+      "mtimeNs": "1793997567104890679",
+      "ctimeNs": "1793997567104890679"
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-launch-review-01.json",
+    "bytes": 2948,
+    "sha256": "22e28bd9b3bf12b1fc6180c3966bb92e31d6c29e1e4e5a574603302c81ddf078",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525609590",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2948",
+      "mtimeNs": "1793997761055986057",
+      "ctimeNs": "1793997761055986057"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-Aed0Ah",
+  "startedAt": "2026-11-06T20:42:49.634Z",
+  "activeAtThisObservationOnly": true,
+  "ownInactiveAppOnly": true,
+  "systemInstallation": false
+}

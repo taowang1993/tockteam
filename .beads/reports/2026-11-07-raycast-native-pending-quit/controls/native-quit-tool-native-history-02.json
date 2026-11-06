@@ -1,0 +1,36 @@
+{
+  "nativeSessionId": 74110,
+  "terminalExitCode": 0,
+  "sessionRetired": true,
+  "neverQueryAgain": true,
+  "returns": [
+    {
+      "chunk_id": "b837b4",
+      "wall_time_seconds": 1.002923584,
+      "session_id": 74110,
+      "original_token_count": 142,
+      "output": "{\"phase\":\"native-quit-proof-started\",\"started\":{\"name\":\"native-quit-active-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-active-02.json\",\"bytes\":1163,\"sha256\":\"062c601a8826f2f8f501ea4890a0c9b17c60d690fb72096e3936488aa822e22a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525614107\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1163\",\"mtimeNs\":\"1793999054739889317\",\"ctimeNs\":\"1793999054739889317\"}}}\n{\"phase\":\"packaged-command-worker-started\",\"pid\":2106,\"root\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-KwIs5I\"}\n"
+    },
+    {
+      "chunk_id": "282ffb",
+      "wall_time_seconds": 30.0029735,
+      "session_id": 74110,
+      "original_token_count": 67,
+      "output": "{\"phase\":\"starting-composed-private-app\",\"root\":\"/private/tmp/raycast-packaged-desktop.noindex-NJjP7V\",\"privateApp\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app\",\"disposableInstalled\":false}\n"
+    },
+    {
+      "chunk_id": "5cae04",
+      "wall_time_seconds": 30.002715667,
+      "session_id": 74110,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "3ea72c",
+      "wall_time_seconds": 0.000014917,
+      "exit_code": 0,
+      "original_token_count": 254,
+      "output": "{\"phase\":\"terminal\",\"result\":\"/private/tmp/raycast-packaged-desktop.noindex-NJjP7V/result.json\",\"checksPassed\":true,\"cleanupPassed\":true}\n{\"phase\":\"packaged-command-supervisor-terminal\",\"terminal\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-quit-supervision.noindex-KwIs5I/supervisor-result.json\",\"bytes\":27375,\"sha256\":\"84414dbf2cb0e4fc3bae1c4e71f1055d327d58048e02b1f508d2a2eab428f7ce\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525616924\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"27375\",\"mtimeNs\":\"1793999243604669189\",\"ctimeNs\":\"1793999243604669189\"}},\"success\":true}\n{\"phase\":\"native-quit-proof-terminal\",\"saved\":{\"name\":\"native-quit-terminal-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-terminal-02.json\",\"bytes\":1118,\"sha256\":\"b13a63d6af84f430c451b839751df5dff8a3a78adefb5172110bf201b34a8845\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525616925\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1118\",\"mtimeNs\":\"1793999243828479981\",\"ctimeNs\":\"1793999243828479981\"}},\"complete\":true}\n"
+    }
+  ]
+}

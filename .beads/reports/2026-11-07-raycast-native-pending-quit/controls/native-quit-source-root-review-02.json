@@ -1,0 +1,168 @@
+{
+  "schema": "private-native-quit-source-root-review/v1",
+  "base": "9b70f1efbcd33a8c17bd2c5f119ae3a6123b46fc",
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "materialFindings": 0,
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 46430,
+      "sha256": "b8deb2b1ed8b672a12873dfe336066f940c211c5fca2b10dff3eefb8fba9df11",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "46430",
+        "mtimeNs": "1793998141216098821",
+        "ctimeNs": "1793998141216098821"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-owner-proof-scene.mjs",
+      "bytes": 25162,
+      "sha256": "07e3daf5b70d77d06b53da7ca394e1e094e578d71240669936323ee7b4d9409e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "25162",
+        "mtimeNs": "1793998298299730629",
+        "ctimeNs": "1793998298299730629"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-quit-proof-scene.mjs",
+      "bytes": 5800,
+      "sha256": "b7f6bf03fb6c47f030e3e62647e08c4149a21c47bcdd7adc4c57ebfc923b4253",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525608370",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5800",
+        "mtimeNs": "1793997032726672076",
+        "ctimeNs": "1793997032726672076"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-quit-events.mjs",
+      "bytes": 13967,
+      "sha256": "b42c80d51d3fd799796d9956ff802c141c9b0dc300f68b6c9f2d71c879b3abc6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525607676",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13967",
+        "mtimeNs": "1793997129728309042",
+        "ctimeNs": "1793997129728309042"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-quit-events.d.mts",
+      "bytes": 1271,
+      "sha256": "6f7feef09bb513e78097930c3efcfaa43c60553e6bfd9680080d8cee2ed0948e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525607678",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1271",
+        "mtimeNs": "1793996401388962275",
+        "ctimeNs": "1793996401388962275"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-owner-proof.test.ts",
+      "bytes": 16173,
+      "sha256": "e3878493ad91608a605c77867aa7c3f493aad0fc267edd071c9dc86628151726",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525598535",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16173",
+        "mtimeNs": "1793998468129566160",
+        "ctimeNs": "1793998468129566160"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-quit-proof.test.ts",
+      "bytes": 1559,
+      "sha256": "4b0db7a39f5dab1f5c204331c97b8b5ee15c3eb6b4ff51aa2672e7f2ec6208bd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525607889",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1559",
+        "mtimeNs": "1793996310076834626",
+        "ctimeNs": "1793996310076834626"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-quit-events.test.ts",
+      "bytes": 13824,
+      "sha256": "f65a839a5552d276c4f5cc0b0445c98b0889a0163c82ccd89846222ca1aca22a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525607995",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13824",
+        "mtimeNs": "1793997175365833554",
+        "ctimeNs": "1793997175365833554"
+      }
+    }
+  ],
+  "gates": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-types-03.json",
+    "bytes": 7142,
+    "sha256": "5b7d50b3cebf81eaa997d7a272cf84df58b4e39f9b41c5559f12ad2468c34256",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525613683",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7142",
+      "mtimeNs": "1793998492165325660",
+      "ctimeNs": "1793998492165325660"
+    }
+  },
+  "testsPassed": 86,
+  "typesExitCode": 0,
+  "syntaxChecks": 4,
+  "diffCheckExitCode": 0,
+  "history": {
+    "name": "native-quit-focused-tool-history-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-quit-focused-tool-history-02.json",
+    "bytes": 5435,
+    "sha256": "8a04d0463c0a9ef1202ab1b7b5452eb8a5a8b06215b784225ccd86d9120391f4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525613713",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5435",
+      "mtimeNs": "1793998535440017665",
+      "ctimeNs": "1793998535440017665"
+    }
+  },
+  "checks": [
+    "Removed Node process exit observer instead of weakening app-quit acceptance; required app quit event and actual retained OS child close remain",
+    "Primary Electron42.3 source confirms early app quit listener synchronously emits Node exit before later listeners",
+    "Exact initial VM regression had genuine RED then GREEN with identical test body; final test uses Node EventEmitter and verifies the early nested event occurs",
+    "All created test roots/directories retain owned700 canonical stable identities; exact directory namespaces and pinned file bodies checked before removal",
+    "First session now retains actual normal child exit status even when later assessment fails",
+    "Original native run85126 remains strictFAILED, all raw bytes retained; final test-only fs.PathLike namespace failure fixed explicitly and preserved"
+  ],
+  "appLaunchGo": false,
+  "actualCorrectedNativeRunRequired": true,
+  "wholeGoalComplete": false
+}
