@@ -1,0 +1,7 @@
+{
+  "finding": "Fault-case10second outer timeout was below worst bounded cleanup+retry budget.",
+  "resolution": "Increase only this case to15seconds; first case remains10seconds, readiness remains1500ms; all behavior assertions unchanged.",
+  "beforeSha256": "f2ea05ee18c0df7fe5ba6c89305e9a809c1fd259b76b1839849f9b42f1a190ef",
+  "afterSha256": "ea3c21190969d8e811c9f55f3f1132273c5ac472ad915dd246dcf6ef99c58d83",
+  "materialFindingsRemaining": 0
+}

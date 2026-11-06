@@ -1,0 +1,12 @@
+✔ mandatory main teardown never competes for bounded mutation queue admission (0.752875ms)
+✔ Translate group cleanup stops captured descendants after their leader closes (110.405375ms)
+✔ intentional owner close tears down silently instead of rendering an internal lifecycle error (80.132625ms)
+✔ failed termination retains workspace and child ownership, revokes input, and permits close retry (378.900834ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 618.584167

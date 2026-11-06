@@ -1,0 +1,49 @@
+{
+  "vmPin": {
+    "name": "trusted-lifecycle-fixture-vm-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/trusted-lifecycle-fixture-vm-02.mjs",
+    "bytes": 3294,
+    "sha256": "74fc15587a68fa23e5cb60d78f56b66a0c1b5fd7c8dce91c741a036f4f9c193d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524947908",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3294",
+      "mtimeNs": "1793958593450394375",
+      "ctimeNs": "1793958593450394375"
+    }
+  },
+  "source": {
+    "path": "/Users/taowang/projects/tockteam/tests/trusted-raycast-lifecycle-faults.test.ts",
+    "bytes": 5606,
+    "sha256": "b10270a32aa7993bd9ad3edb0d95bfc902d475a4c322c164fea618b5e61890ec"
+  },
+  "result": {
+    "passed": false,
+    "numericSignals": [
+      {
+        "pid": 7300002,
+        "signal": 0
+      },
+      {
+        "pid": -7300001,
+        "signal": "SIGKILL"
+      }
+    ],
+    "stopCalls": [
+      {
+        "pid": 7300001,
+        "grace": 30,
+        "group": true
+      }
+    ],
+    "retirementChecks": 0,
+    "callbackFailure": null,
+    "failure": "AssertionError [ERR_ASSERTION]: Lifecycle fixture must not probe or signal numeric process identities\n+ actual - expected\n\n+ [\n+   {\n+     pid: 7300002,\n+     signal: 0\n+   },\n+   {\n+     pid: -7300001,\n+     signal: 'SIGKILL'\n+   }\n+ ]\n- []\n",
+    "inert": true,
+    "actualOSProcessOperations": 0,
+    "generatedWorkerExecuted": false
+  },
+  "changeFromVM01": "Added inert IPC ready event for both old/new fixture ports; old source remains unchanged and records same two numeric operations."
+}

@@ -1,0 +1,46 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/trusted-raycast-lifecycle-faults.test.ts"
+  ],
+  "startedAt": "2026-11-06T09:56:18.259Z",
+  "endedAt": "2026-11-06T09:56:18.977Z",
+  "childPid": 46912,
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "ownedGroupRetired": true,
+  "sourceSha256": "ea3c21190969d8e811c9f55f3f1132273c5ac472ad915dd246dcf6ef99c58d83",
+  "stdout": {
+    "name": "launcher-trusted-lifecycle-focused-02.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-trusted-lifecycle-focused-02.stdout.txt",
+    "bytes": 531,
+    "sha256": "0b670fe9ad6cc36535ab2177f1ec57c0fc3c4ed975d7b517f9aa5e38bc254685",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524948061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "531",
+      "mtimeNs": "1793958978968561976",
+      "ctimeNs": "1793958978968561976"
+    }
+  },
+  "stderr": {
+    "name": "launcher-trusted-lifecycle-focused-02.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-trusted-lifecycle-focused-02.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524948062",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793958978973547001",
+      "ctimeNs": "1793958978973577668"
+    }
+  }
+}

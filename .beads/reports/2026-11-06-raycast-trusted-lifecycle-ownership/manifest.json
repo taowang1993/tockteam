@@ -1,0 +1,79 @@
+{
+  "schema": "trusted-lifecycle-fixture-evidence/v1",
+  "parentCheckpoint": "f0bf76b4ee5e09dd01a9fd01545cea6d85dfd829",
+  "changedSource": {
+    "path": "tests/trusted-raycast-lifecycle-faults.test.ts",
+    "bytes": 6726,
+    "sha256": "ea3c21190969d8e811c9f55f3f1132273c5ac472ad915dd246dcf6ef99c58d83"
+  },
+  "files": [
+    {
+      "path": "before.ts.txt",
+      "bytes": 5606,
+      "sha256": "b10270a32aa7993bd9ad3edb0d95bfc902d475a4c322c164fea618b5e61890ec"
+    },
+    {
+      "path": "vm.mjs",
+      "bytes": 3294,
+      "sha256": "74fc15587a68fa23e5cb60d78f56b66a0c1b5fd7c8dce91c741a036f4f9c193d"
+    },
+    {
+      "path": "red.json",
+      "bytes": 1595,
+      "sha256": "f86c7945ebc8ab2c0e0bf869711acf308ed6dfe9617f87b14c3faf7c70195d07"
+    },
+    {
+      "path": "green.json",
+      "bytes": 1166,
+      "sha256": "240e2e122a603b51c6a6f2814020b6966dd2b8fafb6d1397dd3979d4d37398b5"
+    },
+    {
+      "path": "deadline-review.json",
+      "bytes": 448,
+      "sha256": "5d52ec7325bd166ad518bb86be243c8cba48bfd900ac56ab1590c8800fa1b6da"
+    },
+    {
+      "path": "independent-review.md",
+      "bytes": 1466,
+      "sha256": "a5b7669a574ab2435fcc26394f78a864598eb9c6fa170949fc05fae99731fa0a"
+    },
+    {
+      "path": "launcher-trusted-lifecycle-focused-02.json",
+      "bytes": 1489,
+      "sha256": "6adc0d917f59cca8cfd80d02e059058103c1a8c3595b7a78c1d43b8868975acf"
+    },
+    {
+      "path": "launcher-trusted-lifecycle-focused-02.stdout.txt",
+      "bytes": 531,
+      "sha256": "0b670fe9ad6cc36535ab2177f1ec57c0fc3c4ed975d7b517f9aa5e38bc254685"
+    },
+    {
+      "path": "launcher-trusted-lifecycle-focused-02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launcher-trusted-lifecycle-types-02.json",
+      "bytes": 1465,
+      "sha256": "e0c4951acf6413f1834e002378081ccafcf98fa81816bd8de6e5d87b17e6c0cb"
+    },
+    {
+      "path": "launcher-trusted-lifecycle-types-02.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launcher-trusted-lifecycle-types-02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "report.md",
+      "bytes": 1803,
+      "sha256": "65fb13cb114068cd36b0854c1a70a2a530131d32899141c9c9d29c7390c97690"
+    }
+  ],
+  "rootAllThreeReviewPerspectivesApplied": true,
+  "materialFindingsRemaining": 0,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,45 @@
+{
+  "vmPin": {
+    "name": "trusted-lifecycle-fixture-vm-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/trusted-lifecycle-fixture-vm-02.mjs",
+    "bytes": 3294,
+    "sha256": "74fc15587a68fa23e5cb60d78f56b66a0c1b5fd7c8dce91c741a036f4f9c193d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524947908",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3294",
+      "mtimeNs": "1793958593450394375",
+      "ctimeNs": "1793958593450394375"
+    }
+  },
+  "sameVMBytesAsRed": true,
+  "source": {
+    "path": "/Users/taowang/projects/tockteam/tests/trusted-raycast-lifecycle-faults.test.ts",
+    "bytes": 6726,
+    "sha256": "f2ea05ee18c0df7fe5ba6c89305e9a809c1fd259b76b1839849f9b42f1a190ef"
+  },
+  "result": {
+    "passed": true,
+    "numericSignals": [],
+    "stopCalls": [
+      {
+        "pid": 7300001,
+        "grace": 100,
+        "group": true
+      },
+      {
+        "pid": 7300001,
+        "grace": 100,
+        "group": true
+      }
+    ],
+    "retirementChecks": 2,
+    "callbackFailure": null,
+    "failure": null,
+    "inert": true,
+    "actualOSProcessOperations": 0,
+    "generatedWorkerExecuted": false
+  }
+}
