@@ -6,7 +6,7 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
-import { launchPackaged, freePort, waitFor } from './launcher-packaged-smoke.mjs'
+import { CdpPage, launchPackaged, freePort, waitFor } from './launcher-packaged-smoke.mjs'
 import { armInstalledBeforeEntry, installInstalledPrimaryPlacement, collectInstalledProcesses, stopInstalledChild } from './tocktutor-installed-proof.mjs'
 import { superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
@@ -18,9 +18,9 @@ import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-privat
 import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-storage-proof-scene.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
-export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false } = {}) {
-  assert.ok([storageOnly,imageOnly,nativeOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
-  return nativeOnly ? 'native' : imageOnly ? 'images' : storageOnly ? 'storage' : 'commands'
+export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false } = {}) {
+  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+  return iconEditorOnly ? 'icon-editor' : nativeOnly ? 'native' : imageOnly ? 'images' : storageOnly ? 'storage' : 'commands'
 }
 
 const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
@@ -109,6 +109,51 @@ export function installPackagedNativeLoad(electron, path, expectedSha256, writeP
     writeProof({succeeded:true,path,sha256,abiVersion:module.abiVersion,constructorClosed:true,visibleMenuCreated:false,globalInputPosted:false})
   })
 }
+/** Runs only inside an already authenticated owned Main inspector; draws offscreen. */
+export async function verifyPackagedSymbolJobs(path, expectedSha256) {
+  if (process.platform !== 'darwin' || process.type !== 'browser') throw Error('Symbol job proof requires macOS Electron Main')
+  const fs=process.getBuiltinModule('fs'),paths=process.getBuiltinModule('path'),crypto=process.getBuiltinModule('crypto')
+  const check=(value,message)=>{if(!value)throw Error(message)}
+  check(paths.isAbsolute(path)&&paths.basename(path)==='menu-native.node','Invalid packaged native path')
+  const stat=fs.lstatSync(path)
+  check(stat.isFile()&&!stat.isSymbolicLink()&&stat.size>0&&stat.size<=8*1024*1024,'Invalid packaged native file')
+  const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
+  check(digest(fs.readFileSync(path))===expectedSha256,'Packaged native file changed')
+  const module=process.getBuiltinModule('module').createRequire(process.execPath)(path)
+  check(module.abiVersion===6&&module.launcherSymbolAbiVersion===1&&module.launcherArtworkAbiVersion===1,'Packaged symbol ABI mismatch')
+  check(typeof module.renderLauncherSymbol==='function'&&typeof module.renderLauncherArtwork==='function','Packaged drawing exports missing')
+  const queued=[]
+  const describe=bytes=>{
+    check(Buffer.isBuffer(bytes)&&bytes.length>=33&&bytes.length<=65536,'Invalid native PNG body')
+    check(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&bytes.toString('ascii',12,16)==='IHDR','Invalid native PNG header')
+    check(bytes.readUInt32BE(16)===80&&bytes.readUInt32BE(20)===80,'Native PNG geometry changed')
+    return{bytes:bytes.length,sha256:digest(bytes),pixels:[80,80]}
+  }
+  const expectBusy=(operation,expected)=>{
+    let value
+    try{value=operation()}catch(error){check(error?.message===expected,'Unexpected capacity refusal: '+String(error));return true}
+    if(value&&typeof value.then==='function')queued.push(value)
+    throw Error('Native shared capacity did not refuse a ninth job')
+  }
+  try{
+    // Completion callbacks cannot run during this synchronous admission loop.
+    for(let index=0;index<8;index++)queued.push(module.renderLauncherSymbol('star.fill','#dc2626'))
+    const symbolBusy=expectBusy(()=>module.renderLauncherSymbol('star.fill','#dc2626'),'Extension symbol rendering is busy.')
+    const artworkBusy=expectBusy(()=>module.renderLauncherArtwork(Buffer.alloc(0)),'Extension icon rendering is busy.')
+    const initial=await Promise.allSettled(queued)
+    check(initial.length===8&&initial.every(result=>result.status==='fulfilled'),'An admitted native symbol job failed')
+    const pngs=initial.map(result=>describe(result.value))
+    const missing=module.renderLauncherSymbol('tockteam.proof.missing.symbol.20261106','#dc2626');queued.push(missing)
+    let invalidNameRejected=false
+    try{await missing}catch(error){invalidNameRejected=error?.message==='The extension icon could not be drawn.'}
+    check(invalidNameRejected,'A missing native symbol must reject')
+    const recovered=module.renderLauncherSymbol('star.fill','#dc2626');queued.push(recovered)
+    const recoveredPNG=describe(await recovered)
+    const artwork=module.renderLauncherArtwork(initial[0].value);queued.push(artwork)
+    const artworkPNG=describe(await artwork)
+    return{succeeded:true,pid:process.pid,executable:process.execPath,sha256:expectedSha256,abiVersion:6,launcherSymbolAbiVersion:1,launcherArtworkAbiVersion:1,admitted:8,symbolBusy,artworkBusy,initialCompleted:8,pngs,invalidNameRejected,recoveredPNG,artworkPNG,allQueuedJobsSettled:true,visibleMenuCreated:false,globalInputPosted:false}
+  }finally{await Promise.allSettled(queued)}
+}
 export function readPrivateMacProof(path, expectedSha256, options = {}) {
   const root=dirname(path)
   assert.ok(dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json'),'Require a private package proof')
@@ -156,11 +201,11 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   assert.ok(!singleInstall||values['disposable-installed']===true,'Single-install mode requires --disposable-installed')
-  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native'
-  assert.ok(!(nativeOnly&&values['disposable-installed']===true),'--native-only cannot be combined with --disposable-installed')
+  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor'
+  assert.ok(!((nativeOnly||iconEditorOnly)&&values['disposable-installed']===true),'--native-only and --icon-editor-only cannot be combined with --disposable-installed')
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
   const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
@@ -172,18 +217,20 @@ async function main(){
   const storageFixtures=storageOnly?prepareBuildStorageProof(userData):undefined
   const imageScene=imageOnly?await import('./raycast-image-proof-scene.mjs'):undefined
   const imageFixtures=imageOnly?imageScene.prepareImageProofFixture(fixture,'http://127.0.0.1:'+await freePort()+'/image.png'):undefined
+  const iconScene=iconEditorOnly?await import('./raycast-icon-editor-proof-scene.mjs'):undefined
+  const iconFixtures=iconEditorOnly?iconScene.prepareIconEditorProofFixture(fixture):undefined
   let install,candidate
   if(!storageOnly&&!nativeOnly){
-  if(!imageOnly){
+  if(!imageOnly&&!iconEditorOnly){
   save(join(fixture,'package.json'),{name:'command-owner-proof',title:'Offline Full Desktop Proof',author:'Fixture Author',commands:[{name:'show',title:'Primary Command',mode:'view',arguments:[{name:'query',type:'text',placeholder:'Primary Query',required:true},{name:'secret',type:'password',placeholder:'Primary Password',required:true}]},{name:'target',title:'Target Command',mode:'view',arguments:[{name:'query',type:'text',required:true}]},{name:'background',title:'Background Command',mode:'no-view',arguments:[{name:'query',type:'text',required:true}]}]})
   for(const[name,source]of Object.entries(commandOwnerCommands()))writeFileSync(join(fixture,name),source,{mode:0o600,flag:'wx'})
   }
-  install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install'));candidate=install.prepare(fixture,'show');install.approve(candidate.digest);install.enable()
+  install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install'));candidate=install.prepare(fixture,'show');install.approve(candidate.digest);if(!iconEditorOnly)install.enable()
   }
   const tracked=execFileSync('/usr/bin/git',['ls-files','-z'],{cwd:repo,maxBuffer:4*1024*1024,timeout:30000}).toString().split('\0').filter(Boolean),outputs=packagedProofFiles(join(repo,'dist')).map(path=>path.slice(repo.length+1))
   const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:fileHash(join(repo,path))}))
   save(join(root,'protected-files.json'),protectedFiles)
-  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,imageOnly,nativeOnly,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
+  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,iconFixtures,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   let child,launched,browser,page,cdp,imageServer,securityAgentAppeared=false
   const observed=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
   const phase=name=>{const event=progress.phase(name);(report.progress??=[]).push(event)}
@@ -213,12 +260,32 @@ async function main(){
   }
   const shot=async (name,theme='dark')=>{const state=await page.evaluate(async()=>{await document.fonts.ready;return{geometry:[innerWidth,innerHeight,devicePixelRatio],route:location.pathname,colorScheme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,node:typeof window.require,text:document.body.innerText}});assert.deepEqual(state.geometry,[1512,949,2]);assert.ok(theme==='dark'||theme==='light');assert.equal(state.colorScheme,theme);assert.equal(state.skin,null);assert.equal(state.bodySkin,null);assert.equal(state.node,'undefined');assert.ok(page.url().startsWith(pathToFileURL(asar).href+'/'));const bytes=await page.screenshot({type:'png',animations:'disabled',scale:'device'});assert.deepEqual(pngDimensions(bytes),[3024,1898]);assert.ok(bytes.length<=8*1024*1024);writeFileSync(join(output,name),bytes,{mode:0o600,flag:'wx'});report.captures.push({file:name,sha256:hash(bytes),bytes:bytes.length,pixels:[3024,1898],state,geometryEmulated:true,mode:'composed-packaged-launcher',canonicalDark:theme==='dark'});return bytes}
   const assertNativeOnlyEmptyState=async name=>{phase(name);const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,false);assert.equal(state.enabled,false);const ownedChildren=collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command));assert.equal(ownedChildren.length,0);return{installed:false,enabled:false,ownedRaycastChildren:0}}
+  const verifyIconEditorJobs=async signal=>{
+    phase('icon-editor-native-job-capacity');signal.throwIfAborted();inspect()
+    assert.ok(child&&child.exitCode===null&&child.signalCode===null,'Native job proof requires the current live app handle')
+    const live=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid&&observed.has(identity(row)))
+    assert.ok(live,'Current owned Main identity missing')
+    const endpoint=launched.output().match(/Debugger listening on (ws:\/\/127\.0\.0\.1:\d+\/[-a-f0-9]+)/u)?.[1]
+    assert.ok(endpoint,'Current app inspector endpoint missing')
+    const port=Number(new URL(endpoint).port)
+    const listeners=execFileSync('/usr/sbin/lsof',['-nP','-a','-p',String(child.pid),'-iTCP:'+port,'-sTCP:LISTEN','-Fpn'],{encoding:'utf8',timeout:5000})
+    assert.ok(listeners.includes('p'+child.pid+'\n')&&listeners.includes('n127.0.0.1:'+port+'\n'),'Inspector listener is not owned by this live app')
+    let client
+    try{
+      client=await CdpPage.connect(endpoint)
+      const response=await client.call('Runtime.evaluate',{expression:'('+verifyPackagedSymbolJobs.toString()+')('+JSON.stringify(nativePath)+','+JSON.stringify(nativeSha256)+')',awaitPromise:true,returnByValue:true})
+      assert.equal(response.exceptionDetails,undefined,'Packaged native symbol jobs failed')
+      report.symbolJobs=response.result?.value;assert.equal(report.symbolJobs?.succeeded,true);assert.equal(report.symbolJobs.pid,child.pid);assert.equal(report.symbolJobs.executable,executable)
+      assert.ok(census().some(row=>identity(row)===identity(live)),'Main identity changed during native job proof');signal.throwIfAborted();inspect()
+    }finally{client?.close()}
+  }
+  const assertIconEditorCommandsInactive=()=>{const rows=collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command));assert.equal(rows.length,0,'Icon Editor proof must not execute an extension command');return rows.length}
   const shutdown=async session=>{phase(`launch-${session.index}-quitting`);await cdp?.detach().catch(()=>{});cdp=undefined;await browser?.close().catch(()=>{});browser=undefined;launched.workbench.close();await launched.focus.shutdownAndWait();await waitFor(()=>collectInstalledProcesses(census(),observed).length,count=>count===0,10000);session.cleanQuit=true;session.output=launched.output();session.placement=read(session.placementPath);assert.equal(session.placement.armedBeforeWindows,true);assert.ok(session.placement.windows.every(window=>window.focusable===false&&window.primaryDisplayId===window.displayId));launched=undefined;phase(`launch-${session.index}-stopped`)}
   console.log(JSON.stringify({phase:'starting-composed-private-app',root,privateApp:runtimeApp,disposableInstalled:Boolean(privateInstall)}))
   try{await superviseMainDisplayCapture({inspect,stop,capture:async signal=>{try{
     if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(fileHash(nativePath),nativeSha256)}
     if(imageOnly){imageServer=await imageScene.startImageProofServer(imageFixtures.remoteURL,readFileSync(join(fixture,'assets/owned-red.png')));report.imageRequests=imageServer.requests}
-    const first=await start(signal,1);if(storageOnly){report.firstRun=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot});first.afterStorage=await launched.focus.checkpoint('after-storage-flow');await shutdown(first)}else if(imageOnly){report.firstRun=await imageScene.runImageProof(page,{phase,shot,theme:'dark'});first.afterImages=await launched.focus.checkpoint('after-image-flow');await shutdown(first)}else if(nativeOnly){report.firstRun=await assertNativeOnlyEmptyState('native-only-first-state-check');first.afterNativeOnly=await launched.focus.checkpoint('after-native-only-check');await shutdown(first)}else{phase('first-command-flow');const search=page.locator('#launcher-search');await search.fill('Primary Command');await page.getByRole('option').filter({hasText:'Primary Command'}).first().waitFor();await search.press('Enter');const query=page.getByRole('textbox',{name:'Primary Query',exact:true}),password=page.getByLabel('Primary Password',{exact:true});await query.waitFor();await query.fill('Full Desktop Draft');await password.fill('Not a Real Password');await shot('packaged-command-inputs.png');await query.press('Enter');await page.getByRole('button',{name:'Actions',exact:true}).waitFor();assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false);await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('button',{name:'Start Background',exact:true}).waitFor();await shot('packaged-actions-open.png');await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Start Background',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-item-id="source"]')?.textContent==='Source CommandBackground Started');await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Open Sibling View',exact:true}).click();const draft=page.getByRole('textbox',{name:'Draft',exact:true});await draft.waitFor();await draft.fill('Packaged Target Only 李');await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Start Background',exact:true}).count(),0);report.actionPanelVisibility=await page.locator('[data-slot="action-panel"]').evaluate(element=>({hidden:element.hidden,display:getComputedStyle(element).display,containerHidden:element.parentElement.hidden,containerDisplay:getComputedStyle(element.parentElement).display}));assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false,'A target with no actions must not show an Actions popup');assert.equal(await page.getByRole('button',{name:'Actions',exact:true}).isVisible(),false,'A target with no actions must not show an Actions trigger');await shot('packaged-command-handoff.png');await waitFor(()=>install.launchInfo('background')?.subtitle,value=>value==='Background Finished',15000);assert.equal(install.launchInfo().command,'show');assert.equal(install.launchInfo('target').subtitle,'Target Draft: Packaged Target Only 李');assert.notEqual(install.launchInfo('show').subtitle,'RETIRED SOURCE RESUMED');report.firstRun={backgroundComplete:true,primaryPreserved:true,targetSubtitle:install.launchInfo('target').subtitle};first.afterCommands=await launched.focus.checkpoint('after-real-command-flow');await page.getByRole('button',{name:'Back to Search',exact:true}).click();await search.waitFor();await shutdown(first)}
+    const first=await start(signal,1);if(storageOnly){report.firstRun=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot});first.afterStorage=await launched.focus.checkpoint('after-storage-flow');await shutdown(first)}else if(imageOnly){report.firstRun=await imageScene.runImageProof(page,{phase,shot,theme:'dark'});first.afterImages=await launched.focus.checkpoint('after-image-flow');await shutdown(first)}else if(iconEditorOnly){assertIconEditorCommandsInactive();report.firstRun=await iconScene.runIconEditorProof(page,{phase,shot});report.firstRun.ownedRaycastChildren=assertIconEditorCommandsInactive();await verifyIconEditorJobs(signal);first.afterIconEditor=await launched.focus.checkpoint('after-icon-editor-flow');await shutdown(first)}else if(nativeOnly){report.firstRun=await assertNativeOnlyEmptyState('native-only-first-state-check');first.afterNativeOnly=await launched.focus.checkpoint('after-native-only-check');await shutdown(first)}else{phase('first-command-flow');const search=page.locator('#launcher-search');await search.fill('Primary Command');await page.getByRole('option').filter({hasText:'Primary Command'}).first().waitFor();await search.press('Enter');const query=page.getByRole('textbox',{name:'Primary Query',exact:true}),password=page.getByLabel('Primary Password',{exact:true});await query.waitFor();await query.fill('Full Desktop Draft');await password.fill('Not a Real Password');await shot('packaged-command-inputs.png');await query.press('Enter');await page.getByRole('button',{name:'Actions',exact:true}).waitFor();assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false);await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('button',{name:'Start Background',exact:true}).waitFor();await shot('packaged-actions-open.png');await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Start Background',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-item-id="source"]')?.textContent==='Source CommandBackground Started');await page.getByRole('button',{name:'Actions',exact:true}).click();await page.getByRole('dialog',{name:'Extension Actions',exact:true}).getByRole('option',{name:'Open Sibling View',exact:true}).click();const draft=page.getByRole('textbox',{name:'Draft',exact:true});await draft.waitFor();await draft.fill('Packaged Target Only 李');await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Start Background',exact:true}).count(),0);report.actionPanelVisibility=await page.locator('[data-slot="action-panel"]').evaluate(element=>({hidden:element.hidden,display:getComputedStyle(element).display,containerHidden:element.parentElement.hidden,containerDisplay:getComputedStyle(element.parentElement).display}));assert.equal(await page.locator('[data-slot="action-panel"]').isVisible(),false,'A target with no actions must not show an Actions popup');assert.equal(await page.getByRole('button',{name:'Actions',exact:true}).isVisible(),false,'A target with no actions must not show an Actions trigger');await shot('packaged-command-handoff.png');await waitFor(()=>install.launchInfo('background')?.subtitle,value=>value==='Background Finished',15000);assert.equal(install.launchInfo().command,'show');assert.equal(install.launchInfo('target').subtitle,'Target Draft: Packaged Target Only 李');assert.notEqual(install.launchInfo('show').subtitle,'RETIRED SOURCE RESUMED');report.firstRun={backgroundComplete:true,primaryPreserved:true,targetSubtitle:install.launchInfo('target').subtitle};first.afterCommands=await launched.focus.checkpoint('after-real-command-flow');await page.getByRole('button',{name:'Back to Search',exact:true}).click();await search.waitFor();await shutdown(first)}
     if(privateInstall){
       inspect();assert.equal(collectInstalledProcesses(census(),observed).length,0,'Install transitions require a fully stopped app')
       const profileBefore=profileInventory(userData)
@@ -231,7 +298,7 @@ async function main(){
       assert.equal(fileHash(nativePath),nativeSha256)
     }
     if(imageOnly){const themeFile=join(userData,'skins.json'),themeStat=lstatSync(themeFile);assert.ok(themeStat.isFile()&&!themeStat.isSymbolicLink()&&themeStat.uid===process.getuid());assert.equal(read(themeFile).activeId,null);writeFileSync(themeFile,JSON.stringify({activeId:null,fallbackTheme:'light'})+'\n',{mode:0o600})}
-    const second=await start(signal,2);if(storageOnly){report.reopened=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot,reopened:true});second.afterReopen=await launched.focus.checkpoint('after-storage-reopen')}else if(imageOnly){const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);report.reopened=await imageScene.runImageProof(page,{phase,shot,theme:'light'});report.reopened.commandDidNotAutoRun=true;assert.ok(imageServer.requests.some(request=>request.status===200));assert.ok(imageServer.requests.every(request=>request.status===200));second.afterImages=await launched.focus.checkpoint('after-image-reopen')}else if(nativeOnly){report.reopened=await assertNativeOnlyEmptyState('native-only-reopen-state-check');second.afterNativeOnly=await launched.focus.checkpoint('after-native-only-reopen')}else{phase('reopen-metadata-check');const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);await page.locator('#launcher-search').fill('Target Command');await page.getByRole('option').filter({hasText:'Target Command'}).first().waitFor();await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();await shot('packaged-command-reopened.png');report.reopened={selectedPrimary:state.launch.command,installed:true,enabled:true,metadataPreserved:true,commandDidNotAutoRun:true};second.afterReopen=await launched.focus.checkpoint('after-reopen')}await shutdown(second);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[]);report.checksPassed=true
+    const second=await start(signal,2);if(storageOnly){report.reopened=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot,reopened:true});second.afterReopen=await launched.focus.checkpoint('after-storage-reopen')}else if(imageOnly){const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);report.reopened=await imageScene.runImageProof(page,{phase,shot,theme:'light'});report.reopened.commandDidNotAutoRun=true;assert.ok(imageServer.requests.some(request=>request.status===200));assert.ok(imageServer.requests.every(request=>request.status===200));second.afterImages=await launched.focus.checkpoint('after-image-reopen')}else if(iconEditorOnly){assertIconEditorCommandsInactive();report.reopened=await iconScene.runIconEditorProof(page,{phase,shot,reopened:true});report.reopened.ownedRaycastChildren=assertIconEditorCommandsInactive();report.reopened.commandDidNotAutoRun=true;second.afterIconEditor=await launched.focus.checkpoint('after-icon-editor-reopen')}else if(nativeOnly){report.reopened=await assertNativeOnlyEmptyState('native-only-reopen-state-check');second.afterNativeOnly=await launched.focus.checkpoint('after-native-only-reopen')}else{phase('reopen-metadata-check');const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);await page.locator('#launcher-search').fill('Target Command');await page.getByRole('option').filter({hasText:'Target Command'}).first().waitFor();await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();await shot('packaged-command-reopened.png');report.reopened={selectedPrimary:state.launch.command,installed:true,enabled:true,metadataPreserved:true,commandDidNotAutoRun:true};second.afterReopen=await launched.focus.checkpoint('after-reopen')}await shutdown(second);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[]);report.checksPassed=true
   }catch(error){if(page&&!page.isClosed())report.failureVisibleText=await page.locator('body').innerText({timeout:1000}).catch(()=>null);report.failureOutput=launched?.output();throw error}}})}catch(error){report.failure=error.stack??String(error)}finally{
     try{progress.checkpoint(report)}catch(error){report.progressFailure??=String(error)}
     await progress.finalize(report,async()=>{
