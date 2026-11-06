@@ -161,8 +161,8 @@ export async function verifyPackagedNativeOwner(nativePath, nativeSha256, module
       const initialIdentity = Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(fs.fstatSync(fd, { bigint: true })[key])]))
       app.on('before-quit', observe(() => { quitObserved = true; attempts++; record('before-quit', { attempt: attempts, pending, ownerAlive: alive() }) }))
       app.on('will-quit', observe(() => record('will-quit', { pending, ownerAlive: alive() })))
-      app.on('quit', observe((_event, code) => record('quit', { pending, ownerAlive: alive(), code })))
-      process.once('exit', code => { try { record('process-exit', { pending, ownerAlive: alive(), code }) } catch { /* The parent requires a complete app quit and real exit status. */ } finally { close() } })
+      // Electron emits Node's exit event from an earlier app quit listener.
+      app.on('quit', observe((_event, code) => { try { record('quit', { pending, ownerAlive: alive(), code }) } finally { close() } }))
       setTimeout(() => {
         try {
           check(!quitObserved && alive(), 'Pending-quit owner changed before submission')
