@@ -1,0 +1,24 @@
+{
+  "path": "tests/user-raycast-durable-cache.test.ts",
+  "bytes": 72431,
+  "sha256": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d",
+  "operations": [
+    {
+      "line": 609,
+      "code": "      const pause=()=>{if(stopped)return;stopped=true;process.send({paused:process.pid,phase});process.kill(process.pid,'SIGSTOP')};",
+      "kind": "current-self-signal-in-generated-fixture"
+    },
+    {
+      "line": 926,
+      "code": "            assert.equal(child.kill('SIGSTOP'), true, 'The retained worker must accept the synchronous pause')",
+      "kind": "live-handle-synchronous-leaf-fault-signal"
+    },
+    {
+      "line": 927,
+      "code": "            assert.equal(child.kill('SIGKILL'), true, 'The retained worker must accept the synchronous interruption')",
+      "kind": "live-handle-synchronous-leaf-fault-signal"
+    }
+  ],
+  "savedPidOrGroupLivenessProbes": 0,
+  "scope": "Three intentional current self/live-handle crash signals. No saved numeric queries remain."
+}

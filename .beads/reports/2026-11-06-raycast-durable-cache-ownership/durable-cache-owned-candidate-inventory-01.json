@@ -1,0 +1,151 @@
+{
+  "schema": "durable-cache-owned-candidate-inventory/v1",
+  "audit": "Static bounded-source inventory only; no tests, Node fixtures, SQLite, compiler, or process/OS queries executed.",
+  "baseline": {
+    "classificationPath": "launcher-current-retired-identifier-classification-04.json",
+    "bytes": 69556,
+    "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+    "candidatePath": "tests/user-raycast-durable-cache.test.ts",
+    "classification": "remaining-mixed-fixture-candidates",
+    "capturedCandidateCount": 9,
+    "currentBytesAndShaMatched": true
+  },
+  "source": {
+    "path": "tests/user-raycast-durable-cache.test.ts",
+    "imports": [
+      "node:child_process spawnSync",
+      "../src/user-raycast-process.ts spawnOwnedChild as spawn and stopOwnedChild",
+      "node:sqlite DatabaseSync",
+      "./fixtures/user-raycast-cache.ts nativeFixture",
+      "../scripts/user-raycast-build.mjs buildUserRaycast",
+      "../src/user-raycast-install.ts UserRaycastInstall",
+      "../src/user-raycast-manager.ts UserRaycastManager",
+      "../src/user-raycast-cache.ts createUserRaycastCache",
+      "../src/user-raycast-storage.ts createUserRaycastStorage"
+    ],
+    "currentHead": "d1fa510b"
+  },
+  "processOccurrences": [
+    {
+      "line": 29,
+      "context": "larger exact cache string persists... top-level t.after",
+      "code": "await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)",
+      "handle": "manager is retained; only manager.childPid values are saved in pids:number[]",
+      "operation": "post-close numeric process-group ESRCH probe"
+    },
+    {
+      "line": 596,
+      "context": "generated interrupted-writer worker pause callback",
+      "code": "process.send({paused:process.pid,phase});process.kill(process.pid,SIGSTOP)",
+      "handle": "worker self-stops; parent retains spawned child handle",
+      "operation": "generated worker self-SIGSTOP for staged interruption"
+    },
+    {
+      "line": 619,
+      "context": "real process interruption at Cache Intent/Identity/Payload/Before Commit/After Commit",
+      "code": "process.kill(-child.pid!, SIGKILL); await stopOwnedChild(child, 250, true)",
+      "handle": "parent retains child from spawnOwnedChild",
+      "operation": "parent sends group SIGKILL, then owned-handle stop"
+    },
+    {
+      "line": 620,
+      "context": "same interrupted-writer phases",
+      "code": "assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)",
+      "handle": "parent retains child; PID is read from child.pid",
+      "operation": "post-retirement numeric process-group probe"
+    },
+    {
+      "line": 640,
+      "context": "same interrupted-writer phases, finally",
+      "code": "await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)",
+      "handle": "parent retains child",
+      "operation": "owned-handle cleanup followed by numeric group probe"
+    },
+    {
+      "line": 725,
+      "context": "two owned commands serialize larger Cache writes, t.after",
+      "code": "for (const child of children) await stopOwnedChild(child, 250, true); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)",
+      "handle": "ChildProcess handles retained in children[] and numeric PIDs duplicated in pids[]",
+      "operation": "owned-handle cleanup followed by numeric group probes"
+    },
+    {
+      "line": 764,
+      "context": "classified Cache hit rechecks latest view",
+      "code": "pid = child.pid; assert.equal(child.status, 0, child.stderr?.toString()); ... assert.throws(() => process.kill(pid!, 0), /ESRCH/)",
+      "handle": "spawnSync result only; saved PID, no persistent ChildProcess handle",
+      "operation": "synchronous child completion checked by numeric PID probe"
+    },
+    {
+      "line": 886,
+      "context": "real hot-journal Read-Only Classification/Before Durable Touch interruption",
+      "code": "process.kill(-child.pid!, SIGSTOP); process.kill(-child.pid!, SIGKILL); interrupted = true",
+      "handle": "parent retains spawned child handle",
+      "operation": "parent stops then kills process group after polling private journal header"
+    },
+    {
+      "line": 922,
+      "context": "same hot-journal phases, finally",
+      "code": "await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)",
+      "handle": "parent retains child",
+      "operation": "owned-handle cleanup followed by numeric group probe"
+    }
+  ],
+  "lifecycleGroups": {
+    "manager": {
+      "retained": "UserRaycastManager instance",
+      "identifiers": "manager.childPid -> pids[]",
+      "cleanup": "manager.close() in t.after, then one group ESRCH assertion per saved pid"
+    },
+    "interruptedWriter": {
+      "retained": "ChildProcess from spawnOwnedChild",
+      "phases": [
+        "Intent",
+        "Identity",
+        "Payload",
+        "Before Commit",
+        "After Commit"
+      ],
+      "timers": "5s readiness timeout",
+      "cleanup": "direct group SIGKILL, stopOwnedChild(child,250,true), numeric -pid ESRCH checks"
+    },
+    "concurrentCommands": {
+      "retained": "two ChildProcess handles in children[]",
+      "identifiers": "pids[]",
+      "timers": "5s IPC response timeout",
+      "cleanup": "t.after stops both owned handles then checks each numeric group ESRCH"
+    },
+    "syncWriter": {
+      "retained": "spawnSync result only",
+      "timeout": "5s spawnSync timeout",
+      "cleanup": "saved numeric pid checked with process.kill(pid,0)"
+    },
+    "hotJournal": {
+      "retained": "ChildProcess from spawnOwnedChild",
+      "phases": [
+        "Read-Only Classification",
+        "Before Durable Touch"
+      ],
+      "timers": "5s worker readiness; 1s journal-header poll",
+      "cleanup": "SIGSTOP/SIGKILL group interruption; stopOwnedChild(child,250,true); numeric -pid ESRCH"
+    }
+  },
+  "privateWorkload": {
+    "temporaryRoots": "test uses mkdtemp roots and nativeFixture(t); top-level manager test registers t.after to close manager then rmSync its private root",
+    "runtime": "first test calls buildUserRaycast(runtime) in its temp tree and creates a UserRaycastManager",
+    "database": "direct node:sqlite DatabaseSync access and fault injection against private index.v1.sqlite/allocation.v1.json; exercises transaction, hot-journal, crash-recovery, and contention paths",
+    "children": "generated worker scripts are written under f.root; child env uses HOME=f.root and temp TMPDIR/SQLITE_TMPDIR",
+    "network": "first test fixture replaces global.fetch with a throwing Network prohibited stub",
+    "scopeStatement": "This is a broad durable-cache integration suite, not a small standalone native parser fixture. Source shows local Node/SQLite workers and private filesystem work; this inventory does not make an execution recommendation or assert behavior beyond source."
+  },
+  "referencedPaths": [
+    "src/user-raycast-process.ts",
+    "scripts/user-raycast-build.mjs",
+    "src/user-raycast-install.ts",
+    "src/user-raycast-manager.ts",
+    "src/user-raycast-cache.ts",
+    "src/user-raycast-storage.ts",
+    "tests/fixtures/user-raycast-cache.ts",
+    "node:sqlite"
+  ],
+  "limits": "No source/helper closure was executed or behaviorally verified. Process lines and test names are source facts only; Root makes migration/GO decisions."
+}

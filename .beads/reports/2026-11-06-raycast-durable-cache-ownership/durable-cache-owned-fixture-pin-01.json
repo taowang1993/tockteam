@@ -1,0 +1,15 @@
+{
+  "path": "tests/fixtures/user-raycast-cache.ts",
+  "bytes": 2601,
+  "sha256": "a7f0ad7a5973eefcf8ca2a90ce37edd625050833bb9eeb3be4ae7eb11ecb80e6",
+  "identity": {
+    "dev": "16777234",
+    "ino": "342552253",
+    "uid": "501",
+    "mode": "33188",
+    "size": "2601",
+    "mtimeNs": "1793965878563712276",
+    "ctimeNs": "1793965878563712276"
+  },
+  "scope": "Optional manual cleanup and original-root identity assertion. Default automatic callback unchanged; no cache/manager/native implementation change."
+}

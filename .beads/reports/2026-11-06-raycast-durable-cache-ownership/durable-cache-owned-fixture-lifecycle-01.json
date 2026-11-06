@@ -1,0 +1,39 @@
+{
+  "scope": "Actual helper construction/default/manual/root-replacement lifecycle with private first-party files; no cache open, SQLite operation, runtime build, spawned worker or process-control call.",
+  "helper": {
+    "path": "/Users/taowang/projects/tockteam/tests/fixtures/user-raycast-cache.ts",
+    "bytes": 2601,
+    "sha256": "a7f0ad7a5973eefcf8ca2a90ce37edd625050833bb9eeb3be4ae7eb11ecb80e6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "342552253",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2601",
+      "mtimeNs": "1793965878563712276",
+      "ctimeNs": "1793965878563712276"
+    }
+  },
+  "rows": [
+    {
+      "case": "Default automatic cleanup",
+      "root": "/tmp/tockteam-native-cache-8L92nQ",
+      "hookCount": 1,
+      "removed": true
+    },
+    {
+      "case": "Manual cleanup waits for caller",
+      "root": "/tmp/tockteam-native-cache-gWJQx5",
+      "hookCount": 0,
+      "removed": true
+    },
+    {
+      "case": "Replacement root is refused and both owned roots preserved until explicit test cleanup",
+      "root": "/tmp/tockteam-native-cache-zIsOmb",
+      "moved": "/tmp/tockteam-native-cache-zIsOmb.owned-original",
+      "replacementRefused": true,
+      "knownOwnedRootsRemoved": true
+    }
+  ],
+  "passed": true
+}

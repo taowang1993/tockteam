@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "scope": "Ten private first-party durable-cache manager/SQLite cases only",
+  "startedAt": "2026-11-06T12:01:58.550Z",
+  "endedAt": "2026-11-06T12:02:04.000Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=^(?:a larger exact cache string persists in its real namespace without rewriting legacy data|a real process interruption at Cache Intent preserves data and never replays the lost writer callbacks|a real process interruption at Cache Identity preserves data and never replays the lost writer callbacks|a real process interruption at Cache Payload preserves data and never replays the lost writer callbacks|a real process interruption at Cache Before Commit preserves data and never replays the lost writer callbacks|a real process interruption at Cache After Commit preserves data and never replays the lost writer callbacks|two owned commands serialize larger Cache writes and report bounded native contention|a classified Cache hit rechecks the latest committed view before touching or returning|a real hot journal Read-Only Classification preserves payloads and never recreates recovery files|a real hot journal Before Durable Touch preserves payloads and never recreates recovery files)$",
+    "tests/user-raycast-durable-cache.test.ts"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "bytes": 72431,
+      "sha256": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "341375888",
+        "uid": "501",
+        "mode": "33188",
+        "size": "72431",
+        "mtimeNs": "1793966079848078160",
+        "ctimeNs": "1793966079848078160"
+      }
+    },
+    {
+      "path": "tests/fixtures/user-raycast-cache.ts",
+      "bytes": 2601,
+      "sha256": "a7f0ad7a5973eefcf8ca2a90ce37edd625050833bb9eeb3be4ae7eb11ecb80e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "342552253",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2601",
+        "mtimeNs": "1793965878563712276",
+        "ctimeNs": "1793965878563712276"
+      }
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 101744,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281701528",
+        "uid": "501",
+        "mode": "33188",
+        "size": "101744",
+        "mtimeNs": "1793444250083689144",
+        "ctimeNs": "1793444250083689144"
+      }
+    },
+    {
+      "path": "src/user-raycast-cache.ts",
+      "bytes": 49087,
+      "sha256": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "342059880",
+        "uid": "501",
+        "mode": "33188",
+        "size": "49087",
+        "mtimeNs": "1791192091923998171",
+        "ctimeNs": "1791192091923998171"
+      }
+    },
+    {
+      "path": "src/user-raycast-storage.ts",
+      "bytes": 9014,
+      "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "284029784",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9014",
+        "mtimeNs": "1791178272108619994",
+        "ctimeNs": "1791178272108619994"
+      }
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "62476",
+        "mtimeNs": "1793364340943653851",
+        "ctimeNs": "1793364340943653851"
+      }
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "520336650",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1068",
+        "mtimeNs": "1793449280340992443",
+        "ctimeNs": "1793449280340992443"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 11844,
+      "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496063",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11844",
+        "mtimeNs": "1793456564412475742",
+        "ctimeNs": "1793456564412475742"
+      }
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "bytes": 6358,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281698877",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6358",
+        "mtimeNs": "1793401172923050594",
+        "ctimeNs": "1793401172923050594"
+      }
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "bytes": 65079,
+      "sha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281698891",
+        "uid": "501",
+        "mode": "33188",
+        "size": "65079",
+        "mtimeNs": "1793240827171739259",
+        "ctimeNs": "1793240827171739259"
+      }
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "bytes": 83376,
+      "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882358",
+        "uid": "501",
+        "mode": "33188",
+        "size": "83376",
+        "mtimeNs": "1793240960248024227",
+        "ctimeNs": "1793240960248024227"
+      }
+    },
+    {
+      "path": "src/user-raycast-build-storage-worker.ts",
+      "bytes": 2156,
+      "sha256": "ddc1f6911422ed6c9fcbff1c1445ade1f7aaff7fdf9489fe5eec9bc92a474cb8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519578669",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2156",
+        "mtimeNs": "1793396545312747596",
+        "ctimeNs": "1793396545312747596"
+      }
+    },
+    {
+      "path": "src/user-raycast-build-recovery-worker.ts",
+      "bytes": 4754,
+      "sha256": "064d03d59df9feabec84687e11fbd475bddac94a112fc0e39f4d398e467ceb6e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519653582",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4754",
+        "mtimeNs": "1793405160856167910",
+        "ctimeNs": "1793405160856167910"
+      }
+    },
+    {
+      "path": "src/user-raycast-owned-directory.ts",
+      "bytes": 3167,
+      "sha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "340853167",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3167",
+        "mtimeNs": "1791157935149809204",
+        "ctimeNs": "1791157935149809204"
+      }
+    },
+    {
+      "path": "src/trusted-raycast-bounded-file.ts",
+      "bytes": 1351,
+      "sha256": "b905b9200b72f651dc95cb3d51983d4f94f1133ee2892084b7fedc9c8b246179",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496127",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1351",
+        "mtimeNs": "1789243414214940200",
+        "ctimeNs": "1789243414214940200"
+      }
+    },
+    {
+      "path": "assets/raycast/builtin-image-provenance.json",
+      "bytes": 153847,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "422169022",
+        "uid": "501",
+        "mode": "33188",
+        "size": "153847",
+        "mtimeNs": "1792336803839339001",
+        "ctimeNs": "1792336803839339001"
+      }
+    }
+  ],
+  "childPid": 53494,
+  "exitCode": 0,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "durable-cache-owned-ten-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/durable-cache-owned-ten-01-stdout.txt",
+    "bytes": 1401,
+    "sha256": "09fac7eb8dd9c91107f497162dde6d847daca35b666fed2527abbe67578b7ee0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524961593",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1401",
+      "mtimeNs": "1793966523992892157",
+      "ctimeNs": "1793966523992892157"
+    }
+  },
+  "stderr": {
+    "name": "durable-cache-owned-ten-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/durable-cache-owned-ten-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524961594",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793966523996886595",
+      "ctimeNs": "1793966523996911261"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "sourceCheckpointBefore": "aad87c6d5e05f204903dd8e015a1baf80b8a3638",
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "bytes": 72431,
+      "sha256": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-cache.ts",
+      "bytes": 2601,
+      "sha256": "a7f0ad7a5973eefcf8ca2a90ce37edd625050833bb9eeb3be4ae7eb11ecb80e6"
+    }
+  ],
+  "entries": [
+    {
+      "path": "durable-cache-owned-ten-01-result.json",
+      "bytes": 9242,
+      "sha256": "338dc650d7f51b21eba0f8ec490a4eb421dd7d33ff63edfdedc7477f2c4343aa"
+    },
+    {
+      "path": "durable-cache-owned-ten-01-stdout.txt",
+      "bytes": 1401,
+      "sha256": "09fac7eb8dd9c91107f497162dde6d847daca35b666fed2527abbe67578b7ee0"
+    },
+    {
+      "path": "durable-cache-owned-ten-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "durable-cache-owned-types-01-result.json",
+      "bytes": 8289,
+      "sha256": "4e61c06714fe7e041a1a11d1b975f4303b6ab45b1fb291907db88cb172062edf"
+    },
+    {
+      "path": "durable-cache-owned-types-01-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "durable-cache-owned-types-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "durable-cache-owned-fixture-lifecycle-01.json",
+      "bytes": 1278,
+      "sha256": "97987c84e66e7c3d87a0363e34b04329ec051e7b1e11c8bf84708712a853aaf7"
+    },
+    {
+      "path": "durable-cache-owned-fixture-pin-01.json",
+      "bytes": 513,
+      "sha256": "e13e5d7fc813c9f668bfc34e119fae0db9a63d0948bbdbf2ac9afbb4036da7df"
+    },
+    {
+      "path": "durable-cache-owned-execution-scope-01.json",
+      "bytes": 9143,
+      "sha256": "2bf12c88bb2afa3a851304232960d3480c618a8fe8bcffe59e852c6d2558e0e3"
+    },
+    {
+      "path": "durable-cache-owned-preserved-cases-02.json",
+      "bytes": 1012,
+      "sha256": "6db3abac5c5da0d93e73b952d2db80eb3d779b029c896a8a615dc64099583854"
+    },
+    {
+      "path": "durable-cache-owned-current-operations-01.json",
+      "bytes": 1002,
+      "sha256": "40c871661b2a37d6e0212b0e50a41e3f0f83a96abb4cd7563baef229614cfa1b"
+    },
+    {
+      "path": "durable-cache-owned-review-01.md",
+      "bytes": 3224,
+      "sha256": "e0345458d84ab51c8f36b572a51a6d92a694351920ef037fbed80c903e54bd16"
+    },
+    {
+      "path": "durable-cache-owned-seam-review-01.md",
+      "bytes": 6288,
+      "sha256": "c97d5b5a22757a10f4cef7b97ef6c8164c3e230ef2cc9f5f2f443f0a13008079"
+    },
+    {
+      "path": "durable-cache-owned-hot-journal-note-01.md",
+      "bytes": 2446,
+      "sha256": "3bd56d99cac3c323f9570a1f89d7f3ca78bd918d70eca3582ddf28399fee5d67"
+    },
+    {
+      "path": "durable-cache-owned-candidate-inventory-01.json",
+      "bytes": 7391,
+      "sha256": "3d2961924b9a4fccf14548f80b82606617ef7ddbe600889b8b66f927757a02bb"
+    },
+    {
+      "path": "durable-cache-owned-fixture-lifecycle-draft-failure-01.json",
+      "bytes": 1147,
+      "sha256": "d0e5d4df77ff115c27c8bc8c93ca73afdbae9c20bdc022ae225c12f3a480cd32"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3979,
+      "sha256": "1da230b36aa13702e82f529a74f17f94ac5725c2317fbf2f1e58070548e853aa"
+    }
+  ]
+}

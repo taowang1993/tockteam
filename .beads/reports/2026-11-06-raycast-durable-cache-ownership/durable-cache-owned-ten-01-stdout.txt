@@ -1,0 +1,19 @@
+✔ a larger exact cache string persists in its real namespace without rewriting legacy data (860.513708ms)
+✔ a real process interruption at Cache Intent preserves data and never replays the lost writer callbacks (568.011833ms)
+✔ a real process interruption at Cache Identity preserves data and never replays the lost writer callbacks (594.095708ms)
+✔ a real process interruption at Cache Payload preserves data and never replays the lost writer callbacks (598.720542ms)
+✔ a real process interruption at Cache Before Commit preserves data and never replays the lost writer callbacks (606.074167ms)
+✔ a real process interruption at Cache After Commit preserves data and never replays the lost writer callbacks (588.6835ms)
+✔ two owned commands serialize larger Cache writes and report bounded native contention (751.356458ms)
+ℹ Configured native wait: 250 ms; measured whole-call contention: 328.209375 ms (not a 250 ms API deadline)
+✔ a classified Cache hit rechecks the latest committed view before touching or returning (193.026167ms)
+✔ a real hot journal Read-Only Classification preserves payloads and never recreates recovery files (207.575417ms)
+✔ a real hot journal Before Durable Touch preserves payloads and never recreates recovery files (204.935875ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5354.734416

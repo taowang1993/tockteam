@@ -3,7 +3,7 @@ import fs, { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { syncBuiltinESMExports } from 'node:module'
 import { DatabaseSync } from 'node:sqlite'
 import { tmpdir } from 'node:os'
@@ -22,12 +22,22 @@ const digest = (bytes: string | Buffer): string => createHash('sha256').update(b
 // Exact packaged Node and owned-tree supervision are required once this test imports the native backend.
 test('a larger exact cache string persists in its real namespace without rewriting legacy data', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-durable-cache-')), runtime = join(root, 'host'), source = join(root, 'source')
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+  const rootIdentity = lstatSync(root)
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
+  let proofPassed = false
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
   t.after(async () => {
-    try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) }
-    finally { rmSync(root, { recursive: true, force: true }) }
+    let closed = false
+    try { await manager.close(); assert.equal(manager.childPid, undefined); closed = true }
+    catch (error) { t.diagnostic(`Preserved durable cache root=${root}; manager close failed: ${String(error)}`) }
+    if (proofPassed && closed) {
+      const current = lstatSync(root)
+      assert.deepEqual([current.dev, current.ino, current.uid, current.mode], [rootIdentity.dev, rootIdentity.ino, rootIdentity.uid, rootIdentity.mode], 'Durable cache root identity changed')
+      assert.ok(current.isDirectory() && !current.isSymbolicLink())
+      rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
+    } else t.diagnostic(`Preserved durable cache root=${root}; proofPassed=${proofPassed}; managerClosed=${closed}`)
+    if (proofPassed && !closed) assert.fail('Durable cache manager did not close cleanly')
   })
   await buildUserRaycast(runtime); mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'durable-cache', title: 'Offline Durable Cache', commands: [{ name: 'run', mode: 'view' }] }))
@@ -63,7 +73,7 @@ test('a larger exact cache string persists in its real namespace without rewriti
   const previous = [rawPath, typedPath].map(tuple)
   for (const run of ['first', 'cold reopen']) {
     messages.length = 0; errors.length = 0
-    const opening = manager.start({ webContentsId: 17 }); if (manager.childPid) pids.push(manager.childPid)
+    const opening = manager.start({ webContentsId: 17 })
     const failure = await opening.then(() => undefined, error => String(error))
     assert.equal(failure, undefined, `Larger cache data must persist on ${run}, not fail at the old 4 KiB limit`)
     assert.deepEqual(errors, [])
@@ -71,8 +81,10 @@ test('a larger exact cache string persists in its real namespace without rewriti
     assert.equal(readFileSync(rawPath, 'utf8'), raw); assert.equal(readFileSync(typedPath, 'utf8'), typed)
     assert.deepEqual([rawPath, typedPath].map(tuple), previous)
     await manager.close()
+    assert.equal(manager.childPid, undefined, `Manager close must retire its owned child after ${run}`)
   }
   assert.equal(existsSync(join(install.prepareSupportDirectory(selected.extensionId, selected.digest).path, 'tockteam-cache-v1/index.v1.sqlite')), true)
+  proofPassed = true
 })
 
 test('masked old Cache values stay hidden after removal and emptiness agrees with reads', t => {
@@ -582,7 +594,8 @@ test('an owned interrupted Unicode payload stays recoverable work without blocki
 
 for (const phase of ['Intent', 'Identity', 'Payload', 'Before Commit', 'After Commit'] as const) {
   test(`a real process interruption at Cache ${phase} preserves data and never replays the lost writer callbacks`, async t => {
-    const f = nativeFixture(t), cache = f.open()(), events: unknown[] = []
+    const f = nativeFixture(t, { cleanup: 'manual' }), cache = f.open()(), events: unknown[] = []
+    let proofPassed = false
     cache.set('kept', 'Before')
     const databasePath = join(f.locators.root, 'index.v1.sqlite'), allocationPath = join(f.locators.root, 'allocation.v1.json')
     const before = readFileSync(databasePath), oldRows = f.inspect(database => database.prepare('SELECT * FROM entries').all())
@@ -616,8 +629,8 @@ for (const phase of ['Intent', 'Identity', 'Payload', 'Before Commit', 'After Co
         child.once('exit', () => { clearTimeout(timer); no(Error(`Owned interruption exited early: ${stderr}`)) })
       })
       assert.deepEqual(paused, { paused: child.pid, phase })
-      process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)
-      assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)
+      await stopOwnedChild(child, 250, true)
+      assert.equal(hasOwnedChildRetired(child, { group: true }), true)
       const committed = phase === 'After Commit', copies = JSON.parse(readFileSync(allocationPath, 'utf8'))
       const selected = copies.reduce((a: any, b: any) => a.sequence >= b.sequence ? a : b)
       assert.equal(selected.body.operation.phase, phase === 'Intent' ? 'intent' : phase === 'Identity' || phase === 'Payload' ? 'identity' : 'payload')
@@ -637,7 +650,18 @@ for (const phase of ['Intent', 'Identity', 'Payload', 'Before Commit', 'After Co
         return amounts
       })
       assert.ok(totals.every(bytes => bytes <= 10 * 1024 * 1024)); assert.equal(fs.readdirSync(f.locators.root).some(name => /-wal$|-shm$|\.tmp$/.test(name)), false)
-    } finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }
+      proofPassed = true
+    } finally {
+      stop()
+      let retired = false, cleanupError = ''
+      try { if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true); retired = hasOwnedChildRetired(child, { group: true }) }
+      catch (error) { cleanupError = String(error) }
+      if (proofPassed && retired) f.cleanupRoot()
+      else {
+        t.diagnostic(`Preserved interrupted Cache root=${f.root}; phase=${phase}; proofPassed=${proofPassed}; retired=${retired}; cleanupError=${cleanupError || 'none'}`)
+        if (proofPassed) assert.fail(`Interrupted Cache cleanup was incomplete: ${cleanupError || 'worker handle was not publicly retired'}`)
+      }
+    }
   })
 }
 
@@ -709,7 +733,20 @@ for (const runtime of ['SQLite Version', 'Disk-Temp Compile Option'] as const) {
 }
 
 test('two owned commands serialize larger Cache writes and report bounded native contention', async t => {
-  const f = nativeFixture(t), cache = f.open()(), events: unknown[] = [], pids: number[] = []
+  const f = nativeFixture(t, { cleanup: 'manual' }), cache = f.open()(), events: unknown[] = [], children: ReturnType<typeof spawn>[] = []
+  let proofPassed = false
+  t.after(async () => {
+    const cleanupErrors: string[] = []
+    for (const child of children) {
+      try { if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true) } catch (error) { cleanupErrors.push(String(error)) }
+      if (!hasOwnedChildRetired(child, { group: true })) cleanupErrors.push(`child ${child.pid ?? 'unknown'} is not publicly retired`)
+    }
+    if (proofPassed && children.length === 2 && cleanupErrors.length === 0) f.cleanupRoot()
+    else {
+      t.diagnostic(`Preserved concurrent Cache root=${f.root}; proofPassed=${proofPassed}; childCount=${children.length}; cleanupErrors=${cleanupErrors.join('; ') || 'none'}`)
+      if (proofPassed) assert.fail(`Concurrent Cache cleanup was incomplete: ${cleanupErrors.join('; ') || `recorded ${children.length} children`}`)
+    }
+  })
   cache.set('base', 'Initial'); cache.subscribe((key, value) => events.push([key, value]))
   const script = join(f.root, 'worker.mjs')
   writeFileSync(script, `
@@ -718,11 +755,10 @@ test('two owned commands serialize larger Cache writes and report bounded native
     const cache=createUserRaycastCache(${JSON.stringify(f.locators)},createUserRaycastStorage(${JSON.stringify(f.rawPath)}).legacyCache)();
     process.send({ready:process.pid});process.on('message',m=>{const start=performance.now();try{cache.set(m.key,m.value);process.send({ok:true,milliseconds:performance.now()-start})}catch(e){process.send({ok:false,error:e.message,milliseconds:performance.now()-start})}});
   `)
-  const children = [0, 1].map(() => {
+  for (let index = 0; index < 2; index++) {
     const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
-    pids.push(child.pid!); return child
-  })
-  t.after(async () => { for (const child of children) await stopOwnedChild(child, 250, true); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) })
+    children.push(child)
+  }
   const response = (index: number): Promise<any> => new Promise((yes, no) => {
     const child = children[index]!, timer = setTimeout(() => no(new Error('Owned Cache worker response timed out')), 5000)
     child.once('message', message => { clearTimeout(timer); yes(message) }); child.once('error', error => { clearTimeout(timer); no(error) })
@@ -742,26 +778,27 @@ test('two owned commands serialize larger Cache writes and report bounded native
     database.exec('ROLLBACK')
   } finally { database.close() }
   assert.equal(cache.get('blocked'), undefined); assert.deepEqual(events, [])
+  proofPassed = true
 })
 
 test('a classified Cache hit rechecks the latest committed view before touching or returning', t => {
   const f = nativeFixture(t), cache = f.open()()
   cache.set('kept', 'Before')
   const original = DatabaseSync.prototype.exec
-  let injected = false, pid: number | undefined
+  let injected = false
   DatabaseSync.prototype.exec = function (sql: string) {
     const result = original.call(this, sql)
     if (sql === 'COMMIT' && !injected) {
       injected = true
       const script = `import {createUserRaycastCache} from ${JSON.stringify(pathToFileURL(resolve('src/user-raycast-cache.ts')).href)};import {createUserRaycastStorage} from ${JSON.stringify(pathToFileURL(resolve('src/user-raycast-storage.ts')).href)};createUserRaycastCache(${JSON.stringify(f.locators)},createUserRaycastStorage(${JSON.stringify(f.rawPath)}).legacyCache)().remove('kept');`
-      const child = spawnSync(process.execPath, ['--input-type=module', '-e', script], { env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, timeout: 5000 })
-      pid = child.pid; assert.equal(child.status, 0, child.stderr?.toString())
+      const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], { env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, timeout: 5000 })
+      assert.equal(result.error, undefined); assert.equal(result.status, 0, result.stderr?.toString()); assert.equal(result.signal, null)
     }
     return result
   }
   try { assert.equal(cache.get('kept'), undefined, 'Never return the stale read-only-classified value after another command removes it') }
   finally { DatabaseSync.prototype.exec = original }
-  assert.equal(injected, true); assert.throws(() => process.kill(pid!, 0), /ESRCH/)
+  assert.equal(injected, true)
   assert.equal(cache.has('kept'), false)
 })
 
@@ -858,7 +895,8 @@ test('native Cache callbacks share a namespace, continue after exceptions and ru
 
 for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as const) {
   test(`a real hot journal ${phase} preserves payloads and never recreates recovery files`, async t => {
-    const f = nativeFixture(t), cache = f.open()(), events: unknown[] = []
+    const f = nativeFixture(t, { cleanup: 'manual' }), cache = f.open()(), events: unknown[] = []
+    let proofPassed = false
     cache.set('kept', 'x'.repeat(5000)); cache.subscribe((key, value) => events.push([key, value]))
     const databasePath = join(f.locators.root, 'index.v1.sqlite'), journalPath = databasePath + '-journal'
     const before = readFileSync(databasePath), allocation = readFileSync(join(f.locators.root, 'allocation.v1.json')), journalIdentity = lstatSync(journalPath)
@@ -883,7 +921,11 @@ for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as cons
         while (performance.now() < end) {
           header.fill(0); fs.readSync(fd, header, 0, 8, 0)
           if (header.toString('hex') === 'd9d505f920a163d7') {
-            process.kill(-child.pid!, 'SIGSTOP'); process.kill(-child.pid!, 'SIGKILL'); interrupted = true; break
+            assert.ok(child.pid, 'The retained hot-journal worker must have a PID')
+            assert.equal(child.exitCode, null); assert.equal(child.signalCode, null, 'The exact worker must still be live at the hot header')
+            assert.equal(child.kill('SIGSTOP'), true, 'The retained worker must accept the synchronous pause')
+            assert.equal(child.kill('SIGKILL'), true, 'The retained worker must accept the synchronous interruption')
+            interrupted = true; break
           }
         }
       } finally { fs.closeSync(fd) }
@@ -917,10 +959,16 @@ for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as cons
       assert.deepEqual(readFileSync(databasePath), before); assert.deepEqual(readFileSync(payloadPath), payload)
       assert.deepEqual(readFileSync(join(f.locators.root, 'allocation.v1.json')), allocation); assert.deepEqual(events, [])
       assert.throws(() => cache.has('kept'), /Cache Needs Owner/)
+      proofPassed = true
     } finally {
-      await stopOwnedChild(child, 250, true)
-      assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)
-      t.diagnostic(`Stopped owned process group: ${child.pid}`)
+      let retired = false, cleanupError = ''
+      try { if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true); retired = hasOwnedChildRetired(child, { group: true }) }
+      catch (error) { cleanupError = String(error) }
+      if (proofPassed && retired) f.cleanupRoot()
+      else {
+        t.diagnostic(`Preserved hot-journal Cache root=${f.root}; phase=${phase}; proofPassed=${proofPassed}; retired=${retired}; cleanupError=${cleanupError || 'none'}`)
+        if (proofPassed) assert.fail(`Hot-journal cleanup was incomplete: ${cleanupError || 'worker handle was not publicly retired'}`)
+      }
     }
   })
 }

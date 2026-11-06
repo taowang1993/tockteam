@@ -1,0 +1,24 @@
+{
+  "before": {
+    "bytes": 69556,
+    "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0"
+  },
+  "after": {
+    "bytes": 72431,
+    "sha256": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d"
+  },
+  "testDeclarations": 39,
+  "affectedDeclarations": 5,
+  "unaffectedDeclarationsExact": 34,
+  "allTestNameExpressionsExact": true,
+  "generatedWorkerAndCommandScriptsExact": 5,
+  "currentSelfStopOnlyProcessKill": true,
+  "workerScriptHashes": [
+    "319c0ee9767f04402803f0abc5e3a63966e2af55fd9a689343ab0221084633a7",
+    "143dc2127c4a33e0d3eefafc7ac8c6c91621007993da6eb1a3e2525eb7ea330d",
+    "f8e3ff2ad325fb85c370596b56bc91c0bf7aa92556fa96746e57a63a9cc1b468",
+    "93313239ef4244767d3a0c780f4c2f00402248812cc283856d9b623002381814",
+    "378d39127c1e568f2f4925ccd9255c2945803241f4f1c33a6a9009df19031c7c"
+  ],
+  "coverage": "Adds the no-substitution hot-journal worker template to the earlier four interpolated scripts; all five actual generated commands remain exact."
+}
