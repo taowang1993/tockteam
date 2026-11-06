@@ -1,0 +1,78 @@
+{
+  "schema": "descriptor-cache-adapter-root-launch-go/v1",
+  "head": "6514bd86cb103ce37a75f757306b2c6a24ecab21",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2.3.15",
+  "decision": "GO-one-exact-isolated-functional-run",
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-driver-01.mjs",
+    "bytes": 27618,
+    "sha256": "5c2aa1797639c623c7f8343fb60ddcf4f944fd75d49ecfe46e1ea9e110c491fb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525621403",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27618",
+      "mtimeNs": "1794004144832591485",
+      "ctimeNs": "1794004144832591485"
+    }
+  },
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-launch-scope-01.json",
+    "bytes": 11107,
+    "sha256": "63620f9bfd1ed865d0f8bbd7fc42ec06bd0b77453c92b0141fa5daca12ec8593",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525621404",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11107",
+      "mtimeNs": "1794004144837593742",
+      "ctimeNs": "1794004144837593742"
+    }
+  },
+  "rootReview": {
+    "name": "descriptor-cache-adapter-root-launch-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-root-launch-review-01.json",
+    "bytes": 5474,
+    "sha256": "d02872c14ab763369734130c0cd04908ab04cdeba5a5525d0c0ee5173d01e8b6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525621681",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5474",
+      "mtimeNs": "1794004259266909589",
+      "ctimeNs": "1794004259266909589"
+    }
+  },
+  "independentReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-launch-review-02.json",
+    "bytes": 3851,
+    "sha256": "2dfb080c005da4dce4c4a277a84ca902017033fa52ef95e8f42a54700d2b29f9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525621705",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3851",
+      "mtimeNs": "1794004333202376715",
+      "ctimeNs": "1794004333202376715"
+    }
+  },
+  "allThreePerspectives": true,
+  "limits": {
+    "compilerInvocations": 1,
+    "compilerTimeoutMs": 30000,
+    "externalOwnedPtyDeadlineMs": 60000,
+    "testDataFiles": 2,
+    "testDataBytes": 8192,
+    "adapterCalls": 29,
+    "acceptedPolicyCalls": 1
+  },
+  "resourceFloorsUnchanged": true,
+  "supervision": "Use only fresh retained own tool PTY; interrupt that PTY at60s if necessary and await actual terminal. Do not query retired IDs or infer descendant cleanup after abnormal exit.",
+  "failure": "Preserve failure/uncertainty and stop this candidate; no retry or fallback. Resource refusal before owner creation is a refused run, not native evidence.",
+  "claims": "API feasibility only. No cache effect/cause/gain/full-open coverage, benchmark, full setup, product integration or whole-goal completion.",
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,44 @@
+{
+  "finding": "P2 distinguish syscall acceptance from cache behavior",
+  "review": {
+    "bytes": 3611,
+    "sha256": "54b850e9d81e21651172377058089e2de1b2a539bb1183cfa74e750bdb4f3c36"
+  },
+  "old": {
+    "cpp": "0b50e5df23fc73bd48d29972032395f9057f617e6df82a870994b0c583c7f205",
+    "tests": "de8e5d27587cc6d5e5d5d38a29acfe3648e08d4f2d1816606bab545e02f60d31"
+  },
+  "nextCpp": {
+    "name": "descriptor-cache-adapter-02.cc",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc",
+    "bytes": 6138,
+    "sha256": "6243efbe3ca610cb5a5ec5bdc299f3cba7478a150d083dd6aead241b689c958b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525621334",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6138",
+      "mtimeNs": "1794003336939462176",
+      "ctimeNs": "1794003336939462176"
+    }
+  },
+  "nextTest": {
+    "name": "descriptor-cache-adapter-argument-checks-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-argument-checks-02.mjs",
+    "bytes": 2329,
+    "sha256": "abd9412492f1244503a7c518825b8cce9c314ffd0fe74eb75a2e51374a595c92",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525621335",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2329",
+      "mtimeNs": "1794003336943972112",
+      "ctimeNs": "1794003336943972112"
+    }
+  },
+  "change": "Rename policyApplied to policyCallAccepted throughout current source/tests. It means an observed nonnegative command return; no cache behavior or rollback claim.",
+  "noNativeEffectsYet": true,
+  "sourceOnlyGo": "68fb4cdcba33d505955b48783b8b5a549b0b19ac4b9f490e80b3e378848b5511"
+}

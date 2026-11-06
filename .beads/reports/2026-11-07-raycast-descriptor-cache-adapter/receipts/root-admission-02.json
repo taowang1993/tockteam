@@ -1,0 +1,74 @@
+{
+  "terminal": {
+    "name": "descriptor-cache-adapter-functional-terminal-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-terminal-02.json",
+    "bytes": 3127,
+    "sha256": "d24101fde11c1ab545e72d1575954ace96935144a9e5bf5416fd5f08014c5cc9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622587",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3127",
+      "mtimeNs": "1794005741783951663",
+      "ctimeNs": "1794005741783951663"
+    }
+  },
+  "result": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-02.json",
+    "bytes": 6519,
+    "sha256": "0c9f809fcefff337ae2031755e5b5533f0b086ea7c5e7f05dc4b7dbbb02e7fe7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622544",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6519",
+      "mtimeNs": "1794005662973410013",
+      "ctimeNs": "1794005662973410013"
+    }
+  },
+  "checks": {
+    "compilerInvocations": 0,
+    "nativeLoaded": true,
+    "argumentRefusals": 22,
+    "coercions": 0,
+    "descriptorRefusals": 6,
+    "acceptedCommand": 1,
+    "totalCalls": 29,
+    "unknownPolicyStates": 0,
+    "resourceRows": 4,
+    "allPassed": true,
+    "testDataBytes": 8192,
+    "ownedCloses": 3,
+    "removedFiles": 2,
+    "fixtureDirectoryRemoved": true,
+    "cleanupPass": true
+  },
+  "firstResultStillFailed": true,
+  "currentCompiledInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+    "bytes": 51536,
+    "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622002",
+      "uid": "501",
+      "mode": "33216",
+      "size": "51536",
+      "mtimeNs": "1794004686857427807",
+      "ctimeNs": "1794004686857427807"
+    }
+  },
+  "claims": {
+    "functionalApiFeasibility": true,
+    "cacheBehavior": false,
+    "memoryCause": false,
+    "memoryReduction": false,
+    "coldPhysicalIo": false,
+    "comparison": false,
+    "performanceGain": false,
+    "productIntegration": false,
+    "wholeGoalComplete": false
+  }
+}

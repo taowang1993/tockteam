@@ -1,0 +1,361 @@
+{
+  "schema": "descriptor-cache-adapter-functional-only-scope/v1",
+  "head": "6514bd86cb103ce37a75f757306b2c6a24ecab21",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2.3.15",
+  "purpose": "Complete the native functional stage that did not execute after a compiler dependency gate failed",
+  "configuration": {
+    "head": "6514bd86cb103ce37a75f757306b2c6a24ecab21",
+    "runtime": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-02",
+    "resultName": "descriptor-cache-adapter-functional-result-02.json",
+    "source": {
+      "name": "descriptor-cache-adapter-02.cc",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc",
+      "bytes": 6138,
+      "sha256": "6243efbe3ca610cb5a5ec5bdc299f3cba7478a150d083dd6aead241b689c958b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525621334",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6138",
+        "mtimeNs": "1794003336939462176",
+        "ctimeNs": "1794003336939462176"
+      }
+    },
+    "test": {
+      "name": "descriptor-cache-adapter-argument-checks-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-argument-checks-02.mjs",
+      "bytes": 2329,
+      "sha256": "abd9412492f1244503a7c518825b8cce9c314ffd0fe74eb75a2e51374a595c92",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525621335",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2329",
+        "mtimeNs": "1794003336943972112",
+        "ctimeNs": "1794003336943972112"
+      }
+    },
+    "toolchain": {
+      "compiler": {
+        "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+        "bytes": 124676976,
+        "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "152531087",
+          "uid": "0",
+          "mode": "33261",
+          "size": "124676976",
+          "mtimeNs": "1787717326000000000",
+          "ctimeNs": "1789082126700554003"
+        }
+      },
+      "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+      "sdkIdentity": {
+        "dev": "16777234",
+        "ino": "152534517",
+        "uid": "0",
+        "mode": "16877"
+      },
+      "systemHeaders": [
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/fcntl.h",
+          "bytes": 27609,
+          "sha256": "9aca8ca87031ab7b670617e5af8b15a0cad8f34f7ab3bdb5dd799eb153b3ad0e",
+          "identity": {
+            "dev": "16777234",
+            "ino": "152574664",
+            "uid": "0",
+            "mode": "33060",
+            "size": "27609",
+            "mtimeNs": "1786505159000000000",
+            "ctimeNs": "1789082105723578431"
+          }
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/stat.h",
+          "bytes": 20838,
+          "sha256": "1546ce7485287bec0d15a643ef5d5f882d21272f2f089fed71c36457e609b92a",
+          "identity": {
+            "dev": "16777234",
+            "ino": "152574735",
+            "uid": "0",
+            "mode": "33060",
+            "size": "20838",
+            "mtimeNs": "1786505159000000000",
+            "ctimeNs": "1789082105723782183"
+          }
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/unistd.h",
+          "bytes": 31225,
+          "sha256": "8d535079658f063bcef358ef4c1c1b52b8e88dacfc22cbf4db0f6bf8abe40637",
+          "identity": {
+            "dev": "16777234",
+            "ino": "152574856",
+            "uid": "0",
+            "mode": "33060",
+            "size": "31225",
+            "mtimeNs": "1786219723000000000",
+            "ctimeNs": "1789082105686772981"
+          }
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+          "bytes": 7948,
+          "sha256": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb",
+          "identity": {
+            "dev": "16777234",
+            "ino": "152534519",
+            "uid": "0",
+            "mode": "33188",
+            "size": "7948",
+            "mtimeNs": "1786217774000000000",
+            "ctimeNs": "1789082110313234687"
+          }
+        }
+      ],
+      "include": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+      "headers": [
+        {
+          "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api.h",
+          "bytes": 10370,
+          "sha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+          "identity": {
+            "dev": "16777234",
+            "ino": "469485784",
+            "uid": "501",
+            "mode": "33188",
+            "size": "10370",
+            "mtimeNs": "1787733581000000000",
+            "ctimeNs": "1792374336701626125"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api_types.h",
+          "bytes": 1930,
+          "sha256": "a25356630d3058f0a0c8937d9f297e9471e037fda58c2696d8a505c2bd99cb00",
+          "identity": {
+            "dev": "16777234",
+            "ino": "469485753",
+            "uid": "501",
+            "mode": "33188",
+            "size": "1930",
+            "mtimeNs": "1787733581000000000",
+            "ctimeNs": "1792374336667748673"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api.h",
+          "bytes": 33158,
+          "sha256": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788",
+          "identity": {
+            "dev": "16777234",
+            "ino": "469485803",
+            "uid": "501",
+            "mode": "33188",
+            "size": "33158",
+            "mtimeNs": "1787733581000000000",
+            "ctimeNs": "1792374336720307372"
+          }
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api_types.h",
+          "bytes": 7871,
+          "sha256": "4f19cb90d240765cc0961d92a1ee20f65fdc50db7de1ab0a5cb6bc227224e1a0",
+          "identity": {
+            "dev": "16777234",
+            "ino": "469485775",
+            "uid": "501",
+            "mode": "33188",
+            "size": "7871",
+            "mtimeNs": "1787733581000000000",
+            "ctimeNs": "1792374336691761127"
+          }
+        }
+      ],
+      "scope": "Selected immutable toolchain and Node-API inputs; not a full SDK/header byte-closure claim",
+      "compilerExecuted": false,
+      "resourceSampled": false
+    },
+    "compilerEntry": {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "realpath": "/Library/Developer/CommandLineTools/usr/bin/clang",
+      "identity": {
+        "dev": "16777234",
+        "ino": "152531089",
+        "uid": "0",
+        "mode": "41453",
+        "size": "5",
+        "mtimeNs": "1789082005869118800",
+        "ctimeNs": "1789082126770058778"
+      },
+      "kind": "symlink"
+    },
+    "testDataBytes": 8192,
+    "maximumAdapterCalls": 29,
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+    },
+    "floors": {
+      "total": 8589934592,
+      "free": 536870912,
+      "available": 4294967296,
+      "constraint": 4294967296,
+      "disk": 12884901888,
+      "rss": 2147483648
+    },
+    "compiledInput": {
+      "result": {
+        "name": "descriptor-cache-adapter-functional-result-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-01.json",
+        "bytes": 5343,
+        "sha256": "70bdd96e52c0c43a2fcedc89d7ec3a6d308e891ce2093b0e00a593be2f133d0a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525622005",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5343",
+          "mtimeNs": "1794004686871359281",
+          "ctimeNs": "1794004686871359281"
+        }
+      },
+      "terminal": {
+        "name": "descriptor-cache-adapter-functional-terminal-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-terminal-01.json",
+        "bytes": 3989,
+        "sha256": "294ee1a3f9a2f7d3cc0141ce5506cb20546ee2de61fc52c342e0cb9e23ec3787",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525622127",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3989",
+          "mtimeNs": "1794005030464767844",
+          "ctimeNs": "1794005030464767844"
+        }
+      },
+      "binary": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+        "bytes": 51536,
+        "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525622002",
+          "uid": "501",
+          "mode": "33216",
+          "size": "51536",
+          "mtimeNs": "1794004686857427807",
+          "ctimeNs": "1794004686857427807"
+        }
+      },
+      "dependencies": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/dependencies.d",
+        "bytes": 612,
+        "sha256": "f293336e72125fa349fe7aedbea65e6ef474f1624c36501acc9fa72863e16ade"
+      },
+      "runtime": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525621997",
+          "uid": "501",
+          "mode": "16832"
+        },
+        "entries": [
+          "adapter.node",
+          "dependencies.d"
+        ]
+      },
+      "postAdmittedSdkDependency": {
+        "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+        "bytes": 7948,
+        "sha256": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "152534519",
+          "uid": "0",
+          "mode": "33188",
+          "size": "7948",
+          "mtimeNs": "1786217774000000000",
+          "ctimeNs": "1789082110313234687"
+        }
+      },
+      "priorRunStrictFailure": true
+    }
+  },
+  "priorStrictFailure": {
+    "result": {
+      "name": "descriptor-cache-adapter-functional-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-01.json",
+      "bytes": 5343,
+      "sha256": "70bdd96e52c0c43a2fcedc89d7ec3a6d308e891ce2093b0e00a593be2f133d0a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622005",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5343",
+        "mtimeNs": "1794004686871359281",
+        "ctimeNs": "1794004686871359281"
+      }
+    },
+    "terminal": {
+      "name": "descriptor-cache-adapter-functional-terminal-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-terminal-01.json",
+      "bytes": 3989,
+      "sha256": "294ee1a3f9a2f7d3cc0141ce5506cb20546ee2de61fc52c342e0cb9e23ec3787",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622127",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3989",
+        "mtimeNs": "1794005030464767844",
+        "ctimeNs": "1794005030464767844"
+      }
+    },
+    "compilerStatus": 0,
+    "nativeLoadAttempted": false,
+    "adapterCalls": 0,
+    "fixtureCreated": false,
+    "reason": "SDKSettings.json omitted from exact dependency list"
+  },
+  "boundary": "This is a separately reviewed functional-only continuation with a fresh data root. It does not rerun run01, compile again, reclassify its failure, or retry a full setup/comparison.",
+  "postAdmittedSystemInput": "SDKSettings.json is under the selected root-owned SDK and its ctime predates the compile. Its new pin admits the compiler-declared trusted-system input; no pre-pinned full SDK/hermetic closure is claimed.",
+  "limits": {
+    "compilerInvocations": 0,
+    "testDataFiles": 2,
+    "testDataBytes": 8192,
+    "adapterCalls": 29,
+    "acceptedPolicyCalls": 1,
+    "externalOwnedPtyDeadlineMs": 60000
+  },
+  "resources": {
+    "total": 8589934592,
+    "free": 536870912,
+    "available": 4294967296,
+    "constraint": 4294967296,
+    "disk": 12884901888,
+    "rss": 2147483648
+  },
+  "supervision": {
+    "surface": "fresh owned tool PTY only",
+    "externalDeadlineMs": 60000,
+    "compilerTimeoutMs": 30000,
+    "timeoutAction": "Interrupt only retained own PTY, await actual terminal; preserve abnormal or missing result without descendant-cleanup or success claim",
+    "desktopInput": false
+  },
+  "descriptorLimitation": "Caller-provided dev/ino are mismatch checks, not creator ownership or protection against another thread closing/reusing a descriptor. Only this isolated serial caller's new descriptors are permitted.",
+  "claims": "Functional API feasibility only, with serial caller ownership. No cache effect, memory cause/reduction, cold I/O, comparison, performance gain, product integration or whole-goal acceptance.",
+  "failurePolicy": "Any refusal/failure stops this exact candidate. Preserve prior and current failures. No automatic retry, recompile, alternate backend or resource-floor change. Same bounded diagnostics, identity checks, owned close and conditional cleanup as reviewed run01.",
+  "reviews": "Root and independent revised implementation/launch decision pending"
+}

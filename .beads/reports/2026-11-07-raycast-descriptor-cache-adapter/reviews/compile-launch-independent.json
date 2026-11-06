@@ -1,0 +1,66 @@
+{
+  "schema": "descriptor-cache-adapter-launch-review/v1",
+  "revisionOf": "descriptor-cache-adapter-launch-review-01.json",
+  "reviewDisposition": "GO",
+  "launchApproval": false,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "source": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc",
+      "bytes": 6138,
+      "sha256": "6243efbe3ca610cb5a5ec5bdc299f3cba7478a150d083dd6aead241b689c958b"
+    },
+    "argumentChecks": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-argument-checks-02.mjs",
+      "bytes": 2329,
+      "sha256": "abd9412492f1244503a7c518825b8cce9c314ffd0fe74eb75a2e51374a595c92"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-driver-01.mjs",
+      "bytes": 27618,
+      "sha256": "5c2aa1797639c623c7f8343fb60ddcf4f944fd75d49ecfe46e1ea9e110c491fb"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-launch-scope-01.json",
+      "bytes": 11107,
+      "sha256": "63620f9bfd1ed865d0f8bbd7fc42ec06bd0b77453c92b0141fa5daca12ec8593"
+    },
+    "toolchainInputs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-toolchain-inputs-01.json",
+      "bytes": 4054,
+      "sha256": "bdf9811e09e92a9caeb13307167c0d2875c0679ccbaa39a14e6d1615f6fd8393"
+    },
+    "resolution": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-launch-resolution-01.json",
+      "bytes": 2791,
+      "sha256": "a187c0e21c8f3789fc2b37baa75ea221c6ca5f1bef73d4dbd95ac838723150c6"
+    }
+  },
+  "materialFindings": 0,
+  "findings": [],
+  "resolvedFindings": [
+    "Compiler streams are persisted as individually bounded raw prefixes; JSON stores pins and bounded diagnostics, with an overflow fallback.",
+    "Final runtime inventory is identity-guarded and caught so observation failures become cleanup errors while result persistence is still attempted.",
+    "Native attempted/accepted/errno fields are retained in error diagnostics; missing fields are represented as unknown and counted.",
+    "The data receipt distinguishes A verified after the accepted call from B verified before it.",
+    "All known file identities are checked before deletion, with an immediate per-file recheck before each unlink; partial progress is recorded without claiming transactional cleanup.",
+    "Source, test, and compiled-binary pins are refreshed immediately before native loading, and the compiled binary is checked after functional work."
+  ],
+  "reviewNotes": [
+    "The adapter is limited to one synchronous F_NOCACHE call on a caller-owned mode-0600 single-link regular file. It performs metadata checks before and after and does not open, close, read, write, or retain the descriptor.",
+    "The caller-provided dev/ino values are mismatch checks, not proof of descriptor creator custody or protection against another thread closing/reusing the FD. The scoped fixture is a serial caller using newly created descriptors.",
+    "This is one selected-toolchain compile and functional check, not a full SDK/header closure, cache-effect proof, cold-I/O proof, benchmark, or resource reservation. The driver samples its own RSS, not compiler peak RSS or all system actors.",
+    "The reviewed boundary permits only a fresh owned PTY run with a 60-second external deadline; if interrupted or missing a terminal result, preserve the private root without descendant-cleanup or success claims."
+  ],
+  "reviewerExecution": {
+    "compiled": false,
+    "loadedAddon": false,
+    "calledAdapter": false,
+    "sampledResources": false
+  }
+}

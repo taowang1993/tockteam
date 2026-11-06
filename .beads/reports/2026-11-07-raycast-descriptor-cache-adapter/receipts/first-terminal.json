@@ -1,0 +1,43 @@
+{
+  "toolTerminal": {
+    "chunk_id": "7cda0d",
+    "wall_time_seconds": 0.266732375,
+    "exit_code": 1,
+    "original_token_count": 648,
+    "output": "{\"event\":\"resource\",\"phase\":\"before-input-check\",\"total\":68719476736,\"free\":21696495616,\"available\":39900053504,\"constraint\":0,\"rss\":53723136,\"disk\":437002711040,\"pass\":true}\r\n{\"event\":\"resource\",\"phase\":\"before-runtime-creation\",\"total\":68719476736,\"free\":21563473920,\"available\":39892959232,\"constraint\":0,\"rss\":57524224,\"disk\":437002711040,\"pass\":true}\r\n{\"event\":\"result\",\"record\":{\"name\":\"descriptor-cache-adapter-functional-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-01.json\",\"bytes\":5343,\"sha256\":\"70bdd96e52c0c43a2fcedc89d7ec3a6d308e891ce2093b0e00a593be2f133d0a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525622005\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5343\",\"mtimeNs\":\"1794004686871359281\",\"ctimeNs\":\"1794004686871359281\"}},\"pass\":false,\"compilerStatus\":0,\"nativeLoaded\":false,\"adapterCalls\":0,\"policyCallsAccepted\":0,\"cleanup\":{\"closed\":[],\"removedFiles\":[],\"fixtureRemoved\":false,\"tmpRemoved\":true,\"preserved\":[],\"errors\":[],\"unresolvedDescriptors\":[],\"pass\":true},\"error\":{\"name\":\"AssertionError\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   '/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json',\\n    '/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api.h',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api_types.h',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api.h',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api_types.h'\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   '/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json',\\n    '/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api.h',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api_types.h',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api.h',\\n    '/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api_types.h'\\n\\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:152:191\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\",\"policyAttempted\":null,\"policyCallAccepted\":null,\"errno\":null}}\r\n"
+  },
+  "result": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-01.json",
+    "bytes": 5343,
+    "sha256": "70bdd96e52c0c43a2fcedc89d7ec3a6d308e891ce2093b0e00a593be2f133d0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622005",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5343",
+      "mtimeNs": "1794004686871359281",
+      "ctimeNs": "1794004686871359281"
+    }
+  },
+  "strictFailure": true,
+  "compilerSucceeded": true,
+  "nativeNeverAttempted": true,
+  "noFunctionalFixtureCreated": true,
+  "noRerunAuthorized": true,
+  "newDependency": {
+    "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+    "bytes": 7948,
+    "sha256": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152534519",
+      "uid": "0",
+      "mode": "33188",
+      "size": "7948",
+      "mtimeNs": "1786217774000000000",
+      "ctimeNs": "1789082110313234687"
+    }
+  },
+  "retired": true
+}

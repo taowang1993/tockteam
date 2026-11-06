@@ -1,0 +1,222 @@
+{
+  "schema": "descriptor-cache-adapter-functional/v1",
+  "head": "6514bd86cb103ce37a75f757306b2c6a24ecab21",
+  "phase": "functional-complete",
+  "compilerInvocations": 0,
+  "compiler": null,
+  "nativeLoadAttempted": true,
+  "nativeLoaded": true,
+  "adapterCalls": 29,
+  "policyCallsAttempted": 1,
+  "policyCallsAccepted": 1,
+  "unknownPolicyStateCalls": 0,
+  "resources": [
+    {
+      "phase": "before-input-check",
+      "total": 68719476736,
+      "free": 19129614336,
+      "available": 37408079872,
+      "constraint": 0,
+      "rss": 53624832,
+      "disk": 436976041984,
+      "pass": true
+    },
+    {
+      "phase": "before-runtime-creation",
+      "total": 68719476736,
+      "free": 19129614336,
+      "available": 37408079872,
+      "constraint": 0,
+      "rss": 57933824,
+      "disk": 436976037888,
+      "pass": true
+    },
+    {
+      "phase": "before-native-load",
+      "total": 68719476736,
+      "free": 19129614336,
+      "available": 37408079872,
+      "constraint": 0,
+      "rss": 65028096,
+      "disk": 436976021504,
+      "pass": true
+    },
+    {
+      "phase": "after-functional",
+      "total": 68719476736,
+      "free": 19114901504,
+      "available": 37430263808,
+      "constraint": 0,
+      "rss": 66338816,
+      "disk": 436975902720,
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "device mismatch",
+      "code": "ERR_DESCRIPTOR_CACHE_IDENTITY",
+      "errno": 0,
+      "policyAttempted": false,
+      "policyCallAccepted": false
+    },
+    {
+      "name": "inode mismatch",
+      "code": "ERR_DESCRIPTOR_CACHE_IDENTITY",
+      "errno": 0,
+      "policyAttempted": false,
+      "policyCallAccepted": false
+    },
+    {
+      "name": "different owned file",
+      "code": "ERR_DESCRIPTOR_CACHE_IDENTITY",
+      "errno": 0,
+      "policyAttempted": false,
+      "policyCallAccepted": false
+    },
+    {
+      "name": "mode0700",
+      "code": "ERR_DESCRIPTOR_CACHE_IDENTITY",
+      "errno": 0,
+      "policyAttempted": false,
+      "policyCallAccepted": false
+    },
+    {
+      "name": "owned directory",
+      "code": "ERR_DESCRIPTOR_CACHE_IDENTITY",
+      "errno": 0,
+      "policyAttempted": false,
+      "policyCallAccepted": false
+    },
+    {
+      "name": "just-closed owned descriptor",
+      "code": "ERR_DESCRIPTOR_CACHE_FSTAT",
+      "errno": 9,
+      "policyAttempted": false,
+      "policyCallAccepted": false
+    },
+    {
+      "name": "accepted command and unchanged postcall metadata",
+      "policyAttempted": true,
+      "policyCallAccepted": true
+    }
+  ],
+  "fixtureCreated": true,
+  "cleanup": {
+    "closed": [
+      {
+        "fd": 17,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-02/fixture/b.bin"
+      },
+      {
+        "fd": 18,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-02/fixture"
+      },
+      {
+        "fd": 16,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-02/fixture/a.bin"
+      }
+    ],
+    "removedFiles": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-02/fixture/a.bin",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-02/fixture/b.bin"
+    ],
+    "fixtureRemoved": true,
+    "tmpRemoved": false,
+    "preserved": [],
+    "errors": [],
+    "unresolvedDescriptors": [],
+    "pass": true
+  },
+  "wholeGoalComplete": false,
+  "compiledInput": {
+    "result": {
+      "name": "descriptor-cache-adapter-functional-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-01.json",
+      "bytes": 5343,
+      "sha256": "70bdd96e52c0c43a2fcedc89d7ec3a6d308e891ce2093b0e00a593be2f133d0a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622005",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5343",
+        "mtimeNs": "1794004686871359281",
+        "ctimeNs": "1794004686871359281"
+      }
+    },
+    "terminal": {
+      "name": "descriptor-cache-adapter-functional-terminal-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-terminal-01.json",
+      "bytes": 3989,
+      "sha256": "294ee1a3f9a2f7d3cc0141ce5506cb20546ee2de61fc52c342e0cb9e23ec3787",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622127",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3989",
+        "mtimeNs": "1794005030464767844",
+        "ctimeNs": "1794005030464767844"
+      }
+    },
+    "originalCompilerStatus": 0,
+    "originalRunPass": false,
+    "extraSdkDependency": {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+      "bytes": 7948,
+      "sha256": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "152534519",
+        "uid": "0",
+        "mode": "33188",
+        "size": "7948",
+        "mtimeNs": "1786217774000000000",
+        "ctimeNs": "1789082110313234687"
+      }
+    },
+    "fullSdkClosureClaimed": false
+  },
+  "binary": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+    "bytes": 51536,
+    "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622002",
+      "uid": "501",
+      "mode": "33216",
+      "size": "51536",
+      "mtimeNs": "1794004686857427807",
+      "ctimeNs": "1794004686857427807"
+    }
+  },
+  "dependencies": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/dependencies.d",
+    "bytes": 612,
+    "sha256": "f293336e72125fa349fe7aedbea65e6ef474f1624c36501acc9fa72863e16ade"
+  },
+  "argumentResult": {
+    "argumentChecks": 22,
+    "coercions": 0
+  },
+  "data": {
+    "bytes": 8192,
+    "aSha256": "f1a9116e64d5ce92231de69558afad42a650a9ee7ad481813ef824d649784ded",
+    "bSha256": "f302957da5220938a7e3e51a8718c79b9e00dc13ab2119e8cfc978f041720382",
+    "aVerifiedAfterAcceptedCall": true,
+    "bVerifiedBeforeAcceptedCall": true
+  },
+  "retainedRuntime": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-02",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622536",
+      "uid": "501",
+      "mode": "16832"
+    },
+    "entries": []
+  },
+  "pass": true
+}

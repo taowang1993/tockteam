@@ -1,0 +1,70 @@
+{
+  "schema": "descriptor-cache-adapter-saved-check/v1",
+  "scope": "saved receipt bytes and JSON only; no producer replay, runtime query, fixture access, or claim beyond recorded results",
+  "receipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-02.json",
+      "bytes": 6519,
+      "sha256": "0c9f809fcefff337ae2031755e5b5533f0b086ea7c5e7f05dc4b7dbbb02e7fe7",
+      "recorded": {
+        "head": "6514bd86cb103ce37a75f757306b2c6a24ecab21",
+        "phase": "functional-complete",
+        "pass": true,
+        "wholeGoalComplete": false,
+        "compilerInvocations": 0,
+        "nativeLoaded": true,
+        "adapterCalls": 29,
+        "policyCallsAttempted": 1,
+        "policyCallsAccepted": 1,
+        "unknownPolicyStateCalls": 0,
+        "argumentChecks": 22,
+        "coercions": 0,
+        "descriptorRefusals": 6,
+        "acceptedCommand": 1,
+        "resourceRows": 4,
+        "resourceRowsAllPassed": true,
+        "testDataBytes": 8192,
+        "dataChecks": {"aVerifiedAfterAcceptedCall":true,"bVerifiedBeforeAcceptedCall":true},
+        "cleanup": {"closedDescriptors":3,"removedFiles":2,"fixtureDirectoryRemoved":true,"errors":[],"unresolvedDescriptors":[],"pass":true},
+        "retainedRuntimeEntries": [],
+        "firstResultStillFailed": true,
+        "claims": {"functionalApiFeasibility":true,"cacheBehavior":false,"memoryCause":false,"memoryReduction":false,"coldPhysicalIo":false,"comparison":false,"performanceGain":false,"productIntegration":false,"wholeGoalComplete":false}
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-root-admission-02.json",
+      "bytes": 2192,
+      "sha256": "1c59bad04d8e8662139d3073b0d56398cc2b6d2f1ae0797b34ed3bb5e8d5c209",
+      "recorded": {
+        "checks": {"compilerInvocations":0,"nativeLoaded":true,"argumentRefusals":22,"coercions":0,"descriptorRefusals":6,"acceptedCommand":1,"totalCalls":29,"unknownPolicyStates":0,"resourceRows":4,"allPassed":true,"testDataBytes":8192,"ownedCloses":3,"removedFiles":2,"fixtureDirectoryRemoved":true,"cleanupPass":true},
+        "firstResultStillFailed": true,
+        "claims": {"functionalApiFeasibility":true,"cacheBehavior":false,"memoryCause":false,"memoryReduction":false,"coldPhysicalIo":false,"comparison":false,"performanceGain":false,"productIntegration":false,"wholeGoalComplete":false}
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-terminal-02.json",
+      "bytes": 3127,
+      "sha256": "d24101fde11c1ab545e72d1575954ace96935144a9e5bf5416fd5f08014c5cc9",
+      "recorded": {
+        "actualTerminalExitCode": 0,
+        "actualTerminalChunk": "6eb15f",
+        "retiredSession": 97208,
+        "neverQueryAgain": true,
+        "compilerInvocations": 0,
+        "wholeGoalComplete": false
+      },
+      "nameNote": "Requested shorthand descriptor-cache-adapter-terminal-02.json was absent; exact saved basename is descriptor-cache-adapter-functional-terminal-02.json and matches the supplied size/hash."
+    }
+  ],
+  "sourcePinCrossCheck": {
+    "allThreeSuppliedExpectedSizesAndSha256Matched": true,
+    "jsonParseSucceeded": true,
+    "consistency": "run02 functional result, root admission summary, and terminal receipt agree on 29 calls (22 argument refusals, 6 descriptor refusals, 1 accepted), zero run02 compiler invocations, and incomplete whole goal",
+    "earlierRun01": {"resultPath":"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-01.json","resultBytes":5343,"resultSha256":"70bdd96e52c0c43a2fcedc89d7ec3a6d308e891ce2093b0e00a593be2f133d0a","terminalPath":"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-terminal-01.json","terminalBytes":3989,"terminalSha256":"294ee1a3f9a2f7d3cc0141ce5506cb20546ee2de61fc52c342e0cb9e23ec3787","recorded":{"phase":"failed","pass":false,"compilerInvocations":1,"compilerStatus":0,"nativeLoadAttempted":false,"nativeLoaded":false,"strictFailure":true,"noFunctionalFixtureCreated":true},"distinction":"Run01 compiler exited status 0 but the run failed; run02 performed zero compiler invocations and is the separate functional continuation."},
+    "limitations": [
+      "This verifies saved receipt bodies and internal cross-references only; it does not query session 97208 or reopen the fixture/runtime paths.",
+      "The recorded native load and successful policy call are not independently replayed here.",
+      "No cache-effect, cause, performance, product-integration, or full-goal conclusion is made."
+    ]
+  }
+}

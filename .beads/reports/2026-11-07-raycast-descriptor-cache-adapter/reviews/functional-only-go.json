@@ -1,0 +1,73 @@
+{
+  "schema": "descriptor-cache-adapter-functional-only-go/v1",
+  "head": "6514bd86cb103ce37a75f757306b2c6a24ecab21",
+  "decision": "GO-one-functional-only-continuation",
+  "driver": {
+    "name": "descriptor-cache-adapter-functional-driver-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-driver-02.mjs",
+    "bytes": 29287,
+    "sha256": "3455202a7e43c3426b5f9cd3d9c066366e3b07c06aa06ddb588ce5fb759acfbb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622239",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29287",
+      "mtimeNs": "1794005311906104938",
+      "ctimeNs": "1794005311906104938"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-adapter-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-launch-scope-02.json",
+    "bytes": 13696,
+    "sha256": "1eaf1d3ec9075c48da47d4a3500cf096a23a065b77445dd6e7e5ac855c0f7bdd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622240",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13696",
+      "mtimeNs": "1794005311911127034",
+      "ctimeNs": "1794005311911127034"
+    }
+  },
+  "rootReview": {
+    "name": "descriptor-cache-adapter-functional-only-root-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-only-root-review-01.json",
+    "bytes": 3194,
+    "sha256": "8a9a69cbb028d7aafd8546738cf475581656a0a08c474183826ed541cc1af851",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622416",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3194",
+      "mtimeNs": "1794005508296742880",
+      "ctimeNs": "1794005508296742880"
+    }
+  },
+  "independentReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-only-review-01.json",
+    "bytes": 4107,
+    "sha256": "74b095a8c5d7faf91a052b57b66c72f80dc8e13b4b2fdba8e1a1afab8a691b3a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622510",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4107",
+      "mtimeNs": "1794005598413476315",
+      "ctimeNs": "1794005598413476315"
+    }
+  },
+  "compilerInvocations": 0,
+  "oldRunRemainsFailed": true,
+  "maximumDataBytes": 8192,
+  "maximumAdapterCalls": 29,
+  "maximumAcceptedCalls": 1,
+  "externalOwnedPtyDeadlineMs": 60000,
+  "resourceFloorsUnchanged": true,
+  "noCompileOrBenchmarkRetry": true,
+  "wholeGoalComplete": false
+}

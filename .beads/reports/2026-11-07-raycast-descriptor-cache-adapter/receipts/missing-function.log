@@ -1,0 +1,22 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Missing descriptor cache adapter
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+    at runDescriptorAdapterArgumentChecks (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-argument-checks-01.mjs:4:10)
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:81:1
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'undefined',
+  expected: 'function',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
