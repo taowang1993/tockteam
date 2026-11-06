@@ -1,0 +1,7 @@
+{
+  "chunk_id": "d6dfb0",
+  "wall_time_seconds": 0.09947275,
+  "exit_code": 1,
+  "original_token_count": 218,
+  "output": "{\"saved\":{\"name\":\"native-fixture-owned-early-rejection-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-early-rejection-red-01.json\",\"bytes\":3123,\"sha256\":\"3e28af31bfa667589481bcf36d1aa5ec3456d6aabc7f4ca611ad56f40afdeb71\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"524956240\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3123\",\"mtimeNs\":\"1793962977767141106\",\"ctimeNs\":\"1793962977767141106\"}},\"unhandledRejections\":5,\"realOSOperations\":0}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Early setup failure must not leave an unhandled completion rejection\n\n5 !== 0\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:101:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 5,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+}

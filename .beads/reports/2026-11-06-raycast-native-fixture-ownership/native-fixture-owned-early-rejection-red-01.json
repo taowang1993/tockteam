@@ -1,0 +1,85 @@
+{
+  "phase": "red",
+  "scope": "Five actual extracted run helpers; EventEmitter child has no PID, controlled cleanup emits startup error. Own isolated Node rejection event observes faults; no real spawned child, OS signal, native compile or wrapper execution.",
+  "rows": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-finder-selection-native.test.ts",
+      "bytes": 5231,
+      "sha256": "89d84f250f93fe7623c5f48821bad165e2ae6ccebff97b7d51dd369f3e68683b",
+      "helperSha256": "88b897ae325fe543c804bd16916a6bb3c223f883505d55be261f086125dff07d",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 1
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-menu-raster-native.test.ts",
+      "bytes": 28792,
+      "sha256": "bfa18063eb1598e05c4d2844106273a76a3b38d4ac0f5d4452e49c1dcde9e4f9",
+      "helperSha256": "b06dea346b039127dce64810229cd61da8c04a5a5426c26d12ca5dc533d24c78",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 1
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 14760,
+      "sha256": "721f9362d7498ba5935638a9024fa597f90aae20360d33fb99fcf8eb7cd38168",
+      "helperSha256": "6d406c8cc371eb6ae182c3be4394bcf3672e0fac1d112627952613708b489a2d",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 1
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-paste-native.test.ts",
+      "bytes": 5312,
+      "sha256": "5730d160ece47522ed0f86887d0a2b81911e93829ed3e352cbe85171e13c85b2",
+      "helperSha256": "85a4b5e0c25659537721e0f4216c266737bd011f50484e9f2e3e42fe987c4457",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 1
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-svg-style-native.test.ts",
+      "bytes": 11769,
+      "sha256": "061d98909e24a19d128f959e0f208abd9865d45906815f4a3fb8f3e41d8d2e54",
+      "helperSha256": "fa5c54ae31431d062befe2040e50f526999a136c55859e36ff2bdd9780a2b9e9",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 1
+    }
+  ],
+  "unhandledRejections": 5,
+  "faults": [
+    "Error: controlled inert worker startup failure",
+    "Error: controlled inert worker startup failure",
+    "Error: controlled inert worker startup failure",
+    "Error: controlled inert worker startup failure",
+    "Error: controlled inert worker startup failure"
+  ],
+  "realOSOperations": 0
+}

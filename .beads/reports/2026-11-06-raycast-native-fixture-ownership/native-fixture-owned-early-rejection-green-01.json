@@ -1,0 +1,79 @@
+{
+  "phase": "green",
+  "scope": "Five actual extracted run helpers; EventEmitter child has no PID, controlled cleanup emits startup error. Own isolated Node rejection event observes faults; no real spawned child, OS signal, native compile or wrapper execution.",
+  "rows": [
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-finder-selection-native.test.ts",
+      "bytes": 6382,
+      "sha256": "8e7efbb11d1157c9108eeb3439a2f979f3940858ca593d3dd8c3b9d3b3b7ea35",
+      "helperSha256": "da7ed8b3c95535b820fad5c4b6920a34c36ee7cf06cc2d45653b66621e1c27e7",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 0
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-menu-raster-native.test.ts",
+      "bytes": 29415,
+      "sha256": "35db8eebc124862009074a239d605f50376f09693d0ed3b5ea85c73968761289",
+      "helperSha256": "e1d968d12cd900d7615eb3143874df9f10b2d03c00732b8a4c3e6f83fe0aa6cd",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 0
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 16054,
+      "sha256": "07caec3914c7d20579ffbc05ad5ef34cb05fb9681200c3e954da4795991aba5b",
+      "helperSha256": "48a2baee55c30d2f80b155c1579c3f9f445bc5c2f093d39c538d187f68f72991",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 0
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-paste-native.test.ts",
+      "bytes": 6462,
+      "sha256": "0a9349018f36d6d3cae5232de9f56eba26f543bede454dfc66ba61e5233ccb41",
+      "helperSha256": "2d340a1708e1a509af5e957d9bd854a279e0e870c1d17a921aa9987a4f4b24bf",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 0
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg-style-native.test.ts",
+      "bytes": 13115,
+      "sha256": "3adde78cafeef7139f67fac730d513b311a788f10f8e45363efc7e047fff7d14",
+      "helperSha256": "64a1331d0a760d0d2e38ec2c429cefdd8836127de6940bcd7bce953c02ff2c56",
+      "stops": [
+        {
+          "sameHandle": true,
+          "delay": 250,
+          "group": true
+        }
+      ],
+      "unhandledRejections": 0
+    }
+  ],
+  "unhandledRejections": 0,
+  "faults": [],
+  "realOSOperations": 0
+}

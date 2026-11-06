@@ -1,0 +1,7 @@
+{
+  "chunk_id": "b93d66",
+  "wall_time_seconds": 0.018927959,
+  "exit_code": 1,
+  "original_token_count": 238,
+  "output": "{\"saved\":{\"name\":\"native-fixture-owned-inert-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-inert-red-01.json\",\"bytes\":2378,\"sha256\":\"81af99c495c756c649e2eeb9d99ecb95912523c55f3e168b1a751421bc90984e\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"524955865\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2378\",\"mtimeNs\":\"1793962406630192163\",\"ctimeNs\":\"1793962406630192163\"}},\"totalNumericOperations\":8,\"publicProofs\":0,\"realOSOperations\":0}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Retirement helper must not operate on saved numeric identifiers\n\n8 !== 0\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:102:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 8,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+}

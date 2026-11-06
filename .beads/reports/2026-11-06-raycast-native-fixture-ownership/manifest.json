@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "sourceCheckpointBefore": "66bdb44f4a77da44f53ac28e71432e0f4954436a",
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-finder-selection-native.test.ts",
+      "bytes": 6382,
+      "sha256": "8e7efbb11d1157c9108eeb3439a2f979f3940858ca593d3dd8c3b9d3b3b7ea35",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473113017",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6382",
+        "mtimeNs": "1793962893875808422",
+        "ctimeNs": "1793962893875808422"
+      }
+    },
+    {
+      "path": "tests/user-raycast-menu-raster-native.test.ts",
+      "bytes": 29415,
+      "sha256": "35db8eebc124862009074a239d605f50376f09693d0ed3b5ea85c73968761289",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477830757",
+        "uid": "501",
+        "mode": "33188",
+        "size": "29415",
+        "mtimeNs": "1793962893876123926",
+        "ctimeNs": "1793962893876123926"
+      }
+    },
+    {
+      "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 16054,
+      "sha256": "07caec3914c7d20579ffbc05ad5ef34cb05fb9681200c3e954da4795991aba5b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477886940",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16054",
+        "mtimeNs": "1793962893876337511",
+        "ctimeNs": "1793962893876337511"
+      }
+    },
+    {
+      "path": "tests/user-raycast-paste-native.test.ts",
+      "bytes": 6462,
+      "sha256": "0a9349018f36d6d3cae5232de9f56eba26f543bede454dfc66ba61e5233ccb41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473330493",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6462",
+        "mtimeNs": "1793962893876546430",
+        "ctimeNs": "1793962893876546430"
+      }
+    },
+    {
+      "path": "tests/user-raycast-svg-style-native.test.ts",
+      "bytes": 13115,
+      "sha256": "3adde78cafeef7139f67fac730d513b311a788f10f8e45363efc7e047fff7d14",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479645704",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13115",
+        "mtimeNs": "1793962893876743432",
+        "ctimeNs": "1793962893876743432"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "path": "native-fixture-owned-suite-01-result.json",
+      "bytes": 10156,
+      "sha256": "b60768a354fea7bff1df78a6cde3b44353f53bbee7e43776cdcf32f5e55c906e"
+    },
+    {
+      "path": "native-fixture-owned-suite-01-stdout.txt",
+      "bytes": 2198,
+      "sha256": "4b9a5991c75d26dfe68056d90d8684ee40ab981db6a63af36d0f3a69c05ef8c8"
+    },
+    {
+      "path": "native-fixture-owned-suite-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-fixture-owned-types-01-result.json",
+      "bytes": 9996,
+      "sha256": "2acede28498522a75d56d4d54252f0a6b7646b58d0e128feec0c25abd04d5388"
+    },
+    {
+      "path": "native-fixture-owned-types-01-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-fixture-owned-types-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-fixture-owned-inert-red-01.json",
+      "bytes": 2378,
+      "sha256": "81af99c495c756c649e2eeb9d99ecb95912523c55f3e168b1a751421bc90984e"
+    },
+    {
+      "path": "native-fixture-owned-inert-green-01.json",
+      "bytes": 1952,
+      "sha256": "6bd3715061ebf7b826789c9ddcdb0a2ec0f8ff131cf0bc2b5de073f43b6c2841"
+    },
+    {
+      "path": "native-fixture-owned-early-rejection-red-01.json",
+      "bytes": 3123,
+      "sha256": "3e28af31bfa667589481bcf36d1aa5ec3456d6aabc7f4ca611ad56f40afdeb71"
+    },
+    {
+      "path": "native-fixture-owned-early-rejection-green-01.json",
+      "bytes": 2648,
+      "sha256": "8e31a5d4ea52be9ef221deef735cb2f4c15112b139f2643d47dde9e1d9d3e488"
+    },
+    {
+      "path": "native-fixture-owned-source-closure-01.json",
+      "bytes": 8464,
+      "sha256": "32645480a4d0cc2c8e76e10887f2099de52f0c1625e7e6d28ebb4e0bbaa5c005"
+    },
+    {
+      "path": "native-fixture-owned-final-source-pins-01.json",
+      "bytes": 2428,
+      "sha256": "c8a9e64e654bfb37c8b31f7561cbe8112cebd259222a503b7b51decb6975d344"
+    },
+    {
+      "path": "native-fixture-owned-review-01.md",
+      "bytes": 2832,
+      "sha256": "d70cc33bcd83f71e2e9e3528876fbdaf2ba4a6ab40b74570f23736dc0be5133d"
+    },
+    {
+      "path": "native-fixture-owned-inert-red-01-tool.json",
+      "bytes": 1149,
+      "sha256": "faf7e3339be87d1becf79a0010e936f5aec9afd449c5efb72dd2cab0814552dc"
+    },
+    {
+      "path": "native-fixture-owned-early-rejection-red-01-tool.json",
+      "bytes": 1067,
+      "sha256": "9d4c4021bd5a0b1b648ba0f6ce2fe58ec65db1bf76a14dacde3c69f8246ca3e4"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3410,
+      "sha256": "b8a404d09ed2f74ef3ee7113b87666c222cf29172e149c0335c47281f41cb03a"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "phase": "red",
+  "scope": "Only four extracted actual retirement helper bodies in an inert VM. No wrapper/native/child execution.",
+  "rows": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-finder-selection-native.test.ts",
+      "bytes": 5231,
+      "sha256": "89d84f250f93fe7623c5f48821bad165e2ae6ccebff97b7d51dd369f3e68683b",
+      "bodySha256": "97f70b41d68af9c9393a093d178c96771fd616806451e2772b23f9135359e574",
+      "numericCalls": [
+        {
+          "target": 41999,
+          "signal": 0
+        },
+        {
+          "target": -41999,
+          "signal": 0
+        }
+      ],
+      "publicProofs": []
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-menu-raster-native.test.ts",
+      "bytes": 28792,
+      "sha256": "bfa18063eb1598e05c4d2844106273a76a3b38d4ac0f5d4452e49c1dcde9e4f9",
+      "bodySha256": "4ee799c0c3317f9098a2f4d37bc7fcfb977afaabd283a708634085af95526b95",
+      "numericCalls": [
+        {
+          "target": 41999,
+          "signal": 0
+        },
+        {
+          "target": -41999,
+          "signal": 0
+        }
+      ],
+      "publicProofs": []
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 14760,
+      "sha256": "721f9362d7498ba5935638a9024fa597f90aae20360d33fb99fcf8eb7cd38168",
+      "bodySha256": "4ee799c0c3317f9098a2f4d37bc7fcfb977afaabd283a708634085af95526b95",
+      "numericCalls": [
+        {
+          "target": 41999,
+          "signal": 0
+        },
+        {
+          "target": -41999,
+          "signal": 0
+        }
+      ],
+      "publicProofs": []
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-fixture-owned-before-user-raycast-paste-native.test.ts",
+      "bytes": 5312,
+      "sha256": "5730d160ece47522ed0f86887d0a2b81911e93829ed3e352cbe85171e13c85b2",
+      "bodySha256": "4ee799c0c3317f9098a2f4d37bc7fcfb977afaabd283a708634085af95526b95",
+      "numericCalls": [
+        {
+          "target": 41999,
+          "signal": 0
+        },
+        {
+          "target": -41999,
+          "signal": 0
+        }
+      ],
+      "publicProofs": []
+    }
+  ],
+  "totalNumericOperations": 8,
+  "realOSOperations": 0
+}

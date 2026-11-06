@@ -1,0 +1,79 @@
+{
+  "sourceCheckpoint": "66bdb44f4a77da44f53ac28e71432e0f4954436a",
+  "resolvedDraftFindings": [
+    "Incomplete recording must fail success-path cleanup, not only preserve a root.",
+    "Immediately observe completed rejection before early assertion/setup; still await original promise in normal race."
+  ],
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-finder-selection-native.test.ts",
+      "bytes": 6382,
+      "sha256": "8e7efbb11d1157c9108eeb3439a2f979f3940858ca593d3dd8c3b9d3b3b7ea35",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473113017",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6382",
+        "mtimeNs": "1793962893875808422",
+        "ctimeNs": "1793962893875808422"
+      }
+    },
+    {
+      "path": "tests/user-raycast-menu-raster-native.test.ts",
+      "bytes": 29415,
+      "sha256": "35db8eebc124862009074a239d605f50376f09693d0ed3b5ea85c73968761289",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477830757",
+        "uid": "501",
+        "mode": "33188",
+        "size": "29415",
+        "mtimeNs": "1793962893876123926",
+        "ctimeNs": "1793962893876123926"
+      }
+    },
+    {
+      "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 16054,
+      "sha256": "07caec3914c7d20579ffbc05ad5ef34cb05fb9681200c3e954da4795991aba5b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477886940",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16054",
+        "mtimeNs": "1793962893876337511",
+        "ctimeNs": "1793962893876337511"
+      }
+    },
+    {
+      "path": "tests/user-raycast-paste-native.test.ts",
+      "bytes": 6462,
+      "sha256": "0a9349018f36d6d3cae5232de9f56eba26f543bede454dfc66ba61e5233ccb41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473330493",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6462",
+        "mtimeNs": "1793962893876546430",
+        "ctimeNs": "1793962893876546430"
+      }
+    },
+    {
+      "path": "tests/user-raycast-svg-style-native.test.ts",
+      "bytes": 13115,
+      "sha256": "3adde78cafeef7139f67fac730d513b311a788f10f8e45363efc7e047fff7d14",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479645704",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13115",
+        "mtimeNs": "1793962893876743432",
+        "ctimeNs": "1793962893876743432"
+      }
+    }
+  ]
+}

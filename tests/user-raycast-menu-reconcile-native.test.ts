@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 // @ts-expect-error First-party macOS toolchain resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 
@@ -155,7 +155,7 @@ int main() {
   return 0;
 }`
 
-async function runOwned(child: ChildProcess, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
+async function runOwned(child: ChildProcess, timeoutMs: number, outputLimit: number, recordChild: (child: ChildProcess) => void): Promise<Completed> {
   let timer: NodeJS.Timeout | undefined, total = 0
   const stdout: Buffer[] = [], stderr: Buffer[] = []
   const completed = new Promise<Completed>((resolve, reject) => {
@@ -168,22 +168,24 @@ async function runOwned(child: ChildProcess, timeoutMs: number, outputLimit: num
     child.once('error', reject)
     child.once('close', (code, signal) => resolve({ code, signal, stdout: Buffer.concat(stdout).toString('utf8'), stderr: Buffer.concat(stderr).toString('utf8') }))
   })
+  void completed.catch(() => {})
   try {
-    assert.ok(child.pid); onProcess(child.pid!)
+    recordChild(child); assert.ok(child.pid)
     const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error(`menu reconciliation fixture timed out after ${timeoutMs}ms`)), timeoutMs) })
     return await Promise.race([completed, timeout])
-  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true); assertStopped(child) }
 }
-function assertStopped(pid: number): void {
-  for (const target of [pid, -pid]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
+function assertStopped(child: ChildProcess): void {
+  assert.equal(hasOwnedChildRetired(child, { group: true }), true)
 }
 
 test('the shared menu reconciliation algorithm preserves stable fake item objects and retires removed callbacks', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-menu-reconcile-'))
   const root = `${temporary}.noindex`; renameSync(temporary, root); chmodSync(root, 0o700)
-  const identity = lstatSync(root), compilerPids: number[] = [], fixturePids: number[] = []
+  const identity = lstatSync(root), compilerChildren: ChildProcess[] = [], fixtureChildren: ChildProcess[] = []
   const source = join(root, 'menu-reconcile.cc'), binary = join(root, 'menu-reconcile')
   let compiler: ChildProcess | undefined, fixture: ChildProcess | undefined
+  let proofPassed = false
   try {
     const [clang, sdk] = userRaycastMacToolchain(), clangxx = join(dirname(clang), 'clang++')
     mkdirSync(join(root, 'modules'), { recursive: true }); writeFileSync(source, nativeSource)
@@ -191,23 +193,37 @@ test('the shared menu reconciliation algorithm preserves stable fake item object
       `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, source, '-o', binary], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: join(root, 'modules') },
     })
-    const built = await runOwned(compiler, 60_000, 1024 * 1024, pid => compilerPids.push(pid))
+    const built = await runOwned(compiler, 60_000, 1024 * 1024, child => compilerChildren.push(child))
+    assert.equal(compilerChildren.length, 1)
     assert.equal(built.code, 0, `stdlib-only menu reconciliation compile failed (${built.signal ?? built.code}): ${built.stdout}${built.stderr}`)
-    assert.equal(built.stderr, ''); assertStopped(compilerPids[0]!)
+    assert.equal(built.stderr, ''); assert.ok(compiler); assertStopped(compiler)
     fixture = spawn(binary, [], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
-    const result = await runOwned(fixture, 10_000, 64 * 1024, pid => fixturePids.push(pid))
+    const result = await runOwned(fixture, 10_000, 64 * 1024, child => fixtureChildren.push(child))
+    assert.equal(fixtureChildren.length, 1)
     assert.equal(result.code, 0, `fake menu reconciliation assertions failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')
     const report = JSON.parse(result.stdout) as { passed?: unknown; cases?: unknown; nativeEffects?: unknown; names?: unknown }
     assert.equal(report.passed, true); assert.equal(report.cases, 7); assert.equal(report.nativeEffects, 0)
     assert.deepEqual(report.names, ['insert-remove-reorder', 'no-op-and-all-fields-update', 'nested-submenu-recursion', 'empty-rows-empty', 'duplicate-key-one-use', 'positional-non-action-keys', '512-row-bound'])
-    t.diagnostic(`inert shared reconciliation report=${JSON.stringify(report)}`); assertStopped(fixturePids[0]!)
+    t.diagnostic(`inert shared reconciliation report=${JSON.stringify(report)}`); assert.ok(fixture); assertStopped(fixture)
+    proofPassed = true
   } finally {
-    if (fixture?.pid && fixturePids.length === 0) await stopOwnedChild(fixture, 250, true)
-    if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)
-    for (const pid of compilerPids) assertStopped(pid); for (const pid of fixturePids) assertStopped(pid)
-    const after = lstatSync(root); assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
-    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) removed; compiler/fixture groups verified ESRCH`)
+    const cleanupErrors: unknown[] = [], started = [fixture, compiler].filter((child): child is ChildProcess => child !== undefined)
+    for (const child of started) try {
+      if (!child.pid) throw Error('Started fixture has no process handle identity')
+      if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true)
+      assertStopped(child)
+    } catch (error) { cleanupErrors.push(error) }
+    const recorded = started.length === compilerChildren.length + fixtureChildren.length && started.every(child => compilerChildren.includes(child) || fixtureChildren.includes(child))
+    if (!recorded) cleanupErrors.push(Error('Compiler or fixture process handle was not retained'))
+    let removed = false
+    try {
+      const after = lstatSync(root); assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
+      if (!cleanupErrors.length && recorded && proofPassed) { rmSync(root, { recursive: true }); assert.equal(existsSync(root), false); removed = true }
+    } catch (error) { cleanupErrors.push(error) }
+    const compilerPids = compilerChildren.map(child => child.pid ?? 'unknown').join(',') || 'not-started'
+    const fixturePids = fixtureChildren.map(child => child.pid ?? 'unknown').join(',') || 'not-started'
+    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) ${removed ? 'removed' : 'preserved after incomplete proof or cleanup'}; compiler handles [${compilerPids}] and fixture handles [${fixturePids}] ${cleanupErrors.length ? 'not confirmed retired' : 'publicly retired'}`)
+    if (cleanupErrors.length) throw new AggregateError(cleanupErrors, 'Menu reconciliation fixture cleanup failed')
   }
 })

@@ -1,0 +1,24 @@
+✔ the public Finder-selection fixture exercises only injected callbacks in a private universal build (2974.443167ms)
+ℹ pure Finder descriptor report={"cases":47,"passed":true,"nativeEffects":0}
+ℹ private root=/tmp/tockteam-finder-selection.noindex-62vIz2 removed; compiler handles [50345] and fixture handles [50355] publicly retired
+✔ pure C++ menu raster reader matches TypeScript decisions and canonical bytes (1157.073625ms)
+ℹ compared 324 metadata vectors, 12 standard transforms, and 16 SVG/default dimension cases; compressed pixel decoding was not exercised
+ℹ private .noindex root /tmp/tockteam-menu-raster-native-pJWdfu.noindex (dev=16777234, ino=524956271) removed; compiler/reader child handles publicly retired; compiler handles [50361], reader handles [50368]
+✔ the shared menu reconciliation algorithm preserves stable fake item objects and retires removed callbacks (1003.793625ms)
+ℹ inert shared reconciliation report={"passed":true,"cases":7,"nativeEffects":0,"names":["insert-remove-reorder","no-op-and-all-fields-update","nested-submenu-recursion","empty-rows-empty","duplicate-key-one-use","positional-non-action-keys","512-row-bound"]}
+ℹ private .noindex root /tmp/tockteam-menu-reconcile-KgKUuC.noindex (dev=16777234, ino=524956278) removed; compiler handles [50374] and fixture handles [50381] publicly retired
+✔ the first-party Paste dispatcher checks ownership and readiness before fake publication and input (1585.083083ms)
+ℹ pure Paste dispatch report={"passed":true,"cases":11,"nativeEffects":0}
+ℹ private manifest=["paste-dispatch-fixture"]
+ℹ private root=/tmp/tockteam-paste-dispatch.noindex-VRKjvW removed; compiler handles [50387] and fixture handles [50397] publicly retired
+✔ native SVG presentation resolves inheritance and explicit font metrics without font lookup (2190.684542ms)
+ℹ 58 Foundation presentation vectors; no font query, image decode or drawing
+ℹ private .noindex root /tmp/tockteam-svg-style-native-foQ485.noindex removed after identity check; compiler/reader handles [50403, 50430] publicly retired
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9163.75375

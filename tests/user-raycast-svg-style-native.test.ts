@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 // @ts-expect-error Existing first-party compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 const nativeSource = String.raw`#include "user-raycast-menu-svg.h"
 #include "user-raycast-menu-svg-style.h"
@@ -64,7 +64,7 @@ function vectors(): Vector[] {
   return result
 }
 
-async function run(child: ChildProcess, input: string, timeout: number, pids: number[]) {
+async function run(child: ChildProcess, input: string, timeout: number, children: ChildProcess[]) {
   let timer: NodeJS.Timeout | undefined, bytes = 0
   const stdout: Buffer[] = [], stderr: Buffer[] = []
   const completed = new Promise<{ code: number | null; stdout: string; stderr: string }>((resolve, reject) => {
@@ -72,27 +72,32 @@ async function run(child: ChildProcess, input: string, timeout: number, pids: nu
     child.stdout?.on('data', collect(stdout)); child.stderr?.on('data', collect(stderr)); child.once('error', reject)
     child.once('close', code => resolve({ code, stdout: Buffer.concat(stdout).toString(), stderr: Buffer.concat(stderr).toString() }))
   })
+  void completed.catch(() => {})
   try {
-    assert.ok(child.pid); pids.push(child.pid); child.stdin?.on('error', () => {}); child.stdin?.end(input)
+    children.push(child); assert.ok(child.pid); child.stdin?.on('error', () => {}); child.stdin?.end(input)
     return await Promise.race([completed, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Native presentation fixture timed out')), timeout) })])
-  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true); assert.equal(hasOwnedChildRetired(child, { group: true }), true) }
 }
 
 test('native SVG presentation resolves inheritance and explicit font metrics without font lookup', { skip: process.platform !== 'darwin', timeout: 120000 }, async t => {
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-svg-style-native-')), root = `${temporary}.noindex`
   renameSync(temporary, root); chmodSync(root, 0o700)
-  const identity = lstatSync(root), pids: number[] = []
+  const identity = lstatSync(root), children: ChildProcess[] = []
+  let compiler: ChildProcess | undefined, reader: ChildProcess | undefined
+  let proofPassed = false
   try {
     const [clang, sdk] = userRaycastMacToolchain(), source = join(root, 'style.mm'), binary = join(root, 'style')
     mkdirSync(join(root, 'modules')); writeFileSync(source, nativeSource)
-    const compiler = spawn(join(dirname(clang), 'clang++'), ['-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, '-framework', 'Foundation', source, '-o', binary], {
+    compiler = spawn(join(dirname(clang), 'clang++'), ['-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, '-framework', 'Foundation', source, '-o', binary], {
       shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: join(root, 'modules') },
     })
-    const built = await run(compiler, '', 60000, pids)
+    const built = await run(compiler, '', 60000, children)
+    assert.equal(children.length, 1)
     assert.equal(built.code, 0, built.stdout + built.stderr); assert.equal(built.stderr, '')
     const corpus = vectors(), input = corpus.map(v => { const [parentEm = 16, parentEx = 8, parentWeight = 400, currentEx = 8] = v.metrics ?? []; return JSON.stringify({ style: v.style, parent: v.parent ?? {}, parentEm, parentEx, parentWeight, currentEx, nonfinite: v.nonfinite === true }) }).join('\n') + '\n'
-    const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
-    const result = await run(reader, input, 15000, pids)
+    reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
+    const result = await run(reader, input, 15000, children)
+    assert.equal(children.length, 2)
     assert.equal(result.code, 0, result.stderr); assert.equal(result.stderr, '')
     const actual = result.stdout.trim().split('\n').map(line => JSON.parse(line))
     assert.equal(actual.length, corpus.length)
@@ -101,10 +106,23 @@ test('native SVG presentation resolves inheritance and explicit font metrics wit
       else { assert.ok(actual[index], v.name); assert.equal(Object.keys(actual[index]).length, 25, v.name); for (const [key, value] of Object.entries(v.expected)) assert.deepEqual(actual[index][key], value, `${v.name}: ${key}`) }
     })
     t.diagnostic(`${corpus.length} Foundation presentation vectors; no font query, image decode or drawing`)
+    proofPassed = true
   } finally {
-    for (const pid of pids) assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
-    const after = lstatSync(root); assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
-    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root ${root} removed after identity check; compiler/reader ${pids.join(', ')} and their groups retired`)
+    const cleanupErrors: unknown[] = [], started = [reader, compiler].filter((child): child is ChildProcess => child !== undefined)
+    for (const child of started) try {
+      if (!child.pid) throw Error('Started fixture has no process handle identity')
+      if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true)
+      assert.equal(hasOwnedChildRetired(child, { group: true }), true)
+    } catch (error) { cleanupErrors.push(error) }
+    const recorded = started.length === children.length && started.every(child => children.includes(child))
+    if (!recorded) cleanupErrors.push(Error('Compiler or reader process handle was not retained'))
+    let removed = false
+    try {
+      const after = lstatSync(root); assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
+      if (!cleanupErrors.length && proofPassed) { rmSync(root, { recursive: true }); assert.equal(existsSync(root), false); removed = true }
+    } catch (error) { cleanupErrors.push(error) }
+    const pids = children.map(child => child.pid ?? 'unknown').join(', ') || 'not-started'
+    t.diagnostic(`private .noindex root ${root} ${removed ? 'removed after identity check' : 'preserved after incomplete proof or cleanup'}; compiler/reader handles [${pids}] ${cleanupErrors.length ? 'not confirmed retired' : 'publicly retired'}`)
+    if (cleanupErrors.length) throw new AggregateError(cleanupErrors, 'Native SVG style fixture cleanup failed')
   }
 })

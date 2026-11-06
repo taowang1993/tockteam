@@ -1,0 +1,60 @@
+{
+  "phase": "green",
+  "scope": "Only four extracted actual retirement helper bodies in an inert VM. No wrapper/native/child execution.",
+  "rows": [
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-finder-selection-native.test.ts",
+      "bytes": 6382,
+      "sha256": "8e7efbb11d1157c9108eeb3439a2f979f3940858ca593d3dd8c3b9d3b3b7ea35",
+      "bodySha256": "646872ce0459f123d74cefc8526da8c84c85329ee542baa809f1c5db57dc963f",
+      "numericCalls": [],
+      "publicProofs": [
+        {
+          "sameHandle": true,
+          "group": true
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-menu-raster-native.test.ts",
+      "bytes": 29415,
+      "sha256": "35db8eebc124862009074a239d605f50376f09693d0ed3b5ea85c73968761289",
+      "bodySha256": "646872ce0459f123d74cefc8526da8c84c85329ee542baa809f1c5db57dc963f",
+      "numericCalls": [],
+      "publicProofs": [
+        {
+          "sameHandle": true,
+          "group": true
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 16054,
+      "sha256": "07caec3914c7d20579ffbc05ad5ef34cb05fb9681200c3e954da4795991aba5b",
+      "bodySha256": "646872ce0459f123d74cefc8526da8c84c85329ee542baa809f1c5db57dc963f",
+      "numericCalls": [],
+      "publicProofs": [
+        {
+          "sameHandle": true,
+          "group": true
+        }
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-paste-native.test.ts",
+      "bytes": 6462,
+      "sha256": "0a9349018f36d6d3cae5232de9f56eba26f543bede454dfc66ba61e5233ccb41",
+      "bodySha256": "646872ce0459f123d74cefc8526da8c84c85329ee542baa809f1c5db57dc963f",
+      "numericCalls": [],
+      "publicProofs": [
+        {
+          "sameHandle": true,
+          "group": true
+        }
+      ]
+    }
+  ],
+  "totalNumericOperations": 0,
+  "realOSOperations": 0
+}

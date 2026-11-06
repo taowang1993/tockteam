@@ -9,7 +9,7 @@ import { userRaycastMenuRaster } from '../src/user-raycast-menu-raster.ts'
 import { menuGIF, menuJPEG, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 // @ts-expect-error First-party macOS toolchain resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 type Case = Readonly<{ name: string; mime: string; bytes: Buffer }>
 type NativeResult = Readonly<{ width: number; height: number; frames: number; orientation: number; hex: string }>
@@ -218,7 +218,7 @@ function transformExpected(value: number): Transform | null {
   return values[value - 1] ?? null
 }
 
-async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
+async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, recordChild: (child: ChildProcess) => void): Promise<Completed> {
   let timer: NodeJS.Timeout | undefined, total = 0
   const stdout: Buffer[] = [], stderr: Buffer[] = []
   const completed = new Promise<Completed>((resolve, reject) => {
@@ -231,14 +231,15 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
     child.once('error', reject)
     child.once('close', (code, signal) => resolve({ code, signal, stdout: Buffer.concat(stdout).toString('utf8'), stderr: Buffer.concat(stderr).toString('utf8') }))
   })
+  void completed.catch(() => {})
   try {
-    assert.ok(child.pid); onProcess(child.pid!); child.stdin?.end(input)
+    recordChild(child); assert.ok(child.pid); child.stdin?.end(input)
     const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error(`raster parity process timed out after ${timeoutMs}ms`)), timeoutMs) })
     return await Promise.race([completed, timeout])
-  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true); assertStopped(child) }
 }
-function assertStopped(pid: number): void {
-  for (const target of [pid, -pid]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
+function assertStopped(child: ChildProcess): void {
+  assert.equal(hasOwnedChildRetired(child, { group: true }), true)
 }
 
 function resizeJPEG(bytes: Buffer, width: number): Buffer {
@@ -265,9 +266,10 @@ function nativeImage(value: ReturnType<typeof userRaycastMenuRaster>): NativeRes
 test('pure C++ menu raster reader matches TypeScript decisions and canonical bytes', { skip: process.platform !== 'darwin', timeout: 180_000 }, async t => {
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-menu-raster-native-'))
   const root = `${temporary}.noindex`; renameSync(temporary, root); chmodSync(root, 0o700)
-  const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
+  const identity = lstatSync(root), compilerChildren: ChildProcess[] = [], readerChildren: ChildProcess[] = []
   const compilerPath = join(root, 'raster-parity.cc'), binary = join(root, 'raster-parity')
   let compiler: ChildProcess | undefined, reader: ChildProcess | undefined
+  let proofPassed = false
   try {
     const [clang, sdk] = userRaycastMacToolchain()
     const clangxx = join(dirname(clang), 'clang++')
@@ -276,7 +278,8 @@ test('pure C++ menu raster reader matches TypeScript decisions and canonical byt
     compiler = spawn(clangxx, ['-std=c++17', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, compilerPath, '-o', binary], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: join(root, 'modules') },
     })
-    const built = await runOwned(compiler, '', 60_000, 1024 * 1024, pid => compilerPids.push(pid))
+    const built = await runOwned(compiler, '', 60_000, 1024 * 1024, child => compilerChildren.push(child))
+    assert.equal(compilerChildren.length, 1)
     assert.equal(built.code, 0, `metadata-only C++ compiler failed (${built.signal ?? built.code}): ${built.stdout}${built.stderr}`)
     assert.equal(built.stderr, '')
 
@@ -322,7 +325,8 @@ test('pure C++ menu raster reader matches TypeScript decisions and canonical byt
     const input = corpus.map(({ bytes, mime }) => `${mime} ${bytes.toString('hex')}\n`).join('')
       + transformVectors.map(value => value.input).join('') + dimensionVectors.map(value => value.input).join('') + dimensionTransforms.map(value => value.input).join('')
     reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
-    const actualRun = await runOwned(reader, input, 15_000, 4 * 1024 * 1024, pid => readerPids.push(pid))
+    const actualRun = await runOwned(reader, input, 15_000, 4 * 1024 * 1024, child => readerChildren.push(child))
+    assert.equal(readerChildren.length, 1)
     assert.equal(actualRun.code, 0, `metadata-only C++ reader failed (${actualRun.signal ?? actualRun.code}): ${actualRun.stderr}`)
     assert.equal(actualRun.stderr, '')
     const lines = actualRun.stdout.trimEnd().split('\n')
@@ -351,21 +355,27 @@ test('pure C++ menu raster reader matches TypeScript decisions and canonical byt
     const transformOffset = dimensionOffset + dimensionVectors.length
     for (let index = 0; index < dimensionTransforms.length; index++) assert.deepEqual(actual[transformOffset + index], dimensionTransforms[index]!.expected, `${dimensionTransforms[index]!.name} dimension admission`)
     t.diagnostic(`compared ${corpus.length} metadata vectors, ${transformVectors.length} standard transforms, and ${dimensionVectors.length + dimensionTransforms.length} SVG/default dimension cases; compressed pixel decoding was not exercised`)
+    proofPassed = true
   } finally {
     const cleanupErrors: unknown[] = []
-    if (reader?.pid && readerPids.length === 0) try { await stopOwnedChild(reader, 250, true) } catch (error) { cleanupErrors.push(error) }
-    if (compiler?.pid && compilerPids.length === 0) try { await stopOwnedChild(compiler, 250, true) } catch (error) { cleanupErrors.push(error) }
-    for (const pid of compilerPids) try { assertStopped(pid) } catch (error) { cleanupErrors.push(error) }
-    for (const pid of readerPids) try { assertStopped(pid) } catch (error) { cleanupErrors.push(error) }
+    const started = [reader, compiler].filter((child): child is ChildProcess => child !== undefined)
+    for (const child of started) try {
+      if (!child.pid) throw Error('Started fixture has no process handle identity')
+      if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true)
+      assertStopped(child)
+    } catch (error) { cleanupErrors.push(error) }
+    const recorded = started.length === compilerChildren.length + readerChildren.length && started.every(child => compilerChildren.includes(child) || readerChildren.includes(child))
+    if (!recorded) cleanupErrors.push(Error('Compiler or reader process handle was not retained'))
     let removed = false
     try {
       const after = lstatSync(root)
       assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
-      rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-      removed = true
+      if (!cleanupErrors.length && proofPassed) { rmSync(root, { recursive: true }); assert.equal(existsSync(root), false); removed = true }
     } catch (error) { cleanupErrors.push(error) }
-    const retirement = cleanupErrors.length ? `${cleanupErrors.length} cleanup error(s)` : 'compiler/reader groups verified ESRCH'
-    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) ${removed ? 'removed' : 'preserved after cleanup failure'}; ${retirement}; compiler groups [${compilerPids.join(',')}], reader groups [${readerPids.join(',')}]`)
+    const retirement = cleanupErrors.length ? `${cleanupErrors.length} cleanup error(s)` : 'compiler/reader child handles publicly retired'
+    const compilerPids = compilerChildren.map(child => child.pid ?? 'unknown').join(',') || 'not-started'
+    const readerPids = readerChildren.map(child => child.pid ?? 'unknown').join(',') || 'not-started'
+    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) ${removed ? 'removed' : 'preserved after incomplete proof or cleanup'}; ${retirement}; compiler handles [${compilerPids}], reader handles [${readerPids}]`)
     if (cleanupErrors.length) throw new AggregateError(cleanupErrors, 'C++ raster parity harness cleanup failed')
   }
 })

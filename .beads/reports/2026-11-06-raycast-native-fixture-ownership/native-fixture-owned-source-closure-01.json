@@ -1,0 +1,234 @@
+{
+  "schema": "native-fixture-owned-source-closure/v1",
+  "evidenceBasis": "Saved original test files and current referenced native program/header source; inspection only, no build or execution.",
+  "index": {
+    "path": "launcher-current-retired-identifier-candidates-01.json",
+    "bytes": 50688,
+    "sha256": "f72e6f75fb7756e10c5f99e268de7fbf90bfe73dea2d65f0423ef0ec8519c9ab",
+    "selectedRecords": [
+      8,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "classification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-retired-identifier-classification-02.json",
+    "bytes": 34627,
+    "sha256": "e80d14c773e0dd84facca0863a3078d11ea3d7b0f20c21db844311aa8cb18bcf"
+  },
+  "tests": [
+    {
+      "path": "tests/user-raycast-finder-selection-native.test.ts",
+      "snapshot": "native-fixture-owned-before-user-raycast-finder-selection-native.test.ts",
+      "bytes": 5231,
+      "sha256": "89d84f250f93fe7623c5f48821bad165e2ae6ccebff97b7d51dd369f3e68683b",
+      "currentIndexMatched": true,
+      "nativeProgram": "tests/fixtures/user-raycast-finder-selection.m",
+      "compile": {
+        "arch": [
+          "arm64",
+          "x86_64"
+        ],
+        "frameworks": [
+          "Foundation",
+          "CoreServices"
+        ]
+      },
+      "includes": [
+        "src/user-raycast-finder-selection.h"
+      ],
+      "transitiveIncludes": [
+        "system Foundation",
+        "system CoreServices",
+        "math.h",
+        "ctype.h"
+      ],
+      "executionSource": "external Objective-C fixture; injected address/permission/send/clock callbacks synthesize descriptors/replies",
+      "effects": [
+        "constructs AppleEvent descriptors",
+        "does not dispatch AppleEvents to Finder",
+        "header states no path I/O"
+      ],
+      "assertions": "passed=true; numeric cases>=20; nativeEffects=0",
+      "skip": "top-level test skipped unless process.platform is darwin"
+    },
+    {
+      "path": "tests/user-raycast-menu-raster-native.test.ts",
+      "snapshot": "native-fixture-owned-before-user-raycast-menu-raster-native.test.ts",
+      "bytes": 28792,
+      "sha256": "bfa18063eb1598e05c4d2844106273a76a3b38d4ac0f5d4452e49c1dcde9e4f9",
+      "currentIndexMatched": true,
+      "nativeProgram": "inline Objective-free C++ nativeSource in test",
+      "compile": {
+        "frameworks": [],
+        "firstPartyIncludeRoot": "src"
+      },
+      "includes": [
+        "src/user-raycast-menu-raster.h"
+      ],
+      "transitiveIncludes": [
+        "cstdint",
+        "cstring",
+        "optional",
+        "string",
+        "vector"
+      ],
+      "executionSource": "test-generated C++ metadata reader; test also compares TypeScript parser decisions and canonical bytes",
+      "effects": [
+        "parses bounded JPEG/GIF/WebP metadata and orientation/dimension vectors",
+        "compressed pixel decoding explicitly not exercised"
+      ],
+      "assertions": "one output per corpus/transform/dimension vector; exact result parity asserted",
+      "skip": "top-level test skipped unless process.platform is darwin"
+    },
+    {
+      "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "snapshot": "native-fixture-owned-before-user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 14760,
+      "sha256": "721f9362d7498ba5935638a9024fa597f90aae20360d33fb99fcf8eb7cd38168",
+      "currentIndexMatched": true,
+      "nativeProgram": "inline C++ nativeSource in test",
+      "compile": {
+        "frameworks": [],
+        "firstPartyIncludeRoot": "src",
+        "description": "stdlib-only C++"
+      },
+      "includes": [
+        "src/user-raycast-menu-reconcile.h"
+      ],
+      "transitiveIncludes": [
+        "cstddef",
+        "vector"
+      ],
+      "executionSource": "in-memory fake Spec/item graph; no AppKit menu object",
+      "effects": [
+        "simulates insert/remove/reorder/update and callback retirement"
+      ],
+      "assertions": "passed=true; cases=7; nativeEffects=0; seven named reconciliation cases checked",
+      "skip": "top-level test skipped unless process.platform is darwin"
+    },
+    {
+      "path": "tests/user-raycast-paste-native.test.ts",
+      "snapshot": "native-fixture-owned-before-user-raycast-paste-native.test.ts",
+      "bytes": 5312,
+      "sha256": "5730d160ece47522ed0f86887d0a2b81911e93829ed3e352cbe85171e13c85b2",
+      "currentIndexMatched": true,
+      "nativeProgram": "tests/fixtures/user-raycast-paste-dispatch.m",
+      "compile": {
+        "frameworks": [
+          "Foundation"
+        ]
+      },
+      "includes": [
+        "src/user-raycast-paste-dispatch.h"
+      ],
+      "transitiveIncludes": [
+        "system Foundation"
+      ],
+      "executionSource": "external Objective-C fixture; current/ready/write/down/up blocks record expected sequence",
+      "effects": [
+        "simulates write and down/up ordering through injected callbacks",
+        "no NSPasteboard or real input event in fixture"
+      ],
+      "assertions": "passed=true; cases=11; nativeEffects=0",
+      "skip": "top-level test skipped unless process.platform is darwin"
+    },
+    {
+      "path": "tests/user-raycast-svg-style-native.test.ts",
+      "snapshot": "native-fixture-owned-before-user-raycast-svg-style-native.test.ts",
+      "bytes": 11769,
+      "sha256": "061d98909e24a19d128f959e0f208abd9865d45906815f4a3fb8f3e41d8d2e54",
+      "currentIndexMatched": true,
+      "nativeProgram": "inline Objective-C++ nativeSource in test",
+      "compile": {
+        "frameworks": [
+          "Foundation"
+        ],
+        "firstPartyIncludeRoot": "src"
+      },
+      "includes": [
+        "src/user-raycast-menu-svg.h",
+        "src/user-raycast-menu-svg-style.h"
+      ],
+      "transitiveIncludes": [
+        "src/user-raycast-menu-raster.h",
+        "src/user-raycast-menu-svg-text-index.h",
+        "src/user-raycast-menu-svg-geometry.h",
+        "system Foundation",
+        "cmath",
+        "functional",
+        "optional",
+        "vector",
+        "array",
+        "algorithm",
+        "string_view",
+        "iostream",
+        "limits",
+        "string"
+      ],
+      "executionSource": "JSON lines parsed with Foundation; calls style validation, cascade and style compute only",
+      "effects": [
+        "test diagnostic explicitly states no font query, image decode or drawing"
+      ],
+      "assertions": "actual vector count equals corpus; non-null results must have 25 properties and match all expected properties",
+      "skip": "top-level test skipped unless process.platform is darwin"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tests/fixtures/user-raycast-finder-selection.m",
+      "bytes": 11592,
+      "sha256": "b2e669e1c2a12ab9407de6820ee61cae3375a4aeee32907bc754d0c96793ef76"
+    },
+    {
+      "path": "src/user-raycast-finder-selection.h",
+      "bytes": 7309,
+      "sha256": "9adc1d5e790840ca99a5db529b4a8f3cb0b8c310055d6d0f24354ab30eed91b0"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-paste-dispatch.m",
+      "bytes": 3637,
+      "sha256": "70b277a745655c5c14c8ac99f6bb66584285deb1f59bbbaf6cfc67a3f27ed99d"
+    },
+    {
+      "path": "src/user-raycast-paste-dispatch.h",
+      "bytes": 417,
+      "sha256": "f33fc33acac971fdf0589c6b78958b4bc50b97981c42e4d6392edb0611c62906"
+    },
+    {
+      "path": "src/user-raycast-menu-raster.h",
+      "bytes": 13150,
+      "sha256": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52"
+    },
+    {
+      "path": "src/user-raycast-menu-reconcile.h",
+      "bytes": 715,
+      "sha256": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329"
+    },
+    {
+      "path": "src/user-raycast-menu-svg.h",
+      "bytes": 22911,
+      "sha256": "8e5650c9247bc27e3f2debde39ca506ea2993d57251ddb55acb85121e1dc9634"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-style.h",
+      "bytes": 5617,
+      "sha256": "0578e307a1737144414ef7cad8535f73da61bb268e1a1984db0296a710c8cbc3"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-index.h",
+      "bytes": 1201,
+      "sha256": "7e45505fa34fcc00181842d23c393d49d9b00a75e3839c15b2dec2a3bf1f39ff"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-geometry.h",
+      "bytes": 2822,
+      "sha256": "00846b6730b28a9f3523747084783bba5b8ebb6d5f62ba6f3c6490971abb0a87"
+    }
+  ],
+  "scopeLimit": "Records source closure and effects observable from fixture source. Does not authorize execution or infer broader application behavior."
+}
