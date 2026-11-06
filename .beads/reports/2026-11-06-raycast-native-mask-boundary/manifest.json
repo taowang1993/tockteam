@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "run.json",
+      "bytes": 1622,
+      "sha256": "e75c6cca0afc4855b38af40da9524429e5355c3118d31c99ad077636e801dec5"
+    },
+    {
+      "path": "run.stdout.txt",
+      "bytes": 17533,
+      "sha256": "bfaf1cde21ae11398b0bbc30c0d16e5ce38744e91dce77d6eb5f95625b0370f6"
+    },
+    {
+      "path": "types-default-skip.json",
+      "bytes": 984,
+      "sha256": "e4ca564b2216f92bc021446f9968921d974354b3bacf53282209deba8ac99e6d"
+    },
+    {
+      "path": "report.md",
+      "bytes": 1170,
+      "sha256": "52629b9c91155e47c581ac55dfedf54e8423b69b8d3a65a6ee70d601ab3696a5"
+    },
+    {
+      "path": "samples.json",
+      "bytes": 1349,
+      "sha256": "ef4d5b56f2695718fa8e1292f146846ecf8f889c8bdc16d01307b71002645873"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "bytes": 27244,
+      "sha256": "4e928d88bf7087b644360a7a3447b07319b1c9b4f3f3bc5a3561d21d97ac38c9"
+    }
+  ]
+}

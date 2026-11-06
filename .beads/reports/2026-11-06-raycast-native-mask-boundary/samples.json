@@ -1,0 +1,55 @@
+{
+  "masks": [
+    {
+      "name": "circle-mask",
+      "outerCorner": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interiorCorner": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "rounded-rectangle-mask",
+      "outerCorner": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "interiorCorner": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "center": [
+        255,
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "diagnostics": [
+    "ℹ private native binary: {\"bytes\":3705424,\"sha256\":\"bfe30ceeed8dd9618a737ad22e8416470aceb74a01aa2023b44dcfd3b214794a\",\"architectures\":[\"arm64\",\"x86_64\"],\"mode\":\"run\"}",
+    "ℹ production source sha256=04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413; generated program sha256=44129802421344dd4203bd881d1b2bc616e13a3a892752981447230f646856b7; exact extraction ranges text/raster/artworkImage; compiler process group retired",
+    "ℹ private .noindex root /tmp/tockteam-menu-artwork-pixels-F1pFAv.noindex removed after identity and child-retirement checks; owned groups 40398,40409"
+  ],
+  "test": {
+    "bytes": 27244,
+    "sha256": "4e928d88bf7087b644360a7a3447b07319b1c9b4f3f3bc5a3561d21d97ac38c9"
+  }
+}

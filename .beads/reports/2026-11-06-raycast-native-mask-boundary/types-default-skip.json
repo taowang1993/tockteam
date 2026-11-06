@@ -1,0 +1,33 @@
+[
+  {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--pretty",
+      "false"
+    ],
+    "startedAt": "2026-11-06T08:29:04.221Z",
+    "endedAt": "2026-11-06T08:29:12.265Z",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--test",
+      "--test-concurrency=4",
+      "tests/user-raycast-menu-artwork-pixels-native.test.ts"
+    ],
+    "startedAt": "2026-11-06T08:29:12.265Z",
+    "endedAt": "2026-11-06T08:29:12.365Z",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "stdout": "﹣ native menu artwork decodes and paints bounded pixels by appearance (0.307083ms) # SKIP\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 0\nℹ cancelled 0\nℹ skipped 1\nℹ todo 0\nℹ duration_ms 76.184\n",
+    "stderr": ""
+  }
+]

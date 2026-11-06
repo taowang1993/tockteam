@@ -1,0 +1,49 @@
+{
+  "sourceSha256": "04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413",
+  "testSha256": "4e928d88bf7087b644360a7a3447b07319b1c9b4f3f3bc5a3561d21d97ac38c9",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=180000",
+    "tests/user-raycast-menu-artwork-pixels-native.test.ts"
+  ],
+  "environmentExtra": {
+    "TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE": "run"
+  },
+  "startedAt": "2026-11-06T08:28:33.402Z",
+  "endedAt": "2026-11-06T08:28:38.584Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-native-mask-boundary-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-mask-boundary-01.stdout.txt",
+    "bytes": 17533,
+    "sha256": "bfaf1cde21ae11398b0bbc30c0d16e5ce38744e91dce77d6eb5f95625b0370f6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524646100",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17533",
+      "mtimeNs": "1793953718585618080",
+      "ctimeNs": "1793953718585618080"
+    }
+  },
+  "stderr": {
+    "name": "launcher-native-mask-boundary-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-mask-boundary-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524646101",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793953718590744050",
+      "ctimeNs": "1793953718590868003"
+    }
+  }
+}

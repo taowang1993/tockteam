@@ -16,7 +16,7 @@ import { menuGIF, menuJPEG } from './fixtures/user-raycast-menu-rasters.ts'
 const sourceSHA256 = '04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413'
 const mode = process.env.TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE
 // AppKit draws the logical upper half into the lower-indexed backing rows; the independent control verifies this mapping.
-const samplePoints = Object.freeze({ center: [16, 16], corner: [3, 3], west: [8, 16], east: [23, 16], lower: [16, 24], upper: [16, 8] } as const)
+const samplePoints = Object.freeze({ center: [16, 16], corner: [3, 3], west: [8, 16], east: [23, 16], lower: [16, 24], upper: [16, 8], outerCorner: [0, 0] } as const)
 type Pixel = readonly [number, number, number, number]
 type Bounds = readonly [number, number, number, number] | null
 type Frame = Readonly<{ appearance: string; sha256: string; bounds: Bounds; samples: Record<keyof typeof samplePoints, Pixel>; labelColor: Pixel }>
@@ -127,7 +127,7 @@ static NSDictionary *drawSummary(NSImage *image, NSAppearance *appearance, NSArr
     if (pixels[(y * 32 + x) * 4 + 3]) { any = YES; minX = MIN(minX, x); minY = MIN(minY, y); maxX = MAX(maxX, x); maxY = MAX(maxY, y); }
   }
   NSMutableDictionary *samples = [NSMutableDictionary dictionary];
-  NSArray *names = @[@"center", @"corner", @"west", @"east", @"lower", @"upper"];
+  NSArray *names = @[@"center", @"corner", @"west", @"east", @"lower", @"upper", @"outerCorner"];
   for (NSUInteger index = 0; index < names.count; index++) {
     NSArray *point = points[index]; NSUInteger x = [point[0] unsignedIntegerValue], y = [point[1] unsignedIntegerValue];
     const unsigned char *pixel = pixels + (y * 32 + x) * 4;
@@ -173,7 +173,7 @@ static NSDictionary *observe(NSDictionary *input, NSArray *points) {
 }
 int main() {
   std::string line; bool failed = false;
-  NSArray *points = @[@[@16, @16], @[@3, @3], @[@8, @16], @[@23, @16], @[@16, @24], @[@16, @8]];
+  NSArray *points = @[@[@16, @16], @[@3, @3], @[@8, @16], @[@23, @16], @[@16, @24], @[@16, @8], @[@0, @0]];
   while (std::getline(std::cin, line)) {
     @autoreleasepool {
       id result = nil;
@@ -322,8 +322,10 @@ test('native menu artwork decodes and paints bounded pixels by appearance', { sk
     }
     assertColor(frame('circle-mask', 0).samples.center, [255, 255, 255, 255], 'circle center')
     assert.equal(frame('circle-mask', 0).samples.corner[3], 0, 'circle mask clears the off-center corner')
+    assert.deepEqual(frame('circle-mask', 0).samples.outerCorner, [0, 0, 0, 0], 'circle exterior is fully clear premultiplied RGBA')
     assertColor(frame('rounded-rectangle-mask', 0).samples.center, [255, 255, 255, 255], 'rounded rectangle center')
     assert.equal(frame('rounded-rectangle-mask', 0).samples.corner[3], 255, 'rounded rectangle preserves the interior corner sample')
+    assert.deepEqual(frame('rounded-rectangle-mask', 0).samples.outerCorner, [0, 0, 0, 0], 'rounded rectangle exterior is fully clear premultiplied RGBA')
     assert.deepEqual(frame('orientation-one', 0).bounds, [0, 8, 31, 23], 'orientation 1 retains the 4×2 letterbox bounds')
     assertColor(frame('orientation-one', 0).samples.west, red, 'orientation 1 west')
     assertColor(frame('orientation-one', 0).samples.east, blue, 'orientation 1 east')
