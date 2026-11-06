@@ -1,0 +1,438 @@
+{
+  "schema": "private-mac-directory-package-scope/v1",
+  "expectedHead": "0e8193cc6a1f788064d83b3f26b3478418263320",
+  "project": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN",
+  "projectIdentity": {
+    "dev": "16777234",
+    "ino": "524648359",
+    "uid": "501",
+    "mode": "16832",
+    "size": "288",
+    "mtimeNs": "1793955857262157501",
+    "ctimeNs": "1793955857262157501"
+  },
+  "output": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output",
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "worker": {
+    "name": "launcher-package-private-mac-worker-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-worker-01.mjs",
+    "bytes": 2249,
+    "sha256": "965f3407aafc199745ccadad6eae40ac0eda33dc3fcdf01bb2de79ac2721f094",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575300",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2249",
+      "mtimeNs": "1793899993707123081",
+      "ctimeNs": "1793899993707123081"
+    }
+  },
+  "cleanup": {
+    "name": "launcher-package-process-cleanup-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-process-cleanup-01.mjs",
+    "bytes": 7090,
+    "sha256": "b3c0e97351034918a0efa502ea3e508af34f2b19f5b0254c13a3e4d4ced4edaa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522575299",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7090",
+      "mtimeNs": "1793899993702730758",
+      "ctimeNs": "1793899993702730758"
+    }
+  },
+  "config": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/build-config.json",
+    "bytes": 3689,
+    "sha256": "d56027c166ac235f362777e7538347578289ef68f029179518b3ee094610392a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524648367",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3689",
+      "mtimeNs": "1793955857255524733",
+      "ctimeNs": "1793955857255524733"
+    }
+  },
+  "builderRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-dependencies-v2-6e458cc6/payload/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib",
+  "controllerEnvironment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "workerEnvironment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-runtime-v2-J5CUX8/.stage/node-runtime/bin:/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52",
+    "TMPDIR": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/tmp",
+    "ELECTRON_BUILDER_CACHE": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/cache/builder",
+    "ELECTRON_CACHE": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/cache/electron",
+    "CSC_IDENTITY_AUTO_DISCOVERY": "false",
+    "CI": "1",
+    "COPYFILE_DISABLE": "1",
+    "npm_config_userconfig": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/npm-user-config",
+    "npm_config_globalconfig": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/npm-global-config",
+    "npm_config_cache": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/cache/npm",
+    "npm_config_ignore_scripts": "true",
+    "npm_config_offline": "true",
+    "npm_config_update_notifier": "false",
+    "npm_config_audit": "false",
+    "npm_config_fund": "false",
+    "npm_config_progress": "false",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+    "GIT_ATTR_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "workerInputPins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/package.json",
+      "bytes": 123,
+      "sha256": "b82f935ba5a6b3994cd8b082326eca612687f75ec076bdf151db270fc5a43b32",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524648366",
+        "uid": "501",
+        "mode": "33152",
+        "size": "123",
+        "mtimeNs": "1793955857251475225",
+        "ctimeNs": "1793955857251475225"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/build-config.json",
+      "bytes": 3689,
+      "sha256": "d56027c166ac235f362777e7538347578289ef68f029179518b3ee094610392a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524648367",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3689",
+        "mtimeNs": "1793955857255524733",
+        "ctimeNs": "1793955857255524733"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/npm-user-config",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524648368",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1793955857259210720",
+        "ctimeNs": "1793955857259243093"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/npm-global-config",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524648369",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1793955857262147294",
+        "ctimeNs": "1793955857262181583"
+      }
+    },
+    {
+      "name": "package.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-runtime-v2-J5CUX8/.stage/node-runtime/lib/node_modules/npm/package.json",
+      "bytes": 6597,
+      "sha256": "09dfcf187178ce1ab3ea6194c80d3ae082ad2a86dc1269ac963f94429e718122",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522529571",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6597",
+        "mtimeNs": "1793890326302660843",
+        "ctimeNs": "1793890326302660843"
+      }
+    },
+    {
+      "name": "npm-cli.js",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-runtime-v2-J5CUX8/.stage/node-runtime/lib/node_modules/npm/bin/npm-cli.js",
+      "bytes": 54,
+      "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522527196",
+        "uid": "501",
+        "mode": "33261",
+        "size": "54",
+        "mtimeNs": "1793890315669278074",
+        "ctimeNs": "1793890315669278074"
+      }
+    },
+    {
+      "name": "package.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-dependencies-v2-6e458cc6/payload/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/package.json",
+      "bytes": 3977,
+      "sha256": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522561740",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3977",
+        "mtimeNs": "1793898908076561927",
+        "ctimeNs": "1793898908076561927"
+      }
+    },
+    {
+      "name": "index.js",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-dependencies-v2-6e458cc6/payload/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/index.js",
+      "bytes": 6503,
+      "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522561401",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6503",
+        "mtimeNs": "1793898906194707446",
+        "ctimeNs": "1793898906194707446"
+      }
+    },
+    {
+      "name": "core.js",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-dependencies-v2-6e458cc6/payload/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/core.js",
+      "bytes": 2515,
+      "sha256": "a733c6296d6a80ce9a59a01b39e0bf4e611f609723b09f37d8c6bb1fffe7aec1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522561365",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2515",
+        "mtimeNs": "1793898905997725385",
+        "ctimeNs": "1793898905997725385"
+      }
+    },
+    {
+      "name": "launcher-native-app-clone-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-app-clone-01.json",
+      "bytes": 48936,
+      "sha256": "d48c2c9a7a1d16d4d49912947ce6f8535ce83e62895cf73da9eb0a981b737b46",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524648358",
+        "uid": "501",
+        "mode": "33152",
+        "size": "48936",
+        "mtimeNs": "1793955857246539230",
+        "ctimeNs": "1793955857246539230"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "520336650",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1068",
+        "mtimeNs": "1793449280340992443",
+        "ctimeNs": "1793449280340992443"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+      "bytes": 11844,
+      "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496063",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11844",
+        "mtimeNs": "1793456564412475742",
+        "ctimeNs": "1793456564412475742"
+      }
+    }
+  ],
+  "prerequisites": {
+    "wiringResult": {
+      "name": "launcher-package-private-app-dependency-wiring-result-05.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-app-dependency-wiring-result-05.json",
+      "bytes": 24049,
+      "sha256": "15ead6228d3fcb2214563d7116b025f58658463fb4f4833c8d83243eddcd7f88",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522575269",
+        "uid": "501",
+        "mode": "33152",
+        "size": "24049",
+        "mtimeNs": "1793899818355527586",
+        "ctimeNs": "1793899818355527586"
+      }
+    },
+    "dependencyResult": {
+      "name": "launcher-package-private-dependency-copy-result-08.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-dependency-copy-result-08.json",
+      "bytes": 7154,
+      "sha256": "64acfde9eb9de6e24078ba47d7c887fe6175c60b6a509972536e0aa1e222cc66",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522568452",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7154",
+        "mtimeNs": "1793898942891204340",
+        "ctimeNs": "1793898942891204340"
+      }
+    },
+    "electronResult": {
+      "name": "launcher-package-private-electron-copy-result-04.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-result-04.json",
+      "bytes": 5399,
+      "sha256": "2c680ef897b53db18d54ac92d1d42681f0cd8883b082042bbaafff462b3b6bde",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522554236",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5399",
+        "mtimeNs": "1793897248614716531",
+        "ctimeNs": "1793897248614716531"
+      },
+      "elapsedMs": 17627.138082999998
+    },
+    "livePrivateFileRecordsVerified": 12088,
+    "livePrivateAliasRecordsVerified": 548,
+    "liveMetadataRowsSha256": "927d532b316c3cf139c468818f4b7c9f39617f4a7b3aecd9e680b0d3726fc4d7",
+    "privateNode": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-runtime-v2-J5CUX8/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "522523661",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1793890299262249161",
+        "ctimeNs": "1793890299262249161"
+      }
+    }
+  },
+  "policy": {
+    "actualRealBuilderApi": true,
+    "actualNpmCollector": true,
+    "rebuild": false,
+    "install": false,
+    "sign": false,
+    "notarize": false,
+    "publish": false,
+    "appLaunch": false,
+    "installed": false,
+    "noWholeInputPreservationClaimFromTopDirectoryOnly": true
+  },
+  "authority": {
+    "packageBuildGo": false,
+    "appLaunchGo": false,
+    "installedGo": false,
+    "wholeGoalComplete": false
+  },
+  "nativeRefresh": {
+    "clone": {
+      "name": "launcher-native-app-clone-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-app-clone-01.json",
+      "bytes": 48936,
+      "sha256": "d48c2c9a7a1d16d4d49912947ce6f8535ce83e62895cf73da9eb0a981b737b46",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524648358",
+        "uid": "501",
+        "mode": "33152",
+        "size": "48936",
+        "mtimeNs": "1793955857246539230",
+        "ctimeNs": "1793955857246539230"
+      }
+    },
+    "oldScope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-build-scope-01.json",
+      "bytes": 12757,
+      "sha256": "857cbf7d18257394c2ac0eda2b0e549c2b9ff89cea191c4d8727baac34079e0b"
+    },
+    "reusedAcceptedRoots": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-dependencies-v2-6e458cc6/payload/node_modules",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522555071",
+          "uid": "501",
+          "mode": "16877",
+          "size": "416",
+          "mtimeNs": "1793899818346580539",
+          "ctimeNs": "1793899818346580539"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-abl360/electron/dist",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522553619",
+          "uid": "501",
+          "mode": "16877",
+          "size": "192",
+          "mtimeNs": "1793897248470804989",
+          "ctimeNs": "1793897248470804989"
+        }
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-runtime-v2-J5CUX8/.stage",
+        "identity": {
+          "dev": "16777234",
+          "ino": "522255481",
+          "uid": "501",
+          "mode": "16832",
+          "size": "128",
+          "mtimeNs": "1793890298915258640",
+          "ctimeNs": "1793890298915258640"
+        }
+      }
+    ],
+    "newNative": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-application.noindex-2dbRLF/app/dist/user-raycast/menu-native.node",
+      "bytes": 1226224,
+      "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610"
+    },
+    "buildOnly": true
+  }
+}

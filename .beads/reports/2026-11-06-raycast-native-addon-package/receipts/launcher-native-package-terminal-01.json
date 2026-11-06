@@ -1,0 +1,15 @@
+{
+  "schema": "native-artwork-package-terminal/v1",
+  "sessionId": 9609,
+  "workerPid": 41892,
+  "status": "terminal-retired",
+  "buildResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/build-result.json",
+    "bytes": 2754,
+    "sha256": "e121193356d6d8030a137fe332d566ce8f17d8013c967799c2fabf62564ae4a2"
+  },
+  "actualBuilderSucceeded": true,
+  "ownedProcessTreeStopped": true,
+  "neverPollRetiredSession": true,
+  "locatorCorrection": "active-01 was incorrectly written after the terminal poll in the same orchestration cell; it is invalid as active status and is preserved. This terminal result supersedes it."
+}

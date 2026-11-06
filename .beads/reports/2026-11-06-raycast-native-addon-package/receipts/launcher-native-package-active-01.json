@@ -1,0 +1,11 @@
+{
+  "schema": "native-artwork-package-active/v1",
+  "sessionId": 9609,
+  "workerPid": 41892,
+  "scope": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-scope-01.json",
+  "project": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN",
+  "observedPhase": "private-package-build-started",
+  "status": "running-at-creation",
+  "observedAt": "2026-11-06T09:07:16.291Z",
+  "requeryOnlyWhileActualExecSessionActive": true
+}

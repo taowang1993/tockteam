@@ -1,0 +1,52 @@
+{
+  "schema": "private-native-package-evidence/v1",
+  "package": {
+    "apiVersion": "26.15.3",
+    "architecture": "arm64",
+    "electronVersion": "42.3.0",
+    "actualBuilderExitCode": 0,
+    "stderrBytes": 0,
+    "ownedProcessTreeRetired": true,
+    "appLaunched": false,
+    "installed": false
+  },
+  "artifact": {
+    "firstPartyFiles": 216,
+    "unchangedFirstPartyFiles": 215,
+    "onlyChangedPath": "dist/user-raycast/menu-native.node",
+    "includedAsarFiles": 152,
+    "extraResources": 5,
+    "asarSha256": "b88bea9c5e4d0b9d9802ef2b782ac4a43c094631c927359b17a364d065932ffc",
+    "headerAndPlistIntegrity": "verified",
+    "protocols": [
+      "tockteam",
+      "tocktutor"
+    ],
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "native": {
+      "bytes": 1226224,
+      "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610"
+    }
+  },
+  "checks": {
+    "cloneAll216FileHashesUnchanged": true,
+    "workerPinsUnchanged": 12,
+    "sourceAllMetadataUnchanged": true
+  },
+  "limitations": [
+    "Runtime/dependency full historical body provenance was not revalidated.",
+    "No signing, app loading, installation, or whole-goal completion is claimed.",
+    "Later signing may mutate the fresh app and requires separate evidence.",
+    "Full 37/131 audit and EXACT3 plus extras remain open.",
+    "No product finding."
+  ],
+  "controller": {
+    "directKillRaceFoundAndResolvedBeforeBuild": true,
+    "oldNumericControllerUnused": true
+  },
+  "staticChecks": {
+    "firstParserDraftFailedBeforeEffects": true,
+    "correctedChecksPassed": true
+  },
+  "receiptNote": "active-01 records an invalid active status created after the terminal poll; terminal-01 supersedes it and records successful builder exit and owned-process-tree retirement."
+}

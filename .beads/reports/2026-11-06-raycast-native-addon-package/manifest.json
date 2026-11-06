@@ -1,0 +1,102 @@
+{
+  "schema": "native-addon-package-evidence/v1",
+  "sourceCheckpoint": "0e8193cc6a1f788064d83b3f26b3478418263320",
+  "files": [
+    {
+      "path": "receipts/launcher-native-app-clone-01.json",
+      "bytes": 48936,
+      "sha256": "d48c2c9a7a1d16d4d49912947ce6f8535ce83e62895cf73da9eb0a981b737b46"
+    },
+    {
+      "path": "receipts/launcher-native-package-scope-01.json",
+      "bytes": 16164,
+      "sha256": "05b3d95209f5c852e048e268e046073f023d213d4d1256a6446e3675ed655ce0"
+    },
+    {
+      "path": "receipts/launcher-native-package-review-01.json",
+      "bytes": 2321,
+      "sha256": "a973c71bb8d85702d054a829021ed263deab29d3bff7bec0bf0c45583c5d8c9f"
+    },
+    {
+      "path": "receipts/launcher-native-package-supervisor-02.mjs",
+      "bytes": 7842,
+      "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2"
+    },
+    {
+      "path": "receipts/launcher-native-package-controller-review-01.md",
+      "bytes": 1276,
+      "sha256": "22d6ff70975bdd7db7e83821ce4f3ac8d4bd23a45fdb07253c0007ffc660e96c"
+    },
+    {
+      "path": "receipts/launcher-native-package-scope-independent-01.txt",
+      "bytes": 302,
+      "sha256": "1cf83571201397dec2de981156d50d0bd72fee209e4e037d91f14df83baa1d91"
+    },
+    {
+      "path": "receipts/launcher-native-package-terminal-01.json",
+      "bytes": 673,
+      "sha256": "b72c3f32003f45dede51ec0de73e40c831fdb6d7427321ccf03766611374c849"
+    },
+    {
+      "path": "receipts/launcher-native-package-static-inspection-01.json",
+      "bytes": 37005,
+      "sha256": "f66eb8e10f0ff840635714057b7a29089e4f2de6e69e71bbe29c6d3d093c226b"
+    },
+    {
+      "path": "receipts/launcher-native-package-static-syntax-failure-01.json",
+      "bytes": 1271,
+      "sha256": "9e8d73f5ae406a04f5dbd36d71981ac72690deb5b788d93cfcd991fba28a1cda"
+    },
+    {
+      "path": "receipts/launcher-native-package-active-01.json",
+      "bytes": 479,
+      "sha256": "0af0e643f24f053ad1e66830fa6020a5288d43b768e429807a7fdfbbf96c8244"
+    },
+    {
+      "path": "receipts/launcher-package-private-mac-worker-01.mjs",
+      "bytes": 2249,
+      "sha256": "965f3407aafc199745ccadad6eae40ac0eda33dc3fcdf01bb2de79ac2721f094"
+    },
+    {
+      "path": "package/build-result.json",
+      "bytes": 2754,
+      "sha256": "e121193356d6d8030a137fe332d566ce8f17d8013c967799c2fabf62564ae4a2"
+    },
+    {
+      "path": "package/build-started.json",
+      "bytes": 1284,
+      "sha256": "14139814f6aae41ac818af074c27167fdab13c2112c3849f2ce618d948c1f523"
+    },
+    {
+      "path": "package/builder-stdout.log",
+      "bytes": 2672,
+      "sha256": "eb2868c0dc083b3f2aa48f355f1b0cac6bddef5822720fca5762815f9c9cc250"
+    },
+    {
+      "path": "package/builder-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "report.json",
+      "bytes": 1814,
+      "sha256": "d6481215ab5658b4683700f221375f34988b6f004eea0b37ed9e7e047e37a408"
+    },
+    {
+      "path": "report.md",
+      "bytes": 2322,
+      "sha256": "fc28e9d41fb66d2be858f30302774419497efd3a1ed6c41e9bee498fb277e43f"
+    }
+  ],
+  "archiveSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-evidence-01.noindex",
+    "manifestSha256": "7289f78d6d49082baa54c33579594fac96c905abb635a39c50b3a9fbf64b7548"
+  },
+  "rootReportCorrections": [
+    "Source metadata and clone body claims named separately; no clone metadata claim.",
+    "Node fingerprint labeled SHA-256 and full native digest included."
+  ],
+  "rootAllThreeReviewPerspectivesApplied": true,
+  "materialFindingsRemaining": 0,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "scopePin": {
+    "name": "launcher-native-package-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-scope-01.json",
+    "bytes": 16164,
+    "sha256": "05b3d95209f5c852e048e268e046073f023d213d4d1256a6446e3675ed655ce0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524648370",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16164",
+      "mtimeNs": "1793955857265820115",
+      "ctimeNs": "1793955857265820115"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524647987",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793955579665857812",
+      "ctimeNs": "1793955579665857812"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "packageBuildGo": true,
+  "materialFindings": 0,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "wholeGoalComplete": false,
+  "sourceCheckpoint": "0e8193cc6a1f788064d83b3f26b3478418263320",
+  "rootChecks": {
+    "previousConfigOptionsPreserved": true,
+    "onlyFreshPathsChanged": true,
+    "accepted216FileBaselineVerified": true,
+    "clone215FilesUnchanged": true,
+    "onlyNativeBinaryReplaced": true,
+    "literalDependencyAliasPreserved": true,
+    "originalAppAllMetadataUnchanged": true,
+    "workerAndClosedEnvironmentsUnchanged": true,
+    "all12WorkerPinsAndPrivateNodeVerified": true,
+    "ownedChildBeforeSignalAndPublicRetired": true,
+    "logs64KiBAndDeadline30Minutes": true,
+    "noRebuildInstallSignNotarizePublishOrAppLaunch": true
+  },
+  "controllerIndependentReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-controller-review-01.md",
+    "bytes": 1276,
+    "sha256": "22d6ff70975bdd7db7e83821ce4f3ac8d4bd23a45fdb07253c0007ffc660e96c"
+  },
+  "verification": "Actual compile and pixel proof previously published; fresh config/pin/identity checks passed; updated controller syntax0; actual new directory build remains next."
+}
