@@ -1,0 +1,14 @@
+{
+  "stage": "Read-only input inventory before root/compiler creation",
+  "compilerStarted": false,
+  "privateBuildRootCreated": false,
+  "nativeAppEffects": false,
+  "initialReturn": {
+    "chunk_id": "1b5371",
+    "wall_time_seconds": 0.000007916,
+    "exit_code": 1,
+    "original_token_count": 203,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(seen.size<=32)\n\n    at visit (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:83:69)\n    at visit (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:83:344)\n    at visit (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:83:344)\n    at visit (file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:83:344)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:84:1\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "correction": "Measured38firstpartyinputfiles342546B; explicitpinnedlist replaces invented32limit; no resourcefloor or native64 settingchanged"
+}

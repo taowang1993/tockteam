@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "result.json",
+      "bytes": 22117,
+      "sha256": "006e1a621349730b24d06882d9f7924c72eaf4bab949d8369b0af2e11c3b22f7"
+    },
+    {
+      "path": "request.json",
+      "bytes": 20897,
+      "sha256": "83b08b0a8d0d5ecbd38a7845d6ab34ac89f5698ae937739aed1dcff24cb75e79"
+    },
+    {
+      "path": "preflight-failure.json",
+      "bytes": 1307,
+      "sha256": "2cbe7c7ac0873de18fa0aa54d22309efe70011da998af4315f32377367e1b55b"
+    },
+    {
+      "path": "report.md",
+      "bytes": 1267,
+      "sha256": "f64b86f35d82bb1e26dbf54aa8bbbedece0f00629e109d1c0c1065805fa6c8a3"
+    }
+  ],
+  "retainedAddon": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-menu-srgb-addon-yqN9H8.noindex/menu-native.node",
+    "bytes": 1226224,
+    "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "machOType": "MH_BUNDLE",
+    "loaded": false
+  }
+}
