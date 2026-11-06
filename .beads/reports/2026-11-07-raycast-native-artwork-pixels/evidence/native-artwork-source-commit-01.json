@@ -1,0 +1,167 @@
+{
+  "head": "d44b4c58389ef39db62cb58900c0afa96856218b",
+  "parent": "57c7171efc496b1d80f67eaa66e6c7257f342902",
+  "paths": [
+    "scripts/raycast-native-artwork-fixtures.d.mts",
+    "scripts/raycast-native-artwork-fixtures.mjs",
+    "scripts/raycast-native-artwork-pixels.d.mts",
+    "scripts/raycast-native-artwork-pixels.mjs",
+    "scripts/raycast-native-artwork-proof-scene.mjs",
+    "scripts/raycast-packaged-desktop-proof.mjs",
+    "tests/raycast-native-artwork-fixtures.test.ts",
+    "tests/raycast-native-artwork-pixels.test.ts",
+    "tests/raycast-native-artwork-proof.test.ts"
+  ],
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 42521,
+      "sha256": "fcf86fd24b19bd59311f76bdda1446d842becb421e5999d192348ed7d26ff284",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "42521",
+        "mtimeNs": "1793989265320116868",
+        "ctimeNs": "1793989265320116868"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-proof-scene.mjs",
+      "bytes": 13345,
+      "sha256": "a7b94a439ca0aaeee3f848eb737fed6a1b0b564d5d6ac411943135ba1fd13ab7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525592166",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13345",
+        "mtimeNs": "1793990211485134111",
+        "ctimeNs": "1793990211485134111"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-fixtures.mjs",
+      "bytes": 2307,
+      "sha256": "8cfb4e87e88c4a92f82cd591df6335afbef69a51bbea5990497f75c5c2cdac20",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525591656",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2307",
+        "mtimeNs": "1793987915358527327",
+        "ctimeNs": "1793987915358527327"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-fixtures.d.mts",
+      "bytes": 430,
+      "sha256": "4f410187f8166530c9a381321ac1700a57f9b480a4a9c98b3a93fec765aea5fb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525591658",
+        "uid": "501",
+        "mode": "33188",
+        "size": "430",
+        "mtimeNs": "1793989556220465353",
+        "ctimeNs": "1793989556220465353"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-pixels.mjs",
+      "bytes": 9127,
+      "sha256": "87ae7ab012d06ec807eb333e51b7ceb20afb7111ae25bff193c433dec2f9983c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525592109",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9127",
+        "mtimeNs": "1793988836246889126",
+        "ctimeNs": "1793988836246889126"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-pixels.d.mts",
+      "bytes": 1513,
+      "sha256": "3db104bcef0c998d87e961630b2df64ed965c6ccf4ba0242cacc7d6acd0ed112",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525592111",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1513",
+        "mtimeNs": "1793988875402551501",
+        "ctimeNs": "1793988875402551501"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-proof.test.ts",
+      "bytes": 1622,
+      "sha256": "495f7cee2ba5ffe6fd1ab4a6cf0ac0aa3f166dbe3bfca33cfdbe9cdffd046556",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525591757",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1622",
+        "mtimeNs": "1793989169488970051",
+        "ctimeNs": "1793989169488970051"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-fixtures.test.ts",
+      "bytes": 5430,
+      "sha256": "78b5321fecbfb06e5301da9d51ffc1a10cfa3fcfd974b6c59d80503f18a490c1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525591660",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5430",
+        "mtimeNs": "1793989654321042049",
+        "ctimeNs": "1793989654321042049"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-pixels.test.ts",
+      "bytes": 7222,
+      "sha256": "04055c77cd87f8091fbae6fe599b363be5e9d91c6ec2288a84f5a7b56f6c30e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525592113",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7222",
+        "mtimeNs": "1793989606537061813",
+        "ctimeNs": "1793989606537061813"
+      }
+    }
+  ],
+  "focusedTests": 60,
+  "typeExitCode": 0,
+  "allThreePerspectivesApplied": true,
+  "sourceReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-source-review-02.json",
+    "bytes": 3806,
+    "sha256": "306d543143659148adcbc82f2d3e7ee1979bfe725a56cd89d2973776952d7d2c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525593905",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3806",
+      "mtimeNs": "1793990379247811502",
+      "ctimeNs": "1793990379247811502"
+    }
+  },
+  "allCommittedBodiesVerified": true,
+  "statusClean": true,
+  "commitOutput": "[main d44b4c58] test: add bounded native artwork pixel verification\n 9 files changed, 767 insertions(+), 17 deletions(-)\n create mode 100644 scripts/raycast-native-artwork-fixtures.d.mts\n create mode 100644 scripts/raycast-native-artwork-fixtures.mjs\n create mode 100644 scripts/raycast-native-artwork-pixels.d.mts\n create mode 100644 scripts/raycast-native-artwork-pixels.mjs\n create mode 100644 scripts/raycast-native-artwork-proof-scene.mjs\n create mode 100644 tests/raycast-native-artwork-fixtures.test.ts\n create mode 100644 tests/raycast-native-artwork-pixels.test.ts\n create mode 100644 tests/raycast-native-artwork-proof.test.ts\n",
+  "actualNativePixelCasesRun": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "wholeGoalComplete": false
+}

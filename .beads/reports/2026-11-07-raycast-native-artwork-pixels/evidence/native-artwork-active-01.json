@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "native-artwork-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-scope-01.json",
+    "bytes": 35001,
+    "sha256": "699a96d6aeee682958140fdbd49b124a704e51c60cd58d40368d8ddaa469538c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594096",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35001",
+      "mtimeNs": "1793990732321900422",
+      "ctimeNs": "1793990732321900422"
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-launch-review-01.json",
+    "bytes": 4203,
+    "sha256": "0dc27f6940d7607843ddf5a5b84871f490595e9e2d4edb42a01e6bd6414c758f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594626",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4203",
+      "mtimeNs": "1793991316599620465",
+      "ctimeNs": "1793991316599620465"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-native-artwork-supervision.noindex-6CP8aI",
+  "startedAt": "2026-11-06T18:55:25.004Z",
+  "activeAtThisObservationOnly": true,
+  "ownInactiveAppOnly": true,
+  "systemInstallation": false
+}

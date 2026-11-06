@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-proof.test.ts"
+  ],
+  "exitCode": 1,
+  "log": {
+    "name": "native-artwork-scene-red-01.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-scene-red-01.log",
+    "bytes": 1050,
+    "sha256": "aebfdb5adc771625cf0429b87e7f76cd3a4666868e8415a971c9f93e94487378",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525591850",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1050",
+      "mtimeNs": "1793988218494204213",
+      "ctimeNs": "1793988218494204213"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-proof.test.ts",
+    "bytes": 596,
+    "sha256": "d74e622ef336cc83483ba9ce07f1c519669a2b42ed6ffd97a77d1979577dbda4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525591757",
+      "uid": "501",
+      "mode": "33188",
+      "size": "596",
+      "mtimeNs": "1793988009877636950",
+      "ctimeNs": "1793988009877636950"
+    }
+  },
+  "expectedFailure": "artworkOnly scene selected commands instead of native-artwork",
+  "nativeOrAppRun": false
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "native-artwork-source-review/v1",
+  "head": "57c7171e",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "prelaunchDisposition": "source-review-complete-no-material-findings",
+  "launchApproval": false,
+  "materialFindings": 0,
+  "remainingFindings": [],
+  "reviewedPins": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 42521,
+      "sha256": "fcf86fd24b19bd59311f76bdda1446d842becb421e5999d192348ed7d26ff284"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-proof-scene.mjs",
+      "bytes": 13345,
+      "sha256": "a7b94a439ca0aaeee3f848eb737fed6a1b0b564d5d6ac411943135ba1fd13ab7"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-fixtures.mjs",
+      "bytes": 2307,
+      "sha256": "8cfb4e87e88c4a92f82cd591df6335afbef69a51bbea5990497f75c5c2cdac20"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-fixtures.d.mts",
+      "bytes": 430,
+      "sha256": "4f410187f8166530c9a381321ac1700a57f9b480a4a9c98b3a93fec765aea5fb"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-pixels.mjs",
+      "bytes": 9127,
+      "sha256": "87ae7ab012d06ec807eb333e51b7ceb20afb7111ae25bff193c433dec2f9983c"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-pixels.d.mts",
+      "bytes": 1513,
+      "sha256": "3db104bcef0c998d87e961630b2df64ed965c6ccf4ba0242cacc7d6acd0ed112"
+    },
+    {
+      "path": "tests/raycast-native-artwork-proof.test.ts",
+      "bytes": 1622,
+      "sha256": "495f7cee2ba5ffe6fd1ab4a6cf0ac0aa3f166dbe3bfca33cfdbe9cdffd046556"
+    },
+    {
+      "path": "tests/raycast-native-artwork-fixtures.test.ts",
+      "bytes": 5430,
+      "sha256": "78b5321fecbfb06e5301da9d51ffc1a10cfa3fcfd974b6c59d80503f18a490c1"
+    },
+    {
+      "path": "tests/raycast-native-artwork-pixels.test.ts",
+      "bytes": 7222,
+      "sha256": "04055c77cd87f8091fbae6fe599b363be5e9d91c6ec2288a84f5a7b56f6c30e6"
+    }
+  ],
+  "deltaReview": {
+    "mixedBatchHelper": "The source now runs an 8-job mixed batch before failures and again after malformed decode, missing symbol, and fast argument refusals; each batch verifies eight admitted jobs settle and both ninth-job calls are refused. The bounded total is 40 queued jobs with peak concurrency 8.",
+    "glyphClaim": "symbolGlyphIdentityVerified is explicitly false. The pixel assertions cover configured tint, tile extent, white center, and transparent corner; they do not prove exact star.fill silhouette or general symbol-name fidelity.",
+    "mixedPixels": "Mixed-batch outputs are checked for successful settlement and valid 80x80 PNG framing; pixel semantics are checked on the sequential artwork and 18 palette outputs, not independently on each mixed output."
+  },
+  "notes": [
+    "The artwork-only branch remains exclusive and rejects disposable installation before package reads. The serialized Main function checks macOS/Electron Main before filesystem access, pins the canonical regular addon with a no-follow open and bounded identity/SHA-256 checks, and bounds fixture, palette, job, and PNG sizes.",
+    "The parent rechecks returned PNG bytes and hashes before renderer decode. Renderer analysis stays off-DOM on an sRGB canvas; it checks asymmetric artwork colors, trim/centering, transparency, and all 18 configured tint samples. No new dependency or unbounded work was introduced.",
+    "Evidence remains limited to four generated PNG inputs and the 18 configured tint values. Full native artwork matrix, cancellation, and pending-environment teardown remain unverified. The reviewer did not run tests, compile, query processes, execute native code, or launch the app. The reported focused 60/60 and 12/12 type checks were not independently rerun."
+  ]
+}

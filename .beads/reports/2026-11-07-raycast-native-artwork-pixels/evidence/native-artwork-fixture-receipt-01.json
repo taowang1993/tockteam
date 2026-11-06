@@ -1,0 +1,85 @@
+{
+  "schema": "native-artwork-fixture-tdd-receipt/v1",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "nodeVersion": "v24.20.0",
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-fixtures.mjs",
+      "bytes": 2307,
+      "sha256": "8cfb4e87e88c4a92f82cd591df6335afbef69a51bbea5990497f75c5c2cdac20"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-fixtures.d.mts",
+      "bytes": 364,
+      "sha256": "d2e1cb381764d3e9351143362a0df9b8b0be08c368dcfa9f75bf891145a518bf"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-fixtures.test.ts",
+      "bytes": 5281,
+      "sha256": "82ceb91dfba208c91c6dd2410003275eed3019d75b63e8b9dceea8e293c47c7b"
+    }
+  ],
+  "red": {
+    "command": "node --test --test-concurrency=1 tests/raycast-native-artwork-fixtures.test.ts",
+    "exitCode": 1,
+    "tests": 1,
+    "fail": 1,
+    "intendedFailure": "Not implemented",
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-fixture-red-01.log",
+      "bytes": 921,
+      "sha256": "23a3733e6c1f8ce7c009984ec59a4eeb7ae510285fddc6155259d67073d42071"
+    }
+  },
+  "green": {
+    "command": "node --test --test-concurrency=1 tests/raycast-native-artwork-fixtures.test.ts",
+    "exitCode": 0,
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-fixture-green-01.log",
+      "bytes": 2565,
+      "sha256": "a40de3042ff4c5b4b5f8d86c3a59ee8fc955b62605bb3273b0f9326b84e5bdff"
+    },
+    "note": "The log preserves the initial padded-test coordinate correction failure and both subsequent passing focused reruns."
+  },
+  "returnedFixtures": [
+    {
+      "id": "asymmetric-tight",
+      "width": 12,
+      "height": 20,
+      "pngBytes": 111,
+      "pngSha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+    },
+    {
+      "id": "asymmetric-padded",
+      "width": 30,
+      "height": 40,
+      "pngBytes": 135,
+      "pngSha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+    },
+    {
+      "id": "transparent-blank",
+      "width": 8,
+      "height": 8,
+      "pngBytes": 83,
+      "pngSha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+    },
+    {
+      "id": "malformed-decode",
+      "width": 12,
+      "height": 20,
+      "pngBytes": 58,
+      "pngSha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+    }
+  ],
+  "checks": [
+    "Independent test parser verifies PNG signature, chunk CRCs, IHDR dimensions and format, sRGB intent 0, filter-0 rows, and bounded inflateSync output.",
+    "Quadrant colors and padded placement, transparent-zero outside pixels, blank transparency, and CRC-valid no-IDAT malformed PNG are asserted.",
+    "Repeated calls return fresh arrays, records, and mutable PNG buffers."
+  ],
+  "limits": [
+    "Pure fixture generation and focused Node test only. No native decoder, app, build, or OS process checks."
+  ]
+}

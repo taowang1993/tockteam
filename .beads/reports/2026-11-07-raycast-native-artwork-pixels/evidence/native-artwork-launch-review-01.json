@@ -1,0 +1,126 @@
+{
+  "schema": "private-native-artwork-launch-review/v1",
+  "scopePin": {
+    "name": "native-artwork-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-scope-01.json",
+    "bytes": 35001,
+    "sha256": "699a96d6aeee682958140fdbd49b124a704e51c60cd58d40368d8ddaa469538c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594096",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35001",
+      "mtimeNs": "1793990732321900422",
+      "ctimeNs": "1793990732321900422"
+    }
+  },
+  "wrapper": {
+    "name": "native-artwork-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-launch-01.mjs",
+    "bytes": 8319,
+    "sha256": "74d60b58ebc0d9fb73b85440937b0886444d1e831efee6785b18d60f00edd5da",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594097",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8319",
+      "mtimeNs": "1793990732327196110",
+      "ctimeNs": "1793990732327196110"
+    }
+  },
+  "controller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+    "bytes": 8138,
+    "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524619061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8138",
+      "mtimeNs": "1793942367100085034",
+      "ctimeNs": "1793942367100085034"
+    }
+  },
+  "rootReview": {
+    "name": "native-artwork-launch-root-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-launch-root-review-01.json",
+    "bytes": 2330,
+    "sha256": "b695d5dee203a15297901ed60209ab7c4682b18288e8f9e7e5b952c04f2b11fd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594278",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2330",
+      "mtimeNs": "1793991091322808922",
+      "ctimeNs": "1793991091322808922"
+    }
+  },
+  "independentReview": {
+    "name": "native-artwork-launch-independent-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-launch-independent-review-01.json",
+    "bytes": 5268,
+    "sha256": "83bae8660217ed83d931f8683d632951405ccfcc1e1fb3bfa64ea9f10a27bd9f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594600",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5268",
+      "mtimeNs": "1793991264292638852",
+      "ctimeNs": "1793991264292638852"
+    }
+  },
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "appLaunchGo": true,
+  "singleUse": true,
+  "ownInactiveAppOnly": true,
+  "securityAgentStopRequired": true,
+  "preserveHome": true,
+  "systemInstallation": false,
+  "globalInput": false,
+  "wholeGoalComplete": false,
+  "fullNativeArtworkMatrix": false,
+  "sourceRevision": "d44b4c58389ef39db62cb58900c0afa96856218b",
+  "expected": {
+    "sourceAsar": "5fd038787bc1aea4322075ab993d7a81734d59ef6e023eedf8044de84f943e03",
+    "nativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "bundleSha256": "960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8",
+    "nativeABI": 6,
+    "nativeConstructorCloses": 2,
+    "sessions": 2,
+    "captures": 0,
+    "extensionInstalls": 0,
+    "extensionExecutions": 0,
+    "nativeMenuApply": false,
+    "nativeDrawing": true,
+    "installed": false,
+    "nativeInputs": 4,
+    "nativeOutputPngs": 21,
+    "paletteColors": 18,
+    "mixedBatches": 2,
+    "nativeQueuedJobs": 40,
+    "nativeSharedSlots": 8,
+    "ninthSymbolAndArtworkRefusedInBothBatches": true,
+    "malformedDecodeRejected": true,
+    "missingSymbolRejected": true,
+    "fullCapacityRecoveredAfterFailures": true,
+    "originalPngOrientationAndTrimPixelChecks": true,
+    "symbolTileAndCenterPixelChecks": true,
+    "symbolGlyphIdentityVerified": false,
+    "mixedOutputPixelIdentityVerified": false,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "wholeBuildCurrentHeadClaimed": false,
+    "wholeGoalComplete": false
+  }
+}

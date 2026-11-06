@@ -1,0 +1,10 @@
+✔ native artwork proof selects its own scene without combining app effects (1.001333ms)
+✔ native artwork proof refuses plain Node before reading the native file (0.097458ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.821625

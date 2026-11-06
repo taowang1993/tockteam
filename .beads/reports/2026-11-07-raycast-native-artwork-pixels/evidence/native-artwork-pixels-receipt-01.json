@@ -1,0 +1,83 @@
+{
+  "schema": "native-artwork-pixel-assessor-tdd-receipt/v1",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "nodeVersion": "v24.20.0",
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-pixels.mjs",
+      "bytes": 9127,
+      "sha256": "87ae7ab012d06ec807eb333e51b7ceb20afb7111ae25bff193c433dec2f9983c"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-pixels.d.mts",
+      "bytes": 1513,
+      "sha256": "3db104bcef0c998d87e961630b2df64ed965c6ccf4ba0242cacc7d6acd0ed112"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-pixels.test.ts",
+      "bytes": 6050,
+      "sha256": "595aacbfabbcaa902b40b81ea7e152f53f9fffa47a2d6d68844188f7502809f5"
+    }
+  ],
+  "red": {
+    "command": "node --test --test-concurrency=1 tests/raycast-native-artwork-pixels.test.ts",
+    "exitCode": 1,
+    "tests": 1,
+    "fail": 1,
+    "intendedFailure": "Missing expected exception from the empty assessor stub",
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-pixels-red-01.log",
+      "bytes": 967,
+      "sha256": "d01ab0b49f3778a69456774d8ae4eab93fb1a7f62c2929e54c20f00e62c09ec8"
+    }
+  },
+  "green": {
+    "command": "node --test --test-concurrency=1 tests/raycast-native-artwork-pixels.test.ts",
+    "exitCode": 0,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-pixels-green-01.log",
+      "bytes": 32221,
+      "sha256": "f2cf2eacf16e96f2b485ca775b224f95cd975a10754058937952202d49aec95e"
+    },
+    "note": "Log retains intermediate synthetic-row corrections; final named run passed."
+  },
+  "assessmentReturn": {
+    "passed": true,
+    "paletteCount": 18,
+    "artworkBounds": {
+      "asymmetric-tight": {
+        "left": 21,
+        "top": 9,
+        "right": 58,
+        "bottom": 70
+      },
+      "asymmetric-padded": {
+        "left": 21,
+        "top": 9,
+        "right": 58,
+        "bottom": 70
+      }
+    },
+    "symbolExtentRange": {
+      "min": 68,
+      "max": 68
+    },
+    "tolerance": 2
+  },
+  "assessmentInput": {
+    "rowCount": 21,
+    "paletteCount": 18,
+    "allArtworkRowsHaveSameTrimmedOutputSha": true
+  },
+  "browserSamplerCoverage": "Unverified; inspectNativeArtworkImages was not executed in a browser; Root guarded-app integration remains required.",
+  "checks": [
+    "TDD red orientation test failed against stub; minimum orientation guard made it pass.",
+    "Assessor tests cover all 21 expected rows, trimmed-output SHA equality, ID/hash/geometry/blank/color/sRGB/palette failures, and returned summary."
+  ],
+  "limits": [
+    "Synthetic rows exercise only the Node assessor. No browser mocks, native loads, app, build, or OS process checks."
+  ]
+}

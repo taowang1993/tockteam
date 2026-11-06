@@ -1,0 +1,11 @@
+{
+  "preparationReturn": {
+    "chunk_id": "420950",
+    "wall_time_seconds": 0.491091334,
+    "exit_code": 1,
+    "original_token_count": 135,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(bytes.length<=65536)\n\n    at saveNew (file:///Users/taowang/projects/tockteam/[eval1]:59:9)\n    at file:///Users/taowang/projects/tockteam/[eval1]:93:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "reason": "Original allowlist copied successfully; inventory save refused duplicated source-pin JSON exceeding64KiB before creating inventory. No app rerun, producer replay or existing artifact overwrite. Root independently verified every copied byte against original source and exact namespace before creating compact inventory.",
+  "appNativeResultUnchanged": true
+}

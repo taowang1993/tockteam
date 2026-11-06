@@ -1,0 +1,82 @@
+{
+  "schema": "private-native-artwork-publication-independent-review/v1",
+  "reviewedAt": "2026-11-07",
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "disposition": "no material publication findings",
+  "materialFindingCount": 0,
+  "findings": [],
+  "pins": {
+    "inventory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-publication-inventory-01.json",
+      "bytes": 40262,
+      "sha256": "b2921ddb230ea239eb7b6ed91c402ddca9a46643d3010384a7894d62276304f9"
+    },
+    "report": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-native-artwork-pixels/report.md",
+      "bytes": 5109,
+      "sha256": "ffb9bf76f721cee04a997796436cfbc1b08cfeb018bdaa3d598fd72c53ee00ab"
+    },
+    "finalManifest": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-native-artwork-pixels/final-manifest.json",
+      "bytes": 16809,
+      "sha256": "7b5452bd0a1ae0a0c0bb0a760eaf62d1077992a02af8a8761af96afff0b35eac"
+    },
+    "consumerResult": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-native-artwork-pixels/evidence/consumer-result.json",
+      "bytes": 79009,
+      "sha256": "9c5fe064acefb6ce52831b6cadb7bee65e70fc585251b16a14ea340009e00a80"
+    },
+    "supervisorResult": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-native-artwork-pixels/evidence/supervisor-result.json",
+      "bytes": 27127,
+      "sha256": "8fd12163bf3adc2ca3ff5eca60846f064b351792579ca375dcde50352df2a261"
+    },
+    "rootAdmission": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-native-artwork-pixels/evidence/root-admission.json",
+      "bytes": 17703,
+      "sha256": "30b3dd4e054256d8018cfd045afcd8a2597d6f80ff517371893a240fd7a3e680"
+    }
+  },
+  "verified": {
+    "inventoryMatchesPublication": true,
+    "manifestFileCount": 95,
+    "manifestBytes": 3790224,
+    "inventoryFileCountIncludingManifest": 96,
+    "inventoryBytes": 3807033,
+    "reportShaMatchesManifest": true,
+    "rawConsumerPublication": false,
+    "originalManifestPreserved": true,
+    "sourceRevision": "d44b4c58389ef39db62cb58900c0afa96856218b",
+    "consumerChecksAndCleanupPassed": true,
+    "allFivePayloadIntegrityFlagsPassed": true,
+    "protectedFilesChanged": 0,
+    "remainingOwnedProcesses": 0,
+    "unownedMarkerMatches": 0,
+    "securityAgentAppeared": false,
+    "cleanQuits": 2,
+    "queuedJobs": 40,
+    "peakQueuedJobs": 8,
+    "mixedBatches": 2,
+    "mixedOutputHashesComparedPosthoc": 16,
+    "mixedOutputPixelSamplerReplayed": false,
+    "observedProcessCounts": {
+      "consumer": 79,
+      "supervisor": 51,
+      "overlap": 17,
+      "distinctUnion": 113,
+      "countsSummedAsIndependentActors": false
+    },
+    "mainDiagnosticsAreExplicitlyDisclosed": true,
+    "wholeGoalComplete": false
+  },
+  "limits": [
+    "This review checked saved publication metadata and reports only; it did not rerun tests, native code, the app, or process checks.",
+    "Exact system-glyph identity, full artwork compatibility, cancellation, pending-environment teardown, and the whole compatibility goal remain unverified.",
+    "The two Main diagnostic warnings per session are preserved and disclosed; no app-wide diagnostic-free claim is made."
+  ]
+}

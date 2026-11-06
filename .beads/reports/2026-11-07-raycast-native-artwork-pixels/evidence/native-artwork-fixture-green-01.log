@@ -1,0 +1,72 @@
+✔ creates the asymmetric tight PNG with the requested four quadrant colors (1.950875ms)
+✖ creates the padded and blank fixtures with transparent zero-alpha pixels (0.906708ms)
+✔ creates a CRC-valid header-only malformed PNG for native decoder rejection (0.218666ms)
+✔ returns fresh arrays and independent mutable PNG buffers on every call (0.315ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.705583
+
+✖ failing tests:
+
+test at tests/raycast-native-artwork-fixtures.test.ts:67:1
+✖ creates the padded and blank fixtures with transparent zero-alpha pixels (0.906708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   240,
+      16,
+      32,
+  -   240,
+      255
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-artwork-fixtures.test.ts:78:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 240, 16, 32, 255 ],
+    expected: [ 16, 32, 240, 255 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+EXIT_CODE=1
+CORRECTED GREEN RERUN
+✔ creates the asymmetric tight PNG with the requested four quadrant colors (1.73125ms)
+✔ creates the padded and blank fixtures with transparent zero-alpha pixels (0.6175ms)
+✔ creates a CRC-valid header-only malformed PNG for native decoder rejection (0.261084ms)
+✔ returns fresh arrays and independent mutable PNG buffers on every call (0.326375ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.055083
+EXIT_CODE=0
+FINAL GREEN AFTER MALFORMED IHDR ASSERTION
+✔ creates the asymmetric tight PNG with the requested four quadrant colors (1.681792ms)
+✔ creates the padded and blank fixtures with transparent zero-alpha pixels (0.596375ms)
+✔ creates a CRC-valid header-only malformed PNG for native decoder rejection (0.272166ms)
+✔ returns fresh arrays and independent mutable PNG buffers on every call (0.325958ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.300584
+EXIT_CODE=0

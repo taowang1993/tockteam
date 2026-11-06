@@ -1,0 +1,120 @@
+{
+  "schema": "private-native-artwork-launch-independent-review/v1",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "sourceRevision": "d44b4c58389ef39db62cb58900c0afa96856218b",
+  "scopePin": {
+    "name": "native-artwork-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-scope-01.json",
+    "bytes": 35001,
+    "sha256": "699a96d6aeee682958140fdbd49b124a704e51c60cd58d40368d8ddaa469538c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594096",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35001",
+      "mtimeNs": "1793990732321900422",
+      "ctimeNs": "1793990732321900422"
+    }
+  },
+  "wrapperPin": {
+    "name": "native-artwork-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-launch-01.mjs",
+    "bytes": 8319,
+    "sha256": "74d60b58ebc0d9fb73b85440937b0886444d1e831efee6785b18d60f00edd5da",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594097",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8319",
+      "mtimeNs": "1793990732327196110",
+      "ctimeNs": "1793990732327196110"
+    }
+  },
+  "controller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs",
+    "bytes": 8138,
+    "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524619061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8138",
+      "mtimeNs": "1793942367100085034",
+      "ctimeNs": "1793942367100085034"
+    }
+  },
+  "worker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs",
+    "bytes": 1571,
+    "sha256": "a6284fcff9433863955748c31459df46656effe2b1c8e0090ddc26b295c298b0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524550693",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1571",
+      "mtimeNs": "1793942070560124147",
+      "ctimeNs": "1793942070560124147"
+    }
+  },
+  "sourceReviewPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-source-review-02.json",
+    "bytes": 3806,
+    "sha256": "306d543143659148adcbc82f2d3e7ee1979bfe725a56cd89d2973776952d7d2c"
+  },
+  "packageProofPin": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+    "bytes": 2878,
+    "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39"
+  },
+  "scopeReviewGo": true,
+  "appLaunchGo": true,
+  "materialFindings": 0,
+  "findings": [],
+  "systemInstallation": false,
+  "globalInput": false,
+  "wholeGoalComplete": false,
+  "checks": {
+    "artworkOnlySceneExclusiveAndUninstalled": true,
+    "freshPrivateRootAndPrivateTmpBound": true,
+    "homePreservedAndMockKeychainRouteReused": true,
+    "sameSignedPrivatePackageAndCurrentSourceInputsBound": true,
+    "inactiveOwnAppAndOwnedCdpRoute": true,
+    "securityAgentMonitoringAndOwnedCleanupRequired": true,
+    "noExtensionInstallationOrExecution": true,
+    "noNativeMenuApplyOrGlobalInput": true,
+    "zeroScreenshotCaptureExpected": true,
+    "boundedNativeJobsAndPngArtifacts": true,
+    "cancellationAndPendingEnvironmentTeardownRemainUnverified": true
+  },
+  "limits": {
+    "sessions": 2,
+    "captures": 0,
+    "nativeQueuedJobs": 40,
+    "nativePeakPendingJobs": 8,
+    "inputPngFiles": 4,
+    "outputPngFiles": 21,
+    "maximumPngBytes": 65536,
+    "rendererDecodedImageLimit": 24,
+    "symbolGlyphIdentityVerified": false,
+    "mixedOutputPixelIdentityVerified": false,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "wholeGoalComplete": false
+  },
+  "details": [
+    "The scope selects only --artwork-only, rejects disposable installation before package reads, pins the current source review and source files, and binds the signed private package result. The separate wrapper verifies the exact scope name/path/bytes/hash/identity, fixed Node runtime, closed environment, clean source revision, private root identity, and empty TMPDIR before invoking the already reviewed controller/worker.",
+    "The app route is the existing signed private copy, launched inactive with app-scoped CDP and HOME preserved. The requested flow has two sessions, pre-entry native constructor-close probes, no extension installation or command execution, no screenshots, and offscreen artwork/symbol jobs only. SecurityAgent monitoring, phase checkpoints, and process cleanup remain required.",
+    "Work is bounded to 40 queued native jobs with peak 8, four input and 21 output PNGs capped at 65536 bytes each, and at most 24 renderer decodes. Pixel claims remain limited to the reviewed palette/artwork checks; glyph identity, mixed-output pixel identity, cancellation, pending-environment teardown, full native matrix, and whole-goal completion are false.",
+    "This is a technical scope review and recommendation for Root's separate single-use GO record. No app was launched and no tests, package traversal, or process queries were performed by this reviewer."
+  ]
+}

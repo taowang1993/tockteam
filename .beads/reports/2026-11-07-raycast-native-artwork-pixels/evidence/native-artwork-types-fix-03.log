@@ -1,0 +1,22 @@
+✔ creates the asymmetric tight PNG with the requested four quadrant colors (1.806667ms)
+✔ creates the padded and blank fixtures with transparent zero-alpha pixels (0.685792ms)
+✔ creates a CRC-valid header-only malformed PNG for native decoder rejection (0.283666ms)
+✔ returns fresh arrays and independent mutable PNG buffers on every call (0.336833ms)
+✔ rejects symbol artwork whose sampled quadrant orientation is flipped (1.314583ms)
+✔ accepts the full three-artwork and 18-symbol palette (0.562417ms)
+✔ rejects different native-output hashes for trimmed identical artwork (0.303708ms)
+✔ rejects missing, duplicate, and extra output rows (0.220041ms)
+✔ rejects miscentered or incorrectly sized alpha geometry (0.298083ms)
+✔ requires the blank output to be all transparent with null bounds (0.153375ms)
+✔ rejects wrong artwork colors, symbol colors, and non-sRGB rows (0.258875ms)
+✔ rejects malformed palette colors and missing palette entries (0.079916ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.036
+
+EXIT_CODE=0

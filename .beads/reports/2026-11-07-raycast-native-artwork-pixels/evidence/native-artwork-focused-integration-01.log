@@ -1,0 +1,75 @@
+✔ creates the asymmetric tight PNG with the requested four quadrant colors (1.616958ms)
+✔ creates the padded and blank fixtures with transparent zero-alpha pixels (0.57875ms)
+✔ creates a CRC-valid header-only malformed PNG for native decoder rejection (0.2855ms)
+✔ returns fresh arrays and independent mutable PNG buffers on every call (0.3485ms)
+✔ rejects symbol artwork whose sampled quadrant orientation is flipped (1.354917ms)
+✔ accepts the full three-artwork and 18-symbol palette (0.71975ms)
+✔ rejects different native-output hashes for trimmed identical artwork (0.422708ms)
+✔ rejects missing, duplicate, and extra output rows (0.293292ms)
+✔ rejects miscentered or incorrectly sized alpha geometry (0.366917ms)
+✔ requires the blank output to be all transparent with null bounds (0.170875ms)
+✔ rejects wrong artwork colors, symbol colors, and non-sRGB rows (0.352458ms)
+✔ rejects malformed palette colors and missing palette entries (0.260875ms)
+✔ native artwork proof selects its own scene without combining app effects (1.095ms)
+✔ native artwork proof refuses plain Node before reading the native file (0.241542ms)
+✔ native artwork CLI rejects installation before reading a package or launching an app (288.556666ms)
+✔ packaged symbol job proof refuses plain Node before reading files (0.608583ms)
+✔ packaged icon editor proof selects an exclusive scene before launching (0.86725ms)
+✔ packaged image proof selects an exclusive scene before launching (0.235125ms)
+✔ private Mac installation preserves its source and profile through reinstall and forced rollback (33.457166ms)
+▶ private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+  ✔ non-private root (1.833125ms)
+  ✔ symlink root (1.5565ms)
+  ✔ replaced owner root (2.483959ms)
+✔ private installation rejects non-private, symlinked, or replaced owner roots before touching their data (6.113708ms)
+▶ private installation refuses foreign Applications and Backups entries without deleting them
+  ✔ Applications entry (7.475208ms)
+  ✔ Backups entry (14.543166ms)
+✔ private installation refuses foreign Applications and Backups entries without deleting them (22.22675ms)
+▶ private installation validates source and installed ASAR before reinstall or removal
+  ✔ source payload (14.696542ms)
+  ✔ installed payload (7.218875ms)
+✔ private installation validates source and installed ASAR before reinstall or removal (22.154041ms)
+✔ a failed bundle copy preserves the existing private installation and profile (9.3145ms)
+✔ aborting an in-flight bundle copy waits for transaction settlement before owned removal (12.670875ms)
+✔ aborting final validation rolls back to the original private installation (13.55125ms)
+✔ owned removal excludes a new install while its destination validation is pending (8.181167ms)
+✔ packaged native loader refuses plain Node before reading files or scheduling app work (0.151583ms)
+✔ packaged proof progress records phases and detects only new SecurityAgent identities (1.280625ms)
+✔ packaged proof progress preserves a replaced evidence root (0.899584ms)
+✔ packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite (0.595875ms)
+✔ packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up (0.750292ms)
+✔ packaged proof finalization waits for cleanup and preserves an existing terminal receipt (0.396208ms)
+▶ packaged proof finalization refuses replaced evidence roots after completing process stop
+  ✔ directory (0.811709ms)
+  ✔ symlink (0.814083ms)
+✔ packaged proof finalization refuses replaced evidence roots after completing process stop (1.722292ms)
+▶ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+  ✔ the supervisor stop sees the already persisted event (0.457041ms)
+  ✔ a receipt write failure still interrupts and reaches supervised stop (0.368833ms)
+✔ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt (1.293042ms)
+✔ packaged outer supervision records the consumer phase before stopping during final cleanup (3.175791ms)
+✔ packaged outer supervision keeps recording while a failed consumer stops (21.560959ms)
+▶ packaged outer supervision retains inspection failures when cleanup is absent or fails
+  ✔ omitted / during-stop (20.352416ms)
+  ✔ omitted / terminal-only (0.769209ms)
+  ✔ throws / during-stop (21.506084ms)
+  ✔ throws / terminal-only (0.795042ms)
+✔ packaged outer supervision retains inspection failures when cleanup is absent or fails (43.690875ms)
+▶ packaged cleanup failures still stop and cannot become a successful result
+  ✔ undefined (0.093917ms)
+  ✔ Error: Cleanup failed (0.041292ms)
+✔ packaged cleanup failures still stop and cannot become a successful result (0.240375ms)
+✔ packaged outer interruption preserves process evidence when its consumer phase is unreadable (0.369041ms)
+✔ packaged fault recorder preserves fatal exception behavior (22.554417ms)
+✔ packaged Desktop proof accepts only pinned private app evidence (3.827959ms)
+✔ packaged Desktop proof accepts and strictly validates private signed-copy evidence (4.573833ms)
+✔ packaged protected-file enumeration includes sorted regular files and skips links (1.589958ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1255.688458

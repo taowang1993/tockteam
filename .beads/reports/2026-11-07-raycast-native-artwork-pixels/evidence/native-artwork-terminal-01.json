@@ -1,0 +1,36 @@
+{
+  "scopePin": {
+    "name": "native-artwork-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-scope-01.json",
+    "bytes": 35001,
+    "sha256": "699a96d6aeee682958140fdbd49b124a704e51c60cd58d40368d8ddaa469538c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594096",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35001",
+      "mtimeNs": "1793990732321900422",
+      "ctimeNs": "1793990732321900422"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-artwork-supervision.noindex-6CP8aI/supervisor-result.json",
+    "bytes": 27127,
+    "sha256": "8fd12163bf3adc2ca3ff5eca60846f064b351792579ca375dcde50352df2a261",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525597466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27127",
+      "mtimeNs": "1793991508565899990",
+      "ctimeNs": "1793991508565899990"
+    }
+  },
+  "complete": true,
+  "finishedAt": "2026-11-06T18:58:28.785Z",
+  "externalToolExitZeroStillRequired": true,
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}

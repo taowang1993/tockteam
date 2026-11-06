@@ -1,0 +1,66 @@
+{
+  "schema": "native-artwork-source-review/v1",
+  "head": "57c7171e",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "prelaunchDisposition": "source-review-complete-no-material-findings",
+  "launchApproval": false,
+  "remainingFindings": [],
+  "reviewedPins": [
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 42521,
+      "sha256": "fcf86fd24b19bd59311f76bdda1446d842becb421e5999d192348ed7d26ff284"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-proof-scene.mjs",
+      "bytes": 12866,
+      "sha256": "42ca56cc85100015ce58b21c8962673adbe7429675a33ad90005aecade452b59"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-fixtures.mjs",
+      "bytes": 2307,
+      "sha256": "8cfb4e87e88c4a92f82cd591df6335afbef69a51bbea5990497f75c5c2cdac20"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-fixtures.d.mts",
+      "bytes": 430,
+      "sha256": "4f410187f8166530c9a381321ac1700a57f9b480a4a9c98b3a93fec765aea5fb"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-pixels.mjs",
+      "bytes": 9127,
+      "sha256": "87ae7ab012d06ec807eb333e51b7ceb20afb7111ae25bff193c433dec2f9983c"
+    },
+    {
+      "path": "scripts/raycast-native-artwork-pixels.d.mts",
+      "bytes": 1513,
+      "sha256": "3db104bcef0c998d87e961630b2df64ed965c6ccf4ba0242cacc7d6acd0ed112"
+    },
+    {
+      "path": "tests/raycast-native-artwork-proof.test.ts",
+      "bytes": 1622,
+      "sha256": "495f7cee2ba5ffe6fd1ab4a6cf0ac0aa3f166dbe3bfca33cfdbe9cdffd046556"
+    },
+    {
+      "path": "tests/raycast-native-artwork-fixtures.test.ts",
+      "bytes": 5430,
+      "sha256": "78b5321fecbfb06e5301da9d51ffc1a10cfa3fcfd974b6c59d80503f18a490c1"
+    },
+    {
+      "path": "tests/raycast-native-artwork-pixels.test.ts",
+      "bytes": 7222,
+      "sha256": "04055c77cd87f8091fbae6fe599b363be5e9d91c6ec2288a84f5a7b56f6c30e6"
+    }
+  ],
+  "notes": [
+    "The scene keeps the artwork-only branch exclusive and rejects disposable installation before package reads. The serialized Main function checks macOS/Electron Main before filesystem access, pins the native file by canonical path, no-follow open, identity and bounded SHA-256 read, and bounds fixture, palette, job, and PNG sizes.",
+    "The parent rechecks returned PNG bytes and hashes before the renderer decodes them. Renderer analysis is off-DOM on an sRGB canvas; it checks asymmetric artwork colors, trim/centering, transparent output, and all 18 tint samples. No new dependency or unbounded loop was introduced.",
+    "The symbol assertions establish the star.fill job result, tinted tile size/color, white center, and transparent corner; they do not establish the exact glyph silhouette or general symbol-name fidelity. Treat symbol claims at that limited level.",
+    "The evidence is limited to four generated PNG inputs and the 18 configured tint values. Full native artwork matrix, cancellation, and pending-environment teardown remain unverified. This is a source review only: no native test, app launch, process query, compile, or test rerun was performed by the reviewer. The reported 60/60 focused checks and 12/12 type checks were not independently rerun."
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "schema": "private-native-artwork-root-admission/v1",
+  "sourceRevision": "d44b4c58389ef39db62cb58900c0afa96856218b",
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/result.json",
+    "bytes": 79009,
+    "sha256": "9c5fe064acefb6ce52831b6cadb7bee65e70fc585251b16a14ea340009e00a80",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525597465",
+      "uid": "501",
+      "mode": "33152",
+      "size": "79009",
+      "mtimeNs": "1793991508374305966",
+      "ctimeNs": "1793991508374305966"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-artwork-supervision.noindex-6CP8aI/supervisor-result.json",
+    "bytes": 27127,
+    "sha256": "8fd12163bf3adc2ca3ff5eca60846f064b351792579ca375dcde50352df2a261",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525597466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27127",
+      "mtimeNs": "1793991508565899990",
+      "ctimeNs": "1793991508565899990"
+    }
+  },
+  "externalNativeSession": {
+    "id": 20329,
+    "terminalExitCode": 0,
+    "retired": true,
+    "neverQueryAgain": true
+  },
+  "sessions": 2,
+  "cleanQuits": 2,
+  "nativeConstructorCloses": 2,
+  "extensionInstalls": 0,
+  "extensionExecutions": 0,
+  "captures": 0,
+  "inputPngs": 4,
+  "outputPngs": 21,
+  "queuedJobs": 40,
+  "peakQueuedJobs": 8,
+  "paletteColors": 18,
+  "pixels": {
+    "passed": true,
+    "paletteCount": 18,
+    "artworkBounds": {
+      "asymmetric-tight": {
+        "left": 21,
+        "top": 9,
+        "right": 58,
+        "bottom": 70
+      },
+      "asymmetric-padded": {
+        "left": 21,
+        "top": 9,
+        "right": 58,
+        "bottom": 70
+      }
+    },
+    "symbolExtentRange": {
+      "min": 68,
+      "max": 68
+    },
+    "tolerance": 2
+  },
+  "rootViewedAll21OriginalNativeOutputs": true,
+  "viewedOutputIds": [
+    "asymmetric-tight",
+    "asymmetric-padded",
+    "transparent-blank",
+    "symbol-slate",
+    "symbol-gray",
+    "symbol-zinc",
+    "symbol-brown",
+    "symbol-red",
+    "symbol-orange",
+    "symbol-amber",
+    "symbol-yellow",
+    "symbol-lime",
+    "symbol-green",
+    "symbol-mint",
+    "symbol-teal",
+    "symbol-cyan",
+    "symbol-blue",
+    "symbol-indigo",
+    "symbol-violet",
+    "symbol-purple",
+    "symbol-pink"
+  ],
+  "pngs": [
+    {
+      "id": "asymmetric-tight",
+      "file": "native-input-asymmetric-tight.png",
+      "bytes": 111,
+      "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-input-asymmetric-tight.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597264",
+        "uid": "501",
+        "mode": "33152",
+        "size": "111",
+        "mtimeNs": "1793991423957044576",
+        "ctimeNs": "1793991423957044576"
+      }
+    },
+    {
+      "id": "asymmetric-padded",
+      "file": "native-input-asymmetric-padded.png",
+      "bytes": 135,
+      "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-input-asymmetric-padded.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597265",
+        "uid": "501",
+        "mode": "33152",
+        "size": "135",
+        "mtimeNs": "1793991423960711302",
+        "ctimeNs": "1793991423960711302"
+      }
+    },
+    {
+      "id": "transparent-blank",
+      "file": "native-input-transparent-blank.png",
+      "bytes": 83,
+      "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-input-transparent-blank.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597266",
+        "uid": "501",
+        "mode": "33152",
+        "size": "83",
+        "mtimeNs": "1793991423965011004",
+        "ctimeNs": "1793991423965011004"
+      }
+    },
+    {
+      "id": "malformed-decode",
+      "file": "native-input-malformed-decode.png",
+      "bytes": 58,
+      "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-input-malformed-decode.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597267",
+        "uid": "501",
+        "mode": "33152",
+        "size": "58",
+        "mtimeNs": "1793991423968707523",
+        "ctimeNs": "1793991423968707523"
+      }
+    },
+    {
+      "id": "asymmetric-tight",
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "file": "native-output-asymmetric-tight.png",
+      "bytes": 657,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-asymmetric-tight.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597270",
+        "uid": "501",
+        "mode": "33152",
+        "size": "657",
+        "mtimeNs": "1793991424190682590",
+        "ctimeNs": "1793991424190682590"
+      }
+    },
+    {
+      "id": "asymmetric-padded",
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "file": "native-output-asymmetric-padded.png",
+      "bytes": 657,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-asymmetric-padded.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597271",
+        "uid": "501",
+        "mode": "33152",
+        "size": "657",
+        "mtimeNs": "1793991424194810871",
+        "ctimeNs": "1793991424194810871"
+      }
+    },
+    {
+      "id": "transparent-blank",
+      "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+      "file": "native-output-transparent-blank.png",
+      "bytes": 286,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-transparent-blank.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597272",
+        "uid": "501",
+        "mode": "33152",
+        "size": "286",
+        "mtimeNs": "1793991424198811397",
+        "ctimeNs": "1793991424198811397"
+      }
+    },
+    {
+      "id": "symbol-slate",
+      "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+      "file": "native-output-symbol-slate.png",
+      "bytes": 1910,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-slate.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597273",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1910",
+        "mtimeNs": "1793991424202527208",
+        "ctimeNs": "1793991424202527208"
+      }
+    },
+    {
+      "id": "symbol-gray",
+      "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+      "file": "native-output-symbol-gray.png",
+      "bytes": 1908,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-gray.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597274",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1908",
+        "mtimeNs": "1793991424206743199",
+        "ctimeNs": "1793991424206743199"
+      }
+    },
+    {
+      "id": "symbol-zinc",
+      "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+      "file": "native-output-symbol-zinc.png",
+      "bytes": 1882,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-zinc.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597275",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1882",
+        "mtimeNs": "1793991424210727725",
+        "ctimeNs": "1793991424210727725"
+      }
+    },
+    {
+      "id": "symbol-brown",
+      "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+      "file": "native-output-symbol-brown.png",
+      "bytes": 1907,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-brown.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597276",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1907",
+        "mtimeNs": "1793991424216084498",
+        "ctimeNs": "1793991424216084498"
+      }
+    },
+    {
+      "id": "symbol-red",
+      "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+      "file": "native-output-symbol-red.png",
+      "bytes": 1847,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-red.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597277",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1847",
+        "mtimeNs": "1793991424219522468",
+        "ctimeNs": "1793991424219522468"
+      }
+    },
+    {
+      "id": "symbol-orange",
+      "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+      "file": "native-output-symbol-orange.png",
+      "bytes": 1881,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-orange.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597278",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1881",
+        "mtimeNs": "1793991424222586385",
+        "ctimeNs": "1793991424222586385"
+      }
+    },
+    {
+      "id": "symbol-amber",
+      "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+      "file": "native-output-symbol-amber.png",
+      "bytes": 1874,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-amber.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597279",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1874",
+        "mtimeNs": "1793991424226486867",
+        "ctimeNs": "1793991424226486867"
+      }
+    },
+    {
+      "id": "symbol-yellow",
+      "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+      "file": "native-output-symbol-yellow.png",
+      "bytes": 1883,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-yellow.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597280",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1883",
+        "mtimeNs": "1793991424230415350",
+        "ctimeNs": "1793991424230415350"
+      }
+    },
+    {
+      "id": "symbol-lime",
+      "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+      "file": "native-output-symbol-lime.png",
+      "bytes": 1929,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-lime.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597281",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1929",
+        "mtimeNs": "1793991424233582479",
+        "ctimeNs": "1793991424233582479"
+      }
+    },
+    {
+      "id": "symbol-green",
+      "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+      "file": "native-output-symbol-green.png",
+      "bytes": 1897,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-green.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597282",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1897",
+        "mtimeNs": "1793991424237414210",
+        "ctimeNs": "1793991424237414210"
+      }
+    },
+    {
+      "id": "symbol-mint",
+      "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+      "file": "native-output-symbol-mint.png",
+      "bytes": 1902,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-mint.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597283",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1902",
+        "mtimeNs": "1793991424240484669",
+        "ctimeNs": "1793991424240484669"
+      }
+    },
+    {
+      "id": "symbol-teal",
+      "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+      "file": "native-output-symbol-teal.png",
+      "bytes": 1898,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-teal.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597284",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1898",
+        "mtimeNs": "1793991424243445293",
+        "ctimeNs": "1793991424243445293"
+      }
+    },
+    {
+      "id": "symbol-cyan",
+      "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+      "file": "native-output-symbol-cyan.png",
+      "bytes": 1901,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-cyan.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597285",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1901",
+        "mtimeNs": "1793991424246672090",
+        "ctimeNs": "1793991424246672090"
+      }
+    },
+    {
+      "id": "symbol-blue",
+      "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+      "file": "native-output-symbol-blue.png",
+      "bytes": 1860,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-blue.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597286",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1860",
+        "mtimeNs": "1793991424250453902",
+        "ctimeNs": "1793991424250453902"
+      }
+    },
+    {
+      "id": "symbol-indigo",
+      "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+      "file": "native-output-symbol-indigo.png",
+      "bytes": 1882,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-indigo.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597287",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1882",
+        "mtimeNs": "1793991424253558238",
+        "ctimeNs": "1793991424253558238"
+      }
+    },
+    {
+      "id": "symbol-violet",
+      "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+      "file": "native-output-symbol-violet.png",
+      "bytes": 1840,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-violet.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597288",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1840",
+        "mtimeNs": "1793991424257550806",
+        "ctimeNs": "1793991424257550806"
+      }
+    },
+    {
+      "id": "symbol-purple",
+      "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+      "file": "native-output-symbol-purple.png",
+      "bytes": 1831,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-purple.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597289",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1831",
+        "mtimeNs": "1793991424260441885",
+        "ctimeNs": "1793991424260441885"
+      }
+    },
+    {
+      "id": "symbol-pink",
+      "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+      "file": "native-output-symbol-pink.png",
+      "bytes": 1860,
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/unpublished/native-output-symbol-pink.png",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525597290",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1860",
+        "mtimeNs": "1793991424263342048",
+        "ctimeNs": "1793991424263342048"
+      }
+    }
+  ],
+  "protectedFiles": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/protected-files.json",
+    "bytes": 3346478,
+    "sha256": "9a775feb6dc19f5e9890cc8c476369b69a0fb67169775532b5d32c9b200f3140",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525594670",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3346478",
+      "mtimeNs": "1793991389561827369",
+      "ctimeNs": "1793991389561827369"
+    },
+    "entries": 14275,
+    "unchanged": true
+  },
+  "payloadIntegrity": {
+    "asarUnchanged": true,
+    "nativeUnchanged": true,
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "sourceBundleMatches": true
+  },
+  "processObservations": {
+    "consumer": 79,
+    "supervisor": 51,
+    "intersection": 17,
+    "distinctObservedUnion": 113,
+    "countsNotSummed": true,
+    "consumerRemaining": 0,
+    "supervisorStopped": true
+  },
+  "securityAgentAppeared": false,
+  "launcherErrors": [],
+  "failedRequests": [],
+  "mainDiagnostics": [
+    {
+      "session": 1,
+      "themeSyncMissingHandler": 1,
+      "desktopDispatchUnavailable": 1,
+      "rawOutputPreservedInConsumer": true
+    },
+    {
+      "session": 2,
+      "themeSyncMissingHandler": 1,
+      "desktopDispatchUnavailable": 1,
+      "rawOutputPreservedInConsumer": true
+    }
+  ],
+  "mainDiagnosticFreeClaimed": false,
+  "mainThemeSyncDiagnosticUnclassified": true,
+  "posthocMixedOutputHashesMatchAll16RetainedSequentialPngs": true,
+  "mixedOutputSemanticPixelSamplerReplayed": false,
+  "fullNativeArtworkMatrix": false,
+  "symbolGlyphIdentityVerified": false,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "wholeGoalComplete": false,
+  "publicationPerformed": false
+}

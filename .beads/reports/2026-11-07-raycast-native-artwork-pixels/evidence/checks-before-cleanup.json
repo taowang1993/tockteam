@@ -1,0 +1,2020 @@
+{
+  "startedAt": "2026-11-06T18:56:29.562Z",
+  "sourceRevision": "d44b4c58389ef39db62cb58900c0afa96856218b",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json",
+    "sha256": "15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "5fd038787bc1aea4322075ab993d7a81734d59ef6e023eedf8044de84f943e03",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3101943222
+    }
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": true,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 86436,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=58184",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-06T18:56:57.364Z",
+        "focusReadyAfterMs": 811,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "afterNativeOnly": {
+        "checkpoint": "after-native-only-check",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:58185/daf09f0d-b58b-4c95-ab41-33b4c373a643\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:58185/daf09f0d-b58b-4c95-ab41-33b4c373a643\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:58184/devtools/browser/c82d86a7-7772-4408-8cec-76e62d92af89\nDebugger attached.\nDebugger ending on ws://127.0.0.1:58185/daf09f0d-b58b-4c95-ab41-33b4c373a643\nFor help, see: https://nodejs.org/en/docs/inspector\nError occurred in handler for 'launcher:theme-sync': Error: No handler registered for 'launcher:theme-sync'\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116164)\n    at Session.emit (node:events:509:28)\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:110985:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111089:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "rootPid": 87605,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=58282",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-06T18:57:42.855Z",
+        "focusReadyAfterMs": 929,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/placement-2.json",
+      "focus": {
+        "checkpoint": "ready-2",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "succeeded": true,
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+        "abiVersion": 6,
+        "constructorClosed": true,
+        "visibleMenuCreated": false,
+        "globalInputPosted": false
+      },
+      "afterNativeOnly": {
+        "checkpoint": "after-native-only-reopen",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:58283/f9b9c3d0-29cc-493b-94f5-404e2d2d8356\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:58283/f9b9c3d0-29cc-493b-94f5-404e2d2d8356\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:58282/devtools/browser/1f6b33ea-f6cd-44d7-990e-34d75fea5134\nError occurred in handler for 'launcher:theme-sync': Error: No handler registered for 'launcher:theme-sync'\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116164)\n    at Session.emit (node:events:509:28)\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:110985:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111089:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          },
+          {
+            "id": 2,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            },
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              }
+            },
+            "readyToShow": true,
+            "closed": true
+          }
+        ]
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": false,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-06T18:56:29.604Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-06T18:56:29.636Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-06T18:56:57.334Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-06T18:57:03.914Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0004.json"
+    },
+    {
+      "phase": "native-artwork-first-state-check",
+      "sequence": 5,
+      "recordedAt": "2026-11-06T18:57:03.914Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0005.json"
+    },
+    {
+      "phase": "native-artwork-input-fixtures",
+      "sequence": 6,
+      "recordedAt": "2026-11-06T18:57:03.956Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0006.json"
+    },
+    {
+      "phase": "native-artwork-drawing-jobs",
+      "sequence": 7,
+      "recordedAt": "2026-11-06T18:57:03.972Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0007.json"
+    },
+    {
+      "phase": "native-artwork-output-pixels",
+      "sequence": 8,
+      "recordedAt": "2026-11-06T18:57:04.190Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0008.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 9,
+      "recordedAt": "2026-11-06T18:57:05.052Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0009.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 10,
+      "recordedAt": "2026-11-06T18:57:05.286Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0010.json"
+    },
+    {
+      "phase": "launch-2-bundle-validation",
+      "sequence": 11,
+      "recordedAt": "2026-11-06T18:57:05.286Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0011.json"
+    },
+    {
+      "phase": "launch-2-starting",
+      "sequence": 12,
+      "recordedAt": "2026-11-06T18:57:42.824Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0012.json"
+    },
+    {
+      "phase": "launch-2-ready",
+      "sequence": 13,
+      "recordedAt": "2026-11-06T18:57:47.579Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0013.json"
+    },
+    {
+      "phase": "native-artwork-reopen-state-check",
+      "sequence": 14,
+      "recordedAt": "2026-11-06T18:57:47.580Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0014.json"
+    },
+    {
+      "phase": "launch-2-quitting",
+      "sequence": 15,
+      "recordedAt": "2026-11-06T18:57:47.617Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0015.json"
+    },
+    {
+      "phase": "launch-2-stopped",
+      "sequence": 16,
+      "recordedAt": "2026-11-06T18:57:47.825Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/proof-phase-0016.json"
+    }
+  ],
+  "firstRun": {
+    "installed": false,
+    "enabled": false,
+    "ownedRaycastChildren": 0
+  },
+  "artwork": {
+    "succeeded": true,
+    "pid": 86436,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "abiVersion": 6,
+    "inputs": [
+      {
+        "id": "asymmetric-tight",
+        "width": 12,
+        "height": 20,
+        "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+      },
+      {
+        "id": "asymmetric-padded",
+        "width": 30,
+        "height": 40,
+        "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+      },
+      {
+        "id": "transparent-blank",
+        "width": 8,
+        "height": 8,
+        "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+      },
+      {
+        "id": "malformed-decode",
+        "width": 12,
+        "height": 20,
+        "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+      }
+    ],
+    "mixed": {
+      "admitted": 8,
+      "symbolJobs": 4,
+      "artworkJobs": 4,
+      "symbolBusy": true,
+      "artworkBusy": true,
+      "outputs": [
+        {
+          "id": "initial-mixed-0",
+          "bytes": 1910,
+          "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-1",
+          "bytes": 1908,
+          "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-2",
+          "bytes": 1882,
+          "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-3",
+          "bytes": 1907,
+          "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-4",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-5",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-6",
+          "bytes": 286,
+          "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "initial-mixed-7",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    "afterFailures": {
+      "admitted": 8,
+      "symbolJobs": 4,
+      "artworkJobs": 4,
+      "symbolBusy": true,
+      "artworkBusy": true,
+      "outputs": [
+        {
+          "id": "after-failures-0",
+          "bytes": 1910,
+          "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-1",
+          "bytes": 1908,
+          "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-2",
+          "bytes": 1882,
+          "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-3",
+          "bytes": 1907,
+          "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-4",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-5",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-6",
+          "bytes": 286,
+          "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+          "pixels": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "after-failures-7",
+          "bytes": 657,
+          "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+          "pixels": [
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    "queuedJobs": 40,
+    "malformedDecodeRejected": true,
+    "missingSymbolRejected": true,
+    "invalidArgumentsRejected": true,
+    "recoveredArtwork": {
+      "id": "recovered-artwork",
+      "bytes": 657,
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+      "pixels": [
+        80,
+        80
+      ]
+    },
+    "allQueuedJobsSettled": true,
+    "symbolGlyphIdentityVerified": false,
+    "cancellationVerified": false,
+    "pendingEnvironmentTeardownVerified": false,
+    "fullNativeArtworkMatrix": false,
+    "visibleMenuCreated": false,
+    "globalInputPosted": false,
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "inputPngs": [
+      {
+        "id": "asymmetric-tight",
+        "file": "native-input-asymmetric-tight.png",
+        "bytes": 111,
+        "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+      },
+      {
+        "id": "asymmetric-padded",
+        "file": "native-input-asymmetric-padded.png",
+        "bytes": 135,
+        "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+      },
+      {
+        "id": "transparent-blank",
+        "file": "native-input-transparent-blank.png",
+        "bytes": 83,
+        "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+      },
+      {
+        "id": "malformed-decode",
+        "file": "native-input-malformed-decode.png",
+        "bytes": 58,
+        "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+      }
+    ],
+    "outputPngs": [
+      {
+        "id": "asymmetric-tight",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "file": "native-output-asymmetric-tight.png",
+        "bytes": 657
+      },
+      {
+        "id": "asymmetric-padded",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "file": "native-output-asymmetric-padded.png",
+        "bytes": 657
+      },
+      {
+        "id": "transparent-blank",
+        "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+        "file": "native-output-transparent-blank.png",
+        "bytes": 286
+      },
+      {
+        "id": "symbol-slate",
+        "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+        "file": "native-output-symbol-slate.png",
+        "bytes": 1910
+      },
+      {
+        "id": "symbol-gray",
+        "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+        "file": "native-output-symbol-gray.png",
+        "bytes": 1908
+      },
+      {
+        "id": "symbol-zinc",
+        "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+        "file": "native-output-symbol-zinc.png",
+        "bytes": 1882
+      },
+      {
+        "id": "symbol-brown",
+        "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+        "file": "native-output-symbol-brown.png",
+        "bytes": 1907
+      },
+      {
+        "id": "symbol-red",
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "file": "native-output-symbol-red.png",
+        "bytes": 1847
+      },
+      {
+        "id": "symbol-orange",
+        "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+        "file": "native-output-symbol-orange.png",
+        "bytes": 1881
+      },
+      {
+        "id": "symbol-amber",
+        "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+        "file": "native-output-symbol-amber.png",
+        "bytes": 1874
+      },
+      {
+        "id": "symbol-yellow",
+        "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+        "file": "native-output-symbol-yellow.png",
+        "bytes": 1883
+      },
+      {
+        "id": "symbol-lime",
+        "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+        "file": "native-output-symbol-lime.png",
+        "bytes": 1929
+      },
+      {
+        "id": "symbol-green",
+        "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+        "file": "native-output-symbol-green.png",
+        "bytes": 1897
+      },
+      {
+        "id": "symbol-mint",
+        "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+        "file": "native-output-symbol-mint.png",
+        "bytes": 1902
+      },
+      {
+        "id": "symbol-teal",
+        "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+        "file": "native-output-symbol-teal.png",
+        "bytes": 1898
+      },
+      {
+        "id": "symbol-cyan",
+        "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+        "file": "native-output-symbol-cyan.png",
+        "bytes": 1901
+      },
+      {
+        "id": "symbol-blue",
+        "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+        "file": "native-output-symbol-blue.png",
+        "bytes": 1860
+      },
+      {
+        "id": "symbol-indigo",
+        "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+        "file": "native-output-symbol-indigo.png",
+        "bytes": 1882
+      },
+      {
+        "id": "symbol-violet",
+        "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+        "file": "native-output-symbol-violet.png",
+        "bytes": 1840
+      },
+      {
+        "id": "symbol-purple",
+        "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+        "file": "native-output-symbol-purple.png",
+        "bytes": 1831
+      },
+      {
+        "id": "symbol-pink",
+        "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+        "file": "native-output-symbol-pink.png",
+        "bytes": 1860
+      }
+    ],
+    "imageAnalysis": [
+      {
+        "id": "asymmetric-tight",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            240,
+            16,
+            32,
+            255
+          ],
+          "topRight": [
+            16,
+            32,
+            240,
+            255
+          ],
+          "bottomLeft": [
+            24,
+            216,
+            48,
+            255
+          ],
+          "bottomRight": [
+            240,
+            216,
+            16,
+            255
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            157,
+            169,
+            65,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "asymmetric-padded",
+        "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            240,
+            16,
+            32,
+            255
+          ],
+          "topRight": [
+            16,
+            32,
+            240,
+            255
+          ],
+          "bottomLeft": [
+            24,
+            216,
+            48,
+            255
+          ],
+          "bottomRight": [
+            240,
+            216,
+            16,
+            255
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            157,
+            169,
+            65,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "transparent-blank",
+        "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": null,
+        "allTransparent": true,
+        "samples": {
+          "topLeft": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "topRight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "bottomLeft": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "bottomRight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-slate",
+        "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "topRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomLeft": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "bottomRight": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "tile": [
+            71,
+            85,
+            105,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-gray",
+        "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "topRight": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "bottomLeft": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "bottomRight": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "tile": [
+            75,
+            85,
+            99,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-zinc",
+        "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "topRight": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "bottomLeft": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "bottomRight": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "tile": [
+            82,
+            82,
+            91,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-brown",
+        "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "topRight": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "bottomLeft": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "bottomRight": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "tile": [
+            146,
+            64,
+            14,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-red",
+        "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "topRight": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "bottomLeft": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "bottomRight": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "tile": [
+            220,
+            38,
+            38,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-orange",
+        "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "topRight": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "bottomLeft": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "bottomRight": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "tile": [
+            194,
+            65,
+            12,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-amber",
+        "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "topRight": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "bottomLeft": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "bottomRight": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "tile": [
+            180,
+            83,
+            9,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-yellow",
+        "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "topRight": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "bottomLeft": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "bottomRight": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "tile": [
+            161,
+            98,
+            7,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-lime",
+        "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "topRight": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "bottomLeft": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "bottomRight": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "tile": [
+            77,
+            124,
+            15,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-green",
+        "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "topRight": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "bottomLeft": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "bottomRight": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "tile": [
+            21,
+            128,
+            61,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-mint",
+        "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "topRight": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "bottomLeft": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "bottomRight": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "tile": [
+            4,
+            120,
+            87,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-teal",
+        "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "topRight": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "bottomLeft": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "bottomRight": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "tile": [
+            15,
+            118,
+            110,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-cyan",
+        "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "topRight": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "bottomLeft": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "bottomRight": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "tile": [
+            14,
+            116,
+            144,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-blue",
+        "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "topRight": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "bottomLeft": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "bottomRight": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "tile": [
+            37,
+            99,
+            235,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-indigo",
+        "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "topRight": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "bottomLeft": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "bottomRight": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "tile": [
+            79,
+            70,
+            229,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-violet",
+        "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "topRight": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "bottomLeft": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "bottomRight": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "tile": [
+            124,
+            58,
+            237,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-purple",
+        "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "topRight": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "bottomLeft": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "bottomRight": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "tile": [
+            147,
+            51,
+            234,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "symbol-pink",
+        "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f",
+        "width": 80,
+        "height": 80,
+        "colorSpace": "srgb",
+        "bounds": {
+          "left": 6,
+          "top": 6,
+          "right": 73,
+          "bottom": 73
+        },
+        "allTransparent": false,
+        "samples": {
+          "topLeft": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "topRight": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "bottomLeft": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "bottomRight": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "tile": [
+            190,
+            24,
+            93,
+            255
+          ],
+          "center": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "corner": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "pixels": {
+      "passed": true,
+      "paletteCount": 18,
+      "artworkBounds": {
+        "asymmetric-tight": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        },
+        "asymmetric-padded": {
+          "left": 21,
+          "top": 9,
+          "right": 58,
+          "bottom": 70
+        }
+      },
+      "symbolExtentRange": {
+        "min": 68,
+        "max": 68
+      },
+      "tolerance": 2
+    },
+    "pixelCasesPassed": true
+  },
+  "reopened": {
+    "installed": false,
+    "enabled": false,
+    "ownedRaycastChildren": 0,
+    "drawingMatrixReplayed": false
+  }
+}

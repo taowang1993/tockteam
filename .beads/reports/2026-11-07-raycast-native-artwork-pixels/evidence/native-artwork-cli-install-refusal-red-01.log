@@ -1,0 +1,42 @@
+✔ native artwork proof selects its own scene without combining app effects (1.029583ms)
+✔ native artwork proof refuses plain Node before reading the native file (0.227291ms)
+✖ native artwork CLI rejects installation before reading a package or launching an app (316.229959ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 656.286125
+
+✖ failing tests:
+
+test at tests/raycast-native-artwork-proof.test.ts:21:1
+✖ native artwork CLI rejects installation before reading a package or launching an app (316.229959ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /--artwork-only cannot be combined with --disposable-installed/u. Input:
+  
+  "TypeError: Unknown option '--artwork-only'\n" +
+    '    at checkOptionUsage (node:internal/util/parse_args/parse_args:102:13)\n' +
+    '    at node:internal/util/parse_args/parse_args:377:9\n' +
+    '    at Array.forEach (<anonymous>)\n' +
+    '    at parseArgs (node:internal/util/parse_args/parse_args:374:3)\n' +
+    '    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:204:17)\n' +
+    '    at file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:319:56 {\n' +
+    "  code: 'ERR_PARSE_ARGS_UNKNOWN_OPTION'\n" +
+    '}\n'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-native-artwork-proof.test.ts:27:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "TypeError: Unknown option '--artwork-only'\n    at checkOptionUsage (node:internal/util/parse_args/parse_args:102:13)\n    at node:internal/util/parse_args/parse_args:377:9\n    at Array.forEach (<anonymous>)\n    at parseArgs (node:internal/util/parse_args/parse_args:374:3)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:204:17)\n    at file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:319:56 {\n  code: 'ERR_PARSE_ARGS_UNKNOWN_OPTION'\n}\n",
+    expected: /--artwork-only cannot be combined with --disposable-installed/u,
+    operator: 'match',
+    diff: 'simple'
+  }

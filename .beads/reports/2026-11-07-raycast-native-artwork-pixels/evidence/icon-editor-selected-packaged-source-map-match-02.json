@@ -1,0 +1,307 @@
+{
+  "schema": "selected-packaged-source-map-match/v2",
+  "sourceCheckpoint": "abf5f1981e5486b4e9835ef2d04dd8059d04f632",
+  "asar": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37176673,
+    "sha256": "5fd038787bc1aea4322075ab993d7a81734d59ef6e023eedf8044de84f943e03",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525293453",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37176673",
+      "mtimeNs": "1793984376810550369",
+      "ctimeNs": "1793984376810550369"
+    },
+    "headerSha256": "23fe74d9e3efda13c827ef9e3e850e621657768ae80168c2cc7bc741ad8f73c9",
+    "headerIntegrityMatchesPlist": true
+  },
+  "maps": [
+    {
+      "member": "dist/launcher.js.map",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-application.noindex-TH6AUg/app/dist/launcher.js.map",
+      "bytes": 2207996,
+      "sha256": "70a3b3dbc3c383bb9d7b9f6bcb12912a41cce61034910c33e938caf9aa162b62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292295",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2207996",
+        "mtimeNs": "1793983632448852448",
+        "ctimeNs": "1793983632448852448"
+      },
+      "embeddedInArchive": true
+    },
+    {
+      "member": "dist/launcher-preload.cjs.map",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-application.noindex-TH6AUg/app/dist/launcher-preload.cjs.map",
+      "bytes": 510250,
+      "sha256": "1dc577e6c48631d1eb233fb28927563e05d790d9a0d1ab7f7b95bbd1ccdb476b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292291",
+        "uid": "501",
+        "mode": "33188",
+        "size": "510250",
+        "mtimeNs": "1793983632422312029",
+        "ctimeNs": "1793983632422312029"
+      },
+      "embeddedInArchive": true
+    },
+    {
+      "member": "dist/main.js.map",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-application.noindex-TH6AUg/app/dist/main.js.map",
+      "bytes": 9205868,
+      "sha256": "2bf66f5e955e0269436bb5e9b09e6a6d38adf299cc6686b00026457a0e210f5d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292297",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9205868",
+        "mtimeNs": "1793983632483073511",
+        "ctimeNs": "1793983632483073511"
+      },
+      "embeddedInArchive": false
+    }
+  ],
+  "rows": [
+    {
+      "path": "src/launcher-extension-appearances.ts",
+      "member": "dist/launcher.js.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 3973,
+      "sourceSha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050908",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3973",
+        "mtimeNs": "1793572079736010823",
+        "ctimeNs": "1793572079736010823"
+      }
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "member": "dist/launcher.js.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 146129,
+      "sourceSha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "281802842",
+        "uid": "501",
+        "mode": "33188",
+        "size": "146129",
+        "mtimeNs": "1793438601307932072",
+        "ctimeNs": "1793438601307932072"
+      }
+    },
+    {
+      "path": "src/user-raycast-extension-appearance-contract.ts",
+      "member": "dist/launcher.js.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 2081,
+      "sourceSha256": "66d759b772df9042876ec644a9ce63eaa535ce0f9d40707d1c487c8eab6ef326",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050909",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2081",
+        "mtimeNs": "1793360759727901649",
+        "ctimeNs": "1793360759727901649"
+      }
+    },
+    {
+      "path": "src/user-raycast-symbol-picker-contract.ts",
+      "member": "dist/launcher.js.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 6823,
+      "sourceSha256": "8042600ed30cbd8875f64439e3db95d40be4873ef32f620ad8cfc3d836d5a6ac",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519132762",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6823",
+        "mtimeNs": "1793371165703715725",
+        "ctimeNs": "1793371165703715725"
+      }
+    },
+    {
+      "path": "src/launcher-user-raycast-extension-appearance.ts",
+      "member": "dist/launcher.js.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 27361,
+      "sourceSha256": "6dd25e0b38037c6c10b499921905ac0371982e6b487bfb073683e2fd7ec80eeb",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519137427",
+        "uid": "501",
+        "mode": "33188",
+        "size": "27361",
+        "mtimeNs": "1793973149659535158",
+        "ctimeNs": "1793973149659535158"
+      }
+    },
+    {
+      "path": "src/launcher.ts",
+      "member": "dist/launcher.js.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 83986,
+      "sourceSha256": "86fdcf5f67a9518fd8768800b23ad2c6c0f572313df7622c668852305160b72b",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "234882354",
+        "uid": "501",
+        "mode": "33188",
+        "size": "83986",
+        "mtimeNs": "1793380982562346797",
+        "ctimeNs": "1793380982562346797"
+      }
+    },
+    {
+      "path": "src/launcher-extension-appearances.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 3973,
+      "sourceSha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050908",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3973",
+        "mtimeNs": "1793572079736010823",
+        "ctimeNs": "1793572079736010823"
+      }
+    },
+    {
+      "path": "src/user-raycast-extension-appearance-contract.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 2081,
+      "sourceSha256": "66d759b772df9042876ec644a9ce63eaa535ce0f9d40707d1c487c8eab6ef326",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519050909",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2081",
+        "mtimeNs": "1793360759727901649",
+        "ctimeNs": "1793360759727901649"
+      }
+    },
+    {
+      "path": "src/user-raycast-symbol-picker-contract.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 6823,
+      "sourceSha256": "8042600ed30cbd8875f64439e3db95d40be4873ef32f620ad8cfc3d836d5a6ac",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519132762",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6823",
+        "mtimeNs": "1793371165703715725",
+        "ctimeNs": "1793371165703715725"
+      }
+    },
+    {
+      "path": "src/launcher-preload-bridge.ts",
+      "member": "dist/launcher-preload.cjs.map",
+      "embeddedInArchive": true,
+      "sourceBytes": 49083,
+      "sourceSha256": "e1c15fe1e3a99a8badc3756a2d5bc1938bf2e78e95d2be1f27184a90b40a2bb1",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "234882344",
+        "uid": "501",
+        "mode": "33188",
+        "size": "49083",
+        "mtimeNs": "1793437748173234469",
+        "ctimeNs": "1793437748173234469"
+      }
+    },
+    {
+      "path": "src/main.ts",
+      "member": "dist/main.js.map",
+      "embeddedInArchive": false,
+      "sourceBytes": 320528,
+      "sourceSha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320528",
+        "mtimeNs": "1793972611060495445",
+        "ctimeNs": "1793972611060495445"
+      }
+    },
+    {
+      "path": "src/launcher-extension-icons.ts",
+      "member": "dist/main.js.map",
+      "embeddedInArchive": false,
+      "sourceBytes": 2650,
+      "sourceSha256": "078002aa8b8d259b3cef4badf58525a1fc90f5427f1dd7bc78683110058cc542",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519107071",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2650",
+        "mtimeNs": "1793365415785070235",
+        "ctimeNs": "1793365415785070235"
+      }
+    },
+    {
+      "path": "src/launcher-extension-icon-assets.ts",
+      "member": "dist/main.js.map",
+      "embeddedInArchive": false,
+      "sourceBytes": 10288,
+      "sourceSha256": "1b81b02f3bf19331bfdfded182f5e219c8bf4cf53afea15305d75a3309208556",
+      "currentIdentity": {
+        "dev": "16777234",
+        "ino": "519109326",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10288",
+        "mtimeNs": "1793371154788556009",
+        "ctimeNs": "1793371154788556009"
+      }
+    }
+  ],
+  "selectedSourceBodiesMatch": true,
+  "uniqueSources": 10,
+  "mainSourceMapPresent": true,
+  "mainMapEmbeddedInArchive": false,
+  "mainMapViaVerifiedAppCloneAndCpuAdmission": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-root-admission-03.json",
+    "bytes": 7782,
+    "sha256": "2a3619c32ec48824346c37eb5d75536000a7cd45b28782eb4cffe5f5c00c60f6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524994420",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7782",
+      "mtimeNs": "1793979965211816095",
+      "ctimeNs": "1793979965211816095"
+    }
+  },
+  "packagedMainBody": {
+    "path": "dist/main.js",
+    "bytes": 4456844,
+    "sha256": "f1f6ca5cc090ccec5c3144f4a40de29be540f49362157bcbc74ee4e4d2d1b0a6",
+    "unpacked": false
+  },
+  "wholeBuildCurrentHeadClaimed": false,
+  "appExecuted": false,
+  "note": "Renderer/preload maps are byte-matched to the archive. Host map comes from the accepted clone/CPU build and binds the exact packaged Main body; it is not claimed to be embedded."
+}

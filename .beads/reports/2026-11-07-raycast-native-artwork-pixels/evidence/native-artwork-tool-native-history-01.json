@@ -1,0 +1,57 @@
+{
+  "sessionId": 20329,
+  "terminalExitCode": 0,
+  "retired": true,
+  "neverQueryAgain": true,
+  "returns": [
+    {
+      "chunk_id": "c546bd",
+      "wall_time_seconds": 1.002753417,
+      "session_id": 20329,
+      "original_token_count": 145,
+      "output": "{\"phase\":\"native-artwork-proof-started\",\"started\":{\"name\":\"native-artwork-active-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-active-01.json\",\"bytes\":1175,\"sha256\":\"3ee25c341ceb2b7de61170456b496a0a46c3ebd55ff6e6084d5eb7d54807f1e8\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525594629\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1175\",\"mtimeNs\":\"1793991325005569657\",\"ctimeNs\":\"1793991325005569657\"}}}\n{\"phase\":\"packaged-command-worker-started\",\"pid\":86210,\"root\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-artwork-supervision.noindex-6CP8aI\"}\n"
+    },
+    {
+      "chunk_id": "6fa782",
+      "wall_time_seconds": 20.002623875,
+      "session_id": 20329,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "00ceb1",
+      "wall_time_seconds": 20.002663792,
+      "session_id": 20329,
+      "original_token_count": 67,
+      "output": "{\"phase\":\"starting-composed-private-app\",\"root\":\"/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm\",\"privateApp\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app\",\"disposableInstalled\":false}\n"
+    },
+    {
+      "chunk_id": "fef007",
+      "wall_time_seconds": 20.002397084,
+      "session_id": 20329,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "daf8ae",
+      "wall_time_seconds": 20.00341625,
+      "session_id": 20329,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "28753f",
+      "wall_time_seconds": 20.002566,
+      "session_id": 20329,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "8fef2d",
+      "wall_time_seconds": 6.926921792,
+      "exit_code": 0,
+      "original_token_count": 257,
+      "output": "{\"phase\":\"terminal\",\"result\":\"/private/tmp/raycast-packaged-desktop.noindex-qMb5Zm/result.json\",\"checksPassed\":true,\"cleanupPassed\":true}\n{\"phase\":\"packaged-command-supervisor-terminal\",\"terminal\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-native-artwork-supervision.noindex-6CP8aI/supervisor-result.json\",\"bytes\":27127,\"sha256\":\"8fd12163bf3adc2ca3ff5eca60846f064b351792579ca375dcde50352df2a261\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525597466\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"27127\",\"mtimeNs\":\"1793991508565899990\",\"ctimeNs\":\"1793991508565899990\"}},\"success\":true}\n{\"phase\":\"native-artwork-proof-terminal\",\"saved\":{\"name\":\"native-artwork-terminal-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-terminal-01.json\",\"bytes\":1127,\"sha256\":\"8013d8d9267f742adc6b8e4f295ef173f36109670da3d1d8e9e0697674757066\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525597467\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1127\",\"mtimeNs\":\"1793991508787032492\",\"ctimeNs\":\"1793991508787032492\"}},\"complete\":true}\n"
+    }
+  ]
+}

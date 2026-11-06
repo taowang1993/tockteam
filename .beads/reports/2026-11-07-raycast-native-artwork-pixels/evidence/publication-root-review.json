@@ -1,0 +1,69 @@
+{
+  "schema": "private-native-artwork-root-publication-review/v1",
+  "inventoryPin": {
+    "name": "native-artwork-publication-inventory-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-publication-inventory-01.json",
+    "bytes": 40262,
+    "sha256": "b2921ddb230ea239eb7b6ed91c402ddca9a46643d3010384a7894d62276304f9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525597736",
+      "uid": "501",
+      "mode": "33152",
+      "size": "40262",
+      "mtimeNs": "1793991824271209107",
+      "ctimeNs": "1793991824271209107"
+    }
+  },
+  "sourceRevision": "d44b4c58389ef39db62cb58900c0afa96856218b",
+  "report": {
+    "path": "report.md",
+    "bytes": 5109,
+    "sha256": "ffb9bf76f721cee04a997796436cfbc1b08cfeb018bdaa3d598fd72c53ee00ab",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525597707",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5109",
+      "mtimeNs": "1793991777378273975",
+      "ctimeNs": "1793991777378273975"
+    }
+  },
+  "finalManifest": {
+    "path": "final-manifest.json",
+    "bytes": 16809,
+    "sha256": "7b5452bd0a1ae0a0c0bb0a760eaf62d1077992a02af8a8761af96afff0b35eac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525597735",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16809",
+      "mtimeNs": "1793991824167013654",
+      "ctimeNs": "1793991824167013654"
+    }
+  },
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "currentMaterialFindings": 0,
+  "findings": [],
+  "all96BodiesAndFull7Verified": true,
+  "exactNamespaceVerified": true,
+  "actualNativeExitZero": true,
+  "all21OriginalOutputsRootViewed": true,
+  "reportedScopeIsFinite": true,
+  "originalConsumerPublicationFalsePreserved": true,
+  "rawMainDiagnosticsPreservedAndQualified": true,
+  "syntheticTestCorrectionsAndInitialTypeFailurePreserved": true,
+  "publicationInventoryCapFailurePreservedWithoutProducerReplay": true,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "symbolGlyphIdentityVerified": false,
+  "fullNativeArtworkMatrix": false,
+  "wholeGoalComplete": false,
+  "independentPublicationReviewStillRequired": true
+}

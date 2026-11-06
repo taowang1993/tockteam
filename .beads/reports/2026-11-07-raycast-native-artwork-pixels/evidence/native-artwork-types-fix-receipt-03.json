@@ -1,0 +1,54 @@
+{
+  "schema": "native-artwork-test-types-fix-receipt/v1",
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-artwork-fixtures.d.mts",
+      "bytes": 430,
+      "sha256": "4f410187f8166530c9a381321ac1700a57f9b480a4a9c98b3a93fec765aea5fb"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-fixtures.test.ts",
+      "bytes": 5430,
+      "sha256": "78b5321fecbfb06e5301da9d51ffc1a10cfa3fcfd974b6c59d80503f18a490c1"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-native-artwork-pixels.test.ts",
+      "bytes": 7222,
+      "sha256": "04055c77cd87f8091fbae6fe599b363be5e9d91c6ec2288a84f5a7b56f6c30e6"
+    }
+  ],
+  "semanticChanges": [
+    "Fixture declaration now exposes a readonly four-element tuple; runtime API and returned fixtures are unchanged.",
+    "Fixture tests use tuple-indexed reads and Buffer.readUInt8(0) so noUncheckedIndexedAccess sees definite values.",
+    "Pixel assessor tests type palette, rows, samples, and RGBA tuples; rowAt performs checked test-row access. The one display-p3 value remains an explicitly documented invalid runtime input solely for the existing sRGB rejection test. Test values, colors, bounds, and runtime behavior are otherwise unchanged."
+  ],
+  "focusedTests": {
+    "command": "node --test --test-concurrency=1 tests/raycast-native-artwork-fixtures.test.ts tests/raycast-native-artwork-pixels.test.ts",
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "exitCode": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-types-fix-03.log",
+      "bytes": 1109,
+      "sha256": "f94da6bc86f2a609b981c672cee9c395be90d24000a1a98ea3ce9a0a01646883"
+    }
+  },
+  "strictTsc": {
+    "command": "node /Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc --noEmit --pretty false --incremental false",
+    "exitCode": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-types-fixed-03.log",
+      "bytes": 13,
+      "sha256": "ae83a3ae13d7b3bd00ee127bc7bdb3a9fa0a2ca71b3490011b0c284069ed243f"
+    }
+  },
+  "preservedEarlierTypeFailure": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-artwork-types-01.log",
+    "bytes": 42857,
+    "sha256": "faef19ba9037e4e71bf844163f7f2a264262fd3429130caa35c2c4d9c0a74e4e"
+  },
+  "limits": [
+    "No implementation/helper changes; no native, app, process, build, or commit activity."
+  ]
+}
