@@ -93,15 +93,15 @@ function Root() {
     React.createElement(Action, { title: 'Show List Images', onAction: () => push(React.createElement(ListScene)) }),
     React.createElement(Action, { title: 'Show Detail Images', onAction: () => push(React.createElement(DetailScene)) }),
     React.createElement(Action, { title: 'Show Picker Images', onAction: () => push(React.createElement(PickerScene)) }))
-  return React.createElement(Grid, { columns: 4, actions },
+  return React.createElement(Grid, { columns: 4, inset: 'md', actions },
     React.createElement(Grid.Item, { id: 'pair', title: 'Pair Image', content: pair }),
     React.createElement(Grid.Item, { id: 'fallback', title: 'Fallback Image', content: { source: { dark: blue }, fallback: green } }),
     React.createElement(Grid.Item, { id: 'asset', title: 'Owned Asset', content: 'owned-red.png' }),
     React.createElement(Grid.Item, { id: 'data', title: 'Inline Data', content: ${JSON.stringify(`data:image/png;base64,${redPNG.toString('base64')}`)} }),
     React.createElement(Grid.Item, { id: 'url', title: 'Loopback URL', content: remoteURL }),
     React.createElement(Grid.Item, { id: 'tint', title: 'Dynamic Tint', content: { source: white, tintColor: { light: '#ff0000', dark: '#0000ff', adjustContrast: false } } }),
-    React.createElement(Grid.Item, { id: 'circle', title: 'Circle Mask', content: { source: white, mask: Image.Mask.Circle } }),
-    React.createElement(Grid.Item, { id: 'rounded', title: 'Rounded Mask', content: { source: white, mask: Image.Mask.RoundedRectangle } }))
+    React.createElement(Grid.Item, { id: 'circle', title: 'Circle Mask', content: { source: 'owned-red.png', mask: Image.Mask.Circle } }),
+    React.createElement(Grid.Item, { id: 'rounded', title: 'Rounded Mask', content: { source: 'owned-red.png', mask: Image.Mask.RoundedRectangle } }))
 }
 exports.default = Root
 `
@@ -178,7 +178,7 @@ async function screenshotSamples(page, bytes, points) {
 
 export async function runImageProof(page, { phase, shot, theme }) {
   assert.ok(theme === 'light' || theme === 'dark')
-  const pairColor = theme === 'light' ? [240, 16, 32, 255] : [24, 48, 232, 255], white = [255, 255, 255, 255]
+  const pairColor = theme === 'light' ? [240, 16, 32, 255] : [24, 48, 232, 255], maskColor = [240, 16, 32, 255]
   const result = { theme, scenes: [], actualBrowserDecode: true, actualScreenshotPixels: true }
   const gridFrame = id => '[data-item-id="' + id + '"] [data-slot="grid-content"] [data-grid-image-light]'
   const action = async name => {
@@ -198,7 +198,12 @@ export async function runImageProof(page, { phase, shot, theme }) {
     const elements = await page.evaluate(specifications => specifications.map(specification => {
       const element = document.querySelector(specification.selector), image = element.querySelector('img'), bounds = element.getBoundingClientRect()
       if (bounds.width < 8 || bounds.height < 8) throw Error('Image frame too small to sample')
-      return { name: specification.name, selector: specification.selector, bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }, natural: [image.naturalWidth, image.naturalHeight], sourceShaInput: image.currentSrc }
+      let backdrop
+      if (specification.name === 'circle' || specification.name === 'rounded') {
+        backdrop = { x: bounds.x - 4, y: bounds.y + bounds.height * 0.02 }
+        if (document.elementFromPoint(backdrop.x, backdrop.y) !== element.parentElement) throw Error('Mask backdrop sample must belong to the adjacent empty padded canvas')
+      }
+      return { name: specification.name, selector: specification.selector, bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }, backdrop, natural: [image.naturalWidth, image.naturalHeight], sourceShaInput: image.currentSrc }
     }), specifications)
     for (const element of elements) {
       assert.deepEqual(element.natural, [32, 32], element.name + ' real decoder dimensions')
@@ -206,16 +211,21 @@ export async function runImageProof(page, { phase, shot, theme }) {
     }
     const points = elements.map(element => ({ name: element.name, x: element.bounds.x + element.bounds.width / 2, y: element.bounds.y + element.bounds.height / 2 }))
     if (scene === 'grid') for (const id of ['circle', 'rounded']) {
-      const bounds = elements.find(element => element.name === id).bounds
-      points.push({ name: id + '-corner', x: bounds.x + bounds.width * 0.1, y: bounds.y + bounds.height * 0.1 })
+      const element = elements.find(element => element.name === id), bounds = element.bounds
+      points.push({ name: id + '-clipped', x: bounds.x + bounds.width * 0.02, y: bounds.y + bounds.height * 0.02 })
+      points.push({ name: id + '-backdrop', ...element.backdrop })
+      if (id === 'rounded') points.push({ name: id + '-interior', x: bounds.x + bounds.width * 0.1, y: bounds.y + bounds.height * 0.1 })
     }
     const bytes = await shot('packaged-images-' + theme + '-' + scene + '.png', theme)
     const pixels = await screenshotSamples(page, bytes, points)
     for (const specification of specifications) assertPixel(pixels.find(pixel => pixel.name === specification.name).rgba, specification.expected, theme + ' ' + specification.name)
     if (scene === 'grid') {
-      const circle = pixels.find(pixel => pixel.name === 'circle-corner').rgba
-      assert.ok(circle.some((value, index) => index < 3 && Math.abs(value - 255) > 20), 'Circle corner reveals the actual background')
-      assertPixel(pixels.find(pixel => pixel.name === 'rounded-corner').rgba, white, 'Rounded rectangle preserves its interior corner')
+      for (const id of ['circle', 'rounded']) {
+        const backdrop = pixels.find(pixel => pixel.name === id + '-backdrop').rgba
+        assert.ok(backdrop.some((value, index) => index < 3 && Math.abs(value - maskColor[index]) > 20), 'The adjacent mask backdrop differs from the mask source')
+        assertPixel(pixels.find(pixel => pixel.name === id + '-clipped').rgba, backdrop, id + ' clipped corner reveals the adjacent backdrop')
+      }
+      assertPixel(pixels.find(pixel => pixel.name === 'rounded-interior').rgba, maskColor, 'Rounded rectangle preserves its interior corner')
     }
     result.scenes.push({ scene, elements, pixels, screenshotSha256: hash(bytes) })
   }
@@ -229,7 +239,7 @@ export async function runImageProof(page, { phase, shot, theme }) {
     { name: 'fallback', selector: gridFrame('fallback'), expected: theme === 'light' ? [24, 216, 48, 255] : [24, 48, 232, 255] },
     ...['asset', 'data', 'url'].map(name => ({ name, selector: gridFrame(name), expected: [240, 16, 32, 255] })),
     { name: 'tint', selector: gridFrame('tint'), expected: theme === 'light' ? [255, 0, 0, 255] : [0, 0, 255, 255] },
-    ...['circle', 'rounded'].map(name => ({ name, selector: gridFrame(name), expected: white })),
+    ...['circle', 'rounded'].map(name => ({ name, selector: gridFrame(name), expected: maskColor })),
   ])
 
   await action('Show List Images')
