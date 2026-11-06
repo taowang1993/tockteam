@@ -56,7 +56,7 @@ export function createUserRaycastExtensionAppearance(document: Document, options
   category.setAttribute('aria-label', 'Category'); category.className = 'min-w-0 rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground'
   categoryLabel.append(category)
   const symbols = document.createElement('ul')
-  symbols.className = 'm-0 grid grid-cols-4 gap-2 p-0'
+  symbols.className = 'm-0 grid list-none grid-cols-4 gap-2 p-0'
   symbols.setAttribute('aria-label', 'Symbol Choices')
   const catalogError = document.createElement('p')
   catalogError.className = 'm-0 text-xs text-destructive'; catalogError.setAttribute('role', 'alert'); catalogError.hidden = true
