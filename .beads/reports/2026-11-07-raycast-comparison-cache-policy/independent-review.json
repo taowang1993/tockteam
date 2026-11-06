@@ -1,0 +1,49 @@
+{
+  "schema": "descriptor-cache-policy-independent-review/v1",
+  "reviewed": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-policy-source-review-01.md",
+      "bytes": 6072,
+      "sha256": "f2d413b9b887aea8ca3d16e01e0fb1c2daf205652422e3ec86fee13e433ea8f3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-policy-fd-inventory-01.json",
+      "bytes": 9811,
+      "sha256": "81d0daec1020d965ceceae2a098c85e675701119fd7c3527605f031cc7acd99c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-policy-source-map-01.json",
+      "bytes": 20679,
+      "sha256": "61dc56f87eeda323c9a5595665c2c46c0ecc8750a2fe5b2968668a072058758d"
+    }
+  ],
+  "sourceHead": "179ae343ef8110d2fb63b434bbe1d17b9e8c643d",
+  "referencesApplied": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 1,
+  "findings": [
+    {
+      "id": 1,
+      "priority": "P2",
+      "title": "Distinguish closed child work from completed comparison execution",
+      "location": "source-review-01.md, What the Saved Failure Establishes; Source Findings",
+      "evidence": "The draft says the comparison driver and all thirteen child steps are complete, then says the full comparison was not reached. The corrected inventory records the full run as not reached because setup stopped below the unchanged memory floor; the child tasks being CLOSED includes the unsuccessful setup attempt. The phrase that the cases 'receive' parity and timed rotations also reads as executed, though the inventory identifies that as the harness schedule.",
+      "recommendedCorrection": "Say that all thirteen child work items are closed, including an unsuccessful setup attempt; describe the parity and timed rotations as the configured harness schedule; state that the setup stopped at resource row 84 and no full fixture, native load, comparisons, or timing rows were produced."
+    }
+  ],
+  "decision": {
+    "noGoCurrentFixtureCacheIntegration": true,
+    "noGoFullSetupOrComparisonRerun": true,
+    "futureConcreteAdapterProposalAllowed": true,
+    "reason": "The recorded attempt failed the existing memory floor and the accepted diagnosis does not attribute the refusal to caching or a leak. The source inventory shows path-based and internal Node opens that the current exported-open witness does not cover, while the comparators have no FD telemetry or cache treatment. There is no implemented adapter or full comparison evidence to justify integration or retry. This is a boundary decision, not a finding that F_NOCACHE caused the memory refusal."
+  },
+  "limitations": [
+    "All three review references were applied proportionally.",
+    "This review does not establish a cache cause, memory leak, cache-control benefit, cold physical reads, or performance gain.",
+    "No fixture, cache policy call, compiler, addon load, resource sample, application, or benchmark was run.",
+    "No native work, full rerun, or full acceptance-goal completion is authorized or implied."
+  ]
+}

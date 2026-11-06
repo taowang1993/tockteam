@@ -1,0 +1,97 @@
+{
+  "schema": "descriptor-cache-policy-research-scope/v1",
+  "head": "179ae343ef8110d2fb63b434bbe1d17b9e8c643d",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2.3.14",
+  "parent": "tockteam-qwzg.8.13.8.1.9.2.3",
+  "phase": "source-and-design-only",
+  "currentDecision": "pending-exact-descriptor-coverage-and-fairness-review",
+  "baseline": {
+    "diagnosisReport": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-memory-diagnosis-33e26cc3/report.md",
+    "diagnosisSha256": "1e9b7759a72b596ca3c1214e4a9588b64e71af8d1a4d70e4f4ff09eed032a89c",
+    "allPriorDriverChildrenOneThroughThirteenClosed": true,
+    "spentSetupProfileMustNotBeReplayed": true,
+    "resourceRows": 84,
+    "passedRows": 83,
+    "refusedFreeBytes": 465174528,
+    "requiredFreeBytes": 536870912,
+    "nativeLoads": 0,
+    "comparisons": 0,
+    "measurementRows": 0,
+    "cacheOrLeakCauseEstablished": false
+  },
+  "staticApiFacts": {
+    "runtime": {
+      "nodeVersion": "v24.20.0",
+      "platform": "darwin",
+      "exposedODirect": null,
+      "publicFcntl": "undefined"
+    },
+    "nodeMetadataInspectionOnly": true,
+    "publicJsFlagOnlyRouteEstablished": false,
+    "perDescriptorCommand": "F_NOCACHE",
+    "perDescriptorValue": 48,
+    "globalCommandForbidden": "F_GLOBAL_NOCACHE",
+    "globalValue": 55,
+    "newAdapterWouldBeNewBoundary": true,
+    "primaryUrls": [
+      "https://github.com/nodejs/node/blob/v24.20.0/deps/uv/include/uv/unix.h#L378-L396",
+      "https://github.com/nodejs/node/blob/v24.20.0/deps/uv/src/unix/fs.c",
+      "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/fcntl.h#L269-L286"
+    ]
+  },
+  "rankedHypotheses": [
+    {
+      "rank": 1,
+      "hypothesis": "Fixture writes populate reclaimable filesystem pages and contribute to declining free pages.",
+      "prediction": "A reviewed descriptor policy applied before all fixture data I/O would reduce the setup free-page drop for the same bytes and unchanged floors; current saved records cannot establish that result.",
+      "currentlyTested": false
+    },
+    {
+      "rank": 2,
+      "hypothesis": "Live setup allocations or allocator retention contribute beyond the saved field observations.",
+      "prediction": "Source lifetime accounting and a separately approved observation could identify retained fixture buffers or metadata that a cache policy does not affect. RSS, heap, external and array-buffer counters must not be added.",
+      "currentlyTested": false
+    },
+    {
+      "rank": 3,
+      "hypothesis": "Unrelated system activity contributes to the global memory movement.",
+      "prediction": "Attribution would need separately reviewed contemporaneous observations; per-worker and global saved counters alone cannot prove a fixture cause.",
+      "currentlyTested": false
+    }
+  ],
+  "questionsForSourceAudit": [
+    "Enumerate every explicit and implicit open before data read/write, including sync, fsPromises and FileHandle APIs and Node internal fast paths.",
+    "Identify an actual owned regular descriptor before I/O, preserve open flags/mode, no-follow/identity checks, original returns/Promises/errors and close ownership.",
+    "Map the setup mutation witness and policy failure to its original error, pending operations, quiescence, partial receipt and preserve behavior.",
+    "Prove identical policy coverage and overhead for current Node, framed Node and native-four; define cache warmth and keep absolute measurements distinct from historical735.324ms.",
+    "Preserve unchanged recipe/source/hash module/136MiB-eight-job/four-joined-thread limits, all resource floors and no-await fresh authentication/publication.",
+    "Determine whether any extra native or OS adapter fits a new explicit narrow proposal; public fs flags alone do not currently establish a route."
+  ],
+  "exclusions": {
+    "productChanges": false,
+    "privateImplementation": false,
+    "compiler": false,
+    "addonLoad": false,
+    "filesystemPolicyCalls": false,
+    "fixtureCreation": false,
+    "hostResourceSampling": false,
+    "benchmark": false,
+    "oldPidOrFixtureQueries": false,
+    "memoryFloorChanges": false,
+    "globalPurge": false,
+    "forcedGc": false,
+    "originalCryptoModuleModification": false
+  },
+  "requiredBeforeAnyPrototype": [
+    "Exact source and FD coverage map",
+    "Primary API semantics and portability boundaries",
+    "Root design decision and independent all-three-reference review",
+    "Separate concrete tiny functional scope and custody before effects"
+  ],
+  "scopeLimits": [
+    "A cache policy is a feasibility hypothesis, not an established fix or cause.",
+    "Any benchmark under a different I/O policy must retain equal comparator settings and declare the narrowed domain.",
+    "No success or performance gain can be inferred from refused or missing cases."
+  ],
+  "wholeGoalComplete": false
+}

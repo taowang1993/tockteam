@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "kind": "descriptor-cache-policy-source-inventory",
+  "scope": "read-only source inventory; no execution, fixture setup, host/resource measurement, or policy call",
+  "frozenRecipeInputs": {
+    "sourceInputsPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-source-inputs-02.json",
+    "sourceHead": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c",
+    "recipe": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs","bytes":14453,"sha256":"2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde"},
+    "emitter": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-variant.mjs","bytes":15138,"sha256":"9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"},
+    "savedStateWriter": {"path":"/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs","bytes":13545,"sha256":"0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"},
+    "historicalOwnerFromInputs02": {"sourceHead":"154a16676bdca6363e1913de7ef381c7e51a37c2","bytes":15440,"sha256":"80c080ed91e407914886692182e0817fff93dfcc512ac4afe347cc3fb8e5221f","meaning":"historical frozen source-input owner; not the later f09 owner"}
+  },
+  "f09OwnerPinVerification": {
+    "currentOwner": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs","bytes":15508,"sha256":"c3f65f2a5319e9e80548cc1fe53a9bfdc7225f78177112b26e84ba6def8e8264"},
+    "verifiedBy": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-full-setup-probe-f09efe9e/report/preparation/closure-03.json",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-full-setup-probe-f09efe9e/report/reviews/variant-source-review-01.json",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-full-setup-probe-f09efe9e/report/probe/EXTERNAL-SHA256SUMS",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-full-setup-probe-f09efe9e/report/probe/SHA256SUMS"
+    ],
+    "sourceHead": "e70fc8741164f568fdafa8623f3b9046bbbcf77c",
+    "currentWorktreeHashChecked": true,
+    "status": "pin matches saved f09 source/admission custody records; source identity is not evidence the full fixture was created or compared"
+  },
+  "productionSourcePins": [
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-install.ts","bytes":62476,"sha256":"85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts","bytes":22445,"sha256":"6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts","bytes":7430,"sha256":"2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69"},
+    {"path":"/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts","bytes":9626,"sha256":"7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5"},
+    {"path":"/Users/taowang/projects/tockteam/src/trusted-raycast-bounded-file.ts","sha256":"b905b9200b72f651dc95cb3d51983d4f94f1133ee2892084b7fedc9c8b246179"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-storage.ts","sha256":"2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-menu-state.ts","sha256":"b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-command-state.ts","sha256":"b40103597dd1e96c9554f5493c7e62b4e915917b8d9a06984c750bce6045e383"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-owned-directory.ts","sha256":"69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7"},
+    {"path":"/Users/taowang/projects/tockteam/src/launcher-persistence.ts","sha256":"9f8c780671d9ddd69f7a1ed13b7818871070db2a5ce98d3918259d7574d926f3"}
+  ],
+  "fixtureInstrumentationPins": [
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs","sha256":"0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"},
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks.mjs","sha256":"8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"},
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks.mjs","sha256":"b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909"},
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs","sha256":"c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"}
+  ],
+  "ioMap": [
+    {"source":"scripts/user-raycast-roster-saved-state.mjs:9-27","method":"readFixtureFile","io":"lstatSync -> openSync(O_RDONLY|O_NOFOLLOW|O_NONBLOCK) -> fstatSync -> readSync(fd) -> fstatSync -> closeSync","descriptor":"explicit numeric fd retained internally before read; pre/post identity checked"},
+    {"source":"src/trusted-raycast-artifact-admission.ts:29-52","method":"readTrustedRaycastFileSnapshot","io":"lstatSync bound -> openSync(O_RDONLY|O_NOFOLLOW/O_NONBLOCK where supported) -> fstatSync -> readSync(fd) -> path lstat -> closeSync","descriptor":"explicit local fd before I/O; identity checked; user-raycast-install.ts:53-89 enumerates with opendirSync/Dir.readSync/Dir.closeSync then calls this per file"},
+    {"source":"src/trusted-raycast-bounded-file.ts:3-22","method":"readBoundedRegularFile","io":"lstatSync -> openSync(O_RDONLY|O_NOFOLLOW|O_NONBLOCK) -> fstatSync -> readSync(fd) -> lstatSync -> closeSync","descriptor":"explicit local fd before read; consumed by user-raycast-storage.ts:18-20"},
+    {"source":"src/user-raycast-install.ts:152-159","method":"save","io":"openSync(temp,'wx',0600) -> fchmodSync -> writeFileSync(fd) -> fsyncSync -> closeSync -> renameSync; finally rmSync","descriptor":"explicit local fd before writes"},
+    {"source":"src/user-raycast-command-state.ts:25-37,39-53","method":"load/update","io":"trusted sync reader; update uses openSync(temp,'wx') -> writeFileSync(fd) -> fsyncSync -> closeSync -> renameSync -> rmSync","descriptor":"explicit local fd before writes; menu-state wrapper is user-raycast-menu-state.ts:47-49"},
+    {"source":"src/user-raycast-storage.ts:18-20,28-37","method":"read/write","io":"bounded sync reader; openSync(temp,'wx') -> writeFileSync(fd) -> fsyncSync -> closeSync -> renameSync -> rmSync","descriptor":"explicit local fd before writes"},
+    {"source":"src/user-raycast-catalog.ts:79-85,108-120","method":"ensureBase/ownedStore","io":"async atomicWrite from launcher-persistence.ts:181-210,250-280","descriptor":"FileHandle returned by promise open is explicit before reads/writes; handle.read/writeFile/sync/close awaited"},
+    {"source":"saved-menu-comparison-full-recipe-01.mjs:119-143","method":"fixture content generation","io":"fixtureIO mkdirSync/writeFileSync ports; direct readFileSync for icon input and newly emitted source size/hash checks","descriptor":"path APIs; not all direct readFileSync calls pass through witness ports"}
+  ],
+  "witnessCoverage": {
+    "saved-menu-fixture-fs-hooks.mjs:6-7": {"sync":["mkdirSync","chmodSync","openSync","fchmodSync","writeFileSync","fsyncSync","closeSync","renameSync","unlinkSync","rmdirSync","rmSync"],"promises":["mkdir","open","rename","chmod","rm"]},
+    "saved-menu-fixture-file-handle-hooks.mjs:3-4": ["writeFile","sync","close"],
+    "saved-menu-fixture-mutation-witness.mjs:136-175,188-219,594-727,748-790": "tracks witnessed fd, FileHandle, pending operations; content checks use its saved native openSync/readSync directly; capture requires resource counts zero and compares/removes only issued receipt",
+    "omittedBindings": ["readFileSync","readFile","writeFile","writeSync","statSync","lstatSync","fstatSync","opendirSync","most other promise methods","FileHandle.read","FileHandle.readFile"],
+    "meaning": "these are hook-coverage limits; do not infer product use or a comparator descriptor leak from omission alone"
+  },
+  "comparison": {
+    "harness":{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness.mjs","bytes":15931,"sha256":"02e56fdf205f3895852e05ea5ccd95fad6e5b9d3f4a6cedc5e02ee05f54b2cda","lines":"8, 77-87, 91-145, 173-233, 238-252"},
+    "cases":["current-node","batched-node","batched-native-four"],
+    "schedule":"one parity case per comparator, followed by nine measured cases in fixed rotation (three each)",
+    "observation":"catalog methods, output parity, menu-port lifecycle, digest samples/timing; no FS syscall or FD observer in comparator harness",
+    "witnessBoundary":"full fixture owner seals/restores mutation witness before exposing runParity/runCase; it is setup and cleanup custody, not comparator I/O instrumentation",
+    "fullRunStatus":"not reached: accepted f09 report records setup stopped at 465174528 bytes free, below unchanged 536870912-byte floor; partial creator-owned fixture removed; no full 64-install/8125-record comparison or timing observation"
+  },
+  "sourceAndAdmissionReferences": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-report-01.md",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-full-setup-probe-f09efe9e/report/report.md",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-full-setup-probe-f09efe9e/report/preparation/closure-03.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-comparison-full-setup-probe-f09efe9e/report/reviews/variant-source-review-01.json"
+  ]
+}
