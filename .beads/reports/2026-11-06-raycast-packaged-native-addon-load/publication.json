@@ -1,0 +1,23 @@
+{
+  "schema": "native-addon-load-publication/v1",
+  "sourceCheckpoint": "9374fc79d6b71b4c1c96da0ec1a47c84cda89666",
+  "rootAllThreeReviewPerspectivesApplied": true,
+  "materialFindingsRemaining": 0,
+  "actualNativeOnlyStrictPass": true,
+  "whitespaceException": {
+    "path": "receipts/work/native-only-policy-red-01.stdout",
+    "sha256": "ddfa32f176ba39376292237cb426e376fe1299df1618aba6192854d2ed6c0368",
+    "lines": [
+      17,
+      20
+    ],
+    "reason": "Original Node assertion diagnostics; preserved exact bytes. All other staged paths checked."
+  },
+  "reportCorrections": [
+    "Typecheck is one actual command with two empty streams.",
+    "Failed requests are named precisely; no all-network-request count is asserted.",
+    "Two actual CLI refusals resolve the review coverage note.",
+    "Historical parser failure belongs to the earlier build checkpoint."
+  ],
+  "wholeGoalComplete": false
+}

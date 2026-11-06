@@ -1,0 +1,46 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "startedAt": "2026-11-06T09:22:11.156Z",
+  "endedAt": "2026-11-06T09:22:18.587Z",
+  "childPid": 42771,
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "ownedGroupRetired": true,
+  "stdout": {
+    "name": "launcher-native-only-types-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-only-types-01.stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524943707",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793956938578109475",
+      "ctimeNs": "1793956938578165602"
+    }
+  },
+  "stderr": {
+    "name": "launcher-native-only-types-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-only-types-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524943708",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793956938584296578",
+      "ctimeNs": "1793956938584320953"
+    }
+  }
+}

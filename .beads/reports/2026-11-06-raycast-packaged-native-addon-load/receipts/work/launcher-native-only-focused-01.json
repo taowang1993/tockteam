@@ -1,0 +1,46 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/raycast-packaged-desktop-proof.test.ts",
+    "tests/raycast-image-proof-scene.test.ts"
+  ],
+  "startedAt": "2026-11-06T09:22:11.156Z",
+  "endedAt": "2026-11-06T09:22:12.111Z",
+  "childPid": 42772,
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "ownedGroupRetired": true,
+  "stdout": {
+    "name": "launcher-native-only-focused-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-only-focused-01.stdout.txt",
+    "bytes": 4359,
+    "sha256": "84a1f3ecbd7e528f39095132d3704e4e8dcd01b197ebddb1a8f3f306e2028133",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524943699",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4359",
+      "mtimeNs": "1793956932102642551",
+      "ctimeNs": "1793956932102642551"
+    }
+  },
+  "stderr": {
+    "name": "launcher-native-only-focused-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-only-focused-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524943700",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793956932107636159",
+      "ctimeNs": "1793956932107672994"
+    }
+  }
+}

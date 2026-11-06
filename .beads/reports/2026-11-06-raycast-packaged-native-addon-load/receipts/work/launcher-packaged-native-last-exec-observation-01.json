@@ -1,0 +1,14 @@
+{
+  "schema": "packaged-native-last-exec-observation/v1",
+  "sessionId": 41015,
+  "workerPid": 43251,
+  "observedStateAtLastExecReturn": "running",
+  "reportedPhase": "packaged-command-worker-started",
+  "supervisionRoot": "/Users/taowang/projects/tockteam/.cache/raycast-native-supervision.noindex-aRu8xA",
+  "scope": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-native-scope-01.json",
+  "statusIsHistoricalToolObservation": true,
+  "notATerminalReceipt": true,
+  "sourceRevision": "9374fc79d6b71b4c1c96da0ec1a47c84cda89666",
+  "independentReviewSha256": "b875595d077a26a430ff5f33ea43a2336baced00c74597730f84f15c5229ebc0",
+  "appScope": "Owninactive no extension fixture/install/execution, unusednativeABI6ctors2/closes2/quits2 only"
+}

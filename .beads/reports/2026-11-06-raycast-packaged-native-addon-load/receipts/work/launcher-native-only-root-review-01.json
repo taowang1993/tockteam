@@ -1,0 +1,55 @@
+{
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 34518,
+      "sha256": "918ef13a7a6e206a424bb1de30ea9cc08bbc5ba5a63edf75737f18e5ffd6a19b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "34518",
+        "mtimeNs": "1793956688113941014",
+        "ctimeNs": "1793956688113941014"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 42155,
+      "sha256": "f5cfc027013da39847f2c88bec1904c3c607af17254330e06d19a1465b42835d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576966",
+        "uid": "501",
+        "mode": "33188",
+        "size": "42155",
+        "mtimeNs": "1793956454627346900",
+        "ctimeNs": "1793956454627346900"
+      }
+    }
+  ],
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingsRemaining": 0,
+  "genuinePolicyRed": "native-only-policy-red-01.json",
+  "freshFocused": "launcher-native-only-focused-01.json",
+  "freshTypecheck": "launcher-native-only-types-01.json",
+  "focusedPass": 46,
+  "typesExitCode": 0,
+  "checks": {
+    "exclusiveNativeMode": true,
+    "disposableInstallRefusedBeforeEffects": true,
+    "fixtureInstallCommandsImagesStorageAndScreenshotsSkipped": true,
+    "existingBeforeEntryPinnedNativeABI6LoadAndUnusedCloseRetained": true,
+    "installedDisabledAndNoExtensionChildCheckedInBothSessions": true,
+    "twoCleanQuitsRetained": true,
+    "allOtherModesPreserved": true,
+    "existingInactivePlacementMockKeychainOwnCDPAndCleanupRetained": true,
+    "noNewDependency": true
+  },
+  "reviewScope": "Source/policy only; actual app success not claimed; independent final scene review and concrete launch scope still separate."
+}

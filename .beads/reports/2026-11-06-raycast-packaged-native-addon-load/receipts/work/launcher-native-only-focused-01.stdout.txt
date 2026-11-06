@@ -1,0 +1,61 @@
+✔ packaged image fixture admits its command and resolves its approved asset (14.673958ms)
+✔ packaged image fixture rejects outside URLs before creating any files (1.127167ms)
+✔ packaged image server serves only the declared PNG and closes its own connections (15.255917ms)
+✔ packaged image proof selects an exclusive scene before launching (1.457709ms)
+✔ private Mac installation preserves its source and profile through reinstall and forced rollback (33.696ms)
+▶ private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+  ✔ non-private root (1.778208ms)
+  ✔ symlink root (1.625417ms)
+  ✔ replaced owner root (2.407041ms)
+✔ private installation rejects non-private, symlinked, or replaced owner roots before touching their data (6.041041ms)
+▶ private installation refuses foreign Applications and Backups entries without deleting them
+  ✔ Applications entry (8.822875ms)
+  ✔ Backups entry (13.44675ms)
+✔ private installation refuses foreign Applications and Backups entries without deleting them (22.536875ms)
+▶ private installation validates source and installed ASAR before reinstall or removal
+  ✔ source payload (12.461125ms)
+  ✔ installed payload (9.351583ms)
+✔ private installation validates source and installed ASAR before reinstall or removal (22.107334ms)
+✔ a failed bundle copy preserves the existing private installation and profile (7.42275ms)
+✔ aborting an in-flight bundle copy waits for transaction settlement before owned removal (10.815ms)
+✔ aborting final validation rolls back to the original private installation (12.387958ms)
+✔ owned removal excludes a new install while its destination validation is pending (9.043542ms)
+✔ packaged native loader refuses plain Node before reading files or scheduling app work (0.145792ms)
+✔ packaged proof progress records phases and detects only new SecurityAgent identities (1.290291ms)
+✔ packaged proof progress preserves a replaced evidence root (0.955041ms)
+✔ packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite (0.614542ms)
+✔ packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up (0.682333ms)
+✔ packaged proof finalization waits for cleanup and preserves an existing terminal receipt (0.509125ms)
+▶ packaged proof finalization refuses replaced evidence roots after completing process stop
+  ✔ directory (1.185791ms)
+  ✔ symlink (1.264208ms)
+✔ packaged proof finalization refuses replaced evidence roots after completing process stop (2.603125ms)
+▶ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+  ✔ the supervisor stop sees the already persisted event (0.543541ms)
+  ✔ a receipt write failure still interrupts and reaches supervised stop (0.368708ms)
+✔ packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt (1.462375ms)
+✔ packaged outer supervision records the consumer phase before stopping during final cleanup (2.03575ms)
+✔ packaged outer supervision keeps recording while a failed consumer stops (21.456458ms)
+▶ packaged outer supervision retains inspection failures when cleanup is absent or fails
+  ✔ omitted / during-stop (20.391916ms)
+  ✔ omitted / terminal-only (0.756958ms)
+  ✔ throws / during-stop (21.447833ms)
+  ✔ throws / terminal-only (0.814542ms)
+✔ packaged outer supervision retains inspection failures when cleanup is absent or fails (43.711208ms)
+▶ packaged cleanup failures still stop and cannot become a successful result
+  ✔ undefined (0.093792ms)
+  ✔ Error: Cleanup failed (0.04575ms)
+✔ packaged cleanup failures still stop and cannot become a successful result (0.25225ms)
+✔ packaged outer interruption preserves process evidence when its consumer phase is unreadable (0.395917ms)
+✔ packaged fault recorder preserves fatal exception behavior (22.351459ms)
+✔ packaged Desktop proof accepts only pinned private app evidence (3.760292ms)
+✔ packaged Desktop proof accepts and strictly validates private signed-copy evidence (4.204792ms)
+✔ packaged protected-file enumeration includes sorted regular files and skips links (1.588417ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 850.1745

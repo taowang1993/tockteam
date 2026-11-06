@@ -1,0 +1,270 @@
+{
+  "schema": "packaged-native-load-final-inspection/v1",
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-qtU3Oy/result.json",
+    "bytes": 41785,
+    "sha256": "aa78a7c1024aa69d55a2c4a168f2b7853a0c830a43c5055349d50889c9c3b5cf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524946749",
+      "uid": "501",
+      "mode": "33152",
+      "size": "41785",
+      "mtimeNs": "1793957393597306150",
+      "ctimeNs": "1793957393597306150"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-supervision.noindex-aRu8xA/supervisor-result.json",
+    "bytes": 27111,
+    "sha256": "ff3d5dc7c1fdbadcc20e5615303cdbd802cab371749945458ad4afddc43c317b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524946750",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27111",
+      "mtimeNs": "1793957393772155317",
+      "ctimeNs": "1793957393772155317"
+    }
+  },
+  "strictNativeOnlyChecksPassed": true,
+  "nativeABI": 6,
+  "nativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+  "unusedConstructorCloses": 2,
+  "cleanQuits": 2,
+  "extensionInstalled": false,
+  "extensionEnabled": false,
+  "extensionChildren": 0,
+  "firstPartyFixtureDirectoryAbsent": true,
+  "captures": 0,
+  "errors": 0,
+  "failedRequests": 0,
+  "securityAgentAppeared": false,
+  "remainingOwned": 0,
+  "unownedMarkerMatches": 0,
+  "changedProtectedFiles": 0,
+  "payloadFlags": {
+    "asarUnchanged": true,
+    "nativeUnchanged": true,
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "sourceBundleMatches": true
+  },
+  "observations": {
+    "consumer": 77,
+    "supervisor": 53,
+    "countsNotSummedAsDistinctActors": true
+  },
+  "placements": [
+    {
+      "index": 1,
+      "armedBeforeWindows": true,
+      "windows": [
+        {
+          "id": 1,
+          "visibleBeforePlacement": false,
+          "focusable": false,
+          "primaryDisplayId": 1,
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          },
+          "readyToShow": true,
+          "showAttempt": {
+            "method": "showInactive",
+            "requestedMethod": "showInactive",
+            "visibleAfterReturn": true,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            }
+          },
+          "firstShow": {
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            }
+          },
+          "closed": true
+        },
+        {
+          "id": 2,
+          "visibleBeforePlacement": false,
+          "focusable": false,
+          "primaryDisplayId": 1,
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 750,
+            "height": 475
+          },
+          "showAttempt": {
+            "method": "showInactive",
+            "requestedMethod": "showInactive",
+            "visibleAfterReturn": true,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            }
+          },
+          "firstShow": {
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            }
+          },
+          "readyToShow": true,
+          "closed": true
+        }
+      ],
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "afterNativeOnly": {
+        "checkpoint": "after-native-only-check",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "armedBeforeWindows": true,
+      "windows": [
+        {
+          "id": 1,
+          "visibleBeforePlacement": false,
+          "focusable": false,
+          "primaryDisplayId": 1,
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 1280,
+            "height": 840
+          },
+          "readyToShow": true,
+          "showAttempt": {
+            "method": "showInactive",
+            "requestedMethod": "showInactive",
+            "visibleAfterReturn": true,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            }
+          },
+          "firstShow": {
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            }
+          },
+          "closed": true
+        },
+        {
+          "id": 2,
+          "visibleBeforePlacement": false,
+          "focusable": false,
+          "primaryDisplayId": 1,
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 750,
+            "height": 475
+          },
+          "showAttempt": {
+            "method": "showInactive",
+            "requestedMethod": "showInactive",
+            "visibleAfterReturn": true,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            }
+          },
+          "firstShow": {
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 750,
+              "height": 475
+            }
+          },
+          "readyToShow": true,
+          "closed": true
+        }
+      ],
+      "focus": {
+        "checkpoint": "ready-2",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "afterNativeOnly": {
+        "checkpoint": "after-native-only-reopen",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    }
+  ],
+  "sessionId": 41015,
+  "workerPid": 43251,
+  "status": "terminal-retired",
+  "neverPollRetiredHandles": true,
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app",
+  "installed": false,
+  "visibleNativeMenu": false,
+  "nativeDrawing": false,
+  "wholeGoalComplete": false
+}

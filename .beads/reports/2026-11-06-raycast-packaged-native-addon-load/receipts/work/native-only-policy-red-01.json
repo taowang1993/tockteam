@@ -1,0 +1,9 @@
+{
+  "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 --test-name-pattern='packaged image proof selects an exclusive scene before launching' tests/raycast-packaged-desktop-proof.test.ts",
+  "exitCode": 1,
+  "stdoutPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-only-policy-red-01.stdout",
+  "stdoutBytes": 1024,
+  "stdoutSha256": "ddfa32f176ba39376292237cb426e376fe1299df1618aba6192854d2ed6c0368",
+  "redReason": "nativeOnly:true returned commands instead of native",
+  "nonRedFailures": 0
+}

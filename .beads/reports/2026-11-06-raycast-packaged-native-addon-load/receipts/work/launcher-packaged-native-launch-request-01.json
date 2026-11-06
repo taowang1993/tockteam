@@ -1,0 +1,34 @@
+{
+  "scopePin": {
+    "name": "launcher-packaged-native-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-native-scope-01.json",
+    "bytes": 21032,
+    "sha256": "2fcfcf068f935ea3b135e0d07a310d80e3da43251372c563250a800d215be6a9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524943797",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21032",
+      "mtimeNs": "1793957097069000407",
+      "ctimeNs": "1793957097069000407"
+    }
+  },
+  "review": {
+    "name": "launcher-packaged-native-launch-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-native-launch-review-01.json",
+    "bytes": 1792,
+    "sha256": "ce6f1bba6eb3b43c1e022e269aab52ccad12c31c675acedb08d8031e535125e8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524943839",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1792",
+      "mtimeNs": "1793957211057785558",
+      "ctimeNs": "1793957211057785558"
+    }
+  },
+  "launchAuthorized": true,
+  "appSuccessNotYetClaimed": true
+}

@@ -1,0 +1,58 @@
+{
+  "built": true,
+  "launched": false,
+  "installed": false,
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app",
+  "inspection": {
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "archive": {
+      "bytes": 37176226,
+      "sha256": "b88bea9c5e4d0b9d9802ef2b782ac4a43c094631c927359b17a364d065932ffc"
+    },
+    "native": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "bytes": 1226224,
+      "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610"
+    }
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "fec1b9f5a9bba3e52932a6b2e6ca630007778b8f29466d22553faf2e2a053497",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101942775
+  },
+  "homePreserved": true,
+  "adHoc": true,
+  "notarized": false,
+  "sourceBuildResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/build-result.json",
+    "bytes": 2754,
+    "sha256": "e121193356d6d8030a137fe332d566ce8f17d8013c967799c2fabf62564ae4a2"
+  },
+  "sourceStaticInspection": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-static-inspection-01.json",
+    "bytes": 37005,
+    "sha256": "f66eb8e10f0ff840635714057b7a29089e4f2de6e69e71bbe29c6d3d093c226b"
+  },
+  "signing": {
+    "name": "launcher-native-package-signing-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-signing-01.json",
+    "bytes": 922,
+    "sha256": "9348b8d4ce1c4156983f83f927591672658e6e2f6ac9676ff9c8d23fe092dc51",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524942003",
+      "uid": "501",
+      "mode": "33152",
+      "size": "922",
+      "mtimeNs": "1793956541016164693",
+      "ctimeNs": "1793956541016164693"
+    }
+  },
+  "signatureVerified": true,
+  "wholeGoalComplete": false
+}

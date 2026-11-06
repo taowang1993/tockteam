@@ -1,0 +1,38 @@
+{
+  "schema": "private-electron-input-post-sign-check/v1",
+  "result": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-electron-copy-result-04.json",
+    "bytes": 5399,
+    "sha256": "2c680ef897b53db18d54ac92d1d42681f0cd8883b082042bbaafff462b3b6bde"
+  },
+  "sourceInventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-tool-electron-candidate-01.json",
+    "bytes": 207124,
+    "sha256": "06215c81f4828af0adcc3b876447cdeec433e089ecf7c0256051192780d7526f"
+  },
+  "checkedRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-abl360/electron",
+  "acceptedElectronDist": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-electron-v2-abl360/electron/dist",
+  "expected": {
+    "entries": 602,
+    "files": 274,
+    "directories": 314,
+    "symlinks": 14,
+    "fileBytes": 301152514
+  },
+  "observed": {
+    "files": 274,
+    "directories": 314,
+    "symlinks": 14,
+    "fileBytes": 301152514,
+    "namespaceMatched": true,
+    "allRowsMatched": true,
+    "independentConcatenatedFileBytesSha256": "b9e8e6af7b116dca025dcb18fb529cad057ca790cce5e234c44bb9f3de582ef0",
+    "observedMetadataAndContentDigest": "e05bcb69bfb7c6181b67c228dae21da321284d51ee487e67704eac0f02c81e7a"
+  },
+  "issues": [],
+  "limitations": [
+    "Compared accepted inventory content, type, modes, exact names, and symlink literals; source inventory F7 identities belong to the original source and were not compared to private-copy inodes.",
+    "No app output payload or signing operation was inspected; this verifies only the accepted private Electron input tree after the package run.",
+    "No full runtime/dependency tree or execution was performed."
+  ]
+}

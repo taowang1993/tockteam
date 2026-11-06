@@ -1,0 +1,160 @@
+{
+  "schema": "native-addon-load-evidence/v1",
+  "sourceCheckpoint": "9374fc79d6b71b4c1c96da0ec1a47c84cda89666",
+  "archiveSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-load-evidence-01.noindex",
+    "manifestSha256": "05996069fce8317b1d2fccf126c8d68f6796d660c526b69d95f8c4e390cbcc77"
+  },
+  "files": [
+    {
+      "path": "receipts/package-proof.json",
+      "bytes": 2473,
+      "sha256": "4ad279720f37a567d4394e99aa52c374d86f7a64dd850a850ec23015b218e4c3"
+    },
+    {
+      "path": "receipts/work/launcher-native-package-sign-request-01.json",
+      "bytes": 1406,
+      "sha256": "c2d1e0eb8afd087899acf561f6711475683e90875e665026b1d54318f8e56da8"
+    },
+    {
+      "path": "receipts/work/launcher-native-package-signing-01.json",
+      "bytes": 922,
+      "sha256": "9348b8d4ce1c4156983f83f927591672658e6e2f6ac9676ff9c8d23fe092dc51"
+    },
+    {
+      "path": "receipts/work/launcher-native-package-electron-input-post-sign-01.json",
+      "bytes": 1767,
+      "sha256": "15240680be83f08c942ab828d424ed747aaadc3c56ee242714b7e154302b3f25"
+    },
+    {
+      "path": "receipts/work/native-only-policy-red-01.json",
+      "bytes": 564,
+      "sha256": "558028362ec664daf567392eaeefc6b9c8a3d781bfc8a2735f7e54f9f61ef669"
+    },
+    {
+      "path": "receipts/work/native-only-policy-red-01.stdout",
+      "bytes": 1024,
+      "sha256": "ddfa32f176ba39376292237cb426e376fe1299df1618aba6192854d2ed6c0368"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-focused-01.json",
+      "bytes": 1426,
+      "sha256": "49406dd9adb808bda2184ff7e8af2a01bcd24fcc669ee2546922d376b71717d8"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-focused-01.stdout.txt",
+      "bytes": 4359,
+      "sha256": "84a1f3ecbd7e528f39095132d3704e4e8dcd01b197ebddb1a8f3f306e2028133"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-focused-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-types-01.json",
+      "bytes": 1355,
+      "sha256": "54f180383704aa95bfa1953f7a06e25e66d4031e020c3b93c60b6d2b31722d45"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-types-01.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-types-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-root-review-01.json",
+      "bytes": 1927,
+      "sha256": "4ed038ec66e684c3a7e906855be669e38087b741428a896b6818ebfaf4271810"
+    },
+    {
+      "path": "receipts/work/native-only-scene-review-01.md",
+      "bytes": 2167,
+      "sha256": "b875595d077a26a430ff5f33ea43a2336baced00c74597730f84f15c5229ebc0"
+    },
+    {
+      "path": "receipts/work/launcher-packaged-native-scope-01.json",
+      "bytes": 21032,
+      "sha256": "2fcfcf068f935ea3b135e0d07a310d80e3da43251372c563250a800d215be6a9"
+    },
+    {
+      "path": "receipts/work/launcher-packaged-native-launch-review-01.json",
+      "bytes": 1792,
+      "sha256": "ce6f1bba6eb3b43c1e022e269aab52ccad12c31c675acedb08d8031e535125e8"
+    },
+    {
+      "path": "receipts/work/launcher-packaged-native-launch-request-01.json",
+      "bytes": 1084,
+      "sha256": "e50b8af95af5c11e091d25c05d3f9016d9025c35ae24ed45b7b96857179bdc93"
+    },
+    {
+      "path": "receipts/work/launcher-packaged-native-last-exec-observation-01.json",
+      "bytes": 763,
+      "sha256": "ce4743a2448e93faf6eff204579538b518b9e03b8df48a7424811f0a29696615"
+    },
+    {
+      "path": "receipts/work/launcher-packaged-native-final-inspection-01.json",
+      "bytes": 6755,
+      "sha256": "b02a59b234241a8c15ac174cbcc84fdcec89cb812fb2ff77d91a55823551eecd"
+    },
+    {
+      "path": "receipts/work/launcher-native-only-cli-refusals-01.json",
+      "bytes": 2212,
+      "sha256": "49b38aa1dabc27d4bbbddafb63d596ad58ac447931a20728f5c33af4e6bc79c8"
+    },
+    {
+      "path": "receipts/work/launcher-packaged-command-supervisor-06.mjs",
+      "bytes": 8138,
+      "sha256": "8dcf5ddb6c1200dbf4ba3e2746ed73bdf1b7b3ac6d588fc9a80d244a33d90534"
+    },
+    {
+      "path": "receipts/work/launcher-packaged-command-worker-03.mjs",
+      "bytes": 1571,
+      "sha256": "a6284fcff9433863955748c31459df46656effe2b1c8e0090ddc26b295c298b0"
+    },
+    {
+      "path": "receipts/consumer/result.json",
+      "bytes": 41785,
+      "sha256": "aa78a7c1024aa69d55a2c4a168f2b7853a0c830a43c5055349d50889c9c3b5cf"
+    },
+    {
+      "path": "receipts/consumer/native-load-1.json",
+      "bytes": 389,
+      "sha256": "a4f6f475bca03b0b0a1d9bcf0970e8d244adb53f14f9d4d6a3cdf7f9fddadbd8"
+    },
+    {
+      "path": "receipts/consumer/native-load-2.json",
+      "bytes": 389,
+      "sha256": "a4f6f475bca03b0b0a1d9bcf0970e8d244adb53f14f9d4d6a3cdf7f9fddadbd8"
+    },
+    {
+      "path": "receipts/supervisor/supervisor-result.json",
+      "bytes": 27111,
+      "sha256": "ff3d5dc7c1fdbadcc20e5615303cdbd802cab371749945458ad4afddc43c317b"
+    },
+    {
+      "path": "receipts/supervisor/worker-stdout.log",
+      "bytes": 406,
+      "sha256": "28914c234c76ee5a65901e100c14e1e1b495fe4e129d1b3d97b9735e4cfea7c7"
+    },
+    {
+      "path": "receipts/supervisor/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "report.md",
+      "bytes": 2860,
+      "sha256": "df6906ff80c5000c43dfceb7a2094317e5e6e1b4eab0b9722aca07c9c1a0d3d7"
+    },
+    {
+      "path": "publication.json",
+      "bytes": 910,
+      "sha256": "7a60509c169ba5f27118434b5ef79c3ae9df91adc3406eab264e0126a442b61d"
+    }
+  ]
+}

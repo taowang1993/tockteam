@@ -1,0 +1,27 @@
+{
+  "schema": "native-artwork-package-signing/v1",
+  "request": {
+    "name": "launcher-native-package-sign-request-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-sign-request-01.json",
+    "bytes": 1406,
+    "sha256": "c2d1e0eb8afd087899acf561f6711475683e90875e665026b1d54318f8e56da8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524941945",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1406",
+      "mtimeNs": "1793956486959965512",
+      "ctimeNs": "1793956486959965512"
+    }
+  },
+  "childPid": 42342,
+  "succeeded": true,
+  "ownedProcessTreeStopped": true,
+  "stdout": "",
+  "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+  "securityAgentAppeared": false,
+  "error": null,
+  "appLaunched": false,
+  "installed": false
+}

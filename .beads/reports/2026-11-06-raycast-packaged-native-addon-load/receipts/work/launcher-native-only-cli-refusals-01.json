@@ -1,0 +1,46 @@
+{
+  "schema": "native-only-cli-refusals/v1",
+  "cases": [
+    {
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+        "--main-display-authorized",
+        "--native-only",
+        "--disposable-installed"
+      ],
+      "actual": {
+        "code": 1,
+        "signal": null
+      },
+      "expectedRefusal": "--native-only cannot be combined with --disposable-installed",
+      "stdout": "",
+      "stderr": "AssertionError [ERR_ASSERTION]: --native-only cannot be combined with --disposable-installed\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:163:10)\n    at file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:252:56 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n",
+      "ownedGroupRetired": true,
+      "passed": true
+    },
+    {
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs",
+        "--main-display-authorized",
+        "--native-only",
+        "--image-only"
+      ],
+      "actual": {
+        "code": 1,
+        "signal": null
+      },
+      "expectedRefusal": "Select one exclusive proof scene",
+      "stdout": "",
+      "stderr": "AssertionError [ERR_ASSERTION]: Select one exclusive proof scene\n    at packagedProofScene (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:22:10)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:162:15)\n    at file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:252:56 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n",
+      "ownedGroupRetired": true,
+      "passed": true
+    }
+  ],
+  "passed": 2,
+  "appLaunched": false,
+  "packageProofNotProvided": true,
+  "refusalsBeforePackageRead": true,
+  "wholeGoalComplete": false
+}

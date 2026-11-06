@@ -1,0 +1,43 @@
+{
+  "schema": "native-artwork-package-sign-request/v1",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app",
+  "appRootIdentity": {
+    "dev": "16777234",
+    "ino": "524648475",
+    "uid": "501",
+    "mode": "16877",
+    "size": "96",
+    "mtimeNs": "1793955970275000095",
+    "ctimeNs": "1793955970275881296"
+  },
+  "staticInspection": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-static-inspection-01.json",
+    "bytes": 37005,
+    "sha256": "f66eb8e10f0ff840635714057b7a29089e4f2de6e69e71bbe29c6d3d093c226b"
+  },
+  "command": {
+    "path": "/usr/bin/codesign",
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app"
+    ]
+  },
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "containedAliasesVerified": {
+    "allTargetsStayInsidePrivateRuntime": true,
+    "symlinks": 18845
+  },
+  "scope": "Ad-hoc sign fresh owned app only, no certificate identity or timestamp; old signed/input apps unchanged; no launch/install",
+  "deadlineMs": 120000
+}

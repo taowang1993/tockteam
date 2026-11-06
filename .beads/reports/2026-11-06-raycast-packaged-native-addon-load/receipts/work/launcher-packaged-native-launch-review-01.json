@@ -1,0 +1,47 @@
+{
+  "schema": "packaged-native-load-launch-review/v1",
+  "scopePin": {
+    "name": "launcher-packaged-native-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-native-scope-01.json",
+    "bytes": 21032,
+    "sha256": "2fcfcf068f935ea3b135e0d07a310d80e3da43251372c563250a800d215be6a9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524943797",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21032",
+      "mtimeNs": "1793957097069000407",
+      "ctimeNs": "1793957097069000407"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootMaterialFindingsRemaining": 0,
+  "appLaunchGo": true,
+  "scope": "Own inactive new signed app, exact addonABI6 unusedcontroller-close only, two cleanquits",
+  "basis": {
+    "sourceCommit": "9374fc79d6b71b4c1c96da0ec1a47c84cda89666",
+    "genuinePolicyRed": true,
+    "freshFocusedPass": 46,
+    "typecheckExit0": true,
+    "sourceScopeReview": "launcher-native-only-root-review-01.json",
+    "controllerAndWorkerUnchanged": true,
+    "closed7EnvironmentPrivateTMPDIR": true,
+    "mainDisplayApprovalPersists": true,
+    "preEntryPlacementNonfocusableShowInactiveAndOwnCDP": true,
+    "mockKeychainFirstAndHomePreserved": true,
+    "exactNativeAndArchiveIntegrity": true,
+    "adHocSignatureDeepStrictVerified": true,
+    "producerBundleSealed": true,
+    "noGeneralCommandStorageImageScenes": true,
+    "noScreenshotsInstallUserInputAccountsClipboardNativeMenu": true,
+    "securityAgentAndFullProcessStopSupervised": true
+  },
+  "independentSceneReview": "Parallel read-only review pending at launch; Root source and concrete safety review passed.",
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}
