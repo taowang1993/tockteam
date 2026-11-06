@@ -1,0 +1,33 @@
+✔ an actual Cache creation interruption at Root preserves owned and unknown state without adopting files (196.656625ms)
+ℹ Stopped owned process group: 29240
+✔ an actual Cache creation interruption at Database preserves owned and unknown state without adopting files (184.154667ms)
+ℹ Stopped owned process group: 29245
+✔ an actual Cache creation interruption at Journal preserves owned and unknown state without adopting files (181.628625ms)
+ℹ Stopped owned process group: 29250
+✔ an actual Cache creation interruption at Allocation preserves owned and unknown state without adopting files (186.319875ms)
+ℹ Stopped owned process group: 29255
+✔ an actual Cache creation interruption at Owner Receipt preserves owned and unknown state without adopting files (249.836958ms)
+ℹ Stopped owned process group: 29260
+✔ an actual Cache creation interruption at Namespace preserves owned and unknown state without adopting files (255.141292ms)
+ℹ Stopped owned process group: 29265
+✔ an actual Cache creation interruption at Custom Parent preserves owned and unknown state without adopting files (250.444958ms)
+ℹ Stopped owned process group: 29270
+✔ an actual Cache creation interruption at Initialization Before Commit preserves owned and unknown state without adopting files (234.831ms)
+ℹ Stopped owned process group: 29275
+✔ an actual Cache creation interruption at Initialization After Commit preserves owned and unknown state without adopting files (282.692625ms)
+ℹ Stopped owned process group: 29282
+✔ a real concurrent Intent publication returns bounded contention instead of a stale inventory result (310.067041ms)
+ℹ Stopped owned process group: 29287
+✔ a real concurrent Payload publication returns bounded contention instead of a stale inventory result (327.823917ms)
+ℹ Stopped owned process group: 29292
+✔ Cache Payload Sync failure retains its receipt and reports only a known data commit (280.476084ms)
+✔ Cache Cleanup Directory Sync failure retains its receipt and reports only a known data commit (263.504875ms)
+✔ Cache Finalization Sync failure retains its receipt and reports only a known data commit (293.6635ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3586.192333

@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "41bd5785abf8047d67a2986434f16abbfe101b993caa86573a2e4b8cbadb8bcd",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=60000",
+    "tests/user-raycast-cache-publication.test.ts"
+  ],
+  "startedAt": "2026-11-06T06:08:10.399Z",
+  "endedAt": "2026-11-06T06:08:14.023Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-cache-publication-retirement-01.tap",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cache-publication-retirement-01.tap",
+    "bytes": 2286,
+    "sha256": "5ad5c14baf3bcdff64d18bdf05692f307a24eb77510241899cabe0ba4813464f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524628189",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2286",
+      "mtimeNs": "1793945294014751750",
+      "ctimeNs": "1793945294014751750"
+    }
+  },
+  "stderr": {
+    "name": "launcher-cache-publication-retirement-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cache-publication-retirement-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524628190",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793945294019699582",
+      "ctimeNs": "1793945294019740208"
+    }
+  }
+}

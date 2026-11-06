@@ -1,0 +1,60 @@
+{
+  "schema": "raycast-cache-publication-retirement/v1",
+  "task": "tockteam-qwzg.10.5.12.2.1.5.1",
+  "beforeRevision": "8c357221826337986d8f8a3b851218f86dc74143",
+  "source": {
+    "path": "tests/user-raycast-cache-publication.test.ts",
+    "beforeSha256": "44a6dcc449a84d21dde52bfd6b27de9af2abea682bf10741cd46e8f32b8f15ce",
+    "afterSha256": "41bd5785abf8047d67a2986434f16abbfe101b993caa86573a2e4b8cbadb8bcd"
+  },
+  "allOtherBytesPreserved": true,
+  "focused": {
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "privateWorkerRetirementDiagnostics": 11
+  },
+  "noEmitExitCode": 0,
+  "allThreeReviewReferencesApplied": true,
+  "independentMaterialFindings": 0,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "name": "launcher-cache-publication-retirement-01.tap",
+      "bytes": 2286,
+      "sha256": "5ad5c14baf3bcdff64d18bdf05692f307a24eb77510241899cabe0ba4813464f"
+    },
+    {
+      "name": "launcher-cache-publication-retirement-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-cache-publication-retirement-run-01.json",
+      "bytes": 1465,
+      "sha256": "57a97bd353e88e2ef8883e02d3976b4863e4975b32054997af3720a967858168"
+    },
+    {
+      "name": "launcher-cache-publication-retirement-types-01.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-cache-publication-retirement-types-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-cache-publication-retirement-types-01.json",
+      "bytes": 1373,
+      "sha256": "4f43e2e488bb20d2ceaa16201ede0ecfe63f290b16106ec41ec059fbf20d9ade"
+    },
+    {
+      "name": "report.md",
+      "bytes": 1738,
+      "sha256": "5272e09c18679cfed89ed7ab4cf9fcefcd8095eec7c93b3c1bd9500335b9b395"
+    }
+  ]
+}

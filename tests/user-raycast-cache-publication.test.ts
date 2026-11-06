@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import { test } from 'node:test'
 import { syncBuiltinESMExports } from 'node:module'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { nativeFixture } from './fixtures/user-raycast-cache.ts'
 
 const phases = ['Root', 'Database', 'Journal', 'Allocation', 'Owner Receipt', 'Namespace', 'Custom Parent', 'Initialization Before Commit', 'Initialization After Commit'] as const
@@ -48,7 +48,7 @@ for (const phase of phases) {
         child.once('error', error => { clearTimeout(timer); no(error) }); child.once('exit', () => { clearTimeout(timer); no(Error(`Owned creation worker exited early: ${stderr}`)) })
       })
       assert.equal(paused.paused, child.pid); assert.equal(paused.phase, phase); assert.ok(paused.path.startsWith(f.locators.root) || paused.path === f.locators.ownershipReceipt)
-      process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)
+      child.kill('SIGKILL'); await stopOwnedChild(child, 250, true); assert.equal(hasOwnedChildRetired(child, { group: true }), true)
       const path = paused.path, stat = lstatSync(path), bytes = stat.isFile() ? readFileSync(path) : null, contents = stat.isDirectory() ? readdirSync(path) : null
       const legacy = readFileSync(f.rawPath)
       const knownRoot = phase === 'Owner Receipt' || phase.startsWith('Initialization')
@@ -81,7 +81,7 @@ for (const phase of phases) {
       assert.equal(readFileSync(f.rawPath).compare(legacy), 0)
       assert.equal(readdirSync(f.locators.root).some(name => /-wal$|-shm$|\.tmp$/.test(name)), false)
       assert.ok(!fs.existsSync(join(f.locators.root, 'index.v1.sqlite')) || lstatSync(join(f.locators.root, 'index.v1.sqlite')).size <= 2 * 1024 * 1024)
-    } finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }
+    } finally { stop(); await stopOwnedChild(child, 250, true); assert.equal(hasOwnedChildRetired(child, { group: true }), true); t.diagnostic(`Stopped owned process group: ${child.pid}`) }
   })
 }
 
@@ -127,14 +127,14 @@ for (const phase of ['Intent', 'Payload'] as const) {
       syncBuiltinESMExports()
       assert.throws(() => cache.has('kept'), /Cache Busy: allocation publication changed/)
       fs.opendirSync = opendir; syncBuiltinESMExports()
-      assert.equal(reached, true); process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)
+      assert.equal(reached, true); child.kill('SIGKILL'); await stopOwnedChild(child, 250, true)
       assert.equal(cache.get('kept'), 'Before'); assert.deepEqual(events, [])
       assert.throws(() => cache.set('kept', 'Next'), /cleanup completed; retry/)
       assert.equal(cache.get('kept'), 'Before'); assert.deepEqual(events, [])
       cache.set('kept', 'Next'); assert.equal(f.open()().get('kept'), 'Next'); assert.deepEqual(events, [['kept', 'Next']])
     } finally {
       fs.opendirSync = opendir; syncBuiltinESMExports(); stop(); await stopOwnedChild(child, 250, true)
-      assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`)
+      assert.equal(hasOwnedChildRetired(child, { group: true }), true); t.diagnostic(`Stopped owned process group: ${child.pid}`)
     }
   })
 }
