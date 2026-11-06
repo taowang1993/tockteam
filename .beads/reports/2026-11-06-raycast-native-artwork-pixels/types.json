@@ -1,0 +1,46 @@
+{
+  "testSha256": "873f6a839a7f7097e87ad03d1385c79c54174e8b56aa06b09a6551945acdfb76",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "environmentExtra": {},
+  "startedAt": "2026-11-06T07:37:53.497Z",
+  "endedAt": "2026-11-06T07:38:01.032Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-native-artwork-types-04.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-types-04.stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633630",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793950681035584440",
+      "ctimeNs": "1793950681035632896"
+    }
+  },
+  "stderr": {
+    "name": "launcher-native-artwork-types-04.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-types-04.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633631",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793950681040372320",
+      "ctimeNs": "1793950681040416900"
+    }
+  }
+}

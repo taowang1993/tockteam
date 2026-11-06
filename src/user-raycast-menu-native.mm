@@ -207,6 +207,8 @@ static NSImage *artworkImage(id raw, NSImage *fallback) {
       if (!images[key]) { key = dark ? @"fallbackDark" : @"fallbackLight"; templateKey = dark ? @"fallbackTemplateDark" : @"fallbackTemplateLight"; }
       NSImage *source = images[key]; BOOL custom = source != nil; source = source ?: fallback; if (!source) return YES;
       NSBitmapImageRep *bitmap = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL pixelsWide:32 pixelsHigh:32 bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSCalibratedRGBColorSpace bytesPerRow:0 bitsPerPixel:0];
+      // Tag the empty destination before drawing so source and tint colors stay in sRGB.
+      bitmap = [bitmap bitmapImageRepByRetaggingWithColorSpace:NSColorSpace.sRGBColorSpace];
       NSGraphicsContext *context = bitmap ? [NSGraphicsContext graphicsContextWithBitmapImageRep:bitmap] : nil;
       if (!context) return NO;
       NSString *tint = value[dark ? @"tintDark" : @"tintLight"];

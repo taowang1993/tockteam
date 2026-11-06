@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "proof.json",
+      "bytes": 28035,
+      "sha256": "66e642d485c806346e4ea5b9508136db24e334af6d5ca301107421a7568d65bb"
+    },
+    {
+      "path": "independent-review.md",
+      "bytes": 1546,
+      "sha256": "c034db5c003c1ec4f112d3e0e405a66fb6769e0156dde1990621ec52a71f70d5"
+    },
+    {
+      "path": "red-controls.test.ts",
+      "bytes": 25813,
+      "sha256": "c11cbb571397d8701012c10c3d60988627823376c82a859d08310f4b01f00e86"
+    },
+    {
+      "path": "red-controls.json",
+      "bytes": 1765,
+      "sha256": "c2cdefdd0d84bc3c8a5acc407f355e42f3fdbaa4592982e4242a0feed529c931"
+    },
+    {
+      "path": "red-controls.stdout.txt",
+      "bytes": 16008,
+      "sha256": "91e84af8336d9f05ebb5c19cc4de26dcd5c8eeb9ddff4c6b1296532f3cac36e8"
+    },
+    {
+      "path": "first-srgb.json",
+      "bytes": 1758,
+      "sha256": "04f89afe59e445e3ef49bbf35b78888bacd92d3e7f54e97b2d1aee68e78d0117"
+    },
+    {
+      "path": "first-srgb.stdout.txt",
+      "bytes": 15995,
+      "sha256": "e2e0bbdd4a3bab8e8570af32292174f410ad09200d8fc0f202c32ae401ae07b4"
+    },
+    {
+      "path": "coordinate-control.json",
+      "bytes": 1798,
+      "sha256": "3ed08b90e9531daac5315a8e1411e357706ed2e8d4afdabb6a1782ee513485a7"
+    },
+    {
+      "path": "coordinate-control.stdout.txt",
+      "bytes": 17019,
+      "sha256": "393d8860168d150acd451cb767b7f2dbec930f08cbd1f938e479018f1980152f"
+    },
+    {
+      "path": "green.json",
+      "bytes": 1825,
+      "sha256": "e202a67810548e327d9fa526439b7fb65c2d4aaa5797978c818972de2d0a740c"
+    },
+    {
+      "path": "green.stdout.txt",
+      "bytes": 16241,
+      "sha256": "1d719c6d7aa695402dcfc966652f127b388e212334639914274f0b4130d2f053"
+    },
+    {
+      "path": "types.json",
+      "bytes": 1427,
+      "sha256": "8969c169e542c6a2efd4be9404aee6267e90df1976e7a10a7afbab04f5f6e511"
+    },
+    {
+      "path": "default-skip.json",
+      "bytes": 1478,
+      "sha256": "a8b8ff1450cb9833dea2bf88038e7c402e2091410bf32039dd660447e6aaa1a5"
+    },
+    {
+      "path": "default-skip.stdout.txt",
+      "bytes": 206,
+      "sha256": "634dafb302b3369fa32f4a9ac35d75a967cb664a38da569bc54bf7a2b3de5caa"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3353,
+      "sha256": "e585fdaca6bf28e325ae698cff64cc3e8e4bb28953a9030bd133b90914d21163"
+    },
+    {
+      "path": "root-review.md",
+      "bytes": 1119,
+      "sha256": "d43506b5e63aaad4d5a748721cf18d0b9dc226ac3bfccc6f482a257da4d6af2a"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "bytes": 33822,
+      "sha256": "04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413"
+    },
+    {
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "bytes": 26908,
+      "sha256": "873f6a839a7f7097e87ad03d1385c79c54174e8b56aa06b09a6551945acdfb76"
+    }
+  ]
+}

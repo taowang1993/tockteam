@@ -1,0 +1,45 @@
+{
+  "testSha256": "873f6a839a7f7097e87ad03d1385c79c54174e8b56aa06b09a6551945acdfb76",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "tests/user-raycast-menu-artwork-pixels-native.test.ts"
+  ],
+  "environmentExtra": {},
+  "startedAt": "2026-11-06T07:38:42.732Z",
+  "endedAt": "2026-11-06T07:38:42.842Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-native-artwork-default-skip-02.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-default-skip-02.stdout.txt",
+    "bytes": 206,
+    "sha256": "634dafb302b3369fa32f4a9ac35d75a967cb664a38da569bc54bf7a2b3de5caa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633646",
+      "uid": "501",
+      "mode": "33152",
+      "size": "206",
+      "mtimeNs": "1793950722842574694",
+      "ctimeNs": "1793950722842574694"
+    }
+  },
+  "stderr": {
+    "name": "launcher-native-artwork-default-skip-02.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-default-skip-02.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633647",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793950722846674407",
+      "ctimeNs": "1793950722846712446"
+    }
+  }
+}

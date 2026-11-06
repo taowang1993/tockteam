@@ -1,0 +1,54 @@
+{
+  "sourceSha256": "c11cbb571397d8701012c10c3d60988627823376c82a859d08310f4b01f00e86",
+  "mode": "run",
+  "hypotheses": [
+    "Production intermediate bitmap changes colors",
+    "Outer sampler/expected color space is wrong",
+    "Host normalization changes PNG bytes"
+  ],
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=180000",
+    "tests/user-raycast-menu-artwork-pixels-native.test.ts"
+  ],
+  "environmentExtra": {
+    "TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE": "run"
+  },
+  "startedAt": "2026-11-06T07:27:24.183Z",
+  "endedAt": "2026-11-06T07:27:29.153Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-native-artwork-pixels-controls-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-pixels-controls-01.stdout.txt",
+    "bytes": 16008,
+    "sha256": "91e84af8336d9f05ebb5c19cc4de26dcd5c8eeb9ddff4c6b1296532f3cac36e8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633029",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16008",
+      "mtimeNs": "1793950049144395070",
+      "ctimeNs": "1793950049144395070"
+    }
+  },
+  "stderr": {
+    "name": "launcher-native-artwork-pixels-controls-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-pixels-controls-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633030",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793950049150392502",
+      "ctimeNs": "1793950049150414793"
+    }
+  }
+}

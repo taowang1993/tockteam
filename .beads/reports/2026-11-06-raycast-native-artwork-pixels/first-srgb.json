@@ -1,0 +1,51 @@
+{
+  "sourceSha256": "04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413",
+  "testSha256": "ec75aa7c714350af94387f1e636ce16409d9254ebc014a6800b5b861ce70b935",
+  "mode": "run",
+  "change": "Retag empty production intermediate bitmap sRGB before graphics context/drawing",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=180000",
+    "tests/user-raycast-menu-artwork-pixels-native.test.ts"
+  ],
+  "environmentExtra": {
+    "TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE": "run"
+  },
+  "startedAt": "2026-11-06T07:34:50.090Z",
+  "endedAt": "2026-11-06T07:34:54.707Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-native-artwork-pixels-srgb-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-pixels-srgb-01.stdout.txt",
+    "bytes": 15995,
+    "sha256": "e2e0bbdd4a3bab8e8570af32292174f410ad09200d8fc0f202c32ae401ae07b4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633494",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15995",
+      "mtimeNs": "1793950494710192223",
+      "ctimeNs": "1793950494710192223"
+    }
+  },
+  "stderr": {
+    "name": "launcher-native-artwork-pixels-srgb-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-artwork-pixels-srgb-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524633495",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793950494715758389",
+      "ctimeNs": "1793950494715983917"
+    }
+  }
+}
