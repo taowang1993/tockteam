@@ -257,7 +257,7 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
   })
   const preferencesButton = page.getByRole('button', { name: 'Edit Preferences', exact: true })
   await preferencesButton.click()
-  const preferences = page.locator('[aria-label="Extension Preferences"]')
+  const preferences = page.getByRole('region', { name: 'Extension Preferences', exact: true })
   await preferences.waitFor({ state: 'visible' })
   assert.equal(await editor.isVisible(), false, 'The icon editor must hide while command preferences are open')
   await preferences.getByRole('textbox', { name: 'Private Fixture Note', exact: true }).waitFor({ state: 'visible' })
