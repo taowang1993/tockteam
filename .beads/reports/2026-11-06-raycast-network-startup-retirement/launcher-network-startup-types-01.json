@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "startedAt": "2026-11-06T06:41:22.411Z",
+  "endedAt": "2026-11-06T06:41:29.976Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-network-startup-types-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-network-startup-types-01.stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524630940",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793947289968569961",
+      "ctimeNs": "1793947289968774209"
+    }
+  },
+  "stderr": {
+    "name": "launcher-network-startup-types-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-network-startup-types-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524630941",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793947289973443505",
+      "ctimeNs": "1793947289973475588"
+    }
+  }
+}

@@ -8,20 +8,17 @@ import { UserRaycastInstall } from '../../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../../src/user-raycast-manager.ts'
 // @ts-expect-error First-party runtime builder is JavaScript-only.
 import { buildUserRaycast } from '../../scripts/user-raycast-build.mjs'
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../../src/user-raycast-process.ts'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../../src/user-raycast-process.ts'
+import { observeSpawnedChildren } from './user-raycast-child-retirement.ts'
 
 export async function until<T>(read: () => T | undefined, label: string): Promise<T> {
   const end = Date.now() + 10_000
   while (Date.now() < end) { const value = read(); if (value !== undefined) return value; await new Promise(resolve => setTimeout(resolve, 10)) }
   assert.fail('Timed out waiting for '+label)
 }
-async function groupGone(pid: number): Promise<void> {
-  await until(() => { try { process.kill(-pid, 0); return undefined } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') return true; throw error } }, 'owned network command group retirement')
-  assert.throws(() => process.kill(pid, 0), /ESRCH/)
-}
-
 /** Actual first-party command admission, with native effects denied and exclusive private fixture custody. */
 export function nodeNetworkFixture(t: TestContext, name: string, mode: 'view' | 'no-view' = 'no-view') {
+  const observed=observeSpawnedChildren(t)
   assert.match(name, /^[a-z-]{1,64}$/)
   const root = mkdtempSync(join(tmpdir(),'tockteam-node-network-'+name+'-'))
   chmodSync(root,0o700)
@@ -33,7 +30,7 @@ export function nodeNetworkFixture(t: TestContext, name: string, mode: 'view' | 
     onMessage:(_owner,message)=>{if(manager.childPid)pids.add(manager.childPid);messages.push(message)},onError:(_owner,error)=>errors.push(error.message),
     copyText:()=>deny('copy'),openWebURL:()=>deny('browser'),showInFinder:()=>deny('finder'),openFile:()=>deny('open'),openApplication:()=>deny('application'),trashPaths:()=>deny('trash'),
   })
-  const close=async()=>{await manager.close();for(const pid of pids)await groupGone(pid)}
+  const close=async()=>{await manager.close();for(const pid of pids)observed.capture(pid).assertRetired({group:true})}
   t.after(async()=>{
     const results=await Promise.allSettled([close(),...cleanups.reverse().map(cleanup=>cleanup())])
     const rejected=results.filter((result):result is PromiseRejectedResult=>result.status==='rejected')
@@ -94,7 +91,7 @@ export async function networkCertificate(t:TestContext,f:NodeNetworkFixture):Pro
   const retire=async()=>{
     if(stopped)return
     await stopOwnedChild(child,250,true)
-    if(child.pid)await groupGone(child.pid)
+    assert.equal(hasOwnedChildRetired(child,{group:true}),true)
     stopped=true
     t.diagnostic('Stopped fixture certificate process group: '+child.pid)
   }

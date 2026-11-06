@@ -1,0 +1,45 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=60000",
+    "--test-name-pattern=^revocation during pending startup suppresses ready, returns cancellation and stops the child$",
+    "tests/trusted-raycast-first-use.test.ts"
+  ],
+  "startedAt": "2026-11-06T06:38:55.330Z",
+  "endedAt": "2026-11-06T06:38:55.713Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-first-use-retirement-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-first-use-retirement-01.stdout.txt",
+    "bytes": 365,
+    "sha256": "e3fadd5fcaa72aadab37a38d71c36b90e3785a381fee6d9cd88f6ba0c16960a6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524629935",
+      "uid": "501",
+      "mode": "33152",
+      "size": "365",
+      "mtimeNs": "1793947135703225577",
+      "ctimeNs": "1793947135703225577"
+    }
+  },
+  "stderr": {
+    "name": "launcher-first-use-retirement-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-first-use-retirement-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524629937",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793947135710109979",
+      "ctimeNs": "1793947135710155354"
+    }
+  }
+}

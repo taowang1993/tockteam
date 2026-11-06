@@ -1,0 +1,79 @@
+{
+  "schema": "raycast-network-startup-retirement/v1",
+  "task": "tockteam-qwzg.10.5.12.2.1.5.4",
+  "beforeRevision": "706546e3f68987a10b290fbf794c05d42fef8cce",
+  "sources": [
+    {
+      "path": "tests/fixtures/user-raycast-node-network.ts",
+      "sha256": "e295a942606b40a511525559a0d790133c90e613715717017e8dfc52da7c5e35",
+      "bytes": 7829
+    },
+    {
+      "path": "tests/trusted-raycast-first-use.test.ts",
+      "sha256": "5a2c081f0381410325d1752494612f4710c6f21a3396b7bffc6e4a8895ed657e",
+      "bytes": 14002
+    }
+  ],
+  "allOtherBytesPreserved": true,
+  "focusedChecks": {
+    "loopbackTlsHeldHttps": 1,
+    "exactStartupTest": 1,
+    "startupVariants": 3,
+    "noEmitExitCode": 0
+  },
+  "allThreeReviewReferencesApplied": true,
+  "independentMaterialFindings": 0,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "name": "launcher-network-retirement-01.json",
+      "bytes": 1357,
+      "sha256": "e8496acd6d5d49fd3f5cbe10e81082cdb7623e05a869f1aa231bed997eedbe6b"
+    },
+    {
+      "name": "launcher-network-retirement-01.stdout.txt",
+      "bytes": 523,
+      "sha256": "a87070584a3119ed14afc99d11f2e8e4ca68a654e1778fd2e86f1257e1f16f1c"
+    },
+    {
+      "name": "launcher-network-retirement-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-first-use-retirement-01.json",
+      "bytes": 1476,
+      "sha256": "d342d02b922e49ddb9b88823c87750b411bc3468b8326dff894f0a2c4962bd08"
+    },
+    {
+      "name": "launcher-first-use-retirement-01.stdout.txt",
+      "bytes": 365,
+      "sha256": "e3fadd5fcaa72aadab37a38d71c36b90e3785a381fee6d9cd88f6ba0c16960a6"
+    },
+    {
+      "name": "launcher-first-use-retirement-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-network-startup-types-01.json",
+      "bytes": 1321,
+      "sha256": "531acbf41dbd1908ea67f826da485816af0d4ce420f5419065c8601c1f7d005d"
+    },
+    {
+      "name": "launcher-network-startup-types-01.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-network-startup-types-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "report.md",
+      "bytes": 2137,
+      "sha256": "2a84695bc1fcbfbb2e645e61cc94fe498f60f27179af2e05051cb58fd6854d50"
+    }
+  ]
+}

@@ -154,7 +154,7 @@ test('real pinned store and action publication reach required preferences from a
   } finally { await manager.close(); rmSync(root, { recursive: true, force: true }) }
 })
 
-import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 test('revocation during pending startup suppresses ready, returns cancellation and stops the child', { skip: process.platform === 'win32', timeout: 10000 }, async t => {
   for (const reason of ['capability', 'owner', 'superseded'] as const) {
@@ -200,7 +200,7 @@ test('revocation during pending startup suppresses ready, returns cancellation a
       await manager.close()
       await stopOwnedChild(child, 30, true)
       rmSync(workspace, { recursive: true, force: true })
-      assert.throws(() => process.kill(-child.pid!, 0), { code: 'ESRCH' })
+      assert.equal(hasOwnedChildRetired(child, { group: true }), true)
     }
   }
 })

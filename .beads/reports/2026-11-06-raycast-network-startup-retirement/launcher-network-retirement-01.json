@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=60000",
+    "tests/user-raycast-node-network-retirement.test.ts"
+  ],
+  "startedAt": "2026-11-06T06:38:55.330Z",
+  "endedAt": "2026-11-06T06:38:56.026Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-network-retirement-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-network-retirement-01.stdout.txt",
+    "bytes": 523,
+    "sha256": "a87070584a3119ed14afc99d11f2e8e4ca68a654e1778fd2e86f1257e1f16f1c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524630836",
+      "uid": "501",
+      "mode": "33152",
+      "size": "523",
+      "mtimeNs": "1793947136017974298",
+      "ctimeNs": "1793947136017974298"
+    }
+  },
+  "stderr": {
+    "name": "launcher-network-retirement-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-network-retirement-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524630837",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793947136022981924",
+      "ctimeNs": "1793947136023023257"
+    }
+  }
+}

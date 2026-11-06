@@ -1,0 +1,12 @@
+✔ revocation during pending startup suppresses ready, returns cancellation and stops the child (262.158958ms)
+ℹ owned delayed-start root PID/group: 30611
+ℹ owned delayed-start root PID/group: 30616
+ℹ owned delayed-start root PID/group: 30624
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 342.509917

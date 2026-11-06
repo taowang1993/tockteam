@@ -1,0 +1,13 @@
+✔ closing a selected view command retires its authenticated TLS and held HTTPS peers (481.849625ms)
+ℹ Stopped fixture certificate process group: 30617
+ℹ {"processGroups":[30637],"tlsPeers":1,"closedTlsPeers":1,"httpsPeers":1,"heldResponses":1,"closedHeldResponses":1}
+ℹ Stopped Node network command groups: 30637
+ℹ Removed private Node network fixture: /tmp/tockteam-node-network-retirement-YLhKag
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 653.612125
