@@ -60,7 +60,7 @@ export function readPrivateNativeOwnerModule(path, sha256) {
 /** Serialized only into the authenticated inspector of the live owned Main. */
 export async function verifyPackagedNativeOwner(nativePath, nativeSha256, moduleProof, packet) {
   if (process.platform !== 'darwin' || process.type !== 'browser') throw Error('Owner proof requires macOS Electron Main')
-  const fs = process.getBuiltinModule('fs'), paths = process.getBuiltinModule('path'), crypto = process.getBuiltinModule('crypto'), urls = process.getBuiltinModule('url')
+  const fs = process.getBuiltinModule('fs'), paths = process.getBuiltinModule('path'), crypto = process.getBuiltinModule('crypto')
   const check = (value, message) => { if (!value) throw Error(message) }
   const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
   const full = stat => ['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => String(stat[key])).join(':')
@@ -99,9 +99,11 @@ export async function verifyPackagedNativeOwner(nativePath, nativeSha256, module
   check(packet && typeof packet.pngBase64 === 'string' && packet.pngBase64.length <= 87384 && /^[a-f0-9]{64}$/u.test(packet.sha256), 'Invalid owner fixture')
   const png = Buffer.from(packet.pngBase64, 'base64')
   check(png.length >= 45 && png.length <= 65536 && png.toString('base64') === packet.pngBase64 && hash(png) === packet.sha256 && png.readUInt32BE(16) === 12 && png.readUInt32BE(20) === 20, 'Owner fixture changed')
-  const loaded = await import(urls.pathToFileURL(paths.join(root, manifest.entry)).href)
+  check(process.features?.require_module === true, 'Synchronous owner module loading is unavailable')
+  const require = process.getBuiltinModule('module').createRequire(process.execPath)
+  const loaded = require(paths.join(root, manifest.entry))
   check(Object.keys(loaded).length === 1 && typeof loaded.createLauncherMacSymbolRenderer === 'function', 'Owner factory export changed')
-  const renderer = loaded.createLauncherMacSymbolRenderer(nativePath), native = process.getBuiltinModule('module').createRequire(process.execPath)(nativePath)
+  const renderer = loaded.createLauncherMacSymbolRenderer(nativePath), native = require(nativePath)
   check(native.abiVersion === 6 && native.launcherSymbolAbiVersion === 1 && native.launcherArtworkAbiVersion === 1, 'Native owner ABI changed')
   const queued = [], track = promise => { check(promise && typeof promise.then === 'function', 'Renderer must return a promise'); promise.catch(() => {}); queued.push(promise); return promise }
   const tints = ['slate', 'gray', 'zinc', 'brown']
@@ -144,7 +146,7 @@ export async function verifyPackagedNativeOwner(nativePath, nativeSha256, module
     readPin(nativePin, 8 * 1024 * 1024); readPin(moduleProof, 65536)
     for (const pin of manifest.outputs) readPin(pin, 131072)
     directory(root, manifest.rootIdentity); directory(paths.join(root, 'src'), manifest.sourceDirectoryIdentity)
-    return { succeeded: true, pid: process.pid, executable: process.execPath, sha256: nativeSha256, moduleProof, inputSha256: packet.sha256,
+    return { succeeded: true, pid: process.pid, executable: process.execPath, sha256: nativeSha256, moduleProof, inputSha256: packet.sha256, nodeVersion: process.version, synchronousModuleLoading: true,
       nativeQueuedJobs: 16, rendererRequests: queued.length, peakPendingNativeJobs: 8, initialBusy, recoveredBusy,
       ownerRevokedInSameTaskBeforeNativeContinuation: true, staleCompletionRefusals: 8, stalePreNativeRefusals: 2, oldOwnerChecks: ownerChecks, freshOwnerChecks: freshChecks, staleOwnerChecks: staleChecks,
       allRenderPromisesSettled: true, ownerInvalidationVerified: true, nativeWorkCancelled: false, pendingEnvironmentTeardownVerified: false, fullNativeArtworkMatrix: false, outputs,
