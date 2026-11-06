@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--check",
+      "scripts/raycast-packaged-desktop-proof.mjs"
+    ],
+    "startedAt": "2026-11-06T07:49:19.487Z",
+    "endedAt": "2026-11-06T07:49:19.510Z",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--test",
+      "--test-concurrency=4",
+      "--test-name-pattern=^packaged image proof selects an exclusive scene before launching$",
+      "tests/raycast-packaged-desktop-proof.test.ts"
+    ],
+    "startedAt": "2026-11-06T07:49:19.510Z",
+    "endedAt": "2026-11-06T07:49:19.839Z",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "stdout": "✔ packaged image proof selects an exclusive scene before launching (1.081917ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 306.052292\n",
+    "stderr": ""
+  }
+]

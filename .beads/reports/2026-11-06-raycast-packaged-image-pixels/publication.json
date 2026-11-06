@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "sourceRevision": "60ad9ba161f067df150891a6c16251d69659f379",
+  "manifest": {
+    "path": "manifest.json",
+    "bytes": 5677,
+    "sha256": "7714efa6aa398c646cf31b79fe35bef078e0a9c8208a91c6adf807c65d8a116c"
+  },
+  "verification": "Root independently checked every copied body against frozen plan and rehashed all8inspected screenshots",
+  "whitespace": {
+    "excludedOnly": "policy-red.stdout.txt",
+    "sha256": "16521fbb8b69e5dd9d91191fb5e87bd6d34709e0c39984560a8c29550f57978c",
+    "lines": [
+      17,
+      20
+    ],
+    "reason": "Verbatim Node assertion diagnostics contain two whitespace-only lines; original bytes preserved. Every other exact staged path passed whitespace checking."
+  },
+  "originalImageClausesRemainPartial": true,
+  "nativeFixIncludedInApp": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "tests/user-raycast-file-icon-images.test.ts"
+  ],
+  "startedAt": "2026-11-06T08:12:40.381Z",
+  "endedAt": "2026-11-06T08:12:40.493Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "✔ public Mac system artwork uses a private asynchronous image target (0.681458ms)\n✔ system artwork URL spelling cannot normalize traversal or broaden its fixed root (0.1435ms)\n✔ public Finder artwork preserves its distinct source with tint, mask and a literal tooltip (0.479375ms)\n✔ file icons stand in for a missing appearance and compose with ordinary primary and fallback sources (0.132ms)\n✔ Grid and List accessories retain their file-icon source before private child resolution (0.2375ms)\n✔ private file-icon inputs never enter the Host/browser image allowlist or a ready image packet (0.33025ms)\n✔ file-icon normalization and private resource targets reject malformed paths and caller descriptors (0.311ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 88.270292\n",
+  "stderr": ""
+}

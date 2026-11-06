@@ -1,0 +1,43 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "tests/raycast-image-proof-scene.test.ts"
+  ],
+  "startedAt": "2026-11-06T07:51:46.363Z",
+  "endedAt": "2026-11-06T07:51:46.502Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-image-fixture-red-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-image-fixture-red-01.stdout.txt",
+    "bytes": 1298,
+    "sha256": "35d8144b246e5eaba9a24ecbcc2b5e5a2f6b57daadddfe3e62123b6fd85d5581",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524634417",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1298",
+      "mtimeNs": "1793951506502975369",
+      "ctimeNs": "1793951506502975369"
+    }
+  },
+  "stderr": {
+    "name": "launcher-image-fixture-red-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-image-fixture-red-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524634418",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793951506506657398",
+      "ctimeNs": "1793951506506700146"
+    }
+  }
+}

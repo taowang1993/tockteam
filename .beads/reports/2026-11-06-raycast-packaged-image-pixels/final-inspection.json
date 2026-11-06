@@ -1,0 +1,686 @@
+{
+  "sourceRevision": "60ad9ba161f067df150891a6c16251d69659f379",
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/result.json",
+    "bytes": 71939,
+    "sha256": "6df5df8eeddcb804740032ffb411511c98ecb5d5a13701034bf14ef4afa929ef"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-image-supervision.noindex-kH6vBA/supervisor-result.json",
+    "bytes": 25578,
+    "sha256": "8755678a567f79c6f6853485e9b586020fc8ab17197f8650d1c51ff74fba6f51"
+  },
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "integrity": {
+    "asarUnchanged": true,
+    "nativeUnchanged": true,
+    "sourceAsarUnchanged": true,
+    "sourceNativeUnchanged": true,
+    "sourceBundleMatches": true
+  },
+  "consumerObserved": 59,
+  "supervisorObserved": 56,
+  "sessionQuits": [
+    {
+      "index": 1,
+      "cleanQuit": true,
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Image-only scene"
+      }
+    },
+    {
+      "index": 2,
+      "cleanQuit": true,
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Image-only scene"
+      }
+    }
+  ],
+  "imageRequests": [
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:14:23.630Z"
+    },
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:14:25.101Z"
+    },
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:14:25.434Z"
+    },
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:14:25.801Z"
+    },
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:15:11.656Z"
+    },
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:15:13.148Z"
+    },
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:15:13.481Z"
+    },
+    {
+      "method": "GET",
+      "path": "/image.png",
+      "status": 200,
+      "recordedAt": "2026-11-06T08:15:13.831Z"
+    }
+  ],
+  "captures": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-dark-grid.png",
+      "file": "packaged-images-dark-grid.png",
+      "bytes": 321436,
+      "sha256": "4e71455d1f2725adcb355a88633875919169721f58cf9701107ee8410e9bf057",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-dark-list-actions.png",
+      "file": "packaged-images-dark-list-actions.png",
+      "bytes": 465295,
+      "sha256": "e3851fe872c7c97906005c4e8d284182fbbeab09c859107d4f7b6a799b443713",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-dark-detail.png",
+      "file": "packaged-images-dark-detail.png",
+      "bytes": 455516,
+      "sha256": "9eaac8ffe33403fcbe8e00198b5291bcab4bad5f3608804908e7c504b26b9fce",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-dark-picker.png",
+      "file": "packaged-images-dark-picker.png",
+      "bytes": 459343,
+      "sha256": "cae6d05971e16a0131f9697f2cf20f5caac7af1933985b10cde28d23b16bb3dd",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-light-grid.png",
+      "file": "packaged-images-light-grid.png",
+      "bytes": 379792,
+      "sha256": "b0a1e07ce210ebbf832bbeb521d39ae9a1794b496b92a628d83253912ed19683",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-light-list-actions.png",
+      "file": "packaged-images-light-list-actions.png",
+      "bytes": 506147,
+      "sha256": "db93052a915e317d44c0e5ff2f207c9a2bbf60b5ecc8af434428f91f959ba859",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-light-detail.png",
+      "file": "packaged-images-light-detail.png",
+      "bytes": 496476,
+      "sha256": "269359b955f70c31a8b5d3d37186e438e461ec61ab1bc2bacdb582b3540a5103",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-o5YxPK/unpublished/packaged-images-light-picker.png",
+      "file": "packaged-images-light-picker.png",
+      "bytes": 494270,
+      "sha256": "054fb0c889e23806b4eb303c584f93db496f3ff7ff604f15507f36595a84955a",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ]
+    }
+  ],
+  "darkPixels": [
+    {
+      "scene": "grid",
+      "pixels": [
+        {
+          "name": "pair",
+          "x": 393,
+          "y": 681,
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ]
+        },
+        {
+          "name": "fallback",
+          "x": 1129,
+          "y": 681,
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ]
+        },
+        {
+          "name": "asset",
+          "x": 1864,
+          "y": 681,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "data",
+          "x": 2600,
+          "y": 681,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "url",
+          "x": 393,
+          "y": 1473,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "tint",
+          "x": 1129,
+          "y": 1473,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "circle",
+          "x": 1864,
+          "y": 1473,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "rounded",
+          "x": 2600,
+          "y": 1473,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "circle-clipped",
+          "x": 1589,
+          "y": 1198,
+          "rgba": [
+            28,
+            28,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "circle-backdrop",
+          "x": 1570,
+          "y": 1198,
+          "rgba": [
+            28,
+            28,
+            31,
+            255
+          ]
+        },
+        {
+          "name": "rounded-clipped",
+          "x": 2325,
+          "y": 1198,
+          "rgba": [
+            29,
+            28,
+            36,
+            255
+          ]
+        },
+        {
+          "name": "rounded-backdrop",
+          "x": 2306,
+          "y": 1198,
+          "rgba": [
+            29,
+            28,
+            36,
+            255
+          ]
+        },
+        {
+          "name": "rounded-interior",
+          "x": 2371,
+          "y": 1244,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "list-actions",
+      "pixels": [
+        {
+          "name": "list-icon",
+          "x": 72,
+          "y": 418,
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ]
+        },
+        {
+          "name": "list-accessory",
+          "x": 2269,
+          "y": 418,
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ]
+        },
+        {
+          "name": "action-icon",
+          "x": 2404,
+          "y": 1572,
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "detail",
+      "pixels": [
+        {
+          "name": "markdown-image",
+          "x": 92,
+          "y": 392,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "metadata-icon",
+          "x": 1557,
+          "y": 352,
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "picker",
+      "pixels": [
+        {
+          "name": "dropdown-icon",
+          "x": 2320,
+          "y": 448,
+          "rgba": [
+            24,
+            48,
+            232,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "lightPixels": [
+    {
+      "scene": "grid",
+      "pixels": [
+        {
+          "name": "pair",
+          "x": 393,
+          "y": 681,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "fallback",
+          "x": 1129,
+          "y": 681,
+          "rgba": [
+            24,
+            216,
+            49,
+            255
+          ]
+        },
+        {
+          "name": "asset",
+          "x": 1864,
+          "y": 681,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "data",
+          "x": 2600,
+          "y": 681,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "url",
+          "x": 393,
+          "y": 1473,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "tint",
+          "x": 1129,
+          "y": 1473,
+          "rgba": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "name": "circle",
+          "x": 1864,
+          "y": 1473,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "rounded",
+          "x": 2600,
+          "y": 1473,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "circle-clipped",
+          "x": 1589,
+          "y": 1198,
+          "rgba": [
+            251,
+            250,
+            254,
+            255
+          ]
+        },
+        {
+          "name": "circle-backdrop",
+          "x": 1570,
+          "y": 1198,
+          "rgba": [
+            251,
+            250,
+            254,
+            255
+          ]
+        },
+        {
+          "name": "rounded-clipped",
+          "x": 2325,
+          "y": 1198,
+          "rgba": [
+            249,
+            248,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "rounded-backdrop",
+          "x": 2306,
+          "y": 1198,
+          "rgba": [
+            249,
+            248,
+            255,
+            255
+          ]
+        },
+        {
+          "name": "rounded-interior",
+          "x": 2371,
+          "y": 1244,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "list-actions",
+      "pixels": [
+        {
+          "name": "list-icon",
+          "x": 72,
+          "y": 418,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "list-accessory",
+          "x": 2269,
+          "y": 418,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "action-icon",
+          "x": 2404,
+          "y": 1572,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "detail",
+      "pixels": [
+        {
+          "name": "markdown-image",
+          "x": 92,
+          "y": 392,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        },
+        {
+          "name": "metadata-icon",
+          "x": 1557,
+          "y": 352,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "picker",
+      "pixels": [
+        {
+          "name": "dropdown-icon",
+          "x": 2320,
+          "y": 448,
+          "rgba": [
+            241,
+            16,
+            32,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "gitStatus": "",
+  "nativeFixIncludedInApp": false
+}

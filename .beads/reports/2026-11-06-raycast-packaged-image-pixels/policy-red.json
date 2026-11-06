@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-name-pattern=^packaged image proof selects an exclusive scene before launching$",
+    "tests/raycast-packaged-desktop-proof.test.ts"
+  ],
+  "startedAt": "2026-11-06T07:47:16.810Z",
+  "endedAt": "2026-11-06T07:47:17.374Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-packaged-image-scene-red-01.stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-image-scene-red-01.stdout.txt",
+    "bytes": 1030,
+    "sha256": "16521fbb8b69e5dd9d91191fb5e87bd6d34709e0c39984560a8c29550f57978c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524634184",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1030",
+      "mtimeNs": "1793951237374816408",
+      "ctimeNs": "1793951237374816408"
+    }
+  },
+  "stderr": {
+    "name": "launcher-packaged-image-scene-red-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-image-scene-red-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524634185",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793951237381390472",
+      "ctimeNs": "1793951237381425929"
+    }
+  }
+}
