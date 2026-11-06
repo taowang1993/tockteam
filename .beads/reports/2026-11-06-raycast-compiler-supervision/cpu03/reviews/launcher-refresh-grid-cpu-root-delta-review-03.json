@@ -1,0 +1,140 @@
+{
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "driver": {
+    "name": "launcher-refresh-grid-cpu-driver-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-03.mjs",
+    "bytes": 29971,
+    "sha256": "bfad858072990d67a9e69cec7e15c7d11641323092325a5501da6b191bbb6344",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29971",
+      "mtimeNs": "1793979270815972383",
+      "ctimeNs": "1793979270815972383"
+    }
+  },
+  "supervisor": {
+    "name": "launcher-refresh-grid-cpu-supervisor-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-03.mjs",
+    "bytes": 29136,
+    "sha256": "55d57b3b31c70b8e26304e2afb2afd91cd66e0eba62385496d133fb342828535",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992105",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29136",
+      "mtimeNs": "1793979270888586688",
+      "ctimeNs": "1793979270888586688"
+    }
+  },
+  "partial": {
+    "name": "launcher-refresh-grid-partial-dist-baseline-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-partial-dist-baseline-03.json",
+    "bytes": 18588,
+    "sha256": "f5e6ae587613eb09b51ba76791ab47423a22de95048f639f032df118ca1095dc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992017",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18588",
+      "mtimeNs": "1793978485746144366",
+      "ctimeNs": "1793978485746144366"
+    }
+  },
+  "archive": {
+    "name": "refresh-grid-cpu02-partial-archive-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-cpu02-partial-archive-01.json",
+    "bytes": 50096,
+    "sha256": "fe0c82d827fd8064052a8169785a2f5d907f3899ada45dfc354976b77dd2e47b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992015",
+      "uid": "501",
+      "mode": "33152",
+      "size": "50096",
+      "mtimeNs": "1793978485709084409",
+      "ctimeNs": "1793978485709084409"
+    }
+  },
+  "rootReadAllOriginalAndFunctionalDeltas": true,
+  "inheritedDataSpecs0To4Identical": true,
+  "originalCustodyModuleAndSignalEligibilityUnchanged": true,
+  "newPolicy": "Unknown descendants stay unsignalable and may drain; retained live root identity still required; all actors must be absent before acceptance or temporary removal",
+  "postRootClosePassiveDrainMs": 65000,
+  "plannedOuterDeadlineMs": 780000,
+  "firstUncertaintyAndFailureSampleCaptured": true,
+  "inspectionRegression": {
+    "red": "05ef237db000b3681a0e893685acce55422c3a944c1be489f9fdd5f28fb0b554",
+    "green": "d38d23acee176180f151c003c5f20249fcb42f926067acad07d1cf99cd393bcc",
+    "sameTestSha256": "acb4b19417f621314f261a68bd29c0934aac788fe9cb8a24f4c1c4d8095acb4b",
+    "tests": 11,
+    "realOrphan": true,
+    "cleanupAndGroupRetirement": true
+  },
+  "drainRegression": {
+    "red": "689adcf9bc1123f5f84d673c54e809d9e3c5ca23246a7ee6573b31b0d498030b",
+    "green": "0b8cfcc47225bef3863f399248e7a6bbbce97d5a32014974f4512ea6e7f15e43",
+    "sameTestSha256": "e6273260bd368bc65edc7d4f4ea875e821107fc5bdcdf5b2d8af3089bcff7285",
+    "tests": 3,
+    "realOrphanAfterRootCloses": true,
+    "cleanupAndGroupRetirement": true
+  },
+  "prewriteTree": {
+    "entries": 81,
+    "files": 70,
+    "directories": 11,
+    "fileBytes": 24200313,
+    "metadataSha256": "3987728261ef52f7fae351c817e1c84648805cc36819781b6fadeac5fcf36c57",
+    "failedUnaccepted": true,
+    "all71FileBodiesPreservedInSeparateArchive": true
+  },
+  "strictPostwriteShape": {
+    "entries": 225,
+    "files": 207,
+    "directories": 18,
+    "unknownAddedPathsRejected": true
+  },
+  "sourceStageAndHostGuardsUnchanged": true,
+  "allThreeReferencesApplied": true,
+  "remainingFindings": [],
+  "firstHistoricalFailureTriggerUnproven": true,
+  "oldFailedCleanupRemainsFalse": true,
+  "actualBuildStarted": false,
+  "wholeGoalComplete": false,
+  "archiveVerifiedBeforeAndAfterBuild": true,
+  "preProducerFindings": [
+    {
+      "cause": "Passive drain sampled SecurityAgent without immediately propagating fresh rows",
+      "correction": "Throw immediately from that sample; preserve cleanup failure and private contents",
+      "fixedBeforeProducer": true,
+      "priorPreparedSupervisorSha256": "229239c06cd6001015ec7efd8880dd20922bc15666291725ae60a3ed8c297015"
+    },
+    {
+      "cause": "Archive post-build body and directory check was missing",
+      "correction": "Final guardArchive before complete flag",
+      "fixedBeforeProducer": true,
+      "sourceBoundProbeSha256": "18780145c3c42ba72f24a68b2cb9c21d1780e681d75f27770890a6013e2891ce",
+      "redSha256": "2ffa5816d5e752cef1e6521a5812e28ecc548e60026ace1da3e33fd76f2d2124",
+      "green": {
+        "name": "refresh-grid-archive-final-guard-green-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-archive-final-guard-green-01.json",
+        "bytes": 4630,
+        "sha256": "1b49b18b3771359ec72128559baa60ac01d596d593516ca6b248eacfc7c1ef7d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "524992681",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4630",
+          "mtimeNs": "1793979270879674907",
+          "ctimeNs": "1793979270879674907"
+        }
+      },
+      "unchangedPassAndThreeMutationRefusals": true
+    }
+  ]
+}

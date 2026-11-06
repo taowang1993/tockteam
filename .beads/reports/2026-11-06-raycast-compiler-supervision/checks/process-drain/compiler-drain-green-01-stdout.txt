@@ -1,0 +1,12 @@
+✔ passive drain respects the configured budget rather than the old one-second limit (0.394583ms)
+✔ passive drain returns unresolved metadata at its deadline and never signals (0.181167ms)
+fixture-receipt {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-compiler-custody-fixture.noindex-0dded8f3-5ae5-4cda-b24b-df0fa7a8c4d0/result.json","bytes":3038,"sha256":"2f65c9637fbb9fe47c4924b64717dbd77964a7d22462b379b3f1cc2bb9c650a3","identity":{"dev":"16777234","ino":"524991902","uid":"501","mode":"33152","size":"3038","mtimeNs":"1793978388847357166","ctimeNs":"1793978388847357166"}}
+✔ actual orphan drains passively after its retained root has closed (2126.739583ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5100.808084

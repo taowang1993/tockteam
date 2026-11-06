@@ -1,0 +1,37 @@
+{
+  "initial": {
+    "chunk_id": "57cc24",
+    "wall_time_seconds": 1.003254166,
+    "session_id": 47491,
+    "original_token_count": 151,
+    "output": "{\"event\":\"refresh-grid-cpu-started\",\"root\":\"/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da\",\"started\":{\"name\":\"launcher-refresh-grid-cpu-started-03.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-started-03.json\",\"bytes\":1896,\"sha256\":\"e829dc9453b1e525f4f20ad1672cd42e88263778ad75054cd982de64b8fae712\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"524992817\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1896\",\"mtimeNs\":\"1793979513228726932\",\"ctimeNs\":\"1793979513228726932\"}},\"activeAtThisObservationOnly\":true}\n"
+  },
+  "poll1": {
+    "chunk_id": "1a45a9",
+    "wall_time_seconds": 30.002851583,
+    "session_id": 47491,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "poll2": {
+    "chunk_id": "347008",
+    "wall_time_seconds": 30.002758917,
+    "session_id": 47491,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "poll3": {
+    "chunk_id": "84cbe4",
+    "wall_time_seconds": 30.003741708,
+    "session_id": 47491,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "c0ce41",
+    "wall_time_seconds": 0.000005917,
+    "exit_code": 0,
+    "original_token_count": 150,
+    "output": "{\"event\":\"refresh-grid-cpu-terminal\",\"complete\":true,\"result\":{\"name\":\"launcher-refresh-grid-cpu-terminal-03.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-terminal-03.json\",\"bytes\":3513,\"sha256\":\"ec3f3308d21da91625ec429a315ef08731c7ec79a91369ac82f30452b246856d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"524994363\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3513\",\"mtimeNs\":\"1793979805502570858\",\"ctimeNs\":\"1793979805502570858\"}},\"error\":null,\"root\":\"/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da\"}\n"
+  }
+}

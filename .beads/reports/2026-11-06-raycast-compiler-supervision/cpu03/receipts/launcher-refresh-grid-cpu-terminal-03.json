@@ -1,0 +1,107 @@
+{
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "scopePin": {
+    "name": "launcher-refresh-grid-cpu-launch-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-launch-scope-03.json",
+    "bytes": 5838,
+    "sha256": "cb276e241393e87a946436a86f9d3d053384c62b9c7abf1ace258b35ddcf97b1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992162",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5838",
+      "mtimeNs": "1793979270904522996",
+      "ctimeNs": "1793979270904522996"
+    }
+  },
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da",
+    "dev": "16777234",
+    "ino": "524992815",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "marker": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da/owner.json",
+    "bytes": 1109,
+    "sha256": "8b2fd699beee0eb3e744292e3beb7f1059e1250ae4e774175707c2b6fcf926be",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992816",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1109",
+      "mtimeNs": "1793979513223217708",
+      "ctimeNs": "1793979513223217708"
+    }
+  },
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "publicOuterGroupRetired": true,
+  "stdout": {
+    "name": "launcher-refresh-grid-cpu-stdout-03.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-stdout-03.txt",
+    "bytes": 609,
+    "sha256": "f0b14f4e280fa81b36c64ca9da5cdefef7beb39cce6101bc72808c177a60555c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524994361",
+      "uid": "501",
+      "mode": "33152",
+      "size": "609",
+      "mtimeNs": "1793979805397081215",
+      "ctimeNs": "1793979805397081215"
+    }
+  },
+  "stderr": {
+    "name": "launcher-refresh-grid-cpu-stderr-03.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-stderr-03.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524994362",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793979805401233000",
+      "ctimeNs": "1793979805401383789"
+    }
+  },
+  "supervisorResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da/supervisor-result.json",
+    "bytes": 32723,
+    "sha256": "bddf6ad1f1590469cc0290fc06bf102efe9721b3d7486d96416f897f065c1ef7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524994360",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32723",
+      "mtimeNs": "1793979805285975775",
+      "ctimeNs": "1793979805285975775"
+    }
+  },
+  "driverResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da/driver-result.json",
+    "bytes": 5217,
+    "sha256": "d1d4e1d1e00ba206dbffa8c41772a1b4e545a9ec13c60e84c7da8ce8e55515ec",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524994359",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5217",
+      "mtimeNs": "1793979805024907442",
+      "ctimeNs": "1793979805024907442"
+    }
+  },
+  "complete": true,
+  "error": null,
+  "finishedAt": "2026-11-06T15:43:25.501Z",
+  "externalToolExitStillRequired": true,
+  "wholeGoalComplete": false
+}

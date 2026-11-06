@@ -1,0 +1,49 @@
+{
+  "schema": "source-bound-final-archive-guard-probe/v1",
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-03.mjs",
+    "bytes": 29971,
+    "sha256": "bfad858072990d67a9e69cec7e15c7d11641323092325a5501da6b191bbb6344",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29971",
+      "mtimeNs": "1793979270815972383",
+      "ctimeNs": "1793979270815972383"
+    }
+  },
+  "exactGuardAndFinalPhaseExtracted": true,
+  "privateFixtureRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-archive-final-guard-fixture.noindex-2a684901-6e0f-43bc-8be2-5c15c291f880",
+  "producerImported": false,
+  "fixtureOnlyMutations": true,
+  "sourceStable": true,
+  "cases": [
+    {
+      "kind": "unchanged",
+      "passed": true,
+      "complete": true
+    },
+    {
+      "kind": "edited-file",
+      "passed": true,
+      "complete": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c'\n- '559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd'\n\n    at check (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:18:75)\n    at guardArchive (eval at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:13:21), <anonymous>:3:172)\n    at eval (eval at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:14:19), <anonymous>:4:2)\n    at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:27:7)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:82:342\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "kind": "missing-file",
+      "passed": true,
+      "complete": false,
+      "error": "Error: ENOENT: no such file or directory, lstat '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-archive-final-guard-fixture.noindex-2a684901-6e0f-43bc-8be2-5c15c291f880/missing-file/archive/leaf'\n    at realpathSync (node:fs:2848:29)\n    at checkedFile (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs:43:16)\n    at check (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:18:28)\n    at guardArchive (eval at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:13:21), <anonymous>:3:172)\n    at eval (eval at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:14:19), <anonymous>:4:2)\n    at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:27:7)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:82:342\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "kind": "added-entry",
+      "passed": true,
+      "complete": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   ctimeNs: '1793979270874785296',\n-   ctimeNs: '1793979270862398584',\n    dev: '16777234',\n    ino: '524992676',\n    mode: '16832',\n+   mtimeNs: '1793979270874785296',\n+   size: '128',\n-   mtimeNs: '1793979270862398584',\n-   size: '96',\n    uid: '501'\n  }\n\n    at guardArchive (eval at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:13:21), <anonymous>:3:334)\n    at eval (eval at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:14:19), <anonymous>:4:2)\n    at runArchiveFinalGuardProbe (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-archive-final-guard-probe-01.mjs:27:7)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:82:342\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    }
+  ],
+  "passed": true,
+  "wholeGoalComplete": false
+}

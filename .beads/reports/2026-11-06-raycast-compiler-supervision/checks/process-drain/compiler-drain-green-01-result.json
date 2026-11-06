@@ -1,0 +1,129 @@
+{
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "publicRetainedGroupRetired": true,
+  "currentGroupRows": [],
+  "sourcePins": [
+    {
+      "name": "launcher-build-process-drain-01.mjs",
+      "bytes": 571,
+      "sha256": "ff78405f082907b33ef26bea120ab05946a3c58d1e90daa5b88023e1b46b1bc5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991866",
+        "uid": "501",
+        "mode": "33152",
+        "size": "571",
+        "mtimeNs": "1793978386605049757",
+        "ctimeNs": "1793978386605049757"
+      }
+    },
+    {
+      "name": "launcher-build-process-drain-tests-01.mjs",
+      "bytes": 10489,
+      "sha256": "e6273260bd368bc65edc7d4f4ea875e821107fc5bdcdf5b2d8af3089bcff7285",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991867",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10489",
+        "mtimeNs": "1793978333097119681",
+        "ctimeNs": "1793978333097119681"
+      }
+    },
+    {
+      "name": "launcher-build-process-inspection-01.mjs",
+      "bytes": 515,
+      "sha256": "88b24f4184af240cbcd7d4a130eb805c28e9a44ab49384e239a4cd7d43c9f4b5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991792",
+        "uid": "501",
+        "mode": "33152",
+        "size": "515",
+        "mtimeNs": "1793978259912878331",
+        "ctimeNs": "1793978259912878331"
+      }
+    },
+    {
+      "name": "launcher-build-process-inspection-tests-01.mjs",
+      "bytes": 11203,
+      "sha256": "acb4b19417f621314f261a68bd29c0934aac788fe9cb8a24f4c1c4d8095acb4b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991793",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11203",
+        "mtimeNs": "1793978197498679368",
+        "ctimeNs": "1793978197498679368"
+      }
+    },
+    {
+      "name": "launcher-build-process-custody-01.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791338",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3905",
+        "mtimeNs": "1793595400144201472",
+        "ctimeNs": "1793595400144201472"
+      }
+    },
+    {
+      "name": "launcher-build-process-custody-tests-01.mjs",
+      "bytes": 2594,
+      "sha256": "789ba4ffaf0faab550c74d5c5779f992d13b237c2e4825072d62a33d3612dcd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791374",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2594",
+        "mtimeNs": "1793595432086547223",
+        "ctimeNs": "1793595432086547223"
+      }
+    }
+  ],
+  "sourceStable": true,
+  "stdout": {
+    "name": "compiler-drain-green-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compiler-drain-green-01-stdout.txt",
+    "bytes": 806,
+    "sha256": "c969322c97d56aad9cd641afcd2176aedbea9a88cbe902705775b169e27af732",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524991903",
+      "uid": "501",
+      "mode": "33152",
+      "size": "806",
+      "mtimeNs": "1793978391843807321",
+      "ctimeNs": "1793978391843807321"
+    }
+  },
+  "stderr": {
+    "name": "compiler-drain-green-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compiler-drain-green-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524991904",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793978391848447029",
+      "ctimeNs": "1793978391848494944"
+    }
+  },
+  "fixtures": [
+    "fixture-receipt {\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-compiler-custody-fixture.noindex-0dded8f3-5ae5-4cda-b24b-df0fa7a8c4d0/result.json\",\"bytes\":3038,\"sha256\":\"2f65c9637fbb9fe47c4924b64717dbd77964a7d22462b379b3f1cc2bb9c650a3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"524991902\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3038\",\"mtimeNs\":\"1793978388847357166\",\"ctimeNs\":\"1793978388847357166\"}}"
+  ],
+  "wholeGoalComplete": false
+}

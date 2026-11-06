@@ -1,0 +1,20 @@
+✔ only a fresh root with matching owner, group and user can seed custody (0.40825ms)
+✔ current live ancestry grants deepest-first descendants while excluding root (0.406916ms)
+✔ historical actor metadata cannot reauthorize an orphan after root closes (0.067625ms)
+✔ reused identifiers or foreign users never acquire descendant signal eligibility (0.394417ms)
+✔ oversized or duplicate census metadata is refused (0.1215ms)
+✔ an unseen orphan can drain while the live root remains valid, without signal eligibility (0.561875ms)
+✔ a captured orphan is monitored rather than reauthorized (0.09425ms)
+✔ changed or unavailable live-root identity still fails immediately (0.198959ms)
+✔ reused, foreign, and unidentified descendants never become signal eligible (0.48925ms)
+✔ closed roots cannot authorize actors, and terminal acceptance requires empty metadata (0.093958ms)
+fixture-receipt {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-compiler-custody-fixture.noindex-51aaea53-6c7f-4e0b-b38e-6871069d98c6/result.json","bytes":2904,"sha256":"88ae6787ca56b2a96911587aacab47da7f85f00d2f28925b9ca6344981674d82","identity":{"dev":"16777234","ino":"524991835","uid":"501","mode":"33152","size":"2904","mtimeNs":"1793978262130889896","ctimeNs":"1793978262130889896"}}
+✔ actual first-party transient parent leaves an unsignaled orphan that drains before acceptance (2105.462166ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5106.903208

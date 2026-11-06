@@ -1,0 +1,543 @@
+{
+  "schema": "owned-failed-generated-prewrite-baseline/v1",
+  "classification": "failed-unaccepted-output-only",
+  "sourceInventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-cpu02-partial-generated-inventory-01.json",
+    "bytes": 56674,
+    "sha256": "cc59b1586c05efb05d5152197ff133162d5c15105cef06667d65bfbf0711bdb7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524991845",
+      "uid": "501",
+      "mode": "33152",
+      "size": "56674",
+      "mtimeNs": "1793978280113422853",
+      "ctimeNs": "1793978280113422853"
+    }
+  },
+  "archiveReceipt": {
+    "name": "refresh-grid-cpu02-partial-archive-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-cpu02-partial-archive-01.json",
+    "bytes": 50096,
+    "sha256": "fe0c82d827fd8064052a8169785a2f5d907f3899ada45dfc354976b77dd2e47b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992015",
+      "uid": "501",
+      "mode": "33152",
+      "size": "50096",
+      "mtimeNs": "1793978485709084409",
+      "ctimeNs": "1793978485709084409"
+    }
+  },
+  "rows": [
+    {
+      "path": "dist",
+      "directory": true,
+      "mode": 16877
+    },
+    {
+      "path": "dist/trusted-raycast",
+      "directory": true,
+      "mode": 16877
+    },
+    {
+      "path": "dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast/build.json",
+      "bytes": 516,
+      "sha256": "c1bc48d6b17df63d3c50f8de1fc1f5760dd01b61390f412f93a394835eaabce7",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast/child.mjs",
+      "bytes": 423777,
+      "sha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast/google-translate.png",
+      "bytes": 51950,
+      "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use",
+      "directory": true,
+      "mode": 16877
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/artifact.tar",
+      "bytes": 5954048,
+      "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/build.json",
+      "bytes": 505,
+      "sha256": "4001135758d2f8ab4c8f0953deff113f5c6845829d2169f635a4eeb2fb1abaad",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/can-i-use.png",
+      "bytes": 280686,
+      "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/child.mjs",
+      "bytes": 265331,
+      "sha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji",
+      "directory": true,
+      "mode": 16877
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/artifact.tar",
+      "bytes": 5118976,
+      "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/build.json",
+      "bytes": 510,
+      "sha256": "c8c92cf5b3c9914443819e16334b693cc1663fc6e74ef0d16b94ad8e147e5840",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/child.mjs",
+      "bytes": 337975,
+      "sha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+      "bytes": 11912,
+      "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast",
+      "directory": true,
+      "mode": 16877
+    },
+    {
+      "path": "dist/user-raycast/.menu-build-6FV5SJ",
+      "directory": true,
+      "mode": 16832
+    },
+    {
+      "path": "dist/user-raycast/.menu-build-6FV5SJ/menu-native.node",
+      "bytes": 1226224,
+      "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+      "mode": 33261
+    },
+    {
+      "path": "dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-27cb92",
+      "directory": true,
+      "mode": 16872
+    },
+    {
+      "path": "dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-6237ba",
+      "directory": true,
+      "mode": 16872
+    },
+    {
+      "path": "dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-6c2837",
+      "directory": true,
+      "mode": 16872
+    },
+    {
+      "path": "dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-a41cab",
+      "directory": true,
+      "mode": 16872
+    },
+    {
+      "path": "dist/user-raycast/api.mjs",
+      "bytes": 199435,
+      "sha256": "f596bdd8696db005d01aebbe40992b17ea470b57f8bcf34fe3fd7a010e17b0d6",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/applications-helper",
+      "bytes": 147328,
+      "sha256": "e6fa8b66e08742a527a41bd9401ccb87f50360a2189c15589aca68309a972db2",
+      "mode": 33261
+    },
+    {
+      "path": "dist/user-raycast/build-recovery-worker.mjs",
+      "bytes": 83345,
+      "sha256": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/build-storage-worker.mjs",
+      "bytes": 66102,
+      "sha256": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/child.mjs",
+      "bytes": 779460,
+      "sha256": "fd23ff092ed7e1625bb1cee390f98e297793c1b1355b5289ff160ae63dfd28bf",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices",
+      "directory": true,
+      "mode": 16877
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+      "bytes": 1381,
+      "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+      "bytes": 1087,
+      "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+      "bytes": 1085,
+      "sha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+      "bytes": 1082,
+      "sha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+      "bytes": 1059,
+      "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+      "bytes": 1077,
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+      "bytes": 1073,
+      "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/inventory.json",
+      "bytes": 13306,
+      "sha256": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+      "bytes": 1077,
+      "sha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+      "bytes": 1106,
+      "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/lucide.LICENSE",
+      "bytes": 880,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+      "bytes": 1150,
+      "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+      "bytes": 1056,
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+      "bytes": 153847,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+      "bytes": 1077,
+      "sha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/strnum.LICENSE",
+      "bytes": 1077,
+      "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+      "bytes": 1099,
+      "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "mode": 33188
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "mode": 33188
+    }
+  ],
+  "totals": {
+    "entries": 81,
+    "files": 70,
+    "directories": 11,
+    "fileBytes": 24200313
+  },
+  "tree": {
+    "entries": 81,
+    "files": 70,
+    "directories": 11,
+    "symlinks": 0,
+    "fileBytes": 24200313,
+    "postReadVerified": true,
+    "metadataSha256": "3987728261ef52f7fae351c817e1c84648805cc36819781b6fadeac5fcf36c57"
+  },
+  "mutablePaths": 71,
+  "mutableIdentitySha256": "761f3fedc21b0e5c4c01a1dbef72e7d0e3f0b2994e9f7f588a1be1dfebb62d90",
+  "host": {
+    "path": "/Users/taowang/projects/tockteam/host.d.ts",
+    "bytes": 22236,
+    "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235488313",
+      "uid": "501",
+      "mode": "33188",
+      "size": "22236",
+      "mtimeNs": "1793598833893611993",
+      "ctimeNs": "1793598833893611993"
+    }
+  },
+  "notAcceptedOutputShape": true,
+  "wholeGoalComplete": false
+}

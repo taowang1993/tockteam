@@ -1,0 +1,32 @@
+{
+  "schema": "launcher-reviewed-cpu-build-owner/v1",
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "nonce": "a6820ece39c496cb08e6774cae50a6e943a295383a5b7ff08e1e39b1a95674c1",
+  "root": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195",
+    "dev": "16777234",
+    "ino": "524989628",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "phaseTmp": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195/tmp.noindex",
+  "driver": {
+    "name": "launcher-refresh-grid-cpu-driver-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-02.mjs",
+    "bytes": 28394,
+    "sha256": "c4c36418406cd932bb7b62699e6912a0f2f279e2243cd9b46dfc4b046def0d7f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989191",
+      "uid": "501",
+      "mode": "33152",
+      "size": "28394",
+      "mtimeNs": "1793975978150957853",
+      "ctimeNs": "1793975978150957853"
+    }
+  },
+  "scope": [
+    "dist",
+    "host.d.ts"
+  ]
+}

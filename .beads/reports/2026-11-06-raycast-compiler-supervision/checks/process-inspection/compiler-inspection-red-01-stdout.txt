@@ -1,0 +1,164 @@
+✔ only a fresh root with matching owner, group and user can seed custody (0.40925ms)
+✔ current live ancestry grants deepest-first descendants while excluding root (0.370584ms)
+✔ historical actor metadata cannot reauthorize an orphan after root closes (0.069042ms)
+✔ reused identifiers or foreign users never acquire descendant signal eligibility (0.370167ms)
+✔ oversized or duplicate census metadata is refused (0.124208ms)
+✖ an unseen orphan can drain while the live root remains valid, without signal eligibility (0.648959ms)
+✖ a captured orphan is monitored rather than reauthorized (0.111875ms)
+✔ changed or unavailable live-root identity still fails immediately (0.279042ms)
+✖ reused, foreign, and unidentified descendants never become signal eligible (0.4845ms)
+✖ closed roots cannot authorize actors, and terminal acceptance requires empty metadata (0.106917ms)
+fixture-receipt {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-compiler-custody-fixture.noindex-f5268e45-f59f-4ffa-817c-b0de7df9c8e6/result.json","bytes":3421,"sha256":"c4e455806e308e3aa8c1bd871ff9290efdbbe60d5167c9561aabd780ce0878ab","identity":{"dev":"16777234","ino":"524991808","uid":"501","mode":"33152","size":"3421","mtimeNs":"1793978227574048765","ctimeNs":"1793978227574048765"}}
+✖ actual first-party transient parent leaves an unsignaled orphan that drains before acceptance (2076.983875ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 6
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5078.363916
+
+✖ failing tests:
+
+test at launcher-build-process-inspection-tests-01.mjs:16:1
+✖ an unseen orphan can drain while the live root remains valid, without signal eligibility (0.648959ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "Current build actor ownership is unavailable or changed"
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:19:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: Current build actor ownership is unavailable or changed
+        at assertOwnedBuildProcessState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-01.mjs:3:94)
+        at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:15:29)
+        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:19:26
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:19:9)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.start (node:internal/test_runner/test:1257:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at launcher-build-process-inspection-tests-01.mjs:22:1
+✖ a captured orphan is monitored rather than reauthorized (0.111875ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "Current build actor ownership is unavailable or changed"
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:26:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: Current build actor ownership is unavailable or changed
+        at assertOwnedBuildProcessState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-01.mjs:3:94)
+        at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:15:29)
+        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:26:26
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:26:9)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at launcher-build-process-inspection-tests-01.mjs:35:1
+✖ reused, foreign, and unidentified descendants never become signal eligible (0.4845ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "Current build actor ownership is unavailable or changed"
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:40:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: Current build actor ownership is unavailable or changed
+        at assertOwnedBuildProcessState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-01.mjs:3:94)
+        at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:15:29)
+        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:40:27
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:40:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at launcher-build-process-inspection-tests-01.mjs:44:1
+✖ closed roots cannot authorize actors, and terminal acceptance requires empty metadata (0.106917ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "Current build actor ownership is unavailable or changed"
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:48:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: Current build actor ownership is unavailable or changed
+        at assertOwnedBuildProcessState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-01.mjs:3:94)
+        at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:15:29)
+        at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:48:26
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:48:9)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at launcher-build-process-inspection-tests-01.mjs:71:1
+✖ actual first-party transient parent leaves an unsignaled orphan that drains before acceptance (2076.983875ms)
+  AssertionError [ERR_ASSERTION]: A naturally draining orphan must not abort a live valid build root
+  + actual - expected
+  
+  + Error: Current build actor ownership is unavailable or changed
+  +     at assertOwnedBuildProcessState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-01.mjs:3:94)
+  +     at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:102:7)
+  +     at async Test.run (node:internal/test_runner/test:1404:7)
+  +     at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:127:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: Current build actor ownership is unavailable or changed
+        at assertOwnedBuildProcessState (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-01.mjs:3:94)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-process-inspection-tests-01.mjs:102:7)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,58 @@
+{
+  "scopePin": {
+    "name": "launcher-refresh-grid-cpu-launch-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-launch-scope-03.json",
+    "bytes": 5838,
+    "sha256": "cb276e241393e87a946436a86f9d3d053384c62b9c7abf1ace258b35ddcf97b1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992162",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5838",
+      "mtimeNs": "1793979270904522996",
+      "ctimeNs": "1793979270904522996"
+    }
+  },
+  "wrapper": {
+    "name": "launcher-refresh-grid-cpu-launch-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-launch-03.mjs",
+    "bytes": 14573,
+    "sha256": "cfeeff1caef55c5ab2e853872c80b44cd430ccf529fd54622bd552ed74059cda",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992163",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14573",
+      "mtimeNs": "1793979270912567419",
+      "ctimeNs": "1793979270912567419"
+    }
+  },
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da",
+    "dev": "16777234",
+    "ino": "524992815",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "marker": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da/owner.json",
+    "bytes": 1109,
+    "sha256": "8b2fd699beee0eb3e744292e3beb7f1059e1250ae4e774175707c2b6fcf926be",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992816",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1109",
+      "mtimeNs": "1793979513223217708",
+      "ctimeNs": "1793979513223217708"
+    }
+  },
+  "childPid": 71177,
+  "startedAt": "2026-11-06T15:38:33.227Z",
+  "activeAtThisObservationOnly": true,
+  "retainedHandleOnly": true,
+  "wholeGoalComplete": false
+}

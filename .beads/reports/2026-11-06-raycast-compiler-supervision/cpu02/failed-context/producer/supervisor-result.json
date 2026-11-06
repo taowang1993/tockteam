@@ -1,0 +1,242 @@
+{
+  "schema": "launcher-reviewed-cpu-build-supervisor/v1",
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "nonce": "a6820ece39c496cb08e6774cae50a6e943a295383a5b7ff08e1e39b1a95674c1",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195",
+    "dev": "16777234",
+    "ino": "524989628",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "driver": {
+    "name": "launcher-refresh-grid-cpu-driver-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-02.mjs",
+    "bytes": 28394,
+    "sha256": "c4c36418406cd932bb7b62699e6912a0f2f279e2243cd9b46dfc4b046def0d7f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989191",
+      "uid": "501",
+      "mode": "33152",
+      "size": "28394",
+      "mtimeNs": "1793975978150957853",
+      "ctimeNs": "1793975978150957853"
+    }
+  },
+  "self": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs",
+    "bytes": 27197,
+    "sha256": "e02187940d2ea2866c6af655bb12495e557ed80701898d051b813a74293d20d7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989439",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27197",
+      "mtimeNs": "1793976098331427010",
+      "ctimeNs": "1793976098331427010"
+    }
+  },
+  "startedAt": "2026-11-06T14:48:54.968Z",
+  "homePreserved": true,
+  "complete": false,
+  "limits": {
+    "observedActorsOnly": true,
+    "hostileProcessEscapeSafetyClaimed": false,
+    "dependencyTreeIntegrityClaimed": false,
+    "appGuiNativeRuntimeOrThirdPartyCommandExecuted": false,
+    "stagingPackageInstallRun": false,
+    "fullGoalComplete": false
+  },
+  "securityBaselineRecorded": true,
+  "tmp": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195/tmp.noindex",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989631",
+      "uid": "501",
+      "mode": "16832"
+    }
+  },
+  "root": {
+    "pid": 67630,
+    "parent": 67628,
+    "group": 67630,
+    "uid": 501,
+    "birth": "Fri Nov 6 22:48:55 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-02.mjs"
+  },
+  "launched": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195/launched.json",
+    "bytes": 1258,
+    "sha256": "57365b94111f5d1458a19bdfca574126fea9708e2634fa219aec8751ac1d9704",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989633",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1258",
+      "mtimeNs": "1793976535034969292",
+      "ctimeNs": "1793976535034969292"
+    }
+  },
+  "observed": [
+    {
+      "pid": 67630,
+      "parent": 67628,
+      "group": 67630,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:48:55 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-02.mjs"
+    },
+    {
+      "pid": 68411,
+      "parent": 67630,
+      "group": 67630,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:15 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/git --literal-pathspecs --git-dir=/Users/taowang/projects/tockteam/.git --work-tree=/Users/taowang/projects/tockteam -c core.fsmonitor=false -c core.hooksPath=/dev/null -c core.untrackedCache=false status --porcelain=v1 --untracked-files=all"
+    },
+    {
+      "pid": 68421,
+      "parent": 67630,
+      "group": 67630,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:15 2026",
+      "command": "/usr/bin/tar xf - -C /Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195/tmp.noindex/tockteam-raycast-build-work-67630"
+    },
+    {
+      "pid": 68425,
+      "parent": 67630,
+      "group": 67630,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:15 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild --service=0.25.12 --ping"
+    },
+    {
+      "pid": 68440,
+      "parent": 67630,
+      "group": 68440,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:16 2026",
+      "command": "/Library/Developer/CommandLineTools/usr/bin/clang -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -O2 -fobjc-arc -Wall -Wextra -framework Foundation -framework AppKit -framework ApplicationServices -framework CoreServices /Users/taowang/projects/tockteam/src/user-raycast-applications.m -o /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-A4reXW/applications-helper"
+    },
+    {
+      "pid": 68457,
+      "parent": 68440,
+      "group": 68440,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:16 2026",
+      "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple arm64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-A4reXW/applications-helper- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-applications.m -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-A4reXW/user-raycast-applications-d153bd/user-raycast-applications-arm64.o -x objective-c /Users/taowang/projects/tockteam/src/user-raycast-applications.m"
+    },
+    {
+      "pid": 68469,
+      "parent": 68440,
+      "group": 68440,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:16 2026",
+      "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple x86_64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-A4reXW/applications-helper- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-applications.m -mrelocation-model pic -pic-level 2 -mframe-pointer=all -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=2 -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu penryn -tune-cpu generic -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-A4reXW/user-raycast-applications-f0571e/user-raycast-applications-x86_64.o -x objective-c /Users/taowang/projects/tockteam/src/user-raycast-applications.m"
+    }
+  ],
+  "unresolved": [],
+  "startSent": true,
+  "logCapture": {
+    "maxBytes": 8388608,
+    "observedBytes": 1046,
+    "writtenBytes": 1046,
+    "reservedBytes": 1046,
+    "discardedBytes": 0,
+    "overflowed": false,
+    "failed": false,
+    "stdoutObserved": 1046,
+    "stderrObserved": 0
+  },
+  "childTerminal": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "remaining": [],
+  "unknownGroup": [
+    {
+      "pid": 68480,
+      "parent": 1,
+      "group": 67630,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:17 2026",
+      "command": "/Library/Developer/CommandLineTools/usr/bin/clang++ -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -std=c++17 -O2 -fobjc-arc -Wall -Wextra -Werror -bundle -undefined dynamic_lookup -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -framework Foundation -framework AppKit -framework CoreGraphics -framework CoreText /Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm -o /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-6FV5SJ/menu-native.node"
+    },
+    {
+      "pid": 68520,
+      "parent": 68480,
+      "group": 67630,
+      "uid": 501,
+      "birth": "Fri Nov 6 22:51:20 2026",
+      "command": "/Library/Developer/CommandLineTools/usr/bin/ld -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -bundle -platform_version macos 12.0.0 27.0 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -undefined dynamic_lookup -O2 -mllvm -enable-linkonceodr-outlining -undefined dynamic_lookup -o /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-6237ba/user-raycast-menu-native-arm64.out -framework Foundation -framework AppKit -framework CoreGraphics -framework CoreText /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-27cb92/user-raycast-menu-native-arm64.o -framework Foundation -lobjc -arch_multiple -final_output /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-6FV5SJ/menu-native.node -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a"
+    }
+  ],
+  "unownedTmpMarkers": [],
+  "finalCensusPassed": true,
+  "childClosed": true,
+  "processCleanupPassed": false,
+  "tmpCleanup": {
+    "removed": false,
+    "reason": "Process cleanup incomplete; preserved temporary contents"
+  },
+  "cleanupPassed": false,
+  "cleanupFinishedAt": "2026-11-06T14:51:20.187Z",
+  "error": "AggregateError: CPU build or cleanup failed\n    at superviseCpuBuild (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs:32:34)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:202:19",
+  "terminalInspectionPassed": false,
+  "runtimeStable": true,
+  "log": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195/driver.log",
+    "bytes": 1046,
+    "sha256": "580aec2352d3562c87df47d88f7c192fb4701a039fa86842e99424e3e1646dbe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989632",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1046",
+      "mtimeNs": "1793976675355344370",
+      "ctimeNs": "1793976675355344370"
+    }
+  },
+  "finalBindingInspectionPassed": false,
+  "publication": "Provisional Until Root Observes Tool Exit 0 and Binds SHA and Full7",
+  "failures": [
+    {
+      "stage": "stop-owned",
+      "error": "AssertionError [ERR_ASSERTION]: Observed actors remain or lack live custody\n\n2 !== 0\n\n    at stopOwned (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:144:10)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:163:23\n    at async superviseCpuBuild (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs:24:13)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:202:19"
+    },
+    {
+      "stage": "temporary-cleanup",
+      "error": "Error: Process cleanup incomplete; preserved temporary contents\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:169:109\n    at async superviseCpuBuild (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs:24:13)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:202:19"
+    },
+    {
+      "stage": "phase",
+      "error": "Error: Current build actor ownership is unavailable or changed\n    at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:107:73)\n    at Timeout.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs:17:39)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)"
+    },
+    {
+      "stage": "phase",
+      "error": "AggregateError: Owned CPU build cleanup failed\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:172:26\n    at async superviseCpuBuild (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs:24:13)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:202:19"
+    },
+    {
+      "stage": "cleanup",
+      "error": "AssertionError [ERR_ASSERTION]: Observed actors remain or lack live custody\n\n2 !== 0\n\n    at stopOwned (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:144:10)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:163:23\n    at async superviseCpuBuild (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs:24:13)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:202:19"
+    },
+    {
+      "stage": "cleanup",
+      "error": "Error: Process cleanup incomplete; preserved temporary contents\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:169:109\n    at async superviseCpuBuild (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-build-cpu-loop-01.mjs:24:13)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:202:19"
+    },
+    {
+      "stage": "terminal-inspection",
+      "error": "Error: Current build actor ownership is unavailable or changed\n    at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:107:73)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:211:6"
+    },
+    {
+      "stage": "binding-terminal-inspection",
+      "error": "Error: Current build actor ownership is unavailable or changed\n    at inspect (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:107:73)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-02.mjs:222:6"
+    }
+  ],
+  "finishedAt": "2026-11-06T14:51:20.328Z"
+}

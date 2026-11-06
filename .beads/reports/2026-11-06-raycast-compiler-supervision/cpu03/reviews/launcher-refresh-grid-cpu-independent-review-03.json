@@ -1,0 +1,38 @@
+{
+  "schema": "launcher-refresh-grid-cpu-independent-review/v1",
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "scopeSha256": "cb276e241393e87a946436a86f9d3d053384c62b9c7abf1ace258b35ddcf97b1",
+  "wrapperSha256": "cfeeff1caef55c5ab2e853872c80b44cd430ccf529fd54622bd552ed74059cda",
+  "disposition": "GO",
+  "allThreeReferencesApplied": true,
+  "remainingFindings": [],
+  "reviewDetails": {
+    "reviewedPins": {
+      "driverSha256": "bfad858072990d67a9e69cec7e15c7d11641323092325a5501da6b191bbb6344",
+      "supervisorSha256": "55d57b3b31c70b8e26304e2afb2afd91cd66e0eba62385496d133fb342828535",
+      "inspectionHelperSha256": "88b24f4184af240cbcd7d4a130eb805c28e9a44ab49384e239a4cd7d43c9f4b5",
+      "drainHelperSha256": "ff78405f082907b33ef26bea120ab05946a3c58d1e90daa5b88023e1b46b1bc5"
+    },
+    "archiveCheck": "Verified 71 archive file paths and bodies plus 11 directory child maps match the pinned failed prewrite tree and host; the producer now checks the archive immediately before build import and again before marking complete.",
+    "processPolicy": "Live-root identity must remain exact; only current ancestry-eligible actors are signalable. Unresolved and unknown descendants are diagnostic while the root lives. After root closure, the 65-second drain is passive, and success/removal requires no remaining, unresolved, or unknown-group actors.",
+    "verification": {
+      "testsRerun": false,
+      "compileRerun": false,
+      "inspectionTestSha256": "acb4b19417f621314f261a68bd29c0934aac788fe9cb8a24f4c1c4d8095acb4b",
+      "inspectionSavedExitCode": 0,
+      "inspectionGreenReceiptSha256": "d38d23acee176180f151c003c5f20249fcb42f926067acad07d1cf99cd393bcc",
+      "drainTestSha256": "e6273260bd368bc65edc7d4f4ea875e821107fc5bdcdf5b2d8af3089bcff7285",
+      "drainSavedExitCode": 0,
+      "drainGreenReceiptSha256": "0b8cfcc47225bef3863f399248e7a6bbbce97d5a32014974f4512ea6e7f15e43",
+      "archiveMutationProbeRedSha256": "2ffa5816d5e752cef1e6521a5812e28ecc548e60026ace1da3e33fd76f2d2124",
+      "archiveMutationProbeGreenReceiptSha256": "1b49b18b3771359ec72128559baa60ac01d596d593516ca6b248eacfc7c1ef7d"
+    },
+    "limits": {
+      "appliesOnlyToScopedCPUBuildOfDistAndHostDeclaration": true,
+      "onlyObservedProcessActors": true,
+      "hostileEscapeSafetyNotClaimed": true,
+      "stagePackageInstallApplicationNativeRuntimeAndWholeGoalNotCovered": true,
+      "actualBuildNotStarted": true
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "compiler-supervision-publication-final-review/v1",
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-compiler-supervision/report.md",
+    "bytes": 2985,
+    "sha256": "134ab33e66ed30e3bf8f00437e7d0a143a0857444dea5d257b03fb48da3c6bc4"
+  },
+  "publication": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-compiler-supervision/publication.json",
+    "bytes": 11201,
+    "sha256": "f44b62864d95a65ada1921aaddd6ea315c18254bff2a1f05fa0aff2cdef1e8f6"
+  },
+  "checksums": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-compiler-supervision/SHA256SUMS.pre-review",
+    "sha256": "dd109586bbc6236a33a9ae9aa1ec49258e3b80cc1f8c05528d188cb07a2aee45",
+    "command": "shasum -a 256 -c SHA256SUMS",
+    "exitCode": 0,
+    "coveredFiles": 54,
+    "publishedFiles": 55,
+    "totalBytes": 548336,
+    "phase": "Before copying this review into the publication"
+  },
+  "references": {
+    "codeSimplificationApplied": true,
+    "securityAndHardeningApplied": true,
+    "performanceOptimizationApplied": true
+  },
+  "disposition": "GO",
+  "remainingFindings": [],
+  "verifiedSavedEvidence": {
+    "cpuBuildExitCode": 0,
+    "supervisorCleanupPassed": true,
+    "publicOuterGroupRetired": true,
+    "remainingUnresolvedUnknownActors": 0,
+    "sourceFiles": 3117,
+    "stageEntriesBeforeAndAfter": 292383,
+    "outputEntries": 225,
+    "outputFiles": 207,
+    "outputDirectories": 18,
+    "outputFileBytes": 66657989,
+    "failedCpu02StillFailed": true,
+    "failedCpu02InitialFailureCauseUnproven": true,
+    "archivePostBuildGuard": true,
+    "sourceMapContentBindings": true
+  },
+  "scopeLimits": {
+    "packageBuildAndAppLaunch": false,
+    "installedProviderHumanNativeImageMatrixAcceptance": false,
+    "productBugsRemainOpen": true,
+    "wholeGoalComplete": false,
+    "freshAppCloneReceiptIsPinnedByExternalPathAndShaNotCopiedAsOneOfThe50RawEvidenceItems": true
+  },
+  "verificationNotRerun": {
+    "tests": false,
+    "build": false,
+    "processQueries": false
+  },
+  "sourceReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compiler-supervision-publication-final-review-01.json",
+    "bytes": 2008,
+    "sha256": "5bee49b711bf95ada0bddd408eb27f7cd7b50014cab28c05339a3a5fddc771e0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524995317",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2008",
+      "mtimeNs": "1793980898387146022",
+      "ctimeNs": "1793980898387146022"
+    }
+  },
+  "publicationChange": "Root preserved the reviewed checksum file under an explicit historical name; the final checksum file also covers this review."
+}

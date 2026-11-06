@@ -1,0 +1,101 @@
+{
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "publicRetainedGroupRetired": true,
+  "currentGroupRows": [],
+  "sourcePins": [
+    {
+      "name": "launcher-build-process-inspection-01.mjs",
+      "bytes": 515,
+      "sha256": "88b24f4184af240cbcd7d4a130eb805c28e9a44ab49384e239a4cd7d43c9f4b5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991792",
+        "uid": "501",
+        "mode": "33152",
+        "size": "515",
+        "mtimeNs": "1793978259912878331",
+        "ctimeNs": "1793978259912878331"
+      }
+    },
+    {
+      "name": "launcher-build-process-inspection-tests-01.mjs",
+      "bytes": 11203,
+      "sha256": "acb4b19417f621314f261a68bd29c0934aac788fe9cb8a24f4c1c4d8095acb4b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991793",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11203",
+        "mtimeNs": "1793978197498679368",
+        "ctimeNs": "1793978197498679368"
+      }
+    },
+    {
+      "name": "launcher-build-process-custody-01.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791338",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3905",
+        "mtimeNs": "1793595400144201472",
+        "ctimeNs": "1793595400144201472"
+      }
+    },
+    {
+      "name": "launcher-build-process-custody-tests-01.mjs",
+      "bytes": 2594,
+      "sha256": "789ba4ffaf0faab550c74d5c5779f992d13b237c2e4825072d62a33d3612dcd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521791374",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2594",
+        "mtimeNs": "1793595432086547223",
+        "ctimeNs": "1793595432086547223"
+      }
+    }
+  ],
+  "sourceStable": true,
+  "stdout": {
+    "name": "compiler-inspection-green-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compiler-inspection-green-01-stdout.txt",
+    "bytes": 1531,
+    "sha256": "1b8e0ce29315288a919bee76df7d2cb2cc99e24d459cbe2b5b1a05ef337bbe6f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524991839",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1531",
+      "mtimeNs": "1793978265151518441",
+      "ctimeNs": "1793978265151518441"
+    }
+  },
+  "stderr": {
+    "name": "compiler-inspection-green-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compiler-inspection-green-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524991840",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793978265156517347",
+      "ctimeNs": "1793978265156549680"
+    }
+  },
+  "fixtures": [
+    "fixture-receipt {\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-compiler-custody-fixture.noindex-51aaea53-6c7f-4e0b-b38e-6871069d98c6/result.json\",\"bytes\":2904,\"sha256\":\"88ae6787ca56b2a96911587aacab47da7f85f00d2f28925b9ca6344981674d82\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"524991835\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2904\",\"mtimeNs\":\"1793978262130889896\",\"ctimeNs\":\"1793978262130889896\"}}"
+  ],
+  "wholeGoalComplete": false
+}

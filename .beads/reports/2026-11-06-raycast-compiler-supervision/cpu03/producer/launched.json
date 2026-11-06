@@ -1,0 +1,37 @@
+{
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "nonce": "536b4cf7f6ed3d5a2ebe72e6eac0a4b023b65e9571c756ffe50626c076d2db9b",
+  "root": {
+    "pid": 71179,
+    "parent": 71177,
+    "group": 71179,
+    "uid": 501,
+    "birth": "Fri Nov 6 23:38:33 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-03.mjs"
+  },
+  "driver": {
+    "name": "launcher-refresh-grid-cpu-driver-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-03.mjs",
+    "bytes": 29971,
+    "sha256": "bfad858072990d67a9e69cec7e15c7d11641323092325a5501da6b191bbb6344",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29971",
+      "mtimeNs": "1793979270815972383",
+      "ctimeNs": "1793979270815972383"
+    }
+  },
+  "tmp": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da/tmp.noindex",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992818",
+      "uid": "501",
+      "mode": "16832"
+    }
+  },
+  "startedAt": "2026-11-06T15:38:33.300Z"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "source-bound-final-archive-guard-probe/v1",
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-03.mjs",
+    "bytes": 29954,
+    "sha256": "31f0f7932d586f32b6914e0d91d7b6e5de71a6ca1bc9366da9136161336c8050",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29954",
+      "mtimeNs": "1793978546957797357",
+      "ctimeNs": "1793978546957797357"
+    }
+  },
+  "exactGuardAndFinalPhaseExtracted": true,
+  "privateFixtureRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-archive-final-guard-fixture.noindex-fbe3b446-5f5d-44eb-8dfe-e43b8e7b7a70",
+  "producerImported": false,
+  "fixtureOnlyMutations": true,
+  "sourceStable": true,
+  "cases": [
+    {
+      "kind": "unchanged",
+      "passed": true,
+      "complete": true
+    },
+    {
+      "kind": "edited-file",
+      "passed": false,
+      "complete": true
+    },
+    {
+      "kind": "missing-file",
+      "passed": false,
+      "complete": true
+    },
+    {
+      "kind": "added-entry",
+      "passed": false,
+      "complete": true
+    }
+  ],
+  "passed": false,
+  "wholeGoalComplete": false
+}

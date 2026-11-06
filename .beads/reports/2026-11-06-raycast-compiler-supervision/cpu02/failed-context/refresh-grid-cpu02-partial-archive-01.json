@@ -1,0 +1,1257 @@
+{
+  "schema": "failed-cpu-output-archive/v1",
+  "classification": "failed-unaccepted-output-preservation-only",
+  "sourceInventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-cpu02-partial-generated-inventory-01.json",
+    "bytes": 56674,
+    "sha256": "cc59b1586c05efb05d5152197ff133162d5c15105cef06667d65bfbf0711bdb7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524991845",
+      "uid": "501",
+      "mode": "33152",
+      "size": "56674",
+      "mtimeNs": "1793978280113422853",
+      "ctimeNs": "1793978280113422853"
+    }
+  },
+  "archiveRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1",
+  "archiveRootIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1",
+    "dev": 16777234,
+    "ino": 524991932,
+    "uid": 501,
+    "mode": 16832
+  },
+  "files": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991935",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9031680",
+        "mtimeNs": "1793978485361395596",
+        "ctimeNs": "1793978485361395596"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast/build.json",
+      "bytes": 516,
+      "sha256": "c1bc48d6b17df63d3c50f8de1fc1f5760dd01b61390f412f93a394835eaabce7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991936",
+        "uid": "501",
+        "mode": "33188",
+        "size": "516",
+        "mtimeNs": "1793978485371151374",
+        "ctimeNs": "1793978485371151374"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast/child.mjs",
+      "bytes": 423777,
+      "sha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991937",
+        "uid": "501",
+        "mode": "33188",
+        "size": "423777",
+        "mtimeNs": "1793978485376238195",
+        "ctimeNs": "1793978485376238195"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast/google-translate.png",
+      "bytes": 51950,
+      "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991938",
+        "uid": "501",
+        "mode": "33188",
+        "size": "51950",
+        "mtimeNs": "1793978485380449206",
+        "ctimeNs": "1793978485380449206"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991939",
+        "uid": "501",
+        "mode": "33188",
+        "size": "662",
+        "mtimeNs": "1793978485385105164",
+        "ctimeNs": "1793978485385105164"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-can-i-use/artifact.tar",
+      "bytes": 5954048,
+      "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991941",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5954048",
+        "mtimeNs": "1793978485395460676",
+        "ctimeNs": "1793978485395460676"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-can-i-use/build.json",
+      "bytes": 505,
+      "sha256": "4001135758d2f8ab4c8f0953deff113f5c6845829d2169f635a4eeb2fb1abaad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991942",
+        "uid": "501",
+        "mode": "33188",
+        "size": "505",
+        "mtimeNs": "1793978485403683829",
+        "ctimeNs": "1793978485403683829"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-can-i-use/can-i-use.png",
+      "bytes": 280686,
+      "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991943",
+        "uid": "501",
+        "mode": "33188",
+        "size": "280686",
+        "mtimeNs": "1793978485407508225",
+        "ctimeNs": "1793978485407508225"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-can-i-use/child.mjs",
+      "bytes": 265331,
+      "sha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991944",
+        "uid": "501",
+        "mode": "33188",
+        "size": "265331",
+        "mtimeNs": "1793978485412840623",
+        "ctimeNs": "1793978485412840623"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-can-i-use/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991945",
+        "uid": "501",
+        "mode": "33188",
+        "size": "662",
+        "mtimeNs": "1793978485417242712",
+        "ctimeNs": "1793978485417242712"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-kaomoji/artifact.tar",
+      "bytes": 5118976,
+      "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991947",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5118976",
+        "mtimeNs": "1793978485428733360",
+        "ctimeNs": "1793978485428733360"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-kaomoji/build.json",
+      "bytes": 510,
+      "sha256": "c8c92cf5b3c9914443819e16334b693cc1663fc6e74ef0d16b94ad8e147e5840",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991948",
+        "uid": "501",
+        "mode": "33188",
+        "size": "510",
+        "mtimeNs": "1793978485435932082",
+        "ctimeNs": "1793978485435932082"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-kaomoji/child.mjs",
+      "bytes": 337975,
+      "sha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991949",
+        "uid": "501",
+        "mode": "33188",
+        "size": "337975",
+        "mtimeNs": "1793978485440735619",
+        "ctimeNs": "1793978485440735619"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-kaomoji/kaomoji-search.png",
+      "bytes": 11912,
+      "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991950",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11912",
+        "mtimeNs": "1793978485444212400",
+        "ctimeNs": "1793978485444212400"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-kaomoji/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991951",
+        "uid": "501",
+        "mode": "33188",
+        "size": "662",
+        "mtimeNs": "1793978485448013214",
+        "ctimeNs": "1793978485448013214"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/.menu-build-6FV5SJ/menu-native.node",
+      "bytes": 1226224,
+      "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991954",
+        "uid": "501",
+        "mode": "33261",
+        "size": "1226224",
+        "mtimeNs": "1793978485454125007",
+        "ctimeNs": "1793978485454125007"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/api.mjs",
+      "bytes": 199435,
+      "sha256": "f596bdd8696db005d01aebbe40992b17ea470b57f8bcf34fe3fd7a010e17b0d6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991959",
+        "uid": "501",
+        "mode": "33188",
+        "size": "199435",
+        "mtimeNs": "1793978485458852046",
+        "ctimeNs": "1793978485458852046"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/applications-helper",
+      "bytes": 147328,
+      "sha256": "e6fa8b66e08742a527a41bd9401ccb87f50360a2189c15589aca68309a972db2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991960",
+        "uid": "501",
+        "mode": "33261",
+        "size": "147328",
+        "mtimeNs": "1793978485463755622",
+        "ctimeNs": "1793978485463755622"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/build-recovery-worker.mjs",
+      "bytes": 83345,
+      "sha256": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991961",
+        "uid": "501",
+        "mode": "33188",
+        "size": "83345",
+        "mtimeNs": "1793978485468497036",
+        "ctimeNs": "1793978485468497036"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/build-storage-worker.mjs",
+      "bytes": 66102,
+      "sha256": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991962",
+        "uid": "501",
+        "mode": "33188",
+        "size": "66102",
+        "mtimeNs": "1793978485473190909",
+        "ctimeNs": "1793978485473190909"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/child.mjs",
+      "bytes": 779460,
+      "sha256": "fd23ff092ed7e1625bb1cee390f98e297793c1b1355b5289ff160ae63dfd28bf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991963",
+        "uid": "501",
+        "mode": "33188",
+        "size": "779460",
+        "mtimeNs": "1793978485478392435",
+        "ctimeNs": "1793978485478392435"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+      "bytes": 1381,
+      "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991965",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1381",
+        "mtimeNs": "1793978485483450423",
+        "ctimeNs": "1793978485483450423"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991966",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485486917663",
+        "ctimeNs": "1793978485486917663"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+      "bytes": 1087,
+      "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991967",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1087",
+        "mtimeNs": "1793978485491104508",
+        "ctimeNs": "1793978485491104508"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+      "bytes": 1085,
+      "sha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991968",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1085",
+        "mtimeNs": "1793978485495069817",
+        "ctimeNs": "1793978485495069817"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+      "bytes": 1082,
+      "sha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991969",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1082",
+        "mtimeNs": "1793978485498973879",
+        "ctimeNs": "1793978485498973879"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+      "bytes": 1059,
+      "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991970",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1059",
+        "mtimeNs": "1793978485502947105",
+        "ctimeNs": "1793978485502947105"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991971",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485506922747",
+        "ctimeNs": "1793978485506922747"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991972",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485510894348",
+        "ctimeNs": "1793978485510894348"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+      "bytes": 1077,
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991973",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1077",
+        "mtimeNs": "1793978485514919948",
+        "ctimeNs": "1793978485514919948"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+      "bytes": 1073,
+      "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991974",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1073",
+        "mtimeNs": "1793978485518983005",
+        "ctimeNs": "1793978485518983005"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/inventory.json",
+      "bytes": 13306,
+      "sha256": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991975",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13306",
+        "mtimeNs": "1793978485523014937",
+        "ctimeNs": "1793978485523014937"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+      "bytes": 1077,
+      "sha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991976",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1077",
+        "mtimeNs": "1793978485526913040",
+        "ctimeNs": "1793978485526913040"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+      "bytes": 1106,
+      "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991977",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1106",
+        "mtimeNs": "1793978485531024804",
+        "ctimeNs": "1793978485531024804"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/lucide.LICENSE",
+      "bytes": 880,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991978",
+        "uid": "501",
+        "mode": "33188",
+        "size": "880",
+        "mtimeNs": "1793978485534933699",
+        "ctimeNs": "1793978485534933699"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991979",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485539041421",
+        "ctimeNs": "1793978485539041421"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991980",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485542992439",
+        "ctimeNs": "1793978485542992439"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991981",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485546969123",
+        "ctimeNs": "1793978485546969123"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+      "bytes": 1150,
+      "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991982",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1150",
+        "mtimeNs": "1793978485551006973",
+        "ctimeNs": "1793978485551006973"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991983",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485555073113",
+        "ctimeNs": "1793978485555073113"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991984",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485559045339",
+        "ctimeNs": "1793978485559045339"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991985",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485563032773",
+        "ctimeNs": "1793978485563032773"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991986",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485567117871",
+        "ctimeNs": "1793978485567117871"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991987",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485570976058",
+        "ctimeNs": "1793978485570976058"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991988",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485575042948",
+        "ctimeNs": "1793978485575042948"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991989",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485578950593",
+        "ctimeNs": "1793978485578950593"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991990",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485583002358",
+        "ctimeNs": "1793978485583002358"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991991",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485587004417",
+        "ctimeNs": "1793978485587004417"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991992",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485590938685",
+        "ctimeNs": "1793978485590938685"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991993",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485595216778",
+        "ctimeNs": "1793978485595216778"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991994",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485598992093",
+        "ctimeNs": "1793978485598992093"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991995",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485602952652",
+        "ctimeNs": "1793978485602952652"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991996",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485607115790",
+        "ctimeNs": "1793978485607115790"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991997",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485611019726",
+        "ctimeNs": "1793978485611019726"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991998",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485615236945",
+        "ctimeNs": "1793978485615236945"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991999",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485619093008",
+        "ctimeNs": "1793978485619093008"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992000",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485623066400",
+        "ctimeNs": "1793978485623066400"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992001",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485626975086",
+        "ctimeNs": "1793978485626975086"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992002",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485630932646",
+        "ctimeNs": "1793978485630932646"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992003",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485635063035",
+        "ctimeNs": "1793978485635063035"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992004",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1094",
+        "mtimeNs": "1793978485639157257",
+        "ctimeNs": "1793978485639157257"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+      "bytes": 1056,
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992005",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1056",
+        "mtimeNs": "1793978485643305479",
+        "ctimeNs": "1793978485643305479"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+      "bytes": 153847,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992006",
+        "uid": "501",
+        "mode": "33188",
+        "size": "153847",
+        "mtimeNs": "1793978485647590321",
+        "ctimeNs": "1793978485647590321"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+      "bytes": 1077,
+      "sha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992007",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1077",
+        "mtimeNs": "1793978485652244362",
+        "ctimeNs": "1793978485652244362"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/strnum.LICENSE",
+      "bytes": 1077,
+      "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992008",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1077",
+        "mtimeNs": "1793978485656200505",
+        "ctimeNs": "1793978485656200505"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+      "bytes": 1099,
+      "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992009",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485661938975",
+        "ctimeNs": "1793978485661938975"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992010",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485665922492",
+        "ctimeNs": "1793978485665922492"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992011",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485670213002",
+        "ctimeNs": "1793978485670213002"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992012",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485674092563",
+        "ctimeNs": "1793978485674092563"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992013",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1099",
+        "mtimeNs": "1793978485677981125",
+        "ctimeNs": "1793978485677981125"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/host.d.ts",
+      "bytes": 22236,
+      "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524992014",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22236",
+        "mtimeNs": "1793978485681961601",
+        "ctimeNs": "1793978485681961601"
+      }
+    }
+  ],
+  "directories": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991933",
+        "uid": "501",
+        "mode": "16877",
+        "size": "192",
+        "mtimeNs": "1793978485451716947",
+        "ctimeNs": "1793978485451716947"
+      },
+      "children": [
+        "trusted-raycast",
+        "trusted-raycast-can-i-use",
+        "trusted-raycast-kaomoji",
+        "user-raycast"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991934",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1793978485385028083",
+        "ctimeNs": "1793978485385028083"
+      },
+      "children": [
+        "artifact.tar",
+        "build.json",
+        "child.mjs",
+        "google-translate.png",
+        "resolution.mjs"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-can-i-use",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991940",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1793978485417089800",
+        "ctimeNs": "1793978485417089800"
+      },
+      "children": [
+        "artifact.tar",
+        "build.json",
+        "can-i-use.png",
+        "child.mjs",
+        "resolution.mjs"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/trusted-raycast-kaomoji",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991946",
+        "uid": "501",
+        "mode": "16877",
+        "size": "224",
+        "mtimeNs": "1793978485447928050",
+        "ctimeNs": "1793978485447928050"
+      },
+      "children": [
+        "artifact.tar",
+        "build.json",
+        "child.mjs",
+        "kaomoji-search.png",
+        "resolution.mjs"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991952",
+        "uid": "501",
+        "mode": "16877",
+        "size": "288",
+        "mtimeNs": "1793978485483060642",
+        "ctimeNs": "1793978485483060642"
+      },
+      "children": [
+        ".menu-build-6FV5SJ",
+        "api.mjs",
+        "applications-helper",
+        "build-recovery-worker.mjs",
+        "build-storage-worker.mjs",
+        "child.mjs",
+        "third-party-notices"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/.menu-build-6FV5SJ",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991953",
+        "uid": "501",
+        "mode": "16832",
+        "size": "224",
+        "mtimeNs": "1793978485458477598",
+        "ctimeNs": "1793978485458477598"
+      },
+      "children": [
+        "menu-native.node",
+        "user-raycast-menu-native-27cb92",
+        "user-raycast-menu-native-6237ba",
+        "user-raycast-menu-native-6c2837",
+        "user-raycast-menu-native-a41cab"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-27cb92",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991955",
+        "uid": "501",
+        "mode": "16872",
+        "size": "64",
+        "mtimeNs": "1793978485458216855",
+        "ctimeNs": "1793978485458257270"
+      },
+      "children": []
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-6237ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991956",
+        "uid": "501",
+        "mode": "16872",
+        "size": "64",
+        "mtimeNs": "1793978485458301269",
+        "ctimeNs": "1793978485458326894"
+      },
+      "children": []
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-6c2837",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991957",
+        "uid": "501",
+        "mode": "16872",
+        "size": "64",
+        "mtimeNs": "1793978485458364518",
+        "ctimeNs": "1793978485458422933"
+      },
+      "children": []
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/.menu-build-6FV5SJ/user-raycast-menu-native-a41cab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991958",
+        "uid": "501",
+        "mode": "16872",
+        "size": "64",
+        "mtimeNs": "1793978485458470806",
+        "ctimeNs": "1793978485458496097"
+      },
+      "children": []
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cpu02-partial-generated-archive.noindex-f22e1aa0-c892-4e41-a0b0-1200cb2ecee1/dist/user-raycast/third-party-notices",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524991964",
+        "uid": "501",
+        "mode": "16877",
+        "size": "1632",
+        "mtimeNs": "1793978485677888752",
+        "ctimeNs": "1793978485677888752"
+      },
+      "children": [
+        "_nodable_entities.LICENSE",
+        "character-entities@2.0.2.LICENSE",
+        "color-convert@2.0.1.LICENSE",
+        "color-name@1.1.4.LICENSE",
+        "color-string@1.9.1.LICENSE",
+        "color@4.2.3.LICENSE",
+        "decode-named-character-reference@1.3.0.LICENSE",
+        "devlop@1.1.0.LICENSE",
+        "fast-xml-builder.LICENSE",
+        "fast-xml-parser.LICENSE",
+        "inventory.json",
+        "is-arrayish@0.3.4.LICENSE",
+        "longest-streak@3.1.0.LICENSE",
+        "lucide.LICENSE",
+        "markdown-table@3.0.4.LICENSE",
+        "mdast-util-from-markdown@2.0.3.LICENSE",
+        "mdast-util-gfm-table@2.0.0.LICENSE",
+        "mdast-util-phrasing@4.1.0.LICENSE",
+        "mdast-util-to-markdown@2.1.2.LICENSE",
+        "mdast-util-to-string@4.0.0.LICENSE",
+        "micromark-core-commonmark@2.0.3.LICENSE",
+        "micromark-extension-gfm-table@2.1.1.LICENSE",
+        "micromark-factory-destination@2.0.1.LICENSE",
+        "micromark-factory-label@2.0.1.LICENSE",
+        "micromark-factory-space@2.0.1.LICENSE",
+        "micromark-factory-title@2.0.1.LICENSE",
+        "micromark-factory-whitespace@2.0.1.LICENSE",
+        "micromark-util-character@2.1.1.LICENSE",
+        "micromark-util-chunked@2.0.1.LICENSE",
+        "micromark-util-classify-character@2.0.1.LICENSE",
+        "micromark-util-combine-extensions@2.0.1.LICENSE",
+        "micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+        "micromark-util-decode-string@2.0.1.LICENSE",
+        "micromark-util-encode@2.0.1.LICENSE",
+        "micromark-util-html-tag-name@2.0.1.LICENSE",
+        "micromark-util-normalize-identifier@2.0.1.LICENSE",
+        "micromark-util-resolve-all@2.0.1.LICENSE",
+        "micromark-util-sanitize-uri@2.0.1.LICENSE",
+        "micromark-util-subtokenize@2.1.0.LICENSE",
+        "micromark@4.0.2.LICENSE",
+        "path-expression-matcher.LICENSE",
+        "raycast-builtin-image-provenance.json",
+        "simple-swizzle@0.2.4.LICENSE",
+        "strnum.LICENSE",
+        "unist-util-is@6.0.1.LICENSE",
+        "unist-util-stringify-position@4.0.0.LICENSE",
+        "unist-util-visit-parents@6.0.2.LICENSE",
+        "unist-util-visit@5.1.0.LICENSE",
+        "zwitch@2.0.4.LICENSE"
+      ]
+    }
+  ],
+  "sourceUnchanged": true,
+  "acceptanceClaimed": false,
+  "wholeGoalComplete": false
+}

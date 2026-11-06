@@ -1,0 +1,159 @@
+{
+  "schema": "launcher-refresh-grid-cpu-scope/v1",
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "ownerPath": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da",
+  "nonce": "536b4cf7f6ed3d5a2ebe72e6eac0a4b023b65e9571c756ffe50626c076d2db9b",
+  "cacheParent": {
+    "path": "/Users/taowang/projects/tockteam/.cache",
+    "dev": 16777234,
+    "ino": 2089500,
+    "uid": 501,
+    "mode": 16877
+  },
+  "driver": {
+    "name": "launcher-refresh-grid-cpu-driver-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-driver-03.mjs",
+    "bytes": 29971,
+    "sha256": "bfad858072990d67a9e69cec7e15c7d11641323092325a5501da6b191bbb6344",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29971",
+      "mtimeNs": "1793979270815972383",
+      "ctimeNs": "1793979270815972383"
+    }
+  },
+  "supervisor": {
+    "name": "launcher-refresh-grid-cpu-supervisor-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-supervisor-03.mjs",
+    "bytes": 29136,
+    "sha256": "55d57b3b31c70b8e26304e2afb2afd91cd66e0eba62385496d133fb342828535",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992105",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29136",
+      "mtimeNs": "1793979270888586688",
+      "ctimeNs": "1793979270888586688"
+    }
+  },
+  "rootReview": {
+    "name": "launcher-refresh-grid-cpu-root-delta-review-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-root-delta-review-03.json",
+    "bytes": 5416,
+    "sha256": "536dc8f831b6fa4e3f4bd205ecb60ec6fa931898e2dc4ebd1801a035937d11ed",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992161",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5416",
+      "mtimeNs": "1793979270896549029",
+      "ctimeNs": "1793979270896549029"
+    }
+  },
+  "preparation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-build-preparation-01.json",
+    "bytes": 12462,
+    "sha256": "cf8bcbb733ac3b8a5a168329fa8a35cc3e8c35be44da6890142b7772756d5f46",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524988264",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12462",
+      "mtimeNs": "1793973881569038717",
+      "ctimeNs": "1793973881569038717"
+    }
+  },
+  "sourceSnapshot": {
+    "name": "launcher-refresh-grid-build-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-build-inputs-01.json",
+    "bytes": 1932783,
+    "sha256": "72f943c63d7786142d755165d9567e89231bfc2638c279ee80c92ae6dc1cad60",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524988260",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1932783",
+      "mtimeNs": "1793973881428807886",
+      "ctimeNs": "1793973881428807886"
+    }
+  },
+  "scope": [
+    "dist",
+    "host.d.ts"
+  ],
+  "singleUse": true,
+  "sourceFiles": 3117,
+  "sourceFileBytes": 236391744,
+  "expectedStageEntries": 292383,
+  "expectedOutputEntries": 225,
+  "expectedHostSha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+  "existingBuilderSha256": "5aa351541ed35dbce2546c83afc63c30f53403560640eb117ea066f7216f74c8",
+  "authority": "Continuation of the user-authorized source implementation and verification; Root releases this concrete owned build after review",
+  "limits": {
+    "sourceAndStageImmutable": true,
+    "packageInstallAppOrNativeRuntimeEffects": false,
+    "wholeGoalComplete": false
+  },
+  "actualBuildStarted": false,
+  "expectedStageFileBytes": 2626608809,
+  "expectedStageMetadataSha256": "e38d99dba81374aa2a5b7e14752ba232af9bfa7eb022de16d9adc5740606f9e6",
+  "expectedStageLogicalSha256": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+  "expectedStageOverrideRows": 4,
+  "priorStageRefreshAdmission": {
+    "name": "launcher-staged-refresh-root-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-staged-refresh-root-admission-01.json",
+    "bytes": 35583,
+    "sha256": "16abb6a3bd9e0c1674270c0146ecee5625783065545a7d1c9821b9cf70bd752b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521809515",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35583",
+      "mtimeNs": "1793612007052474725",
+      "ctimeNs": "1793612007052474725"
+    }
+  },
+  "failedPriorAttemptPreserved": true,
+  "prewriteFailedPartialBaseline": {
+    "name": "launcher-refresh-grid-partial-dist-baseline-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-partial-dist-baseline-03.json",
+    "bytes": 18588,
+    "sha256": "f5e6ae587613eb09b51ba76791ab47423a22de95048f639f032df118ca1095dc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992017",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18588",
+      "mtimeNs": "1793978485746144366",
+      "ctimeNs": "1793978485746144366"
+    }
+  },
+  "failedPartialArchive": {
+    "name": "refresh-grid-cpu02-partial-archive-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-cpu02-partial-archive-01.json",
+    "bytes": 50096,
+    "sha256": "fe0c82d827fd8064052a8169785a2f5d907f3899ada45dfc354976b77dd2e47b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524992015",
+      "uid": "501",
+      "mode": "33152",
+      "size": "50096",
+      "mtimeNs": "1793978485709084409",
+      "ctimeNs": "1793978485709084409"
+    }
+  },
+  "preparationRole": "Original immutable source capture; current failed partial prewrite inventory is separately pinned",
+  "outerDeadlineMs": 780000,
+  "innerDeadlineMs": 600000,
+  "postRootClosePassiveDrainMs": 65000
+}

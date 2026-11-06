@@ -1,0 +1,180 @@
+{"event":"cpu-driver-started","head":"0d7fa867c4d41db8055d5fa60e7e314a98204558"}
+{"event":"cpu-stage-progress","label":"before","entries":25000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":50000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":75000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":100000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":125000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":150000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":175000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":200000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":225000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":250000,"accepted":false}
+{"event":"cpu-stage-progress","label":"before","entries":275000,"accepted":false}
+{"event":"cpu-build-import-started","source":"scripts/build.mjs"}
+
+  dist/web/index.js      2.1kb
+  dist/web/index.js.map  6.3kb
+
+⚡ Done in 3ms
+
+  dist/plugins/tui/index.js      1.3kb
+  dist/plugins/tui/index.js.map  4.5kb
+
+⚡ Done in 3ms
+
+  dist/web/client.js      4.6kb
+  dist/web/client.js.map  8.6kb
+
+⚡ Done in 3ms
+
+  dist/plugins/skins/index.js      27.0kb
+  dist/plugins/skins/index.js.map  52.3kb
+
+⚡ Done in 4ms
+
+  dist/host.js       6.3kb
+  dist/host.js.map  30.0kb
+
+⚡ Done in 14ms
+
+  dist/plugins/trusted-raycast/index.js       3.0kb
+  dist/plugins/trusted-raycast/index.js.map  12.1kb
+
+⚡ Done in 15ms
+
+  dist/tockteam.js      38.7kb
+  dist/tockteam.js.map  82.2kb
+
+⚡ Done in 17ms
+
+  dist/client-api.js      1.7kb
+  dist/client-api.js.map  6.2kb
+
+⚡ Done in 17ms
+
+  dist/user-raycast-alert-preload.cjs      18.4kb
+  dist/user-raycast-alert-preload.cjs.map  46.7kb
+
+⚡ Done in 19ms
+
+  dist/web.js      27.2kb
+  dist/web.js.map  59.8kb
+
+⚡ Done in 20ms
+
+  dist/plugins/pinned-summary/index.js      114b 
+  dist/plugins/pinned-summary/index.js.map  308b 
+
+⚡ Done in 3ms
+
+  dist/plugins/plugin-marketplace/index.js      300b 
+  dist/plugins/plugin-marketplace/index.js.map  811b 
+
+⚡ Done in 1ms
+
+  dist/plugins/trusted-raycast/contract.js      23.1kb
+  dist/plugins/trusted-raycast/contract.js.map  43.7kb
+
+⚡ Done in 24ms
+
+  dist/plugins/save-as-image/index.js      113b 
+  dist/plugins/save-as-image/index.js.map  331b 
+
+⚡ Done in 5ms
+
+  dist/plugins/panel-controls/index.js      114b 
+  dist/plugins/panel-controls/index.js.map  308b 
+
+⚡ Done in 5ms
+
+  dist/plugins/sidebar/index.js      16.4kb
+  dist/plugins/sidebar/index.js.map  36.8kb
+
+⚡ Done in 8ms
+
+  dist/plugin.js       65.9kb
+  dist/plugin.js.map  172.3kb
+
+⚡ Done in 32ms
+
+  dist/plugins/trusted-raycast/runtime.js      129.8kb
+  dist/plugins/trusted-raycast/runtime.js.map  261.4kb
+
+⚡ Done in 32ms
+
+  dist/launcher-preload.cjs      242.3kb
+  dist/launcher-preload.cjs.map  498.3kb
+
+⚡ Done in 33ms
+
+  dist/preload.cjs      165.0kb
+  dist/preload.cjs.map  402.2kb
+
+⚡ Done in 34ms
+
+  dist/plugins/better-sidebar-runtime/index.js      147.5kb
+  dist/plugins/better-sidebar-runtime/index.js.map  386.8kb
+
+⚡ Done in 47ms
+
+  dist/plugins/trusted-raycast/renderer.js       67.0kb
+  dist/plugins/trusted-raycast/renderer.js.map  135.8kb
+
+⚡ Done in 328ms
+
+  dist/plugins/pinned-summary/client.js      33.0kb
+  dist/plugins/pinned-summary/client.js.map  57.5kb
+
+⚡ Done in 312ms
+
+  dist/launcher.js      1.1mb ⚠️
+  dist/launcher.js.map  2.1mb
+
+⚡ Done in 359ms
+
+  dist/plugins/sidebar/client.js      449.8kb
+  dist/plugins/sidebar/client.js.map  854.7kb
+
+⚡ Done in 448ms
+
+  dist/plugins/save-as-image/client.js      190.5kb
+  dist/plugins/save-as-image/client.js.map  391.5kb
+
+⚡ Done in 454ms
+
+  dist/plugins/plugin-marketplace/client.js      261.2kb
+  dist/plugins/plugin-marketplace/client.js.map  510.8kb
+
+⚡ Done in 486ms
+
+  dist/plugins/panel-controls/client.js      683.9kb
+  dist/plugins/panel-controls/client.js.map    2.1mb
+
+⚡ Done in 513ms
+
+  dist/plugins/skins/client.js        1.9mb ⚠️
+  dist/plugins/skins/client.js.map  411.4kb
+
+⚡ Done in 564ms
+
+  dist/main.js      4.3mb ⚠️
+  dist/main.js.map  8.8mb
+
+⚡ Done in 594ms
+
+  dist/client.js      653.9kb
+  dist/client.js.map    1.2mb
+
+⚡ Done in 609ms
+{"event":"cpu-stage-progress","label":"after","entries":25000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":50000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":75000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":100000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":125000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":150000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":175000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":200000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":225000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":250000,"accepted":false}
+{"event":"cpu-stage-progress","label":"after","entries":275000,"accepted":false}
+{"event":"cpu-driver-terminal","complete":true,"error":"","result":{"path":"/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-ba73b9ff-b24d-49db-a5b1-7acce9b4d2da/driver-result.json","bytes":5217,"sha256":"d1d4e1d1e00ba206dbffa8c41772a1b4e545a9ec13c60e84c7da8ce8e55515ec","identity":{"dev":"16777234","ino":"524994359","uid":"501","mode":"33152","size":"5217","mtimeNs":"1793979805024907442","ctimeNs":"1793979805024907442"}}}

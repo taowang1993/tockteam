@@ -1,0 +1,80 @@
+{
+  "schema": "launcher-reviewed-cpu-build-driver/v1",
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "nonce": "a6820ece39c496cb08e6774cae50a6e943a295383a5b7ff08e1e39b1a95674c1",
+  "started": "2026-11-06T14:48:55.028Z",
+  "complete": false,
+  "limits": {
+    "stageMutationAllowed": false,
+    "stagingOrPackageRun": false,
+    "appGuiNativeRuntimeOrThirdPartyCommandExecuted": false,
+    "dependencyTreeIntegrityClaimed": false,
+    "hostileConcurrentRenameSafetyClaimed": false,
+    "fullGoalComplete": false
+  },
+  "inputsBefore": {
+    "files": 3117,
+    "fileBytes": 236391744,
+    "mutableHostInputExcludedAfterAuthorizedWrite": false,
+    "sourceSeal": {
+      "rows": 3117,
+      "bytes": 1932783,
+      "sha256": "72f943c63d7786142d755165d9567e89231bfc2638c279ee80c92ae6dc1cad60",
+      "complete": true
+    }
+  },
+  "stageBefore": {
+    "source": {
+      "compressedBytes": 11089386,
+      "decodedBytes": 94743892,
+      "compressedSha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4",
+      "expandedSha256": "c5af37f957584de998344fb301866a68901e44a822a2e8a2ed5deefb3d77e6dc",
+      "complete": true
+    },
+    "rows": 292383,
+    "tree": {
+      "entries": 292383,
+      "files": 232813,
+      "directories": 40739,
+      "symlinks": 18831,
+      "fileBytes": 2626608809,
+      "postReadVerified": true,
+      "metadataSha256": "e38d99dba81374aa2a5b7e14752ba232af9bfa7eb022de16d9adc5740606f9e6"
+    },
+    "logicalRowsSha256": "e1fc50d903a27eebc86803533fa2e7033a1a65bd0f647b5ccc6927bb35e5a485",
+    "matchedTargetRows": 4
+  },
+  "distBefore": {
+    "entries": 225,
+    "files": 207,
+    "directories": 18,
+    "symlinks": 0,
+    "fileBytes": 66656576,
+    "postReadVerified": true,
+    "metadataSha256": "ab57f124afe2092fbe417b98754331e0910789c2115c44b77e526f941a8d38b6"
+  },
+  "mutableBefore": {
+    "paths": 208,
+    "identitySha256": "e689911d90ec8a58546821584a57842484fb5f6793eb019e6e0744ab2e8ad67c",
+    "allLinkCountsOne": true
+  },
+  "sourceSnapshot": {
+    "name": "launcher-refresh-grid-build-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-build-inputs-01.json",
+    "bytes": 1932783,
+    "sha256": "72f943c63d7786142d755165d9567e89231bfc2638c279ee80c92ae6dc1cad60",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524988260",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1932783",
+      "mtimeNs": "1793973881428807886",
+      "ctimeNs": "1793973881428807886"
+    }
+  },
+  "mutableScope": [
+    "dist",
+    "host.d.ts"
+  ]
+}

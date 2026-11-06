@@ -1,0 +1,298 @@
+{
+  "schema": "compiler-supervision-publication/v1",
+  "sourceHead": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "finiteIssue": "tockteam-qwzg.10.5.12.22",
+  "rawEvidenceCopies": 50,
+  "rawEvidenceBytes": 463131,
+  "rawPrivateManifest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-supervision-publication-draft-01/manifest.json",
+    "bytes": 48694,
+    "sha256": "e0ff5296f95cbce6131bda0d44f6c28fc6c26a2bac8317b25e1174547b564023",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524994665",
+      "uid": "501",
+      "mode": "33152",
+      "size": "48694",
+      "mtimeNs": "1793980251156987985",
+      "ctimeNs": "1793980251156987985"
+    }
+  },
+  "publishedOriginalCopies": [
+    {
+      "path": "controls/process-inspection/launcher-build-process-inspection-01.mjs",
+      "bytes": 515,
+      "sha256": "88b24f4184af240cbcd7d4a130eb805c28e9a44ab49384e239a4cd7d43c9f4b5"
+    },
+    {
+      "path": "controls/process-inspection/launcher-build-process-inspection-original-01.mjs",
+      "bytes": 500,
+      "sha256": "e7b89e88bcb172d9bafc8e2bd5648a29fdaf3823cd2ffacc7833dff4f0f2211d"
+    },
+    {
+      "path": "controls/process-inspection/launcher-build-process-inspection-tests-01.mjs",
+      "bytes": 11203,
+      "sha256": "acb4b19417f621314f261a68bd29c0934aac788fe9cb8a24f4c1c4d8095acb4b"
+    },
+    {
+      "path": "checks/process-inspection/compiler-inspection-red-01-result.json",
+      "bytes": 3325,
+      "sha256": "05ef237db000b3681a0e893685acce55422c3a944c1be489f9fdd5f28fb0b554"
+    },
+    {
+      "path": "checks/process-inspection/compiler-inspection-red-01-stdout.txt",
+      "bytes": 11077,
+      "sha256": "8d2fad8145bbf84bd61fd5fc8af051768b46b998aa7e350d41e8fe6bc78f47d0"
+    },
+    {
+      "path": "checks/process-inspection/compiler-inspection-red-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "checks/process-inspection/compiler-inspection-green-01-result.json",
+      "bytes": 3331,
+      "sha256": "d38d23acee176180f151c003c5f20249fcb42f926067acad07d1cf99cd393bcc"
+    },
+    {
+      "path": "checks/process-inspection/compiler-inspection-green-01-stdout.txt",
+      "bytes": 1531,
+      "sha256": "1b8e0ce29315288a919bee76df7d2cb2cc99e24d459cbe2b5b1a05ef337bbe6f"
+    },
+    {
+      "path": "checks/process-inspection/compiler-inspection-green-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls/process-drain/launcher-build-process-drain-01.mjs",
+      "bytes": 571,
+      "sha256": "ff78405f082907b33ef26bea120ab05946a3c58d1e90daa5b88023e1b46b1bc5"
+    },
+    {
+      "path": "controls/process-drain/launcher-build-process-drain-original-01.mjs",
+      "bytes": 444,
+      "sha256": "cd98177ff9f408fe144285bfdf7e0104b538e8d0ca7054eb4a440ad86eb42b36"
+    },
+    {
+      "path": "controls/process-drain/launcher-build-process-drain-tests-01.mjs",
+      "bytes": 10489,
+      "sha256": "e6273260bd368bc65edc7d4f4ea875e821107fc5bdcdf5b2d8af3089bcff7285"
+    },
+    {
+      "path": "checks/process-drain/compiler-drain-red-01-result.json",
+      "bytes": 4125,
+      "sha256": "689adcf9bc1123f5f84d673c54e809d9e3c5ca23246a7ee6573b31b0d498030b"
+    },
+    {
+      "path": "checks/process-drain/compiler-drain-red-01-stdout.txt",
+      "bytes": 4169,
+      "sha256": "4ce789fb1d311c503d2796a25dd4a53d182127040ee024a23f7a9840ec91938c"
+    },
+    {
+      "path": "checks/process-drain/compiler-drain-red-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "checks/process-drain/compiler-drain-green-01-result.json",
+      "bytes": 4131,
+      "sha256": "0b8cfcc47225bef3863f399248e7a6bbbce97d5a32014974f4512ea6e7f15e43"
+    },
+    {
+      "path": "checks/process-drain/compiler-drain-green-01-stdout.txt",
+      "bytes": 806,
+      "sha256": "c969322c97d56aad9cd641afcd2176aedbea9a88cbe902705775b169e27af732"
+    },
+    {
+      "path": "checks/process-drain/compiler-drain-green-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls/archive-final-guard/launcher-refresh-grid-archive-final-guard-probe-01.mjs",
+      "bytes": 4275,
+      "sha256": "18780145c3c42ba72f24a68b2cb9c21d1780e681d75f27770890a6013e2891ce"
+    },
+    {
+      "path": "checks/archive-final-guard/refresh-grid-archive-final-guard-red-01.json",
+      "bytes": 1214,
+      "sha256": "2ffa5816d5e752cef1e6521a5812e28ecc548e60026ace1da3e33fd76f2d2124"
+    },
+    {
+      "path": "checks/archive-final-guard/refresh-grid-archive-final-guard-green-01.json",
+      "bytes": 4630,
+      "sha256": "1b49b18b3771359ec72128559baa60ac01d596d593516ca6b248eacfc7c1ef7d"
+    },
+    {
+      "path": "cpu03/controls/launcher-refresh-grid-cpu-driver-03.mjs",
+      "bytes": 29971,
+      "sha256": "bfad858072990d67a9e69cec7e15c7d11641323092325a5501da6b191bbb6344"
+    },
+    {
+      "path": "cpu03/controls/launcher-refresh-grid-cpu-supervisor-03.mjs",
+      "bytes": 29136,
+      "sha256": "55d57b3b31c70b8e26304e2afb2afd91cd66e0eba62385496d133fb342828535"
+    },
+    {
+      "path": "cpu03/controls/launcher-refresh-grid-cpu-launch-03.mjs",
+      "bytes": 14573,
+      "sha256": "cfeeff1caef55c5ab2e853872c80b44cd430ccf529fd54622bd552ed74059cda"
+    },
+    {
+      "path": "cpu03/controls/launcher-refresh-grid-cpu-launch-scope-03.json",
+      "bytes": 5838,
+      "sha256": "cb276e241393e87a946436a86f9d3d053384c62b9c7abf1ace258b35ddcf97b1"
+    },
+    {
+      "path": "cpu03/reviews/launcher-refresh-grid-cpu-go-03.json",
+      "bytes": 2014,
+      "sha256": "cfb2e26461578193ecdc152789bd40e881bb724b554a883610ee536d61e4ea45"
+    },
+    {
+      "path": "cpu03/reviews/launcher-refresh-grid-cpu-independent-review-03.json",
+      "bytes": 2441,
+      "sha256": "a16fa0b5d968719ff3bca93593bfde6b64cf56d74756bc087efaf44727efe835"
+    },
+    {
+      "path": "cpu03/reviews/launcher-refresh-grid-cpu-root-delta-review-03.json",
+      "bytes": 5416,
+      "sha256": "536dc8f831b6fa4e3f4bd205ecb60ec6fa931898e2dc4ebd1801a035937d11ed"
+    },
+    {
+      "path": "cpu03/receipts/launcher-refresh-grid-cpu-root-admission-03.json",
+      "bytes": 7782,
+      "sha256": "2a3619c32ec48824346c37eb5d75536000a7cd45b28782eb4cffe5f5c00c60f6"
+    },
+    {
+      "path": "cpu03/receipts/launcher-refresh-grid-cpu-terminal-03.json",
+      "bytes": 3513,
+      "sha256": "ec3f3308d21da91625ec429a315ef08731c7ec79a91369ac82f30452b246856d"
+    },
+    {
+      "path": "cpu03/receipts/launcher-refresh-grid-cpu-started-03.json",
+      "bytes": 1896,
+      "sha256": "e829dc9453b1e525f4f20ad1672cd42e88263778ad75054cd982de64b8fae712"
+    },
+    {
+      "path": "cpu03/receipts/refresh-grid-cpu03-native-tool-history-01.json",
+      "bytes": 2101,
+      "sha256": "3c5e2dff595d1cd953a7851bb405bcbc31dca1c32e79e4ffc86f324384cb6dfe"
+    },
+    {
+      "path": "cpu02/failed-context/refresh-grid-cpu02-partial-generated-inventory-01.json",
+      "bytes": 56674,
+      "sha256": "cc59b1586c05efb05d5152197ff133162d5c15105cef06667d65bfbf0711bdb7"
+    },
+    {
+      "path": "cpu02/failed-context/refresh-grid-cpu02-partial-output-baseline-comparison-03.json",
+      "bytes": 9909,
+      "sha256": "6f7bdedbea99537e840c56f7b3ac1c05f59513a92dbea24591e9f2973d55321c"
+    },
+    {
+      "path": "cpu02/failed-context/refresh-grid-cpu02-partial-archive-01.json",
+      "bytes": 50096,
+      "sha256": "fe0c82d827fd8064052a8169785a2f5d907f3899ada45dfc354976b77dd2e47b"
+    },
+    {
+      "path": "cpu02/failed-context/launcher-refresh-grid-partial-dist-baseline-03.json",
+      "bytes": 18588,
+      "sha256": "f5e6ae587613eb09b51ba76791ab47423a22de95048f639f032df118ca1095dc"
+    },
+    {
+      "path": "baselines/context/launcher-refresh-grid-dist-baseline-01.json",
+      "bytes": 44750,
+      "sha256": "33d025fc4de1bb0ca818b92fe08adc8a7243f71d4359d68379927dc15d126ab9"
+    },
+    {
+      "path": "cpu03/producer/owner.json",
+      "bytes": 1109,
+      "sha256": "8b2fd699beee0eb3e744292e3beb7f1059e1250ae4e774175707c2b6fcf926be"
+    },
+    {
+      "path": "cpu03/producer/before.json",
+      "bytes": 3085,
+      "sha256": "ab1e4c26caddae258c8293f9d7f868d1826c0f57a168f0e31cab9bc4183b80ff"
+    },
+    {
+      "path": "cpu03/producer/launched.json",
+      "bytes": 1258,
+      "sha256": "12a1b6006f455e9859bf23ec864458ce3e5e3f39cdee48bc0d31e5c73f6da1f6"
+    },
+    {
+      "path": "cpu03/producer/driver-result.json",
+      "bytes": 5217,
+      "sha256": "d1d4e1d1e00ba206dbffa8c41772a1b4e545a9ec13c60e84c7da8ce8e55515ec"
+    },
+    {
+      "path": "cpu03/producer/supervisor-result.json",
+      "bytes": 32723,
+      "sha256": "bddf6ad1f1590469cc0290fc06bf102efe9721b3d7486d96416f897f065c1ef7"
+    },
+    {
+      "path": "cpu03/producer/outputs.json",
+      "bytes": 35153,
+      "sha256": "3c4a2e138c0ee0b066aa9f29d7a1d827c37536b471e50e2593f4dfea8ede5d49"
+    },
+    {
+      "path": "cpu03/producer/driver.log",
+      "bytes": 5654,
+      "sha256": "6477da7031b80cfa1f66a3d4501ae1bc2552a0c865ab9f4bd2bf7853edf257c7"
+    },
+    {
+      "path": "cpu02/failed-context/producer/owner.json",
+      "bytes": 1109,
+      "sha256": "083282ee0f5b3bbc2a0a6ab70adcba784322ad2c1276bb95ef77cd0ef6cf8a45"
+    },
+    {
+      "path": "cpu02/failed-context/producer/before.json",
+      "bytes": 2559,
+      "sha256": "32797fb15109ad68d9664eae027e4b1d11cf9552458479d526781f63ee0fac1a"
+    },
+    {
+      "path": "cpu02/failed-context/producer/launched.json",
+      "bytes": 1258,
+      "sha256": "57365b94111f5d1458a19bdfca574126fea9708e2634fa219aec8751ac1d9704"
+    },
+    {
+      "path": "cpu02/failed-context/producer/supervisor-result.json",
+      "bytes": 19177,
+      "sha256": "550945d3798aba56c54af295e31b539e569e6404bd03d13a55a1b276e9b4e98c"
+    },
+    {
+      "path": "cpu02/failed-context/producer/driver.log",
+      "bytes": 1046,
+      "sha256": "580aec2352d3562c87df47d88f7c192fb4701a039fa86842e99424e3e1646dbe"
+    },
+    {
+      "path": "cpu02/failed-context/launcher-refresh-grid-cpu-terminal-02.json",
+      "bytes": 2749,
+      "sha256": "ed333c6e0729ba9c83097bae08b5a1e63324e9766c4dfb1922900fef83dec903"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 48694,
+      "sha256": "e0ff5296f95cbce6131bda0d44f6c28fc6c26a2bac8317b25e1174547b564023"
+    },
+    {
+      "path": "index.json",
+      "bytes": 15834,
+      "sha256": "5ef9cb00ed28b4cf62f30a6ef68b3dc38e24ba57eecf0d2833c3c69c1827045b"
+    }
+  ],
+  "report": {
+    "path": "report.md",
+    "bytes": 2985,
+    "sha256": "134ab33e66ed30e3bf8f00437e7d0a143a0857444dea5d257b03fb48da3c6bc4"
+  },
+  "freshAppClone": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-app-clone-01.json",
+    "sha256": "1e9b9fa61476e346faf66e4b91c680b57ff3f31713c7613e7e27396ca8de4195"
+  },
+  "all50OriginalSourceAndDraftCopyF7AndBodyMatches": true,
+  "allPublishedBodiesReadBack": true,
+  "privateDraftReportSuperseded": true,
+  "productSourceOrGeneratedOutputsChanged": false,
+  "packageOrAppRan": false,
+  "wholeGoalComplete": false
+}

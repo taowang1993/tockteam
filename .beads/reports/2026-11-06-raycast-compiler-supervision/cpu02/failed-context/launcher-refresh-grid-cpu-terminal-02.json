@@ -1,0 +1,79 @@
+{
+  "head": "0d7fa867c4d41db8055d5fa60e7e314a98204558",
+  "scopePin": {
+    "name": "launcher-refresh-grid-cpu-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-launch-scope-02.json",
+    "bytes": 4545,
+    "sha256": "4db1038d0e31e83bc708aaa3926f1e0eb54ca8375e11d6beff3e4d220fc49d69",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989441",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4545",
+      "mtimeNs": "1793976098359956531",
+      "ctimeNs": "1793976098359956531"
+    }
+  },
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195",
+    "dev": "16777234",
+    "ino": "524989628",
+    "uid": "501",
+    "mode": "16832"
+  },
+  "marker": {
+    "path": "/Users/taowang/projects/tockteam/.cache/launcher-reviewed-cpu-build.noindex-09562198-d74f-45ac-a509-8dac6a863195/owner.json",
+    "bytes": 1109,
+    "sha256": "083282ee0f5b3bbc2a0a6ab70adcba784322ad2c1276bb95ef77cd0ef6cf8a45",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524989629",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1109",
+      "mtimeNs": "1793976534892388940",
+      "ctimeNs": "1793976534892388940"
+    }
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "publicOuterGroupRetired": true,
+  "stdout": {
+    "name": "launcher-refresh-grid-cpu-stdout-02.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-stdout-02.txt",
+    "bytes": 5597,
+    "sha256": "3958920cfd341eab26089f5750b9ade33ab45b9695f08f159cf69c3a30378bac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524990932",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5597",
+      "mtimeNs": "1793976680446690356",
+      "ctimeNs": "1793976680446690356"
+    }
+  },
+  "stderr": {
+    "name": "launcher-refresh-grid-cpu-stderr-02.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-cpu-stderr-02.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524990933",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793976680451582230",
+      "ctimeNs": "1793976680451729933"
+    }
+  },
+  "complete": false,
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///Users/taowang/projects/tockteam/[eval1]:119:36\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "finishedAt": "2026-11-06T14:51:20.469Z",
+  "externalToolExitStillRequired": true,
+  "wholeGoalComplete": false
+}
