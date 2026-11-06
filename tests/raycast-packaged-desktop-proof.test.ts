@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -558,4 +558,26 @@ test('packaged Desktop proof accepts and strictly validates private signed-copy 
   const {bundle:_bundle,...withoutBundle}=proof
   assert.throws(()=>readPrivateMacProof(path,writeProof(withoutBundle)))
   assert.throws(()=>readPrivateMacProof(path,writeProof({...proof,schema:'private-mac-signed-copy/v2'})),/schema/u)
+})
+
+test('packaged protected-file enumeration includes sorted regular files and skips links', t => {
+  const fixtureRoot=mkdtempSync(join(repo,'.cache/raycast-protected-files-fixture.noindex-'))
+  t.after(()=>rmSync(fixtureRoot,{recursive:true,force:true}))
+  const root=join(fixtureRoot,'protected'),external=join(fixtureRoot,'external'),nested=join(root,'nested')
+  mkdirSync(nested,{recursive:true,mode:0o700});mkdirSync(external,{mode:0o700})
+  const top=join(root,'top.txt'),hidden=join(root,'.hidden'),inside=join(nested,'inside.txt'),outside=join(external,'preserve.txt')
+  writeFileSync(top,'top fixture stays intact',{flag:'wx'});writeFileSync(hidden,'hidden fixture stays intact',{flag:'wx'})
+  writeFileSync(inside,'nested fixture stays intact',{flag:'wx'});writeFileSync(outside,'external fixture stays intact',{flag:'wx'})
+  symlinkSync(top,join(root,'file-link'),'file');symlinkSync(external,join(root,'external-directory-link'),'dir')
+
+  assert.deepEqual(packagedProofFiles(root),[hidden,inside,top])
+  assert.equal(readFileSync(top,'utf8'),'top fixture stays intact')
+  assert.equal(readFileSync(hidden,'utf8'),'hidden fixture stays intact')
+  assert.equal(readFileSync(inside,'utf8'),'nested fixture stays intact')
+  assert.equal(readFileSync(outside,'utf8'),'external fixture stays intact')
+
+  const rootAlias=join(fixtureRoot,'protected-link')
+  symlinkSync(root,rootAlias,'dir')
+  assert.throws(()=>packagedProofFiles(rootAlias))
+  assert.equal(readFileSync(outside,'utf8'),'external fixture stays intact')
 })
