@@ -19,7 +19,11 @@ test('packaged image proof selects an exclusive scene before launching', () => {
   assert.equal(packagedProofScene({}), 'commands')
   assert.equal(packagedProofScene({ imageOnly: true }), 'images')
   assert.equal(packagedProofScene({ storageOnly: true }), 'storage')
+  assert.equal(packagedProofScene({ nativeOnly: true }), 'native')
   assert.throws(() => packagedProofScene({ imageOnly: true, storageOnly: true }), /one.*scene|exclusive/iu)
+  assert.throws(() => packagedProofScene({ imageOnly: true, nativeOnly: true }), /one.*scene|exclusive/iu)
+  assert.throws(() => packagedProofScene({ storageOnly: true, nativeOnly: true }), /one.*scene|exclusive/iu)
+  assert.throws(() => packagedProofScene({ imageOnly: true, storageOnly: true, nativeOnly: true }), /one.*scene|exclusive/iu)
 })
 
 function packagedProgress(root:string, baseline: {pid:number;birth:string;command:string}[], clock:()=>Date) {
