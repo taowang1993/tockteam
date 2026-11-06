@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "90867951f2c0dc4fb884f4043d6655f7c24cb9a99d7a169669c659426bde802a",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=60000",
+    "tests/user-raycast-build-storage-worker.test.ts"
+  ],
+  "startedAt": "2026-11-06T06:22:06.441Z",
+  "endedAt": "2026-11-06T06:22:09.477Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-storage-worker-retirement-01.tap",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-worker-retirement-01.tap",
+    "bytes": 610,
+    "sha256": "2ae9ce8f60c8c7e7bc3531edbd55a97db6ad6b188ce46eb1afb145cc7222bb05",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524629173",
+      "uid": "501",
+      "mode": "33152",
+      "size": "610",
+      "mtimeNs": "1793946129469550181",
+      "ctimeNs": "1793946129469550181"
+    }
+  },
+  "stderr": {
+    "name": "launcher-storage-worker-retirement-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-worker-retirement-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524629174",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793946129474180557",
+      "ctimeNs": "1793946129474215016"
+    }
+  }
+}

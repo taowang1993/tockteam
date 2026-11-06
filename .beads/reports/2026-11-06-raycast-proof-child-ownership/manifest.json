@@ -1,0 +1,140 @@
+{
+  "schema": "raycast-verification-child-ownership/v1",
+  "beforeRevision": "d7b376d5ac77a7c1e7dc65061f472fdd95ac7820",
+  "tasks": [
+    "tockteam-qwzg.10.5.12.2.1.5.2",
+    "tockteam-qwzg.10.5.12.2.1.5.3"
+  ],
+  "sourceFiles": [
+    {
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "bytes": 15144,
+      "sha256": "11452f74cbd90195f7c5879cc311f2724652347636cc1b0fc7db776c7b7f29de"
+    },
+    {
+      "path": "tests/fixtures/tocktutor-main-display-ownership.mjs",
+      "bytes": 7745,
+      "sha256": "00a4d39927a49f6eafe7f11faa9fff77fb3ebd8c1bbb888cfe47000c06ab90e7"
+    },
+    {
+      "path": "tests/tocktutor-main-display-ownership.test.ts",
+      "bytes": 2332,
+      "sha256": "6f9cce015d4330629fced58c62b61592f35ddfb20c209f1674408c8de5a15ae2"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-worker.test.ts",
+      "bytes": 7073,
+      "sha256": "90867951f2c0dc4fb884f4043d6655f7c24cb9a99d7a169669c659426bde802a"
+    }
+  ],
+  "sameRegressionTestPinsBeforeAfter": true,
+  "red": {
+    "tests": 2,
+    "fail": 2,
+    "reason": "Negative PGID signals after fake child close",
+    "negativeSignals": [
+      2,
+      4
+    ]
+  },
+  "green": {
+    "newRegressionPass": 2,
+    "existingSupervisionPass": 15,
+    "storageWorkerPass": 5,
+    "noEmitExitCode": 0
+  },
+  "allOtherCallerAndWorkerBehaviorBytesPreserved": true,
+  "allThreeReviewReferencesApplied": true,
+  "independentMaterialFindings": 0,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "name": "launcher-main-display-ownership-red-run-01.json",
+      "bytes": 1864,
+      "sha256": "449522aec2a2ca144eefd8047be58441345da12590cedc299b87768577ba1849"
+    },
+    {
+      "name": "launcher-main-display-ownership-red-01.tap",
+      "bytes": 1966,
+      "sha256": "110489c94a73a4d2940afe66384da6bcdc474961bf14d62e31b8d762e213dd1e"
+    },
+    {
+      "name": "launcher-main-display-ownership-red-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-main-display-ownership-green-run-01.json",
+      "bytes": 1912,
+      "sha256": "d500688df91256f475686d332844d5762548f8fedddf884360598b93bc0e99ec"
+    },
+    {
+      "name": "launcher-main-display-ownership-green-01.tap",
+      "bytes": 287,
+      "sha256": "89354bc0748815c21fecb99f27812abde95f4df07d74846961cbcbb21f94988c"
+    },
+    {
+      "name": "launcher-main-display-ownership-green-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-main-display-existing-01.json",
+      "bytes": 1416,
+      "sha256": "cf33567ab2604747a83b6a17bcfd9e91330335acc8b4944526a60b3c4f5bfe2d"
+    },
+    {
+      "name": "launcher-main-display-existing-01.stdout.txt",
+      "bytes": 1583,
+      "sha256": "d91daf5087439fc85985fd7b077e3c35a8d1a8307c2c3f43af717292db5c18f7"
+    },
+    {
+      "name": "launcher-main-display-existing-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-main-display-owned-types-01.json",
+      "bytes": 1333,
+      "sha256": "4c55d31c9fb9196ead1d51cc15466f04792e15fb9928a95b3525837c0c9723bb"
+    },
+    {
+      "name": "launcher-main-display-owned-types-01.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-main-display-owned-types-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "launcher-storage-worker-retirement-run-01.json",
+      "bytes": 1454,
+      "sha256": "ce206ae421319478b4fa46f41de1d64113bfe340885839e782e24c48d148be56"
+    },
+    {
+      "name": "launcher-storage-worker-retirement-01.tap",
+      "bytes": 610,
+      "sha256": "2ae9ce8f60c8c7e7bc3531edbd55a97db6ad6b188ce46eb1afb145cc7222bb05"
+    },
+    {
+      "name": "launcher-storage-worker-retirement-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "report.md",
+      "bytes": 2853,
+      "sha256": "5051e228b302211d54a9a242f5319198882c3353920f1077f34faf6accc746d1"
+    }
+  ],
+  "whitespaceCheck": {
+    "exception": {
+      "path": ".beads/reports/2026-11-06-raycast-proof-child-ownership/launcher-main-display-ownership-red-01.tap",
+      "sha256": "110489c94a73a4d2940afe66384da6bcdc474961bf14d62e31b8d762e213dd1e",
+      "reason": "Preserve verbatim failing Node TAP including four whitespace-only diagnostic lines"
+    },
+    "allOtherExactPathsChecked": true
+  }
+}

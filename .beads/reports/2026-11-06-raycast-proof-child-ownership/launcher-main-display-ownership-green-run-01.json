@@ -1,0 +1,59 @@
+{
+  "phase": "GREEN",
+  "sourceSha256": "11452f74cbd90195f7c5879cc311f2724652347636cc1b0fc7db776c7b7f29de",
+  "testPins": [
+    {
+      "path": "tests/fixtures/tocktutor-main-display-ownership.mjs",
+      "bytes": 7745,
+      "sha256": "00a4d39927a49f6eafe7f11faa9fff77fb3ebd8c1bbb888cfe47000c06ab90e7"
+    },
+    {
+      "path": "tests/tocktutor-main-display-ownership.test.ts",
+      "bytes": 2332,
+      "sha256": "6f9cce015d4330629fced58c62b61592f35ddfb20c209f1674408c8de5a15ae2"
+    }
+  ],
+  "allOtherSourceBytesPreserved": true,
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=60000",
+    "tests/tocktutor-main-display-ownership.test.ts"
+  ],
+  "startedAt": "2026-11-06T06:26:48.635Z",
+  "endedAt": "2026-11-06T06:26:48.780Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "stdout": {
+    "name": "launcher-main-display-ownership-green-01.tap",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-main-display-ownership-green-01.tap",
+    "bytes": 287,
+    "sha256": "89354bc0748815c21fecb99f27812abde95f4df07d74846961cbcbb21f94988c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524629322",
+      "uid": "501",
+      "mode": "33152",
+      "size": "287",
+      "mtimeNs": "1793946408771331871",
+      "ctimeNs": "1793946408771331871"
+    }
+  },
+  "stderr": {
+    "name": "launcher-main-display-ownership-green-01.stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-main-display-ownership-green-01.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524629323",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793946408776485293",
+      "ctimeNs": "1793946408776519627"
+    }
+  }
+}

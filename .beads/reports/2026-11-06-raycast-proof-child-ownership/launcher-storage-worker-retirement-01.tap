@@ -1,0 +1,13 @@
+✔ worker accepts a split frame with a live parent pipe and returns only bounded opaque results (202.40075ms)
+✔ parent pipe EOF cancels a complete request before a larger private tree finishes (125.483209ms)
+✔ malformed, oversized and extra framed input exit without publishing metadata (276.047667ms)
+✔ an incomplete frame expires even while the parent retains the pipe (2128.847167ms)
+✔ a changed pin receives unavailable and an exhausted byte budget receives limited (197.247041ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2995.963083

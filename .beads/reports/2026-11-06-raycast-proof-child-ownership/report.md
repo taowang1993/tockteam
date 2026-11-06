@@ -1,0 +1,14 @@
+# Verification Child Ownership
+
+The standalone main-display proof now registers its detached child at spawn and uses the existing owned-child group cleanup. Build Storage worker fixtures now use the typed owned spawn and full group retirement proof. These are verification changes; no product build or app replay was needed.
+
+Confirmed findings: 2, both fixed in this scope.
+
+1. **P2 — Closed Child Passed to Numeric Group Cleanup.** scripts/tocktutor-main-display-proof.mjs used generic stopChildProcess after the child could already have closed. That helper signals and queries a numeric PGID, which can be reused. The caller now uses spawnOwnedChild and stopOwnedChild with group handling enabled. Its existing authorization, capture, placement, protected-output checks and final birth-matched detached-descendant sweep are unchanged. The generic helper and installed-proof guard were not modified.
+2. **P2 — Untracked Storage Fixture and Retired Group Probe.** tests/user-raycast-build-storage-worker.test.ts used raw detached spawn, root-only cleanup and a post-stop negative-PGID query. It now registers the child at spawn, requests full group cleanup and asserts the existing exact-child retirement receipt. All protocol, budget, failure and private-file assertions remain byte-identical.
+
+The new regression evaluates the real standalone CLI, real generic cleanup and real ownership helper in a VM with filesystem, network, child-process and process boundaries kept in memory. Both success and capture-error cases close the fake child before cleanup. The unchanged tests first failed on the old source with 2 and 4 negative-group signal attempts respectively; both pass after the caller migration, with no numeric signals or pgrep queries and a real exact-child retirement receipt. This is a controlled regression, not an OS sandbox or a new native/app acceptance run.
+
+Fresh verification passed 2 new regression checks, 15 existing supervision/permission checks and 5 actual first-party storage-worker checks, in separate focused commands. Direct TypeScript noEmit passed. The worker migration is test-only and uses the existing public proof; no artificial RED was added for that mechanical edit. Raw commands, exits and outputs are archived here. Root applied all three review references; independent final review found 0 material issues.
+
+The wider caller catalog and remaining numeric checks stay open in .10.5.12.2.1.5. The generic cleanup API is unchanged, and this does not assert all callers are safe. Native/prohibited test selectors, provider accounts, completed human steps and native64 were not executed. The previously successful packaged storage and command receipts remain qualified at their captured revisions. Full 37 groups/131 clauses/exactly 3 exclusions plus extras remain unfinished; the 735.324 ms pause is unchanged.

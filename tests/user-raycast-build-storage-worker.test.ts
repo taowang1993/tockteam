@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test, type TestContext } from 'node:test'
 import { build, stop } from 'esbuild'
-// @ts-expect-error The fixed first-party group helper operates only on this test's newly owned child.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { createUserRaycastBuildWorkspaceStore } from '../src/user-raycast-build-workspaces.ts'
 import { decodeUserRaycastBuildStorageFrame, encodeUserRaycastBuildStorageFrame, snapshotUserRaycastBuildStorageResponse, USER_RAYCAST_BUILD_STORAGE_LIMITS } from '../src/user-raycast-build-storage-protocol.ts'
 
@@ -20,7 +19,7 @@ async function fixture(t: TestContext) {
   const retire = (child: ChildProcess): Promise<void> => {
     const pending = stops.get(child)
     if (pending) return pending
-    const task = stopOwnedChild(child, 100, false).then(() => { children.delete(child) })
+    const task = stopOwnedChild(child, 100, true).then(() => { children.delete(child) })
     stops.set(child, task)
     void task.catch(() => { stops.delete(child) })
     return task
@@ -49,7 +48,7 @@ async function fixture(t: TestContext) {
       try {
         const code = await done
         await retire(child)
-        assert.throws(() => process.kill(-child.pid!, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
+        assert.equal(hasOwnedChildRetired(child, { group: true }), true)
         return { code, output: Buffer.concat(chunks), diagnostic: Buffer.concat(errors) }
       } finally { clearTimeout(timer) }
     }

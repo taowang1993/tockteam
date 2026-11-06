@@ -1,7 +1,7 @@
 // Human-authorized main-display Desktop verification. Never attaches to a user app.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { execFileSync, spawn } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { join, resolve } from 'node:path'
@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { prepareGraphProof } from './tocktutor-graph-proof.mjs'
 import { captureRun, resolvePlaywrightBinding, selectSurfaces } from './capture-tocktutor.mjs'
-import { stopChildProcess } from './process-cleanup.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from './trusted-raycast-process.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -141,7 +141,7 @@ async function main() {
         throw new Error('SecurityAgent appeared; stop and inspect the owned tree')
       }
     }
-    capture = await superviseMainDisplayCapture({ inspect: observe, stop: () => stopChildProcess(child, 500, 500), capture: async signal => {
+    capture = await superviseMainDisplayCapture({ inspect: observe, stop: () => stopOwnedChild(child, 500, true), capture: async signal => {
       const readyDeadline = Date.now() + 90000
       while (!existsSync(join(privateRoot, 'main-display.json'))) {
         signal.throwIfAborted()
@@ -167,7 +167,7 @@ async function main() {
   } finally {
     if (child) {
       try {
-      await stopChildProcess(child, 3000, 1000).catch(error => { report.cleanupFailure = String(error) })
+      await stopOwnedChild(child, 3000, true).catch(error => { report.cleanupFailure = String(error) })
       // DSH may own a detached group. Check each recorded birth before signaling it.
       for (let phase = 0; phase < 3; phase++) {
         const rows = census(), current = collectMainDisplayProcesses(rows, observed)

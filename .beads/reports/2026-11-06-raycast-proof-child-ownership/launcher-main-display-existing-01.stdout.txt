@@ -1,0 +1,23 @@
+✔ main-display cleanup adopts descendants and retains detached births without claiming a path-matching reader (0.648042ms)
+✔ capture stops before further checks when SecurityAgent appeared (1.211208ms)
+✔ capture stops before further checks when Process inspection failed (1.592875ms)
+✔ capture abort disconnects a pending driver and cannot accept screenshots (106.065916ms)
+✔ main-display proof refuses to start without direct human authorization (28.64225ms)
+✔ an alternate Desktop bootstrap rejects a missing authorization before reading app inputs (0.695583ms)
+✔ Desktop preparation keeps its temporary-resource default and restricts the stage exception to this checkout (0.918916ms)
+✔ main-display scenes permit only the existing offline first-party flows (0.480708ms)
+✔ a separately approved reviewed-command scene reuses the owned display supervisor (0.055125ms)
+✔ manual native checks have a bounded half hour while automated scenes keep ten minutes (0.049083ms)
+✔ main-display permission alone cannot prepare reviewed extension execution (169.42425ms)
+✔ main-display permission alone cannot prepare native interaction (167.940625ms)
+✔ authorized main-display proof preserves HOME and isolates Electron and temporary data (0.543083ms)
+✔ the main-display command refuses an unapproved invocation before preparing an app (164.765292ms)
+✔ main-display proof rejects absent approval and invalid debug ports before launch (0.664625ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 689.42625
