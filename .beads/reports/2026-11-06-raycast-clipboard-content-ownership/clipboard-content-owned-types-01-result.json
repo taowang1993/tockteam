@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "scope": "One private first-party Clipboard content N-API fixture; no system pasteboard",
+  "startedAt": "2026-11-06T11:18:56.051Z",
+  "endedAt": "2026-11-06T11:19:03.856Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-clipboard-content.test.ts",
+      "bytes": 19232,
+      "sha256": "c4ce5c9b543269d495bf8c4d17923ab511bbe9f8101e078896eb9a5506f8c5b0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471904569",
+        "uid": "501",
+        "mode": "33188",
+        "size": "19232",
+        "mtimeNs": "1793963808134046204",
+        "ctimeNs": "1793963808134046204"
+      }
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-content.mm",
+      "bytes": 9241,
+      "sha256": "fe7368ed1e73da416a29b98444cf796330e51a303f72d4d8629869a97ff9ba31",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471904568",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9241",
+        "mtimeNs": "1792396289970627209",
+        "ctimeNs": "1792396289970627209"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard-content.h",
+      "bytes": 11305,
+      "sha256": "f8f033d31e3579b531d88d82077a039e27c06d95cdc1af5be231713ede040db2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471904421",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11305",
+        "mtimeNs": "1792396915237998511",
+        "ctimeNs": "1792396915237998511"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparation.h",
+      "bytes": 8512,
+      "sha256": "56c06adbbd04a371a9fb80e59191e22abaa59e9030be4c2eb96f0b93d49a5efe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "472234959",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8512",
+        "mtimeNs": "1792396963272303082",
+        "ctimeNs": "1792396963272303082"
+      }
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-pdf.ts",
+      "bytes": 2210,
+      "sha256": "7540e8e9c32301af9d4cd5c58e7631abaa385c75fb0ef61abd7a4f212f0c4561",
+      "identity": {
+        "dev": "16777234",
+        "ino": "472440706",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2210",
+        "mtimeNs": "1792387778586574250",
+        "ctimeNs": "1792387778586574250"
+      }
+    },
+    {
+      "path": "scripts/user-raycast-applications-build.mjs",
+      "bytes": 3622,
+      "sha256": "dec64bc15afe93106ea900424580b5a44809a6a7ce01d4fb4c0b29fff141535e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379299945",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3622",
+        "mtimeNs": "1793959912751302490",
+        "ctimeNs": "1793959912751302490"
+      }
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "520336650",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1068",
+        "mtimeNs": "1793449280340992443",
+        "ctimeNs": "1793449280340992443"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 11844,
+      "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496063",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11844",
+        "mtimeNs": "1793456564412475742",
+        "ctimeNs": "1793456564412475742"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/node_api.h",
+      "bytes": 10370,
+      "sha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485784",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10370",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336701626125"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/node_api_types.h",
+      "bytes": 1930,
+      "sha256": "a25356630d3058f0a0c8937d9f297e9471e037fda58c2696d8a505c2bd99cb00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485753",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1930",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336667748673"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/js_native_api.h",
+      "bytes": 33158,
+      "sha256": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485803",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33158",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336720307372"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/js_native_api_types.h",
+      "bytes": 7871,
+      "sha256": "4f19cb90d240765cc0961d92a1ee20f65fdc50db7de1ab0a5cb6bc227224e1a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485775",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7871",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336691761127"
+      }
+    }
+  ],
+  "childPid": 51268,
+  "exitCode": 0,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "clipboard-content-owned-types-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-content-owned-types-01-stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524957039",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793963943848981210",
+      "ctimeNs": "1793963943849026127"
+    }
+  },
+  "stderr": {
+    "name": "clipboard-content-owned-types-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-content-owned-types-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524957040",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793963943853252335",
+      "ctimeNs": "1793963943853283711"
+    }
+  }
+}

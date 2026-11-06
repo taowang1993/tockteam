@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { copyFileSync, mkdtempSync, mkdirSync, readdirSync, rmSync, symlinkSync, truncateSync, writeFileSync } from 'node:fs'
+import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { copyFileSync, existsSync, lstatSync, mkdtempSync, mkdirSync, readdirSync, rmSync, symlinkSync, truncateSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -10,7 +10,6 @@ import { deflateSync } from 'node:zlib'
 import { clipboardPDF } from './fixtures/user-raycast-clipboard-pdf.ts'
 
 const { userRaycastMacToolchain } = await import(new URL('../scripts/user-raycast-applications-build.mjs', import.meta.url).href)
-const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)
 type Prepared = { clear: boolean; types: Record<string, string>; images: Record<string, { width: number; height: number; rgba?: number[] }>; hasApplication: boolean }
 type Fixture = {
   prepare: (wire: string) => string; fixtureJPEG: () => string; fixtureEncryptedPDF: () => string
@@ -35,7 +34,8 @@ function png(width = 2, height = 1) {
 
 test('native Clipboard content prepares all representations without an application or pasteboard', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-content.noindex-'))
-  let compiler: ReturnType<typeof spawn> | undefined, timer: ReturnType<typeof setTimeout> | undefined
+  const identity = lstatSync(root)
+  let compiler: ReturnType<typeof spawn> | undefined, timer: ReturnType<typeof setTimeout> | undefined, proofPassed = false
   try {
     const [clang, sdk] = userRaycastMacToolchain(), output = join(root, 'fixture.node')
     const headers = resolve(dirname(process.execPath), '../include/node')
@@ -52,11 +52,17 @@ test('native Clipboard content prepares all representations without an applicati
         child.stdout!.on('data', read); child.stderr!.on('data', read); child.once('error', fail)
         child.once('close', code => code === 0 ? done() : fail(Error(`Compiler failed (${code}): ${diagnostics}`)))
       }), new Promise<never>((_, fail) => { timer = setTimeout(() => fail(Error('Compiler timed out')), 60_000) })])
-    } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+    } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true); assert.equal(hasOwnedChildRetired(child, { group: true }), true) }
     const fixture = createRequire(import.meta.url)(output) as Fixture
     const prepare = (content: unknown, concealed = false): Prepared => JSON.parse(fixture.prepare(JSON.stringify({ kind: 'copy', content, concealed })))
     const text = (prepared: Prepared, type: string) => Buffer.from(prepared.types[type]!, 'base64').toString('utf8')
-    await t.test('reference preparation and image attachment preserve the original file, full path and privacy marker together', async () => {
+    let fixtureFailed = false
+    const subtest = async (name: string, work: () => void | Promise<void>): Promise<void> => {
+      let succeeded = false
+      await t.test(name, async () => { await work(); succeeded = true })
+      if (!succeeded) fixtureFailed = true
+    }
+    await subtest('reference preparation and image attachment preserve the original file, full path and privacy marker together', async () => {
       const file = join(root,'原始 图像'), wire = JSON.stringify({kind:'copy',content:{file},concealed:true})
       writeFileSync(file,png())
       const complete = prepare({file},true), image = Buffer.from(complete.types['public.tiff']!,'base64')
@@ -76,7 +82,7 @@ test('native Clipboard content prepares all representations without an applicati
         assert.equal(content.types['org.nspasteboard.ConcealedType'],'')
       } finally { fixture.discard(reference) }
     })
-    await t.test('clear, text, inert HTML and concealed marker stay in one prepared set', () => {
+    await subtest('clear, text, inert HTML and concealed marker stay in one prepared set', () => {
       assert.deepEqual(JSON.parse(fixture.prepare('{"kind":"clear"}')), { clear: true, types: {}, images: {}, hasApplication: false })
       const content = prepare({ text: '你好 🧭', html: '<img src="https://never-request.invalid/x">' }, true)
       assert.equal(content.hasApplication, false)
@@ -86,13 +92,13 @@ test('native Clipboard content prepares all representations without an applicati
       assert.equal(text(content, 'public.html'), '<img src="https://never-request.invalid/x">')
       assert.equal(content.types['org.nspasteboard.ConcealedType'], '')
     })
-    await t.test('file URL and string representation retain the full Unicode path', () => {
+    await subtest('file URL and string representation retain the full Unicode path', () => {
       const path = join(root, '文档', 'a #%.txt'), content = prepare({ file: path })
       assert.equal(text(content, 'public.file-url'), pathToFileURL(path).href)
       assert.equal(text(content, 'public.utf8-plain-text'), path)
       assert.deepEqual(Object.keys(content.types).sort(), ['public.file-url', 'public.utf8-plain-text'])
     })
-    await t.test('PNG pixels and a JPEG with no image extension add a TIFF alternative', () => {
+    await subtest('PNG pixels and a JPEG with no image extension add a TIFF alternative', () => {
       const path = join(root, 'two pixels.png'); writeFileSync(path, png())
       const content = prepare({ file: path }, true)
       assert.equal(content.hasApplication, false)
@@ -103,7 +109,7 @@ test('native Clipboard content prepares all representations without an applicati
       const jpegImage = prepare({ file: jpeg }).images['public.tiff']
       assert.equal(jpegImage?.width, 2); assert.equal(jpegImage?.height, 1)
     })
-    await t.test('PDF file bytes add a first-page image while retaining the file and concealed marker', () => {
+    await subtest('PDF file bytes add a first-page image while retaining the file and concealed marker', () => {
       const path = join(root, '文档 without extension')
       writeFileSync(path, clipboardPDF({ pages: 2, content: ['1 0 0 rg 0 0 1 1 re f\n0 1 0 rg 1 0 1 1 re f', '0 0 1 rg 0 0 2 1 re f'] }))
       const content = prepare({ file: path }, true)
@@ -113,7 +119,7 @@ test('native Clipboard content prepares all representations without an applicati
       assert.equal(content.types['org.nspasteboard.ConcealedType'], '')
       assert.deepEqual(content.images['public.tiff'], { width: 2, height: 1, rgba: [255, 0, 0, 255, 0, 255, 0, 255] })
     })
-    await t.test('PDF crops, offset origins and page rotations map the visible page into the image', () => {
+    await subtest('PDF crops, offset origins and page rotations map the visible page into the image', () => {
       const path = join(root, 'geometry.pdf')
       const image = (options: Parameters<typeof clipboardPDF>[0]) => {
         writeFileSync(path, clipboardPDF(options)); return prepare({ file: path }).images['public.tiff']
@@ -136,7 +142,7 @@ test('native Clipboard content prepares all representations without an applicati
       const fractional = image({ mediaBox: [0, 0, 1.5, 0.75] })!
       assert.equal(fractional.width, 2); assert.equal(fractional.height, 1)
     })
-    await t.test('invalid, empty and over-limit PDF files keep their file representations', () => {
+    await subtest('invalid, empty and over-limit PDF files keep their file representations', () => {
       const cases: [string, Buffer][] = [
         ['invalid', Buffer.from('%PDF-1.7\nnot a document')], ['empty', clipboardPDF({ pages: 0 })],
         ['too-many-pages', clipboardPDF({ pages: 129 })], ['empty-page', clipboardPDF({ mediaBox: [0, 0, 0, 1] })],
@@ -157,7 +163,7 @@ test('native Clipboard content prepares all representations without an applicati
       const path = join(root, 'maximum-pages.pdf'); writeFileSync(path, clipboardPDF({ pages: 128 }))
       assert.equal(prepare({ file: path }).images['public.tiff']?.width, 2)
     })
-    await t.test('PDF edge and area limits admit their exact boundaries before rejecting larger canvases', () => {
+    await subtest('PDF edge and area limits admit their exact boundaries before rejecting larger canvases', () => {
       const path = join(root, 'boundary.pdf')
       for (const [width, height] of [[8192, 1], [2048, 2048]] as const) {
         writeFileSync(path, clipboardPDF({ mediaBox: [0, 0, width, height] }))
@@ -166,7 +172,7 @@ test('native Clipboard content prepares all representations without an applicati
         assert.ok(Buffer.from(content.types['public.tiff']!, 'base64').length <= 32 * 1024 * 1024)
       }
     })
-    await t.test('PDF image preparation also runs through the asynchronous native receipt path', async () => {
+    await subtest('PDF image preparation also runs through the asynchronous native receipt path', async () => {
       const path = join(root, 'asynchronous.pdf'); writeFileSync(path, clipboardPDF())
       const handle = await fixture.prepareAsync(JSON.stringify({ kind: 'copy', content: { file: path }, concealed: true }))
       try {
@@ -178,7 +184,7 @@ test('native Clipboard content prepares all representations without an applicati
         assert.equal(prepared.types['org.nspasteboard.ConcealedType'], '')
       } finally { fixture.discard(handle) }
     })
-    await t.test('directories, symlinks, undecodable and oversized files remain file copies without decoding', () => {
+    await subtest('directories, symlinks, undecodable and oversized files remain file copies without decoding', () => {
       const folder = join(root, 'folder'), bad = join(root, 'bad.png'), huge = join(root, 'huge.png'), link = join(root, 'link.png'), largePixels = join(root, 'dimensions.png')
       mkdirSync(folder); writeFileSync(bad, 'not an image'); writeFileSync(huge, png()); truncateSync(huge, 8 * 1024 * 1024 + 1)
       writeFileSync(largePixels, png(8192, 8192)); symlinkSync(huge, link)
@@ -189,13 +195,13 @@ test('native Clipboard content prepares all representations without an applicati
         assert.equal(content.types['public.tiff'], undefined)
       }
     })
-    await t.test('native preparation refuses invalid wire shapes independently', () => {
+    await subtest('native preparation refuses invalid wire shapes independently', () => {
       for (const wire of ['null', '[]', '{}', '{"kind":"clear","extra":0}', '{"kind":"copy","content":{},"concealed":false}',
         '{"kind":"copy","content":{"file":"relative"},"concealed":false}', '{"kind":"copy","content":{"text":"x"},"concealed":0}',
         JSON.stringify({ kind: 'copy', content: { text: 'é'.repeat(65536) }, concealed: false }),
         JSON.stringify({ kind: 'copy', content: { file: '/tmp/\0bad' }, concealed: false })]) assert.throws(() => fixture.prepare(wire), /Invalid/)
     })
-    await t.test('native preparation leaves Main free while two worker jobs are gated, then receipts are consumed once', async () => {
+    await subtest('native preparation leaves Main free while two worker jobs are gated, then receipts are consumed once', async () => {
       const wire = JSON.stringify({ kind: 'copy', content: { text: 'Worker 文', html: '<b>worker</b>' }, concealed: true })
       const first = fixture.prepareGated(wire), second = fixture.prepareGated('{"kind":"clear"}')
       const outcomes = Promise.allSettled([first, second])
@@ -231,7 +237,7 @@ test('native Clipboard content prepares all representations without an applicati
         for (const handle of handles) fixture.discard(handle)
       }
     })
-    await t.test('a prepared receipt cannot be consumed or discarded by another native module instance', async () => {
+    await subtest('a prepared receipt cannot be consumed or discarded by another native module instance', async () => {
       const secondPath = join(root, 'second-fixture.node'); copyFileSync(output, secondPath)
       const other = createRequire(import.meta.url)(secondPath) as Fixture
       const handle = await fixture.prepareAsync('{"kind":"clear"}')
@@ -241,12 +247,17 @@ test('native Clipboard content prepares all representations without an applicati
         assert.deepEqual(JSON.parse(fixture.consumePrepared(handle)), { clear: true, types: {}, hasApplication: false })
       } finally { fixture.discard(handle) }
     })
-    t.diagnostic(`private root=${root}; compiler PID=${compiler.pid}; process group=-${compiler.pid}=ESRCH; no NSApplication/pasteboard; entries=${readdirSync(root).join(',')}`)
+    proofPassed = !fixtureFailed
+    t.diagnostic(`private root=${root}; compiler handle PID=${compiler.pid} publicly retired; no NSApplication/pasteboard; entries=${readdirSync(root).join(',')}`)
   } finally {
     if (compiler) {
       await stopOwnedChild(compiler, 250, true)
-      for (const target of [compiler.pid!, -compiler.pid!]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
+      assert.equal(hasOwnedChildRetired(compiler, { group: true }), true)
     }
-    rmSync(root, { recursive: true, force: true })
+    if (proofPassed) {
+      const after = lstatSync(root); assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
+      rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed Clipboard content root=${root} after owned compiler retirement`)
+    } else t.diagnostic(`Preserved Clipboard content root=${root} after incomplete fixture proof`)
   }
 })

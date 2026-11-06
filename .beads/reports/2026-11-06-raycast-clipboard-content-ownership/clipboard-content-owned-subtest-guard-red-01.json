@@ -1,0 +1,29 @@
+{
+  "phase": "red",
+  "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-content-owned-before-subtest-guard-01.test.ts",
+  "bytes": 18934,
+  "sha256": "9cba5ed7e6b434a9e4a9c90aeb6e4cfaf7f7b2ead78131db7a451d8ce0d0702f",
+  "assignment": "proofPassed = true",
+  "helperSha256": null,
+  "scope": "Actual extracted root-removal assignment and final local helper under a test port that fulfills after recorded failure/incomplete work. No native/Clipboard/OS process-control calls.",
+  "rows": [
+    {
+      "kind": "success",
+      "observedFailures": 0,
+      "rootRemovalAllowed": true,
+      "expected": true
+    },
+    {
+      "kind": "failed-child-fulfills",
+      "observedFailures": 1,
+      "rootRemovalAllowed": true,
+      "expected": false
+    },
+    {
+      "kind": "incomplete-child-fulfills",
+      "observedFailures": 0,
+      "rootRemovalAllowed": true,
+      "expected": false
+    }
+  ]
+}

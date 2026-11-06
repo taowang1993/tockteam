@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "sourceCheckpointBefore": "d1fa510bdfc7ea64fd5928995cbccbb58e2088e1",
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-clipboard-content.test.ts",
+      "bytes": 19232,
+      "sha256": "c4ce5c9b543269d495bf8c4d17923ab511bbe9f8101e078896eb9a5506f8c5b0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471904569",
+        "uid": "501",
+        "mode": "33188",
+        "size": "19232",
+        "mtimeNs": "1793963808134046204",
+        "ctimeNs": "1793963808134046204"
+      },
+      "all13SubtestNamesAndCallbackBodiesUnchanged": true,
+      "resolvedDraftFinding": "TestContext.test can fulfill after a failed child; a local completion marker now records failed/incomplete work before setting root-removal proof."
+    }
+  ],
+  "entries": [
+    {
+      "path": "clipboard-content-owned-suite-01-result.json",
+      "bytes": 6748,
+      "sha256": "c1da37780ed4992fd0d7d3648760eacc31bfb8a910f1b41967102373f18b49ec"
+    },
+    {
+      "path": "clipboard-content-owned-suite-01-stdout.txt",
+      "bytes": 2340,
+      "sha256": "5e5cd02f0f75d7daec4c9e5757ae0c5f9c98d89408e80a5d2fa2ead23050d835"
+    },
+    {
+      "path": "clipboard-content-owned-suite-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-content-owned-types-01-result.json",
+      "bytes": 6801,
+      "sha256": "c2965dc1d7047d049f9be8de67c2d9373abc6cff470864832fbe746dbab479c6"
+    },
+    {
+      "path": "clipboard-content-owned-types-01-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-content-owned-types-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-content-owned-subtest-guard-red-01.json",
+      "bytes": 920,
+      "sha256": "d615136319a0e0c0ffea55266f24b2cff19b9347e96b50340a3e01505966dbd5"
+    },
+    {
+      "path": "clipboard-content-owned-subtest-guard-green-01.json",
+      "bytes": 966,
+      "sha256": "1a0d084826bc6d9838514492a1acb1c95e458dcaf80d59d2c2d96971e95bc92f"
+    },
+    {
+      "path": "clipboard-content-owned-subtest-guard-red-01-tool.json",
+      "bytes": 1388,
+      "sha256": "d355c9d3d10ba2718dde9fcd3d05d40a1a198045650bfbadf7573b84eb0e3aa1"
+    },
+    {
+      "path": "clipboard-content-owned-source-pin-02.json",
+      "bytes": 593,
+      "sha256": "b95129801ea63a56ec6b59e73c3d9afd9d8d8f788074a58239e9c7ca738a355a"
+    },
+    {
+      "path": "clipboard-content-owned-review-01.md",
+      "bytes": 2432,
+      "sha256": "34a937c42cb9fe66cbd661e73bbf33cf902b3c6d0c3a819900cc943118a88235"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3116,
+      "sha256": "10660e6cbad38db2479d4fb832b2830e26fd4c9f868ef0d8b431273f8a7e782f"
+    }
+  ]
+}

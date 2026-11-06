@@ -1,0 +1,7 @@
+{
+  "chunk_id": "c58361",
+  "wall_time_seconds": 0.018119,
+  "exit_code": 1,
+  "original_token_count": 292,
+  "output": "{\"saved\":{\"name\":\"clipboard-content-owned-subtest-guard-red-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-content-owned-subtest-guard-red-01.json\",\"bytes\":920,\"sha256\":\"d615136319a0e0c0ffea55266f24b2cff19b9347e96b50340a3e01505966dbd5\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"524956979\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"920\",\"mtimeNs\":\"1793963860400654247\",\"ctimeNs\":\"1793963860400654247\"}},\"rows\":[{\"kind\":\"success\",\"observedFailures\":0,\"rootRemovalAllowed\":true,\"expected\":true},{\"kind\":\"failed-child-fulfills\",\"observedFailures\":1,\"rootRemovalAllowed\":true,\"expected\":false},{\"kind\":\"incomplete-child-fulfills\",\"observedFailures\":0,\"rootRemovalAllowed\":true,\"expected\":false}]}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: failed-child-fulfills\n\ntrue !== false\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:94:72\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: true,\n  expected: false,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+}

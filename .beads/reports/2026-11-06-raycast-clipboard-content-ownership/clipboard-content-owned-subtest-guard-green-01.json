@@ -1,0 +1,29 @@
+{
+  "phase": "green",
+  "path": "/Users/taowang/projects/tockteam/tests/user-raycast-clipboard-content.test.ts",
+  "bytes": 19232,
+  "sha256": "c4ce5c9b543269d495bf8c4d17923ab511bbe9f8101e078896eb9a5506f8c5b0",
+  "assignment": "proofPassed = !fixtureFailed",
+  "helperSha256": "3feccb349b828f4c4710fb92dc74e67ab5fa02adf8fbe906e4713cde2a8838df",
+  "scope": "Actual extracted root-removal assignment and final local helper under a test port that fulfills after recorded failure/incomplete work. No native/Clipboard/OS process-control calls.",
+  "rows": [
+    {
+      "kind": "success",
+      "observedFailures": 0,
+      "rootRemovalAllowed": true,
+      "expected": true
+    },
+    {
+      "kind": "failed-child-fulfills",
+      "observedFailures": 1,
+      "rootRemovalAllowed": false,
+      "expected": false
+    },
+    {
+      "kind": "incomplete-child-fulfills",
+      "observedFailures": 0,
+      "rootRemovalAllowed": false,
+      "expected": false
+    }
+  ]
+}

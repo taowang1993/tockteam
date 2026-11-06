@@ -1,0 +1,26 @@
+CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+▶ native Clipboard content prepares all representations without an application or pasteboard
+  ✔ reference preparation and image attachment preserve the original file, full path and privacy marker together (7.70075ms)
+  ✔ clear, text, inert HTML and concealed marker stay in one prepared set (0.1945ms)
+  ✔ file URL and string representation retain the full Unicode path (0.11625ms)
+  ✔ PNG pixels and a JPEG with no image extension add a TIFF alternative (1.745625ms)
+  ✔ PDF file bytes add a first-page image while retaining the file and concealed marker (0.551417ms)
+  ✔ PDF crops, offset origins and page rotations map the visible page into the image (2.570167ms)
+  ✔ invalid, empty and over-limit PDF files keep their file representations (6.134292ms)
+  ✔ PDF edge and area limits admit their exact boundaries before rejecting larger canvases (72.080709ms)
+  ✔ PDF image preparation also runs through the asynchronous native receipt path (2.691542ms)
+  ✔ directories, symlinks, undecodable and oversized files remain file copies without decoding (0.88225ms)
+  ✔ native preparation refuses invalid wire shapes independently (0.307167ms)
+  ✔ native preparation leaves Main free while two worker jobs are gated, then receipts are consumed once (6.166792ms)
+  ✔ a prepared receipt cannot be consumed or discarded by another native module instance (211.796125ms)
+✔ native Clipboard content prepares all representations without an application or pasteboard (2652.192125ms)
+ℹ private root=/tmp/tockteam-clipboard-content.noindex-aahYnW; compiler handle PID=51271 publicly retired; no NSApplication/pasteboard; entries=asynchronous.pdf,bad.png,boundary.pdf,dimensions.png,empty-page.pdf,empty.pdf,encrypted.pdf,fixture.node,folder,geometry.pdf,huge.png,image-without-extension,invalid.pdf,large-area.pdf,link.png,maximum-pages.pdf,outside-crop.pdf,second-fixture.node,tall.pdf,too-many-pages.pdf,two pixels.png,unsupported-rotation.pdf,wide.pdf,原始 图像,文档 without extension
+ℹ Removed Clipboard content root=/tmp/tockteam-clipboard-content.noindex-aahYnW after owned compiler retirement
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2709.098334

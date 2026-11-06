@@ -1,0 +1,16 @@
+{
+  "path": "tests/user-raycast-clipboard-content.test.ts",
+  "bytes": 19232,
+  "sha256": "c4ce5c9b543269d495bf8c4d17923ab511bbe9f8101e078896eb9a5506f8c5b0",
+  "identity": {
+    "dev": "16777234",
+    "ino": "471904569",
+    "uid": "501",
+    "mode": "33188",
+    "size": "19232",
+    "mtimeNs": "1793963808134046204",
+    "ctimeNs": "1793963808134046204"
+  },
+  "all13SubtestNamesAndCallbackBodiesUnchanged": true,
+  "resolvedDraftFinding": "TestContext.test can fulfill after a failed child; a local completion marker now records failed/incomplete work before setting root-removal proof."
+}
