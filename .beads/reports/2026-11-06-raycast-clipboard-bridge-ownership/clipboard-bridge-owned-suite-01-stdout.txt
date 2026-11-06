@@ -1,0 +1,26 @@
+✔ clipboard snapshots freeze clear, text and HTML requests in the private wire shape (0.641083ms)
+✔ clipboard snapshots reject extra, inherited and accessor fields without invoking getters (0.084708ms)
+✔ clipboard requests write once and report refusal while allowing a later accepted request (0.202667ms)
+✔ clipboard requests check current ownership before and after the one write (0.095458ms)
+✔ clipboard requests await asynchronous native preparation and pass the original ownership check (0.111917ms)
+✔ clipboard wire limit counts cumulative UTF-8 bytes exactly (0.156917ms)
+✔ the native clipboard loader refuses a plain Node caller before reading a module (0.064375ms)
+✔ clipboard compiler observer failure closes its process group and removes private output (691.425125ms)
+▶ the first-party universal clipboard bridge compiles privately and refuses plain Node writes
+  ✔ fixed limited worker prepares an extensionless PDF while Main holds only a bounded reference receipt (385.952375ms)
+  ✔ only the separate plain Node process can apply the CPU budget and excessive CPU terminates it (2071.726166ms)
+✔ the first-party universal clipboard bridge compiles privately and refuses plain Node writes (8147.3035ms)
+ℹ Private missing.png file-only preparation including worker retirement: 94.15 ms
+ℹ Private invalid.jpg file-only preparation including worker retirement: 95.02 ms
+ℹ Stopped native image worker groups: 52306,52311,52316,52321
+ℹ Native CPU probe termination: SIGXCPU
+ℹ Stopped limited CPU probe group: 52326
+ℹ private GC probe PID=52338; process group is publicly retired
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8896.000334

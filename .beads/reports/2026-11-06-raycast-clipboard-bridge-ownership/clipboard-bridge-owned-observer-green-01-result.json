@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "scope": "Private first-party Clipboard bridge fixtures; system pasteboard/app/input are not entered",
+  "startedAt": "2026-11-06T11:34:04.815Z",
+  "endedAt": "2026-11-06T11:34:05.582Z",
+  "execPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=^clipboard compiler observer failure closes its process group and removes private output$",
+    "tests/user-raycast-clipboard-write-native.test.ts"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-clipboard-write-native.test.ts",
+      "bytes": 21311,
+      "sha256": "28a680455363adb5dc5e4e99bab5788ac335e667e89d318012bcd4a4e355e293",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471736703",
+        "uid": "501",
+        "mode": "33188",
+        "size": "21311",
+        "mtimeNs": "1793964719018322918",
+        "ctimeNs": "1793964719018322918"
+      }
+    },
+    {
+      "path": "scripts/user-raycast-clipboard-build.mjs",
+      "bytes": 3758,
+      "sha256": "8a9c008ba43f45e2f1a8103ff09d3c7481d7f5dc85ff61b869eed4e9e280e9e8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471736773",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3758",
+        "mtimeNs": "1793964807600818744",
+        "ctimeNs": "1793964807600818744"
+      }
+    },
+    {
+      "path": "scripts/user-raycast-clipboard-preparer.mjs",
+      "bytes": 1450,
+      "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474422092",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1450",
+        "mtimeNs": "1792396057626702857",
+        "ctimeNs": "1792396057626702857"
+      }
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 11844,
+      "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496063",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11844",
+        "mtimeNs": "1793456564412475742",
+        "ctimeNs": "1793456564412475742"
+      }
+    },
+    {
+      "path": "scripts/user-raycast-applications-build.mjs",
+      "bytes": 3622,
+      "sha256": "dec64bc15afe93106ea900424580b5a44809a6a7ce01d4fb4c0b29fff141535e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379299945",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3622",
+        "mtimeNs": "1793959912751302490",
+        "ctimeNs": "1793959912751302490"
+      }
+    },
+    {
+      "path": "scripts/user-raycast-owned-temporary.mjs",
+      "bytes": 1751,
+      "sha256": "efecce3c716efab475d04e988cd4b08c77c0a4b20ae0c06a253906440fb8d2b1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "520340399",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1751",
+        "mtimeNs": "1793445082921362579",
+        "ctimeNs": "1793445082921362579"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard-native.mm",
+      "bytes": 5885,
+      "sha256": "2c6cfde4202ce694b961a38794cad029f7e1d426cb13d7ac76231e16810e5974",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471736771",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5885",
+        "mtimeNs": "1792396068320722427",
+        "ctimeNs": "1792396068320722427"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparer.ts",
+      "bytes": 8943,
+      "sha256": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474420685",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8943",
+        "mtimeNs": "1793961835749861669",
+        "ctimeNs": "1793961835749861669"
+      }
+    },
+    {
+      "path": "src/user-raycast-mac-clipboard.ts",
+      "bytes": 4234,
+      "sha256": "8190c9e4d23e4adef22683c6a261dc85464773b4e48fe461f78dd663cd112325",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471736772",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4234",
+        "mtimeNs": "1792396617275325892",
+        "ctimeNs": "1792396617275325892"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard-write.ts",
+      "bytes": 5593,
+      "sha256": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471736221",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5593",
+        "mtimeNs": "1792391615043431172",
+        "ctimeNs": "1792391615043431172"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard.ts",
+      "bytes": 6112,
+      "sha256": "2489674fa1b9d7502b082f47f9fdad49b39548750e97dd500de57c764b642a9b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379434961",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6112",
+        "mtimeNs": "1792214920031489079",
+        "ctimeNs": "1792214920031489079"
+      }
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "520336650",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1068",
+        "mtimeNs": "1793449280340992443",
+        "ctimeNs": "1793449280340992443"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparation.h",
+      "bytes": 8512,
+      "sha256": "56c06adbbd04a371a9fb80e59191e22abaa59e9030be4c2eb96f0b93d49a5efe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "472234959",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8512",
+        "mtimeNs": "1792396963272303082",
+        "ctimeNs": "1792396963272303082"
+      }
+    },
+    {
+      "path": "src/user-raycast-clipboard-content.h",
+      "bytes": 11305,
+      "sha256": "f8f033d31e3579b531d88d82077a039e27c06d95cdc1af5be231713ede040db2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471904421",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11305",
+        "mtimeNs": "1792396915237998511",
+        "ctimeNs": "1792396915237998511"
+      }
+    },
+    {
+      "path": "src/user-raycast-paste-native.h",
+      "bytes": 9683,
+      "sha256": "79da743aab21c85915b9e5b9c224999d655405be57e3c7e947725893672f52a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473330103",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9683",
+        "mtimeNs": "1792392038337344174",
+        "ctimeNs": "1792392038337344174"
+      }
+    },
+    {
+      "path": "src/user-raycast-process-target.h",
+      "bytes": 3928,
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473330101",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3928",
+        "mtimeNs": "1792391906528400483",
+        "ctimeNs": "1792391906528400483"
+      }
+    },
+    {
+      "path": "src/user-raycast-paste-dispatch.h",
+      "bytes": 417,
+      "sha256": "f33fc33acac971fdf0589c6b78958b4bc50b97981c42e4d6392edb0611c62906",
+      "identity": {
+        "dev": "16777234",
+        "ino": "473330102",
+        "uid": "501",
+        "mode": "33188",
+        "size": "417",
+        "mtimeNs": "1792391906555529687",
+        "ctimeNs": "1792391906555529687"
+      }
+    },
+    {
+      "path": "tests/fixtures/user-raycast-clipboard-pdf.ts",
+      "bytes": 2210,
+      "sha256": "7540e8e9c32301af9d4cd5c58e7631abaa385c75fb0ef61abd7a4f212f0c4561",
+      "identity": {
+        "dev": "16777234",
+        "ino": "472440706",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2210",
+        "mtimeNs": "1792387778586574250",
+        "ctimeNs": "1792387778586574250"
+      }
+    },
+    {
+      "path": "src/user-raycast-files.ts",
+      "bytes": 2646,
+      "sha256": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379766658",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2646",
+        "mtimeNs": "1792231033698344950",
+        "ctimeNs": "1792231033698344950"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/node_api.h",
+      "bytes": 10370,
+      "sha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485784",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10370",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336701626125"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/node_api_types.h",
+      "bytes": 1930,
+      "sha256": "a25356630d3058f0a0c8937d9f297e9471e037fda58c2696d8a505c2bd99cb00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485753",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1930",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336667748673"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/js_native_api.h",
+      "bytes": 33158,
+      "sha256": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485803",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33158",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336720307372"
+      }
+    },
+    {
+      "path": ".stage/node-runtime/include/node/js_native_api_types.h",
+      "bytes": 7871,
+      "sha256": "4f19cb90d240765cc0961d92a1ee20f65fdc50db7de1ab0a5cb6bc227224e1a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485775",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7871",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336691761127"
+      }
+    }
+  ],
+  "childPid": 52246,
+  "exitCode": 0,
+  "signal": null,
+  "launchError": null,
+  "failure": null,
+  "publicGroupRetired": true,
+  "stdout": {
+    "name": "clipboard-bridge-owned-observer-green-01-stdout.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-bridge-owned-observer-green-01-stdout.txt",
+    "bytes": 222,
+    "sha256": "7fa627b92956d9462f648c725bc0c97d864874b3de37e13f544085b64673ec42",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524957818",
+      "uid": "501",
+      "mode": "33152",
+      "size": "222",
+      "mtimeNs": "1793964845573765641",
+      "ctimeNs": "1793964845573765641"
+    }
+  },
+  "stderr": {
+    "name": "clipboard-bridge-owned-observer-green-01-stderr.txt",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/clipboard-bridge-owned-observer-green-01-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524957819",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1793964845578467443",
+      "ctimeNs": "1793964845578627730"
+    }
+  }
+}

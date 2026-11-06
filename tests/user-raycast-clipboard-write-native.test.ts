@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { spawn, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import type { ChildProcess } from 'node:child_process'
+import { existsSync, lstatSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -12,10 +12,10 @@ import {
 } from '../src/user-raycast-clipboard-write.ts'
 import { writeUserRaycastMacClipboard } from '../src/user-raycast-mac-clipboard.ts'
 import { createUserRaycastClipboardPreparer } from '../src/user-raycast-clipboard-preparer.ts'
+import { hasOwnedChildRetired, spawnOwnedChild, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { clipboardPDF } from './fixtures/user-raycast-clipboard-pdf.ts'
 
 const { buildUserRaycastMacClipboard } = await import(new URL('../scripts/user-raycast-clipboard-build.mjs', import.meta.url).href)
-const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)
 
 test('clipboard snapshots freeze clear, text and HTML requests in the private wire shape', () => {
   const clear = snapshotUserRaycastClipboardWrite({ kind: 'clear' })
@@ -93,43 +93,81 @@ test('the native clipboard loader refuses a plain Node caller before reading a m
   assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}', () => true, { prepareImage: async () => undefined, discardAfterCleanup: discard => discard(), runPreparation: work => work(() => true) }), /Desktop Main/)
 })
 
-test('clipboard compiler observer failure closes its process group and removes private output', { skip: process.platform !== 'darwin', timeout: 90_000 }, () => {
+test('clipboard compiler observer failure closes its process group and removes private output', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-observer.noindex-'))
+  const identity = lstatSync(root)
   const builderUrl = new URL('../scripts/user-raycast-clipboard-build.mjs', import.meta.url).href
+  const processFacadeUrl = new URL('../src/user-raycast-process.ts', import.meta.url).href
+  const children: ChildProcess[] = []
+  let proofPassed = false
   const childSource = `
     import { readdirSync } from 'node:fs'
+    import { hasOwnedChildRetired } from ${JSON.stringify(processFacadeUrl)}
     const { buildUserRaycastMacClipboard } = await import(${JSON.stringify(builderUrl)})
     const output = ${JSON.stringify(root)}
     console.log('PRIVATE_OUTPUT=' + output)
-    let compilerPid
+    let compilerChild
     try {
-      await buildUserRaycastMacClipboard(output, { onProcess(pid) { compilerPid = pid; console.log('COMPILER_PID=' + pid); throw Error('fixture observer failure') } })
+      await buildUserRaycastMacClipboard(output, { onProcess(pid, child) { compilerChild = child; console.log('COMPILER_PID=' + pid); throw Error('fixture observer failure') } })
       console.log('BUILD_RESOLVED')
     } catch (error) { console.log('BUILD_REJECTED=' + error.message) }
     console.log('OUTPUT_ENTRIES=' + JSON.stringify(readdirSync(output)))
-    if (compilerPid) for (const target of [compilerPid, -compilerPid]) {
-      try { process.kill(target, 0); console.log('PROCESS_ALIVE=' + target) }
-      catch (error) { console.log('PROCESS_STOPPED=' + target + ':' + error.code) }
-    }
+    console.log('COMPILER_CHILD_RECORDED=' + Boolean(compilerChild))
+    console.log('COMPILER_RETIRED=' + Boolean(compilerChild && hasOwnedChildRetired(compilerChild, { group: true })))
   `
+  const outer = spawnOwnedChild(process.execPath, ['--input-type=module', '-e', childSource], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  children.push(outer)
+  let timer: ReturnType<typeof setTimeout> | undefined
   try {
-    const result = spawnSync(process.execPath, ['--input-type=module', '-e', childSource], { encoding: 'utf8', timeout: 80_000 })
-    const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
+    const result = await Promise.race([new Promise<{ code: number | null; signal: NodeJS.Signals | null; output: string }>((resolve, reject) => {
+      let output = '', size = 0, settled = false
+      const read = (chunk: Buffer) => { size += chunk.length; if (size > 65536) { if (!settled) { settled = true; reject(Error('Observer child output exceeded 64 KiB')) } } else output += chunk.toString('utf8') }
+      outer.stdout?.on('data', read); outer.stderr?.on('data', read)
+      outer.once('error', error => { if (!settled) { settled = true; reject(error) } })
+      outer.once('close', (code, signal) => { if (!settled) { settled = true; resolve({ code, signal, output }) } })
+    }), new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Observer child timed out')), 80_000) })])
+    const output = result.output
     assert.match(output, /BUILD_REJECTED=fixture observer failure/)
     assert.match(output, /COMPILER_PID=\d+/)
     assert.match(output, /OUTPUT_ENTRIES=\[\]/)
-    assert.match(output, /PROCESS_STOPPED=-?\d+:ESRCH/)
-    assert.equal(result.status, 0, `observer child exited ${result.status ?? result.signal}\n${output}`)
-  } finally { rmSync(root, { recursive: true, force: true }) }
+    assert.match(output, /COMPILER_CHILD_RECORDED=true/)
+    assert.match(output, /COMPILER_RETIRED=true/)
+    assert.equal(result.code, 0, `observer child exited ${result.code ?? result.signal}\n${output}`)
+    proofPassed = true
+  } finally {
+    clearTimeout(timer)
+    const cleanupErrors: string[] = []
+    for (const child of children) {
+      try { if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true) } catch (error) { cleanupErrors.push(String(error)) }
+      if (!hasOwnedChildRetired(child, { group: true })) cleanupErrors.push(`child ${child.pid ?? 'unknown'} is not publicly retired`)
+    }
+    const cleanupComplete = children.length === 1 && cleanupErrors.length === 0
+    if (proofPassed && cleanupComplete) {
+      const current = lstatSync(root); assert.equal(current.dev, identity.dev); assert.equal(current.ino, identity.ino); assert.equal(current.uid, identity.uid); assert.equal(current.mode, identity.mode); assert.ok(current.isDirectory() && !current.isSymbolicLink())
+      rmSync(root, { recursive: true, force: true })
+      assert.equal(existsSync(root), false, 'the proven observer fixture root must be removed')
+    } else {
+      t.diagnostic(`Preserved clipboard observer root=${root}; proofPassed=${proofPassed}; childCount=${children.length}; cleanupErrors=${cleanupErrors.join('; ') || 'none'}`)
+      if (proofPassed) assert.fail(`observer cleanup was incomplete: ${cleanupErrors.join('; ') || `recorded ${children.length} children`}`)
+    }
+  }
 })
 
 test('the first-party universal clipboard bridge compiles privately and refuses plain Node writes', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-build.noindex-'))
-  const compilerRoots: number[] = []
+  const identity = lstatSync(root)
+  const children: ChildProcess[] = []
+  const compilerChildren: ChildProcess[] = [], workerChildren: ChildProcess[] = []
+  let proofPassed = false, fixtureFailed = false
+  const subtest = async (name: string, work: () => void | Promise<void>): Promise<void> => {
+    let succeeded = false
+    await t.test(name, async () => { await work(); succeeded = true })
+    if (!succeeded) fixtureFailed = true
+  }
   try {
     await assert.rejects(buildUserRaycastMacClipboard('relative'), /absolute/i)
-    await buildUserRaycastMacClipboard(root, { onProcess: (pid: number) => compilerRoots.push(pid) })
-    assert.equal(compilerRoots.length, 1)
+    await buildUserRaycastMacClipboard(root, { onProcess: (pid: number, child: ChildProcess) => { compilerChildren.push(child); children.push(child); assert.equal(child.pid, pid) } })
+    assert.equal(compilerChildren.length, 1)
     assert.deepEqual(readdirSync(root).sort(), ['clipboard-native.node', 'clipboard-preparer.mjs'])
     const path = join(root, 'clipboard-native.node'), binary = readFileSync(path)
     assert.equal(binary.readUInt32BE(0), 0xcafebabe)
@@ -158,10 +196,10 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
       prepared.push(await bridge.prepare('{"kind":"clear"}'))
       assert.throws(() => bridge.discard!({}), /Invalid prepared Clipboard/)
     } finally { for (const value of prepared) bridge.discard(value) }
-    await t.test('fixed limited worker prepares an extensionless PDF while Main holds only a bounded reference receipt', async () => {
-      const workerRoots: number[] = [], file = join(root, '文档 without extension'), wire = JSON.stringify({ kind: 'copy', content: { file }, concealed: true })
+    await subtest('fixed limited worker prepares an extensionless PDF while Main holds only a bounded reference receipt', async () => {
+      const file = join(root, '文档 without extension'), wire = JSON.stringify({ kind: 'copy', content: { file }, concealed: true })
       writeFileSync(file, clipboardPDF({ pages: 2 }))
-      const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath: join(root, 'clipboard-preparer.mjs'), onProcess: pid => workerRoots.push(pid) })
+      const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath: join(root, 'clipboard-preparer.mjs'), onProcess: (_pid, child) => { workerChildren.push(child); children.push(child) } })
       let receipt: unknown
       try {
         assert.throws(() => bridge.prepareImage(wire), /limited Node process/)
@@ -192,12 +230,12 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
       } finally {
         if (receipt) bridge.discard(receipt)
         await preparer.close()
-        for (const pid of workerRoots) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-        t.diagnostic('Stopped native image worker groups: '+workerRoots.join(','))
+        for (const child of workerChildren) assert.equal(hasOwnedChildRetired(child, { group: true }), true)
+        t.diagnostic('Stopped native image worker groups: '+workerChildren.map(child => child.pid).join(','))
       }
     })
-    await t.test('only the separate plain Node process can apply the CPU budget and excessive CPU terminates it', async () => {
-      const child = spawn(process.execPath, ['--input-type=module','-e',`
+    await subtest('only the separate plain Node process can apply the CPU budget and excessive CPU terminates it', async () => {
+      const child = spawnOwnedChild(process.execPath, ['--input-type=module','-e',`
         import {createRequire} from 'node:module'
         const bridge=createRequire(import.meta.url)(process.argv[1])
         process.type='browser'
@@ -206,6 +244,7 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
         delete process.type;bridge.limitPreparationProcess()
         for(;;){}
       `,path],{detached:true,stdio:['ignore','pipe','pipe']})
+      children.push(child)
       let timer: ReturnType<typeof setTimeout> | undefined
       try {
         const result = await new Promise<{code:number|null;signal:NodeJS.Signals|null}>((resolve,reject)=>{
@@ -219,11 +258,11 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
         t.diagnostic('Native CPU probe termination: '+result.signal)
       } finally {
         clearTimeout(timer);await stopOwnedChild(child,250,true)
-        assert.throws(()=>process.kill(-child.pid!,0),/ESRCH/)
+        assert.equal(hasOwnedChildRetired(child, { group: true }), true)
         t.diagnostic('Stopped limited CPU probe group: '+child.pid)
       }
     })
-    const probe = spawn(process.execPath, ['--expose-gc', '--input-type=module', '-e', `
+    const probe = spawnOwnedChild(process.execPath, ['--expose-gc', '--input-type=module', '-e', `
       import { createRequire } from 'node:module'
       const bridge = createRequire(import.meta.url)(process.argv[1])
       async function abandon() { await Promise.all([bridge.prepare('{"kind":"clear"}'), bridge.prepare('{"kind":"clear"}')]) }
@@ -242,6 +281,7 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
       if (!recovered) throw Error('Abandoned native receipts retained capacity')
       console.log(JSON.stringify({pid:process.pid,recovered}))
     `, path], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+    children.push(probe)
     let timer: ReturnType<typeof setTimeout> | undefined
     try {
       const output = await new Promise<string>((resolve, reject) => {
@@ -255,15 +295,27 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
       assert.equal(gc.pid, probe.pid); assert.equal(gc.recovered, true)
     } finally {
       clearTimeout(timer); await stopOwnedChild(probe, 250, true)
-      for (const target of [probe.pid!, -probe.pid!]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
-      t.diagnostic(`private GC probe PID=${probe.pid}; process group=-${probe.pid}=ESRCH`)
+      assert.equal(hasOwnedChildRetired(probe, { group: true }), true)
+      t.diagnostic(`private GC probe PID=${probe.pid}; process group is publicly retired`)
     }
+    assert.equal(workerChildren.length, 4)
+    assert.equal(children.length, 7)
+    assert.equal(fixtureFailed, false, 'all nested Clipboard probes must pass before private output is removed')
+    proofPassed = true
   } finally {
-    rmSync(root, { recursive: true, force: true })
-    for (const pid of compilerRoots) {
-      assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
-      assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
+    const cleanupErrors: string[] = []
+    for (const child of children) {
+      try { if (!hasOwnedChildRetired(child, { group: true })) await stopOwnedChild(child, 250, true) } catch (error) { cleanupErrors.push(String(error)) }
+      if (!hasOwnedChildRetired(child, { group: true })) cleanupErrors.push(`child ${child.pid ?? 'unknown'} is not publicly retired`)
     }
-    if (compilerRoots.length) t.diagnostic(`private root=${root}; manifest=clipboard-native.node; compiler PID=${compilerRoots[0]}; process group=-${compilerRoots[0]}=ESRCH`)
+    const cleanupComplete = compilerChildren.length === 1 && workerChildren.length === 4 && children.length === 7 && cleanupErrors.length === 0
+    if (proofPassed && cleanupComplete) {
+      const current = lstatSync(root); assert.equal(current.dev, identity.dev); assert.equal(current.ino, identity.ino); assert.equal(current.uid, identity.uid); assert.equal(current.mode, identity.mode); assert.ok(current.isDirectory() && !current.isSymbolicLink())
+      rmSync(root, { recursive: true, force: true })
+      assert.equal(existsSync(root), false, 'the proven Clipboard build root must be removed')
+    } else {
+      t.diagnostic(`Preserved clipboard root=${root}; proofPassed=${proofPassed}; compilerChildren=${compilerChildren.length}; workerChildren=${workerChildren.length}; totalChildren=${children.length}; cleanupErrors=${cleanupErrors.join('; ') || 'none'}`)
+      if (proofPassed) assert.fail(`Clipboard cleanup was incomplete: ${cleanupErrors.join('; ') || `compiler=${compilerChildren.length}, worker=${workerChildren.length}, total=${children.length}`}`)
+    }
   }
 })

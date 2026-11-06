@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "sourceCheckpointBefore": "5d63946b113a2738b49358ada3574dc9109f9186",
+  "sourcePins": [
+    {
+      "path": "scripts/user-raycast-clipboard-build.mjs",
+      "bytes": 3758,
+      "sha256": "8a9c008ba43f45e2f1a8103ff09d3c7481d7f5dc85ff61b869eed4e9e280e9e8"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-write-native.test.ts",
+      "bytes": 21311,
+      "sha256": "28a680455363adb5dc5e4e99bab5788ac335e667e89d318012bcd4a4e355e293"
+    }
+  ],
+  "entries": [
+    {
+      "path": "clipboard-bridge-owned-observer-red-01-result.json",
+      "bytes": 11381,
+      "sha256": "36b210baff9abfae041f45275e4238b66eb939cd25dab4d7735c99cfa06cc2ca"
+    },
+    {
+      "path": "clipboard-bridge-owned-observer-red-01-stdout.txt",
+      "bytes": 1656,
+      "sha256": "858a16a9f54e9e00a146ca94e4233e496367e67d4672ba342dfce794d6846995"
+    },
+    {
+      "path": "clipboard-bridge-owned-observer-red-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-bridge-owned-observer-green-01-result.json",
+      "bytes": 11387,
+      "sha256": "843130479e9df26c332e681cb2a61f1619b51cd02b415f60ac3fb318c633a93a"
+    },
+    {
+      "path": "clipboard-bridge-owned-observer-green-01-stdout.txt",
+      "bytes": 222,
+      "sha256": "7fa627b92956d9462f648c725bc0c97d864874b3de37e13f544085b64673ec42"
+    },
+    {
+      "path": "clipboard-bridge-owned-observer-green-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-bridge-owned-suite-01-result.json",
+      "bytes": 11236,
+      "sha256": "2bf0c5000a181f980ce12888532da428e3f6e56f72cdaa83b572254184b83c65"
+    },
+    {
+      "path": "clipboard-bridge-owned-suite-01-stdout.txt",
+      "bytes": 1740,
+      "sha256": "1e377b5255c5934a46010c8e138fb1f00b48cece51bbbbe134386fa7883d2a53"
+    },
+    {
+      "path": "clipboard-bridge-owned-suite-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-bridge-owned-types-01-result.json",
+      "bytes": 11284,
+      "sha256": "4e760323eedab59cfb291f785f28ba6a0afab144f8fbd3ac2c031da953f6a373"
+    },
+    {
+      "path": "clipboard-bridge-owned-types-01-stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-bridge-owned-types-01-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "clipboard-bridge-owned-builder-delta-01.json",
+      "bytes": 867,
+      "sha256": "0be563189f7137c8115e83df1c9f6a954e4c02bd1e0606f01eeb43a8f0b402d3"
+    },
+    {
+      "path": "clipboard-write-owned-test-pin-before-red-01.json",
+      "bytes": 671,
+      "sha256": "99e0b0b60cdefc148c76d5e20ddd5d11649faa80b443910b1726c6c658383621"
+    },
+    {
+      "path": "clipboard-bridge-owned-preserved-cases-01.json",
+      "bytes": 334,
+      "sha256": "5b8dd2ea160586a1a389b2cac5c1fce1d7f84b7edd3e9d873cace1a303e8cc17"
+    },
+    {
+      "path": "clipboard-bridge-owned-review-01.md",
+      "bytes": 2963,
+      "sha256": "056d88dee3692b388000b8920a33bf7a88a60f55290a392e5e3a06b61bb97355"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3630,
+      "sha256": "e9b058fb53b0bbd3b0d50ebe128c2abf49ddc64672a3176247120dabb5bb1cce"
+    }
+  ]
+}

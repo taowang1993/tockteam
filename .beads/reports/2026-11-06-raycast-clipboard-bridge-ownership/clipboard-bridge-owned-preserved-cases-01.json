@@ -1,0 +1,12 @@
+{
+  "before": {
+    "bytes": 17182,
+    "sha256": "d88f5fb7ae8263e8f02df915d4a13cb4d6406e4e5b522b786d9d4b96952496c4"
+  },
+  "after": {
+    "bytes": 21311,
+    "sha256": "28a680455363adb5dc5e4e99bab5788ac335e667e89d318012bcd4a4e355e293"
+  },
+  "sevenPureTestNamesAndCallbackBodiesExact": true,
+  "twoCPUAndGCProbeScriptsExact": true
+}

@@ -42,7 +42,7 @@ export async function buildUserRaycastMacClipboard(output, options = {}) {
     })
     try {
       // Attach both rejection handlers before an observer can fail and trigger compiler cleanup.
-      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid))]),
+      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid, child))]),
         new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Clipboard compilation timed out')), 60_000) })])
     } finally { clearTimeout(timer) }
     await retire()

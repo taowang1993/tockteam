@@ -1,0 +1,30 @@
+{
+  "path": "scripts/user-raycast-clipboard-build.mjs",
+  "before": {
+    "bytes": 3751,
+    "sha256": "dceb2d0df2f5d7aa060068040762bce4a97aa4f90191621c45486818dfc3e067",
+    "identity": {
+      "dev": "16777234",
+      "ino": "471736773",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3751",
+      "mtimeNs": "1793444889636192834",
+      "ctimeNs": "1793444889636192834"
+    }
+  },
+  "after": {
+    "bytes": 3758,
+    "sha256": "8a9c008ba43f45e2f1a8103ff09d3c7481d7f5dc85ff61b869eed4e9e280e9e8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "471736773",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3758",
+      "mtimeNs": "1793964807600818744",
+      "ctimeNs": "1793964807600818744"
+    }
+  },
+  "scope": "Only optional observer child second argument; PID remains first, all build/default/custody/cleanup behavior unchanged."
+}

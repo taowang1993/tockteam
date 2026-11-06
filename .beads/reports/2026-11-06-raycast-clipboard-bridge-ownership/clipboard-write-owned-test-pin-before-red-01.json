@@ -1,0 +1,19 @@
+{
+  "path": "tests/user-raycast-clipboard-write-native.test.ts",
+  "bytes": 21311,
+  "sha256": "28a680455363adb5dc5e4e99bab5788ac335e667e89d318012bcd4a4e355e293",
+  "identity": {
+    "dev": "16777234",
+    "ino": "471736703",
+    "uid": "501",
+    "mode": "33188",
+    "size": "21311",
+    "mtimeNs": "1793964719018322918",
+    "ctimeNs": "1793964719018322918"
+  },
+  "resolvedDraftFindings": [
+    "workerChildren is now in the outer scope used by finally, avoiding an out-of-scope reference.",
+    "Both private roots require the original inode/owner/mode before deletion."
+  ],
+  "builderStillOld": "dceb2d0df2f5d7aa060068040762bce4a97aa4f90191621c45486818dfc3e067"
+}
