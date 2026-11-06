@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -14,6 +14,14 @@ const { validateMacBundle } = await import('../scripts/install-mac.mjs')
 const { fingerprintMacBundle } = await import('../scripts/raycast-private-bundle.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
+test('packaged image proof selects an exclusive scene before launching', () => {
+  assert.equal(typeof packagedProofScene, 'function')
+  assert.equal(packagedProofScene({}), 'commands')
+  assert.equal(packagedProofScene({ imageOnly: true }), 'images')
+  assert.equal(packagedProofScene({ storageOnly: true }), 'storage')
+  assert.throws(() => packagedProofScene({ imageOnly: true, storageOnly: true }), /one.*scene|exclusive/iu)
+})
+
 function packagedProgress(root:string, baseline: {pid:number;birth:string;command:string}[], clock:()=>Date) {
   assert.equal(typeof createPackagedProofProgress,'function','Packaged proof exposes a progress and interruption recorder')
   return createPackagedProofProgress(root,{baseline,now:clock})
