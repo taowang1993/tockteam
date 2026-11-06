@@ -309,6 +309,37 @@ test('packaged proof progress preserves a replaced evidence root', t => {
   assert.equal(JSON.parse(readFileSync(join(moved,first.path.split('/').at(-1)!),'utf8')).phase,'prepared')
 })
 
+test('packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite', t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-checkpoint.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const progress=packagedProgress(root,[],()=>new Date('2026-10-30T11:00:00.000Z'))
+  const report={checksPassed:false,errors:['before cleanup'],failedRequests:[{url:'before cleanup'}],cleanupPassed:false}
+  const path=progress.checkpoint(report),expected=join(root,'checks-before-cleanup.json')
+  assert.equal(path,expected)
+  const original=readFileSync(path)
+  report.errors.push('during cleanup');report.failedRequests[0]!.url='during cleanup';report.cleanupPassed=true
+  const snapshot:Record<string,unknown>=JSON.parse(readFileSync(path,'utf8'))
+  assert.deepEqual(snapshot,{checksPassed:false,errors:['before cleanup'],failedRequests:[{url:'before cleanup'}],cleanupPassed:false})
+  assert.equal(Object.hasOwn(snapshot,'terminal'),false,'The checkpoint is not a terminal receipt')
+  assert.throws(()=>progress.checkpoint(report),/EEXIST|already exists/u)
+  assert.deepEqual(readFileSync(path),original,'An existing pre-cleanup checkpoint is immutable')
+})
+
+test('packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up', async t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-checkpoint-owner.noindex-')),moved=root+'-moved',foreign=root+'-foreign'
+  t.after(()=>{rmSync(root,{recursive:true,force:true});rmSync(moved,{recursive:true,force:true});rmSync(foreign,{recursive:true,force:true})})
+  const progress=packagedProgress(root,[],()=>new Date('2026-10-30T11:00:00.000Z'))
+  renameSync(root,moved);mkdirSync(foreign,{mode:0o700});symlinkSync(foreign,root,'dir')
+  const report={cleanupPassed:false}
+  assert.throws(()=>progress.checkpoint(report),/directory changed/u)
+  let cleanupCalls=0
+  await assert.rejects(progress.finalize(report,async()=>{cleanupCalls++;report.cleanupPassed=true}),/directory changed/u)
+  assert.equal(cleanupCalls,1,'Checkpoint failure must not bypass final cleanup')
+  assert.equal(report.cleanupPassed,true)
+  assert.deepEqual(readdirSync(moved),[])
+  assert.deepEqual(readdirSync(foreign),[])
+})
+
 test('packaged proof finalization waits for cleanup and preserves an existing terminal receipt', async t => {
   const root=mkdtempSync(join(repo,'.cache/raycast-proof-finalize.noindex-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))

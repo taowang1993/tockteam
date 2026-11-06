@@ -48,6 +48,11 @@ export function createPackagedProofProgress(root, { baseline = [], now = () => n
       lastPhase=event;sequence=next
       return event
     },
+    checkpoint: report => {
+      const path=join(root,'checks-before-cleanup.json')
+      record(path,JSON.parse(JSON.stringify(report)))
+      return path
+    },
     inspectSecurityAgent: rows => {
       if(interruption)throw interruption
       const processes=rows.filter(row=>security(row)&&!existing.has(identity(row))).map(row=>Object.freeze({...row}))
@@ -146,7 +151,9 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'build-storage-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'}}})
+  const singleInstall=values['single-install']===true
+  assert.ok(!singleInstall||values['disposable-installed']===true,'Single-install mode requires --disposable-installed')
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
   const storageOnly=values['build-storage-only']===true
   const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=resolvePlaywrightBinding(values['playwright-module'])
@@ -166,7 +173,7 @@ async function main(){
   const tracked=execFileSync('/usr/bin/git',['ls-files','-z'],{cwd:repo,maxBuffer:4*1024*1024,timeout:30000}).toString().split('\0').filter(Boolean),outputs=packagedProofFiles(join(repo,'dist')).map(path=>path.slice(repo.length+1))
   const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:fileHash(join(repo,path))}))
   save(join(root,'protected-files.json'),protectedFiles)
-  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,sameArtifactReinstall:true,transactions:[]}:undefined,storageOnly,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
+  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   let child,launched,browser,page,cdp,securityAgentAppeared=false
   const observed=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
   const phase=name=>{const event=progress.phase(name);(report.progress??=[]).push(event)}
@@ -203,14 +210,17 @@ async function main(){
     if(privateInstall){
       inspect();assert.equal(collectInstalledProcesses(census(),observed).length,0,'Install transitions require a fully stopped app')
       const profileBefore=profileInventory(userData)
-      phase('reinstall-app');report.privateInstallation.transactions.push({phase:'reinstall',...await privateInstall.install(signal)})
-      phase('forced-rollback');report.privateInstallation.transactions.push({phase:'forced-final-validation-rollback',...await privateInstall.forceRollback(signal)})
+      if(!singleInstall){
+        phase('reinstall-app');report.privateInstallation.transactions.push({phase:'reinstall',...await privateInstall.install(signal)})
+        phase('forced-rollback');report.privateInstallation.transactions.push({phase:'forced-final-validation-rollback',...await privateInstall.forceRollback(signal)})
+      }
       assert.deepEqual(profileInventory(userData),profileBefore,'Private profile changed during app replacement')
       report.privateInstallation.profilePreserved={entries:profileBefore.length,sha256:hash(JSON.stringify(profileBefore))}
       assert.equal(fileHash(nativePath),nativeSha256)
     }
     const second=await start(signal,2);if(storageOnly){report.reopened=await runBuildStorageProof(page,{fixtures:storageFixtures,phase,shot,reopened:true});second.afterReopen=await launched.focus.checkpoint('after-storage-reopen')}else{phase('reopen-metadata-check');const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);await page.locator('#launcher-search').fill('Target Command');await page.getByRole('option').filter({hasText:'Target Command'}).first().waitFor();await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();await shot('packaged-command-reopened.png');report.reopened={selectedPrimary:state.launch.command,installed:true,enabled:true,metadataPreserved:true,commandDidNotAutoRun:true};second.afterReopen=await launched.focus.checkpoint('after-reopen')}await shutdown(second);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[]);report.checksPassed=true
   }catch(error){if(page&&!page.isClosed())report.failureVisibleText=await page.locator('body').innerText({timeout:1000}).catch(()=>null);report.failureOutput=launched?.output();throw error}}})}catch(error){report.failure=error.stack??String(error)}finally{
+    try{progress.checkpoint(report)}catch(error){report.progressFailure??=String(error)}
     await progress.finalize(report,async()=>{
     try{await stop();for(let phase=0;phase<3;phase++){const rows=collectInstalledProcesses(census(),observed);if(!rows.length)break;for(const row of rows)try{process.kill(row.pid,phase<2?'SIGTERM':'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error}await pause(phase<2?800:300)}const rows=census();report.processTree=[...observed.values()];report.remainingOwned=collectInstalledProcesses(rows,observed);report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(root));report.cleanupPassed=report.remainingOwned.length===0&&report.unownedMarkerMatches.length===0}catch(error){report.cleanupFailure=String(error)}
     // Copy removal is allowed only after the complete observed app tree has stopped.
