@@ -1,0 +1,64 @@
+{
+  "scope": {
+    "name": "launcher-storage-app-scope-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-scope-05.json",
+    "bytes": 16499,
+    "sha256": "577e510549966d59fcc3b82540feb443bad190ff85126dd7ecae53fff13552c1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524322040",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16499",
+      "mtimeNs": "1793941802833014015",
+      "ctimeNs": "1793941802833014015"
+    }
+  },
+  "worker": {
+    "name": "launcher-storage-app-worker-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-worker-02.mjs",
+    "bytes": 1575,
+    "sha256": "12879c8e80d87bfb4eaafe2616f988085ca34b374df51a80b525db48ca6132e3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "523412468",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1575",
+      "mtimeNs": "1793932263963498471",
+      "ctimeNs": "1793932263963498471"
+    }
+  },
+  "controller": {
+    "name": "launcher-storage-app-supervisor-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-supervisor-04.mjs",
+    "bytes": 8084,
+    "sha256": "499653b578a074e09e6878a03aa347952438ee0df23375def437f8a6f284e897",
+    "identity": {
+      "dev": "16777234",
+      "ino": "523413636",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8084",
+      "mtimeNs": "1793933279785391916",
+      "ctimeNs": "1793933279785391916"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootMaterialFindings": 0,
+  "independentMaterialFindings": 0,
+  "singleInstall": true,
+  "repeatTransitionsRequested": false,
+  "guardedPreCleanupCheckpoint": true,
+  "inactiveAppLaunchGo": true,
+  "privateSingleInstallGo": true,
+  "systemInstallGo": false,
+  "globalInputGo": false,
+  "accountGo": false,
+  "KeychainGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "private-mac-signed-copy/v1",
+  "copyAndSignComplete": true,
+  "buildPerformed": false,
+  "launched": false,
+  "installed": false,
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "inspection": {
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "archive": {
+      "bytes": 37176226,
+      "sha256": "f2f568bd5ea4859855b6bfa801731f4c62d68bf7050c1ccc499624ef2763673e"
+    }
+  },
+  "sourceApp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/output/mac-arm64/TockTeam Desktop.app",
+  "sourceBuildResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-mac-package-d16bcfda-01/build-result.json",
+    "bytes": 2909,
+    "sha256": "f412e32d847188125bfc2799a925df71219a5b13094cae21c70ed4624d6495b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522869024",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2909",
+      "mtimeNs": "1793900737494041623",
+      "ctimeNs": "1793900737494041623"
+    }
+  },
+  "sourceStaticInspection": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-private-mac-static-inspection-02.json",
+    "bytes": 10760,
+    "sha256": "4ee0af62ed98b7b12b89dce4878365a49f1ec5517b05c3d62bac5c0fa1fc12f5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522869466",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10760",
+      "mtimeNs": "1793901694801133004",
+      "ctimeNs": "1793901694801133004"
+    }
+  },
+  "sourceBundle": {
+    "schemaVersion": 1,
+    "sha256": "6c98c8e9f8375b380307a126d93c53450592da1132c87a3f9d13f1e3770387e4",
+    "files": 233148,
+    "directories": 41003,
+    "symlinks": 18845,
+    "bytes": 2968220881
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "7490ae89c8c6803eda210daa4cbcd4cba948a1aa9cd824c8e915847a605ee334",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101942583
+  },
+  "sourceReceiptClaims": {
+    "sourceCriticalPinsMatched": true,
+    "sourceWholeBundleSealBasis": "current baseline",
+    "historicalRuntimeNamespaceRecompared": false,
+    "historicalRuntimeBodiesRevalidated": false,
+    "upstreamProvenanceEstablished": false,
+    "atomicSnapshot": false
+  },
+  "sourceUnchanged": true,
+  "copyMatchedSourceBeforeSigning": true,
+  "signatureVerified": true,
+  "homePreserved": true,
+  "adHoc": true,
+  "notarized": false,
+  "wholeGoalComplete": false
+}

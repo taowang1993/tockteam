@@ -1,0 +1,124 @@
+{
+  "schema": "raycast-packaged-build-storage-publication/v1",
+  "createdAt": "2026-11-06T05:36:24.944Z",
+  "verificationSourceRevision": "52a602d5ca90a75868b8ab5fa358a47f2efb2c9d",
+  "finiteTask": "tockteam-qwzg.10.5.12.21",
+  "strictPass": true,
+  "wholeGoalComplete": false,
+  "allThreeReviewPerspectivesAppliedToHelper": true,
+  "screenshotVisualReview": {
+    "reviewed": true,
+    "geometryEmulated": true,
+    "allFiveHashesAndPngDimensionsMatched": true
+  },
+  "files": [
+    {
+      "name": "result.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/result.json",
+      "bytes": 64434,
+      "sha256": "3aea8f0b142e47d49aaf299b125056b6919a7dd6704a3f94c5016d80e75f8bc5"
+    },
+    {
+      "name": "supervisor-result.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-storage-supervision.noindex-9pG1Qd/supervisor-result.json",
+      "bytes": 36720,
+      "sha256": "78ca649ee8335319afdce858a178ff3da9ec49ce3362855568bfac51470140a3"
+    },
+    {
+      "name": "checks-before-cleanup.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/checks-before-cleanup.json",
+      "bytes": 32441,
+      "sha256": "492469c6230c2b209f4f1aa8a52ebce921cbc818b4899d0fd94c1f48f0634bb8"
+    },
+    {
+      "name": "protected-files.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/protected-files.json",
+      "bytes": 3224452,
+      "sha256": "46bd65d43c430a131c06f19e1474235d3f96c7643fa0d7227bcfc26d7755ac7a"
+    },
+    {
+      "name": "launch-scope.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-scope-05.json",
+      "bytes": 16499,
+      "sha256": "577e510549966d59fcc3b82540feb443bad190ff85126dd7ecae53fff13552c1"
+    },
+    {
+      "name": "launch-review.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-launch-review-04.json",
+      "bytes": 1964,
+      "sha256": "858a4cd93450dad970288c7472b97be47027166a134226011af5ed21579a9408"
+    },
+    {
+      "name": "launcher-packaged-checkpoint-verification-01.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-checkpoint-verification-01.json",
+      "bytes": 8844,
+      "sha256": "f7080d1076acfb0263e8c41f780301bfb0c6a9a052e857c4f4a60b8bcb394b1d"
+    },
+    {
+      "name": "package-proof.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Ubclvv/result.json",
+      "bytes": 2861,
+      "sha256": "cc2b97cf2e39258801ff81395e401b5e444017ddf1624d6278babe0037d68ae1"
+    },
+    {
+      "name": "worker.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-worker-02.mjs",
+      "bytes": 1575,
+      "sha256": "12879c8e80d87bfb4eaafe2616f988085ca34b374df51a80b525db48ca6132e3"
+    },
+    {
+      "name": "supervisor.mjs",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-supervisor-04.mjs",
+      "bytes": 8084,
+      "sha256": "499653b578a074e09e6878a03aa347952438ee0df23375def437f8a6f284e897"
+    },
+    {
+      "name": "attempt03-failed-supervisor-result.json",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-storage-supervision.noindex-HyJmkW/supervisor-result.json",
+      "bytes": 58519,
+      "sha256": "edc41ad55b3106eb6ef7ee40e14948028d646e76f9cf4746b401805d970b3b8d"
+    },
+    {
+      "name": "packaged-build-storage-before-check.png",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/unpublished/packaged-build-storage-before-check.png",
+      "bytes": 651124,
+      "sha256": "65735a247fd40d8716f6696863fd3cffa8e8f47c92bbeea306fb5097564cf548"
+    },
+    {
+      "name": "packaged-build-storage-measured.png",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/unpublished/packaged-build-storage-measured.png",
+      "bytes": 719112,
+      "sha256": "9c6e7de30386f710ec949395a32f8ef9a1fb7f9cebbcb39ea222babef6e94b38"
+    },
+    {
+      "name": "packaged-build-storage-confirm-removal.png",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/unpublished/packaged-build-storage-confirm-removal.png",
+      "bytes": 709125,
+      "sha256": "48cd8bebcaf3b8762d1e0fe64ceb196721452cb6360ca1a8eca116b4226ee9a2"
+    },
+    {
+      "name": "packaged-build-storage-removed.png",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/unpublished/packaged-build-storage-removed.png",
+      "bytes": 695401,
+      "sha256": "6c26681ac6e97f82517dfec547d98696fb8705fcf99f228433d6ceb5d3ba9c47"
+    },
+    {
+      "name": "packaged-build-storage-reopened.png",
+      "source": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6whmjX/transition.noindex/unpublished/packaged-build-storage-reopened.png",
+      "bytes": 714222,
+      "sha256": "94850f1f229beff750003abc5b52d6f20442669343846362de7b6cd5ee144323"
+    },
+    {
+      "name": "report.md",
+      "bytes": 5314,
+      "sha256": "9c629aa100c42ef2c1cb67965df390798a75e380890ba590d207ea7ada4768e8"
+    }
+  ],
+  "publicationReview": {
+    "allThreePerspectivesApplied": true,
+    "confirmedMaterialFindings": 1,
+    "resolvedMaterialFindings": 1,
+    "remainingMaterialFindings": 0,
+    "correction": "Removed unsupported product source/CPU build lineage assertion and stated current-baseline/upstream provenance limits; corrected SecurityAgent attribution."
+  }
+}
