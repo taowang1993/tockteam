@@ -1,0 +1,30 @@
+{
+  "schema": "private-package-native-tool-history/v1",
+  "session": 99236,
+  "started": {
+    "chunk_id": "d7cdcf",
+    "wall_time_seconds": 1.002284625,
+    "session_id": 99236,
+    "original_token_count": 209,
+    "output": "{\"event\":\"refresh-grid-package-controller-started\",\"started\":{\"name\":\"launcher-refresh-grid-package-controller-started-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-controller-started-02.json\",\"bytes\":1931,\"sha256\":\"c5911d05c810ede817316df017024bf534c791d5299a53ddfbaf7d2f948b4a16\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525292909\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1931\",\"mtimeNs\":\"1793984373211856910\",\"ctimeNs\":\"1793984373211856910\"}},\"project\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7\"}\n{\"phase\":\"private-package-build-started\",\"pid\":77435,\"project\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7\",\"output\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output\"}\n"
+  },
+  "polls": [
+    {
+      "chunk_id": "c1a9aa",
+      "wall_time_seconds": 5.002155125,
+      "session_id": 99236,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "990b96",
+      "wall_time_seconds": 0.000010708,
+      "exit_code": 0,
+      "original_token_count": 244,
+      "output": "{\"phase\":\"private-package-build-finished\",\"resultPin\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/build-result.json\",\"bytes\":2736,\"sha256\":\"09f57eb38066c35c1647683d48836841a6f864ad982d48303ca08ee27a9de39b\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525586069\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2736\",\"mtimeNs\":\"1793984415644800963\",\"ctimeNs\":\"1793984415644800963\"}},\"builderSucceeded\":true,\"ownedProcessTreeStopped\":true}\n{\"event\":\"refresh-grid-package-controller-terminal\",\"complete\":true,\"terminal\":{\"name\":\"launcher-refresh-grid-package-controller-terminal-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-controller-terminal-02.json\",\"bytes\":5867,\"sha256\":\"454b247039f7d2f864e28391f79f7720f961d5edf30c5404a9fb3454e84a1bce\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525586070\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5867\",\"mtimeNs\":\"1793984415991821836\",\"ctimeNs\":\"1793984415991821836\"}}}\n"
+    }
+  ],
+  "terminalExitCode": 0,
+  "retired": true,
+  "neverQueryAgain": true
+}

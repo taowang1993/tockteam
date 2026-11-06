@@ -1,0 +1,1449 @@
+[
+  {
+    "path": "dist/plugins/panel-controls",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292304",
+      "uid": "501",
+      "mode": "16877",
+      "size": "192",
+      "mtimeNs": "1793983632531532780",
+      "ctimeNs": "1793983632531532780"
+    },
+    "nlink": "6",
+    "directory": true,
+    "children": [
+      "client.js",
+      "client.js.map",
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/panel-controls/client.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292305",
+      "uid": "501",
+      "mode": "33188",
+      "size": "700272",
+      "mtimeNs": "1793983632514148249",
+      "ctimeNs": "1793983632514148249"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/panel-controls/client.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292306",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2243106",
+      "mtimeNs": "1793983632522088225",
+      "ctimeNs": "1793983632522088225"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/panel-controls/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292307",
+      "uid": "501",
+      "mode": "33188",
+      "size": "114",
+      "mtimeNs": "1793983632527291210",
+      "ctimeNs": "1793983632527291210"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/panel-controls/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292308",
+      "uid": "501",
+      "mode": "33188",
+      "size": "308",
+      "mtimeNs": "1793983632531605863",
+      "ctimeNs": "1793983632531605863"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/pinned-summary",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292309",
+      "uid": "501",
+      "mode": "16877",
+      "size": "192",
+      "mtimeNs": "1793983632547192816",
+      "ctimeNs": "1793983632547192816"
+    },
+    "nlink": "6",
+    "directory": true,
+    "children": [
+      "client.js",
+      "client.js.map",
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/pinned-summary/client.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292310",
+      "uid": "501",
+      "mode": "33188",
+      "size": "33785",
+      "mtimeNs": "1793983632535926350",
+      "ctimeNs": "1793983632535926350"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/pinned-summary/client.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292311",
+      "uid": "501",
+      "mode": "33188",
+      "size": "58849",
+      "mtimeNs": "1793983632539244381",
+      "ctimeNs": "1793983632539244381"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/pinned-summary/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292312",
+      "uid": "501",
+      "mode": "33188",
+      "size": "114",
+      "mtimeNs": "1793983632543616910",
+      "ctimeNs": "1793983632543616910"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/pinned-summary/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292313",
+      "uid": "501",
+      "mode": "33188",
+      "size": "308",
+      "mtimeNs": "1793983632547265524",
+      "ctimeNs": "1793983632547265524"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/plugin-marketplace",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292314",
+      "uid": "501",
+      "mode": "16877",
+      "size": "192",
+      "mtimeNs": "1793983632565497593",
+      "ctimeNs": "1793983632565497593"
+    },
+    "nlink": "6",
+    "directory": true,
+    "children": [
+      "client.js",
+      "client.js.map",
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/plugin-marketplace/client.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292315",
+      "uid": "501",
+      "mode": "33188",
+      "size": "267435",
+      "mtimeNs": "1793983632552332425",
+      "ctimeNs": "1793983632552332425"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/plugin-marketplace/client.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292316",
+      "uid": "501",
+      "mode": "33188",
+      "size": "523101",
+      "mtimeNs": "1793983632557444618",
+      "ctimeNs": "1793983632557444618"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/plugin-marketplace/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292317",
+      "uid": "501",
+      "mode": "33188",
+      "size": "300",
+      "mtimeNs": "1793983632561815646",
+      "ctimeNs": "1793983632561815646"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/plugin-marketplace/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292318",
+      "uid": "501",
+      "mode": "33188",
+      "size": "811",
+      "mtimeNs": "1793983632565584843",
+      "ctimeNs": "1793983632565584843"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/save-as-image",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292319",
+      "uid": "501",
+      "mode": "16877",
+      "size": "192",
+      "mtimeNs": "1793983632582506167",
+      "ctimeNs": "1793983632582506167"
+    },
+    "nlink": "6",
+    "directory": true,
+    "children": [
+      "client.js",
+      "client.js.map",
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/save-as-image/client.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292320",
+      "uid": "501",
+      "mode": "33188",
+      "size": "195064",
+      "mtimeNs": "1793983632569819747",
+      "ctimeNs": "1793983632569819747"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/save-as-image/client.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292321",
+      "uid": "501",
+      "mode": "33188",
+      "size": "400898",
+      "mtimeNs": "1793983632574654857",
+      "ctimeNs": "1793983632574654857"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/save-as-image/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292322",
+      "uid": "501",
+      "mode": "33188",
+      "size": "113",
+      "mtimeNs": "1793983632578703803",
+      "ctimeNs": "1793983632578703803"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/save-as-image/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292323",
+      "uid": "501",
+      "mode": "33188",
+      "size": "331",
+      "mtimeNs": "1793983632582603250",
+      "ctimeNs": "1793983632582603250"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/sidebar",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292324",
+      "uid": "501",
+      "mode": "16877",
+      "size": "192",
+      "mtimeNs": "1793983632601382776",
+      "ctimeNs": "1793983632601382776"
+    },
+    "nlink": "6",
+    "directory": true,
+    "children": [
+      "client.js",
+      "client.js.map",
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/sidebar/client.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292325",
+      "uid": "501",
+      "mode": "33188",
+      "size": "460643",
+      "mtimeNs": "1793983632587610609",
+      "ctimeNs": "1793983632587610609"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/sidebar/client.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292326",
+      "uid": "501",
+      "mode": "33188",
+      "size": "875174",
+      "mtimeNs": "1793983632593297217",
+      "ctimeNs": "1793983632593297217"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/sidebar/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292327",
+      "uid": "501",
+      "mode": "33188",
+      "size": "16837",
+      "mtimeNs": "1793983632597931078",
+      "ctimeNs": "1793983632597931078"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/sidebar/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292328",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37697",
+      "mtimeNs": "1793983632601484567",
+      "ctimeNs": "1793983632601484567"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/skins",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292329",
+      "uid": "501",
+      "mode": "16877",
+      "size": "192",
+      "mtimeNs": "1793983632624421956",
+      "ctimeNs": "1793983632624421956"
+    },
+    "nlink": "6",
+    "directory": true,
+    "children": [
+      "client.js",
+      "client.js.map",
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/skins/client.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292330",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1954522",
+      "mtimeNs": "1793983632608790003",
+      "ctimeNs": "1793983632608790003"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/skins/client.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292331",
+      "uid": "501",
+      "mode": "33188",
+      "size": "421229",
+      "mtimeNs": "1793983632615631274",
+      "ctimeNs": "1793983632615631274"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/skins/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292332",
+      "uid": "501",
+      "mode": "33188",
+      "size": "27669",
+      "mtimeNs": "1793983632620081636",
+      "ctimeNs": "1793983632620081636"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/skins/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292333",
+      "uid": "501",
+      "mode": "33188",
+      "size": "53522",
+      "mtimeNs": "1793983632624593830",
+      "ctimeNs": "1793983632624593830"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292334",
+      "uid": "501",
+      "mode": "16877",
+      "size": "320",
+      "mtimeNs": "1793983632657894646",
+      "ctimeNs": "1793983632657894646"
+    },
+    "nlink": "10",
+    "directory": true,
+    "children": [
+      "contract.js",
+      "contract.js.map",
+      "index.js",
+      "index.js.map",
+      "renderer.js",
+      "renderer.js.map",
+      "runtime.js",
+      "runtime.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/contract.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292335",
+      "uid": "501",
+      "mode": "33188",
+      "size": "23689",
+      "mtimeNs": "1793983632628647485",
+      "ctimeNs": "1793983632628647485"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/contract.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292336",
+      "uid": "501",
+      "mode": "33188",
+      "size": "44793",
+      "mtimeNs": "1793983632632352598",
+      "ctimeNs": "1793983632632352598"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292337",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3080",
+      "mtimeNs": "1793983632636552210",
+      "ctimeNs": "1793983632636552210"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292338",
+      "uid": "501",
+      "mode": "33188",
+      "size": "12340",
+      "mtimeNs": "1793983632640692865",
+      "ctimeNs": "1793983632640692865"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/renderer.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292339",
+      "uid": "501",
+      "mode": "33188",
+      "size": "68612",
+      "mtimeNs": "1793983632644767644",
+      "ctimeNs": "1793983632644767644"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/renderer.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292340",
+      "uid": "501",
+      "mode": "33188",
+      "size": "139101",
+      "mtimeNs": "1793983632649099797",
+      "ctimeNs": "1793983632649099797"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/runtime.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292341",
+      "uid": "501",
+      "mode": "33188",
+      "size": "132913",
+      "mtimeNs": "1793983632653963699",
+      "ctimeNs": "1793983632653963699"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/trusted-raycast/runtime.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292342",
+      "uid": "501",
+      "mode": "33188",
+      "size": "267702",
+      "mtimeNs": "1793983632658185686",
+      "ctimeNs": "1793983632658185686"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/tui",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292343",
+      "uid": "501",
+      "mode": "16877",
+      "size": "160",
+      "mtimeNs": "1793983632673205307",
+      "ctimeNs": "1793983632673205307"
+    },
+    "nlink": "5",
+    "directory": true,
+    "children": [
+      "cordis.patch.yml",
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/tui/cordis.patch.yml",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292344",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1378",
+      "mtimeNs": "1793983632662560298",
+      "ctimeNs": "1793983632662560298"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/tui/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292345",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1380",
+      "mtimeNs": "1793983632669639693",
+      "ctimeNs": "1793983632669639693"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/tui/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292346",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4611",
+      "mtimeNs": "1793983632673305057",
+      "ctimeNs": "1793983632673305057"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/preload.cjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292347",
+      "uid": "501",
+      "mode": "33188",
+      "size": "169003",
+      "mtimeNs": "1793983632677900460",
+      "ctimeNs": "1793983632677900460"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/preload.cjs.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292348",
+      "uid": "501",
+      "mode": "33188",
+      "size": "411812",
+      "mtimeNs": "1793983632682413946",
+      "ctimeNs": "1793983632682413946"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/release-package.json",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292349",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11121",
+      "mtimeNs": "1793983632686710516",
+      "ctimeNs": "1793983632686710516"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/splash.html",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292350",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1542616",
+      "mtimeNs": "1793983632693623995",
+      "ctimeNs": "1793983632693623995"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/tockteam.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292351",
+      "uid": "501",
+      "mode": "33188",
+      "size": "39590",
+      "mtimeNs": "1793983632698693896",
+      "ctimeNs": "1793983632698693896"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/tockteam.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292352",
+      "uid": "501",
+      "mode": "33188",
+      "size": "84212",
+      "mtimeNs": "1793983632702775801",
+      "ctimeNs": "1793983632702775801"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292353",
+      "uid": "501",
+      "mode": "16877",
+      "size": "224",
+      "mtimeNs": "1793983632813281548",
+      "ctimeNs": "1793983632813281548"
+    },
+    "nlink": "7",
+    "directory": true,
+    "children": [
+      "artifact.tar",
+      "build.json",
+      "child.mjs",
+      "google-translate.png",
+      "resolution.mjs"
+    ]
+  },
+  {
+    "path": "dist/trusted-raycast-can-i-use",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292354",
+      "uid": "501",
+      "mode": "16877",
+      "size": "224",
+      "mtimeNs": "1793983632740981935",
+      "ctimeNs": "1793983632740981935"
+    },
+    "nlink": "7",
+    "directory": true,
+    "children": [
+      "artifact.tar",
+      "build.json",
+      "can-i-use.png",
+      "child.mjs",
+      "resolution.mjs"
+    ]
+  },
+  {
+    "path": "dist/trusted-raycast-can-i-use/artifact.tar",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292355",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5954048",
+      "mtimeNs": "1793983632716767758",
+      "ctimeNs": "1793983632716767758"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-can-i-use/build.json",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292356",
+      "uid": "501",
+      "mode": "33188",
+      "size": "505",
+      "mtimeNs": "1793983632727476017",
+      "ctimeNs": "1793983632727476017"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-can-i-use/can-i-use.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292357",
+      "uid": "501",
+      "mode": "33188",
+      "size": "280686",
+      "mtimeNs": "1793983632731633213",
+      "ctimeNs": "1793983632731633213"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-can-i-use/child.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292358",
+      "uid": "501",
+      "mode": "33188",
+      "size": "265331",
+      "mtimeNs": "1793983632736430365",
+      "ctimeNs": "1793983632736430365"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-can-i-use/resolution.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292359",
+      "uid": "501",
+      "mode": "33188",
+      "size": "662",
+      "mtimeNs": "1793983632741079351",
+      "ctimeNs": "1793983632741079351"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-kaomoji",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292360",
+      "uid": "501",
+      "mode": "16877",
+      "size": "224",
+      "mtimeNs": "1793983632773378919",
+      "ctimeNs": "1793983632773378919"
+    },
+    "nlink": "7",
+    "directory": true,
+    "children": [
+      "artifact.tar",
+      "build.json",
+      "child.mjs",
+      "kaomoji-search.png",
+      "resolution.mjs"
+    ]
+  },
+  {
+    "path": "dist/trusted-raycast-kaomoji/artifact.tar",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292361",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5118976",
+      "mtimeNs": "1793983632752054026",
+      "ctimeNs": "1793983632752054026"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-kaomoji/build.json",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292362",
+      "uid": "501",
+      "mode": "33188",
+      "size": "510",
+      "mtimeNs": "1793983632760774749",
+      "ctimeNs": "1793983632760774749"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-kaomoji/child.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292363",
+      "uid": "501",
+      "mode": "33188",
+      "size": "337975",
+      "mtimeNs": "1793983632765288986",
+      "ctimeNs": "1793983632765288986"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292364",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11912",
+      "mtimeNs": "1793983632769548973",
+      "ctimeNs": "1793983632769548973"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast-kaomoji/resolution.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292365",
+      "uid": "501",
+      "mode": "33188",
+      "size": "662",
+      "mtimeNs": "1793983632773476086",
+      "ctimeNs": "1793983632773476086"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast/artifact.tar",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292366",
+      "uid": "501",
+      "mode": "33188",
+      "size": "9031680",
+      "mtimeNs": "1793983632789788744",
+      "ctimeNs": "1793983632789788744"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast/build.json",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292371",
+      "uid": "501",
+      "mode": "33188",
+      "size": "516",
+      "mtimeNs": "1793983632800396087",
+      "ctimeNs": "1793983632800396087"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast/child.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292372",
+      "uid": "501",
+      "mode": "33188",
+      "size": "423777",
+      "mtimeNs": "1793983632805418780",
+      "ctimeNs": "1793983632805418780"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast/google-translate.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292373",
+      "uid": "501",
+      "mode": "33188",
+      "size": "51950",
+      "mtimeNs": "1793983632809825142",
+      "ctimeNs": "1793983632809825142"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/trusted-raycast/resolution.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292374",
+      "uid": "501",
+      "mode": "33188",
+      "size": "662",
+      "mtimeNs": "1793983632813366673",
+      "ctimeNs": "1793983632813366673"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292375",
+      "uid": "501",
+      "mode": "16877",
+      "size": "352",
+      "mtimeNs": "1793983632863805811",
+      "ctimeNs": "1793983632863805811"
+    },
+    "nlink": "11",
+    "directory": true,
+    "children": [
+      "api.mjs",
+      "applications-helper",
+      "build-recovery-worker.mjs",
+      "build-storage-worker.mjs",
+      "child.mjs",
+      "clipboard-native.node",
+      "clipboard-preparer.mjs",
+      "menu-native.node",
+      "third-party-notices"
+    ]
+  },
+  {
+    "path": "dist/user-raycast-alert-preload.cjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292376",
+      "uid": "501",
+      "mode": "33188",
+      "size": "18873",
+      "mtimeNs": "1793983632817508077",
+      "ctimeNs": "1793983632817508077"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast-alert-preload.cjs.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292377",
+      "uid": "501",
+      "mode": "33188",
+      "size": "47863",
+      "mtimeNs": "1793983632821481231",
+      "ctimeNs": "1793983632821481231"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/api.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292378",
+      "uid": "501",
+      "mode": "33188",
+      "size": "199435",
+      "mtimeNs": "1793983632825750885",
+      "ctimeNs": "1793983632825750885"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/applications-helper",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292381",
+      "uid": "501",
+      "mode": "33261",
+      "size": "147328",
+      "mtimeNs": "1793983632830081372",
+      "ctimeNs": "1793983632830081372"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/build-recovery-worker.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292382",
+      "uid": "501",
+      "mode": "33188",
+      "size": "83345",
+      "mtimeNs": "1793983632834764608",
+      "ctimeNs": "1793983632834764608"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/build-storage-worker.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292383",
+      "uid": "501",
+      "mode": "33188",
+      "size": "66102",
+      "mtimeNs": "1793983632838628429",
+      "ctimeNs": "1793983632838628429"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/child.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292384",
+      "uid": "501",
+      "mode": "33188",
+      "size": "779460",
+      "mtimeNs": "1793983632844030288",
+      "ctimeNs": "1793983632844030288"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/clipboard-native.node",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292385",
+      "uid": "501",
+      "mode": "33261",
+      "size": "184952",
+      "mtimeNs": "1793983632849222980",
+      "ctimeNs": "1793983632849222980"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/clipboard-preparer.mjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292386",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1450",
+      "mtimeNs": "1793983632853393676",
+      "ctimeNs": "1793983632853393676"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/menu-native.node",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292387",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1226224",
+      "mtimeNs": "1793983632859322450",
+      "ctimeNs": "1793983632859322450"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292388",
+      "uid": "501",
+      "mode": "16877",
+      "size": "1632",
+      "mtimeNs": "1793983633057444555",
+      "ctimeNs": "1793983633057444555"
+    },
+    "nlink": "51",
+    "directory": true,
+    "children": [
+      "_nodable_entities.LICENSE",
+      "character-entities@2.0.2.LICENSE",
+      "color-convert@2.0.1.LICENSE",
+      "color-name@1.1.4.LICENSE",
+      "color-string@1.9.1.LICENSE",
+      "color@4.2.3.LICENSE",
+      "decode-named-character-reference@1.3.0.LICENSE",
+      "devlop@1.1.0.LICENSE",
+      "fast-xml-builder.LICENSE",
+      "fast-xml-parser.LICENSE",
+      "inventory.json",
+      "is-arrayish@0.3.4.LICENSE",
+      "longest-streak@3.1.0.LICENSE",
+      "lucide.LICENSE",
+      "markdown-table@3.0.4.LICENSE",
+      "mdast-util-from-markdown@2.0.3.LICENSE",
+      "mdast-util-gfm-table@2.0.0.LICENSE",
+      "mdast-util-phrasing@4.1.0.LICENSE",
+      "mdast-util-to-markdown@2.1.2.LICENSE",
+      "mdast-util-to-string@4.0.0.LICENSE",
+      "micromark-core-commonmark@2.0.3.LICENSE",
+      "micromark-extension-gfm-table@2.1.1.LICENSE",
+      "micromark-factory-destination@2.0.1.LICENSE",
+      "micromark-factory-label@2.0.1.LICENSE",
+      "micromark-factory-space@2.0.1.LICENSE",
+      "micromark-factory-title@2.0.1.LICENSE",
+      "micromark-factory-whitespace@2.0.1.LICENSE",
+      "micromark-util-character@2.1.1.LICENSE",
+      "micromark-util-chunked@2.0.1.LICENSE",
+      "micromark-util-classify-character@2.0.1.LICENSE",
+      "micromark-util-combine-extensions@2.0.1.LICENSE",
+      "micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+      "micromark-util-decode-string@2.0.1.LICENSE",
+      "micromark-util-encode@2.0.1.LICENSE",
+      "micromark-util-html-tag-name@2.0.1.LICENSE",
+      "micromark-util-normalize-identifier@2.0.1.LICENSE",
+      "micromark-util-resolve-all@2.0.1.LICENSE",
+      "micromark-util-sanitize-uri@2.0.1.LICENSE",
+      "micromark-util-subtokenize@2.1.0.LICENSE",
+      "micromark@4.0.2.LICENSE",
+      "path-expression-matcher.LICENSE",
+      "raycast-builtin-image-provenance.json",
+      "simple-swizzle@0.2.4.LICENSE",
+      "strnum.LICENSE",
+      "unist-util-is@6.0.1.LICENSE",
+      "unist-util-stringify-position@4.0.0.LICENSE",
+      "unist-util-visit-parents@6.0.2.LICENSE",
+      "unist-util-visit@5.1.0.LICENSE",
+      "zwitch@2.0.4.LICENSE"
+    ]
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292389",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1381",
+      "mtimeNs": "1793983632864434142",
+      "ctimeNs": "1793983632864434142"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292390",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1099",
+      "mtimeNs": "1793983632868480463",
+      "ctimeNs": "1793983632868480463"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292391",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1087",
+      "mtimeNs": "1793983632872447910",
+      "ctimeNs": "1793983632872447910"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292392",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1085",
+      "mtimeNs": "1793983632876324315",
+      "ctimeNs": "1793983632876324315"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292393",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1082",
+      "mtimeNs": "1793983632880320927",
+      "ctimeNs": "1793983632880320927"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292394",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1059",
+      "mtimeNs": "1793983632884390248",
+      "ctimeNs": "1793983632884390248"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292395",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1094",
+      "mtimeNs": "1793983632888413319",
+      "ctimeNs": "1793983632888413319"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292396",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1099",
+      "mtimeNs": "1793983632892544473",
+      "ctimeNs": "1793983632892544473"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292397",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1077",
+      "mtimeNs": "1793983632896323837",
+      "ctimeNs": "1793983632896323837"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292398",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1073",
+      "mtimeNs": "1793983632900367825",
+      "ctimeNs": "1793983632900367825"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/inventory.json",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292399",
+      "uid": "501",
+      "mode": "33188",
+      "size": "13306",
+      "mtimeNs": "1793983632904448937",
+      "ctimeNs": "1793983632904448937"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292400",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1077",
+      "mtimeNs": "1793983632909937546",
+      "ctimeNs": "1793983632909937546"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292401",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1106",
+      "mtimeNs": "1793983632913438660",
+      "ctimeNs": "1793983632913438660"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/lucide.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292402",
+      "uid": "501",
+      "mode": "33188",
+      "size": "880",
+      "mtimeNs": "1793983632917588439",
+      "ctimeNs": "1793983632917588439"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292403",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1094",
+      "mtimeNs": "1793983632921346261",
+      "ctimeNs": "1793983632921346261"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292404",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1094",
+      "mtimeNs": "1793983632925440165",
+      "ctimeNs": "1793983632925440165"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292405",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1099",
+      "mtimeNs": "1793983632929313445",
+      "ctimeNs": "1793983632929313445"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292406",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1150",
+      "mtimeNs": "1793983632933354974",
+      "ctimeNs": "1793983632933354974"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292407",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1094",
+      "mtimeNs": "1793983632937467212",
+      "ctimeNs": "1793983632937467212"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292408",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1099",
+      "mtimeNs": "1793983632941337492",
+      "ctimeNs": "1793983632941337492"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292409",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1094",
+      "mtimeNs": "1793983632945803770",
+      "ctimeNs": "1793983632945803770"
+    },
+    "nlink": "1"
+  }
+]

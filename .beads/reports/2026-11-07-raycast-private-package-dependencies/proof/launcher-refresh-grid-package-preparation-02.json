@@ -1,0 +1,69 @@
+{
+  "schema": "refresh-grid-private-package-preparation/v2",
+  "previousUnacceptedScope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-01.json",
+    "bytes": 20989,
+    "sha256": "f818ad1931026b8c8f176ea90f4a549326a63eab1d34aee230eeb9917f740ef1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524996620",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20989",
+      "mtimeNs": "1793981600042761464",
+      "ctimeNs": "1793981600042761464"
+    }
+  },
+  "clone": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-app-clone-02.json",
+    "bytes": 57168,
+    "sha256": "206f10723660e5fa49a471b30a1f1981bfb36f8be6153561d95a8aa952d2e5f8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292456",
+      "uid": "501",
+      "mode": "33152",
+      "size": "57168",
+      "mtimeNs": "1793983633164402646",
+      "ctimeNs": "1793983633164402646"
+    }
+  },
+  "scopePin": {
+    "name": "launcher-refresh-grid-package-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-02.json",
+    "bytes": 21162,
+    "sha256": "b3b150a04a1e2ccfb817f204f46ae4812065d19ce2cfb30ac46d98208dbb6e6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292756",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21162",
+      "mtimeNs": "1793983995156499132",
+      "ctimeNs": "1793983995156499132"
+    }
+  },
+  "wrapperPin": {
+    "name": "launcher-refresh-grid-package-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-launch-02.mjs",
+    "bytes": 11056,
+    "sha256": "47699fd40236a7cf54afcf2ad53f7b9da3c517934a44909eef6d66639e8fbf74",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292757",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11056",
+      "mtimeNs": "1793983995160299621",
+      "ctimeNs": "1793983995160299621"
+    }
+  },
+  "project": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7",
+  "configOnlyAcceptedPathRebindings": true,
+  "shortAlphanumericTemporaryRoots": true,
+  "workerAndControllerUnchanged": true,
+  "runtimeDependenciesNotInstalledOrChanged": true,
+  "actualPackageBuildStarted": false,
+  "signOrAppLaunch": false,
+  "wholeGoalComplete": false
+}

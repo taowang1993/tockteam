@@ -1,0 +1,60 @@
+{
+  "schema": "private-package-publication-independent-review/v1",
+  "target": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-private-package-dependencies",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reportPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-private-package-dependencies/report.md",
+    "bytes": 5385,
+    "sha256": "7d44dc047a93b159475a23eaf31983b133a4c341a2dcb8dd9bc23139cdf25b74"
+  },
+  "publicationInputsPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-private-package-dependencies/publication-inputs.json",
+    "bytes": 31632,
+    "sha256": "ce7f2bd924c8c095ab6218345b62cd5d978f95c3830b220ae43e918c83c80ef5"
+  },
+  "checksumsPin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-07-raycast-private-package-dependencies/SHA256SUMS",
+    "bytes": 6057,
+    "sha256": "ca51655f2d75ccc97d3da581a1a4787659c681dc0d10ff6706ac93f94bdf7241"
+  },
+  "correctionReceiptPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-package-publication-review-correction-01.json",
+    "bytes": 34869,
+    "sha256": "51d45c58e245951d446b502cd37daece9ae1b0d2ab96ceeee052fe3bf117155c"
+  },
+  "assemblyReceiptPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-package-publication-assembly-01.json",
+    "sha256": "fb88b265bba7bbfca15ead215f4ac278f59abe59ceaa7ba9a7ac10a1b0afe6ce"
+  },
+  "publicationGo": true,
+  "materialFindings": 0,
+  "allThreeReferencesApplied": true,
+  "checks": {
+    "correctedReportUsesObservedBuildAndArchiveOutcome": true,
+    "twoFindingsAndTheirFixesAreAccuratelyQualified": true,
+    "packageStaticAndSigningReceiptsSupportClaims": true,
+    "npmRedactionExplanationMatchesPinnedPrimarySourcesAndDiagnostics": true,
+    "actualAppEvidenceIsClearlySeparateFromPackageAcceptance": true,
+    "scopeAndFiniteGoalLimitsAreClear": true,
+    "publicationContains54Files3034486Bytes": true,
+    "publicationInputsBind51SourceFilesAndReport": true,
+    "all53Sha256SumEntriesVerify": true,
+    "correctionReceiptRecordsOnlyThreePublicationMetadataChanges": true,
+    "wholeGoalComplete": false
+  },
+  "details": [
+    "The revised report now describes the observed result: the real package build completed and its actual archive included all ten direct dependencies despite separate npm diagnostics exiting 1. It no longer claims the published collector source explicitly handles the subprocess exit status.",
+    "The final report agrees with package02 static inspection and signing03 evidence: 3,895 archive paths, 152 first-party members, ten dependencies, the three expected changed descriptors, successful ad hoc signature verification, and a 233,157-file full bundle seal. The UUID-redaction diagnosis is supported by the retained npm diagnostics and pinned npm display/redaction source; the scope-pin correction is supported by controller03 and its review record.",
+    "The corrected publication has 54 files and 3,034,486 bytes. Its 53 SHA256SUMS entries all verified. The correction receipt binds the current file pins and records unchanged raw evidence bodies."
+  ],
+  "remaining": [
+    "This publication covers finite private packaging and ad hoc signing only. It does not claim notarization, release readiness, system installation, or completion of the 37 groups / 131 clauses. Actual-app verification is maintained separately."
+  ],
+  "reviewLimits": [
+    "All three review perspectives were applied. I did not rerun producers, signing, builds, tests, app launches, or process queries."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "private-sign-native-tool-history/v1",
+  "session": 37413,
+  "started": {
+    "chunk_id": "c2c59c",
+    "wall_time_seconds": 1.002159834,
+    "session_id": 37413,
+    "original_token_count": 160,
+    "output": "{\"phase\":\"private-adhoc-sign-worker-starting\",\"started\":{\"name\":\"launcher-refresh-grid-package-sign-started-03.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-started-03.json\",\"bytes\":1096,\"sha256\":\"7f7d3192517ddf0b3bc115be0f9b2d5e730f0b9279a6060bb0ea5d7164004710\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525586448\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1096\",\"mtimeNs\":\"1793984973086473794\",\"ctimeNs\":\"1793984973086473794\"}}}\n{\"phase\":\"signing-preflight-seal\",\"app\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app\"}\n"
+  },
+  "polls": [
+    {
+      "chunk_id": "a0ac86",
+      "wall_time_seconds": 5.00302,
+      "session_id": 37413,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "34b3db",
+      "wall_time_seconds": 5.002384625,
+      "session_id": 37413,
+      "original_token_count": 39,
+      "output": "{\"phase\":\"adhoc-signing\",\"app\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app\"}\n"
+    },
+    {
+      "chunk_id": "6dac1d",
+      "wall_time_seconds": 5.002912458,
+      "session_id": 37413,
+      "original_token_count": 42,
+      "output": "{\"phase\":\"verifying-adhoc-signature\",\"app\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app\"}\n"
+    },
+    {
+      "chunk_id": "2c046f",
+      "wall_time_seconds": 0.000006291,
+      "exit_code": 0,
+      "original_token_count": 361,
+      "output": "{\"phase\":\"private-package-signed-and-sealed\",\"proofPin\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/result.json\",\"bytes\":2878,\"sha256\":\"15f557876d043b5dd54fe47555a60e7ced956c1b333364e0d46a69c1cae3ac39\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525586549\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2878\",\"mtimeNs\":\"1793985117742819693\",\"ctimeNs\":\"1793985117742819693\"}},\"signing\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/signing-result.json\",\"bytes\":1215,\"sha256\":\"30e2353d5d57c59b9e06f6773212f4de78eb2885e3c06fd3df90967b1cb022c3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525586548\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1215\",\"mtimeNs\":\"1793985117738748745\",\"ctimeNs\":\"1793985117738748745\"}},\"bundle\":{\"schemaVersion\":1,\"sha256\":\"960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8\",\"files\":233157,\"directories\":41012,\"symlinks\":18845,\"bytes\":3101943222}}\n{\"phase\":\"private-adhoc-sign-supervision-terminal\",\"complete\":true,\"terminal\":{\"name\":\"launcher-refresh-grid-package-sign-terminal-03.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-terminal-03.json\",\"bytes\":1824,\"sha256\":\"cd3f89d1ab0c1af7e44901a5cce11517c33d861a10789a3e1e86cc5aa09477b2\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525586552\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"1824\",\"mtimeNs\":\"1793985118088622175\",\"ctimeNs\":\"1793985118088622175\"}}}\n"
+    }
+  ],
+  "terminalExitCode": 0,
+  "retired": true,
+  "neverQueryAgain": true
+}

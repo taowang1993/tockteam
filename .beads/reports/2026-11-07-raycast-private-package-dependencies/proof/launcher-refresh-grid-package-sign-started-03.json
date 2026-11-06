@@ -1,0 +1,35 @@
+{
+  "requestPin": {
+    "name": "launcher-refresh-grid-package-sign-request-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-request-02.json",
+    "bytes": 2584,
+    "sha256": "838dc179614199a74c25e04ae9a11e0b9e8211066f7eddf9003aa6902a7992bb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586167",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2584",
+      "mtimeNs": "1793984599079060920",
+      "ctimeNs": "1793984599079060920"
+    }
+  },
+  "review": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-review-03.json",
+    "bytes": 3656,
+    "sha256": "187ce9485297d48609d46770c67fd4f9bb8c3fa33a93a1ac1885962fb4df637c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586445",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3656",
+      "mtimeNs": "1793984962025500003",
+      "ctimeNs": "1793984962025500003"
+    }
+  },
+  "startedAt": "2026-11-06T17:09:33.085Z",
+  "adHocOnly": true,
+  "appLaunched": false,
+  "installed": false
+}

@@ -1,0 +1,59 @@
+{
+  "scopePin": {
+    "name": "launcher-refresh-grid-package-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-02.json",
+    "bytes": 21162,
+    "sha256": "b3b150a04a1e2ccfb817f204f46ae4812065d19ce2cfb30ac46d98208dbb6e6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292756",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21162",
+      "mtimeNs": "1793983995156499132",
+      "ctimeNs": "1793983995156499132"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524647987",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793955579665857812",
+      "ctimeNs": "1793955579665857812"
+    }
+  },
+  "reviewPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-independent-review-02.json",
+    "bytes": 3818,
+    "sha256": "174f2e50578ad6ab7233be8f9fe2f8e28cdd137eef587dd855ef00d4e7c24b7e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292869",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3818",
+      "mtimeNs": "1793984325647174698",
+      "ctimeNs": "1793984325647174698"
+    }
+  },
+  "project": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7",
+  "cloneBefore": {
+    "files": 216,
+    "directories": 22,
+    "symlinks": 1,
+    "fileBytes": 66973027,
+    "metadataRecords": 239,
+    "metadataSha256": "da7f7021f03f82f57aa3424bccf43c4fc1fe73578cf1ad68d7c0af91cacd38c0",
+    "allBodiesAndFullF7Matched": true
+  },
+  "startedAt": "2026-11-06T16:59:33.210Z",
+  "packageBuildOnly": true,
+  "appLaunched": false,
+  "activeAtThisObservationOnly": true
+}

@@ -1,0 +1,1451 @@
+[
+  {
+    "path": ".",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292204",
+      "uid": "501",
+      "mode": "16832",
+      "size": "352",
+      "mtimeNs": "1793983633097134101",
+      "ctimeNs": "1793983633097134101"
+    },
+    "nlink": "11",
+    "directory": true,
+    "children": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "assets",
+      "bin",
+      "client.d.ts",
+      "dist",
+      "host.d.ts",
+      "node_modules",
+      "package.json"
+    ]
+  },
+  {
+    "path": "LICENSE",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292205",
+      "uid": "501",
+      "mode": "33188",
+      "size": "579",
+      "mtimeNs": "1793983632084910847",
+      "ctimeNs": "1793983632084910847"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292206",
+      "uid": "501",
+      "mode": "33188",
+      "size": "22386",
+      "mtimeNs": "1793983632090221289",
+      "ctimeNs": "1793983632090221289"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "assets",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292207",
+      "uid": "501",
+      "mode": "16877",
+      "size": "128",
+      "mtimeNs": "1793983632098085932",
+      "ctimeNs": "1793983632098085932"
+    },
+    "nlink": "4",
+    "directory": true,
+    "children": [
+      "TockTeam-Desktop.icns",
+      "icons"
+    ]
+  },
+  {
+    "path": "assets/TockTeam-Desktop.icns",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292208",
+      "uid": "501",
+      "mode": "33188",
+      "size": "239630",
+      "mtimeNs": "1793983632094316485",
+      "ctimeNs": "1793983632094316485"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "assets/icons",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292209",
+      "uid": "501",
+      "mode": "16877",
+      "size": "96",
+      "mtimeNs": "1793983632098206056",
+      "ctimeNs": "1793983632098206056"
+    },
+    "nlink": "3",
+    "directory": true,
+    "children": [
+      "512x512.png"
+    ]
+  },
+  {
+    "path": "assets/icons/512x512.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292210",
+      "uid": "501",
+      "mode": "33188",
+      "size": "23740",
+      "mtimeNs": "1793983632098293848",
+      "ctimeNs": "1793983632098293848"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "bin",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292211",
+      "uid": "501",
+      "mode": "16877",
+      "size": "128",
+      "mtimeNs": "1793983632107120821",
+      "ctimeNs": "1793983632107120821"
+    },
+    "nlink": "4",
+    "directory": true,
+    "children": [
+      "tockteam",
+      "tockteam.cmd"
+    ]
+  },
+  {
+    "path": "bin/tockteam",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292212",
+      "uid": "501",
+      "mode": "33261",
+      "size": "859",
+      "mtimeNs": "1793983632103254208",
+      "ctimeNs": "1793983632103254208"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "bin/tockteam.cmd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292213",
+      "uid": "501",
+      "mode": "33188",
+      "size": "563",
+      "mtimeNs": "1793983632107272279",
+      "ctimeNs": "1793983632107272279"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "client.d.ts",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292214",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3197",
+      "mtimeNs": "1793983632111346892",
+      "ctimeNs": "1793983632111346892"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292215",
+      "uid": "501",
+      "mode": "16877",
+      "size": "1152",
+      "mtimeNs": "1793983633065532031",
+      "ctimeNs": "1793983633065532031"
+    },
+    "nlink": "36",
+    "directory": true,
+    "children": [
+      "client-api.js",
+      "client-api.js.map",
+      "client.js",
+      "client.js.map",
+      "cordis.patch.yml",
+      "host.js",
+      "host.js.map",
+      "launcher-assets",
+      "launcher-preload.cjs",
+      "launcher-preload.cjs.map",
+      "launcher.css",
+      "launcher.html",
+      "launcher.js",
+      "launcher.js.map",
+      "main.js",
+      "main.js.map",
+      "plugin.js",
+      "plugin.js.map",
+      "plugins",
+      "preload.cjs",
+      "preload.cjs.map",
+      "release-package.json",
+      "splash.html",
+      "tockteam.js",
+      "tockteam.js.map",
+      "trusted-raycast",
+      "trusted-raycast-can-i-use",
+      "trusted-raycast-kaomoji",
+      "user-raycast",
+      "user-raycast-alert-preload.cjs",
+      "user-raycast-alert-preload.cjs.map",
+      "web",
+      "web.js",
+      "web.js.map"
+    ]
+  },
+  {
+    "path": "dist/client-api.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292216",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1785",
+      "mtimeNs": "1793983632115458962",
+      "ctimeNs": "1793983632115458962"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/client-api.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292217",
+      "uid": "501",
+      "mode": "33188",
+      "size": "6344",
+      "mtimeNs": "1793983632119330034",
+      "ctimeNs": "1793983632119330034"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/client.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292218",
+      "uid": "501",
+      "mode": "33188",
+      "size": "669587",
+      "mtimeNs": "1793983632124494102",
+      "ctimeNs": "1793983632124494102"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/client.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292219",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1277836",
+      "mtimeNs": "1793983632130240001",
+      "ctimeNs": "1793983632130240001"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/cordis.patch.yml",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292220",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1706",
+      "mtimeNs": "1793983632134846320",
+      "ctimeNs": "1793983632134846320"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/host.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292221",
+      "uid": "501",
+      "mode": "33188",
+      "size": "6448",
+      "mtimeNs": "1793983632138221601",
+      "ctimeNs": "1793983632138221601"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/host.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292222",
+      "uid": "501",
+      "mode": "33188",
+      "size": "30670",
+      "mtimeNs": "1793983632142362089",
+      "ctimeNs": "1793983632142362089"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292223",
+      "uid": "501",
+      "mode": "16877",
+      "size": "2176",
+      "mtimeNs": "1793983632409222444",
+      "ctimeNs": "1793983632409222444"
+    },
+    "nlink": "68",
+    "directory": true,
+    "children": [
+      "appearance-switcher-dark.png",
+      "appearance-switcher-light.png",
+      "application-linux-generic.png",
+      "application-linux.png",
+      "application-macos-generic.png",
+      "application-macos.png",
+      "application-windows-dark.png",
+      "application-windows-generic.png",
+      "application-windows-light.png",
+      "base64-conversion.png",
+      "browser-arc.png",
+      "browser-bookmarks.png",
+      "browser-brave-browser.png",
+      "browser-firefox.png",
+      "browser-google-chrome.png",
+      "browser-microsoft-edge.png",
+      "browser-yandex.svg",
+      "browser-zen.png",
+      "calculator.png",
+      "color-converter.png",
+      "control-panel.png",
+      "currency-conversion.png",
+      "custom-web-search.svg",
+      "deepl-translator.svg",
+      "file-search-folder.png",
+      "jetbrains-toolbox.png",
+      "password-generator.png",
+      "quick-formatter.png",
+      "rowland-texteditor.png",
+      "simple-file-search-linux.png",
+      "simple-file-search-macos.png",
+      "simple-file-search-windows.ico",
+      "simple-file-search.png",
+      "system-command-linux.png",
+      "system-command-macos-lock-dark.png",
+      "system-command-macos-lock-light.png",
+      "system-command-macos-logout-dark.png",
+      "system-command-macos-logout-light.png",
+      "system-command-macos-restart-dark.png",
+      "system-command-macos-restart-light.png",
+      "system-command-macos-shutdown-dark.png",
+      "system-command-macos-shutdown-light.png",
+      "system-command-macos-sleep-dark.png",
+      "system-command-macos-sleep-light.png",
+      "system-command-macos.png",
+      "system-command-trash.png",
+      "system-command-windows.png",
+      "system-settings-macos.png",
+      "system-settings-windows.png",
+      "terminal-command-prompt.png",
+      "terminal-iterm.png",
+      "terminal-macos.png",
+      "terminal-powershell-core.svg",
+      "terminal-powershell.png",
+      "terminal-windows.png",
+      "terminal-wsl.png",
+      "tockteam-logo.svg",
+      "ueli-command-dark.png",
+      "ueli-command-light.png",
+      "uuid-generator.png",
+      "vscode-file.png",
+      "vscode.png",
+      "web-search-duckduckgo.svg",
+      "web-search-google.png",
+      "web-search.png",
+      "workflow.png"
+    ]
+  },
+  {
+    "path": "dist/launcher-assets/appearance-switcher-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292224",
+      "uid": "501",
+      "mode": "33188",
+      "size": "61008",
+      "mtimeNs": "1793983632146162911",
+      "ctimeNs": "1793983632146162911"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/appearance-switcher-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292225",
+      "uid": "501",
+      "mode": "33188",
+      "size": "91898",
+      "mtimeNs": "1793983632150298190",
+      "ctimeNs": "1793983632150298190"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/application-linux-generic.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292226",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1085",
+      "mtimeNs": "1793983632154105470",
+      "ctimeNs": "1793983632154105470"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/application-linux.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292227",
+      "uid": "501",
+      "mode": "33188",
+      "size": "6362",
+      "mtimeNs": "1793983632157038961",
+      "ctimeNs": "1793983632157038961"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/application-macos-generic.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292228",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5879",
+      "mtimeNs": "1793983632160141201",
+      "ctimeNs": "1793983632160141201"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/application-macos.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292229",
+      "uid": "501",
+      "mode": "33188",
+      "size": "722220",
+      "mtimeNs": "1793983632164727187",
+      "ctimeNs": "1793983632164727187"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/application-windows-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292230",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1141",
+      "mtimeNs": "1793983632168323760",
+      "ctimeNs": "1793983632168323760"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/application-windows-generic.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292231",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1600",
+      "mtimeNs": "1793983632172140790",
+      "ctimeNs": "1793983632172140790"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/application-windows-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292232",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1319",
+      "mtimeNs": "1793983632178143772",
+      "ctimeNs": "1793983632178143772"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/base64-conversion.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292233",
+      "uid": "501",
+      "mode": "33188",
+      "size": "36549",
+      "mtimeNs": "1793983632182145468",
+      "ctimeNs": "1793983632182145468"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-arc.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292234",
+      "uid": "501",
+      "mode": "33188",
+      "size": "279969",
+      "mtimeNs": "1793983632186353913",
+      "ctimeNs": "1793983632186353913"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-bookmarks.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292235",
+      "uid": "501",
+      "mode": "33188",
+      "size": "8245",
+      "mtimeNs": "1793983632190321735",
+      "ctimeNs": "1793983632190321735"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-brave-browser.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292236",
+      "uid": "501",
+      "mode": "33188",
+      "size": "252588",
+      "mtimeNs": "1793983632194366806",
+      "ctimeNs": "1793983632194366806"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-firefox.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292237",
+      "uid": "501",
+      "mode": "33188",
+      "size": "453633",
+      "mtimeNs": "1793983632198614626",
+      "ctimeNs": "1793983632198614626"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-google-chrome.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292238",
+      "uid": "501",
+      "mode": "33188",
+      "size": "595882",
+      "mtimeNs": "1793983632202731655",
+      "ctimeNs": "1793983632202731655"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-microsoft-edge.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292239",
+      "uid": "501",
+      "mode": "33188",
+      "size": "438734",
+      "mtimeNs": "1793983632207409766",
+      "ctimeNs": "1793983632207409766"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-yandex.svg",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292240",
+      "uid": "501",
+      "mode": "33188",
+      "size": "598",
+      "mtimeNs": "1793983632211724295",
+      "ctimeNs": "1793983632211724295"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/browser-zen.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292241",
+      "uid": "501",
+      "mode": "33188",
+      "size": "117385",
+      "mtimeNs": "1793983632215383658",
+      "ctimeNs": "1793983632215383658"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/calculator.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292242",
+      "uid": "501",
+      "mode": "33188",
+      "size": "20266",
+      "mtimeNs": "1793983632219313396",
+      "ctimeNs": "1793983632219313396"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/color-converter.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292243",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2014",
+      "mtimeNs": "1793983632223200218",
+      "ctimeNs": "1793983632223200218"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/control-panel.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292244",
+      "uid": "501",
+      "mode": "33188",
+      "size": "6555",
+      "mtimeNs": "1793983632227287205",
+      "ctimeNs": "1793983632227287205"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/currency-conversion.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292245",
+      "uid": "501",
+      "mode": "33188",
+      "size": "18669",
+      "mtimeNs": "1793983632231217318",
+      "ctimeNs": "1793983632231217318"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/custom-web-search.svg",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292246",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3429",
+      "mtimeNs": "1793983632235384681",
+      "ctimeNs": "1793983632235384681"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/deepl-translator.svg",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292247",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1629",
+      "mtimeNs": "1793983632239353711",
+      "ctimeNs": "1793983632239353711"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/file-search-folder.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292248",
+      "uid": "501",
+      "mode": "33188",
+      "size": "699984",
+      "mtimeNs": "1793983632243736947",
+      "ctimeNs": "1793983632243736947"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/jetbrains-toolbox.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292249",
+      "uid": "501",
+      "mode": "33188",
+      "size": "16092",
+      "mtimeNs": "1793983632247487977",
+      "ctimeNs": "1793983632247487977"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/password-generator.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292250",
+      "uid": "501",
+      "mode": "33188",
+      "size": "629371",
+      "mtimeNs": "1793983632251944922",
+      "ctimeNs": "1793983632251944922"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/quick-formatter.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292251",
+      "uid": "501",
+      "mode": "33188",
+      "size": "611637",
+      "mtimeNs": "1793983632255940868",
+      "ctimeNs": "1793983632255940868"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/rowland-texteditor.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292252",
+      "uid": "501",
+      "mode": "33188",
+      "size": "217948",
+      "mtimeNs": "1793983632259680732",
+      "ctimeNs": "1793983632259680732"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/simple-file-search-linux.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292253",
+      "uid": "501",
+      "mode": "33188",
+      "size": "564",
+      "mtimeNs": "1793983632263344179",
+      "ctimeNs": "1793983632263344179"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/simple-file-search-macos.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292254",
+      "uid": "501",
+      "mode": "33188",
+      "size": "698145",
+      "mtimeNs": "1793983632267917623",
+      "ctimeNs": "1793983632267917623"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/simple-file-search-windows.ico",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292255",
+      "uid": "501",
+      "mode": "33188",
+      "size": "16958",
+      "mtimeNs": "1793983632272785317",
+      "ctimeNs": "1793983632272785317"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/simple-file-search.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292256",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1504",
+      "mtimeNs": "1793983632276284640",
+      "ctimeNs": "1793983632276284640"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-linux.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292257",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2260",
+      "mtimeNs": "1793983632280203878",
+      "ctimeNs": "1793983632280203878"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-lock-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292258",
+      "uid": "501",
+      "mode": "33188",
+      "size": "782",
+      "mtimeNs": "1793983632284130616",
+      "ctimeNs": "1793983632284130616"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-lock-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292259",
+      "uid": "501",
+      "mode": "33188",
+      "size": "748",
+      "mtimeNs": "1793983632288183187",
+      "ctimeNs": "1793983632288183187"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-logout-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292260",
+      "uid": "501",
+      "mode": "33188",
+      "size": "802",
+      "mtimeNs": "1793983632292290049",
+      "ctimeNs": "1793983632292290049"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-logout-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292261",
+      "uid": "501",
+      "mode": "33188",
+      "size": "761",
+      "mtimeNs": "1793983632296333995",
+      "ctimeNs": "1793983632296333995"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-restart-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292262",
+      "uid": "501",
+      "mode": "33188",
+      "size": "718",
+      "mtimeNs": "1793983632300074692",
+      "ctimeNs": "1793983632300074692"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-restart-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292263",
+      "uid": "501",
+      "mode": "33188",
+      "size": "697",
+      "mtimeNs": "1793983632304215971",
+      "ctimeNs": "1793983632304215971"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-shutdown-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292264",
+      "uid": "501",
+      "mode": "33188",
+      "size": "730",
+      "mtimeNs": "1793983632308284542",
+      "ctimeNs": "1793983632308284542"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-shutdown-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292265",
+      "uid": "501",
+      "mode": "33188",
+      "size": "731",
+      "mtimeNs": "1793983632312240489",
+      "ctimeNs": "1793983632312240489"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-sleep-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292266",
+      "uid": "501",
+      "mode": "33188",
+      "size": "779",
+      "mtimeNs": "1793983632316343934",
+      "ctimeNs": "1793983632316343934"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos-sleep-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292267",
+      "uid": "501",
+      "mode": "33188",
+      "size": "768",
+      "mtimeNs": "1793983632320101673",
+      "ctimeNs": "1793983632320101673"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-macos.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292268",
+      "uid": "501",
+      "mode": "33188",
+      "size": "604806",
+      "mtimeNs": "1793983632324847034",
+      "ctimeNs": "1793983632324847034"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-trash.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292269",
+      "uid": "501",
+      "mode": "33188",
+      "size": "235284",
+      "mtimeNs": "1793983632328755480",
+      "ctimeNs": "1793983632328755480"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-command-windows.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292270",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11279",
+      "mtimeNs": "1793983632332295261",
+      "ctimeNs": "1793983632332295261"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-settings-macos.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292271",
+      "uid": "501",
+      "mode": "33188",
+      "size": "604806",
+      "mtimeNs": "1793983632336853789",
+      "ctimeNs": "1793983632336853789"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/system-settings-windows.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292272",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11279",
+      "mtimeNs": "1793983632340581361",
+      "ctimeNs": "1793983632340581361"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/terminal-command-prompt.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292273",
+      "uid": "501",
+      "mode": "33188",
+      "size": "626",
+      "mtimeNs": "1793983632344201433",
+      "ctimeNs": "1793983632344201433"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/terminal-iterm.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292274",
+      "uid": "501",
+      "mode": "33188",
+      "size": "134888",
+      "mtimeNs": "1793983632348408545",
+      "ctimeNs": "1793983632348408545"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/terminal-macos.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292275",
+      "uid": "501",
+      "mode": "33188",
+      "size": "72510",
+      "mtimeNs": "1793983632352410825",
+      "ctimeNs": "1793983632352410825"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/terminal-powershell-core.svg",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292276",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5735",
+      "mtimeNs": "1793983632356427271",
+      "ctimeNs": "1793983632356427271"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/terminal-powershell.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292277",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1166",
+      "mtimeNs": "1793983632360188926",
+      "ctimeNs": "1793983632360188926"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/terminal-windows.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292278",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4842",
+      "mtimeNs": "1793983632364182831",
+      "ctimeNs": "1793983632364182831"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/terminal-wsl.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292279",
+      "uid": "501",
+      "mode": "33188",
+      "size": "20638",
+      "mtimeNs": "1793983632368386776",
+      "ctimeNs": "1793983632368386776"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/tockteam-logo.svg",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292280",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2580",
+      "mtimeNs": "1793983632372537222",
+      "ctimeNs": "1793983632372537222"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/ueli-command-dark.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292281",
+      "uid": "501",
+      "mode": "33188",
+      "size": "419084",
+      "mtimeNs": "1793983632376804792",
+      "ctimeNs": "1793983632376804792"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/ueli-command-light.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292282",
+      "uid": "501",
+      "mode": "33188",
+      "size": "398132",
+      "mtimeNs": "1793983632381084154",
+      "ctimeNs": "1793983632381084154"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/uuid-generator.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292283",
+      "uid": "501",
+      "mode": "33188",
+      "size": "18674",
+      "mtimeNs": "1793983632385400183",
+      "ctimeNs": "1793983632385400183"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/vscode-file.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292284",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1085",
+      "mtimeNs": "1793983632389285046",
+      "ctimeNs": "1793983632389285046"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/vscode.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292285",
+      "uid": "501",
+      "mode": "33188",
+      "size": "114937",
+      "mtimeNs": "1793983632393382992",
+      "ctimeNs": "1793983632393382992"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/web-search-duckduckgo.svg",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292286",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4468",
+      "mtimeNs": "1793983632397575563",
+      "ctimeNs": "1793983632397575563"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/web-search-google.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292287",
+      "uid": "501",
+      "mode": "33188",
+      "size": "16590",
+      "mtimeNs": "1793983632401261510",
+      "ctimeNs": "1793983632401261510"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/web-search.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292288",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1126",
+      "mtimeNs": "1793983632405397039",
+      "ctimeNs": "1793983632405397039"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-assets/workflow.png",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292289",
+      "uid": "501",
+      "mode": "33188",
+      "size": "6275",
+      "mtimeNs": "1793983632409576734",
+      "ctimeNs": "1793983632409576734"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-preload.cjs",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292290",
+      "uid": "501",
+      "mode": "33188",
+      "size": "248126",
+      "mtimeNs": "1793983632416821337",
+      "ctimeNs": "1793983632416821337"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher-preload.cjs.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292291",
+      "uid": "501",
+      "mode": "33188",
+      "size": "510250",
+      "mtimeNs": "1793983632422312029",
+      "ctimeNs": "1793983632422312029"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher.css",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292292",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1567383",
+      "mtimeNs": "1793983632429850923",
+      "ctimeNs": "1793983632429850923"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher.html",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292293",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4232",
+      "mtimeNs": "1793983632434869824",
+      "ctimeNs": "1793983632434869824"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292294",
+      "uid": "501",
+      "mode": "33188",
+      "size": "1153854",
+      "mtimeNs": "1793983632440892306",
+      "ctimeNs": "1793983632440892306"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/launcher.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292295",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2207996",
+      "mtimeNs": "1793983632448852448",
+      "ctimeNs": "1793983632448852448"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/main.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292296",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4456844",
+      "mtimeNs": "1793983632461656701",
+      "ctimeNs": "1793983632461656701"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/main.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292297",
+      "uid": "501",
+      "mode": "33188",
+      "size": "9205868",
+      "mtimeNs": "1793983632483073511",
+      "ctimeNs": "1793983632483073511"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugin.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292298",
+      "uid": "501",
+      "mode": "33188",
+      "size": "67471",
+      "mtimeNs": "1793983632496037138",
+      "ctimeNs": "1793983632496037138"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugin.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292299",
+      "uid": "501",
+      "mode": "33188",
+      "size": "176433",
+      "mtimeNs": "1793983632499990834",
+      "ctimeNs": "1793983632499990834"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292300",
+      "uid": "501",
+      "mode": "16877",
+      "size": "352",
+      "mtimeNs": "1793983632662126799",
+      "ctimeNs": "1793983632662126799"
+    },
+    "nlink": "11",
+    "directory": true,
+    "children": [
+      "better-sidebar-runtime",
+      "panel-controls",
+      "pinned-summary",
+      "plugin-marketplace",
+      "save-as-image",
+      "sidebar",
+      "skins",
+      "trusted-raycast",
+      "tui"
+    ]
+  },
+  {
+    "path": "dist/plugins/better-sidebar-runtime",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292301",
+      "uid": "501",
+      "mode": "16877",
+      "size": "128",
+      "mtimeNs": "1793983632507924977",
+      "ctimeNs": "1793983632507924977"
+    },
+    "nlink": "4",
+    "directory": true,
+    "children": [
+      "index.js",
+      "index.js.map"
+    ]
+  },
+  {
+    "path": "dist/plugins/better-sidebar-runtime/index.js",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292302",
+      "uid": "501",
+      "mode": "33188",
+      "size": "151061",
+      "mtimeNs": "1793983632503996822",
+      "ctimeNs": "1793983632503996822"
+    },
+    "nlink": "1"
+  },
+  {
+    "path": "dist/plugins/better-sidebar-runtime/index.js.map",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292303",
+      "uid": "501",
+      "mode": "33188",
+      "size": "396113",
+      "mtimeNs": "1793983632508315684",
+      "ctimeNs": "1793983632508315684"
+    },
+    "nlink": "1"
+  }
+]

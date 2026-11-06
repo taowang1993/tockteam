@@ -1,0 +1,103 @@
+{
+  "schema": "private-adhoc-sign-launch-review/v1",
+  "requestPin": {
+    "name": "launcher-refresh-grid-package-sign-request-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-request-02.json",
+    "bytes": 2584,
+    "sha256": "838dc179614199a74c25e04ae9a11e0b9e8211066f7eddf9003aa6902a7992bb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586167",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2584",
+      "mtimeNs": "1793984599079060920",
+      "ctimeNs": "1793984599079060920"
+    }
+  },
+  "controller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-launch-03.mjs",
+    "bytes": 10726,
+    "sha256": "e830fbb10495d7d988fe6b2f6e84c5e9f7a359e3414e5d74d3836fb328a17c27",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586368",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10726",
+      "mtimeNs": "1793984813593424654",
+      "ctimeNs": "1793984813593424654"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "signGo": true,
+  "materialFindings": 0,
+  "checks": {
+    "onlyOwnedFreshPackageTarget": true,
+    "all3895ArchiveNamespaceAnd152FirstPartyTenDependenciesVerified": true,
+    "adHocIdentityAndNoTimestamp": true,
+    "allRegularHardLinksRefusedAndAllAliasesContainedBeforeSigning": true,
+    "explicitSignatureVerifyDeepStrictRequired": true,
+    "existingWholeBundleStreamingSeal": true,
+    "criticalArchiveNativeNodeBytesPreserved": true,
+    "preservedHomeAndPrivateTmp": true,
+    "boundedPinsAndLogs": true,
+    "securityAgent500MsThroughOwnedCleanup": true,
+    "tenMinuteDeadlineTwo120SecondCommands": true,
+    "singleUseExclusiveProofOnlyAfterActualPass": true,
+    "originalFailedPackageAndAllInputAppsRemainUntouched": true,
+    "actualScopeHashAndFullIdentityBoundThroughReviewedStaticInspection": true
+  },
+  "appLaunch": false,
+  "installed": false,
+  "wholeGoalComplete": false,
+  "scopePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-02.json",
+    "bytes": 21162,
+    "sha256": "b3b150a04a1e2ccfb817f204f46ae4812065d19ce2cfb30ac46d98208dbb6e6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292756",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21162",
+      "mtimeNs": "1793983995156499132",
+      "ctimeNs": "1793983995156499132"
+    }
+  },
+  "prepared01And02ControllersNeverExecutedAndSuperseded": true,
+  "rootReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-root-review-03.json",
+    "bytes": 2570,
+    "sha256": "28a4190f0d554da298ad06b14b762c1d636734fd936597823aece33354364f82",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586369",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2570",
+      "mtimeNs": "1793984813625224744",
+      "ctimeNs": "1793984813625224744"
+    }
+  },
+  "independentReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-independent-review-03.json",
+    "bytes": 3947,
+    "sha256": "0d2b1dec8c29f9446227e18c9dd66cfb32a66eaef9a137946ee9f8e693feb484",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525586420",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3947",
+      "mtimeNs": "1793984935660944533",
+      "ctimeNs": "1793984935660944533"
+    }
+  },
+  "priorController02Finding": "Scope was read without pin binding; fixed in03 before any signing;01/02 never executed.",
+  "singleUse": true
+}

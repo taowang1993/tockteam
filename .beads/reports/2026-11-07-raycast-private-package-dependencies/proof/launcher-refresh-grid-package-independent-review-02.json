@@ -1,0 +1,84 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "head": "abf5f1981e5486b4e9835ef2d04dd8059d04f632",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "scopePin": {
+    "name": "launcher-refresh-grid-package-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-02.json",
+    "bytes": 21162,
+    "sha256": "b3b150a04a1e2ccfb817f204f46ae4812065d19ce2cfb30ac46d98208dbb6e6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292756",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21162",
+      "mtimeNs": "1793983995156499132",
+      "ctimeNs": "1793983995156499132"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524647987",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793955579665857812",
+      "ctimeNs": "1793955579665857812"
+    }
+  },
+  "wrapperPin": {
+    "name": "launcher-refresh-grid-package-launch-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-launch-02.mjs",
+    "bytes": 11056,
+    "sha256": "47699fd40236a7cf54afcf2ad53f7b9da3c517934a44909eef6d66639e8fbf74",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292757",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11056",
+      "mtimeNs": "1793983995160299621",
+      "ctimeNs": "1793983995160299621"
+    }
+  },
+  "packageBuildGo": true,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "wholeGoalComplete": false,
+  "materialFindings": 0,
+  "allThreeReferencesApplied": true,
+  "details": [
+    "The former package and app UUID suffixes are replaced by fresh alphanumeric mkdtemp roots. The saved npm diagnostic shows all ten direct dependency paths unredacted and resolving to the accepted private dependency tree; the package manifest and 239-row app clone remain pinned.",
+    "The worker and owned-process supervisor are unchanged from the prior review. The real electron-builder API is scoped to an arm64 macOS directory target with rebuild, install, signing, notarization, and publishing disabled. The supervisor retains bounded logs, SecurityAgent monitoring, and owned-group cleanup.",
+    "The npm diagnostic still records npm list exit 1 for linked development dependency problems. The pinned collector explicitly accepts npm list exit 1 and consumes its JSON tree; the direct production dependency paths are present. The diagnostic ran no install or package build."
+  ],
+  "remaining": [
+    "The actual package build has not run. Verify the resulting private app artifact and its integrity after the build before any later app-use review. This record does not authorize signing, app launch, installation, or whole-goal completion."
+  ],
+  "reviewLimits": [
+    "This reviewer did not run the producer, tests, compiler, npm, or process queries."
+  ],
+  "supportingReceipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-preparation-02.json",
+      "sha256": "b3590315eb2f68d61ca1e76554204f784b1464451c54b98319cd79f47f216733"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/refresh-grid-package-npm-list-diagnostic-02.json",
+      "sha256": "cd018fa4f9ae092ad3a7226e57f2944bb1fe2b4ec78cac22649e4fd632955100"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-app-clone-02.json",
+      "sha256": "206f10723660e5fa49a471b30a1f1981bfb36f8be6153561d95a8aa952d2e5f8"
+    }
+  ]
+}

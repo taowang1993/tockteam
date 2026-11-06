@@ -1,0 +1,40 @@
+{
+  "schema": "private-adhoc-sign-result/v1",
+  "request": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-sign-request-02.json",
+    "sha256": "838dc179614199a74c25e04ae9a11e0b9e8211066f7eddf9003aa6902a7992bb"
+  },
+  "signingSucceeded": true,
+  "signatureVerified": true,
+  "signatureVerificationCommand": [
+    "/usr/bin/codesign",
+    "--verify",
+    "--deep",
+    "--strict",
+    "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output/mac-arm64/TockTeam Desktop.app"
+  ],
+  "beforeBundle": {
+    "schemaVersion": 1,
+    "sha256": "827612a5ca8771600e1dc0204974588e485340acd3d1e40cdac1521eb49a1d01",
+    "files": 233148,
+    "directories": 41003,
+    "symlinks": 18845,
+    "bytes": 2968221520
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "960946758467d1827ceba42ddccee4045b3d0fe5a9bbc9ae25f8a32d3e3625c8",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101943222
+  },
+  "regularFileHardLinksRefused": true,
+  "containedSymlinks": 18845,
+  "adHoc": true,
+  "notarized": false,
+  "homePreserved": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

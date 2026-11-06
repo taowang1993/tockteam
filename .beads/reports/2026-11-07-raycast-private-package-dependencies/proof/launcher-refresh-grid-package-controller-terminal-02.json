@@ -1,0 +1,175 @@
+{
+  "scopePin": {
+    "name": "launcher-refresh-grid-package-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-02.json",
+    "bytes": 21162,
+    "sha256": "b3b150a04a1e2ccfb817f204f46ae4812065d19ce2cfb30ac46d98208dbb6e6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292756",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21162",
+      "mtimeNs": "1793983995156499132",
+      "ctimeNs": "1793983995156499132"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524647987",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793955579665857812",
+      "ctimeNs": "1793955579665857812"
+    }
+  },
+  "project": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7",
+  "result": {
+    "schema": "private-mac-directory-package-result/v1",
+    "scope": {
+      "name": "launcher-refresh-grid-package-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-02.json",
+      "bytes": 21162,
+      "sha256": "b3b150a04a1e2ccfb817f204f46ae4812065d19ce2cfb30ac46d98208dbb6e6d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292756",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21162",
+        "mtimeNs": "1793983995156499132",
+        "ctimeNs": "1793983995156499132"
+      }
+    },
+    "code": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-supervisor-02.mjs",
+      "bytes": 7842,
+      "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524647987",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7842",
+        "mtimeNs": "1793955579665857812",
+        "ctimeNs": "1793955579665857812"
+      }
+    },
+    "review": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-independent-review-02.json",
+      "bytes": 3818,
+      "sha256": "174f2e50578ad6ab7233be8f9fe2f8e28cdd137eef587dd855ef00d4e7c24b7e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292869",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3818",
+        "mtimeNs": "1793984325647174698",
+        "ctimeNs": "1793984325647174698"
+      }
+    },
+    "started": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/build-started.json",
+      "bytes": 1266,
+      "sha256": "9f2ece9fbf447cd21f7c06edffe0b1ece2b6c7d588c0b689efeff436a1249617",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292912",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1266",
+        "mtimeNs": "1793984373264281393",
+        "ctimeNs": "1793984373264281393"
+      }
+    },
+    "project": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7",
+    "output": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/output",
+    "childPid": 77435,
+    "closeResult": {
+      "code": 0,
+      "signal": null
+    },
+    "ownedProcessTreeStopped": true,
+    "stdout": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/builder-stdout.log",
+      "bytes": 2678,
+      "sha256": "f13aceb5cacc7b71cffe51f6c60f18ce85f7cc92648d231702c5e1a97089a5ce",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292910",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2678",
+        "mtimeNs": "1793984415537286296",
+        "ctimeNs": "1793984415537286296"
+      },
+      "observedBytes": 2678,
+      "truncated": false
+    },
+    "stderr": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/builder-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525292911",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1793984373263210242",
+        "ctimeNs": "1793984373263221825"
+      },
+      "observedBytes": 0,
+      "truncated": false
+    },
+    "builderSucceeded": true,
+    "appLaunched": false,
+    "installed": false,
+    "wholeGoalComplete": false,
+    "error": null,
+    "resultPin": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XJCoE7/build-result.json",
+      "bytes": 2736,
+      "sha256": "09f57eb38066c35c1647683d48836841a6f864ad982d48303ca08ee27a9de39b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525586069",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2736",
+        "mtimeNs": "1793984415644800963",
+        "ctimeNs": "1793984415644800963"
+      }
+    }
+  },
+  "cloneBefore": {
+    "files": 216,
+    "directories": 22,
+    "symlinks": 1,
+    "fileBytes": 66973027,
+    "metadataRecords": 239,
+    "metadataSha256": "da7f7021f03f82f57aa3424bccf43c4fc1fe73578cf1ad68d7c0af91cacd38c0",
+    "allBodiesAndFullF7Matched": true
+  },
+  "cloneAfter": {
+    "files": 216,
+    "directories": 22,
+    "symlinks": 1,
+    "fileBytes": 66973027,
+    "metadataRecords": 239,
+    "metadataSha256": "da7f7021f03f82f57aa3424bccf43c4fc1fe73578cf1ad68d7c0af91cacd38c0",
+    "allBodiesAndFullF7Matched": true
+  },
+  "complete": true,
+  "finishedAt": "2026-11-06T17:00:15.991Z",
+  "externalToolExitZeroStillRequired": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

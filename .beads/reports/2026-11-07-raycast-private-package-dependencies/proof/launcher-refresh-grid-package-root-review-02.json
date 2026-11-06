@@ -1,0 +1,67 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "scopePin": {
+    "name": "launcher-refresh-grid-package-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-scope-02.json",
+    "bytes": 21162,
+    "sha256": "b3b150a04a1e2ccfb817f204f46ae4812065d19ce2cfb30ac46d98208dbb6e6d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292756",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21162",
+      "mtimeNs": "1793983995156499132",
+      "ctimeNs": "1793983995156499132"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524647987",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793955579665857812",
+      "ctimeNs": "1793955579665857812"
+    }
+  },
+  "wrapperPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-refresh-grid-package-launch-02.mjs",
+    "bytes": 11056,
+    "sha256": "47699fd40236a7cf54afcf2ad53f7b9da3c517934a44909eef6d66639e8fbf74",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525292757",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11056",
+      "mtimeNs": "1793983995160299621",
+      "ctimeNs": "1793983995160299621"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "checks": {
+    "sameAcceptedBuilderAndController": true,
+    "onlyFreshAlphanumericPathAndPinRebindings": true,
+    "same216File239MetadataCloneContract": true,
+    "realNpmTenPathsExist": true,
+    "redactorRegressionOriginalUuidMasksShortNamesPreserved": true,
+    "closedEnvironmentPreservesHome": true,
+    "noInstallRebuildHooksSignAppOrInstalled": true,
+    "boundedDetachedProcessCleanupAndSecurityAgentMonitorUnchanged": true,
+    "fullOutputAcceptanceStillRequired": true
+  },
+  "packageBuildGo": true,
+  "materialFindings": 0,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "wholeGoalComplete": false
+}
