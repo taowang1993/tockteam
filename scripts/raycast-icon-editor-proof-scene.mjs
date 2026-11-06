@@ -273,6 +273,9 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
   const enable = page.locator('button[data-user-raycast-action="enable"]')
   await enable.waitFor({ state: 'visible' }); await enable.click()
   await page.waitForFunction(async () => { const state = await window.tockteamLauncher.userRaycastState(); return state.installed && state.enabled && JSON.stringify(state.extensionAppearance) === JSON.stringify({ symbol: 'star.fill', tint: 'red' }) })
+  // The persisted flag precedes Main's awaited index refresh and UI confirmation.
+  await page.getByRole('button', { name: 'Disable', exact: true }).waitFor({ state: 'visible' })
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('[data-user-raycast-action="disable"]')).some(button => !button.disabled && button.getClientRects().length > 0 && !button.closest('[hidden]')))
   assert.deepEqual((await status()).extensionAppearance, { symbol: 'star.fill', tint: 'red' })
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   const search = page.locator('#launcher-search'); await search.fill('Icon Command')
