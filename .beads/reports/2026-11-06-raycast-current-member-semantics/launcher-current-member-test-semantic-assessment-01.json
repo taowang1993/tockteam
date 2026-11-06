@@ -1,0 +1,639 @@
+{
+  "schema": "launcher-current-member-test-semantic-assessment/v1",
+  "facts": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-member-test-semantic-facts-01.json",
+    "bytes": 36803,
+    "sha256": "c16c806d304d0e9d36600daae4b65e2f117b76bdb91e672a4ceb252b049cf9a3"
+  },
+  "verification": {
+    "records": 42,
+    "filesCurrentAtHead": 19,
+    "currentHead": "71d02f79dff980c924a25448e4c1547b59c2c3ab",
+    "unchangedBlocks": 33,
+    "adjusted": [
+      {
+        "id": "e2",
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "clauses": [
+          "collections-core::List/Grid items and sections"
+        ],
+        "test": "List and Grid show the declared search hint without losing drafts or treating it as HTML",
+        "lines": {
+          "baselineTest": 34,
+          "currentTest": 35,
+          "baselineAssertions": [
+            38,
+            41,
+            42
+          ],
+          "currentAssertions": [
+            39,
+            42,
+            43
+          ]
+        },
+        "assertions": {
+          "baselineCount": 3,
+          "currentCount": 3,
+          "exactBodyMatches": 2
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "68a4490772d15f3cd9b2e401ab644dccbdd3f9c6046d94aac04019576d660bd9",
+          "current": "8a7983c6edef83983a29a65ab0bf53ec243e49b8917442083aa9d11deb85a504"
+        },
+        "fact": "Scoped hostile-image check to f.media; inspected helper excludes only the pre-existing hidden empty-alt unloaded settings preview; the extension view remains guarded.",
+        "manualAnchorReview": true
+      },
+      {
+        "id": "e48",
+        "path": "tests/user-raycast-grid-content.test.ts",
+        "clauses": [
+          "collection-accessories::Grid.Item optional icon/tooltip accessory",
+          "grid-artwork::Grid content color/raster/vector",
+          "grid-artwork::light/dark variants, mask, fallback, fit/inset"
+        ],
+        "test": "public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips",
+        "lines": {
+          "baselineTest": 61,
+          "currentTest": 62,
+          "baselineAssertions": [
+            66,
+            68,
+            69,
+            71
+          ],
+          "currentAssertions": [
+            67,
+            69,
+            70,
+            72
+          ]
+        },
+        "assertions": {
+          "baselineCount": 4,
+          "currentCount": 4,
+          "exactBodyMatches": 4
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "15709e4df90e12f91bd80693c9e9153e3de49ef8831d7f90db33a826a0999cfe",
+          "current": "14f968671084b0f3b2532e8cd6991abf593b1b1a5701266c2a9e7c95d37984e5"
+        },
+        "fact": "Scoped global media-node check to f.media; same one inert settings-preview exclusion; guard remains for image/script/iframe/svg in extension media.",
+        "manualAnchorReview": false
+      },
+      {
+        "id": "e344",
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "clauses": [
+          "menu-lifecycle::explicit activation, no install-time execution"
+        ],
+        "test": "an SDK ${launchType} menu is usable but does not return after restart unless enabled in Settings",
+        "lines": {
+          "baselineTest": 209,
+          "currentTest": 209,
+          "baselineAssertions": [
+            214,
+            215,
+            217,
+            218,
+            221
+          ],
+          "currentAssertions": [
+            214,
+            215,
+            217,
+            218,
+            221
+          ]
+        },
+        "assertions": {
+          "baselineCount": 5,
+          "currentCount": 5,
+          "exactBodyMatches": 5
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "2d436ac5db26565df6cf39d42b9946b015a498fc919326bd0e6ca209626c1809",
+          "current": "8e6701b2f43a55f9f90ee9ca6f9c13b77c161b4dffa246987079693d7c6ee9ba"
+        },
+        "fact": "Added await to restoreMenus for async restoration completion; test expectations unchanged.",
+        "manualAnchorReview": false
+      },
+      {
+        "id": "e349",
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "clauses": [
+          "menu-lifecycle::saved snapshot without live child; fresh handlers on open"
+        ],
+        "test": "production restoration is cold and native opening starts a fresh owned session with the saved launch unchanged",
+        "lines": {
+          "baselineTest": 13,
+          "currentTest": 13,
+          "baselineAssertions": [
+            23,
+            24
+          ],
+          "currentAssertions": [
+            23,
+            24
+          ]
+        },
+        "assertions": {
+          "baselineCount": 2,
+          "currentCount": 2,
+          "exactBodyMatches": 2
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "d56a46c682669b3bc7b016ea02ffbcf435e0241ae283b325e2905b94be09f789",
+          "current": "34503e7bb6fdcc0fc9d247b3b3717c3256892013ed780067e3c44bc704e9ed8b"
+        },
+        "fact": "Added await to both restoreMenus calls for async completion; test expectations unchanged.",
+        "manualAnchorReview": false
+      },
+      {
+        "id": "e356",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "clauses": [
+          "menu-lifecycle::serialization/deadlines/coalescing/context isolation"
+        ],
+        "test": "a same-command and digest target from another install cannot borrow a restored menu",
+        "lines": {
+          "baselineTest": 83,
+          "currentTest": 308,
+          "baselineAssertions": [
+            86,
+            90,
+            91,
+            92,
+            93
+          ],
+          "currentAssertions": [
+            311,
+            315,
+            316,
+            317,
+            318
+          ]
+        },
+        "assertions": {
+          "baselineCount": 5,
+          "currentCount": 5,
+          "exactBodyMatches": 5
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "77e80c3c5c5011838e3923f8a646e99017cf7792efbf7de746c77700a3467d6a",
+          "current": "b47119884549c68e977590ea4c044970a2bf754925fc88cd58ae62996e583aba"
+        },
+        "fact": "Added await to menus.restore for async completion; test expectations unchanged.",
+        "manualAnchorReview": false
+      },
+      {
+        "id": "e360",
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "clauses": [
+          "menu-lifecycle::disable/update/uninstall/quit teardown"
+        ],
+        "test": "Disable removes a restored cold button and re-enabling restores it without starting code",
+        "lines": {
+          "baselineTest": 37,
+          "currentTest": 37,
+          "baselineAssertions": [
+            41,
+            42,
+            43,
+            44
+          ],
+          "currentAssertions": [
+            41,
+            42,
+            43,
+            44
+          ]
+        },
+        "assertions": {
+          "baselineCount": 4,
+          "currentCount": 4,
+          "exactBodyMatches": 4
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "aa2f8daea07023be7fbf643ec277f6aecf35c6a2183e100422aa0b5e1a6f9d11",
+          "current": "a21e336d22581462389915f026dd2e2bab5fa594fe097a46f86d91fe92fa8917"
+        },
+        "fact": "Added await to restoreMenus for async completion; test expectations unchanged.",
+        "manualAnchorReview": false
+      },
+      {
+        "id": "e362",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "clauses": [
+          "menu-lifecycle::disable/update/uninstall/quit teardown"
+        ],
+        "test": "close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable",
+        "lines": {
+          "baselineTest": 96,
+          "currentTest": 321,
+          "baselineAssertions": [
+            101,
+            105,
+            106,
+            107
+          ],
+          "currentAssertions": [
+            326,
+            330,
+            331,
+            332
+          ]
+        },
+        "assertions": {
+          "baselineCount": 4,
+          "currentCount": 4,
+          "exactBodyMatches": 4
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "ae79b307370420f5112c25d2e6709645f8b0355a19e259d345fda0b550293ec0",
+          "current": "88ff1fcef0d2c0b997c65196c96b4c0c3b89b56351f9593b73ffc5a0b92e9a9c"
+        },
+        "fact": "Added await to menus.restore for async completion; test expectations unchanged.",
+        "manualAnchorReview": false
+      },
+      {
+        "id": "e370",
+        "path": "tests/user-raycast-menu-refresh-main.test.ts",
+        "clauses": [
+          "background-refresh::explicit activation/metadata/last error state"
+        ],
+        "test": "actual Main schedules only an activated interval menu and its native opening adopts the background child",
+        "lines": {
+          "baselineTest": 20,
+          "currentTest": 20,
+          "baselineAssertions": [
+            22,
+            24,
+            29
+          ],
+          "currentAssertions": [
+            22,
+            24,
+            29
+          ]
+        },
+        "assertions": {
+          "baselineCount": 3,
+          "currentCount": 3,
+          "exactBodyMatches": 3
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "b0b0e71c0fcb44a2ac1c4680d702757277d897c65618f61f6b12d5829bddcca7",
+          "current": "9fd78caabdaa567edd1708c7eeda35b20b9d06e656a272cb6fd9771d6324a536"
+        },
+        "fact": "Idle wait now also requires refresh timer discovery (timer count 1); assertions otherwise unchanged.",
+        "manualAnchorReview": false
+      },
+      {
+        "id": "e384",
+        "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+        "clauses": [
+          "background-refresh::foreground preemption, deadlines and complete cancellation"
+        ],
+        "test": "a due no-view tick leaves an already open foreground command alone until the next interval",
+        "lines": {
+          "baselineTest": 105,
+          "currentTest": 105,
+          "baselineAssertions": [
+            115,
+            116,
+            119
+          ],
+          "currentAssertions": [
+            115,
+            116,
+            119
+          ]
+        },
+        "assertions": {
+          "baselineCount": 3,
+          "currentCount": 3,
+          "exactBodyMatches": 3
+        },
+        "testBody": "adjusted",
+        "bodySha256": {
+          "baseline": "e6681fa2345a29a72a63662b1d041c04182204d25bc8ddb7e573dbc312cea9cc",
+          "current": "5923f72b1c7b53766ae46c03cc0da24c0332d5db0d240901a259411b536a02a1"
+        },
+        "fact": "Added await to restoreMenus for async completion; test expectations unchanged.",
+        "manualAnchorReview": false
+      }
+    ],
+    "exactAssertionSnippets": 119,
+    "totalAssertionSnippets": 120,
+    "testExecutionPerformed": false,
+    "pins": [
+      {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "bytes": 34701,
+        "sha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "343088817",
+          "uid": "501",
+          "mode": "33188",
+          "size": "34701",
+          "mtimeNs": "1793389166220359088",
+          "ctimeNs": "1793389166220359088"
+        },
+        "gitBlob": "071772834153e3f064f7feedf57285b2db55fd0f"
+      },
+      {
+        "path": "tests/user-raycast-navigation.test.ts",
+        "bytes": 35550,
+        "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "342953189",
+          "uid": "501",
+          "mode": "33188",
+          "size": "35550",
+          "mtimeNs": "1793450038804488538",
+          "ctimeNs": "1793450038804488538"
+        },
+        "gitBlob": "3e6814d6bb65f57c4b4bafa80953c830654b6633"
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "bytes": 23844,
+        "sha256": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "379343276",
+          "uid": "501",
+          "mode": "33188",
+          "size": "23844",
+          "mtimeNs": "1793389241688609040",
+          "ctimeNs": "1793389241688609040"
+        },
+        "gitBlob": "f22d56b9650cc4ba8536d5b5e9db209168f1db6a"
+      },
+      {
+        "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+        "bytes": 15669,
+        "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "428692830",
+          "uid": "501",
+          "mode": "33188",
+          "size": "15669",
+          "mtimeNs": "1793389241646620947",
+          "ctimeNs": "1793389241646620947"
+        },
+        "gitBlob": "353b8e03852e93fd8e256810641ca38eb8501078"
+      },
+      {
+        "path": "tests/user-raycast-grid-content.test.ts",
+        "bytes": 45901,
+        "sha256": "a24c616d575eb63935afa38728e8810a5fc4b542ac5cdda129d3e62d74106fe2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "350213620",
+          "uid": "501",
+          "mode": "33188",
+          "size": "45901",
+          "mtimeNs": "1793389171701415774",
+          "ctimeNs": "1793389171701415774"
+        },
+        "gitBlob": "cf060caeb645297d26d86127e9d9a5723a553970"
+      },
+      {
+        "path": "tests/user-raycast-detail-api.test.ts",
+        "bytes": 16206,
+        "sha256": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "349613080",
+          "uid": "501",
+          "mode": "33188",
+          "size": "16206",
+          "mtimeNs": "1793450038803366531",
+          "ctimeNs": "1793450038803366531"
+        },
+        "gitBlob": "a7b51f164201e436ef2a78dd0694454fa0a704ed"
+      },
+      {
+        "path": "tests/user-raycast-detail-limits.test.ts",
+        "bytes": 9885,
+        "sha256": "4c5bd4cd9dd86499e89e9ba087cd0188d23973fb37f30947e2180892d98bd0af",
+        "identity": {
+          "dev": "16777234",
+          "ino": "349890168",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9885",
+          "mtimeNs": "1793450038803572442",
+          "ctimeNs": "1793450038803572442"
+        },
+        "gitBlob": "48a3731e031f26b58404baeb5033bd42c30fbb76"
+      },
+      {
+        "path": "tests/user-raycast-form-presentation.test.ts",
+        "bytes": 12712,
+        "sha256": "99ec6afd9b182653b732859ccf6e066325c68b22f541e7aeea855fcf3bbd3c55",
+        "identity": {
+          "dev": "16777234",
+          "ino": "306108647",
+          "uid": "501",
+          "mode": "33188",
+          "size": "12712",
+          "mtimeNs": "1793450038803894390",
+          "ctimeNs": "1793450038803894390"
+        },
+        "gitBlob": "e501b27ef927bd90c87e833834d428f4eda4a786"
+      },
+      {
+        "path": "tests/user-raycast-action-shortcuts.test.ts",
+        "bytes": 20315,
+        "sha256": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+        "identity": {
+          "dev": "16777234",
+          "ino": "361268592",
+          "uid": "501",
+          "mode": "33188",
+          "size": "20315",
+          "mtimeNs": "1793389166219886174",
+          "ctimeNs": "1793389166219886174"
+        },
+        "gitBlob": "ed3bb96f52676e683bc496fbabaf4509761f0afb"
+      },
+      {
+        "path": "tests/user-raycast-action-submenu.test.ts",
+        "bytes": 9856,
+        "sha256": "ee344ae7ab7919f7a68f1beaf971262d779efb8b5a87bf4aac173fb4a6b04155",
+        "identity": {
+          "dev": "16777234",
+          "ino": "359451625",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9856",
+          "mtimeNs": "1793450038804759654",
+          "ctimeNs": "1793450038804759654"
+        },
+        "gitBlob": "02bf874e0ee34fd3505840afda2af73ed85542b8"
+      },
+      {
+        "path": "tests/user-raycast-durable-cache.test.ts",
+        "bytes": 69556,
+        "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "341375888",
+          "uid": "501",
+          "mode": "33188",
+          "size": "69556",
+          "mtimeNs": "1793448477550018871",
+          "ctimeNs": "1793448477550018871"
+        },
+        "gitBlob": "aa601de63394b26e5c3e1c1f3f7c7326fbd35ab8"
+      },
+      {
+        "path": "tests/user-raycast-preferences-renderer.test.ts",
+        "bytes": 23527,
+        "sha256": "5716658fbd5ec34ec9ca1ece28b35877557ab8b5c30e0c98ddf5327932138467",
+        "identity": {
+          "dev": "16777234",
+          "ino": "449400401",
+          "uid": "501",
+          "mode": "33188",
+          "size": "23527",
+          "mtimeNs": "1793389241669708649",
+          "ctimeNs": "1793389241669708649"
+        },
+        "gitBlob": "a1df53001a23ee890faf508100d38117264aae1b"
+      },
+      {
+        "path": "tests/launcher-command-inputs.test.ts",
+        "bytes": 20902,
+        "sha256": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57",
+        "identity": {
+          "dev": "16777234",
+          "ino": "457086325",
+          "uid": "501",
+          "mode": "33188",
+          "size": "20902",
+          "mtimeNs": "1793379998932471632",
+          "ctimeNs": "1793379998932471632"
+        },
+        "gitBlob": "9d1f7ead37a9a2fe598f7fde5a5ce241950e8e0f"
+      },
+      {
+        "path": "tests/user-raycast-fallback-main.test.ts",
+        "bytes": 5816,
+        "sha256": "2bb44e4980eb2dd341c262fc4d4113224ffabe4290e8075ceee65184cbba37d1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "459267483",
+          "uid": "501",
+          "mode": "33188",
+          "size": "5816",
+          "mtimeNs": "1793379831087302910",
+          "ctimeNs": "1793379831087302910"
+        },
+        "gitBlob": "24de4cb212705f484298758dbdea2ac36d23174f"
+      },
+      {
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "bytes": 27129,
+        "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "388966220",
+          "uid": "501",
+          "mode": "33188",
+          "size": "27129",
+          "mtimeNs": "1793278269901108420",
+          "ctimeNs": "1793278269901108420"
+        },
+        "gitBlob": "cbee26034fca20d53b68f56eab7e79588c1c9993"
+      },
+      {
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "bytes": 24504,
+        "sha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+        "identity": {
+          "dev": "16777234",
+          "ino": "393511994",
+          "uid": "501",
+          "mode": "33188",
+          "size": "24504",
+          "mtimeNs": "1793325480341347754",
+          "ctimeNs": "1793325480341347754"
+        },
+        "gitBlob": "4c160b7ae62992b1c306cf02c287f0519dde5cc1"
+      },
+      {
+        "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+        "bytes": 9081,
+        "sha256": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "400077314",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9081",
+          "mtimeNs": "1793283968462235431",
+          "ctimeNs": "1793283968462235431"
+        },
+        "gitBlob": "d8fe573d391367e9ee80bf37f70c4d08cc549d09"
+      },
+      {
+        "path": "tests/user-raycast-menu-refresh-main.test.ts",
+        "bytes": 8906,
+        "sha256": "fb9b63f22ef02d62b5ad20160d6dd284664632dbd4c06f4d514fbedd0ba220c0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "400085304",
+          "uid": "501",
+          "mode": "33188",
+          "size": "8906",
+          "mtimeNs": "1793283897079130331",
+          "ctimeNs": "1793283897079130331"
+        },
+        "gitBlob": "956e7e979822fa1f6b3442c16a9ff1279d98defe"
+      },
+      {
+        "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+        "bytes": 10042,
+        "sha256": "4d0cb59b11f62aa2f0e0412bf4920eaf583c1b293df93542ab60689242a6fcf3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "476540676",
+          "uid": "501",
+          "mode": "33188",
+          "size": "10042",
+          "mtimeNs": "1793285064720189391",
+          "ctimeNs": "1793285064720189391"
+        },
+        "gitBlob": "918421e3d9937988b314d37114141c66bf1e4b81"
+      }
+    ]
+  },
+  "rootReview": {
+    "all42IdsAndReferenceLocationsMatched": true,
+    "all19PhysicalHashesAndCurrentGitBlobsMatched": true,
+    "all19Pinned788efa2BlobsStillCurrentAt71d02f79": true,
+    "assertionSnippetsPreserved": "119/120 exact; e2 uses inspected exact inert-preview exclusion",
+    "adjustedBodyReview": "e2/e48 use the one exact unused preview exception while retaining all other media-node guards; e344/e349/e356/e360/e362/e384 await async restoration; e370 also awaits refresh timer discovery. Original expectations retained.",
+    "findings": [],
+    "changedTestSemanticComparisonComplete": true,
+    "currentTestExecutionPerformed": false,
+    "fullRequirementAuditComplete": false,
+    "wholeGoalComplete": false
+  },
+  "currentSourceStaysUntouched": true
+}

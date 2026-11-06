@@ -1,0 +1,47 @@
+{
+  "schema": "current-member-semantic-review-manifest/v1",
+  "sourceCheckpoint": "71d02f79dff980c924a25448e4c1547b59c2c3ab",
+  "files": [
+    {
+      "file": "launcher-current-member-test-semantic-facts-01.json",
+      "bytes": 36803,
+      "sha256": "c16c806d304d0e9d36600daae4b65e2f117b76bdb91e672a4ceb252b049cf9a3"
+    },
+    {
+      "file": "launcher-current-member-test-semantic-assessment-01.json",
+      "bytes": 21560,
+      "sha256": "eee238becb2253998b38425ba05a6234c33398e94fc0595f4ebd9565709efa59"
+    },
+    {
+      "file": "launcher-current-member-source-semantic-review-01.json",
+      "bytes": 38837,
+      "sha256": "34919cece344f28881beabdaebfe54716b13735ee743bd5628968e61bba78ab0"
+    },
+    {
+      "file": "launcher-current-member-source-anchor-correction-candidates-01.json",
+      "bytes": 18389,
+      "sha256": "be7a7c94a73d07a54c9aca6b4942788cf4970d0b9928e5586fe5ca965f8a3257"
+    },
+    {
+      "file": "launcher-current-member-source-semantic-corrections-01.json",
+      "bytes": 21127,
+      "sha256": "aa591a2c262a743b859b367140a1e95f8cbab3a5ea625d711234b76b8e60f0d3"
+    },
+    {
+      "file": "report.md",
+      "bytes": 3509,
+      "sha256": "ca3991f19e50971c919f10a246caedfc7006690469d5c32c9151ffd315e6f367"
+    }
+  ],
+  "review": {
+    "rootMaterialFindings": 0,
+    "independentCorrectionLayerMaterialFindings": 0
+  },
+  "sourceRecordsCompared": 85,
+  "testRecordsCompared": 42,
+  "correctedReferences": 5,
+  "testExecutionPerformed": false,
+  "currentFullMemberAuditComplete": false,
+  "requirementAuditComplete": false,
+  "wholeGoalComplete": false
+}

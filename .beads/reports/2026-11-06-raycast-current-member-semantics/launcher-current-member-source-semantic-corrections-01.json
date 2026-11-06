@@ -1,0 +1,409 @@
+{
+  "schema": "current-member-source-semantic-corrections/v1",
+  "currentHead": "71d02f79dff980c924a25448e4c1547b59c2c3ab",
+  "base": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-current-member-evidence.json",
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "checkpoint": "af3fd45ba206bbd15727fc4788d4991e23b6563e"
+  },
+  "replacesByIdOnly": {
+    "path": ".beads/reports/2026-11-06-raycast-current-member-reference-refresh/launcher-current-member-source-reference-overlay-01.json",
+    "sha256": "f27f62e90e575666b90d1ec4c4f0ccefce919711d4cc29245c432bbd72e50178"
+  },
+  "rows": [
+    {
+      "id": "e231",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "line": 317,
+      "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+      "sourceExcerpt": "const snapshot = next ? Object.freeze(next) : undefined",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-semantic-reference-corrected",
+      "previousPath": "src/user-raycast-install.ts",
+      "previousLine": 487,
+      "method": "unique exact sourceExcerpt in pinned Git blob",
+      "previousRef": {
+        "path": "src/user-raycast-install.ts",
+        "line": 511,
+        "sourceExcerpt": "// The whole installed bundle was authenticated once above, not once per command."
+      },
+      "semanticRole": "Validated command environment is made immutable.",
+      "semanticSupport": "Behavior belongs at the runtime boundary: Host-derived identity/mode/launch fields are projected into the child environment, validated, then frozen before publication.",
+      "semanticLimits": "Use the freeze as immutability anchor and child projection as concrete values; author extraction is supplied by the manager. This does not prove external SDK parity.",
+      "supportingRefs": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 317,
+          "literal": "const snapshot = next ? Object.freeze(next) : undefined",
+          "role": "Validated command environment is made immutable.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+          "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/user-raycast-child.ts",
+          "line": 501,
+          "literal": "environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },",
+          "role": "Concrete identity/mode/launch/context/path/author values passed to the API.",
+          "fileSha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1",
+          "sha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 225,
+          "literal": "const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)",
+          "role": "Host derives owner/author metadata from the authenticated manifest.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+          "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        }
+      ],
+      "sourceExecutionPerformed": false
+    },
+    {
+      "id": "e251",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "line": 603,
+      "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+      "sourceExcerpt": "isDevelopment: false,",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-semantic-reference-corrected",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 36,
+      "method": "unique exact sourceExcerpt in pinned Git blob",
+      "previousRef": {
+        "path": "src/user-raycast-manager.ts",
+        "line": 35,
+        "sourceExcerpt": "import { isUserRaycastDetailMetadataProjection } from './user-raycast-detail-metadata.ts'"
+      },
+      "semanticRole": "Explicit development-state value.",
+      "semanticSupport": "The public environment surface directly declares the development value and exposes text-size and launch-metadata getters; child setup supplies those values.",
+      "semanticLimits": "The getter surface is not official SDK parity or runtime proof; retain the finite source disposition.",
+      "supportingRefs": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 603,
+          "literal": "isDevelopment: false,",
+          "role": "Explicit development-state value.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+          "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 608,
+          "literal": "get launchType(): NonNullable<CommandEnvironment['launchType']> { return commandEnvironment?.launchType ?? unsupported('environment.launchType') },",
+          "role": "Launch type getter.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+          "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 609,
+          "literal": "get launchContext(): UserRaycastLaunchContext | undefined { return commandEnvironment?.launchContext },",
+          "role": "Launch context getter.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+          "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 614,
+          "literal": "get textSize(): 'medium' | 'large' { return commandEnvironment?.textSize ?? unsupported('environment.textSize') },",
+          "role": "Truthful supported text-size getter.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+          "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/user-raycast-child.ts",
+          "line": 501,
+          "literal": "environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },",
+          "role": "Child supplies actual launch/environment metadata.",
+          "fileSha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1",
+          "sha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1"
+        }
+      ],
+      "sourceExecutionPerformed": false
+    },
+    {
+      "id": "e267",
+      "path": "src/main.ts",
+      "line": 3382,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "sourceExcerpt": "userRaycastSelections.capture(),",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-semantic-reference-corrected",
+      "previousPath": "src/main.ts",
+      "previousLine": 43,
+      "method": "unique exact sourceExcerpt in pinned Git blob",
+      "previousRef": {
+        "path": "src/main.ts",
+        "line": 50,
+        "sourceExcerpt": "import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'"
+      },
+      "semanticRole": "Captures selection target before launcher display.",
+      "semanticSupport": "The Host captures app/selection targets before showing the launcher, then builds an owner-, signal-, and session-bound provider; normal views use captured selection while menu/background sessions can resolve dynamically.",
+      "semanticLimits": "Source wiring and bounded helper logic only; no native Accessibility/Automation or OS frontmost acceptance.",
+      "supportingRefs": [
+        {
+          "path": "src/main.ts",
+          "line": 3382,
+          "literal": "userRaycastSelections.capture(),",
+          "role": "Captures selection target before launcher display.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+          "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 3389,
+          "literal": "beforeShow: captureCommandOrigin,",
+          "role": "Runs target capture before the launcher is shown.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+          "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/user-raycast-selected-text.ts",
+          "line": 61,
+          "literal": "const dynamic = mode === 'menu-bar' || launchType === 'background', prior = captured, originalOpening = opening.signal",
+          "role": "Chooses captured pre-launch versus dynamic target policy.",
+          "fileSha256": "fb6c4fcb9883adf019e5437b7da008db9f69dd144ff0464047871ad10eb1c28c",
+          "sha256": "fb6c4fcb9883adf019e5437b7da008db9f69dd144ff0464047871ad10eb1c28c"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 2871,
+          "literal": "const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !signal.aborted",
+          "role": "Current predicate includes cancellation and deny guards.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+          "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 2880,
+          "literal": "if (!current()) throw Error('Selection is unavailable for this owner')",
+          "role": "Rechecks owner/current state after captured-target read.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+          "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        }
+      ],
+      "sourceExecutionPerformed": false
+    },
+    {
+      "id": "e278",
+      "path": "src/user-raycast-manager.ts",
+      "line": 371,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "sourceExcerpt": "} else if (message.type === 'internal-cancel' || message.type === 'application-cancel' || message.type === 'clipboard-cancel' || message.type === 'selection-cancel' || message.type === 'launch-cancel' || message.type === 'preferences-cancel' || message.type === 'window-cancel') {",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-semantic-reference-corrected",
+      "previousPath": "src/user-raycast-manager.ts",
+      "previousLine": 353,
+      "method": "unique exact sourceExcerpt in pinned Git blob",
+      "previousRef": {
+        "path": "src/user-raycast-manager.ts",
+        "line": 352,
+        "sourceExcerpt": "if (Object.keys(message).sort().join(',') !== 'extensionId,requestId,revision,sessionId,type' || !Number.isSafeInteger(sequence) || sequence > session.metadataSequence || message.revision > Math.max(0, session.revision)) throw new Error('Unowned command metadata cancellation')"
+      },
+      "semanticRole": "Host cancellation dispatcher includes application-cancel.",
+      "semanticSupport": "Manager cancellation explicitly includes application-cancel and aborts/removes the pending request. The generic read channel and application codec are companion sources for bounded immutable replies.",
+      "semanticLimits": "Manager lines 371-377 prove host cancellation; read-channel result validation/snapshot proves private reply contract. No installed/native behavior claimed.",
+      "supportingRefs": [
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 371,
+          "literal": "} else if (message.type === 'internal-cancel' || message.type === 'application-cancel' || message.type === 'clipboard-cancel' || message.type === 'selection-cancel' || message.type === 'launch-cancel' || message.type === 'preferences-cancel' || message.type === 'window-cancel') {",
+          "role": "Host cancellation dispatcher includes application-cancel.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+          "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 377,
+          "literal": "if (waiting) { clearTimeout(waiting.timer); session.reads.delete(message.requestId); waiting.controller.abort(new Error(`${label} cancelled`)) }",
+          "role": "Removes pending request and aborts provider.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+          "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 459,
+          "literal": "if (result === undefined) throw new Error(`${label} returned invalid or oversized results`)",
+          "role": "Rejects invalid/oversized application snapshots before reply.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+          "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 460,
+          "literal": "complete(true, result)",
+          "role": "Completes only with the validated snapshot.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+          "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        }
+      ],
+      "sourceExecutionPerformed": false
+    },
+    {
+      "id": "e282",
+      "path": "src/user-raycast-applications.ts",
+      "line": 95,
+      "sha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c",
+      "sourceExcerpt": "const prior = mode === 'menu-bar' || !captured ? undefined : snapshotUserRaycastApplicationInfo(captured)",
+      "excerptMayBeTruncated": true,
+      "freshness": "current-semantic-reference-corrected",
+      "previousPath": "src/main.ts",
+      "previousLine": 188,
+      "method": "unique exact sourceExcerpt in pinned Git blob",
+      "previousRef": {
+        "path": "src/main.ts",
+        "line": 196,
+        "sourceExcerpt": "import { createLauncherProviderInvalidator } from './launcher-provider-lifecycle.ts'"
+      },
+      "semanticRole": "Menu-bar gets no prior snapshot; view mode may use capture.",
+      "semanticSupport": "Main captures frontmost app before launcher display and passes mode into the per-session lookup. The lookup uses captured state for ordinary view sessions and current frontmost state for menu-bar sessions.",
+      "semanticLimits": "Source establishes finite captured-versus-current policy, not actual OS frontmost fidelity or installed acceptance.",
+      "supportingRefs": [
+        {
+          "path": "src/main.ts",
+          "line": 3381,
+          "literal": "userRaycastApplications.capture(),",
+          "role": "Captures the pre-launch application target.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+          "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 2860,
+          "literal": "const read = userRaycastApplications.forSession(mode)",
+          "role": "Host wires mode-specific lookup.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+          "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/user-raycast-applications.ts",
+          "line": 95,
+          "literal": "const prior = mode === 'menu-bar' || !captured ? undefined : snapshotUserRaycastApplicationInfo(captured)",
+          "role": "Menu-bar gets no prior snapshot; view mode may use capture.",
+          "fileSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c",
+          "sha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c"
+        },
+        {
+          "path": "src/user-raycast-applications.ts",
+          "line": 101,
+          "literal": "if (request.kind === 'frontmost' && prior) return snapshotUserRaycastApplicationInfo(prior)",
+          "role": "View frontmost reads return captured snapshot.",
+          "fileSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c",
+          "sha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c"
+        },
+        {
+          "path": "src/user-raycast-applications.ts",
+          "line": 103,
+          "literal": " : request.kind === 'all' ? { kind: 'all', roots: snapshotRoots(options.roots()) } : { kind: 'frontmost', excludeProcessId: ownProcessId }",
+          "role": "Without a captured view snapshot, frontmost lookup queries current application.",
+          "fileSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c",
+          "sha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c"
+        }
+      ],
+      "sourceExecutionPerformed": false
+    }
+  ],
+  "files": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "bytes": 83376,
+      "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882358",
+        "uid": "501",
+        "mode": "33188",
+        "size": "83376",
+        "mtimeNs": "1793240960248024227",
+        "ctimeNs": "1793240960248024227"
+      },
+      "gitBlob": "174a9916f5bd58d9e1c095d1493cbf22f19210fd"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "bytes": 65079,
+      "sha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281698891",
+        "uid": "501",
+        "mode": "33188",
+        "size": "65079",
+        "mtimeNs": "1793240827171739259",
+        "ctimeNs": "1793240827171739259"
+      },
+      "gitBlob": "ecfb2b4daf42f5d21581f402333031deb23ccb9e"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 101744,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281701528",
+        "uid": "501",
+        "mode": "33188",
+        "size": "101744",
+        "mtimeNs": "1793444250083689144",
+        "ctimeNs": "1793444250083689144"
+      },
+      "gitBlob": "3ff7856279093781578d2608530ecdd86c517293"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 320020,
+      "sha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320020",
+        "mtimeNs": "1793582752359089370",
+        "ctimeNs": "1793582752359089370"
+      },
+      "gitBlob": "598963154c8f61758cb31927b8758abc1528adc6"
+    },
+    {
+      "path": "src/user-raycast-selected-text.ts",
+      "bytes": 8509,
+      "sha256": "fb6c4fcb9883adf019e5437b7da008db9f69dd144ff0464047871ad10eb1c28c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "472613710",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8509",
+        "mtimeNs": "1792391725662619682",
+        "ctimeNs": "1792391725662619682"
+      },
+      "gitBlob": "ac6e3ef1fd6f7f124dcf0388836d4088f48eeb58"
+    },
+    {
+      "path": "src/user-raycast-applications.ts",
+      "bytes": 8067,
+      "sha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379292891",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8067",
+        "mtimeNs": "1793234314724694258",
+        "ctimeNs": "1793234314724694258"
+      },
+      "gitBlob": "809697ccca4d7364313751183542e1321fccb3d1"
+    }
+  ],
+  "rootReview": {
+    "candidateContextRead": true,
+    "allLiteralAnchorsAndWholeFilePhysicalHashesMatched": true,
+    "allPhysicalBytesMatchCurrentGitBlobs": true,
+    "materialSourceRegressionFound": false,
+    "sourceReferenceCorrections": 5
+  },
+  "testExecutionPerformed": false,
+  "requirementAuditComplete": false,
+  "currentFullMemberAuditComplete": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,348 @@
+{
+  "schema": "current-member-source-anchor-correction-candidates/v1",
+  "base": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-current-member-evidence.json",
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+    "checkpoint": "af3fd45ba206bbd15727fc4788d4991e23b6563e"
+  },
+  "purpose": "Read-only proposed re-anchoring candidates for five confirmed semantic mismatches. Root retains final choice; clause dispositions and coverage counts are unchanged.",
+  "rows": [
+    {
+      "id": "e231",
+      "clauseID": "environment::immutable identity/author/mode/launch type",
+      "group": "environment",
+      "clause": "immutable identity/author/mode/launch type",
+      "historicalDisposition": "source-covered-finite",
+      "originalRef": {
+        "path": "src/user-raycast-install.ts",
+        "line": 487,
+        "sha256": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72",
+        "sourceExcerpt": "// The whole installed bundle was authenticated once above, not once per command."
+      },
+      "proposedCurrentRefs": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 317,
+          "literal": "const snapshot = next ? Object.freeze(next) : undefined",
+          "role": "Validated command environment is made immutable.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/user-raycast-child.ts",
+          "line": 501,
+          "literal": "environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },",
+          "role": "Concrete identity/mode/launch/context/path/author values passed to the API.",
+          "fileSha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 225,
+          "literal": "const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)",
+          "role": "Host derives owner/author metadata from the authenticated manifest.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        }
+      ],
+      "companionSourceEvidence": [
+        {
+          "id": "e230",
+          "path": "src/user-raycast-environment.ts",
+          "line": 10,
+          "excerpt": "export function userRaycastOwnerOrAuthorName(manifest: unknown): string | undefined {"
+        },
+        {
+          "id": "e232",
+          "path": "src/user-raycast-manager.ts",
+          "line": 201,
+          "excerpt": "private readonly options: Readonly<{ presentOAuth?: OAuthPresentationProvider; oauthRegistration?: (origin: UserRaycastCommandLaunchOrigin, query: import('./user-raycast-oauth-credential-contract.ts').UserRaycastOAuthRegistrationQuery, current: () => boolean) => unknown; oauthCredentials?: (origin: "
+        },
+        {
+          "id": "e233",
+          "path": "src/user-raycast-child.ts",
+          "line": 501,
+          "excerpt": "environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, "
+        },
+        {
+          "id": "e234",
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 256,
+          "excerpt": "export function configureCompatibility(value: Compatibility): void {"
+        }
+      ],
+      "companionTestEvidence": [
+        "e235",
+        "e236",
+        "e237"
+      ],
+      "support": "Behavior belongs at the runtime boundary: Host-derived identity/mode/launch fields are projected into the child environment, validated, then frozen before publication.",
+      "limits": "Use the freeze as immutability anchor and child projection as concrete values; author extraction is supplied by the manager. This does not prove external SDK parity."
+    },
+    {
+      "id": "e251",
+      "clauseID": "environment::truthful text size/isDevelopment and complete launch metadata",
+      "group": "environment",
+      "clause": "truthful text size/isDevelopment and complete launch metadata",
+      "historicalDisposition": "source-covered-finite",
+      "originalRef": {
+        "path": "src/user-raycast-manager.ts",
+        "line": 36,
+        "sha256": "32d2e145ff93fdeae7eca32afb60a65168ca9e1711698e760059a1129521d7f2",
+        "sourceExcerpt": "import { isUserRaycastDetailMetadataProjection } from './user-raycast-detail-metadata.ts'"
+      },
+      "proposedCurrentRefs": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 603,
+          "literal": "isDevelopment: false,",
+          "role": "Explicit development-state value.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 608,
+          "literal": "get launchType(): NonNullable<CommandEnvironment['launchType']> { return commandEnvironment?.launchType ?? unsupported('environment.launchType') },",
+          "role": "Launch type getter.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 609,
+          "literal": "get launchContext(): UserRaycastLaunchContext | undefined { return commandEnvironment?.launchContext },",
+          "role": "Launch context getter.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 614,
+          "literal": "get textSize(): 'medium' | 'large' { return commandEnvironment?.textSize ?? unsupported('environment.textSize') },",
+          "role": "Truthful supported text-size getter.",
+          "fileSha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+        },
+        {
+          "path": "src/user-raycast-child.ts",
+          "line": 501,
+          "literal": "environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },",
+          "role": "Child supplies actual launch/environment metadata.",
+          "fileSha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1"
+        }
+      ],
+      "companionSourceEvidence": [
+        {
+          "id": "e241",
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 230,
+          "excerpt": "type CommandEnvironment = Readonly<{ extensionName: string; entryPointName: string; entryPointMode: 'no-view' | 'view' | 'menu-bar'; launchType?: typeof LaunchType[keyof typeof LaunchType]; launchContext?: UserRaycastLaunchContext | undefined; appearance?: 'light' | 'dark' | undefined; textSize?: 'm"
+        },
+        {
+          "id": "e249",
+          "path": "src/user-raycast-child.ts",
+          "line": 10,
+          "excerpt": "// @ts-expect-error React 19/reconciler are supplied by the verified private runtime."
+        },
+        {
+          "id": "e250",
+          "path": "src/user-raycast-launch.ts",
+          "line": 1,
+          "excerpt": "import { snapshotUserRaycastArgumentDefinitions } from './user-raycast-contract.ts'"
+        }
+      ],
+      "companionTestEvidence": [
+        "e235",
+        "e252",
+        "e253",
+        "e254"
+      ],
+      "support": "The public environment surface directly declares the development value and exposes text-size and launch-metadata getters; child setup supplies those values.",
+      "limits": "The getter surface is not official SDK parity or runtime proof; retain the finite source disposition."
+    },
+    {
+      "id": "e267",
+      "clauseID": "clipboard-selection::frontmost pre-launch ownership and cancellation",
+      "group": "clipboard-selection",
+      "clause": "frontmost pre-launch ownership and cancellation",
+      "historicalDisposition": "source-covered-finite",
+      "originalRef": {
+        "path": "src/main.ts",
+        "line": 43,
+        "sha256": "67a1a673a8408d685cb2d3d0bf38b3e6c42dc72ec1ad11ae969dc8d45feff98a",
+        "sourceExcerpt": "import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'"
+      },
+      "proposedCurrentRefs": [
+        {
+          "path": "src/main.ts",
+          "line": 3382,
+          "literal": "userRaycastSelections.capture(),",
+          "role": "Captures selection target before launcher display.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 3389,
+          "literal": "beforeShow: captureCommandOrigin,",
+          "role": "Runs target capture before the launcher is shown.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/user-raycast-selected-text.ts",
+          "line": 61,
+          "literal": "const dynamic = mode === 'menu-bar' || launchType === 'background', prior = captured, originalOpening = opening.signal",
+          "role": "Chooses captured pre-launch versus dynamic target policy.",
+          "fileSha256": "fb6c4fcb9883adf019e5437b7da008db9f69dd144ff0464047871ad10eb1c28c"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 2871,
+          "literal": "const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !signal.aborted",
+          "role": "Current predicate includes cancellation and deny guards.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 2880,
+          "literal": "if (!current()) throw Error('Selection is unavailable for this owner')",
+          "role": "Rechecks owner/current state after captured-target read.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        }
+      ],
+      "companionSourceEvidence": [
+        {
+          "id": "e266",
+          "path": "src/user-raycast-selected-text.ts",
+          "line": 4,
+          "excerpt": "import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectionResult, type UserRaycastSelectionRequest, type UserRaycastSelectionResult } from './user-raycast-selection.ts'"
+        }
+      ],
+      "companionTestEvidence": [
+        "e264",
+        "e268"
+      ],
+      "support": "The Host captures app/selection targets before showing the launcher, then builds an owner-, signal-, and session-bound provider; normal views use captured selection while menu/background sessions can resolve dynamically.",
+      "limits": "Source wiring and bounded helper logic only; no native Accessibility/Automation or OS frontmost acceptance."
+    },
+    {
+      "id": "e278",
+      "clauseID": "application-reads::immutable bounded private replies and cancellation",
+      "group": "application-reads",
+      "clause": "immutable bounded private replies and cancellation",
+      "historicalDisposition": "source-covered-finite",
+      "originalRef": {
+        "path": "src/user-raycast-manager.ts",
+        "line": 353,
+        "sha256": "32d2e145ff93fdeae7eca32afb60a65168ca9e1711698e760059a1129521d7f2",
+        "sourceExcerpt": "if (Object.keys(message).sort().join(',') !== 'extensionId,requestId,revision,sessionId,type' || !Number.isSafeInteger(sequence) || sequence > session.metadataSequence || message.revision > Math.max(0, session.revision)) throw new Error('Unowned command metadata cancellation')"
+      },
+      "proposedCurrentRefs": [
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 371,
+          "literal": "} else if (message.type === 'internal-cancel' || message.type === 'application-cancel' || message.type === 'clipboard-cancel' || message.type === 'selection-cancel' || message.type === 'launch-cancel' || message.type === 'preferences-cancel' || message.type === 'window-cancel') {",
+          "role": "Host cancellation dispatcher includes application-cancel.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 377,
+          "literal": "if (waiting) { clearTimeout(waiting.timer); session.reads.delete(message.requestId); waiting.controller.abort(new Error(`${label} cancelled`)) }",
+          "role": "Removes pending request and aborts provider.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 459,
+          "literal": "if (result === undefined) throw new Error(`${label} returned invalid or oversized results`)",
+          "role": "Rejects invalid/oversized application snapshots before reply.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 460,
+          "literal": "complete(true, result)",
+          "role": "Completes only with the validated snapshot.",
+          "fileSha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+        }
+      ],
+      "companionSourceEvidence": [
+        {
+          "id": "e276",
+          "path": "src/user-raycast-application-lookup.ts",
+          "line": 1,
+          "excerpt": "import { isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'"
+        },
+        {
+          "id": "e277",
+          "path": "src/user-raycast-read.ts",
+          "line": 7,
+          "excerpt": "export function createUserRaycastReadChannel<Request extends object>(owner: ReadOwner, send: (frame: object) => void, codec: ReadCodec<Request>) {"
+        }
+      ],
+      "companionTestEvidence": [
+        "e279",
+        "e280"
+      ],
+      "support": "Manager cancellation explicitly includes application-cancel and aborts/removes the pending request. The generic read channel and application codec are companion sources for bounded immutable replies.",
+      "limits": "Manager lines 371-377 prove host cancellation; read-channel result validation/snapshot proves private reply contract. No installed/native behavior claimed."
+    },
+    {
+      "id": "e282",
+      "clauseID": "application-reads::view-captured versus menu-current frontmost",
+      "group": "application-reads",
+      "clause": "view-captured versus menu-current frontmost",
+      "historicalDisposition": "source-covered-finite",
+      "originalRef": {
+        "path": "src/main.ts",
+        "line": 188,
+        "sha256": "67a1a673a8408d685cb2d3d0bf38b3e6c42dc72ec1ad11ae969dc8d45feff98a",
+        "sourceExcerpt": "import { createLauncherProviderInvalidator } from './launcher-provider-lifecycle.ts'"
+      },
+      "proposedCurrentRefs": [
+        {
+          "path": "src/main.ts",
+          "line": 3381,
+          "literal": "userRaycastApplications.capture(),",
+          "role": "Captures the pre-launch application target.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 2860,
+          "literal": "const read = userRaycastApplications.forSession(mode)",
+          "role": "Host wires mode-specific lookup.",
+          "fileSha256": "9c7bcc2c7af456a338e46cead78c185efb65388931bd0d46f6acba8ad997c408"
+        },
+        {
+          "path": "src/user-raycast-applications.ts",
+          "line": 95,
+          "literal": "const prior = mode === 'menu-bar' || !captured ? undefined : snapshotUserRaycastApplicationInfo(captured)",
+          "role": "Menu-bar gets no prior snapshot; view mode may use capture.",
+          "fileSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c"
+        },
+        {
+          "path": "src/user-raycast-applications.ts",
+          "line": 101,
+          "literal": "if (request.kind === 'frontmost' && prior) return snapshotUserRaycastApplicationInfo(prior)",
+          "role": "View frontmost reads return captured snapshot.",
+          "fileSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c"
+        },
+        {
+          "path": "src/user-raycast-applications.ts",
+          "line": 103,
+          "literal": " : request.kind === 'all' ? { kind: 'all', roots: snapshotRoots(options.roots()) } : { kind: 'frontmost', excludeProcessId: ownProcessId }",
+          "role": "Without a captured view snapshot, frontmost lookup queries current application.",
+          "fileSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c"
+        }
+      ],
+      "companionSourceEvidence": [
+        {
+          "id": "e281",
+          "path": "src/user-raycast-applications.ts",
+          "line": 38,
+          "excerpt": "let closed = false, epoch = 0, captured: UserRaycastApplicationInfo | undefined, capturing: AbortController | undefined"
+        }
+      ],
+      "companionTestEvidence": [
+        "e268"
+      ],
+      "support": "Main captures frontmost app before launcher display and passes mode into the per-session lookup. The lookup uses captured state for ordinary view sessions and current frontmost state for menu-bar sessions.",
+      "limits": "Source establishes finite captured-versus-current policy, not actual OS frontmost fidelity or installed acceptance."
+    }
+  ]
+}
