@@ -42,6 +42,19 @@ test('packaged saved menu restore refuses disposable installation before reading
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
+test('packaged background refresh is exclusive and requires the direct private signed app', () => {
+  assert.equal(packagedProofScene({ backgroundRefreshOnly: true }), 'background-refresh')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly']) {
+    assert.throws(() => packagedProofScene({ backgroundRefreshOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--background-refresh-only', '--disposable-installed',
+    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /requires the direct private signed app/u)
+})
+
 test('packaged image proof selects an exclusive scene before launching', () => {
   assert.equal(typeof packagedProofScene, 'function')
   assert.equal(packagedProofScene({}), 'commands')
