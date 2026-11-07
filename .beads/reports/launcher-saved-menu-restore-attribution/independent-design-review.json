@@ -1,0 +1,311 @@
+{
+  "schema": "saved-menu-product-restore-attribution-design-review/v1",
+  "currentHead": "0972dfcdc5b3036e2509b938fb2d4e4fe3a1b66e",
+  "disposition": "ACCEPT_SOURCE_ONLY_ATTRIBUTION_DESIGN",
+  "allThreeReferencesApplied": true,
+  "reviewReferences": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "materialFindingCount": 0,
+  "findings": [],
+  "reviewedPins": {
+    "design01": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-restore-attribution-design-01.md",
+      "bytes": 7747,
+      "sha256": "2c8ab61042cd608652c912346d76969bd6e963b17889628ef72ad81132da835a"
+    },
+    "design02": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-restore-attribution-design-02.md",
+      "bytes": 8303,
+      "sha256": "96ba78b1f6894a3411788c3fb05143a613afe3f5348b43f7e5e82aa46f5e97e1"
+    },
+    "spanAttribution": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-historical-span-attribution-01.json",
+      "bytes": 17300,
+      "sha256": "5a0c16a419de300d8c7c5b93f6ecd0d0bf535f61c0a2d113ba83bd3097fc0d78"
+    },
+    "hashContexts": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-historical-hash-contexts-01.json",
+      "bytes": 1674,
+      "sha256": "2d22264465d8b3e20ebde59fc24f3bbe0ed654457646fe8f3e07cca6ebd49c17"
+    },
+    "proof": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-full-io-diagnostic/proof.json",
+      "bytes": 7287808,
+      "sha256": "bf8d9a76931b1e853bc8816b6764cf96e93226d8f276f78a51e6bb0675434297"
+    }
+  },
+  "historicalSourcePins": [
+    {
+      "relative": "src/main.ts",
+      "currentSha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+      "historicalSha256": "289c4d3b242de57622acf75eb2bacd4b249a62af509029e47e7411bf1b152224",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "src/user-raycast-desktop-menus.ts",
+      "currentSha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "historicalSha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-catalog.ts",
+      "currentSha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "historicalSha256": "623446752f67d7f5c9e2a09bb82989798befc671535d09e98a35c75e5d374a82",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "src/user-raycast-install.ts",
+      "currentSha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "historicalSha256": "7fd777c0727ba231e6b817fb797c41a0b7e3f8d30521f46611ca41665f2cf062",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "src/user-raycast-owned-directory.ts",
+      "currentSha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+      "historicalSha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/trusted-raycast-artifact-admission.ts",
+      "currentSha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+      "historicalSha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-file-modes.ts",
+      "currentSha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "historicalSha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-menu-state.ts",
+      "currentSha256": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+      "historicalSha256": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-desktop-menu.ts",
+      "currentSha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+      "historicalSha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-mac-menu.ts",
+      "currentSha256": "61c8e031d5bb35c8f6cdb7b8eb79ecd6a0a52e39daa99972605eb884ea180139",
+      "historicalSha256": "61c8e031d5bb35c8f6cdb7b8eb79ecd6a0a52e39daa99972605eb884ea180139",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/trusted-raycast-paths.ts",
+      "currentSha256": "f5b4685c5313c88796c7d63638db4eec68314fc7043ea2a8df4a7b5aded9d3e8",
+      "historicalSha256": "f5b4685c5313c88796c7d63638db4eec68314fc7043ea2a8df4a7b5aded9d3e8",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "scripts/build.mjs",
+      "currentSha256": "5aa351541ed35dbce2546c83afc63c30f53403560640eb117ea066f7216f74c8",
+      "historicalSha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "scripts/user-raycast-menu-build.mjs",
+      "currentSha256": "2635f89cd57f955f35e59642009eede8beb419612d985a9976aaa0a567c894d6",
+      "historicalSha256": "2635f89cd57f955f35e59642009eede8beb419612d985a9976aaa0a567c894d6",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "scripts/user-raycast-roster-benchmark.mjs",
+      "currentSha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "historicalSha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "scripts/user-raycast-roster-saved-state.mjs",
+      "currentSha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "historicalSha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "tests/user-raycast-desktop-menus.test.ts",
+      "currentSha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+      "historicalSha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "tests/user-raycast-desktop-menu-main.test.ts",
+      "currentSha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "historicalSha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "package.json",
+      "currentSha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "historicalSha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "historicalExactBytes": true
+    }
+  ],
+  "historicalEvidence": {
+    "traceCase": "accepted",
+    "traceAccepted": true,
+    "productSourceCheckpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+    "executionCheckpoint": "21452d351a7540589152154070fd6f3da7ae8b9b",
+    "recordedEvents": 14625,
+    "droppedEventCount": 0,
+    "droppedCryptoRows": 0,
+    "fixture": {
+      "keyedInstallations": 64,
+      "legacyInstallations": 1,
+      "savedMenuButtons": 64,
+      "sourceBytesOnDisk": 3292041188,
+      "nativeControllersSimulated": true,
+      "runtimeCallsBySample": [
+        {
+          "sample": 1,
+          "runtimeCalls": 0
+        },
+        {
+          "sample": 2,
+          "runtimeCalls": 0
+        },
+        {
+          "sample": 3,
+          "runtimeCalls": 0
+        }
+      ],
+      "runtimeCallsAllZero": true
+    },
+    "independentlyRecomputedFinalSpanRows": [
+      {
+        "sample": 1,
+        "finalSpanMs": 767.8625420000171,
+        "catalogCalls": 64,
+        "installCalls": 64,
+        "catalogInclusiveMs": 758.6734219999053,
+        "installationMs": 693.5642090001493,
+        "aroundInstallationMs": 65.10921299975598,
+        "outsideCatalogMs": 9.18912000011187,
+        "installationShare": 0.903240060641132,
+        "sameAsyncId": true,
+        "eachCatalogContainsExactlyOneInstall": true,
+        "catalogIntervalsDisjoint": true,
+        "zeroDroppedEvents": true
+      },
+      {
+        "sample": 2,
+        "finalSpanMs": 849.7458750000224,
+        "catalogCalls": 64,
+        "installCalls": 64,
+        "catalogInclusiveMs": 841.3704540000763,
+        "installationMs": 751.0370870000916,
+        "aroundInstallationMs": 90.33336699998472,
+        "outsideCatalogMs": 8.375420999946073,
+        "installationShare": 0.8838372848824618,
+        "sameAsyncId": true,
+        "eachCatalogContainsExactlyOneInstall": true,
+        "catalogIntervalsDisjoint": true,
+        "zeroDroppedEvents": true
+      },
+      {
+        "sample": 3,
+        "finalSpanMs": 846.6958339999546,
+        "catalogCalls": 64,
+        "installCalls": 64,
+        "catalogInclusiveMs": 836.7435810002498,
+        "installationMs": 736.5916259997175,
+        "aroundInstallationMs": 100.15195500053233,
+        "outsideCatalogMs": 9.952252999704797,
+        "installationShare": 0.8699601396642245,
+        "sameAsyncId": true,
+        "eachCatalogContainsExactlyOneInstall": true,
+        "catalogIntervalsDisjoint": true,
+        "zeroDroppedEvents": true
+      }
+    ],
+    "overlappingHashContexts": [
+      {
+        "sample": 1,
+        "largeBytes": 1073626624,
+        "smallBytes": 4992,
+        "combinedBytes": 1073631616,
+        "traceBytesFed": 1073631616,
+        "match": true,
+        "largeContexts": 64,
+        "smallContexts": 128
+      },
+      {
+        "sample": 2,
+        "largeBytes": 1073626624,
+        "smallBytes": 4992,
+        "combinedBytes": 1073631616,
+        "traceBytesFed": 1073631616,
+        "match": true,
+        "largeContexts": 64,
+        "smallContexts": 128
+      },
+      {
+        "sample": 3,
+        "largeBytes": 1073626624,
+        "smallBytes": 4992,
+        "combinedBytes": 1073631616,
+        "traceBytesFed": 1073631616,
+        "match": true,
+        "largeContexts": 64,
+        "smallContexts": 128
+      }
+    ],
+    "qualifications": [
+      "Historical accepted sample is a plain-Node fixture with simulated native controllers; it did not measure the packaged Electron process.",
+      "Hash, filesystem, GC, catalog, and install timings overlap; they are not additive independent costs.",
+      "Current Node/V8 measurement does not establish the candidate Electron process runtime; capture that process later.",
+      "The historical proof explicitly leaves the issue and whole goal incomplete."
+    ]
+  },
+  "designReview": {
+    "finalDesign": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-restore-attribution-design-02.md",
+    "finalDesignSha256": "96ba78b1f6894a3411788c3fb05143a613afe3f5348b43f7e5e82aa46f5e97e1",
+    "resolvedCorrectionsFromDesign01": [
+      "Both historical-report links resolve to the repository and exported report locations.",
+      "Zero-new-button assertion is scoped to rejection during final authentication before publication starts; post-publication cancellation/controller errors remain separate outcomes.",
+      "Recorder faults invalidate measurement evidence without replacing restore return/error behavior.",
+      "Absent optional backend, rejected artifact, and admitted backend failure are distinct outcomes."
+    ],
+    "timingSeam": {
+      "feasible": true,
+      "basis": [
+        "Restore discovery yields between iterations; final authentication and publication are in one synchronous turn.",
+        "Catalog saved-menu snapshots wrap one installation snapshot with initial lookup and trailing namespace checks.",
+        "Instrument only the three direct modules and leave unrelated imports on canonical modules; bound primitive spans and validate nesting before subtraction."
+      ]
+    },
+    "runtimeBoundary": {
+      "experiment": "Standalone Node 24.20.0 / V8 13.6.233.17-node.53 / modules ABI 137 / Node-API 10.",
+      "packagedReleasePublished": "Electron 42.3.0 / Node 24.15.0 / V8 14.8.178.22.",
+      "actualCandidateProcessCaptured": false,
+      "runtimeNotes": [
+        "Node-API ABI stability is distinct from Node/V8 ABI or Electron module ABI.",
+        "Future package checks must capture the actual owned Electron main process and verify architecture, module, and Node-API facts."
+      ],
+      "references": [
+        "https://releases.electronjs.org/release/v42.3.0",
+        "https://github.com/electron/electron/blob/v42.3.0/docs/tutorial/using-native-node-modules.md",
+        "https://nodejs.org/download/release/v24.15.0/docs/api/n-api.html#implications-of-abi-stability"
+      ]
+    },
+    "approvalBoundary": {
+      "sourceOnlyDesignAccepted": true,
+      "implementationApproved": false,
+      "profileRunApproved": false,
+      "nativeAddonApproved": false,
+      "packagedApplicationRunApproved": false,
+      "wholeGoalComplete": false
+    }
+  },
+  "verification": {
+    "performed": "Read-only source/data review and independent arithmetic checks over the saved accepted proof.",
+    "testsOrApplicationsRerun": false,
+    "sourceOrProductChanged": false
+  }
+}

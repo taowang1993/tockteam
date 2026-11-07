@@ -1,0 +1,471 @@
+{
+  "schema": "saved-menu-restore-historical-span-attribution/v1",
+  "head": "0972dfcdc5b3036e2509b938fb2d4e4fe3a1b66e",
+  "historical": {
+    "proof": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-full-io-diagnostic/proof.json",
+      "bytes": 7287808,
+      "sha256": "bf8d9a76931b1e853bc8816b6764cf96e93226d8f276f78a51e6bb0675434297",
+      "identity": {
+        "dev": "16777234",
+        "ino": "517141526",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7287808",
+        "mtimeNs": "1793330454827112791",
+        "ctimeNs": "1793330454827112791"
+      }
+    },
+    "case": "accepted",
+    "productSourceCheckpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+    "executionCheckpoint": "21452d351a7540589152154070fd6f3da7ae8b9b",
+    "tag": "DEBUG-restore-tail-20261030-v4",
+    "acceptedPreloadSha256": "0da11f64329b424416f7f43247c7237ae8629f5451118799dc41f90bf922e2f6",
+    "events": 14625,
+    "dropped": [
+      0,
+      0,
+      0
+    ],
+    "rows": [
+      {
+        "sample": 1,
+        "recordedSpanMs": 767.8625420000171,
+        "installationMs": 693.5642090001493,
+        "aroundInstallationMs": 65.10921299975598,
+        "outsideCatalogMs": 9.18912000011187,
+        "installationShare": 0.903240060641132,
+        "checkedIntervals": {
+          "catalog": 64,
+          "install": 64,
+          "sameAsyncIdWithinSample": true
+        },
+        "overlappingCounters": {
+          "wrappedHashUpdatesMs": 354.99347399926046,
+          "wrappedHashDigestsMs": 0.20645599998533726,
+          "sha256Contexts": 192,
+          "bytesFed": 1073631616,
+          "broadFileOpenMs": 143.98247600195464,
+          "broadFileReadMs": 66.12128700368339
+        }
+      },
+      {
+        "sample": 2,
+        "recordedSpanMs": 849.7458750000224,
+        "installationMs": 751.0370870000916,
+        "aroundInstallationMs": 90.33336699998472,
+        "outsideCatalogMs": 8.375420999946073,
+        "installationShare": 0.8838372848824618,
+        "checkedIntervals": {
+          "catalog": 64,
+          "install": 64,
+          "sameAsyncIdWithinSample": true
+        },
+        "overlappingCounters": {
+          "wrappedHashUpdatesMs": 339.1269840027089,
+          "wrappedHashDigestsMs": 0.17757600010372698,
+          "sha256Contexts": 192,
+          "bytesFed": 1073631616,
+          "broadFileOpenMs": 182.7468050014577,
+          "broadFileReadMs": 64.82623500016052
+        }
+      },
+      {
+        "sample": 3,
+        "recordedSpanMs": 846.6958339999546,
+        "installationMs": 736.5916259997175,
+        "aroundInstallationMs": 100.15195500053233,
+        "outsideCatalogMs": 9.952252999704797,
+        "installationShare": 0.8699601396642245,
+        "checkedIntervals": {
+          "catalog": 64,
+          "install": 64,
+          "sameAsyncIdWithinSample": true
+        },
+        "overlappingCounters": {
+          "wrappedHashUpdatesMs": 355.0290570007055,
+          "wrappedHashDigestsMs": 0.3276709995116107,
+          "sha256Contexts": 192,
+          "bytesFed": 1073631616,
+          "broadFileOpenMs": 179.47313499846496,
+          "broadFileReadMs": 65.6848440002068
+        }
+      }
+    ],
+    "medians": {
+      "recordedSpanMs": 846.6958339999546,
+      "installationMs": 736.5916259997175,
+      "aroundInstallationMs": 90.33336699998472,
+      "outsideCatalogMs": 9.18912000011187,
+      "installationShare": 0.8838372848824618
+    },
+    "partition": "Within each stack-inferred historical final window: 64 disjoint catalog calls, each with one enclosed install call. Sum child durations, subtract children from their verified enclosing catalog spans, then subtract catalog union from the window. Wrapped filesystem and crypto counters overlap these spans.",
+    "scope": "Plain Node, simulated native controllers, instrumented method-window endpoints. The outside-catalog remainder covers only the recorded interval."
+  },
+  "currentPrivateComparison": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-bulk-policy-full-profile/evidence/comparison-result.json",
+    "bytes": 9073,
+    "sha256": "8ac09900053caf650e173834e7248ed7af2510a378e09ab9ba2556351d28ea76",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525715934",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9073",
+      "mtimeNs": "1794033913551821450",
+      "ctimeNs": "1794033913551821450"
+    }
+  },
+  "packagedRuntime": {
+    "sourcePackageVersion": "42.3.0",
+    "historicalPrivateReceipt": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/creator-result.json",
+      "bytes": 2144,
+      "sha256": "f4f0f4ba27d421dc436eb29a77472ed61df7a6afc323de1971e57d9bdc26d141",
+      "identity": {
+        "dev": "16777234",
+        "ino": "518832182",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2144",
+        "mtimeNs": "1793338238960219800",
+        "ctimeNs": "1793338238960219800"
+      }
+    },
+    "artifactArchitecture": "arm64",
+    "artifactIdentityScope": "Previously captured package receipt plus local dependency version marker",
+    "artifactVersionMarker": {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/version",
+      "bytes": 6,
+      "sha256": "024e104f25364e43d81421befdcf3385700de62f928f5ccb21ea1e2594664830"
+    },
+    "releasePublishedRuntime": {
+      "electron": "42.3.0",
+      "node": "24.15.0",
+      "v8": "14.8.178.22",
+      "source": "https://releases.electronjs.org/release/v42.3.0"
+    },
+    "processVersionsMeasuredInCurrentPackagedApp": false,
+    "experiment": {
+      "node": "24.20.0",
+      "v8": "13.6.233.17-node.53",
+      "modules": "137",
+      "napi": "10"
+    },
+    "stagedHeaders": {
+      "nodeApiSha256": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788",
+      "nodeVersionSha256": "60ebf5f2ed30034c897df39ac163918b7b84e4f82a68355af7b6466922768ee1"
+    }
+  },
+  "productPins": [
+    {
+      "relative": "src/main.ts",
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "bytes": 320528,
+      "sha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320528",
+        "mtimeNs": "1793972611060495445",
+        "ctimeNs": "1793972611060495445"
+      },
+      "historicalSha256": "289c4d3b242de57622acf75eb2bacd4b249a62af509029e47e7411bf1b152224",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "src/user-raycast-desktop-menus.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511786",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7430",
+        "mtimeNs": "1793325353795358195",
+        "ctimeNs": "1793325353795358195"
+      },
+      "historicalSha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-catalog.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "384487730",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22445",
+        "mtimeNs": "1793364340943974213",
+        "ctimeNs": "1793364340943974213"
+      },
+      "historicalSha256": "623446752f67d7f5c9e2a09bb82989798befc671535d09e98a35c75e5d374a82",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "src/user-raycast-install.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "62476",
+        "mtimeNs": "1793364340943653851",
+        "ctimeNs": "1793364340943653851"
+      },
+      "historicalSha256": "7fd777c0727ba231e6b817fb797c41a0b7e3f8d30521f46611ca41665f2cf062",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "src/user-raycast-owned-directory.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-owned-directory.ts",
+      "bytes": 3167,
+      "sha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "340853167",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3167",
+        "mtimeNs": "1791157935149809204",
+        "ctimeNs": "1791157935149809204"
+      },
+      "historicalSha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/trusted-raycast-artifact-admission.ts",
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts",
+      "bytes": 9626,
+      "sha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496125",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9626",
+        "mtimeNs": "1792382137286792797",
+        "ctimeNs": "1792382137286792797"
+      },
+      "historicalSha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-file-modes.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts",
+      "bytes": 4034,
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471147490",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4034",
+        "mtimeNs": "1792437172236171283",
+        "ctimeNs": "1792437172236171283"
+      },
+      "historicalSha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-menu-state.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-state.ts",
+      "bytes": 4283,
+      "sha256": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078742",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4283",
+        "mtimeNs": "1792423135616309365",
+        "ctimeNs": "1792423135616309365"
+      },
+      "historicalSha256": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-desktop-menu.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menu.ts",
+      "bytes": 16259,
+      "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388963779",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16259",
+        "mtimeNs": "1792426497970878496",
+        "ctimeNs": "1792426497970878496"
+      },
+      "historicalSha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/user-raycast-mac-menu.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-mac-menu.ts",
+      "bytes": 1303,
+      "sha256": "61c8e031d5bb35c8f6cdb7b8eb79ecd6a0a52e39daa99972605eb884ea180139",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964922",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1303",
+        "mtimeNs": "1792426348700870347",
+        "ctimeNs": "1792426348700870347"
+      },
+      "historicalSha256": "61c8e031d5bb35c8f6cdb7b8eb79ecd6a0a52e39daa99972605eb884ea180139",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "src/trusted-raycast-paths.ts",
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-paths.ts",
+      "bytes": 1577,
+      "sha256": "f5b4685c5313c88796c7d63638db4eec68314fc7043ea2a8df4a7b5aded9d3e8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496161",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1577",
+        "mtimeNs": "1789280980342868462",
+        "ctimeNs": "1789280980342868462"
+      },
+      "historicalSha256": "f5b4685c5313c88796c7d63638db4eec68314fc7043ea2a8df4a7b5aded9d3e8",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "scripts/build.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/build.mjs",
+      "bytes": 16743,
+      "sha256": "5aa351541ed35dbce2546c83afc63c30f53403560640eb117ea066f7216f74c8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235575529",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16743",
+        "mtimeNs": "1793456958078223787",
+        "ctimeNs": "1793456958078223787"
+      },
+      "historicalSha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c",
+      "historicalExactBytes": false
+    },
+    {
+      "relative": "scripts/user-raycast-menu-build.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-menu-build.mjs",
+      "bytes": 2122,
+      "sha256": "2635f89cd57f955f35e59642009eede8beb419612d985a9976aaa0a567c894d6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964793",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2122",
+        "mtimeNs": "1792462741418793127",
+        "ctimeNs": "1792462741418793127"
+      },
+      "historicalSha256": "2635f89cd57f955f35e59642009eede8beb419612d985a9976aaa0a567c894d6",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "scripts/user-raycast-roster-benchmark.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs",
+      "bytes": 31213,
+      "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "464561607",
+        "uid": "501",
+        "mode": "33188",
+        "size": "31213",
+        "mtimeNs": "1793323711723537542",
+        "ctimeNs": "1793323711723537542"
+      },
+      "historicalSha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "scripts/user-raycast-roster-saved-state.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      },
+      "historicalSha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "tests/user-raycast-desktop-menus.test.ts",
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-desktop-menus.test.ts",
+      "bytes": 24504,
+      "sha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511994",
+        "uid": "501",
+        "mode": "33188",
+        "size": "24504",
+        "mtimeNs": "1793325480341347754",
+        "ctimeNs": "1793325480341347754"
+      },
+      "historicalSha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "tests/user-raycast-desktop-menu-main.test.ts",
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-desktop-menu-main.test.ts",
+      "bytes": 27129,
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388966220",
+        "uid": "501",
+        "mode": "33188",
+        "size": "27129",
+        "mtimeNs": "1793278269901108420",
+        "ctimeNs": "1793278269901108420"
+      },
+      "historicalSha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "historicalExactBytes": true
+    },
+    {
+      "relative": "package.json",
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      },
+      "historicalSha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "historicalExactBytes": true
+    }
+  ],
+  "runtimeRunsPerformed": 0,
+  "productSourceChanged": false,
+  "wholeGoalComplete": false
+}

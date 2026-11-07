@@ -1,0 +1,67 @@
+{
+  "schema": "saved-menu-restore-hash-contexts/v1",
+  "proof": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-full-io-diagnostic/proof.json",
+    "bytes": 7287808,
+    "sha256": "bf8d9a76931b1e853bc8816b6764cf96e93226d8f276f78a51e6bb0675434297",
+    "identity": {
+      "dev": "16777234",
+      "ino": "517141526",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7287808",
+      "mtimeNs": "1793330454827112791",
+      "ctimeNs": "1793330454827112791"
+    }
+  },
+  "traceCase": "accepted",
+  "splitBytes": 1048576,
+  "rows": [
+    {
+      "sample": 1,
+      "large": {
+        "contexts": 64,
+        "bytes": 1073626624,
+        "updateMs": 354.94839199940907,
+        "updateCalls": 16256
+      },
+      "small": {
+        "contexts": 128,
+        "bytes": 4992,
+        "updateMs": 0.04508199985139072,
+        "updateCalls": 128
+      }
+    },
+    {
+      "sample": 2,
+      "large": {
+        "contexts": 64,
+        "bytes": 1073626624,
+        "updateMs": 339.0764810029068,
+        "updateCalls": 16256
+      },
+      "small": {
+        "contexts": 128,
+        "bytes": 4992,
+        "updateMs": 0.05050299980212003,
+        "updateCalls": 128
+      }
+    },
+    {
+      "sample": 3,
+      "large": {
+        "contexts": 64,
+        "bytes": 1073626624,
+        "updateMs": 354.95898300083354,
+        "updateCalls": 16256
+      },
+      "small": {
+        "contexts": 128,
+        "bytes": 4992,
+        "updateMs": 0.0700739998719655,
+        "updateCalls": 128
+      }
+    }
+  ],
+  "scope": "Overlapping historical hash update wrapper timings. These values are not independent of catalog/installation spans."
+}

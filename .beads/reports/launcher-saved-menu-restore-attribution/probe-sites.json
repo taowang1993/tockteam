@@ -1,0 +1,137 @@
+{
+  "schema": "saved-menu-product-restore-probe-sites/v1",
+  "head": "0972dfcdc5b3036e2509b938fb2d4e4fe3a1b66e",
+  "design": {
+    "name": "saved-menu-product-restore-attribution-design-02.md",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-restore-attribution-design-02.md",
+    "bytes": 8303,
+    "sha256": "96ba78b1f6894a3411788c3fb05143a613afe3f5348b43f7e5e82aa46f5e97e1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525722502",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8303",
+      "mtimeNs": "1794040878136638201",
+      "ctimeNs": "1794040878136638201"
+    }
+  },
+  "attribution": {
+    "name": "saved-menu-restore-historical-span-attribution-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-historical-span-attribution-01.json",
+    "bytes": 17300,
+    "sha256": "5a0c16a419de300d8c7c5b93f6ecd0d0bf535f61c0a2d113ba83bd3097fc0d78",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525722007",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17300",
+      "mtimeNs": "1794040335888467764",
+      "ctimeNs": "1794040335888467764"
+    }
+  },
+  "sites": [
+    {
+      "source": "src/user-raycast-desktop-menus.ts",
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "line": 68,
+      "anchor": "      const checked = new Map<string, UserRaycastSavedMenuSnapshot>()",
+      "span": "validation begins",
+      "parent": "final"
+    },
+    {
+      "source": "src/user-raycast-desktop-menus.ts",
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "line": 73,
+      "anchor": "          value = options.catalog.savedMenuSnapshot(item.id)",
+      "span": "catalog snapshot call",
+      "parent": "validation"
+    },
+    {
+      "source": "src/user-raycast-desktop-menus.ts",
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "line": 85,
+      "anchor": "      for (const item of verified) {",
+      "span": "publication begins",
+      "parent": "final"
+    },
+    {
+      "source": "src/user-raycast-desktop-menus.ts",
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "line": 91,
+      "anchor": "      return current()",
+      "span": "final outcome",
+      "parent": "publication"
+    },
+    {
+      "source": "src/user-raycast-desktop-menus.ts",
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "line": 36,
+      "anchor": "    try { if (saved?.button) entry.menu.restore(saved.button) }",
+      "span": "cold controller update",
+      "parent": "publication"
+    },
+    {
+      "source": "src/user-raycast-catalog.ts",
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "line": 172,
+      "anchor": "    const snapshot = this.installation(id).savedMenuSnapshot()",
+      "span": "owned lookup then installation snapshot",
+      "parent": "catalog snapshot"
+    },
+    {
+      "source": "src/user-raycast-catalog.ts",
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "line": 173,
+      "anchor": "    if (snapshot) this.assertNamespace(id, snapshot)",
+      "span": "post-snapshot namespace",
+      "parent": "catalog snapshot"
+    },
+    {
+      "source": "src/user-raycast-install.ts",
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "line": 180,
+      "anchor": "      const files = readFiles(directory), selection = files.get('selection.json')",
+      "span": "checked file walk and reads",
+      "parent": "installation snapshot"
+    },
+    {
+      "source": "src/user-raycast-install.ts",
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "line": 91,
+      "anchor": "export function digestFiles(files: Map<string, Buffer>): string {",
+      "span": "exact digest and framing",
+      "parent": "installation snapshot"
+    },
+    {
+      "source": "src/user-raycast-install.ts",
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "line": 171,
+      "anchor": "  private readDecision(): Decision {",
+      "span": "trust decision",
+      "parent": "installation snapshot"
+    },
+    {
+      "source": "src/user-raycast-install.ts",
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "line": 404,
+      "anchor": "  private snapshotMenuRecords(snapshot: InstallSnapshot): readonly UserRaycastSavedMenu[] {",
+      "span": "saved state",
+      "parent": "installation snapshot"
+    }
+  ],
+  "sameTurnSourceInterval": {
+    "start": 68,
+    "end": 91,
+    "awaitTokens": 0,
+    "sha256": "2fce9e43928510ce67991ad4b0d2e6bab887a21f7e329c379fddefb12290508a"
+  },
+  "measurementRules": [
+    "Observer status stays separate from return/throw behavior. Keep the clock and scope private. An early exit before final has no final span. Reject successful-sample attribution when an expected span is absent or child intervals overlap.",
+    "The late rejection test targets final authentication before publication. Keep original semantics once the first controller is created.",
+    "Use one fresh small fixture and the public restore entry before preparing any large-run timing scope. Keep the three files private and resolve remaining imports to the canonical modules."
+  ],
+  "noRuntimeOrProductEdits": true,
+  "wholeGoalComplete": false
+}
