@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "base": "3e3d36ed711e3d8d6d3e5776a037d87310e693bc",
+  "product": [
+    {
+      "path": "src/trusted-raycast-artifact-admission.ts",
+      "bytes": 10918,
+      "sha256": "6e3bd6c0af49f4693cdbf977f504997b59ca383c81851e105be08b04da5ce299",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496125",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10918",
+        "mtimeNs": "1794059958003880835",
+        "ctimeNs": "1794059958003880835"
+      }
+    },
+    {
+      "path": "src/user-raycast-bundle-files.ts",
+      "bytes": 7515,
+      "sha256": "83cba8d0e145263580afda1df66ef02955316573e0be5300c4c9c63ff0eb0ddb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525872047",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7515",
+        "mtimeNs": "1794059986339650337",
+        "ctimeNs": "1794059986339650337"
+      }
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "bytes": 60426,
+      "sha256": "cd4049339084bddf2585e992b023983e4eecb206171ade8c54761fae522d3b1c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "60426",
+        "mtimeNs": "1794060046903062657",
+        "ctimeNs": "1794060046903062657"
+      }
+    }
+  ],
+  "original": {
+    "user-raycast-install.ts": {
+      "gitBytes": 62476,
+      "gitSha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "relocatedSha256": "83d067fee0640519f7a63a4774bf6034a82a57eb5d7ff26cdf79e2df691b0f66"
+    },
+    "trusted-raycast-artifact-admission.ts": {
+      "gitBytes": 9626,
+      "gitSha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+      "relocatedSha256": "59b6cc676e6f69be9a78b2eaca05efd390c9aba0156318ed71952137c7689644"
+    }
+  },
+  "helperSha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+  "node": "v24.20.0",
+  "method": "Direct savedMenuSnapshot, eight distinct immutable installations, warmed, six paired alternating rounds, no forced GC or cache flush",
+  "installs": 8,
+  "authenticatedFiles": 1016,
+  "authenticatedBytes": 132120576,
+  "largestFileBytes": 16478933,
+  "projectionMatches": true,
+  "originalMedianMs": 65.04070850000005,
+  "streamedMedianMs": 59.85512449999999,
+  "rounds": [
+    {
+      "order": "original-first",
+      "originalMs": 65.25179200000002,
+      "streamedMs": 60.46245799999997
+    },
+    {
+      "order": "streamed-first",
+      "originalMs": 66.075916,
+      "streamedMs": 59.08312499999988
+    },
+    {
+      "order": "original-first",
+      "originalMs": 64.82962500000008,
+      "streamedMs": 61.343500000000176
+    },
+    {
+      "order": "streamed-first",
+      "originalMs": 63.76804199999992,
+      "streamedMs": 59.82541600000013
+    },
+    {
+      "order": "original-first",
+      "originalMs": 65.40733399999999,
+      "streamedMs": 59.884832999999844
+    },
+    {
+      "order": "streamed-first",
+      "originalMs": 64.62654199999997,
+      "streamedMs": 59.53620799999999
+    }
+  ],
+  "cleanup": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "43d3a2959f2f0351373a4d82a9aabd091eef837b8a66134b08de5988c9788c3b",
+    "files": 1042,
+    "directories": 26,
+    "bytes": 132198272,
+    "symlinks": 0
+  }
+}
