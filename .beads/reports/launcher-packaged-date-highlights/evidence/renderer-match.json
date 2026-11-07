@@ -1,0 +1,47 @@
+{
+  "head": "808372d41dd54cd227932095728e6bf25c09529c",
+  "proof": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-N7mUJS/result.json",
+  "asarSha256": "1f2983da7e808a6770af978d0c7ef7d574999df35e4cbc482028c84818d302de",
+  "mapSha256": "c27cb7a59388c911a2ede35fb14263b7296017263276a757eb80c3ea14ecb7b0",
+  "childSha256": "fd23ff092ed7e1625bb1cee390f98e297793c1b1355b5289ff160ae63dfd28bf",
+  "cssSha256": "d3d8752b9ad1f6a8834b0afe0d5b04776f55d4a90d9a066dd09a94dda98f3e1a",
+  "calendarCodeIncluded": true,
+  "rows": [
+    {
+      "path": "src/user-raycast-date.ts",
+      "current": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+      "packaged": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+      "match": true
+    },
+    {
+      "path": "src/user-raycast-date-expression.ts",
+      "current": "e7d8daee54d1740525c9efee5035022c4a097eb45da6797a9c7b3bb8fc51ee2b",
+      "packaged": "e7d8daee54d1740525c9efee5035022c4a097eb45da6797a9c7b3bb8fc51ee2b",
+      "match": true
+    },
+    {
+      "path": "src/user-raycast-date-renderer.ts",
+      "current": "ef3c3256b041d8113504a06e9db3bb168364782e1e4809b2d349c38ec11ededc",
+      "packaged": "ef3c3256b041d8113504a06e9db3bb168364782e1e4809b2d349c38ec11ededc",
+      "match": true
+    },
+    {
+      "path": "src/user-raycast-calendar.ts",
+      "current": "9a08334b351d189044581b29241ab3c541f6fa2ffd10d4918d2d99e95d6e32e9",
+      "packaged": "9a08334b351d189044581b29241ab3c541f6fa2ffd10d4918d2d99e95d6e32e9",
+      "match": true
+    },
+    {
+      "path": "src/user-raycast-calendar-renderer.ts",
+      "current": "e6cdf6dc31b489ca2585568db81642cad4f495724a51da95c773e38ebcd60c65",
+      "packaged": "e6cdf6dc31b489ca2585568db81642cad4f495724a51da95c773e38ebcd60c65",
+      "match": true
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "current": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "packaged": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "match": true
+    }
+  ]
+}
