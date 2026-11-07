@@ -8,6 +8,7 @@
 #include <unistd.h>
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cerrno>
 #include <cstdint>
 #include <stdexcept>
@@ -22,7 +23,9 @@ constexpr size_t bundleBytes = 16 * 1024 * 1024;
 constexpr size_t chunkBytes = 256 * 1024;
 constexpr size_t maximumJobs = 8;
 constexpr size_t maximumFiles = 128;
-constexpr uint32_t maximumLanes = 4;
+constexpr uint32_t standardLanes = 4;
+constexpr uint32_t maximumLanes = 8;
+constexpr size_t largeJobBytes = 12 * 1024 * 1024;
 constexpr char executableDomain[] = "tockteam-executable-files-v1";
 
 void require(bool ok, const char* reason) {
@@ -80,6 +83,7 @@ struct File {
 struct Job {
   bool executable;
   bool accepted = false;
+  size_t bytes = 0;
   std::vector<File> files;
   std::array<unsigned char, CC_SHA256_DIGEST_LENGTH> digest;
   std::array<std::vector<unsigned char>, 2> kept;
@@ -153,7 +157,7 @@ napi_value run(napi_env env, napi_callback_info info) {
     require(argc == 1, "Require saved menu read jobs");
     const auto count = arrayLength(env, argv[0], maximumJobs);
     require(count > 0, "Require a nonempty saved menu batch");
-    const uint32_t lanes = std::min(count, maximumLanes);
+    bool allLarge = count == maximumJobs;
     std::vector<Job> jobs(count);
     for (uint32_t index = 0; index < count; ++index) {
       auto& job = jobs[index];
@@ -177,15 +181,26 @@ napi_value run(napi_env env, napi_callback_info info) {
         job.files.push_back(std::move(file));
       }
       require(retained[0] && retained[1], "Require manifest and icon");
+      job.bytes = total;
+      allLarge = allLarge && total >= largeJobBytes;
     }
+    // More lanes help full batches dominated by hashing. Small files benefit from less I/O contention.
+    static const bool wideHost = std::thread::hardware_concurrency() >= 16;
+    const uint32_t lanes = std::min(count, allLarge && wideHost ? maximumLanes : standardLanes);
+    std::array<uint32_t, maximumJobs> order{};
+    for (uint32_t i = 0; i < count; ++i) order[i] = i;
+    std::sort(order.begin(), order.begin() + count, [&](uint32_t a, uint32_t b) { return jobs[a].bytes > jobs[b].bytes; });
+    std::atomic<uint32_t> next{0};
     // Workers use only owned native memory. The caller also processes a lane.
     std::array<std::thread, maximumLanes - 1> threads;
     std::array<bool, maximumLanes> joinedWork{};
     const auto readLane = [&](uint32_t lane) noexcept {
       try {
         std::vector<unsigned char> scratch(chunkBytes);
-        for (uint32_t i = lane; i < count; i += lanes) {
-          auto& job = jobs[i];
+        for (;;) {
+          const uint32_t index = next.fetch_add(1, std::memory_order_relaxed);
+          if (index >= count) break;
+          auto& job = jobs[order[index]];
           try { readJob(job, scratch); job.accepted = true; }
           catch (...) { /* Return an empty slot for this changed or unreadable bundle. */ }
         }
