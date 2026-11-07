@@ -58,9 +58,9 @@ export function createUserRaycastCalendar(document: Document, options: Options) 
           cell.id = id + '-' + captured + '-' + day; cell.setAttribute('aria-selected', String(day === selected)); cell.setAttribute('aria-label', dayFormat.format(userRaycastCalendarDate(day)!)); cell.setAttribute('aria-disabled', String(disabled))
           if (day === today) cell.setAttribute('aria-current', 'date')
           button.type = 'button'; button.tabIndex = -1; button.textContent = String(Number(day.slice(-2))); button.disabled = disabled
-          button.className = 'inline-flex size-8 max-w-full items-center justify-center rounded-md border-0 bg-transparent p-0 font-[family-name:inherit] text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
+          button.className = 'inline-flex size-8 max-w-full items-center justify-center rounded-md border-0 bg-transparent p-0 font-[family-name:inherit] text-sm text-foreground hover:launcher-date-choice-highlight focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
           if (day.slice(0, -3) !== month) button.classList.replace('text-foreground', 'text-muted-foreground')
-          if (day === selected) { button.classList.replace('bg-transparent', 'bg-accent'); button.classList.remove('text-muted-foreground', 'text-foreground'); button.classList.add('text-accent-foreground') }
+          if (day === selected) { button.classList.replace('bg-transparent', 'launcher-date-choice-highlight'); button.classList.remove('text-muted-foreground', 'text-foreground'); button.classList.add('text-accent-foreground') }
           if (day === today) button.classList.add('underline', 'decoration-2')
           if (day === cursor) { button.classList.add('outline-2', 'outline-foreground', '-outline-offset-2'); options.highlight(cell.id) }
           for (const name of ['pointerdown', 'mousedown']) button.addEventListener(name, event => event.preventDefault())

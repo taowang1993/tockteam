@@ -595,6 +595,10 @@
   }
 }
 
+@utility launcher-date-choice-highlight {
+  background-color: var(--dsw-alias-bg-layer-3, color-mix(in srgb, CanvasText 16%, Canvas));
+}
+
 /* Launcher tools share these small semantic recipes across every provider surface. */
 @utility launcher-local-tool {
   display: flex;

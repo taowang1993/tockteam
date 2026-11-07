@@ -73,13 +73,22 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
         ? element.closest('[data-slot="date-calendar"]')?.parentElement
         : element.closest('[data-slot="date-suggestions"]')
       if (!popup) throw Error('Date popup surface is missing')
-      const backgroundColor = getComputedStyle(popup).backgroundColor
       const pixel = document.createElement('canvas').getContext('2d')
-      pixel.fillStyle = backgroundColor
-      pixel.fillRect(0, 0, 1, 1)
-      return { backgroundColor, alpha: pixel.getImageData(0, 0, 1, 1).data[3] }
+      const background = node => {
+        const color = getComputedStyle(node).backgroundColor
+        pixel.clearRect(0, 0, 1, 1)
+        pixel.fillStyle = color
+        pixel.fillRect(0, 0, 1, 1)
+        return { color, rgba: Array.from(pixel.getImageData(0, 0, 1, 1).data) }
+      }
+      const base = background(popup)
+      const choice = background(element)
+      const maxChannelDelta = Math.max(...choice.rgba.slice(0, 3).map((channel, index) => Math.abs(channel - base.rgba[index])))
+      return { backgroundColor: base.color, alpha: base.rgba[3], highlight: { backgroundColor: choice.color, alpha: choice.rgba[3], maxChannelDelta } }
     }, kind)
     assert.equal(surface.alpha, 255, `${screenshot} requires an opaque popup surface (${surface.backgroundColor})`)
+    assert.equal(surface.highlight.alpha, 255, `${screenshot} requires an opaque selection fill`)
+    assert.ok(surface.highlight.maxChannelDelta >= 20, `${screenshot} selection fill must stand out from the popup`)
     popupSurfaces[screenshot] = surface
     await shot(screenshot)
   }
@@ -169,7 +178,8 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   const activeDay = await expression.getAttribute('aria-activedescendant')
   assert.ok(activeDay?.endsWith('-' + expectedDay(expected.nextDay)), 'ArrowRight must move the calendar cursor to the expected next day')
   assert.equal(await dateField.inputValue(), expectedDay(expected.tomorrow), 'Moving the cursor must not change the selected date')
-  await capturePopup(grid, 'calendar', 'packaged-date-calendar.png')
+  const selectedDay = grid.locator('td[aria-selected="true"]').getByRole('button')
+  await capturePopup(selectedDay, 'calendar', 'packaged-date-calendar.png')
   await expression.press('Enter')
   await waitFor(() => dateField.inputValue(), value => value === expectedDay(expected.nextDay), 10000)
   await submit.click()
@@ -208,9 +218,19 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
 
   const noDateGroup = await openPicker()
   assert.deepEqual(await readResult(), pickTomorrowRecord, 'Opening a new PickDate picker must not replay an earlier callback')
-  await pickerExpression(noDateGroup).click()
+  const presetExpression = pickerExpression(noDateGroup)
+  await presetExpression.click()
   const noDateSuggestion = noDateGroup.getByRole('option', { name: 'No Date', exact: true })
   await noDateSuggestion.waitFor({ state: 'visible' })
+  const noDateId = await noDateSuggestion.getAttribute('id')
+  assert.ok(noDateId)
+  assert.equal(await presetExpression.getAttribute('aria-activedescendant'), noDateId)
+  await presetExpression.press('ArrowDown')
+  const nowId = await noDateGroup.getByRole('option', { name: /^Now\b/u }).getAttribute('id')
+  assert.ok(nowId)
+  assert.equal(await presetExpression.getAttribute('aria-activedescendant'), nowId)
+  await presetExpression.press('ArrowUp')
+  assert.equal(await presetExpression.getAttribute('aria-activedescendant'), noDateId)
   await capturePopup(noDateSuggestion, 'suggestions', 'packaged-pick-date-suggestions.png')
   await noDateSuggestion.click()
   await noDateGroup.waitFor({ state: 'detached' })

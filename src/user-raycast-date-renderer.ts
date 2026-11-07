@@ -92,7 +92,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
   }
   const highlight = (): void => {
     for (const [index, button] of buttons.entries()) {
-      button.classList.toggle('bg-accent', index === highlighted); button.classList.toggle('text-accent-foreground', index === highlighted)
+      button.classList.toggle('launcher-date-choice-highlight', index === highlighted); button.classList.toggle('text-accent-foreground', index === highlighted)
       button.classList.toggle('bg-transparent', index !== highlighted); button.classList.toggle('text-foreground', index !== highlighted)
     }
     if (opened && buttons[highlighted]) control.setAttribute('aria-activedescendant', buttons[highlighted]!.id)

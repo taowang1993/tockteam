@@ -150,7 +150,7 @@ test('pending actions, replaced fields and disposed views refuse old All Day con
   current.click(); await flush(); assert.equal(f.events.length, disposed); assert.equal(current.checked, false)
 })
 
-test('production CSS supplies both date popups with an overlay fallback and hides redundant day-only choices', async t => {
+test('production CSS keeps date popup surfaces and selection states visible without a skin', async t => {
   const build = readFileSync(resolve('scripts/build.mjs'), 'utf8')
   const source = build.match(/const launcherTailwindCss = await buildTailwindCss\(root, (\[[\s\S]*?\])\)/)?.[1]
   assert.ok(source)
@@ -163,7 +163,7 @@ test('production CSS supplies both date popups with an overlay fallback and hide
   assert.ok(css.includes('.focus-visible\\:outline-foreground'), 'Production emits the semantic foreground focus outline')
   assert.ok(css.includes('.focus-within\\:outline-foreground'), 'Production emits the primary date box focus outline')
   assert.ok(/\.hidden\{display:none\}/.test(css), 'Production emits the closed popup state')
-  const f = await actionPanelFixture(t, form(null, { dateType: 'date' }))
+  const f = await actionPanelFixture(t, form('2026-10-22', { dateType: 'date' }))
   const style = f.document.createElement('style'); style.textContent = css.match(/\.flex\{[^}]+\}/)?.[0] ?? ''; assert.ok(style.textContent); f.document.head.append(style)
   const hidden = f.document.querySelector<HTMLInputElement>('input[aria-label="All Day for When"]')!.closest('label')!
   assert.equal(hidden.hidden, true); assert.equal(f.dom.window.getComputedStyle(hidden).display, 'none')
@@ -174,11 +174,26 @@ test('production CSS supplies both date popups with an overlay fallback and hide
   const popupBackground = 'bg-[var(--dsw-alias-bg-overlay,var(--dsw-alias-bg-layer-1,Canvas))]'
   assert.ok(popup.classList.contains(popupBackground), 'Suggestions need an opaque system surface when no skin is active')
   assert.match(css, /background-color:var\(--dsw-alias-bg-overlay,var\(--dsw-alias-bg-layer-1,canvas\)\)/iu)
+  const highlight = 'launcher-date-choice-highlight'
+  const activeChoice = () => f.document.getElementById(query.getAttribute('aria-activedescendant')!)!
+  const first = activeChoice()
+  assert.ok(first.classList.contains(highlight), 'The active suggestion needs a visible highlight when no skin is active')
+  f.key('ArrowDown', {}, query)
+  assert.notEqual(activeChoice(), first)
+  assert.ok(activeChoice().classList.contains(highlight))
+  assert.equal(first.classList.contains(highlight), false)
+  assert.ok(/\.launcher-date-choice-highlight\{background-color:var\(--dsw-alias-bg-layer-3,color-mix\(in srgb,\s*CanvasText 16%,\s*Canvas\)\)\}/u.test(css),
+    'Production emits a system-color highlight when the skin layer is absent')
   f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!.click()
   assert.equal(popup.hidden, true); assert.equal(popup.classList.contains('hidden'), true); assert.equal(popup.classList.contains('flex'), false)
   const calendar = f.document.querySelector<HTMLElement>('[data-slot="date-calendar"]')!.parentElement!
   assert.equal(calendar.hidden, false)
   assert.ok(calendar.classList.contains(popupBackground), 'The calendar needs the same surface as suggestions')
+  f.key('ArrowRight', {}, query)
+  const selectedDay = calendar.querySelector<HTMLElement>('[aria-selected="true"]')!
+  assert.notEqual(selectedDay, activeChoice())
+  assert.ok(selectedDay.querySelector('button')!.classList.contains(highlight), 'The selected day needs a fill separate from the keyboard cursor')
+  assert.equal(activeChoice().querySelector('button')!.classList.contains(highlight), false)
   f.emit(detail(action('date', 'Choose a Day', { pickDateType: 'date' })))
   f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="date"]')!.click(); await flush()
   const actionHidden = f.document.querySelector<HTMLInputElement>('[data-date-action-picker] input[aria-label="All Day"]')!.closest('label')!
