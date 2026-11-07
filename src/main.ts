@@ -326,6 +326,7 @@ if (launcherHiddenVisualProofRequest !== undefined && launcherHiddenVisualProofR
 const launcherProofMode = resolveLauncherProofMode({
   argv: process.argv,
   denyEffectsRequested: process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1',
+  explicitUserDataDir: app.commandLine.hasSwitch('user-data-dir'),
   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
   hiddenRequested: launcherHiddenVisualProofRequest === '1',
   ipcConnected: typeof process.send === 'function' && process.connected === true,
@@ -744,11 +745,12 @@ const userRaycastLinks = new UserRaycastDeepLinkQueue({
   fail: showUserRaycastDeepLinkFailure,
 })
 
-function captureUserRaycastDeepLinks(argv: readonly string[], additionalData: unknown, initial = false): boolean {
+function captureUserRaycastDeepLinks(argv: readonly string[], additionalData: unknown, ingress: 'startup' | 'second-instance' | 'open-url'): boolean {
   const urls = userRaycastDeepLinkArguments(argv, additionalData)
-  const proof = launcherProofMode.coldCommandLink
+  const proof = launcherProofMode.coldCommandLink ?? launcherProofMode.warmCommandLink
+  const proofIngress = launcherProofMode.warmCommandLink ? 'second-instance' : 'startup'
   if (!quitting) for (const url of urls) {
-    if (!proof || (initial && url === proof.url)) userRaycastLinks.offer(url)
+    if (!proof || (ingress === proofIngress && url === proof.url)) userRaycastLinks.offer(url)
   }
   return urls.length > 0 || argv.some(isUserRaycastDeepLinkProtocol)
 }
@@ -774,7 +776,7 @@ async function showUserRaycastDeepLinkFailure(signal: AbortSignal, background = 
 async function openUserRaycastDeepLink(intent: UserRaycastCommandLaunch, signal: AbortSignal): Promise<void> {
   const catalog = userRaycastCatalog, commandOwner = userRaycast, controller = launcherController, selection = userRaycastSelection
   if (!catalog || !commandOwner || !controller || !selection) throw new UserRaycastCommandLaunchError('unavailable')
-  const proof = trustedRaycastDenyEffectsProofEnabled ? launcherProofMode.coldCommandLink : undefined
+  const proof = trustedRaycastDenyEffectsProofEnabled ? launcherProofMode.coldCommandLink ?? launcherProofMode.warmCommandLink : undefined
   const proofIntent = proof !== undefined && JSON.stringify(intent) === JSON.stringify(proof.intent)
   const available = () => !quitting && !signal.aborted && (!trustedRaycastDenyEffectsProofEnabled || proofIntent)
     && userRaycastCatalog === catalog && userRaycast === commandOwner && launcherController === controller && userRaycastSelection === selection
@@ -5662,6 +5664,10 @@ async function bootstrap(): Promise<void> {
     tockTutorProtocolUrls: parseSingleInstanceProtocolUrls(process.argv, undefined),
     tockTeamCommandUrls: userRaycastDeepLinkArguments(process.argv, undefined).slice(0, 16),
   })
+  if (gotLock && launcherProofMode.warmCommandLink?.role === 'sender') {
+    app.exit(1)
+    return
+  }
   if (!gotLock) {
     app.quit()
     return
@@ -5669,9 +5675,10 @@ async function bootstrap(): Promise<void> {
   app.on('second-instance', (_event, argv, _workingDirectory, additionalData) => {
     const toggle = argv.includes('--toggle')
     const arguments_ = argv.slice(app.isPackaged ? 1 : 2).filter(argument => !argument.startsWith('-') && argument !== '--toggle')
-    const commandLinks = captureUserRaycastDeepLinks(arguments_, additionalData)
     const protocolUrls = parseSingleInstanceProtocolUrls(arguments_, additionalData)
     const paths = arguments_.filter(argument => !isTockTutorProtocol(argument) && !isUserRaycastDeepLinkProtocol(argument))
+    if (launcherProofMode.warmCommandLink && (toggle || protocolUrls.length > 0 || paths.length > 0)) return
+    const commandLinks = captureUserRaycastDeepLinks(arguments_, additionalData, 'second-instance')
     queuedProtocolUrls.push(...protocolUrls)
     queuedPaths.push(...paths)
     if (toggle) {
@@ -5687,7 +5694,7 @@ async function bootstrap(): Promise<void> {
   })
   app.on('open-url', (event, url) => {
     event.preventDefault()
-    if (isUserRaycastDeepLinkProtocol(url)) { captureUserRaycastDeepLinks([url], undefined); return }
+    if (isUserRaycastDeepLinkProtocol(url)) { captureUserRaycastDeepLinks([url], undefined, 'open-url'); return }
     if (isTockTutorProtocol(url)) queuedProtocolUrls.push(url)
     if (app.isReady() && runtimeUrl !== undefined) flushQueuedProtocols()
   })
@@ -5808,7 +5815,7 @@ async function bootstrap(): Promise<void> {
   })
   const initialArguments = process.argv.slice(app.isPackaged ? 1 : 2)
     .filter(argument => !argument.startsWith('-') && argument !== '--toggle')
-  captureUserRaycastDeepLinks(initialArguments, undefined, true)
+  captureUserRaycastDeepLinks(initialArguments, undefined, 'startup')
   queuedProtocolUrls.push(...initialArguments.filter(isTockTutorProtocol))
   queuedPaths.push(...initialArguments.filter(argument => !isTockTutorProtocol(argument) && !isUserRaycastDeepLinkProtocol(argument)))
   userRaycastLinksReady = true

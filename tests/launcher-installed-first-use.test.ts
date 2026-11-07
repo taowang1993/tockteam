@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
+import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG, resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
+import { parseUserRaycastDeepLink } from '../src/user-raycast-deep-link.ts'
 import { findFocusProofResidue } from '../scripts/trusted-raycast-focus-proof-client.ts'
 // @ts-expect-error JavaScript harness helper is directly exercised here.
 import { createInstalledBrowserErrorProof, installedPlaywrightPackagePath, shouldRemoveInstalledSmokeRoot } from '../scripts/launcher-installed-smoke.mjs'
@@ -81,6 +82,44 @@ test('cold command-link proof requires installed first-use and one exact offline
     assert.throws(() => resolveLauncherProofMode({ ...base, argv: [...base.argv, flag, ...links] }), /one exact offline fixture link/u)
   }
   assert.throws(() => resolveLauncherProofMode({ ...base, argv: [...base.argv, flag, url], denyEffectsRequested: false }), /denied effects/u)
+})
+
+test('warm command-link proof is a profile-scoped receiver or the exact fixture sender', () => {
+  const flag = LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG
+  const fixture = LAUNCHER_COLD_COMMAND_LINK_FIXTURE
+  const warmBase = { ...base, argv: [...base.argv, flag], explicitUserDataDir: true }
+
+  const receiver = resolveLauncherProofMode(warmBase)
+  assert.equal(receiver.warmCommandLink?.role, 'receiver')
+
+  const intent = parseUserRaycastDeepLink(fixture.url)
+  assert.ok(intent)
+  const sender = resolveLauncherProofMode({ ...warmBase, argv: [...warmBase.argv, fixture.url] })
+  assert.equal(sender.warmCommandLink?.role, 'sender')
+  assert.equal(sender.warmCommandLink?.digest, fixture.digest)
+  assert.equal(sender.warmCommandLink?.url, fixture.url)
+  assert.deepEqual(sender.warmCommandLink?.intent, intent)
+
+  assert.throws(() => resolveLauncherProofMode({ ...warmBase, argv: [...warmBase.argv, '--tockteam-launcher-cold-command-link-proof', fixture.url] }))
+  assert.throws(() => resolveLauncherProofMode({ ...warmBase, explicitUserDataDir: false, argv: [...warmBase.argv, fixture.url] }))
+  assert.throws(() => resolveLauncherProofMode({ ...base, argv: [...warmBase.argv, fixture.url] }))
+  assert.throws(() => resolveLauncherProofMode({ ...warmBase, argv: [...warmBase.argv, 'tockteam:unknown'] }))
+  assert.throws(() => resolveLauncherProofMode({ ...warmBase, argv: [...warmBase.argv, fixture.url, fixture.url] }))
+  for (const argument of ['--toggle', '/foreign-vault', 'tocktutor://open?vault=Notes']) {
+    assert.throws(() => resolveLauncherProofMode({ ...warmBase, argv: [...warmBase.argv, fixture.url, argument] }))
+  }
+
+  for (const patch of [
+    { isPackaged: false },
+    { packagedSmokeEnabled: false },
+    { inactiveRequested: false },
+    { denyEffectsRequested: false },
+    { ipcConnected: false },
+    { nonce: undefined },
+    { nonce: 'not-a-nonce' },
+  ]) {
+    assert.throws(() => resolveLauncherProofMode({ ...warmBase, ...patch, argv: [...warmBase.argv, fixture.url] }))
+  }
 })
 
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {

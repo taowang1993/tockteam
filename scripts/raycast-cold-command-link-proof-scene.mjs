@@ -1,8 +1,8 @@
-// Cold startup through an approved offline command link into the real target view.
+// An approved offline command link opens the real target view.
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
+import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { commandOwnerCommands, commandOwnerManifest } from './user-raycast-command-owner-proof.mjs'
 import { waitFor } from './launcher-packaged-smoke.mjs'
@@ -39,9 +39,21 @@ export function prepareColdCommandLinkProof(fixture, userData) {
   }
 }
 
-export async function runColdCommandLinkProof(page, { fixtures, phase, shot, activeChildren }) {
+export function prepareWarmCommandLinkProof(fixture, userData) {
+  return { ...prepareColdCommandLinkProof(fixture, userData), startupArgs: [LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG] }
+}
+
+export function runWarmCommandLinkProof(page, options) {
+  return runCommandLinkProof(page, options, 'warm-command-link')
+}
+
+export function runColdCommandLinkProof(page, options) {
+  return runCommandLinkProof(page, options, 'cold-command-link')
+}
+
+async function runCommandLinkProof(page, { fixtures, phase, shot, activeChildren }, scene) {
   const { fixture, install, identity } = fixtures
-  phase('cold-command-link-target-view')
+  phase(scene + '-target-view')
 
   const [child] = await waitFor(activeChildren, rows => rows.length === 1, 15000)
 
@@ -64,8 +76,8 @@ export async function runColdCommandLinkProof(page, { fixtures, phase, shot, act
   await waitFor(() => install.launchInfo('target')?.subtitle,
     value => value === targetMetadata, 10000)
 
-  await shot('packaged-cold-command-link.png')
-  phase('cold-command-link-return-to-search')
+  await shot('packaged-' + scene + '.png')
+  phase(scene + '-return-to-search')
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   await page.locator('#launcher-search').waitFor({ state: 'visible' })
   await waitFor(activeChildren, rows => rows.length === 0, 10000)

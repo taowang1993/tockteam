@@ -9,12 +9,12 @@ import { isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments } from '../
 import { isTockTutorProtocol, parseSingleInstanceProtocolUrls } from '../src/desktop-native-policy.ts'
 import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE } from '../src/launcher-proof-mode.ts'
 
-function ingress(coldCommandLink?: { url: string }) {
+function ingress(coldCommandLink?: { url: string }, warmCommandLink?: { url: string; role: 'receiver' | 'sender' }) {
   const offered: unknown[] = [], paths: string[] = [], protocols: string[] = [], calls: string[] = []
   const context = { isTockTutorProtocol, parseSingleInstanceProtocolUrls, isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments,
     userRaycastLinks: { offer: (value: unknown) => { offered.push(value); return true }, flush: async () => { calls.push('links-flush') } },
     queuedPaths: paths, queuedProtocolUrls: protocols, launcherLifecycle: undefined, quitting: false,
-    launcherProofMode: { coldCommandLink },
+    launcherProofMode: { coldCommandLink, warmCommandLink },
     launcherToggleQueue: { capture: () => { calls.push('toggle') } },
     app: { isPackaged: true, isReady: () => false, on: (name: string, _listener: unknown) => { calls.push('on:' + name) } }, runtimeUrl: undefined,
     buildMenu() {}, createWindow: () => ({}), assignMainWindow() {}, showSplash: async () => {},
@@ -87,6 +87,27 @@ test('the private command-link proof admits the fixture only from the initial ar
   await runInNewContext(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, f.context)
   assert.deepEqual(f.offered, [fixture.url])
   assert.deepEqual(f.paths, [])
+})
+
+test('the private warm proof admits only its offline fixture from a second instance', async () => {
+  const { url } = LAUNCHER_COLD_COMMAND_LINK_FIXTURE, f = ingress(undefined, { url, role: 'receiver' })
+  f.callback('open-url')({ preventDefault() {} }, url)
+  Object.assign(f.context, { process: { argv: ['Electron', url] }, userRaycastLinksReady: false })
+  const source = '(async () => {\n' + commandLinkMainBinding('captureUserRaycastDeepLinks') + '\n' + commandLinkBootstrapSection('startup') + '\n})()'
+  await runInNewContext(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, f.context)
+  assert.deepEqual(f.offered, [])
+
+  const other = 'tockteam://extensions/Fixture%20Author/command-owner-proof/show'
+  const onSecondInstance = f.callback('second-instance')
+  for (const extra of ['--toggle', '/foreign-vault', 'tocktutor://open?vault=Notes']) {
+    onSecondInstance({}, ['Electron', url, extra], '/', { tockTeamCommandUrls: [url] })
+  }
+  assert.deepEqual(f.offered, [])
+  onSecondInstance({}, ['Electron', other, url], '/', { tockTeamCommandUrls: [url, other] })
+  assert.deepEqual(f.offered, [url])
+  assert.deepEqual(f.paths, [])
+  assert.deepEqual(f.protocols, [])
+  assert.equal(f.calls.includes('activate'), false)
 })
 
 test('single-instance data and macOS registration preserve both owned schemes without claiming Raycast', () => {
