@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
 import fs, { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -72,6 +73,23 @@ test('readSavedMenuBatch joins two restore snapshots before same-turn publicatio
   const first = await installed(t, { buttonTitle: 'Saved Batch One' })
   const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
   const bundles = [first, second]
+  const receipt = join(first.root, 'catalog', 'catalog.v1.json')
+  const memberReceipts = bundles.map(({ id }) => join(first.root, 'catalog', id, 'member.v1.json')).sort()
+  const watchedReceipts = new Set([receipt, ...memberReceipts])
+  const admissionReads: string[] = [], namespaceReads: string[] = []
+  let finalReads: string[] | undefined
+  const discover = first.catalog.iterateSavedMenuSnapshots.bind(first.catalog)
+  const discovery = t.mock.method(first.catalog, 'iterateSavedMenuSnapshots', function* () {
+    yield* discover()
+    finalReads = admissionReads
+  })
+  const openSync = fs.openSync
+  const read = t.mock.method(fs, 'openSync', ((file: fs.PathLike, ...args: unknown[]) => {
+    const path = String(file)
+    if (watchedReceipts.has(path)) finalReads?.push(path)
+    return (openSync as (...args: unknown[]) => number)(file, ...args)
+  }) as typeof fs.openSync)
+  syncBuiltinESMExports()
   let view!: ReturnType<typeof roster>
   let calls = 0, jobsSeen: readonly SavedMenuBatchJob[] | undefined
   const nativeCounts: number[] = []
@@ -82,13 +100,20 @@ test('readSavedMenuBatch joins two restore snapshots before same-turn publicatio
     nativeCounts.push(view.natives.length)
     const outputs = jobs.map(job => batchOutput(job, bundles))
     nativeCounts.push(view.natives.length)
+    finalReads = namespaceReads
     queueMicrotask(() => { microtaskTitles = view.natives.map(record => record.snapshots.at(-1)?.title ?? '').sort() })
     return outputs
   } }
   view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
   t.after(() => view.menus.close())
 
-  assert.equal(await view.menus.restore(), true)
+  try {
+    assert.equal(await view.menus.restore(), true)
+  } finally {
+    discovery.mock.restore()
+    read.mock.restore()
+    syncBuiltinESMExports()
+  }
   assert.equal(calls, 1, 'The optional Host batch reader must receive both restore jobs once')
   assert.ok(jobsSeen)
   assert.equal(jobsSeen.length, 2)
@@ -97,6 +122,9 @@ test('readSavedMenuBatch joins two restore snapshots before same-turn publicatio
   assert.deepEqual(nativeCounts, [0, 0], 'No native controller is allocated while the batch port is running')
   assert.deepEqual(view.natives.map(record => record.snapshots.at(-1)?.title).sort(), ['Saved Batch One', 'Saved Batch Two'])
   assert.deepEqual(microtaskTitles, ['Saved Batch One', 'Saved Batch Two'], 'The queued microtask observes the complete published batch')
+  const expectedReads = [receipt, ...memberReceipts.flatMap(member => [member, receipt])]
+  assert.deepEqual(admissionReads, expectedReads, 'Final admission shares the opening receipt and reopens it after each member')
+  assert.deepEqual(namespaceReads, expectedReads, 'Final namespace checks open a fresh receipt after native reads and after each member')
   assert.deepEqual(view.natives.map(record => record.closes), [0, 0])
   assert.deepEqual(view.opens, [])
   assert.deepEqual(view.sends, [])
@@ -173,6 +201,54 @@ test('readSavedMenuBatch rejects the whole restore when one entry fails', async 
   assert.deepEqual(view.opens, [])
   assert.deepEqual(view.sends, [])
   assert.deepEqual(view.errors, [])
+})
+
+function replaceCatalogToken(root: string) {
+  const path = join(root, 'catalog', 'catalog.v1.json')
+  const receipt = JSON.parse(readFileSync(path, 'utf8'))
+  writeFileSync(path, JSON.stringify({ ...receipt, token: randomUUID() }), { flag: 'r+' })
+}
+
+test('readSavedMenuBatch opens the current catalog after the native read', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    const outputs = jobs.map(job => batchOutput(job, [first, second]))
+    replaceCatalogToken(first.root)
+    return outputs
+  } }
+  const view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  await assert.rejects(view.menus.restore(), /Installation folder is not owned by this catalog/)
+  assert.deepEqual(view.natives, [], 'A changed catalog refuses the entire roster')
+})
+
+test('readSavedMenuBatch rechecks the catalog after reading the last member receipt', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const last = [first.id, second.id].sort().at(-1)!
+  let changed = false
+  const watch = watchCurrentRun(t, join(first.root, 'catalog', last, 'member.v1.json'), () => {
+    if (changed) return
+    replaceCatalogToken(first.root)
+    changed = true
+  })
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    const outputs = jobs.map(job => batchOutput(job, [first, second]))
+    watch.start()
+    return outputs
+  } }
+  const view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  try {
+    await assert.rejects(view.menus.restore(), /Installation catalog changed/)
+    assert.equal(changed, true)
+    assert.deepEqual(view.natives, [], 'Even a change after the last member opened refuses the entire roster')
+  } finally {
+    watch.stop()
+  }
 })
 
 test('readSavedMenuBatch rechecks an earlier file revision after the batch joins', async t => {

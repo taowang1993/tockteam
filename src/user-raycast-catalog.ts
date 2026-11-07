@@ -121,9 +121,12 @@ export class UserRaycastInstallCatalog {
     return Object.freeze({ id, install: new UserRaycastInstall(this.path(id)) })
   }
   installation(id: string): UserRaycastInstall {
+    return this.readInstallation(id)
+  }
+  private readInstallation(id: string, readBase = () => this.base()): UserRaycastInstall {
     if (!validId(id)) throw new Error('Unknown installation')
     if (id === 'legacy') return this.legacy
-    const base = this.base(); if (!base) throw new Error('Unknown installation')
+    const base = readBase(); if (!base) throw new Error('Unknown installation')
     this.member(id, base)
     return new UserRaycastInstall(this.path(id))
   }
@@ -138,9 +141,9 @@ export class UserRaycastInstallCatalog {
     if (!exact(value, ['version', 'id']) || value.version !== 1 || !validId(value.id)) throw new Error('Installation selection needs recovery')
     return value.id
   }
-  private assertNamespace(id: string, identity: UserRaycastInstallIdentity): void {
+  private assertNamespace(id: string, identity: UserRaycastInstallIdentity, readBase = () => this.base()): void {
     if (id === 'legacy') return
-    const base = this.base()
+    const base = readBase()
     if (!base || !sameNamespace(namespace(identity), parseNamespace(this.member(id, base).namespace))) throw new Error('Installed namespace changed')
   }
   selected(): Store {
@@ -174,27 +177,33 @@ export class UserRaycastInstallCatalog {
     if (snapshot) this.assertNamespace(id, snapshot)
     return snapshot
   }
-  /** Synchronous final reads preserve ordered ownership and namespace errors. */
-  *finalSavedMenuSnapshots(ids: readonly string[], readBatch?: UserRaycastSavedMenuBatchReader): Generator<SavedMenuEntry> {
+  /** Keep final reads synchronous and stop at the first rejected snapshot. */
+  visitFinalSavedMenuSnapshots(
+    ids: readonly string[],
+    visit: (id: string, snapshot: UserRaycastSavedMenuSnapshot | undefined) => boolean,
+    readBatch?: UserRaycastSavedMenuBatchReader,
+  ): boolean {
     if (ids.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu installations')
     if (!readBatch) {
-      for (const id of ids) {
-        const snapshot = this.savedMenuSnapshot(id)
-        yield snapshot ? { id, snapshot } : { id }
-      }
-      return
+      for (const id of ids) if (!visit(id, this.savedMenuSnapshot(id))) return false
+      return true
     }
+    // Share the opening receipt within each scan. Every member still rechecks it.
+    let base: Base | undefined
+    const readBase = () => base ??= this.base()
     const members = ids.map(id => {
-      try { return { id, install: this.installation(id) } }
+      try { return { id, install: this.readInstallation(id, readBase) } }
       catch (error) { return { id, error } }
     })
     const snapshots = UserRaycastInstall.savedMenuSnapshots(members.map(member => member.install), readBatch)
+    base = undefined // The namespace scan must open a fresh receipt after the native reads.
     for (const [index, member] of members.entries()) {
       if ('error' in member) throw member.error
       const snapshot = snapshots[index]
-      if (snapshot) this.assertNamespace(member.id, snapshot)
-      yield snapshot ? { id: member.id, snapshot } : { id: member.id }
+      if (snapshot) this.assertNamespace(member.id, snapshot, readBase)
+      if (!visit(member.id, snapshot)) return false
     }
+    return true
   }
   private *entryIds(requireOwned = false): Generator<string> {
     const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])]

@@ -73,7 +73,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
         if (existing) existing.push(item)
         else byInstallation.set(item.id, [item])
       }
-      for (const { id, snapshot } of options.catalog.finalSavedMenuSnapshots([...byInstallation.keys()], options.readSavedMenuBatch)) {
+      const valid = options.catalog.visitFinalSavedMenuSnapshots([...byInstallation.keys()], (id, snapshot) => {
         if (!snapshot?.enabled) return false
         if (snapshot.error) throw snapshot.error
         for (const item of byInstallation.get(id)!) {
@@ -83,8 +83,9 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
           if (JSON.stringify(saved.launch) !== JSON.stringify(item.saved.launch)) return false
           verified.push({ ...item, saved })
         }
-      }
-      if (!current()) return false
+        return true
+      }, options.readSavedMenuBatch)
+      if (!valid || !current()) return false
       for (const item of verified) {
         if (!current()) return false
         if ([...entries].some(entry => matches(entry, item.target))) continue
