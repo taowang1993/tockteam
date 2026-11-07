@@ -1,0 +1,519 @@
+{
+  "schema": "bulk-policy-native-smoke-test-run/v1",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-native-smoke-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-scope-01.json",
+    "bytes": 17594,
+    "sha256": "b7368646fb24c3d01eff84c271a927d71ffd67b9d1e670559948122f5d86140d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650177",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17594",
+      "mtimeNs": "1794025814862803672",
+      "ctimeNs": "1794025814862803672"
+    }
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 24991,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-native-smoke-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-01.stdout.log",
+    "bytes": 9730,
+    "sha256": "37df20fbcce9683d1073ac633d93c8ad6b01509a5ce2c20b272f344d7c67a0b4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650723",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9730",
+      "mtimeNs": "1794026190449207828",
+      "ctimeNs": "1794026190449207828"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-native-smoke-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650724",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794026190453928082",
+      "ctimeNs": "1794026190453964664"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "nativeSmokeAccepted": true,
+    "problems": []
+  },
+  "cleanup": {
+    "event": "native-bulk-policy-smoke-cleanup",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6e491ea0-7bc0-47f9-8f9e-c480f130f000.noindex",
+    "artifactPin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+      "bytes": 51536,
+      "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622002",
+        "uid": "501",
+        "mode": "33216",
+        "size": "51536",
+        "mtimeNs": "1794004686857427807",
+        "ctimeNs": "1794004686857427807"
+      },
+      "directory": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01",
+        "dev": 16777234,
+        "ino": 525621997,
+        "uid": 501,
+        "mode": 16832
+      }
+    },
+    "callbackCount": 4,
+    "callbackRecords": [
+      {
+        "index": 1,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "before": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1794026190437175679",
+          "ctimeNs": "1794026190437198095"
+        },
+        "regular": true,
+        "uid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "sameDev": true,
+        "sameIno": true,
+        "adapterCalled": true,
+        "adapterReturnedUndefined": true,
+        "after": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "0",
+          "mtimeNs": "1794026190437175679",
+          "ctimeNs": "1794026190437198095"
+        },
+        "errorType": null,
+        "errorMessage": null,
+        "emptyReceipt": {
+          "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6e491ea0-7bc0-47f9-8f9e-c480f130f000.noindex",
+          "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6e491ea0-7bc0-47f9-8f9e-c480f130f000.noindex",
+          "totals": {
+            "files": 1,
+            "directories": 1,
+            "bytes": 0,
+            "symlinks": 0
+          },
+          "sha256": "9a8e7d09c2dcce3406b82f88d4e24320c6d5c5023623335eec075cbe4d660da4",
+          "entry": {
+            "path": "payload.bin",
+            "dev": "16777234",
+            "ino": "525650722",
+            "uid": "501",
+            "mode": 33152,
+            "ctimeNs": "1794026190437198095",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "fdBefore": {
+            "dev": "16777234",
+            "ino": "525650722",
+            "uid": "501",
+            "mode": "33152",
+            "size": "0",
+            "mtimeNs": "1794026190437175679",
+            "ctimeNs": "1794026190437198095"
+          },
+          "fdAfter": {
+            "dev": "16777234",
+            "ino": "525650722",
+            "uid": "501",
+            "mode": "33152",
+            "size": "0",
+            "mtimeNs": "1794026190437175679",
+            "ctimeNs": "1794026190437198095"
+          },
+          "epochStable": true
+        }
+      },
+      {
+        "index": 2,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "before": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1048576",
+          "mtimeNs": "1794026190438512603",
+          "ctimeNs": "1794026190438512603"
+        },
+        "regular": true,
+        "uid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "sameDev": true,
+        "sameIno": true,
+        "adapterCalled": true,
+        "adapterReturnedUndefined": true,
+        "after": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1048576",
+          "mtimeNs": "1794026190438512603",
+          "ctimeNs": "1794026190438512603"
+        },
+        "errorType": null,
+        "errorMessage": null
+      },
+      {
+        "index": 3,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "before": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1048576",
+          "mtimeNs": "1794026190438512603",
+          "ctimeNs": "1794026190438512603"
+        },
+        "regular": true,
+        "uid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "sameDev": true,
+        "sameIno": true,
+        "adapterCalled": true,
+        "adapterReturnedUndefined": true,
+        "after": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1048576",
+          "mtimeNs": "1794026190438512603",
+          "ctimeNs": "1794026190438512603"
+        },
+        "errorType": null,
+        "errorMessage": null
+      },
+      {
+        "index": 4,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "before": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1048576",
+          "mtimeNs": "1794026190438512603",
+          "ctimeNs": "1794026190438512603"
+        },
+        "regular": true,
+        "uid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "sameDev": true,
+        "sameIno": true,
+        "adapterCalled": true,
+        "adapterReturnedUndefined": true,
+        "after": {
+          "dev": "16777234",
+          "ino": "525650722",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1048576",
+          "mtimeNs": "1794026190438512603",
+          "ctimeNs": "1794026190438512603"
+        },
+        "errorType": null,
+        "errorMessage": null
+      }
+    ],
+    "writerReturned": true,
+    "writeReturnWasUndefined": true,
+    "writerErrorType": null,
+    "writerErrorMessage": null,
+    "preWriterSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 1,
+      "liveFiles": 0,
+      "liveDirectories": 1,
+      "liveBytes": 0,
+      "createdFiles": 0,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 0,
+      "eventSha256": "c8bf0babf436076b59866175229c416e1654ddd277ae489841c455be6bec62b3",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "postWriterSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "prePolicy": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 0,
+      "returnedUndefined": 0,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "85f8e8f4ad8edf0c7c80008d3a92b4b5b7967f678619d2234771a5e79e47ff0f"
+    },
+    "postPolicy": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 2,
+      "returnedUndefined": 2,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "a1ad67483144c7cf7464e635622abbfbf9d6f991c03036927bdf3af40b284490"
+    },
+    "readonlyBefore": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "readonlyAfter": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 1,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "postCaptureSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "postCapturePolicy": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 4,
+      "returnedUndefined": 4,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "febfb4c174cf566ef019b1e7a28eca706c6c0c6c2aa2d9609d3ed5de7d91e6b6"
+    },
+    "receipt": {
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6e491ea0-7bc0-47f9-8f9e-c480f130f000.noindex",
+      "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6e491ea0-7bc0-47f9-8f9e-c480f130f000.noindex",
+      "totals": {
+        "files": 1,
+        "directories": 1,
+        "bytes": 1048576,
+        "symlinks": 0
+      },
+      "sha256": "b3e6b506b3c60e8a4dffa14ed2e85a954c45c767a8956c4315c7a413cdf33b71",
+      "entry": {
+        "path": "payload.bin",
+        "dev": "16777234",
+        "ino": "525650722",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794026190438512603",
+        "kind": "file",
+        "bytes": 1048576,
+        "sha256": "bf63d8a95fcc2e64619813aae35fdcbe871fdd9264caa3f365eb3aed0f679129"
+      }
+    },
+    "candidateReceipt": {
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6e491ea0-7bc0-47f9-8f9e-c480f130f000.noindex",
+      "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6e491ea0-7bc0-47f9-8f9e-c480f130f000.noindex",
+      "totals": {
+        "files": 1,
+        "directories": 1,
+        "bytes": 0,
+        "symlinks": 0
+      },
+      "sha256": "9a8e7d09c2dcce3406b82f88d4e24320c6d5c5023623335eec075cbe4d660da4",
+      "entry": {
+        "path": "payload.bin",
+        "dev": "16777234",
+        "ino": "525650722",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794026190437198095",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fdBefore": {
+        "dev": "16777234",
+        "ino": "525650722",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794026190437175679",
+        "ctimeNs": "1794026190437198095"
+      },
+      "fdAfter": {
+        "dev": "16777234",
+        "ino": "525650722",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794026190437175679",
+        "ctimeNs": "1794026190437198095"
+      },
+      "epochStable": true
+    },
+    "callerFd": 14,
+    "callerClosed": true,
+    "drained": true,
+    "restored": true,
+    "sealed": true,
+    "restoredBytesMatch": true,
+    "removed": true,
+    "cleanupSnapshot": {
+      "installed": false,
+      "restored": true,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "lifecycle": {
+      "rootCreated": true,
+      "artifactAuthenticated": true,
+      "adapterLoaded": true,
+      "writerAttempted": true,
+      "emptyReceiptCaptured": true,
+      "emptyReceiptBound": true,
+      "writerReturned": true,
+      "explicitReadonlyOpened": true,
+      "explicitReadonlyRead": true,
+      "explicitReadonlyClosed": true,
+      "finalReceiptCaptured": true,
+      "sealed": true,
+      "restoredReadVerified": true,
+      "drained": true,
+      "hooksRestored": true,
+      "removed": true
+    },
+    "primaryError": null,
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "native-bulk-policy-smoke-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 10720608256,
+        "available": 34967093248,
+        "constraint": 0,
+        "rss": 56197120,
+        "disk": 436890234880,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 10714873856,
+        "available": 34961178624,
+        "constraint": 0,
+        "rss": 65437696,
+        "disk": 436890206208,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

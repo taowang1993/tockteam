@@ -1,0 +1,136 @@
+{
+  "schema": "bulk-policy-native-smoke-root-admission/v1",
+  "head": "fb0d6350bf27044ce9903c53d03acc663de62ae6",
+  "decision": "ACCEPT_FINITE_NATIVE_BULK_SMOKE",
+  "rootGo": {
+    "name": "descriptor-cache-setup-native-smoke-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-root-go-01.json",
+    "bytes": 3956,
+    "sha256": "4e352318ad9cd6d82b578d7ba24c6dc458cd792776cf12662cd94357e1311354",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650713",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3956",
+      "mtimeNs": "1794026179828828493",
+      "ctimeNs": "1794026179828828493"
+    }
+  },
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-native-smoke-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-terminal-01.json",
+    "bytes": 1743,
+    "sha256": "e4ebca589ccece36cdde0f257a054800a6f197586832e926ced5b75e0cddef47",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650747",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1743",
+      "mtimeNs": "1794026224847859813",
+      "ctimeNs": "1794026224847859813"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-native-smoke-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-result-01.json",
+    "bytes": 15530,
+    "sha256": "976495321082fabc5a4b05f31b05dd485518274999e11d5a5c634fcd4ff48d71",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650725",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15530",
+      "mtimeNs": "1794026190594448637",
+      "ctimeNs": "1794026190594448637"
+    }
+  },
+  "binary": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+    "bytes": 51536,
+    "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525622002",
+      "uid": "501",
+      "mode": "33216",
+      "size": "51536",
+      "mtimeNs": "1794004686857427807",
+      "ctimeNs": "1794004686857427807"
+    }
+  },
+  "evidence": {
+    "testPass": 1,
+    "roots": 1,
+    "fileBytes": 1048576,
+    "nativeLoads": 1,
+    "nativeCalls": 4,
+    "compilerInvocations": 0,
+    "selectedSizes": [
+      "0",
+      "1048576",
+      "1048576",
+      "1048576"
+    ],
+    "callLifetimes": [
+      {
+        "index": 1,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "selectedBytes": "0",
+        "returnedUndefined": true,
+        "full7Unchanged": true
+      },
+      {
+        "index": 2,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "selectedBytes": "1048576",
+        "returnedUndefined": true,
+        "full7Unchanged": true
+      },
+      {
+        "index": 3,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "selectedBytes": "1048576",
+        "returnedUndefined": true,
+        "full7Unchanged": true
+      },
+      {
+        "index": 4,
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525650722",
+        "selectedBytes": "1048576",
+        "returnedUndefined": true,
+        "full7Unchanged": true
+      }
+    ],
+    "firstCallBeforeDataWithBoundEmptyReceipt": true,
+    "fullEofHashRead": true,
+    "originalSnapshotSchemaAndEpochRetained": true,
+    "policy": {
+      "attempts": 4,
+      "returnedUndefined": 4,
+      "errors": 0,
+      "unknownOutcomes": 0
+    },
+    "fullFinalReceiptAndRestoredBytes": true,
+    "globalsAndHooksRestored": true,
+    "zeroRetainedResources": true,
+    "fixtureRemoved": true,
+    "resourceFloorSamples": 2
+  },
+  "limits": [
+    "Successful fcntl command and unchanged stat metadata only",
+    "No cache flag readback/eviction/cache behavior/performance evidence",
+    "No full-owner fixture/integration/comparison or broad native acceptance"
+  ],
+  "wholeGoalComplete": false
+}

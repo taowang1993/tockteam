@@ -1,0 +1,113 @@
+{
+  "schema": "descriptor-cache-setup-native-smoke-review/v1",
+  "head": "fb0d6350bf27044ce9903c53d03acc663de62ae6",
+  "sourcePins": {
+    "scope": {
+      "name": "descriptor-cache-setup-native-smoke-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-scope-01.json",
+      "bytes": 17594,
+      "sha256": "b7368646fb24c3d01eff84c271a927d71ffd67b9d1e670559948122f5d86140d"
+    },
+    "driver": {
+      "name": "descriptor-cache-setup-native-smoke-driver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-driver-01.mjs",
+      "bytes": 16600,
+      "sha256": "cff7258c1fc44a117cb8a503db3fcd96397d413796d760a53af0bc272d75e87d"
+    },
+    "inputs": [
+      {
+        "name": "saved-menu-fixture-bulk-policy-native-smoke.test.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-native-smoke.test.mjs",
+        "bytes": 19733,
+        "sha256": "535a443f14bddd58029e2a3aef356fb0907cd8df9bf766da1d0bec7fb8338b4e"
+      },
+      {
+        "name": "saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+        "bytes": 47210,
+        "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea"
+      },
+      {
+        "name": "saved-menu-readonly-file-url.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-readonly-file-url.mjs",
+        "bytes": 839,
+        "sha256": "dd780a195871f072a9798b6785b2c6f0a161b8c737e03bced288e895a8f6d30b"
+      },
+      {
+        "name": "saved-menu-fixture-fs-hooks.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks.mjs",
+        "bytes": 6072,
+        "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"
+      },
+      {
+        "name": "saved-menu-fixture-file-handle-hooks.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks.mjs",
+        "bytes": 6168,
+        "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909"
+      },
+      {
+        "name": "saved-menu-snapshot-port-promises.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs",
+        "bytes": 1444,
+        "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+      },
+      {
+        "name": "user-raycast-roster-saved-state.mjs",
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+        "bytes": 13545,
+        "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+      },
+      {
+        "name": "saved-menu-fixture-mutation-witness.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+        "bytes": 42312,
+        "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"
+      },
+      {
+        "name": "descriptor-cache-setup-native-smoke-source-review-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-source-review-01.json",
+        "bytes": 1976,
+        "sha256": "6ecd3809691e6c7ffa315781b961beda9b98f7f0d399d8673ae6589f4924cd9f"
+      },
+      {
+        "name": "adapter.node",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+        "bytes": 51536,
+        "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4"
+      },
+      {
+        "name": "saved-menu-snapshot-custody-prepare.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+        "bytes": 12476,
+        "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+      },
+      {
+        "name": "descriptor-cache-adapter-02.cc",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc",
+        "bytes": 6138,
+        "sha256": "6243efbe3ca610cb5a5ec5bdc299f3cba7478a150d083dd6aead241b689c958b"
+      }
+    ],
+    "runtime": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "materialFindingCount": 0,
+  "findings": [],
+  "disposition": "GO_FOR_ONE_BOUNDED_NATIVE_SMOKE_RUN",
+  "rootLaunchGoIssued": false,
+  "reviewSummary": "The test authenticates the exact prebuilt addon and its parent directory before and after require, invokes only its own synchronous applyNoCache export on the four declared descriptors, and verifies caller-owned file identity and bytes remain stable. The first callback is bound to the newly created empty file before the writer proceeds; later calls cover internal verification read, explicit readonly FD before data read, and receipt read. The test drains/restores hooks, verifies ordinary restored readback, and removes only the creator-receipted private fixture.",
+  "limits": [
+    "No addon, test, driver, or compiler was executed by this reviewer.",
+    "Approval is limited to one exact native-addon load and four declared calls against one private mode-0600 single-link file. It does not approve other binaries, extra calls, full-owner integration, large setup/comparison, or the broader goal.",
+    "Successful fcntl return and unchanged stat metadata do not verify kernel flag readback, cache eviction, cache behavior, or performance. No benchmark or cache-effect claim is made."
+  ]
+}

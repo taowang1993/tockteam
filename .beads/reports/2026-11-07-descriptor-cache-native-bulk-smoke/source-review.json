@@ -1,0 +1,49 @@
+{
+  "schema": "bulk-policy-native-smoke-root-source/v1",
+  "head": "d142dcaaa0e6fc0f1d8bc0d190fa6121a10b328c",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-native-smoke.test.mjs",
+    "bytes": 19733,
+    "sha256": "535a443f14bddd58029e2a3aef356fb0907cd8df9bf766da1d0bec7fb8338b4e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644932",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19733",
+      "mtimeNs": "1794025589151368910",
+      "ctimeNs": "1794025589151368910"
+    }
+  },
+  "draft": {
+    "name": "saved-menu-fixture-bulk-policy-native-smoke-draft-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-native-smoke-draft-01.mjs",
+    "bytes": 19040,
+    "sha256": "e1e20e81b50f3f715e0d1e655177b326f2cbaac2d27a4e56465953a50ba2add3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644996",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19040",
+      "mtimeNs": "1794025589147407134",
+      "ctimeNs": "1794025589147407134"
+    }
+  },
+  "authorReleasedOwnership": true,
+  "syntaxCheck": 0,
+  "execution": "UNRUN, no addon load/call or compiler effect; awaits completed stub controls and separate exact native scope/review",
+  "corrections": [
+    "Authenticate adapter with checkedFile held-FD full7/hash and exact historical artifact identity, before/after require plus parent directory pin",
+    "Load adapter before creating fixture; capture initial empty root receipt before witness installation",
+    "Preserve actual writer/native Error as primary, mark adapter invocation before it can throw",
+    "If witness never installed, remove only initial empty creator receipt after exact unchanged global/root checks"
+  ],
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "notCacheEffectEvidence": true,
+  "wholeGoalComplete": false
+}

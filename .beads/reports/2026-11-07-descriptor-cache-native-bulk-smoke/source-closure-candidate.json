@@ -1,0 +1,171 @@
+{
+  "schema": "bulk-policy-full-owner-root-source-candidate/v1",
+  "head": "fb0d6350bf27044ce9903c53d03acc663de62ae6",
+  "decision": "SOURCE_REVIEW_CANDIDATE_ONLY",
+  "executionAllowed": false,
+  "ast": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-ast-imports-01.json",
+    "bytes": 64104,
+    "sha256": "a9f3a3f6a6c58e11abd2851d87ae1360ff17382958d096d011d6d7b6752f86fa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650397",
+      "uid": "501",
+      "mode": "33152",
+      "size": "64104",
+      "mtimeNs": "1794025971769296699",
+      "ctimeNs": "1794025971769296699"
+    }
+  },
+  "derivedBounds": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-derived-bounds-01.json",
+    "bytes": 10476,
+    "sha256": "7f55f083efe772ca5f782e45bc382b0f6868875ed15240e59c02c819548e4a51",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644938",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10476",
+      "mtimeNs": "1794025473542715243",
+      "ctimeNs": "1794025473542715243"
+    }
+  },
+  "remainingLeaf": {
+    "path": "/Users/taowang/projects/tockteam/plugins/skins/src/skin-ids.ts",
+    "bytes": 335,
+    "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "1959603",
+      "uid": "501",
+      "mode": "33188",
+      "size": "335",
+      "mtimeNs": "1790677125885905813",
+      "ctimeNs": "1790677125885905813"
+    }
+  },
+  "dynamicOwnerResolution": [
+    {
+      "line": 93,
+      "target": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts"
+    },
+    {
+      "line": 95,
+      "target": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts"
+    },
+    {
+      "line": 97,
+      "target": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts"
+    },
+    {
+      "line": 100,
+      "target": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs"
+    },
+    {
+      "line": 141,
+      "target": "creator-owned root/private-src/user-raycast-catalog.ts; deterministic pinned emitter"
+    },
+    {
+      "line": 143,
+      "target": "creator-owned root/private-src/user-raycast-desktop-menus.ts; deterministic pinned emitter"
+    }
+  ],
+  "calledSetupFunctions": [
+    "createFullSavedMenuFixture",
+    "UserRaycastInstallCatalog.prepare/approve/savedMenuSnapshot/iterateSavedMenuSnapshots",
+    "UserRaycastInstall.prepare/approve/enable/updateCommandMetadata/preferences/updatePreferences/activateMenu/updateMenuButton/updateMenuRefresh/mayHaveSavedMenuState/inventory/menuRecords",
+    "captureRosterFixture/removeRosterFixture",
+    "emitFullVariant",
+    "createSavedMenuComparisonHarness constructors; timed restore functions not called until owner ready"
+  ],
+  "bulkIoCoverage": [
+    {
+      "route": "Recipe large JS writes",
+      "source": "full-recipe writeSource/jsContents, max saved-menu branch",
+      "data": "Buffer16609628B, all0600; path write frame registers empty creator at live wx open and applies native setter before Buffer data loop",
+      "proof": "Actual stub writer before-I/O vertical tests and unreturned-close tests; native smoke separately reviewed/unrun"
+    },
+    {
+      "route": "Installed staged copy",
+      "source": "install.prepareFiles -> original writeUserRaycastFiles/writeUserRaycastFile",
+      "data": "Original UserRaycastFiles Buffer values,0600 derived from fixed600 source; numeric FD direct policy call before native write; callerfinallyclose",
+      "proof": "Numeric writer/borrowed failure actuals; same original file-mode module/class instance, no duplicate"
+    },
+    {
+      "route": "Canonical artifact/snapshot reads",
+      "source": "original trusted-raycast-artifact-admission readTrustedRaycastFileSnapshot",
+      "data": "Synchronous O_RDONLY|NOFOLLOW|NONBLOCK live openSync then readSync/finallyclose; expected known creator before first read",
+      "proof": "Readonly bulk seam and failure/close controls; unchanged original full bytes and mode/hash custody"
+    },
+    {
+      "route": "Recipe and emitter readFileSync",
+      "source": "default/no-options Buffer calls only in selected setup",
+      "data": "Pinned Node24.20 source uses live fs.openSync/readSync/closeSync. ExplicitUTF8 fast path separately refused for bulk path writes; none selected here.",
+      "proof": "Existing source resolution70349c0a + actual Buffer writer/read controls"
+    },
+    {
+      "route": "Receipt and witness reads",
+      "source": "original saved-state readFixtureFile and private witness contents/rename",
+      "data": "Known creator lineage/full7 before setter; full EOF/hash/postchecks/finallyclose; rename explicitly uses moved creator at both names",
+      "proof": "Actual internal/capture/rename and failure controls"
+    }
+  ],
+  "smallOrExcludedIo": [
+    {
+      "route": "Metadata strings and Promise writer",
+      "bound": "Fixed profile menu envelope1903B; subtitle/preferences<=65536; finite catalog/trust/selection<=4096; see derived bound proof",
+      "coverage": "Original Promise identity/shape/results and read-only epoch retained by actual17B control; bulk Promise open/write refuse before async reservation/native calls"
+    },
+    {
+      "route": "Private generated source UTF8 string writes/import reads",
+      "bound": "Conservative117144/60537/37567B, all below1048576; deterministic literals/absolute import relocation preserve original reader/mode instances"
+    },
+    {
+      "route": "Directories",
+      "bound": "Known directory/ancestor identity checks and opendir/Dir reads enumerate entries, not file payload; finallyclose source remains required even where Dir APIs are unhooked",
+      "coverage": "Actual known-root directory exclusion and existing source finally blocks"
+    },
+    {
+      "route": "Original source/assets and module-loader reads outside fixture",
+      "bound": "Pinned original source and icon23740B; no target creator lineage outside root",
+      "coverage": "Actual outside1MiB descriptor exclusion. Module/package initialization is not claimed side-effect-free; policy is not universal FS mediation."
+    }
+  ],
+  "unreachableSetupEffects": [
+    "No extension JS import or execution: generated scripts contain inert throwing sentinel; setup reads/hashes only",
+    "No native menu open/restore or hash comparator work before ready; injected harness ports throw if forbidden open/send/tracking called",
+    "Catalog calls atomicWrite only with backup:false/preserveDirectoryMode:true, so large backup read/FileHandle path not reached",
+    "No LauncherPersistenceRepository construction, OAuth/secret codec/alert-choice persistence APIs, external credential paths, arbitrary extension/provider/network/Keychain operations from the fixed setup call list",
+    "No createReadStream/writeStream/Blob or fs.promises.readFile/writeFile in the selected owned bulk-data routes"
+  ],
+  "policyLedgerBound": {
+    "attemptLimit": 1000000,
+    "sourceGuard": "assert policyAttempts < maxEvents before increment or callback",
+    "counterBound": "Each returns/errors<=attempts, unknown<=errors; constant64-character rolling digest, no accumulated event array",
+    "mutationIsolation": "Original snapshot16-key schema, receipt WeakMap, original epoch/event digest unchanged by policy observations; runtime controls cover normal/error/unknown/promise/readonly/rename phases"
+  },
+  "proposedIntegration": {
+    "originalOwnerUnchanged": true,
+    "newPrivateOwnerOnly": true,
+    "changes": [
+      "Replace only witness import to private prototype",
+      "Pass trusted ordinary sync wrapper around exact admitted native applyNoCache",
+      "Expose separate setup policy snapshot for accounting; original witness snapshot untouched",
+      "Preserve all original recipe/product/reader/mode/hash module URLs and resource/custody/close checks",
+      "Restore all setup hooks/descriptors/handles/pending before ready; timed comparators and cleanup use ordinary original FS policy"
+    ],
+    "requires": [
+      "Final source review including exact call reachability and imported-package/AST limitations",
+      "Tiny actual native smoke admission",
+      "New exact private owner diff and independent all3 source review",
+      "Separate changed-treatment full setup/comparison scope and launch decision; no replay of old failed attempts"
+    ]
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "wholeGoalComplete": false
+}
