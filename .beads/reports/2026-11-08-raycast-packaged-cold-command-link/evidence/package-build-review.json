@@ -1,0 +1,65 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "scopePin": {
+    "name": "cold-command-link-private-package-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-private-package-scope-01.json",
+    "bytes": 35523,
+    "sha256": "0e72a23148b9444ab6dea069d894ce014be44a358351a769f92cd0422b51ecd5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527614860",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35523",
+      "mtimeNs": "1794080190459920735",
+      "ctimeNs": "1794080190459920735"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-native-addon-package/receipts/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524942022",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793956563121000284",
+      "ctimeNs": "1793956563121000284"
+    }
+  },
+  "packageBuildGo": true,
+  "materialFindings": 0,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "wholeGoalComplete": false,
+  "reviewer": "Root",
+  "cloneOnlyChanges": [
+    "dist/main.js",
+    "dist/main.js.map"
+  ],
+  "unchangedWorkerAndController": true,
+  "sample": {
+    "stage": "before-cold-link-private-package",
+    "availableMemory": 38317719552,
+    "constrainedMemory": 0,
+    "freeMemory": 16674111488,
+    "totalMemory": 68719476736,
+    "rss": 138805248,
+    "heapTotal": 18677760,
+    "heapUsed": 10263552,
+    "external": 17473227,
+    "arrayBuffers": 8499980,
+    "diskFreeBytes": 429978574848,
+    "constrainedMemoryState": "unknown-zero",
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  }
+}

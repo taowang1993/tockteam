@@ -1,0 +1,122 @@
+{
+  "head": "8d73b61555dc99cec3df2bacf4686155068bb88c",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "testArguments": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=45000",
+    "tests/launcher-installed-first-use.test.ts",
+    "tests/user-raycast-deep-link-ingress.test.ts",
+    "tests/user-raycast-deep-link-main.test.ts",
+    "tests/user-raycast-deep-link.test.ts",
+    "tests/user-raycast-deep-link-queue.test.ts",
+    "tests/user-raycast-deep-link-target.test.ts",
+    "tests/user-raycast-deep-link-child.test.ts",
+    "tests/raycast-packaged-desktop-proof.test.ts",
+    "tests/raycast-proof-waits.test.ts"
+  ],
+  "passed": 144,
+  "failed": 0,
+  "skipped": 0,
+  "typeArguments": [
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "typeExitCode": 0,
+  "red": [
+    {
+      "exit": 1,
+      "fail": [
+        "✖ cold command-link proof requires installed first-use and one exact offline fixture link (0.927416ms)",
+        "✖ cold command-link proof requires installed first-use and one exact offline fixture link (0.927416ms)"
+      ]
+    },
+    {
+      "exit": 1,
+      "fail": [
+        "✖ the private command-link proof admits the fixture only from the initial argv (94.941375ms)",
+        "✖ private command-link dispatch admits only the pinned fixture intent and installed view (56.451292ms)"
+      ]
+    },
+    {
+      "exit": 1,
+      "fail": [
+        "✖ packaged cold command links select one exclusive signed private scene (0.86825ms)",
+        "✖ packaged cold command links select one exclusive signed private scene (0.86825ms)"
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "relative": "tests/launcher-installed-first-use.test.ts",
+      "bytes": 9526,
+      "sha256": "7099f6c8b997c4b652b293c087c639a77eeb6ef055d0a8dbfcb311af8cd52b6b"
+    },
+    {
+      "relative": "tests/user-raycast-deep-link-ingress.test.ts",
+      "bytes": 16001,
+      "sha256": "b6aa718b07c1859e6647a561bf3ca2622844a109b24570a386f927974f71060b"
+    },
+    {
+      "relative": "tests/user-raycast-deep-link-main.test.ts",
+      "bytes": 20633,
+      "sha256": "23c67be41cca97f2aba030c4b5acd159f8071a9460e37e55bb5145cc04b24a5e"
+    },
+    {
+      "relative": "tests/user-raycast-deep-link.test.ts",
+      "bytes": 8403,
+      "sha256": "8529f1e3b707d4ee4689051a0cf996405e19e6374ae43375f00ad3811241a99f"
+    },
+    {
+      "relative": "tests/user-raycast-deep-link-queue.test.ts",
+      "bytes": 8500,
+      "sha256": "4d00c153426cb0ce6c100b07a2c5201d2abb147d89ca4581c6085aa5f8ec8b27"
+    },
+    {
+      "relative": "tests/user-raycast-deep-link-target.test.ts",
+      "bytes": 15175,
+      "sha256": "771ae2daed9e6300fb512d97461b47d915aaa6ffd1882c6f122189fc02114098"
+    },
+    {
+      "relative": "tests/user-raycast-deep-link-child.test.ts",
+      "bytes": 11482,
+      "sha256": "864653165373404c0d0f0c4984f78660f917ca489400babb88a18625f028b508"
+    },
+    {
+      "relative": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 49575,
+      "sha256": "9c3bad99f003233bade3015705b38da85a6e1bcb77be15e3a3b72b0147e80db6"
+    },
+    {
+      "relative": "tests/raycast-proof-waits.test.ts",
+      "bytes": 7719,
+      "sha256": "0feefde850d0d5bde9cf208ed70546becf369699cbb118684e933d49be734426"
+    },
+    {
+      "relative": "src/launcher-proof-mode.ts",
+      "bytes": 3776,
+      "sha256": "a44c9b576e7fe89ae98132776e51faf60e5f3d2f08925f850842109fe4281661"
+    },
+    {
+      "relative": "src/main.ts",
+      "bytes": 321375,
+      "sha256": "2f22ded7e5768989f5ecfe9c0abf4216445bbc8c955317bc6946a03d2d2edcd4"
+    },
+    {
+      "relative": "scripts/raycast-packaged-desktop-proof.mjs",
+      "bytes": 56173,
+      "sha256": "7de8cf5ac0176663f0c8e74544d8d04a5d6055463e47fe44568d7d34e414f1b5"
+    },
+    {
+      "relative": "scripts/raycast-cold-command-link-proof-scene.mjs",
+      "bytes": 3983,
+      "sha256": "7657c27c7dc914129c654d4cdb884b747c7cd3fe27992056a13a1fa6cb081ddc"
+    },
+    {
+      "relative": "scripts/user-raycast-command-owner-proof.mjs",
+      "bytes": 33019,
+      "sha256": "b15bab5e97f240595b6595e5763ebfd7d377c135714b0d60ce487f7c7f1a1def"
+    }
+  ],
+  "wholeGoalComplete": false
+}

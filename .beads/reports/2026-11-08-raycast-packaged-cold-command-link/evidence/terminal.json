@@ -1,0 +1,117 @@
+{
+  "schema": "raycast-cold-command-link-terminal/v1",
+  "scope": {
+    "name": "cold-command-link-packaged-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-packaged-launch-scope-01.json",
+    "bytes": 20885,
+    "sha256": "d6a2ccd8ada34191b2228a8c8257835b95fb19c1445b9bb7547405efaf08b76c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527908268",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20885",
+      "mtimeNs": "1794080587458022339",
+      "ctimeNs": "1794080587458022339"
+    }
+  },
+  "claim": {
+    "name": "cold-command-link-packaged-claim-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-packaged-claim-01.json",
+    "bytes": 1539,
+    "sha256": "a8e01b2cf404b9832e1a03c787b883bafc9cc1a4ad3951b4b18dc980860d8db5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527908277",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1539",
+      "mtimeNs": "1794080601938980635",
+      "ctimeNs": "1794080601938980635"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-cold-link-supervision.noindex-QQuAbq/supervisor-result.json",
+    "bytes": 13517,
+    "sha256": "10e76e1b1cebaf918d08444e80c89e0c0428cf58df02c06799f825c99b71c305",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527911894",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13517",
+      "mtimeNs": "1794080750136758971",
+      "ctimeNs": "1794080750136758971"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-ymbDG2/result.json",
+    "bytes": 28770,
+    "sha256": "b0eed74e9e6452123a81c85523668070fbabc7f15f514eacabeede186ad3a1b1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527911893",
+      "uid": "501",
+      "mode": "33152",
+      "size": "28770",
+      "mtimeNs": "1794080749942916357",
+      "ctimeNs": "1794080749942916357"
+    }
+  },
+  "observed": {
+    "root": "/private/tmp/raycast-packaged-desktop.noindex-ymbDG2",
+    "rootIdentity": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-ymbDG2",
+      "dev": 16777234,
+      "ino": 527908310,
+      "uid": 501,
+      "mode": 16832
+    },
+    "supervisorIdentity": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-cold-link-supervision.noindex-QQuAbq",
+      "dev": 16777234,
+      "ino": 527908266,
+      "uid": 501,
+      "mode": 16832
+    },
+    "child": {
+      "pid": 13786,
+      "parent": 13587,
+      "group": 13786,
+      "birth": "Sun Nov  8 03:45:09 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/tmp/raycast-packaged-desktop.noindex-ymbDG2/user-data/tmp/tockteam-user-raycast-rXLHJs/child.mjs"
+    },
+    "sessionExit": {
+      "code": 0,
+      "signal": null
+    },
+    "childCorroboratedBySupervisor": true,
+    "capture": {
+      "file": "packaged-cold-command-link.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-ymbDG2/unpublished/packaged-cold-command-link.png",
+      "bytes": 479470,
+      "sha256": "54b56b21ceab6da4e8b9f877389d5692a18b1b009fa3bc8fc5758e13b190d2c5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527911820",
+        "uid": "501",
+        "mode": "33152",
+        "size": "479470",
+        "mtimeNs": "1794080712222075157",
+        "ctimeNs": "1794080712222075157"
+      },
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    "guardedStartupArgv": true,
+    "fixtureViewNormalizedToForeground": true,
+    "systemURLRegistration": false,
+    "appObserved": 47,
+    "supervisorObserved": 25,
+    "handledDesktopIpcRejectionObserved": true
+  },
+  "passed": true,
+  "wholeGoalComplete": false
+}

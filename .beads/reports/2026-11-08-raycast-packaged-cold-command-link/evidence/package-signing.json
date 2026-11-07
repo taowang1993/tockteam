@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "head": "8d73b61555dc99cec3df2bacf4686155068bb88c",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 527614970,
+    "uid": 501,
+    "mode": 16877
+  },
+  "staticPin": {
+    "name": "cold-command-link-private-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-private-package-static-01.json",
+    "bytes": 38084,
+    "sha256": "494dfd91030d70517adde59e48ff8f9278ab628dad06f320ba30fa0b60d917a0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527908176",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38084",
+      "mtimeNs": "1794080420200977009",
+      "ctimeNs": "1794080420200977009"
+    }
+  },
+  "signing": {
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "ownedGroupRetired": true
+  },
+  "verification": {
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "ownedGroupRetired": true
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "4335fde1dcb2709a882da4e8247bb543582627f3b92020d0f689f5a817420eb3",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101978234
+  },
+  "payloadUnchanged": true,
+  "homePreserved": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

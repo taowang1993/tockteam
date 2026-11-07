@@ -1,0 +1,23 @@
+{
+  "scope": {
+    "name": "cold-command-link-packaged-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-packaged-launch-scope-01.json",
+    "bytes": 20885,
+    "sha256": "d6a2ccd8ada34191b2228a8c8257835b95fb19c1445b9bb7547405efaf08b76c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527908268",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20885",
+      "mtimeNs": "1794080587458022339",
+      "ctimeNs": "1794080587458022339"
+    }
+  },
+  "reviewer": "Root",
+  "launchGo": true,
+  "materialFindings": 0,
+  "focusedTests": 144,
+  "checked": "Exact prior offline fixture digest, startup-only argv, live installed view checks, deny-effects and OS registration guards, same supervised private launch.",
+  "wholeGoalComplete": false
+}

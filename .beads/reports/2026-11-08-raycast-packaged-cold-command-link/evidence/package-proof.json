@@ -1,0 +1,118 @@
+{
+  "built": true,
+  "launched": false,
+  "installed": false,
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app",
+  "inspection": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "version": "0.1.14",
+    "appPathUsesAsar": true,
+    "assetCount": 66,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "node": {
+      "executed": false
+    },
+    "productName": "TockTeam Desktop",
+    "assetsVerified": true,
+    "noticesVerified": true,
+    "vendorScan": {
+      "scope": "bounded-no-follow",
+      "maxDepth": 2,
+      "maxEntries": 4096,
+      "checkedEntries": 253,
+      "forbiddenSourceFound": false,
+      "launcherSourceAbsent": true
+    },
+    "extraResources": {
+      "checkedEntries": 253,
+      "roots": [
+        "dsh-runtime",
+        "node-runtime",
+        "tockteam-desktop.png",
+        "lib/tockteam/cli.js",
+        "lib/tockteam/package.json",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ],
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false
+      }
+    },
+    "main": {
+      "path": "dist/main.js",
+      "bytes": 4470036,
+      "sha256": "2a01ff689224fa3eac8737368e91232ed0362b09dd8a5022f538d01add240dbb",
+      "unpacked": false
+    },
+    "asarSha256": "9bdb2a5f79527dd3b96676b7c6b8228a06ef63d2e1d4b4e709f4f6fa50638512",
+    "nativeSha256": "98f9bf88bcbe8eb98819f00299e1bead7ae8ef5bb6a66dd0addf15f39ffc6d9e"
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "4335fde1dcb2709a882da4e8247bb543582627f3b92020d0f689f5a817420eb3",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101978234
+  },
+  "homePreserved": true,
+  "adHoc": true,
+  "notarized": false,
+  "sourceBuildResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9VqB5a/build-result.json",
+    "bytes": 2839,
+    "sha256": "7b21957671f034eadf622d2e50884d965100a6c2f80ac2e6e5b9b2dd5afebe4f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527908088",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2839",
+      "mtimeNs": "1794080259066446991",
+      "ctimeNs": "1794080259066446991"
+    }
+  },
+  "sourceStaticInspection": {
+    "name": "cold-command-link-private-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-private-package-static-01.json",
+    "bytes": 38084,
+    "sha256": "494dfd91030d70517adde59e48ff8f9278ab628dad06f320ba30fa0b60d917a0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527908176",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38084",
+      "mtimeNs": "1794080420200977009",
+      "ctimeNs": "1794080420200977009"
+    }
+  },
+  "signing": {
+    "name": "cold-command-link-private-package-signing-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-command-link-private-package-signing-01.json",
+    "bytes": 2145,
+    "sha256": "5828a588dfd4a24efc192b07201757b1143a23d802f83d114d49341e327e67da",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527908245",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2145",
+      "mtimeNs": "1794080527570716097",
+      "ctimeNs": "1794080527570716097"
+    }
+  },
+  "signatureVerified": true,
+  "wholeGoalComplete": false
+}
