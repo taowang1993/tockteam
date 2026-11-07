@@ -12,6 +12,7 @@ import { superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
 import { commandOwnerCommands } from './user-raycast-command-owner-proof.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
 import { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
@@ -19,8 +20,9 @@ import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-
 import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } from './raycast-saved-menu-restore-proof-scene.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
-export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, searchFallbacksOnly = false, noViewLifecycleOnly = false, bundledInstalledOnly = false } = {}) {
-  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,searchFallbacksOnly,noViewLifecycleOnly,bundledInstalledOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, searchFallbacksOnly = false, noViewLifecycleOnly = false, bundledInstalledOnly = false, coldCommandLinkOnly = false } = {}) {
+  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,searchFallbacksOnly,noViewLifecycleOnly,bundledInstalledOnly,coldCommandLinkOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+  if(coldCommandLinkOnly)return 'cold-command-link'
   if(bundledInstalledOnly)return 'bundled-installed'
   if(noViewLifecycleOnly)return 'no-view-lifecycle'
   if(searchFallbacksOnly)return 'search-fallbacks'
@@ -215,16 +217,19 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'cold-command-link-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   assert.ok(values['bundled-installed-only']!==true||singleInstall&&values['disposable-installed']===true,'Bundled command verification requires --disposable-installed and --single-install')
   assert.ok(!singleInstall||values['disposable-installed']===true,'Single-install mode requires --disposable-installed')
   assert.ok(!(values['native-owner-only']===true&&values['disposable-installed']===true),'--native-owner-only cannot be combined with --disposable-installed')
   assert.ok(!(values['native-quit-only']===true&&values['disposable-installed']===true),'--native-quit-only cannot be combined with --disposable-installed')
-  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true,noViewLifecycleOnly:values['no-view-lifecycle-only']===true,bundledInstalledOnly:values['bundled-installed-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
+  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true,noViewLifecycleOnly:values['no-view-lifecycle-only']===true,bundledInstalledOnly:values['bundled-installed-only']===true,coldCommandLinkOnly:values['cold-command-link-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
   const savedMenuRestoreOnly=scene==='saved-menu-restore'
   const bundledInstalledOnly=scene==='bundled-installed'
+  const coldCommandLinkOnly=scene==='cold-command-link'
   const signedScenes={
+    'cold-command-link': {label:'Cold command link',reportKey:'coldCommandLink',checkpoint:'afterColdCommandLink',
+      load:()=>import('./raycast-cold-command-link-proof-scene.mjs').then(({prepareColdCommandLinkProof:prepare,runColdCommandLinkProof:run})=>({prepare,run}))},
     'background-refresh': {label:'Background refresh',reportKey:'backgroundRefresh',checkpoint:'afterBackgroundRefresh',
       load:()=>import('./raycast-background-refresh-proof-scene.mjs').then(({prepareBackgroundRefreshProof:prepare,runBackgroundRefreshProof:run})=>({prepare,run}))},
     'search-fallbacks': {label:'Search fallbacks',reportKey:'searchFallbacks',checkpoint:'afterSearchFallbacks',
@@ -283,7 +288,8 @@ async function main(){
   phase('prepared')
   const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(signedCommandScene)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
   const stop=async()=>{cleanupPhase('cleanup-stop-processes');await browser?.close().catch(()=>{});launched?.workbench.close();await stopInstalledChild(child,observed,census(),stopChildProcess);await imageServer?.close();cleanupPhase('cleanup-settle-installation');await privateInstall?.settle()}
-  const start=async(signal,index)=>{
+  const start=async(signal,index,startupArgs=[])=>{
+    assert.deepEqual(startupArgs,coldCommandLinkOnly?[LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG,LAUNCHER_COLD_COMMAND_LINK_FIXTURE.url]:[])
     phase(`launch-${index}-bundle-validation`);signal.throwIfAborted();if(pkg.bundle)assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before launch');const port=await freePort(),placementPath=join(root,`placement-${index}.json`),nativeProofPath=join(root,`native-load-${index}.json`)
     const writePlacement=`proof=>{const fs=process.getBuiltinModule('fs'),path=${JSON.stringify(placementPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
     const writeFault=`proof=>{process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(join(root,`main-fault-${index}.json`))},JSON.stringify(proof),{mode:0o600,flag:'wx'})}`
@@ -291,13 +297,13 @@ async function main(){
     const skipNativeLoad=storageOnly||imageOnly||savedMenuRestoreOnly||signedCommandScene||bundledInstalledOnly
     const beforeEntryNative=skipNativeLoad?'':`void (${installPackagedNativeLoad.toString()})(electron,${JSON.stringify(nativePath)},${JSON.stringify(nativeSha256)},${writeNative}).catch(error=>(${writeNative})({succeeded:false,message:String(error)}));`
     phase(`launch-${index}-starting`)
-    const appArgs=['--inspect-brk=127.0.0.1:0','--lang=en-US']
-    if(bundledInstalledOnly)appArgs.push('--no-proxy-server')
+    const appArgs=['--inspect-brk=127.0.0.1:0','--lang=en-US',...startupArgs]
+    if(bundledInstalledOnly||coldCommandLinkOnly)appArgs.push('--no-proxy-server')
     launched=await launchPackaged(executable,userData,port,appArgs,{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;const exit=new Promise((resolve,reject)=>{const onError=error=>reject(error);actual.once('error',onError);actual.once('close',(code,signal)=>{actual.removeListener('error',onError);resolve({code,signal})})});exit.catch(()=>{});appExits.set(actual,exit);const row=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid);assert.ok(row,'Fresh packaged app identity missing');observed.set(identity(row),row);inspect();await armInstalledBeforeEntry(child,0,`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');const placement=(${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement});${beforeEntryNative}return placement})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
     const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};if(!skipNativeLoad){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:signedProof?signedProof.label+' scene':bundledInstalledOnly?'Bundled command scene':savedMenuRestoreOnly?'Saved-menu restore scene':imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
     assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)
     if(savedMenuRestoreOnly){phase(`launch-${index}-ready`);return session}
-    await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')
+    if(!coldCommandLinkOnly)await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')
     browser=await binding.chromium.connectOverCDP(`http://127.0.0.1:${port}/`,{timeout:10000})
     await waitFor(()=>browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html')),Boolean,30000)
     page=browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html'));assert.ok(page);page.setDefaultTimeout(15000)
@@ -380,7 +386,7 @@ async function main(){
       const activeChildren=()=>observeCommandSceneChildren(census()).map(identity)
       const commandReport={fixtures:fixtures.identity}
       report[signedProof.reportKey]=commandReport
-      const session=await start(signal,1)
+      const session=await start(signal,1,fixtures.startupArgs)
       commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren})
       session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
       const exit=appExits.get(child)

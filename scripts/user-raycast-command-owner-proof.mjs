@@ -30,6 +30,13 @@ export function commandOwnerCommands({ internalLinks = false } = {}) {
   }
 }
 
+export function commandOwnerManifest() {
+  return { name: 'command-owner-proof', title: 'Offline Command Ownership', author: 'Fixture Author', commands: [
+    { name: 'show', title: 'Primary Command', mode: 'view', arguments: [{ name: 'query', type: 'text', placeholder: 'Primary Query', required: true }, { name: 'secret', type: 'password', placeholder: 'Primary Password', required: true }] },
+    ...['target', 'background'].map(name => ({ name, title: name === 'target' ? 'Target Command' : 'Background Command', mode: name === 'target' ? 'view' : 'no-view', arguments: [{ name: 'query', type: 'text', required: true }] })),
+  ] }
+}
+
 export function commandOwnerMain(root, prepared) {
   const binding = argumentMainBindings({ commandOwner: true, installationSelection: prepared.installationSelection === true })
   return `import assert from 'node:assert/strict';import{readFileSync,writeFileSync}from'node:fs';import{createHash}from'node:crypto';import{join}from'node:path';import{app,BrowserWindow,ipcMain}from'electron';
@@ -61,10 +68,7 @@ export async function prepareCommandOwnerPreview(root, scope, { internalLinks = 
   check(scope); await prepareArgumentPreview(root, scope)
   const prepared = JSON.parse(readFileSync(join(root, 'prepared.json'))), command = join(root, 'command'), commands = commandOwnerCommands({ internalLinks })
   prepared.internalLinks = internalLinks
-  writeFileSync(join(command, 'package.json'), JSON.stringify({ name: 'command-owner-proof', title: 'Offline Command Ownership', author: 'Fixture Author', commands: [
-    { name: 'show', title: 'Primary Command', mode: 'view', arguments: [{ name: 'query', type: 'text', placeholder: 'Primary Query', required: true }, { name: 'secret', type: 'password', placeholder: 'Primary Password', required: true }] },
-    ...['target', 'background'].map(name => ({ name, title: name === 'target' ? 'Target Command' : 'Background Command', mode: name === 'target' ? 'view' : 'no-view', arguments: [{ name: 'query', type: 'text', required: true }] })),
-  ] }), { mode: 0o600 })
+  writeFileSync(join(command, 'package.json'), JSON.stringify(commandOwnerManifest()), { mode: 0o600 })
   for (const [name, source] of Object.entries(commands)) writeFileSync(join(command, name), source, { mode: 0o600 })
   const { UserRaycastInstall } = await import('../src/user-raycast-install.ts')
   prepared.commandDigest = new UserRaycastInstall(join(root, 'owner-admission')).prepare(command, 'show').digest

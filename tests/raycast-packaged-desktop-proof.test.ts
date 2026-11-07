@@ -104,6 +104,19 @@ test('packaged bundled installed scene is exclusive and requires disposable sing
   assert.match(result.stderr, /requires --disposable-installed and --single-install/u)
 })
 
+test('packaged cold command links select one exclusive signed private scene', () => {
+  assert.equal(packagedProofScene({ coldCommandLinkOnly: true }), 'cold-command-link')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly']) {
+    assert.throws(() => packagedProofScene({ coldCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--cold-command-link-only', '--disposable-installed',
+    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /Cold command link requires the direct private signed app/u)
+})
+
 test('packaged image proof selects an exclusive scene before launching', () => {
   assert.equal(typeof packagedProofScene, 'function')
   assert.equal(packagedProofScene({}), 'commands')
