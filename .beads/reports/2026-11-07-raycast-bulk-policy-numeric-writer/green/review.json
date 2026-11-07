@@ -1,0 +1,56 @@
+{
+  "schema": "descriptor-cache-setup-numeric-green-review/v1",
+  "head": "5a3915c50ad24de2131f46dbd7f7f00e6768a690",
+  "target": "prototype",
+  "disposition": "GO_FOR_ONE_BOUNDED_NUMERIC_WRITER_GREEN",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46838,
+      "sha256": "743d41b6257d9d97f3c194b30bdb3a21e8f1c52ce903b2669f1c860aa31b2101"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-descriptor-write.test.mjs",
+      "bytes": 9192,
+      "sha256": "9dca9916b73192082a14f208321602c4e5254d0c763e1f4cd8b21c5b864c38c6"
+    },
+    "stageRecord": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-03.json",
+      "bytes": 1790,
+      "sha256": "87c9742f28ec792a7b2d789a15d62322276dd7a228ec0664913a80e9a48d51c1"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-scope-01.json",
+      "bytes": 10830,
+      "sha256": "f102172063fc178590cb810412060a10ee50e150d77dc846c6813265599cbb93"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-driver-01.mjs",
+      "bytes": 11385,
+      "sha256": "2e321ff622be50fd65f47448e64d796068b1c6583f53bbf5fe942cf6327af303"
+    },
+    "baselineRedAdmission": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-admission-01.json",
+      "bytes": 1433,
+      "sha256": "457407b26f32aa65114d67e5c3047320cb3f40c1fa8bb1d9c111c92d70c1a160"
+    }
+  },
+  "review": {
+    "sourceDelta": "The only stage change calls applyBulkPolicy for a threshold-sized numeric descriptor write after descriptor, data-bound, and digest checks and immediately before the original writeFileSync call. The policy callback remains synchronous, and the numeric path does not close the caller descriptor.",
+    "testContract": "The unchanged test writes a bounded 1 MiB payload through a caller-opened wx descriptor, confirms the descriptor remains open and contains the full payload before closing it, then checks for exactly one policy callback on that same descriptor while it is still empty. It also checks the two existing large-file read callbacks, receipt and seal, restored ordinary read, hook restoration, and cleanup.",
+    "driverContract": "The driver requires one passing TAP test, child status 0 with no signal/error/stderr, both diagnostics, full cleanup and resource gates, exact caller-FD identity and open-after-write checks, two expected read callbacks, and exactly one empty wx callback on the caller FD. It uses one bounded child run and preserves uncertain fixture state."
+  },
+  "limits": [
+    "This review covers only the prototype numeric-FD before-write slice and its one focused GREEN run; it does not approve full-owner integration.",
+    "The callback is an injected recorder here. No native cache-policy call, compilation, addon load, borrowed-FD failure behavior, Promise path, rename/overwrite matrix, or performance claim is established.",
+    "The reviewer read the pinned artifacts and did not execute the test, driver, resource sampler, compiler, or native code. The baseline RED admission and stage-recorded source delta are relied on as saved evidence."
+  ],
+  "wholeGoalComplete": false
+}

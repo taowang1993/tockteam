@@ -1,0 +1,40 @@
+{
+  "decision": "ACCEPT_MEANINGFUL_NUMERIC_WRITER_RED",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-numeric-red-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-terminal-01.json",
+    "bytes": 1803,
+    "sha256": "c595840937f470731f2d1129e4ad2ddd609e85096dc090a0bbbd1b3952544274",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640141",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1803",
+      "mtimeNs": "1794018473946029326",
+      "ctimeNs": "1794018473946029326"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-numeric-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-result-01.json",
+    "bytes": 4610,
+    "sha256": "7944d67a1fcbdc9f1b42cf2d49a1d0fbc71403717b5a3ec738abeee5f82eab55",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640130",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4610",
+      "mtimeNs": "1794018451974985050",
+      "ctimeNs": "1794018451974985050"
+    }
+  },
+  "healthyTransferCallerCloseReceiptSealRestoreRemoval": true,
+  "callerFdOpenAfterWrite": true,
+  "resourceRows": 2,
+  "sourceAllowed": "Minimum before-writeDescriptor policy call; caller retains close authority on failure",
+  "nativeAllowed": false,
+  "fullOwnerIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

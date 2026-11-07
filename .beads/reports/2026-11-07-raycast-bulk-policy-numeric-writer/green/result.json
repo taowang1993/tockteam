@@ -1,0 +1,178 @@
+{
+  "schema": "bulk-policy-test-run/v2",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-numeric-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-scope-01.json",
+    "bytes": 10830,
+    "sha256": "f102172063fc178590cb810412060a10ee50e150d77dc846c6813265599cbb93",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640161",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10830",
+      "mtimeNs": "1794018510383411801",
+      "ctimeNs": "1794018510383411801"
+    }
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 18827,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-numeric-green-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-01.stdout.log",
+    "bytes": 2594,
+    "sha256": "64ceff467e3048b2f5989e2d3b59eb3456f20ec52368a7ba649070344badc5de",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2594",
+      "mtimeNs": "1794018787177011585",
+      "ctimeNs": "1794018787177011585"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-numeric-green-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794018787180892677",
+      "ctimeNs": "1794018787180921052"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralGreenAccepted": true,
+    "problems": [],
+    "numericWriterCallbackBeforePayload": true
+  },
+  "cleanup": {
+    "event": "bulk-descriptor-test-cleanup",
+    "mode": "prototype",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6df7b3c7-3087-4280-985d-317357b187a3.noindex",
+    "removed": true,
+    "drained": true,
+    "restored": true,
+    "lifecycle": {
+      "callerOpened": true,
+      "writeReturned": true,
+      "callerFdProbedAfterWrite": true,
+      "callerCloseCompleted": true,
+      "receiptVerified": true,
+      "sealVerified": true,
+      "ordinaryReadVerified": true,
+      "hooksRestored": true
+    },
+    "callerFd": 14,
+    "callerFdAfterWrite": {
+      "open": true,
+      "dev": "16777234",
+      "ino": "525640288",
+      "size": "1048576",
+      "mode": 384,
+      "nlink": "1"
+    },
+    "callerCloseCompleted": true,
+    "writeReturnWasUndefined": true,
+    "primaryError": null,
+    "policyCalls": [
+      {
+        "fd": 14,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6df7b3c7-3087-4280-985d-317357b187a3.noindex/payload.bin",
+        "flags": "wx",
+        "mode": 384,
+        "devType": "bigint",
+        "inoType": "bigint",
+        "dev": "16777234",
+        "ino": "525640288",
+        "actualDev": "16777234",
+        "actualIno": "525640288",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "0",
+        "callerFd": true
+      },
+      {
+        "fd": 15,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6df7b3c7-3087-4280-985d-317357b187a3.noindex/payload.bin",
+        "flags": 260,
+        "mode": null,
+        "devType": "bigint",
+        "inoType": "bigint",
+        "dev": "16777234",
+        "ino": "525640288",
+        "actualDev": "16777234",
+        "actualIno": "525640288",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "1048576",
+        "callerFd": false
+      },
+      {
+        "fd": 14,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-6df7b3c7-3087-4280-985d-317357b187a3.noindex/payload.bin",
+        "flags": 260,
+        "mode": null,
+        "devType": "bigint",
+        "inoType": "bigint",
+        "dev": "16777234",
+        "ino": "525640288",
+        "actualDev": "16777234",
+        "actualIno": "525640288",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "1048576",
+        "callerFd": true
+      }
+    ],
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "bulk-descriptor-test-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 19079577600,
+        "available": 38932447232,
+        "constraint": 0,
+        "rss": 56016896,
+        "disk": 436906614784,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 19079577600,
+        "available": 38932447232,
+        "constraint": 0,
+        "rss": 61816832,
+        "disk": 436906598400,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

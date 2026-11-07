@@ -1,0 +1,45 @@
+{
+  "decision": "ACCEPT_NUMERIC_WRITER_VERTICAL_GREEN",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-numeric-green-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-terminal-01.json",
+    "bytes": 1795,
+    "sha256": "47c1b7dd38c7603dea0d4df850818c9cbbdee3361cbf9ca4a0a6e832586ec13c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640433",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1795",
+      "mtimeNs": "1794018806615060415",
+      "ctimeNs": "1794018806615060415"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-numeric-green-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-result-01.json",
+    "bytes": 5222,
+    "sha256": "c342b3ebe0354c964d35dfa1104e63097a35771fd66c6916884dcfbb71701419",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640291",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5222",
+      "mtimeNs": "1794018787310375763",
+      "ctimeNs": "1794018787310375763"
+    }
+  },
+  "sameTestSourceSha256": "9dca9916b73192082a14f208321602c4e5254d0c763e1f4cd8b21c5b864c38c6",
+  "prototypeSha256": "743d41b6257d9d97f3c194b30bdb3a21e8f1c52ce903b2669f1c860aa31b2101",
+  "callerFdPolicyBeforePayload": true,
+  "callerFdOpenAfterWrite": true,
+  "callerCloseCompleted": true,
+  "healthyReceiptSealRestoreRemoval": true,
+  "callbackCount": 3,
+  "resourceRows": 2,
+  "borrowedFdFailureTested": false,
+  "nativeAllowed": false,
+  "fullOwnerIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

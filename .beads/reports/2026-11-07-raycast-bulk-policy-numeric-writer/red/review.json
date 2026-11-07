@@ -1,0 +1,45 @@
+{
+  "schema": "descriptor-cache-setup-numeric-writer-red-review/v1",
+  "decision": "GO_FOR_ONE_BOUNDED_NUMERIC_FD_BASELINE_RED_ONLY",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedPins": {
+    "head": "5a3915c50ad24de2131f46dbd7f7f00e6768a690",
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-descriptor-write.test.mjs",
+      "bytes": 9192,
+      "sha256": "9dca9916b73192082a14f208321602c4e5254d0c763e1f4cd8b21c5b864c38c6"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-scope-01.json",
+      "bytes": 10427,
+      "sha256": "e50addf9136f63306662f398dcbaef311848bebe8604242f4125e46be6c3b3cc"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-driver-01.mjs",
+      "bytes": 11377,
+      "sha256": "a39a8b0b720260b916fcf0f8cdef8672c30808de05047428384ecb9add17e42e"
+    },
+    "prototypeWitness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46743,
+      "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c"
+    },
+    "priorReadGreenAdmissionSha256": "bb81c26557a1f42f69a6dfaac7f49b4dc456337cf64e3c0446d9ee71b1f1fc65"
+  },
+  "boundedBaselineRedGo": true,
+  "reviewSummary": "The test opens one caller-owned wx descriptor, writes the 1 MiB buffer through the numeric-FD API, probes that exact descriptor while it remains open and contains the full payload, then closes it before receipt/seal/restore and cleanup. The final assertion occurs only after healthy completion and removal, and requires the recorder callback on that caller descriptor while it is still the empty wx file. The driver accepts only the single named AssertionError/TAP failure, child status 1 without a signal, complete lifecycle and cleanup, two valid read-path callbacks with no qualifying caller-writer callback, source integrity, and both resource-floor samples.",
+  "limits": [
+    "This permits one bounded baseline RED observation only; it does not authorize implementation, actual native policy calls, compilation/loading, borrowed-descriptor failures, promise guards, full-owner integration, large setup, or benchmarking.",
+    "The callback is a pure recorder. Its metadata is test evidence, not an observation of native cache state.",
+    "I did not run the test, driver, compiler, native code, or resource sampling. The configured driver and Root must still classify their own actual terminal."
+  ],
+  "rootFinalExecutionDecisionRequired": true,
+  "nativeIntegrationGo": false,
+  "wholeGoalComplete": false
+}

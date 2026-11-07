@@ -1,0 +1,45 @@
+{
+  "stage": "Third vertical slice: before caller-owned numeric-FD bulk write",
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46743,
+    "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46743",
+      "mtimeNs": "1794016397279620717",
+      "ctimeNs": "1794016397279620717"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46838,
+    "sha256": "743d41b6257d9d97f3c194b30bdb3a21e8f1c52ce903b2669f1c860aa31b2101",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46838",
+      "mtimeNs": "1794018493159444603",
+      "ctimeNs": "1794018493159444603"
+    }
+  },
+  "change": {
+    "before": "    const expectedHash = hash(data)\n    const result = Reflect.apply(native.writeFileSync, receiver, args)",
+    "after": "    const expectedHash = hash(data)\n    if (bytes >= bulkThresholdBytes) applyBulkPolicy(fd, record, node.identity, node.identity)\n    const result = Reflect.apply(native.writeFileSync, receiver, args)"
+  },
+  "redAdmissionSha256": "457407b26f32aa65114d67e5c3047320cb3f40c1fa8bb1d9c111c92d70c1a160",
+  "callerCloseAuthorityPreserved": true,
+  "notImplementedYet": [
+    "Promise bulk guards",
+    "Borrowed-FD/readonly/close/other callback failures",
+    "Rename/overwrite and full ledger compatibility",
+    "Full-owner source closure and actual bulk native integration"
+  ],
+  "nativeAllowed": false,
+  "wholeGoalComplete": false
+}

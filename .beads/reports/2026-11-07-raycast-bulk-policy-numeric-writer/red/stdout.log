@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: Bulk Descriptor Writes Receive Policy Before Payload Transfer
+not ok 1 - Bulk Descriptor Writes Receive Policy Before Payload Transfer
+  ---
+  duration_ms: 8.487458
+  type: 'test'
+  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-descriptor-write.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: 'The bulk writer must receive policy before writing on its caller-owned empty descriptor'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-descriptor-write.test.mjs:98:9)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# {"event":"bulk-descriptor-test-cleanup","mode":"prototype","root":"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-b7a91184-88de-43d1-802c-7c38a658ec33.noindex","removed":true,"drained":true,"restored":true,"lifecycle":{"callerOpened":true,"writeReturned":true,"callerFdProbedAfterWrite":true,"callerCloseCompleted":true,"receiptVerified":true,"sealVerified":true,"ordinaryReadVerified":true,"hooksRestored":true},"callerFd":14,"callerFdAfterWrite":{"open":true,"dev":"16777234","ino":"525640127","size":"1048576","mode":384,"nlink":"1"},"callerCloseCompleted":true,"writeReturnWasUndefined":true,"primaryError":null,"policyCalls":[{"fd":15,"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-b7a91184-88de-43d1-802c-7c38a658ec33.noindex/payload.bin","flags":260,"mode":null,"devType":"bigint","inoType":"bigint","dev":"16777234","ino":"525640127","actualDev":"16777234","actualIno":"525640127","uid":"501","expectedUid":"501","permissionBits":384,"nlink":"1","regular":true,"size":"1048576","callerFd":false},{"fd":14,"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-b7a91184-88de-43d1-802c-7c38a658ec33.noindex/payload.bin","flags":260,"mode":null,"devType":"bigint","inoType":"bigint","dev":"16777234","ino":"525640127","actualDev":"16777234","actualIno":"525640127","uid":"501","expectedUid":"501","permissionBits":384,"nlink":"1","regular":true,"size":"1048576","callerFd":true}],"cleanupErrors":[]}
+# {"event":"bulk-descriptor-test-resources","samples":[{"phase":"before-fixture","total":68719476736,"free":19662602240,"available":39653621760,"constraint":0,"rss":56147968,"disk":436912128000,"pass":true},{"phase":"after-cleanup","total":68719476736,"free":19657457664,"available":39648444416,"constraint":0,"rss":61898752,"disk":436912119808,"pass":true}]}
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16.421042

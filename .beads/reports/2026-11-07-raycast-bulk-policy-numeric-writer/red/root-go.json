@@ -1,0 +1,106 @@
+{
+  "schema": "bulk-policy-numeric-red-root-go/v1",
+  "head": "5a3915c50ad24de2131f46dbd7f7f00e6768a690",
+  "decision": "GO_SINGLE_NUMERIC_WRITER_BASELINE_RED",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-descriptor-write.test.mjs",
+    "bytes": 9192,
+    "sha256": "9dca9916b73192082a14f208321602c4e5254d0c763e1f4cd8b21c5b864c38c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638945",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9192",
+      "mtimeNs": "1794017023322357924",
+      "ctimeNs": "1794017023322357924"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46743,
+    "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46743",
+      "mtimeNs": "1794016397279620717",
+      "ctimeNs": "1794016397279620717"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-numeric-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-scope-01.json",
+    "bytes": 10427,
+    "sha256": "e50addf9136f63306662f398dcbaef311848bebe8604242f4125e46be6c3b3cc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639928",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10427",
+      "mtimeNs": "1794017880652817264",
+      "ctimeNs": "1794017880652817264"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-numeric-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-driver-01.mjs",
+    "bytes": 11377,
+    "sha256": "a39a8b0b720260b916fcf0f8cdef8672c30808de05047428384ecb9add17e42e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639938",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11377",
+      "mtimeNs": "1794017935323062363",
+      "ctimeNs": "1794017935323062363"
+    }
+  },
+  "previousReadGreen": {
+    "name": "descriptor-cache-setup-reads-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-admission-01.json",
+    "bytes": 1726,
+    "sha256": "bb81c26557a1f42f69a6dfaac7f49b4dc456337cf64e3c0446d9ee71b1f1fc65",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638900",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1726",
+      "mtimeNs": "1794016712560095535",
+      "ctimeNs": "1794016712560095535"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "conditions": [
+    "One1MiB fake-setter fixture and fresh-process test only",
+    "Accept only missing wx/size0 callback on exact callerFD after healthy transfer/callerclose/receipt/seal/restore/removal/resources",
+    "Preserve original caller-owned FD close authority",
+    "Actual tool terminal required separately; no automatic retry",
+    "No native policy or full-owner/large experiment"
+  ],
+  "wholeGoalComplete": false,
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-review-01.json",
+    "bytes": 2866,
+    "sha256": "5b25d6f4e7fd9e5d49535f07978d354e9a539e467274c2e1c4cefa4e7841b673",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639979",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2866",
+      "mtimeNs": "1794018039687210873",
+      "ctimeNs": "1794018039687210873"
+    }
+  }
+}
