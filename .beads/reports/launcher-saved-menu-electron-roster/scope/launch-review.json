@@ -1,0 +1,45 @@
+{
+  "schema": "saved-menu-electron-roster-launch-review/v1",
+  "scopePin": {
+    "name": "saved-menu-electron-roster-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-launch-scope-01.json",
+    "bytes": 25707,
+    "sha256": "b15a095e5738025af6bb795e1e619ddc65be3cb1db5674d2b6571e97b59eb1b4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525866083",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25707",
+      "mtimeNs": "1794058690003373510",
+      "ctimeNs": "1794058690003373510"
+    }
+  },
+  "launcher": {
+    "name": "saved-menu-electron-roster-launch-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-launch-01.mjs",
+    "bytes": 16040,
+    "sha256": "7c3463887514c6f2fb7c6374a0ddaa77cbf0a5fb13cc045d2f4d758e18390157",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525860092",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16040",
+      "mtimeNs": "1794058421369310324",
+      "ctimeNs": "1794058421369310324"
+    }
+  },
+  "launchGo": true,
+  "materialFindings": 0,
+  "singleUse": true,
+  "wholeGoalComplete": false,
+  "independentReviewer": "selection_application_review",
+  "references": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "review": "GO for the exact single scoped restore. The same guarded inactive app route, mock Keychain, disjoint owned roots, sealed signed app and setup, 64 native cold create/update/close, ordinary read path, three app resource checkpoints, exact recorded timing/teardown and stop-before-removal all verified in source. No clicks, extension launch or visual/full compatibility claim.",
+  "rootReview": "205 staged setup resource checks, stage process exited zero. Scope and launcher pin plus compiled closure and exact fixture receipt bound. Separate generic constructor probe is skipped. The scoped scene uses the real production menu bridge."
+}

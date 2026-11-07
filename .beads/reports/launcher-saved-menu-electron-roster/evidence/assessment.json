@@ -1,0 +1,259 @@
+{
+  "schema": "saved-menu-electron-roster-assessed/v1",
+  "run": {
+    "name": "saved-menu-electron-roster-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-terminal-01.json",
+    "bytes": 40151,
+    "sha256": "181d3c9a58d00c26bce09b83494d801e64511573ad4d3a165c187a26553bd8d6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525868880",
+      "uid": "501",
+      "mode": "33152",
+      "size": "40151",
+      "mtimeNs": "1794058989617155089",
+      "ctimeNs": "1794058989617155089"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-oTSMoX/result.json",
+    "bytes": 58275,
+    "sha256": "a5133c28173b5b54a152351171a69fe3734c356a191e3a1da118c02d70a6bc04",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525868849",
+      "uid": "501",
+      "mode": "33152",
+      "size": "58275",
+      "mtimeNs": "1794058983943360709",
+      "ctimeNs": "1794058983943360709"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-restore-roster-supervision.noindex-odCH6q/supervisor-result.json",
+    "bytes": 14228,
+    "sha256": "00219af1e3ff2dd23406ded23456ff80ca59efcbf184247d2c63dada803510d3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525868850",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14228",
+      "mtimeNs": "1794058984141174557",
+      "ctimeNs": "1794058984141174557"
+    }
+  },
+  "scope": {
+    "name": "saved-menu-electron-roster-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-launch-scope-01.json",
+    "bytes": 25707,
+    "sha256": "b15a095e5738025af6bb795e1e619ddc65be3cb1db5674d2b6571e97b59eb1b4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525866083",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25707",
+      "mtimeNs": "1794058690003373510",
+      "ctimeNs": "1794058690003373510"
+    }
+  },
+  "sourceRevision": "2da82cb7bc01d1cea5472df1ca2a8f11e539afad",
+  "setupToolExit": 0,
+  "toolExit": 0,
+  "appExit": {
+    "code": 0,
+    "signal": null
+  },
+  "workerExit": {
+    "code": 0,
+    "signal": null
+  },
+  "appStarts": 1,
+  "appPackage": {
+    "sha256": "b88bea9c5e4d0b9d9802ef2b782ac4a43c094631c927359b17a364d065932ffc",
+    "nativeSha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "bundleSha256": "fec1b9f5a9bba3e52932a6b2e6ca630007778b8f29466d22553faf2e2a053497",
+    "sourceBundleMatches": true,
+    "protectedChanges": 0,
+    "packageVerified": true
+  },
+  "ownership": {
+    "observedAppActors": 40,
+    "observedSupervisorActors": 30,
+    "remainingOwned": 0,
+    "securityAgentObserved": false,
+    "inactivePrimaryWindows": 1,
+    "privateProfileRetained": true,
+    "extensionExecutionObserved": false
+  },
+  "teardown": [
+    {
+      "role": "roster",
+      "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-c8c4a2a5-d73a-43bd-aeda-1089951b9cc6.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "00a8e7545aee50b4e3cc4069310ba96a5f21e8dc69e763bb4a181d9d60e8b4ff",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    {
+      "role": "module",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-a20b3427-7ce4-47f3-84a0-d1cf7cc52261.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "c37ec00ac38d52f2b7852a798df16e132c452016fa7165155c08dd1873dfb059",
+      "files": 11,
+      "directories": 3,
+      "bytes": 839832,
+      "symlinks": 0
+    }
+  ],
+  "profileHadNoInstallationMarkers": true,
+  "fixture": {
+    "totals": {
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "privateMetadata": {
+      "subtitleRecords": 8125,
+      "subtitleBytesPerRecord": 510,
+      "preferenceNamespaces": 65,
+      "savedMenuRecords": 64,
+      "valuesVerified": true
+    },
+    "setupResources": {
+      "checks": 205,
+      "availableMin": 36171530240,
+      "freeMin": 12040486912,
+      "diskFreeMin": 435379712000,
+      "rssMax": 475152384
+    },
+    "elapsedMs": 395473
+  },
+  "runtime": {
+    "versions": {
+      "node": "24.15.0",
+      "acorn": "8.16.0",
+      "ada": "3.4.4",
+      "amaro": "1.1.8",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.3.1",
+      "merve": "1.2.2",
+      "modules": "146",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.0",
+      "openssl": "0.0.0",
+      "simdjson": "4.5.0",
+      "simdutf": "7.7.0",
+      "sqlite": "3.51.3",
+      "tz": "2025c",
+      "undici": "7.24.4",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "14.8.178.22-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "42.3.0",
+      "chrome": "148.0.7778.180"
+    },
+    "arch": "arm64",
+    "bridgeAbi": 6
+  },
+  "measurements": {
+    "wallMs": 2073.364042,
+    "finalMs": 727.8170420000006,
+    "gapThroughTeardownMs": 785.1948750000001,
+    "closeLoopMs": 7.388249999999971,
+    "validationMs": 601.8569169999992,
+    "readMs": 207.4817869999979,
+    "digestMs": 315.9538789999997,
+    "publicationMs": 125.94312499999978,
+    "controllerMs": 125.4884950000087,
+    "otherFinalMs": 78.43825100000322,
+    "checkedReadAndDigestShare": 0.7191857785599876,
+    "finalOutsideDigestMs": 411.8631630000009,
+    "portSums": {
+      "constructorMs": 4.497957000006863,
+      "updateMs": 118.25491699999475,
+      "closeMs": 7.188787999990382
+    },
+    "iconTotalMs": 42.14249500000005,
+    "validatedSpans": 579,
+    "resources": [
+      {
+        "stage": "before-restore",
+        "availableMemory": 16758587392,
+        "constrainedMemory": 0,
+        "freeMemory": 16758587392,
+        "totalMemory": 68719476736,
+        "rss": 364756992,
+        "heapTotal": 99794944,
+        "heapUsed": 47751516,
+        "external": 10875899,
+        "arrayBuffers": 0,
+        "diskFreeBytes": 435333607424,
+        "constrainedMemoryState": "unknown-zero",
+        "promiseObservation": "not-a-promise",
+        "passed": true,
+        "issues": ""
+      },
+      {
+        "stage": "before-native-create",
+        "availableMemory": 15750397952,
+        "constrainedMemory": 0,
+        "freeMemory": 15750397952,
+        "totalMemory": 68719476736,
+        "rss": 423116800,
+        "heapTotal": 97746944,
+        "heapUsed": 28947764,
+        "external": 61102853,
+        "arrayBuffers": 0,
+        "diskFreeBytes": 435333591040,
+        "constrainedMemoryState": "unknown-zero",
+        "promiseObservation": "not-a-promise",
+        "passed": true,
+        "issues": ""
+      },
+      {
+        "stage": "after-teardown",
+        "availableMemory": 15736111104,
+        "constrainedMemory": 0,
+        "freeMemory": 15736111104,
+        "totalMemory": 68719476736,
+        "rss": 426967040,
+        "heapTotal": 97746944,
+        "heapUsed": 30966496,
+        "external": 61105373,
+        "arrayBuffers": 0,
+        "diskFreeBytes": 435333574656,
+        "constrainedMemoryState": "unknown-zero",
+        "promiseObservation": "not-a-promise",
+        "passed": true,
+        "issues": ""
+      }
+    ]
+  },
+  "scopeLimits": {
+    "oneInstrumentedSample": true,
+    "coldLoadingButtonsOnly": true,
+    "exactMainStartupExercised": false,
+    "physicalFidelityVerified": false,
+    "handledDesktopIpcDiagnostic": true,
+    "separateConstructorProbePerformed": false,
+    "productionNativeAddonUsed": true
+  },
+  "wholeGoalComplete": false
+}

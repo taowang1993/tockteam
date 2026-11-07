@@ -1,0 +1,84 @@
+{
+  "schema": "saved-menu-electron-roster-setup/v1",
+  "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-c8c4a2a5-d73a-43bd-aeda-1089951b9cc6.noindex",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-c8c4a2a5-d73a-43bd-aeda-1089951b9cc6.noindex",
+    "dev": 16777234,
+    "ino": 525806457,
+    "uid": 501,
+    "mode": 16832
+  },
+  "inventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-inventory-01.json",
+    "bytes": 7026831,
+    "sha256": "7419a6ba93b002ca00e2485419b41a152efda5615f3d221953843de2b3711a74",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525866067",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7026831",
+      "mtimeNs": "1794058623850809069",
+      "ctimeNs": "1794058623850809069"
+    }
+  },
+  "modulePin": {
+    "name": "saved-menu-electron-roster-module-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-module-01.json",
+    "bytes": 11235,
+    "sha256": "5fc706cb7c69bb0415001abe25b17a0c3bc2e0633e7ac11485df883f0cff21b7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525806472",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11235",
+      "mtimeNs": "1794058139475457309",
+      "ctimeNs": "1794058139475457309"
+    }
+  },
+  "totals": {
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "inventoryEntrySha256": "00a8e7545aee50b4e3cc4069310ba96a5f21e8dc69e763bb4a181d9d60e8b4ff",
+  "resources": {
+    "checks": 205,
+    "availableMin": 36171530240,
+    "freeMin": 12040486912,
+    "diskFreeMin": 435379712000,
+    "rssMax": 475152384
+  },
+  "privateMetadata": {
+    "subtitleRecords": 8125,
+    "subtitleBytesPerRecord": 510,
+    "preferenceNamespaces": 65,
+    "savedMenuRecords": 64,
+    "valuesVerified": true
+  },
+  "witness": {
+    "installed": false,
+    "restored": true,
+    "failed": false,
+    "trackedEntries": 25744,
+    "liveFiles": 25415,
+    "liveDirectories": 329,
+    "liveBytes": 3292041188,
+    "createdFiles": 58691,
+    "createdDirectories": 520,
+    "removedFiles": 33276,
+    "removedDirectories": 192,
+    "mutationEvents": 189943,
+    "eventSha256": "726803d1c337d1ac9b0250096ea6a2ea55c371620d7273e3a12515adca98291d",
+    "openDescriptors": 0,
+    "openFileHandles": 0,
+    "pendingOperations": 0
+  },
+  "ordinaryBindings": true,
+  "setupElapsedMs": 395473,
+  "retainedForOneElectronRun": true,
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

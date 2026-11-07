@@ -1,0 +1,866 @@
+{
+  "schema": "saved-menu-electron-roster-terminal/v1",
+  "scopePin": {
+    "name": "saved-menu-electron-roster-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-launch-scope-01.json",
+    "bytes": 25707,
+    "sha256": "b15a095e5738025af6bb795e1e619ddc65be3cb1db5674d2b6571e97b59eb1b4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525866083",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25707",
+      "mtimeNs": "1794058690003373510",
+      "ctimeNs": "1794058690003373510"
+    }
+  },
+  "claim": {
+    "name": "saved-menu-electron-roster-launch-claim-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-roster-launch-claim-01.json",
+    "bytes": 1300,
+    "sha256": "29b81787edd7343c54cb7062b080989d46100f420122ef1251816263d62a5c2a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525866143",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1300",
+      "mtimeNs": "1794058841949419339",
+      "ctimeNs": "1794058841949419339"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-restore-roster-supervision.noindex-odCH6q/supervisor-result.json",
+    "bytes": 14228,
+    "sha256": "00219af1e3ff2dd23406ded23456ff80ca59efcbf184247d2c63dada803510d3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525868850",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14228",
+      "mtimeNs": "1794058984141174557",
+      "ctimeNs": "1794058984141174557"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-oTSMoX/result.json",
+    "bytes": 58275,
+    "sha256": "a5133c28173b5b54a152351171a69fe3734c356a191e3a1da118c02d70a6bc04",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525868849",
+      "uid": "501",
+      "mode": "33152",
+      "size": "58275",
+      "mtimeNs": "1794058983943360709",
+      "ctimeNs": "1794058983943360709"
+    }
+  },
+  "result": {
+    "appStartedAt": "2026-11-07T13:41:47.674Z",
+    "appEndedAt": "2026-11-07T13:43:03.943Z",
+    "versions": {
+      "node": "24.15.0",
+      "acorn": "8.16.0",
+      "ada": "3.4.4",
+      "amaro": "1.1.8",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.3.1",
+      "merve": "1.2.2",
+      "modules": "146",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.0",
+      "openssl": "0.0.0",
+      "simdjson": "4.5.0",
+      "simdutf": "7.7.0",
+      "sqlite": "3.51.3",
+      "tz": "2025c",
+      "undici": "7.24.4",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "14.8.178.22-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "42.3.0",
+      "chrome": "148.0.7778.180"
+    },
+    "abiVersion": 6,
+    "arch": "arm64",
+    "appClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "workerClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "appOwnedObservations": 40,
+    "supervisorObservations": 30,
+    "profileHadNoInstallationMarkers": true,
+    "physicalFidelityVerified": false,
+    "coldPlaceholderOnly": true,
+    "sums": {
+      "constructorMs": 4.497957000006863,
+      "updateMs": 118.25491699999475,
+      "closeMs": 7.188787999990382
+    },
+    "handledDesktopIpcRejectionObserved": true,
+    "measurement": {
+      "restored": true,
+      "wallMs": 2073.364042,
+      "closeLoopMs": 7.388249999999971,
+      "iconMs": [
+        0.7467500000002474,
+        0.7265000000006694,
+        0.6980000000003201,
+        0.6610419999997248,
+        0.6901660000003176,
+        0.6666250000007494,
+        0.750290999999379,
+        0.6870410000001357,
+        0.6489160000000993,
+        0.7304579999999987,
+        0.692417000000205,
+        0.6804589999992459,
+        0.6933749999998327,
+        0.6982920000000377,
+        0.6321250000000873,
+        0.6741659999997864,
+        0.7019999999993161,
+        0.6590420000002268,
+        0.6815420000002632,
+        0.6231659999994008,
+        0.6700410000003103,
+        0.6672079999998459,
+        0.6379170000000158,
+        0.666374999999789,
+        0.6455839999998716,
+        0.6608750000004875,
+        0.6351670000003651,
+        0.6150830000005953,
+        0.6370419999993828,
+        0.6827910000001793,
+        0.6253749999996217,
+        0.6385000000000218,
+        0.6275000000005093,
+        0.6852500000004511,
+        0.6305830000001151,
+        0.6759999999994761,
+        0.623000000000502,
+        0.6610829999999623,
+        0.6838749999997162,
+        0.5934999999999491,
+        0.6289159999996627,
+        0.625290999999379,
+        0.6567089999998643,
+        0.6320409999998446,
+        0.6114589999997406,
+        0.7246670000004087,
+        0.6334170000000086,
+        0.6529580000005808,
+        0.6254579999995258,
+        0.6214589999999589,
+        0.6323329999995622,
+        0.6085409999996045,
+        0.6215000000001965,
+        0.6149580000001151,
+        0.7397920000003069,
+        0.6998340000000098,
+        0.6793330000000424,
+        0.6084580000006099,
+        0.6246249999994689,
+        0.6700000000000728,
+        0.6264170000004015,
+        0.6483330000000933,
+        0.6631659999993644,
+        0.5877080000000205
+      ],
+      "buttons": [
+        {
+          "title": "Saved benchmark-005",
+          "wireSha256": "5d1cc911241a897051c4c90b01786d2e663ab507e02141636925af17cfb196d3",
+          "constructorMs": 1.7733750000006694,
+          "updateMs": 3.748749999998836,
+          "closeMs": 0.3427910000009433,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-062",
+          "wireSha256": "18c4072a93862bfe98fc88f09b19aa78c0b3f19c44d37e0d6951519bf98852db",
+          "constructorMs": 0.08458400000017718,
+          "updateMs": 1.8091249999997672,
+          "closeMs": 0.11037499999838474,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-027",
+          "wireSha256": "285ec3c0ff1e89be6ca3adb37268461f05efc6bda075dd7e5124293d946fba6b",
+          "constructorMs": 0.05500000000029104,
+          "updateMs": 2.101083000001381,
+          "closeMs": 0.18320800000037707,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-006",
+          "wireSha256": "677cb01797c3468014c40a00526375a3eb8b0f9e82ba17d7721047248b2ab844",
+          "constructorMs": 0.04629199999908451,
+          "updateMs": 1.8175840000003518,
+          "closeMs": 0.20212499999979627,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-016",
+          "wireSha256": "cd73f2cc6254a46866d8339bc81c3d8bb6bbd037721c008c13a076189855804e",
+          "constructorMs": 0.050583000000187894,
+          "updateMs": 1.853624999999738,
+          "closeMs": 0.213832999999795,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-034",
+          "wireSha256": "0bf17546c293685f9978cf8d8b05e0307222cfea36f56525eebbed2ce8004f80",
+          "constructorMs": 0.03974999999991269,
+          "updateMs": 1.8584169999994629,
+          "closeMs": 0.12966599999890605,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-059",
+          "wireSha256": "631007a773faa33c6c3cc48f17400f1be9b8fb08587923efac533ee87ddf67bd",
+          "constructorMs": 0.042083000000275206,
+          "updateMs": 1.7562920000000304,
+          "closeMs": 0.132540999999037,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-057",
+          "wireSha256": "552fc7bf458b71520828b94ac01e35357deb237d76718fc8e9db5ab5e2c856e5",
+          "constructorMs": 0.030917000000044936,
+          "updateMs": 1.943583000000217,
+          "closeMs": 0.3147079999998823,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-047",
+          "wireSha256": "3e74bb31284b99c1eae457d3f7dfc12a98b2ebee96afb5c769b323f74e8312ad",
+          "constructorMs": 0.042665999999371707,
+          "updateMs": 1.745042000000467,
+          "closeMs": 0.09954199999992852,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-051",
+          "wireSha256": "98e7c422265ba4e2331d8d1f1d738d7db54643476849fbea6856304c1cb4e20c",
+          "constructorMs": 0.03554199999962293,
+          "updateMs": 1.5579999999990832,
+          "closeMs": 0.08662499999991269,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-003",
+          "wireSha256": "9fb06a2abff3fa5f84772e479a6ee040bedee1cc320fa00ac6a8dafdbd1c58ac",
+          "constructorMs": 0.042249999998603016,
+          "updateMs": 1.8123750000013388,
+          "closeMs": 0.16754100000071048,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-040",
+          "wireSha256": "8f0381e11282738724594cfc69abfa7a7b4ef0ed8580e01e25b6cc464ae8e3d7",
+          "constructorMs": 0.03404199999931734,
+          "updateMs": 1.8229999999985012,
+          "closeMs": 0.08154199999989942,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-028",
+          "wireSha256": "79cb42ed0534eb2e6ec7b504e438ecd1ab3b1bd4de7d0e00bb8f8a178bef6941",
+          "constructorMs": 0.05016700000123819,
+          "updateMs": 1.9630830000005517,
+          "closeMs": 0.1696250000004511,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-036",
+          "wireSha256": "36096fcda4bf28d99d3566c095e13baeef172b1994ad4877c7e7a9cc2837996c",
+          "constructorMs": 0.04083300000093004,
+          "updateMs": 1.9404999999987922,
+          "closeMs": 0.11104200000045239,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-007",
+          "wireSha256": "47145b4b88c9bd8659a3c2f5957773142bb939e96bed734c50592469740f27b1",
+          "constructorMs": 0.05945799999972223,
+          "updateMs": 1.7617499999996653,
+          "closeMs": 0.17141699999956472,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-063",
+          "wireSha256": "984519847a58d2fa16a5db7b6e82d7c0eb7ed3d0166fe1525048173017ae0ac2",
+          "constructorMs": 0.04587499999979627,
+          "updateMs": 1.609707999999955,
+          "closeMs": 0.1534589999992022,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-046",
+          "wireSha256": "55d54a81694a184c6bc10bba251469d7d929376b113938ba64505fe2bc93e818",
+          "constructorMs": 0.03170900000077381,
+          "updateMs": 1.6016670000008162,
+          "closeMs": 0.08312499999919964,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-043",
+          "wireSha256": "bfaffd123a4bcb490a25178ed6727e1ad1d0594e828b663309307d293a10e0f2",
+          "constructorMs": 0.033999999999650754,
+          "updateMs": 1.5754579999993439,
+          "closeMs": 0.21841700000004494,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-018",
+          "wireSha256": "73170c167b6a367402d47f903fde397c851632864851b35eb7e2f9517b1cee83",
+          "constructorMs": 0.0301660000004631,
+          "updateMs": 1.5699160000003758,
+          "closeMs": 0.11520899999959511,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-041",
+          "wireSha256": "6fc2f0909cdb3840445a8651c44cf379abcfd66543f637ee24180579da49d4b9",
+          "constructorMs": 0.02883300000030431,
+          "updateMs": 1.5603339999997843,
+          "closeMs": 0.07845799999995506,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-030",
+          "wireSha256": "a9e3402c56be5393b2721e3f13d300d0c2fce79dbf5f59e1e2cfe995fa9dee58",
+          "constructorMs": 0.026999999998224666,
+          "updateMs": 1.5841249999994034,
+          "closeMs": 0.17483399999946414,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-035",
+          "wireSha256": "281fb696b6e685ba95d4e41f2ed02912b0ad7628ed3268f1989a4bc00322d50d",
+          "constructorMs": 0.026458000000275206,
+          "updateMs": 1.6649579999993875,
+          "closeMs": 0.07699999999931606,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-009",
+          "wireSha256": "87050778a5768633f3214b6deee077174f41a713fe73282f2d8bc62b55483df4",
+          "constructorMs": 0.03429200000027777,
+          "updateMs": 1.6781250000003638,
+          "closeMs": 0.0779579999998532,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-021",
+          "wireSha256": "b6c4ce697856318f05c87e583280f12803cf629c8ea013131eb6416d1106e409",
+          "constructorMs": 0.054667000000335975,
+          "updateMs": 1.6842909999995754,
+          "closeMs": 0.08091699999931734,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-012",
+          "wireSha256": "31abea8c0e2fa5dea751fb874e701f6e1bf2bd3a338577656e1dd0942288b934",
+          "constructorMs": 0.04520799999954761,
+          "updateMs": 1.5719170000011218,
+          "closeMs": 0.0760840000002645,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-017",
+          "wireSha256": "d2e67afc2aeb80eee8047671063073130b269ad45f228199f61cb40686c21e7e",
+          "constructorMs": 0.035332999999809545,
+          "updateMs": 1.6607920000005834,
+          "closeMs": 0.08162499999889405,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-058",
+          "wireSha256": "6a5f8af98e927f372ed3e3ab6882f61d69a08e76c32429a900fbf43fce90033f",
+          "constructorMs": 0.04512500000055297,
+          "updateMs": 2.044791999998779,
+          "closeMs": 0.23291599999902246,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-037",
+          "wireSha256": "b5ba3009ed7a19b2b9ef2d051125626eed1adde36332842d215f7b84fbe26d4b",
+          "constructorMs": 0.0546249999988504,
+          "updateMs": 1.7053329999998823,
+          "closeMs": 0.10420800000065356,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-026",
+          "wireSha256": "aa7cffefda31fd29423ee390b2efaa222cd181230f247c10968d750e2a0b78f8",
+          "constructorMs": 0.049709000000802916,
+          "updateMs": 1.940667000000758,
+          "closeMs": 0.1464589999995951,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-008",
+          "wireSha256": "d368be80c2a2d3fe0fae8c818cc430af3f0dd75c801d09272d6143a7661e01c4",
+          "constructorMs": 0.05191700000068522,
+          "updateMs": 1.8889999999992142,
+          "closeMs": 0.08020799999940209,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-000",
+          "wireSha256": "84d745b13ccaa6672034821b607759217c8c5f3d48c318dac124eb27c9fae6a8",
+          "constructorMs": 0.05645800000093004,
+          "updateMs": 2.2231659999997646,
+          "closeMs": 0.07404099999985192,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-049",
+          "wireSha256": "ffa14e7f5196de1d4d6d704385fea0b751a7962a3fc872789f4eaa2082175b7f",
+          "constructorMs": 0.06829100000140897,
+          "updateMs": 2.6663340000013704,
+          "closeMs": 0.11570799999935844,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-045",
+          "wireSha256": "0a732be828122e6317bb84c5f2c976488a7efa587b7d7b18c823cf6e94ad8d74",
+          "constructorMs": 0.08045900000070105,
+          "updateMs": 2.107417000001078,
+          "closeMs": 0.13075000000026193,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-056",
+          "wireSha256": "38c42b425b9cd6bf1135e91d8cfaf7e0fbdcdd156cece9817aba5bdc6d99550e",
+          "constructorMs": 0.05929199999991397,
+          "updateMs": 1.9854159999995318,
+          "closeMs": 0.0953750000007858,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-038",
+          "wireSha256": "32feb91f4e25acf2f240bd55f3f7498fc681689e83ee40f9dee17da024320f2e",
+          "constructorMs": 0.06062500000007276,
+          "updateMs": 1.9937079999999696,
+          "closeMs": 0.11070800000015879,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-004",
+          "wireSha256": "0b317610b79c420326f9dda95353f48bdfba98737d12a45036fc4b6f97122333",
+          "constructorMs": 0.05691600000136532,
+          "updateMs": 1.8464999999996508,
+          "closeMs": 0.14099999999962165,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-032",
+          "wireSha256": "a39c099df03ac658bef01db1367d48201a563bb912d9444fd9dcd2b320084fa5",
+          "constructorMs": 0.0391250000011496,
+          "updateMs": 1.938083999999435,
+          "closeMs": 0.09666599999945902,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-033",
+          "wireSha256": "c35fd9a4aaff59c4f45f4b8846f8731774973443797cd2c268616d4129d2c52e",
+          "constructorMs": 0.037415999999211635,
+          "updateMs": 1.8962499999997817,
+          "closeMs": 0.08504100000027393,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-019",
+          "wireSha256": "90a517cae659518c7350bb565aeab33698b84d61a2cda355b3a9f6f5e5a7e8d7",
+          "constructorMs": 0.03583299999991141,
+          "updateMs": 1.7547909999993863,
+          "closeMs": 0.08254200000010314,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-023",
+          "wireSha256": "11cd6127a1f85234698ee1f0724dcf83ce839db1020b0040fc60a54091fbc549",
+          "constructorMs": 0.030624999999417923,
+          "updateMs": 1.7910830000000715,
+          "closeMs": 0.08208299999932933,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-029",
+          "wireSha256": "d6b0c2b0f846b7f0080a8a1f36cdd4343707ea5450de063069dc4966a0c6160c",
+          "constructorMs": 0.030249999999796273,
+          "updateMs": 1.7124999999996362,
+          "closeMs": 0.1025420000005397,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-048",
+          "wireSha256": "c91f19d3e84fc2212c8b037c6f478422fe619b2888e315f971147119155570e2",
+          "constructorMs": 0.03299999999944703,
+          "updateMs": 1.7585839999992459,
+          "closeMs": 0.08220799999980954,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-050",
+          "wireSha256": "443b3ea209656107699176dd72f5e1ced3c0e87a122104502d8db9303a366e88",
+          "constructorMs": 0.03416599999945902,
+          "updateMs": 1.790166999999201,
+          "closeMs": 0.09129200000097626,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-001",
+          "wireSha256": "37383d504b80e0ed51258039f1a212d3ac4e7c10329e1152c92315eb20dd4fad",
+          "constructorMs": 0.043375000001105946,
+          "updateMs": 1.791416999998546,
+          "closeMs": 0.09691700000075798,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-025",
+          "wireSha256": "701dcdd4f41fd6af9b9665bb7b12ba75d77cb124cd6b660d3d8af729fec39eaa",
+          "constructorMs": 0.03520799999932933,
+          "updateMs": 1.667583000000377,
+          "closeMs": 0.10695800000030431,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-011",
+          "wireSha256": "2f68b989be501b7f8f41b1fb62486420f051fd345c0c68b50c1d69dc3b17c4b2",
+          "constructorMs": 0.0319999999992433,
+          "updateMs": 1.7957920000008016,
+          "closeMs": 0.09208399999988615,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-054",
+          "wireSha256": "8b3340fe0d60e5c5ea2dc88fd6da4c5e151f8e4c8fa064802b6238a377bd1666",
+          "constructorMs": 0.029458000000886386,
+          "updateMs": 1.7828750000007858,
+          "closeMs": 0.09900000000016007,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-060",
+          "wireSha256": "d8862dc758baa0c37e940e6c30f8c6d716c637bda52080fcd1a9875bb9592150",
+          "constructorMs": 0.026499999999941792,
+          "updateMs": 1.7009160000015981,
+          "closeMs": 0.09479199999987031,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-061",
+          "wireSha256": "b57ce424fe0c8954fb92a0ad193c7b2466e5b9d4b8be3f0da34475724bf174a0",
+          "constructorMs": 0.03762500000084401,
+          "updateMs": 1.6540420000001177,
+          "closeMs": 0.0637910000004922,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-022",
+          "wireSha256": "b78f8157d83892a1e0a9f68f3df1484f5420ac606e625acd5d33f8cdfdc95589",
+          "constructorMs": 0.040374999998675776,
+          "updateMs": 1.8066249999992579,
+          "closeMs": 0.055832999998528976,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-042",
+          "wireSha256": "31583d98f49b96a4d88d548d0014aa0309ee9568cce1e434ca1ae1a8bfff303f",
+          "constructorMs": 0.04304200000115088,
+          "updateMs": 1.7705000000005384,
+          "closeMs": 0.14016699999956472,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-055",
+          "wireSha256": "9e8d56572b245327843879fb797feb20eaacd64edabea0c256964db534e22107",
+          "constructorMs": 0.04162499999983993,
+          "updateMs": 1.7304169999988517,
+          "closeMs": 0.09758299999884912,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-010",
+          "wireSha256": "b513722049464bdc99c15afbed10c533196b0690b513a78bc2d3cc1e48af44e7",
+          "constructorMs": 0.04475000000093132,
+          "updateMs": 1.7394159999985277,
+          "closeMs": 0.06983299999956216,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-020",
+          "wireSha256": "91d4e96f66e253e842d4f90b5559734e45ce4f7e352834511fe0de8b2908dc81",
+          "constructorMs": 0.04466599999977916,
+          "updateMs": 1.8299999999999272,
+          "closeMs": 0.06075000000055297,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-015",
+          "wireSha256": "8b68d880afed81b56a51079a8ad8508c500f194d1c48ad624b7693ec78e2467d",
+          "constructorMs": 0.040000000000873115,
+          "updateMs": 1.7202500000003056,
+          "closeMs": 0.05716700000084529,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-044",
+          "wireSha256": "8fa6c9f597c026c17b89bc7dcfb75707b97f52346a54922176fe8e33db771397",
+          "constructorMs": 0.04237500000090222,
+          "updateMs": 1.7662080000009155,
+          "closeMs": 0.06354099999953178,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-053",
+          "wireSha256": "d4633114c02f10ae2f9fd0cbf6d860d17d532dc6fa648b166dae7813d1c15a9f",
+          "constructorMs": 0.035499999999956344,
+          "updateMs": 1.6827090000006137,
+          "closeMs": 0.06583399999908579,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-024",
+          "wireSha256": "768368eebe7a1f875043a01b06d279e86bbfa6f3942a6f30498084e4a2e1aaca",
+          "constructorMs": 0.0369170000012673,
+          "updateMs": 1.7157920000008744,
+          "closeMs": 0.06741599999986647,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-013",
+          "wireSha256": "c8b8971b0363afbc104934c78b19e74d3bf3403ca80029b00bdb931ecfd830a3",
+          "constructorMs": 0.043166999999812106,
+          "updateMs": 1.7409999999999854,
+          "closeMs": 0.0625,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-052",
+          "wireSha256": "a8ab85802604411dc7cb6e63bcd8182404db34a7d5b13c1ae1c07130400f9e62",
+          "constructorMs": 0.042584000000715605,
+          "updateMs": 1.846332999999504,
+          "closeMs": 0.05987500000082946,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-039",
+          "wireSha256": "1a38250f907fbf9cf2304beb4299753fe1db597a2c9aab14318619195236dc71",
+          "constructorMs": 0.04358400000091933,
+          "updateMs": 1.9794999999994616,
+          "closeMs": 0.06512500000098953,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-014",
+          "wireSha256": "c4e7abed28f062cd04cafb1e18cad5a91cc4a896479ff4083aab9c031e85a6cf",
+          "constructorMs": 0.06474999999954889,
+          "updateMs": 1.9829589999990276,
+          "closeMs": 0.06937499999912689,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-002",
+          "wireSha256": "184641b1f7af961007f7ab02e0618c0ac06ec0dba63b579a9316d18b68f7e020",
+          "constructorMs": 0.042665999999371707,
+          "updateMs": 2.1880829999990965,
+          "closeMs": 0.05287499999940337,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-031",
+          "wireSha256": "b044ff424ed6b35751fec80d25e182ae26548a96b2c72fdb4045fb78b9580478",
+          "constructorMs": 0.04287499999918509,
+          "updateMs": 2.065207999999984,
+          "closeMs": 0.059957999999824096,
+          "closeAttempts": 1
+        }
+      ],
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "maxEventLoopGapThroughTeardownMs": 785.1948750000001,
+      "initialTimerLatenessMs": 0.11433299999953306,
+      "timing": {
+        "status": "complete",
+        "fault": null,
+        "catalogCalls": 64,
+        "publicationStarted": true,
+        "timings": {
+          "final": {
+            "count": 1,
+            "inclusiveMs": 727.8170420000006,
+            "exclusiveMs": 0.017000000001644366
+          },
+          "validation": {
+            "count": 1,
+            "inclusiveMs": 601.8569169999992,
+            "exclusiveMs": 0.3000839999986056
+          },
+          "catalog": {
+            "count": 64,
+            "inclusiveMs": 601.5568330000006,
+            "exclusiveMs": 0.10211700000218116
+          },
+          "lookup": {
+            "count": 64,
+            "inclusiveMs": 20.598792000000685,
+            "exclusiveMs": 20.598792000000685
+          },
+          "install": {
+            "count": 64,
+            "inclusiveMs": 560.1278399999992,
+            "exclusiveMs": 4.9859999999926
+          },
+          "files": {
+            "count": 64,
+            "inclusiveMs": 207.4817869999979,
+            "exclusiveMs": 207.4817869999979
+          },
+          "digest": {
+            "count": 64,
+            "inclusiveMs": 315.9538789999997,
+            "exclusiveMs": 315.9538789999997
+          },
+          "trust": {
+            "count": 64,
+            "inclusiveMs": 1.8991270000014993,
+            "exclusiveMs": 1.8991270000014993
+          },
+          "state": {
+            "count": 64,
+            "inclusiveMs": 29.807047000007515,
+            "exclusiveMs": 29.807047000007515
+          },
+          "namespace": {
+            "count": 64,
+            "inclusiveMs": 20.72808399999849,
+            "exclusiveMs": 20.72808399999849
+          },
+          "publication": {
+            "count": 1,
+            "inclusiveMs": 125.94312499999978,
+            "exclusiveMs": 0.45462999999108433
+          },
+          "controller": {
+            "count": 64,
+            "inclusiveMs": 125.4884950000087,
+            "exclusiveMs": 125.4884950000087
+          }
+        },
+        "spanCount": 579,
+        "spanBytes": 39775,
+        "spansSha256": "71876d44adf68ca81ed528c7b0f109c5695501b9bc2e512e43a32867a66e4dfb",
+        "spansGzipBase64": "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"
+      },
+      "resources": [
+        {
+          "stage": "before-restore",
+          "availableMemory": 16758587392,
+          "constrainedMemory": 0,
+          "freeMemory": 16758587392,
+          "totalMemory": 68719476736,
+          "rss": 364756992,
+          "heapTotal": 99794944,
+          "heapUsed": 47751516,
+          "external": 10875899,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 435333607424,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "before-native-create",
+          "availableMemory": 15750397952,
+          "constrainedMemory": 0,
+          "freeMemory": 15750397952,
+          "totalMemory": 68719476736,
+          "rss": 423116800,
+          "heapTotal": 97746944,
+          "heapUsed": 28947764,
+          "external": 61102853,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 435333591040,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "after-teardown",
+          "availableMemory": 15736111104,
+          "constrainedMemory": 0,
+          "freeMemory": 15736111104,
+          "totalMemory": 68719476736,
+          "rss": 426967040,
+          "heapTotal": 97746944,
+          "heapUsed": 30966496,
+          "external": 61105373,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 435333574656,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      ]
+    }
+  },
+  "removals": [
+    {
+      "role": "roster",
+      "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-c8c4a2a5-d73a-43bd-aeda-1089951b9cc6.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "00a8e7545aee50b4e3cc4069310ba96a5f21e8dc69e763bb4a181d9d60e8b4ff",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    {
+      "role": "module",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-a20b3427-7ce4-47f3-84a0-d1cf7cc52261.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "c37ec00ac38d52f2b7852a798df16e132c452016fa7165155c08dd1873dfb059",
+      "files": 11,
+      "directories": 3,
+      "bytes": 839832,
+      "symlinks": 0
+    }
+  ],
+  "cleanupErrors": [],
+  "passed": true,
+  "endedAt": "2026-11-07T13:43:09.616Z",
+  "externalToolExitZeroStillRequired": true,
+  "wholeGoalComplete": false
+}

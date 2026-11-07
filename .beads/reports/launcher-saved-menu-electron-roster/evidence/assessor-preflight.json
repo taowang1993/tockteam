@@ -1,0 +1,7 @@
+{
+  "validatedSpans": 579,
+  "assessorSha256": "1b9aa0003eeac3112da8822c4997d6a9708f960c7db16a3a9b0fe89f72f791a8",
+  "priorStdoutSha256": "f687b4e2a4e5b7c706eb23adaf775a94d13ebbe441b1f1f929ac1a6dab071971",
+  "localReadOnly": true,
+  "appStarted": false
+}
