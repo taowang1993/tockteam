@@ -1,0 +1,51 @@
+{
+  "scope": {
+    "name": "search-fallbacks-packaged-launch-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-scope-03.json",
+    "bytes": 22511,
+    "sha256": "264365cb56678fe499d51e7e0819ee73c43d1c181a903d7c0b61bba56f2b0b0d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526304024",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22511",
+      "mtimeNs": "1794071170069236915",
+      "ctimeNs": "1794071170069236915"
+    }
+  },
+  "review": {
+    "name": "search-fallbacks-packaged-launch-review-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-review-03.json",
+    "bytes": 2151,
+    "sha256": "e185abf80b4e281242572ff7d356389dddbca1af051d69ca7cc3f9102a0dddf3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526304110",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2151",
+      "mtimeNs": "1794071330814850080",
+      "ctimeNs": "1794071330814850080"
+    }
+  },
+  "claimedAt": "2026-11-07T17:08:51.053Z",
+  "oneShot": true,
+  "resourceBeforeLaunch": {
+    "stage": "before-fallback-app-launch",
+    "availableMemory": 36849008640,
+    "constrainedMemory": 0,
+    "freeMemory": 15270002688,
+    "totalMemory": 68719476736,
+    "rss": 69189632,
+    "heapTotal": 11337728,
+    "heapUsed": 6120328,
+    "external": 2759599,
+    "arrayBuffers": 274730,
+    "diskFreeBytes": 434200469504,
+    "constrainedMemoryState": "unknown-zero",
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  }
+}

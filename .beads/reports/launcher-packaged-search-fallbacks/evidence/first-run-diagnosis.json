@@ -1,0 +1,89 @@
+{
+  "schema": "raycast-search-fallbacks-diagnosis/v1",
+  "terminal": {
+    "name": "search-fallbacks-packaged-terminal-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-terminal-02.json",
+    "bytes": 2410,
+    "sha256": "14bd79cbfc880b45791523c28986a09cee6778be920a4eb04031c3cd2c2e9d10",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526303942",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2410",
+      "mtimeNs": "1794071039941312833",
+      "ctimeNs": "1794071039941312833"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-gP7Xbc/result.json",
+    "bytes": 33105,
+    "sha256": "223cc36c96e01e57feb6ec9f94c9a0e50c2240aae8dae57a0c61679ba43ccc94",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526303940",
+      "uid": "501",
+      "mode": "33152",
+      "size": "33105",
+      "mtimeNs": "1794071039648133676",
+      "ctimeNs": "1794071039648133676"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-search-fallbacks-supervision.noindex-bub5RG/supervisor-result.json",
+    "bytes": 16290,
+    "sha256": "5310209038be2a6a31b9ccc0ca1d17e4cd8bfe087180d67294ff040c4365d476",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526303941",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16290",
+      "mtimeNs": "1794071039935280361",
+      "ctimeNs": "1794071039935280361"
+    }
+  },
+  "profilePin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-gP7Xbc",
+    "dev": 16777234,
+    "ino": 526300356,
+    "uid": 501,
+    "mode": 16832
+  },
+  "diagnosis": "The isolated package returned no calculator result for the proof control query. The run reached hide management with the two reordered choices saved and three unpublished captures. The replacement control waits for an exact indexed TockTeam destination in the typed Results group.",
+  "actualNoResults": true,
+  "history": [
+    "Packaged Fallback Peer",
+    "Packaged Fallback View",
+    "Ordinary History Control"
+  ],
+  "destinations": [
+    {
+      "id": "tockteam-route:tockcoder",
+      "name": "TockCoder"
+    },
+    {
+      "id": "tockteam-route:tocktutor",
+      "name": "TockTutor"
+    }
+  ],
+  "captures": [
+    {
+      "file": "packaged-search-fallback-order.png",
+      "bytes": 522532,
+      "sha256": "fbb0c25bedebe5234271b5cd8494237bd526ba32e64352aa8a6896c88e6dbdf3"
+    },
+    {
+      "file": "packaged-search-fallback-prefill.png",
+      "bytes": 449417,
+      "sha256": "30f95009d475fc4faf6a9c18e56f6f7633b93a84e71c9c0f6f232a6f981d1b9c"
+    },
+    {
+      "file": "packaged-search-fallback-unavailable.png",
+      "bytes": 482919,
+      "sha256": "a7261b8523daaee7258963c61184e15e14d66a3a8ccba5b9dd4d6aa82959ce03"
+    }
+  ],
+  "processCleanupPassed": true,
+  "wholeGoalComplete": false
+}

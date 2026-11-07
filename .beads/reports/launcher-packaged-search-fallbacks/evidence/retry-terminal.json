@@ -1,0 +1,205 @@
+{
+  "schema": "raycast-search-fallbacks-terminal/v1",
+  "scope": {
+    "name": "search-fallbacks-packaged-launch-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-scope-03.json",
+    "bytes": 22511,
+    "sha256": "264365cb56678fe499d51e7e0819ee73c43d1c181a903d7c0b61bba56f2b0b0d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526304024",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22511",
+      "mtimeNs": "1794071170069236915",
+      "ctimeNs": "1794071170069236915"
+    }
+  },
+  "claim": {
+    "name": "search-fallbacks-packaged-launch-claim-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-claim-03.json",
+    "bytes": 1588,
+    "sha256": "7234b5eeaa08b5f6db9f57bcd479651abfcf50b6c7f6934c0047fa331bbae050",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526304113",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1588",
+      "mtimeNs": "1794071331057159327",
+      "ctimeNs": "1794071331057159327"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-search-fallbacks-supervision.noindex-Lq6JRC/supervisor-result.json",
+    "bytes": 16824,
+    "sha256": "6269421e20adb0d7f7aa02ab28f6396d334124cde5ae6edf1ee16fcdbdb1d4ba",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526307773",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16824",
+      "mtimeNs": "1794071475894649428",
+      "ctimeNs": "1794071475894649428"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX/result.json",
+    "bytes": 38701,
+    "sha256": "b57de9c6043095b8819dd3158560b048d3a457346d38083e075e322f01db6fcd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526307772",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38701",
+      "mtimeNs": "1794071475691759286",
+      "ctimeNs": "1794071475691759286"
+    }
+  },
+  "observed": {
+    "root": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX",
+    "rootIdentity": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX",
+      "dev": 16777234,
+      "ino": 526304179,
+      "uid": 501,
+      "mode": 16832
+    },
+    "output": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX/unpublished",
+    "outputIdentity": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX/unpublished",
+      "dev": 16777234,
+      "ino": 526304182,
+      "uid": 501,
+      "mode": 16832
+    },
+    "captures": [
+      {
+        "file": "packaged-search-fallback-order.png",
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX/unpublished/packaged-search-fallback-order.png",
+        "bytes": 522532,
+        "sha256": "fbb0c25bedebe5234271b5cd8494237bd526ba32e64352aa8a6896c88e6dbdf3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "526306857",
+          "uid": "501",
+          "mode": "33152",
+          "size": "522532",
+          "mtimeNs": "1794071432194080054",
+          "ctimeNs": "1794071432194080054"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      },
+      {
+        "file": "packaged-search-fallback-prefill.png",
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX/unpublished/packaged-search-fallback-prefill.png",
+        "bytes": 449417,
+        "sha256": "30f95009d475fc4faf6a9c18e56f6f7633b93a84e71c9c0f6f232a6f981d1b9c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "526307695",
+          "uid": "501",
+          "mode": "33152",
+          "size": "449417",
+          "mtimeNs": "1794071432578332312",
+          "ctimeNs": "1794071432578332312"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      },
+      {
+        "file": "packaged-search-fallback-unavailable.png",
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX/unpublished/packaged-search-fallback-unavailable.png",
+        "bytes": 482919,
+        "sha256": "a7261b8523daaee7258963c61184e15e14d66a3a8ccba5b9dd4d6aa82959ce03",
+        "identity": {
+          "dev": "16777234",
+          "ino": "526307700",
+          "uid": "501",
+          "mode": "33152",
+          "size": "482919",
+          "mtimeNs": "1794071433744501932",
+          "ctimeNs": "1794071433744501932"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      },
+      {
+        "file": "packaged-search-fallback-saved-actions.png",
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-GQGdpX/unpublished/packaged-search-fallback-saved-actions.png",
+        "bytes": 721593,
+        "sha256": "54bdc285dabbef251457095e73eb7aad982893052d517759e42d399d603a6f54",
+        "identity": {
+          "dev": "16777234",
+          "ino": "526307704",
+          "uid": "501",
+          "mode": "33152",
+          "size": "721593",
+          "mtimeNs": "1794071434352675792",
+          "ctimeNs": "1794071434352675792"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      }
+    ],
+    "flow": {
+      "children": [
+        "81060:Sun Nov  8 01:10:32 2026"
+      ],
+      "addedChoices": [
+        {
+          "installationId": "dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9",
+          "command": "view"
+        },
+        {
+          "installationId": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545",
+          "command": "peer"
+        }
+      ],
+      "reorderedChoices": [
+        {
+          "installationId": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545",
+          "command": "peer"
+        },
+        {
+          "installationId": "dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9",
+          "command": "view"
+        }
+      ],
+      "finalChoices": [],
+      "ordinaryResultsFirst": true,
+      "queryAndSeparateArgumentVerified": true,
+      "seedCallbackVerified": true,
+      "historyEnabledAndInputsAbsent": true,
+      "peerSelectionPreserved": true,
+      "hiddenAvailableAndUnavailable": true,
+      "removedFromSettingsAndLauncher": true
+    },
+    "appClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "workerClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "appOwned": 80,
+    "supervisorOwned": 37,
+    "supervisorChildCorroborated": false,
+    "handledDesktopIpcRejectionObserved": true
+  },
+  "passed": true,
+  "endedAt": "2026-11-07T17:11:16.129Z",
+  "wholeGoalComplete": false
+}

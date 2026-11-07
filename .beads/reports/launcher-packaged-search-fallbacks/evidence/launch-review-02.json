@@ -1,0 +1,43 @@
+{
+  "scope": {
+    "name": "search-fallbacks-packaged-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-scope-02.json",
+    "bytes": 22511,
+    "sha256": "77d2e731a51cd5408df2afa59b608652550c6161074f740c3f747b1f69e0ea96",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526300251",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22511",
+      "mtimeNs": "1794070723520395354",
+      "ctimeNs": "1794070723520395354"
+    }
+  },
+  "driver": {
+    "name": "search-fallbacks-packaged-launch-body-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-body-01.mjs",
+    "bytes": 10584,
+    "sha256": "c8eb53fc41a52f80022cc325aaf6308c982801561df2547789c4a9d67d6c97e0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526289268",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10584",
+      "mtimeNs": "1794070354111949683",
+      "ctimeNs": "1794070354111949683"
+    }
+  },
+  "reviewer": "/root/selection_application_review",
+  "reviewReferences": [
+    "Code Simplification",
+    "Security and Hardening",
+    "Performance Optimization"
+  ],
+  "sourceReview": "Fixed the relative list-item locator and waited for search focus after the prior action. Reviewed exact scene SHA 40c52f14 and scope with clean f0c400bd.",
+  "scopeReview": "One inactive signed private app, one synthetic view child, four unpublished captures. The unused earlier scope had no worker and was retired.",
+  "materialFindings": 0,
+  "launchGo": true,
+  "singleUse": true
+}

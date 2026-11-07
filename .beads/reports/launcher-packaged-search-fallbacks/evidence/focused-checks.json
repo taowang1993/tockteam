@@ -1,0 +1,76 @@
+{
+  "schema": "raycast-search-fallbacks-focused-checks/v1",
+  "source": "8d9c9c62ec47a5b6876670d3b192b372c2c1d18c",
+  "red": {
+    "chunk_id": "81b6f2",
+    "wall_time_seconds": 0.209397708,
+    "exit_code": 1,
+    "original_token_count": 263,
+    "output": "✖ packaged search fallbacks select one exclusive signed private scene (0.883167ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 314.094583\n\n✖ failing tests:\n\ntest at tests/raycast-packaged-desktop-proof.test.ts:69:1\n✖ packaged search fallbacks select one exclusive signed private scene (0.883167ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'commands'\n  - 'search-fallbacks'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-packaged-desktop-proof.test.ts:70:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'commands',\n    expected: 'search-fallbacks',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+  },
+  "green": {
+    "chunk_id": "6fe5d6",
+    "wall_time_seconds": 1.293879,
+    "exit_code": 0,
+    "original_token_count": 192,
+    "output": "✔ packaged icon editor proof selects an exclusive scene before launching (1.162292ms)\n✔ packaged saved menu restore selects a dedicated scene before launch (0.358125ms)\n✔ packaged saved menu restore refuses disposable installation before reading a package (278.190208ms)\n✔ packaged background refresh is exclusive and requires the direct private signed app (275.532375ms)\n✔ packaged background refresh keeps the child witness if ps replaces its command line (0.437709ms)\n✔ packaged search fallbacks select one exclusive signed private scene (278.206416ms)\n✔ packaged image proof selects an exclusive scene before launching (0.339917ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1354.799958\n"
+  },
+  "types": {
+    "chunk_id": "f70a7c",
+    "wall_time_seconds": 0.000013,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "sourceBehavior": {
+    "chunk_id": "1fabb9",
+    "wall_time_seconds": 0.679899583,
+    "exit_code": 0,
+    "original_token_count": 451,
+    "output": "✔ empty defaults, malformed reads and invalid removals stay closed to writes (14.235083ms)\n✔ removing an uninstalled selector preserves ordered unrelated choices and survives cold reopen (36.655625ms)\n✔ queued writes snapshot next and previous choices and preserve a newer imported value (57.207708ms)\n✔ a stale owner or aborted settings signal cannot write (4.510958ms)\n✔ failed persistence and lost post-write confirmation call changed and retain the real value (0.229792ms)\n✔ nonblank searches append fallback rows in their own final section (1.892375ms)\n✔ blank searches skip fallback providers (0.188583ms)\n✔ calculator and ordinary rows stay ahead of fallback rows, which keep only provider actions (0.454917ms)\n✔ fallback rows are capped at 32 and never displace ordinary results under the 200-item cap (1.656625ms)\n✔ an invalidated async fallback cannot publish stale results (0.225875ms)\n✔ a failed fallback lookup preserves ordinary matches with a generic status (0.157459ms)\n✔ the public search codec accepts fallback-only and result-plus-fallback layouts but rejects opening mixes (0.385458ms)\n✔ ordinary installed commands offer an explicit Add to Fallbacks action without importing code (178.884584ms)\n✔ chosen fallbacks are ordered, searchable, removable and persisted independently of selected installation (216.634458ms)\n✔ fallback rows are only configured commands and unavailable selections can be removed without launching (73.78475ms)\n✔ fallback actions reject stale additions and failed persistence without showing a false change (131.012167ms)\n✔ a full fallback list does not offer an Add action that cannot succeed (81.010333ms)\nℹ tests 17\nℹ suites 0\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 774.494917\n"
+  },
+  "fixture": {
+    "target": {
+      "id": "dd7a0dcfa81558c52e529a52a9549c8f62802963d0046e3f662bb73a816209a9",
+      "command": "view",
+      "digest": "71bf841c36a4541acf0ae10ec3f58e2842496f12f0c35de18396488e8bc71264",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "220df7bcba1bf10c0b60663511136571cad7e039a2a1f77fe6a710784425aef3",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 1099
+      }
+    },
+    "peer": {
+      "id": "26c54693d33a392a112640cae9ae76920c99436fa91299d4a27468a01cd39545",
+      "command": "peer",
+      "digest": "c9e44799931654b95a85b17e55c08f225b79190cf5a7b406dbf8365e7b1c6ece",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "ac81c7c8493db86a002f31013d483b89cfc1c11bd1bc21634891b895049e6902",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 256
+      }
+    }
+  },
+  "scope": {
+    "name": "search-fallbacks-packaged-launch-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-scope-03.json",
+    "bytes": 22511,
+    "sha256": "264365cb56678fe499d51e7e0819ee73c43d1c181a903d7c0b61bba56f2b0b0d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526304024",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22511",
+      "mtimeNs": "1794071170069236915",
+      "ctimeNs": "1794071170069236915"
+    }
+  },
+  "wholeGoalComplete": false
+}

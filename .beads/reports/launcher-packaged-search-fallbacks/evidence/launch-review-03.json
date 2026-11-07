@@ -1,0 +1,58 @@
+{
+  "scope": {
+    "name": "search-fallbacks-packaged-launch-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-scope-03.json",
+    "bytes": 22511,
+    "sha256": "264365cb56678fe499d51e7e0819ee73c43d1c181a903d7c0b61bba56f2b0b0d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526304024",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22511",
+      "mtimeNs": "1794071170069236915",
+      "ctimeNs": "1794071170069236915"
+    }
+  },
+  "driver": {
+    "name": "search-fallbacks-packaged-launch-body-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-launch-body-01.mjs",
+    "bytes": 10584,
+    "sha256": "c8eb53fc41a52f80022cc325aaf6308c982801561df2547789c4a9d67d6c97e0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526289268",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10584",
+      "mtimeNs": "1794070354111949683",
+      "ctimeNs": "1794070354111949683"
+    }
+  },
+  "reviewer": "/root/selection_application_review",
+  "reviewReferences": [
+    "Code Simplification",
+    "Security and Hardening",
+    "Performance Optimization"
+  ],
+  "sourceReview": "The corrected control waits for pinned first-party TockTutor and TockCoder IDs in typed Results, using the ordinary search input alone.",
+  "scopeReview": "Scene f72f1df1 at clean HEAD 8d9c9c62. Fresh private root and identical signed app, launch body and one-app/one-child limits. Strict calculator-control failure retained.",
+  "materialFindings": 0,
+  "launchGo": true,
+  "singleUse": true,
+  "priorStrictDiagnosis": {
+    "name": "search-fallbacks-packaged-first-run-diagnosis.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/search-fallbacks-packaged-first-run-diagnosis.json",
+    "bytes": 2853,
+    "sha256": "7b6ecaf1bfebcccc7716435733ff53598cebd57c51efcfb1a47ab87432e445f4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526303972",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2853",
+      "mtimeNs": "1794071140728062114",
+      "ctimeNs": "1794071140728062114"
+    }
+  }
+}
