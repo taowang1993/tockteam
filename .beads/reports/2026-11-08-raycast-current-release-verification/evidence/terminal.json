@@ -1,0 +1,226 @@
+{
+  "schema": "raycast-bundled-installed-terminal/v1",
+  "scope": {
+    "name": "bundled-installed-launch-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bundled-installed-launch-scope-04.json",
+    "bytes": 24110,
+    "sha256": "2f5357bbafd5a101bb6db5abad23f486e4beefa05debf134db13e76c9930dbe4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527287345",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24110",
+      "mtimeNs": "1794077816756522872",
+      "ctimeNs": "1794077816756522872"
+    }
+  },
+  "claim": {
+    "name": "bundled-installed-launch-claim-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bundled-installed-launch-claim-04.json",
+    "bytes": 1565,
+    "sha256": "7e4a71628b9aa22a84e6f5a7c82a70cfc0b08234557994493e0794332e201f93",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527287355",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1565",
+      "mtimeNs": "1794077840873915694",
+      "ctimeNs": "1794077840873915694"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-bundled-installed-supervision.noindex-O0PfGg/supervisor-result.json",
+    "bytes": 42941,
+    "sha256": "c09d8ae7e17f6deceaf65c0f06f7ec9e5a1fccbf0e3a1b845aa09a7419039163",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527586999",
+      "uid": "501",
+      "mode": "33152",
+      "size": "42941",
+      "mtimeNs": "1794078516069815497",
+      "ctimeNs": "1794078516069815497"
+    }
+  },
+  "consumer": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex/result.json",
+    "bytes": 79344,
+    "sha256": "039aadd9162aa282a9b3ba94b55d8b1399b624ca0efec1a5410681bd373ad811",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527586998",
+      "uid": "501",
+      "mode": "33152",
+      "size": "79344",
+      "mtimeNs": "1794078515855125881",
+      "ctimeNs": "1794078515855125881"
+    }
+  },
+  "observed": {
+    "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex",
+    "rootIdentity": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex",
+      "dev": 16777234,
+      "ino": 527287432,
+      "uid": 501,
+      "mode": 16832
+    },
+    "outer": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP",
+    "outerIdentity": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP",
+      "dev": 16777234,
+      "ino": 527287419,
+      "uid": 501,
+      "mode": 16832
+    },
+    "output": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex/unpublished",
+    "outputIdentity": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex/unpublished",
+      "dev": 16777234,
+      "ino": 527287436,
+      "uid": 501,
+      "mode": 16832
+    },
+    "captures": [
+      {
+        "file": "packaged-bundled-google-translate.png",
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex/unpublished/packaged-bundled-google-translate.png",
+        "bytes": 458856,
+        "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527584272",
+          "uid": "501",
+          "mode": "33152",
+          "size": "458856",
+          "mtimeNs": "1794078288632482740",
+          "ctimeNs": "1794078288632482740"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      },
+      {
+        "file": "packaged-bundled-kaomoji.png",
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex/unpublished/packaged-bundled-kaomoji.png",
+        "bytes": 460287,
+        "sha256": "3f863e969e16de51cfceef6931131aa6c3093a3d331edfeb8f2c631b11656135",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527585239",
+          "uid": "501",
+          "mode": "33152",
+          "size": "460287",
+          "mtimeNs": "1794078289771805532",
+          "ctimeNs": "1794078289771805532"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      },
+      {
+        "file": "packaged-bundled-can-i-use.png",
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M00PyP/transition.noindex/unpublished/packaged-bundled-can-i-use.png",
+        "bytes": 706692,
+        "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527585595",
+          "uid": "501",
+          "mode": "33152",
+          "size": "706692",
+          "mtimeNs": "1794078292571740625",
+          "ctimeNs": "1794078292571740625"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      }
+    ],
+    "installation": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true,
+      "profilePreserved": {
+        "entries": 1384,
+        "sha256": "d258b13f520e80ee7697b20280f8b189457425a61fb78e9362d23771ae17aab0"
+      }
+    },
+    "commands": [
+      {
+        "id": "google-translate",
+        "stage": "cold",
+        "pid": 8245,
+        "birth": "Sun Nov  8 03:04:47 2026"
+      },
+      {
+        "id": "google-translate",
+        "stage": "warm",
+        "pid": 8263,
+        "birth": "Sun Nov  8 03:04:48 2026"
+      },
+      {
+        "id": "kaomoji-search",
+        "stage": "cold",
+        "pid": 8273,
+        "birth": "Sun Nov  8 03:04:49 2026"
+      },
+      {
+        "id": "kaomoji-search",
+        "stage": "warm",
+        "pid": 8284,
+        "birth": "Sun Nov  8 03:04:49 2026"
+      },
+      {
+        "id": "can-i-use",
+        "stage": "details",
+        "pid": 8558,
+        "birth": "Sun Nov  8 03:04:51 2026"
+      },
+      {
+        "id": "can-i-use",
+        "stage": "warm",
+        "pid": 8584,
+        "birth": "Sun Nov  8 03:04:53 2026"
+      },
+      {
+        "id": "google-translate",
+        "stage": "restart",
+        "pid": 9484,
+        "birth": "Sun Nov  8 03:05:30 2026"
+      },
+      {
+        "id": "can-i-use",
+        "stage": "restart",
+        "pid": 9495,
+        "birth": "Sun Nov  8 03:05:31 2026"
+      }
+    ],
+    "appClosed": [
+      {
+        "code": 0,
+        "signal": null
+      },
+      {
+        "code": 0,
+        "signal": null
+      }
+    ],
+    "workerClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "appOwned": 101,
+    "supervisorOwned": 121,
+    "supervisorChildCorroborated": 6,
+    "handledDesktopIpcRejectionObserved": true
+  },
+  "passed": true,
+  "endedAt": "2026-11-07T19:08:36.305Z",
+  "wholeGoalComplete": false
+}

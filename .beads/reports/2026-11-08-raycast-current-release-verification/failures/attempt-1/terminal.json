@@ -1,0 +1,65 @@
+{
+  "schema": "raycast-bundled-installed-terminal/v1",
+  "scope": {
+    "name": "bundled-installed-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bundled-installed-launch-scope-02.json",
+    "bytes": 24110,
+    "sha256": "888dc42e34106fac2762a0a0a144472631151409fbd446d3f474b9919c93a255",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526683771",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24110",
+      "mtimeNs": "1794076157895381928",
+      "ctimeNs": "1794076157895381928"
+    }
+  },
+  "claim": {
+    "name": "bundled-installed-launch-claim-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bundled-installed-launch-claim-02.json",
+    "bytes": 1565,
+    "sha256": "5be019d4256d8a0cbb163835c3878a4871aa434036313f4c6e01bfeb5138094d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526683802",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1565",
+      "mtimeNs": "1794076230184072317",
+      "ctimeNs": "1794076230184072317"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-bundled-installed-supervision.noindex-Ah17Da/supervisor-result.json",
+    "bytes": 30103,
+    "sha256": "5d965b80c4a1fbbe033602c3547b87de0398b7c05712295de04d45ba9e32c18f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526980996",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30103",
+      "mtimeNs": "1794076858775109125",
+      "ctimeNs": "1794076858775109125"
+    }
+  },
+  "consumer": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-FgrZmk/transition.noindex/result.json",
+    "bytes": 38129,
+    "sha256": "776e5cd9f007bab778abba5f25f3e72aa91931eeab52e4bc2a6f7eb8de844cf1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526980995",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38129",
+      "mtimeNs": "1794076858466213292",
+      "ctimeNs": "1794076858466213292"
+    }
+  },
+  "failure": "Error: Storage-app supervision failed\n    at runStorageAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-supervisor-04.mjs:58:33)\n    at eval (eval at <anonymous> (file:///Users/taowang/projects/tockteam/[eval1]:79:402), <anonymous>:64:14)\n    at file:///Users/taowang/projects/tockteam/[eval1]:79:396",
+  "passed": false,
+  "endedAt": "2026-11-07T18:40:58.779Z",
+  "wholeGoalComplete": false
+}

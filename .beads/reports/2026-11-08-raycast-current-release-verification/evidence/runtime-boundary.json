@@ -1,0 +1,94 @@
+{
+  "status": "Prior command observations stay bound to their recorded runtime",
+  "priorControlledMatrix": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-command-matrix.json",
+    "sha256": "9e5c913cfd566f66bbef17486945cbe20f80c95695bac7cc6219deea0693192e",
+    "summary": {
+      "selectedCommands": 12,
+      "admittedOutputs": 9,
+      "ready": 9,
+      "controlledRepresentativeActions": 9,
+      "providerRegistrationPrerequisites": 3,
+      "realNativeEffectsVerified": false,
+      "finalBuildMatrix": false,
+      "fullGoalComplete": false
+    }
+  },
+  "priorPackagedChildProof": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-packaged-command-runtime.json",
+    "sha256": "19232924c775ee27bd2493007d588eb5df9e002f58a905fe5e40c119a5c8b283",
+    "summary": {
+      "admittedOutputs": 9,
+      "selectedCommands": 12,
+      "ready": 9,
+      "providerPrerequisites": 3,
+      "controlledActionsPassed": 11,
+      "commandRowsWithRepresentativeActions": 9,
+      "actorsStopped": 54,
+      "protectedCounts": [
+        4748,
+        4749,
+        4749,
+        4749
+      ],
+      "originalOutputDigestsUnchanged": 9,
+      "packagePayloadsUnchanged": true,
+      "readinessOnlyFirstBatch": true,
+      "realNativeEffects": false,
+      "GUI": false,
+      "sourceManagerWithActualPackagedChildAndNode": true,
+      "actualFullMainThirdPartyExecution": false
+    },
+    "packageProof": {
+      "path": ".cache/raycast-private-mac-package.noindex-DotYdq/result.json",
+      "sha256": "41da006c23df5e93f88e3ed467c22c0301962c6f8392cbadc0da5a3e479c5c5b"
+    }
+  },
+  "runtimeByteComparison": {
+    "prior": {
+      "dist/user-raycast/child.mjs": {
+        "bytes": 774964,
+        "sha256": "cbbdd30a6fcfad0a089c0781191529587253f8374e8d56216d1408857c84f5f6",
+        "unpacked": true
+      },
+      "dist/user-raycast/api.mjs": {
+        "bytes": 194638,
+        "sha256": "727b337fa61e1bd45608adb4795890a506a411a9bf26ad98f7f2cfb1051b21be",
+        "unpacked": true
+      },
+      "node": {
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      }
+    },
+    "current": {
+      "dist/user-raycast/child.mjs": {
+        "bytes": 779460,
+        "sha256": "fd23ff092ed7e1625bb1cee390f98e297793c1b1355b5289ff160ae63dfd28bf",
+        "unpacked": true
+      },
+      "dist/user-raycast/api.mjs": {
+        "bytes": 199435,
+        "sha256": "f596bdd8696db005d01aebbe40992b17ea470b57f8bcf34fe3fd7a010e17b0d6",
+        "unpacked": true
+      },
+      "node": {
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      }
+    },
+    "comparisons": {
+      "dist/user-raycast/child.mjs": false,
+      "dist/user-raycast/api.mjs": false,
+      "node": true
+    },
+    "ranCommands": false
+  },
+  "separatelyBundled": [
+    "google-translate",
+    "kaomoji-search",
+    "can-i-use"
+  ],
+  "currentSelectedMatrixVerified": false,
+  "wholeGoalComplete": false
+}

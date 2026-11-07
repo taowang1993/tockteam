@@ -1,0 +1,157 @@
+{
+  "source": "69a55e8af32b9d6df658ade0e4f8647b2749883c",
+  "trackedPathStreamBytes": 1455709,
+  "trackedPaths": 15074,
+  "gitStdoutMaxBytes": 4194304,
+  "failedBeforeExtensionWorkspaceOrCommand": {
+    "name": "release-matrix-batch-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-batch-terminal-01.json",
+    "bytes": 5956,
+    "sha256": "1c006bc956321744dccca41c3e62ef240fdecef9ca61ca0f16acc35fb8881aa1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527587015",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5956",
+      "mtimeNs": "1794078546517049031",
+      "ctimeNs": "1794078546517049031"
+    }
+  },
+  "drivers": [
+    {
+      "name": "readiness",
+      "pin": {
+        "name": "release-matrix-readiness-driver-04.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-readiness-driver-04.mjs",
+        "bytes": 22950,
+        "sha256": "c57a2d778d8eb7ba4124ef998f5b7cd154fceb11d697352eadd7d182b2e1a6f4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527587041",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22950",
+          "mtimeNs": "1794078595410516714",
+          "ctimeNs": "1794078595410516714"
+        }
+      },
+      "inventoryCorrectionFrom": {
+        "name": "release-matrix-readiness-driver-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-readiness-driver-03.mjs",
+        "bytes": 22816,
+        "sha256": "c27bdc9dd5126c6174ebc5881a292bad6502d9f285afe6f4d7da5eebd38e4b11",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527586835",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22816",
+          "mtimeNs": "1794078389046278886",
+          "ctimeNs": "1794078389046278886"
+        }
+      }
+    },
+    {
+      "name": "local",
+      "pin": {
+        "name": "release-matrix-action-local-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-03.mjs",
+        "bytes": 25760,
+        "sha256": "74b6614b56f215b0bcf202758ae1183538b2e0c3a993094db58a3d0bfb967cbb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527587042",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25760",
+          "mtimeNs": "1794078595415004262",
+          "ctimeNs": "1794078595415004262"
+        }
+      },
+      "inventoryCorrectionFrom": {
+        "name": "release-matrix-action-local-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-02.mjs",
+        "bytes": 25626,
+        "sha256": "6bd6dfba80eb723c890280eafc3a4d231d1ec5b2dcd44d0738c867762d355013",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527586836",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25626",
+          "mtimeNs": "1794078389064119815",
+          "ctimeNs": "1794078389064119815"
+        }
+      }
+    },
+    {
+      "name": "translate",
+      "pin": {
+        "name": "release-matrix-action-translate-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-translate-03.mjs",
+        "bytes": 23584,
+        "sha256": "2812efa907e60df10595db74f8e3c2b9052def9936f39e7b90a2d1209e04fb44",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527587043",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23584",
+          "mtimeNs": "1794078595419353895",
+          "ctimeNs": "1794078595419353895"
+        }
+      },
+      "inventoryCorrectionFrom": {
+        "name": "release-matrix-action-translate-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-translate-02.mjs",
+        "bytes": 23450,
+        "sha256": "2e07f6463345abbfe6aa4956d6f4c5772bf391a43c46ce7ebe68d07efd43991f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527586837",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23450",
+          "mtimeNs": "1794078389072862385",
+          "ctimeNs": "1794078389072862385"
+        }
+      }
+    },
+    {
+      "name": "menu",
+      "pin": {
+        "name": "release-matrix-action-menu-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-menu-03.mjs",
+        "bytes": 23162,
+        "sha256": "0aa268c8a8c2263793114d7ea62b31afe18c71abaed84c327d95bf632224855b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527587044",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23162",
+          "mtimeNs": "1794078595422788410",
+          "ctimeNs": "1794078595422788410"
+        }
+      },
+      "inventoryCorrectionFrom": {
+        "name": "release-matrix-action-menu-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-menu-02.mjs",
+        "bytes": 23028,
+        "sha256": "74395235fd20449b94e187bcd433d6de46b7455247b86fde3467e9510a47962a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527586838",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23028",
+          "mtimeNs": "1794078389081435372",
+          "ctimeNs": "1794078389081435372"
+        }
+      }
+    }
+  ],
+  "wholeGoalComplete": false,
+  "earliestRunnerCreatedAnUnreportedEmptyParentBeforeInventory": true
+}

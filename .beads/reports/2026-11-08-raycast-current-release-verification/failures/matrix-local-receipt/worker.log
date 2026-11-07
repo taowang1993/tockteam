@@ -1,0 +1,9 @@
+file:///Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-03.mjs:163
+      record.controlJournals = readdirSync(workspace).filter(name => /^controls-\d+\.jsonl$/u.test(name)).map(name => {
+      ^
+
+ReferenceError: readdirSync is not defined
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-03.mjs:163:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.20.0

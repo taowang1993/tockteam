@@ -1,0 +1,82 @@
+{
+  "schema": "raycast-release-matrix-input-check/v1",
+  "source": "fc549c9623c035e008065175f50b2cc80bfedd9d",
+  "currentPackageSource": "9006454eb3f8e579795de663f3a1c29f0217609f",
+  "historicalReport": "19232924c775ee27bd2493007d588eb5df9e002f58a905fe5e40c119a5c8b283",
+  "runtimeBoundary": {
+    "name": "release-matrix-runtime-boundary-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-runtime-boundary-01.json",
+    "bytes": 3046,
+    "sha256": "b0fab8ae63f9adcdf90d4d9153f8e0230b0ee31b9400d7d02fd975505976f9b7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526687088",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3046",
+      "mtimeNs": "1794076377751503703",
+      "ctimeNs": "1794076377751503703"
+    }
+  },
+  "approvedInputs": {
+    "approvedProof": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+    "admitted": 9,
+    "selected": 12,
+    "files": 142,
+    "total": 43371506,
+    "rebuild": false,
+    "loadedExtensionCode": false
+  },
+  "signedMainBinding": {
+    "sourceMatches": [
+      {
+        "path": "src/user-raycast-manager.ts",
+        "bytes": 101744,
+        "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+      },
+      {
+        "path": "src/user-raycast-install.ts",
+        "bytes": 61319,
+        "sha256": "7bbe816879e7d7e3ca39a2a5ab73aeb8f19eae0523647aa4e178c22065622135"
+      },
+      {
+        "path": "src/user-raycast-process.ts",
+        "bytes": 1068,
+        "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4"
+      },
+      {
+        "path": "src/user-raycast-command-owner.ts",
+        "bytes": 41525,
+        "sha256": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb"
+      },
+      {
+        "path": "scripts/trusted-raycast-process.mjs",
+        "bytes": 11844,
+        "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993"
+      }
+    ],
+    "mapSha256": "3121805b2d08373ea4e44801a0d31d688acea20cc15148e5fdb832a671089806",
+    "mainSha256": "d71096226a2f0b125ef7f8eb52e75e40465e84737722d1b36e141bf46d69f52c"
+  },
+  "chromeFixture": {
+    "name": "reviewed-chrome-test-data-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/reviewed-chrome-test-data-01.json",
+    "bytes": 3794,
+    "sha256": "116babd6fb0b0bdea614f0e750c8716a7d2914190403e5e6fd53b634320d4a63",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527275013",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3794",
+      "mtimeNs": "1794077425187310358",
+      "ctimeNs": "1794077425187310358"
+    }
+  },
+  "exactOutputDigestsAndFileModesVerified": true,
+  "chromeInvocationDataFromPriorControlInputs": true,
+  "chromeOuterSerializationRecovered": false,
+  "scope": "Input check for the already approved test-data matrix. The product package Node/API/child were identified but no extension was run here.",
+  "currentMatrixExecuted": false,
+  "wholeGoalComplete": false
+}

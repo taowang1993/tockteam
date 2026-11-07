@@ -1,0 +1,275 @@
+{
+  "source": "69a55e8af32b9d6df658ade0e4f8647b2749883c",
+  "drivers": [
+    {
+      "index": 1,
+      "name": "local",
+      "pin": {
+        "name": "release-matrix-action-local-04.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-04.mjs",
+        "bytes": 25773,
+        "sha256": "dc6b9bfeedbc143e8288cacd8bf31d8f685e5a52589521d5e60f47102e7b3ee7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527598629",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25773",
+          "mtimeNs": "1794078696969001643",
+          "ctimeNs": "1794078696969001643"
+        }
+      },
+      "priorDriver": "b877c985314c97332c1eb1206b4f4e96e4a8820c2792438c2b4cf5f1d411329c",
+      "sentinel": "run-approved-test-data-",
+      "previousDraft": {
+        "name": "release-matrix-action-local-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-01.mjs",
+        "bytes": 25241,
+        "sha256": "521560a49e097f1c36b6f6bed8d6aefc65bb266471c453110c309a372a210a17",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527446419",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25241",
+          "mtimeNs": "1794078038027264249",
+          "ctimeNs": "1794078038027264249"
+        }
+      },
+      "inventoryCorrectionFrom": {
+        "name": "release-matrix-action-local-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-02.mjs",
+        "bytes": 25626,
+        "sha256": "6bd6dfba80eb723c890280eafc3a4d231d1ec5b2dcd44d0738c867762d355013",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527586836",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25626",
+          "mtimeNs": "1794078389064119815",
+          "ctimeNs": "1794078389064119815"
+        }
+      },
+      "importCorrectionFrom": {
+        "name": "release-matrix-action-local-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-local-03.mjs",
+        "bytes": 25760,
+        "sha256": "74b6614b56f215b0bcf202758ae1183538b2e0c3a993094db58a3d0bfb967cbb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527587042",
+          "uid": "501",
+          "mode": "33152",
+          "size": "25760",
+          "mtimeNs": "1794078595415004262",
+          "ctimeNs": "1794078595415004262"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "name": "translate",
+      "pin": {
+        "name": "release-matrix-action-translate-04.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-translate-04.mjs",
+        "bytes": 23597,
+        "sha256": "1defdf505f14205d44ae25c0bc467984727588da4a80316f0dbc5160d54ec0de",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527598630",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23597",
+          "mtimeNs": "1794078696973765272",
+          "ctimeNs": "1794078696973765272"
+        }
+      },
+      "priorDriver": "1c0e36fdc4d63d703d6911d37cd19da854b0841047bc55dd93864bb74fe1a929",
+      "sentinel": "run-approved-test-data-",
+      "previousDraft": {
+        "name": "release-matrix-action-translate-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-translate-01.mjs",
+        "bytes": 22564,
+        "sha256": "d72251697e83b6840839e02e2ec7e945debe867128957560866596cdc47caf86",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527446428",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22564",
+          "mtimeNs": "1794078038038381921",
+          "ctimeNs": "1794078038038381921"
+        }
+      },
+      "inventoryCorrectionFrom": {
+        "name": "release-matrix-action-translate-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-translate-02.mjs",
+        "bytes": 23450,
+        "sha256": "2e07f6463345abbfe6aa4956d6f4c5772bf391a43c46ce7ebe68d07efd43991f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527586837",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23450",
+          "mtimeNs": "1794078389072862385",
+          "ctimeNs": "1794078389072862385"
+        }
+      },
+      "importCorrectionFrom": {
+        "name": "release-matrix-action-translate-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-translate-03.mjs",
+        "bytes": 23584,
+        "sha256": "2812efa907e60df10595db74f8e3c2b9052def9936f39e7b90a2d1209e04fb44",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527587043",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23584",
+          "mtimeNs": "1794078595419353895",
+          "ctimeNs": "1794078595419353895"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "name": "menu",
+      "pin": {
+        "name": "release-matrix-action-menu-04.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-menu-04.mjs",
+        "bytes": 23175,
+        "sha256": "a631855b2c04fa0ce76ec1ef7bbd6a3fb2a412bd62e756dadaf59a2373d06731",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527598631",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23175",
+          "mtimeNs": "1794078696977529035",
+          "ctimeNs": "1794078696977529035"
+        }
+      },
+      "priorDriver": "6f86d77045581013469179f020891b341afeb7aa1ce86cfa9b1269dfac770e80",
+      "sentinel": "run-approved-test-data-",
+      "previousDraft": {
+        "name": "release-matrix-action-menu-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-menu-01.mjs",
+        "bytes": 22643,
+        "sha256": "0ccc1cb4a37fc6a1ba4daff0a5e892ec71665cb0dcb29c9f843f9b044cad4cab",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527446433",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22643",
+          "mtimeNs": "1794078038053163191",
+          "ctimeNs": "1794078038053163191"
+        }
+      },
+      "inventoryCorrectionFrom": {
+        "name": "release-matrix-action-menu-02.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-menu-02.mjs",
+        "bytes": 23028,
+        "sha256": "74395235fd20449b94e187bcd433d6de46b7455247b86fde3467e9510a47962a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527586838",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23028",
+          "mtimeNs": "1794078389081435372",
+          "ctimeNs": "1794078389081435372"
+        }
+      },
+      "importCorrectionFrom": {
+        "name": "release-matrix-action-menu-03.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/release-matrix-action-menu-03.mjs",
+        "bytes": 23162,
+        "sha256": "0aa268c8a8c2263793114d7ea62b31afe18c71abaed84c327d95bf632224855b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "527587044",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23162",
+          "mtimeNs": "1794078595422788410",
+          "ctimeNs": "1794078595422788410"
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "batch": "local",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "batch": "translate",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "batch": "menu",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "resources": [
+    {
+      "stage": "matrix-local",
+      "availableMemory": 37418106880,
+      "constrainedMemory": 0,
+      "freeMemory": 14216839168,
+      "totalMemory": 68719476736,
+      "rss": 56213504,
+      "heapTotal": 10813440,
+      "heapUsed": 6247512,
+      "external": 3654549,
+      "arrayBuffers": 1169680,
+      "diskFreeBytes": 429856677888,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "matrix-translate",
+      "availableMemory": 35215589376,
+      "constrainedMemory": 0,
+      "freeMemory": 12163956736,
+      "totalMemory": 68719476736,
+      "rss": 56573952,
+      "heapTotal": 11075584,
+      "heapUsed": 6385896,
+      "external": 3916733,
+      "arrayBuffers": 1431824,
+      "diskFreeBytes": 429842190336,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "matrix-menu",
+      "availableMemory": 35256123392,
+      "constrainedMemory": 0,
+      "freeMemory": 12200886272,
+      "totalMemory": 68719476736,
+      "rss": 56836096,
+      "heapTotal": 11075584,
+      "heapUsed": 6458624,
+      "external": 4178877,
+      "arrayBuffers": 1693968,
+      "diskFreeBytes": 429818740736,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "interrupted": false,
+  "wholeGoalComplete": false
+}

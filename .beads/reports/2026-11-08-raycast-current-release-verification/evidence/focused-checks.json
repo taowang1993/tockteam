@@ -1,0 +1,68 @@
+{
+  "head": "69a55e8af32b9d6df658ade0e4f8647b2749883c",
+  "tests": [
+    "tests/raycast-proof-waits.test.ts",
+    "tests/raycast-icon-editor-proof-interactions.test.ts",
+    "tests/raycast-packaged-desktop-proof.test.ts",
+    "tests/trusted-raycast-renderer.test.ts"
+  ],
+  "testConcurrency": 4,
+  "testTimeoutMs": 45000,
+  "total": 99,
+  "passed": 99,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "noEmitExitCode": 0,
+  "pins": [
+    {
+      "path": "tests/raycast-proof-waits.test.ts",
+      "bytes": 7719,
+      "sha256": "0feefde850d0d5bde9cf208ed70546becf369699cbb118684e933d49be734426"
+    },
+    {
+      "path": "tests/raycast-icon-editor-proof-interactions.test.ts",
+      "bytes": 2251,
+      "sha256": "317369612cccd8a1e69f461713d955be6a668380c4fe95463b0a7d06dbdc628f"
+    },
+    {
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 48578,
+      "sha256": "625701b525435ca2b024f0aee1914a029efd6df92ac2c8afc11c2a98d70279bc"
+    },
+    {
+      "path": "tests/trusted-raycast-renderer.test.ts",
+      "bytes": 69075,
+      "sha256": "c846db30dc007aced89899c8f72fb4d1aadce20b08bd7be72063e43f2c680f6f"
+    },
+    {
+      "path": "scripts/raycast-icon-editor-proof-scene.mjs",
+      "bytes": 27147,
+      "sha256": "b6056b32a05b5279092cc960149ce03256cafb1677f7db4f0169d0fc2207e39e"
+    },
+    {
+      "path": "scripts/raycast-bundled-installed-proof-scene.mjs",
+      "bytes": 7319,
+      "sha256": "592bb0d97a9b8cecfbe15cc1fe6dd0b9eb082580cdc56ee6dcda592547468c80"
+    },
+    {
+      "path": "scripts/user-raycast-proof-waits.mjs",
+      "bytes": 1206,
+      "sha256": "35bc55f2aeb7f585a87c5389dc020e48d9783a323914552196c2123c0cde590c"
+    }
+  ],
+  "asyncIconEditorRegressionBefore": {
+    "exitCode": 1,
+    "locations": [
+      199,
+      247,
+      258,
+      273
+    ],
+    "script": "scripts/raycast-icon-editor-proof-scene.mjs",
+    "changedProduct": false
+  },
+  "priorIconEditorVisualReceiptsRetained": true,
+  "currentIconEditorRecaptured": false,
+  "wholeGoalComplete": false
+}

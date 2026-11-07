@@ -1,0 +1,40 @@
+{
+  "scope": {
+    "name": "bundled-installed-launch-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bundled-installed-launch-scope-04.json",
+    "bytes": 24110,
+    "sha256": "2f5357bbafd5a101bb6db5abad23f486e4beefa05debf134db13e76c9930dbe4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527287345",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24110",
+      "mtimeNs": "1794077816756522872",
+      "ctimeNs": "1794077816756522872"
+    }
+  },
+  "launchGo": true,
+  "materialFindings": 0,
+  "reviewer": "Root",
+  "priorReview": {
+    "name": "bundled-installed-launch-review-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bundled-installed-launch-review-03.json",
+    "bytes": 1505,
+    "sha256": "a20b2a16032e7d04114d9f4c2df288c38f3d55eb42270b490e60cec73b0cb6a0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526981613",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1505",
+      "mtimeNs": "1794077094662940201",
+      "ctimeNs": "1794077094662940201"
+    }
+  },
+  "sourceChanges": [
+    "scripts/raycast-bundled-installed-proof-scene.mjs"
+  ],
+  "reason": "Use the existing collection header Back, which sends a language navigation pop. Product, effect guards, executable, cleanup and reviewed actions are identical to the preceding scope.",
+  "focusedTests": 99
+}
