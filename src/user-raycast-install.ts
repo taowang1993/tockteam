@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { closeSync, existsSync, fchmodSync, fsyncSync, lstatSync, mkdirSync, openSync, opendirSync, renameSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
+import { closeSync, existsSync, fchmodSync, fsyncSync, lstatSync, mkdirSync, openSync, renameSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
-import { readTrustedRaycastFile, readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
-import { UserRaycastFiles, userRaycastFileMode, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
-import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
+import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
+import { UserRaycastFiles, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
+import { digestFiles, readFiles, readSavedMenuBundle, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles } from './user-raycast-bundle-files.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
@@ -25,10 +25,7 @@ import { createUserRaycastLauncherArtwork, type UserRaycastLauncherArtwork } fro
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
-const MAX_FILES = 128
-// Enough entries for every admitted file to have a distinct path at the depth limit.
-const MAX_ENTRIES = MAX_FILES * 9
-const MAX_BYTES = 16 * 1024 * 1024
+export { digestFiles, readFiles }
 const NO_VIEW_REFRESH_ERROR = 'The background refresh failed. Try again later.'
 export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>
 export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; interval?: number; ownerOrAuthorName?: string }>
@@ -42,7 +39,7 @@ export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandid
 export type UserRaycastSavedMenuSnapshot = UserRaycastInstallIdentity & Readonly<{
   enabled: boolean; records: readonly UserRaycastSavedMenu[]; icon?: Buffer; error?: Error
 }>
-type InstallSnapshot = { candidate: UserRaycastCandidate; files: UserRaycastFiles }
+type InstallSnapshot<Files extends UserRaycastCandidateFiles = UserRaycastFiles> = { candidate: UserRaycastCandidate; files: Files }
 type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown; icon?: unknown }
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
@@ -50,58 +47,7 @@ export type UserRaycastCacheLocators = Readonly<{
   ancestors: ReturnType<typeof canonicalSupportRoot>['ancestors']
 }>
 
-export function readFiles(directory: string, kind: 'built' | 'source' = 'built'): UserRaycastFiles {
-  if (kind !== 'built' && kind !== 'source') throw new Error('Invalid extension file limits')
-  if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) throw new Error('Extension folder must be a real directory')
-  const maximumFiles = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS.files : MAX_FILES
-  const maximumEntries = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS.entries : MAX_ENTRIES
-  const maximumBytes = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS.bytes : MAX_BYTES
-  const files = new UserRaycastFiles()
-  let total = 0
-  let entries = 0
-  const walk = (relative: string, depth: number): void => {
-    if (depth > 8) throw new Error('Extension folder exceeds its depth bound')
-    const names: string[] = []
-    const folder = opendirSync(join(directory, relative))
-    try {
-      for (let entry = folder.readSync(); entry !== null; entry = folder.readSync()) {
-        if (++entries > maximumEntries) throw new Error('Extension folder exceeds its directory-entry bound')
-        names.push(entry.name)
-      }
-    } finally { folder.closeSync() }
-    for (const name of names.sort()) {
-      if (name === '.' || name === '..' || name.includes('/') || name.includes('\\') || name.length > 128) throw new Error('Invalid extension file name')
-      const child = relative ? `${relative}/${name}` : name
-      const path = join(directory, child)
-      const stat = lstatSync(path)
-      if (stat.isSymbolicLink()) throw new Error('Extension folder contains a link')
-      if (stat.isDirectory()) { walk(child, depth + 1); continue }
-      const maxBytes = Math.min(maximumBytes - total, child === 'selection.json' ? 4096 : maximumBytes)
-      if (!stat.isFile() || files.size >= maximumFiles || stat.size > maxBytes) throw new Error('Extension folder exceeds its regular-file bound')
-      const { bytes, mode } = readTrustedRaycastFileSnapshot(path, maxBytes)
-      if (mode & 0o7000) throw new Error('Extension folder contains a privileged file mode')
-      total += bytes.length
-      files.set(child, bytes, (mode & 0o100) !== 0)
-    }
-  }
-  walk('', 0)
-  return files
-}
-
-export function digestFiles(files: Map<string, Buffer>): string {
-  const hash = createHash('sha256')
-  const executable = [...files.keys()].some(path => userRaycastFileMode(files, path) === 0o700)
-  // Keep existing non-executable approvals byte-identical; executable bundles have their own domain.
-  if (executable) hash.update('tockteam-executable-files-v1\0')
-  for (const [path, bytes] of [...files].sort(([left], [right]) => left.localeCompare(right, 'en'))) {
-    if (executable) hash.update(userRaycastFileMode(files, path) === 0o700 ? 'x' : '-')
-    hash.update(`${Buffer.byteLength(path)}:${path}:${bytes.length}:`)
-    hash.update(bytes)
-  }
-  return hash.digest('hex')
-}
-
-function candidate(files: UserRaycastFiles, selectedCommand?: string, verifiedDigest?: string): UserRaycastCandidate {
+function describeCandidate(files: UserRaycastCandidateFiles, selectedCommand: string | undefined, readDigest: () => string): UserRaycastCandidate {
   const raw = files.get('package.json')
   if (!raw || raw.length > 128 * 1024) throw new Error('Extension manifest is missing or oversized')
   const manifest: unknown = JSON.parse(raw.toString('utf8'))
@@ -128,7 +74,7 @@ function candidate(files: UserRaycastFiles, selectedCommand?: string, verifiedDi
       if (url.protocol === 'https:' && !url.username && !url.password) source = url.href
     }
   } catch { /* Unverifiable repository metadata remains unspecified. */ }
-  return Object.freeze({ extensionId: record.name, title: record.title, command, digest: verifiedDigest ?? digestFiles(files),
+  return Object.freeze({ extensionId: record.name, title: record.title, command, digest: readDigest(),
     ...((chosen as Record<string, unknown>).mode === 'view' ? {} : { mode: (chosen as Record<string, unknown>).mode as 'no-view' | 'menu-bar' }),
     ...(typeof record.version === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$/.test(record.version) ? { version: record.version } : {}),
     ...(typeof record.license === 'string' && /^[\w+(). -]{1,128}$/.test(record.license) ? { license: record.license } : {}),
@@ -136,7 +82,19 @@ function candidate(files: UserRaycastFiles, selectedCommand?: string, verifiedDi
   })
 }
 
-function installationIdentity(snapshot: InstallSnapshot): UserRaycastInstallIdentity {
+function candidate(files: UserRaycastFiles, selectedCommand?: string, verifiedDigest?: string): UserRaycastCandidate {
+  return describeCandidate(files, selectedCommand, () => verifiedDigest ?? digestFiles(files))
+}
+
+function verifySelectedCandidate<Files extends UserRaycastCandidateFiles>(files: Files, selection: Buffer | undefined, readDigest: () => string): InstallSnapshot<Files> | undefined {
+  if (!selection || selection.length > 4096) return
+  const declared = JSON.parse(selection.toString('utf8')) as UserRaycastCandidate | null
+  if (!declared || typeof declared !== 'object' || Array.isArray(declared)) return
+  const actual = describeCandidate(files, declared.command, readDigest)
+  return JSON.stringify(actual) === JSON.stringify(declared) ? { candidate: actual, files } : undefined
+}
+
+function installationIdentity(snapshot: InstallSnapshot<UserRaycastCandidateFiles>): UserRaycastInstallIdentity {
   const ownerOrAuthorName = userRaycastOwnerOrAuthorName(JSON.parse(snapshot.files.get('package.json')!.toString('utf8')))
   return Object.freeze({ candidate: snapshot.candidate, ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }) })
 }
@@ -178,12 +136,14 @@ export class UserRaycastInstall {
   private inspectSnapshot(directory: string): InstallSnapshot | undefined {
     try {
       const files = readFiles(directory), selection = files.get('selection.json')
-      if (!selection || selection.length > 4096) return
-      const declared = JSON.parse(selection.toString('utf8')) as UserRaycastCandidate | null
-      if (!declared || typeof declared !== 'object' || Array.isArray(declared)) return
       files.delete('selection.json')
-      const actual = candidate(files, declared.command)
-      return JSON.stringify(actual) === JSON.stringify(declared) ? { candidate: actual, files } : undefined
+      return verifySelectedCandidate(files, selection, () => digestFiles(files))
+    } catch { return undefined }
+  }
+  private inspectSavedMenuSnapshot(): InstallSnapshot<UserRaycastCandidateFiles> | undefined {
+    try {
+      const { files, selection, digest } = readSavedMenuBundle(this.path('current'))
+      return verifySelectedCandidate(files, selection, () => digest)
     } catch { return undefined }
   }
   private inspect(name: 'stage' | 'current' | 'previous'): UserRaycastCandidate | undefined { return this.inspectSnapshot(this.path(name))?.candidate }
@@ -401,17 +361,18 @@ export class UserRaycastInstall {
     if (!snapshot || !decision.enabled || decision.digest !== snapshot.candidate.digest) return Object.freeze([])
     return this.snapshotMenuRecords(snapshot)
   }
-  private snapshotMenuRecords(snapshot: InstallSnapshot): readonly UserRaycastSavedMenu[] {
+  private snapshotMenuRecords(snapshot: InstallSnapshot<UserRaycastCandidateFiles>): readonly UserRaycastSavedMenu[] {
     const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    const readDigest = () => snapshot.candidate.digest
     return Object.freeze((this.menuState(snapshot.candidate.extensionId)?.read() ?? []).filter(entry => entry.digest === snapshot.candidate.digest).map(entry => {
       const command = manifest.commands.find(item => item.name === entry.command)
-      if (!command || candidate(snapshot.files, entry.command, snapshot.candidate.digest).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
+      if (!command || describeCandidate(snapshot.files, entry.command, readDigest).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
       return entry
     }))
   }
   /** One fresh authenticated read for cold restoration, without unrelated command inventory metadata. */
   savedMenuSnapshot(): UserRaycastSavedMenuSnapshot | undefined {
-    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    const snapshot = this.inspectSavedMenuSnapshot(), decision = this.readDecision()
     if (!snapshot || decision.digest !== snapshot.candidate.digest) return
     const identity = installationIdentity(snapshot)
     if (!decision.enabled) return Object.freeze({ ...identity, enabled: false, records: Object.freeze([]) })
@@ -641,7 +602,7 @@ export class UserRaycastInstall {
     return this.prepareFiles(snapshot.files, snapshot.candidate.command)
   }
   private prepareFiles(files: UserRaycastFiles, command?: string): UserRaycastCandidate {
-    if (files.size >= MAX_FILES || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > MAX_BYTES - 4096) throw new Error('Extension bundle leaves no room for selection metadata')
+    if (files.size >= USER_RAYCAST_BUNDLE_LIMITS.files || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > USER_RAYCAST_BUNDLE_LIMITS.bytes - 4096) throw new Error('Extension bundle leaves no room for selection metadata')
     const selected = candidate(files, command)
     const temporary = this.path(`stage.${randomUUID()}`)
     writeUserRaycastFiles(temporary, files)

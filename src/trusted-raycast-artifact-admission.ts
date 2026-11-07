@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto'
-import { closeSync, fstatSync, lstatSync, openSync, readSync, constants as fsConstants } from 'node:fs'
+import { createHash, type Hash } from 'node:crypto'
+import { closeSync, fstatSync, lstatSync, openSync, readSync, constants as fsConstants, type BigIntStats } from 'node:fs'
 import { join } from 'node:path'
 import { trustedRaycastDescriptors, type TrustedRaycastCommand, type TrustedRaycastDescriptor, type TrustedRaycastRuntimeExtensionId } from './trusted-raycast-descriptors.ts'
 
@@ -25,10 +25,12 @@ export function readTrustedRaycastFile(path: string, maxBytes = MAX_DERIVED_FILE
   return readTrustedRaycastFileSnapshot(path, maxBytes).bytes
 }
 
-/** Keep mode and bytes bound to the same checked regular-file descriptor. */
-export function readTrustedRaycastFileSnapshot(path: string, maxBytes = MAX_DERIVED_FILE): Readonly<{ bytes: Buffer; mode: number }> {
+const sameFileRevision = (left: BigIntStats, right: BigIntStats): boolean =>
+  left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs
+
+function withTrustedRaycastFile<T>(path: string, maxBytes: number, read: (fd: number, stat: BigIntStats) => T, expected?: BigIntStats): T {
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 0) throw new Error('Invalid trusted Raycast size bound')
-  const selected = lstatSync(path, { bigint: true })
+  const selected = expected ?? lstatSync(path, { bigint: true })
   if (!selected.isFile()) throw new Error('trusted Raycast file is not a regular file')
   if (selected.size > BigInt(maxBytes)) throw new Error('trusted Raycast file exceeds its reviewed size bound')
   const flags = fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0) | (fsConstants.O_NONBLOCK ?? 0)
@@ -36,8 +38,20 @@ export function readTrustedRaycastFileSnapshot(path: string, maxBytes = MAX_DERI
   try {
     const stat = fstatSync(file, { bigint: true })
     if (!stat.isFile()) throw new Error('trusted Raycast file is not a regular file')
-    if (stat.dev !== selected.dev || stat.ino !== selected.ino || stat.mode !== selected.mode) throw new Error('trusted Raycast file changed while opening')
+    if (stat.dev !== selected.dev || stat.ino !== selected.ino || stat.mode !== selected.mode
+      || expected && !sameFileRevision(stat, expected)) throw new Error('trusted Raycast file changed while opening')
     if (stat.size > BigInt(maxBytes)) throw new Error('trusted Raycast file exceeds its reviewed size bound')
+    const contents = read(file, stat)
+    const current = lstatSync(path, { bigint: true })
+    if (!current.isFile() || current.dev !== stat.dev || current.ino !== stat.ino || current.size !== stat.size || current.mode !== stat.mode
+      || expected && !sameFileRevision(current, stat)) throw new Error('trusted Raycast file changed while reading')
+    return contents
+  } finally { closeSync(file) }
+}
+
+/** Keep mode and bytes bound to the same checked regular-file descriptor. */
+export function readTrustedRaycastFileSnapshot(path: string, maxBytes = MAX_DERIVED_FILE, expected?: BigIntStats): Readonly<{ bytes: Buffer; mode: number }> {
+  return withTrustedRaycastFile(path, maxBytes, (file, stat) => {
     const bytes = Buffer.alloc(Number(stat.size))
     let offset = 0
     while (offset < bytes.length) {
@@ -45,10 +59,22 @@ export function readTrustedRaycastFileSnapshot(path: string, maxBytes = MAX_DERI
       if (read === 0) throw new Error('trusted Raycast file changed while reading')
       offset += read
     }
-    const current = lstatSync(path, { bigint: true })
-    if (!current.isFile() || current.dev !== stat.dev || current.ino !== stat.ino || current.size !== stat.size || current.mode !== stat.mode) throw new Error('trusted Raycast file changed while reading')
     return Object.freeze({ bytes, mode: Number(stat.mode & 0o7777n) })
-  } finally { closeSync(file) }
+  }, expected)
+}
+
+/** Hash an enumerated file from its checked descriptor using the caller's scratch buffer. */
+export function hashTrustedRaycastFileSnapshot(path: string, expected: BigIntStats, scratch: Buffer, digest: Hash, frame: string): void {
+  withTrustedRaycastFile(path, Number(expected.size), (file, stat) => {
+    digest.update(frame)
+    let remaining = Number(stat.size)
+    while (remaining > 0) {
+      const read = readSync(file, scratch, 0, Math.min(scratch.length, remaining), null)
+      if (read === 0) throw new Error('trusted Raycast file changed while reading')
+      digest.update(scratch.subarray(0, read))
+      remaining -= read
+    }
+  }, expected)
 }
 
 export function admitTrustedRaycastArtifact(descriptor: TrustedRaycastDescriptor, path: string): Buffer {

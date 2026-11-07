@@ -112,6 +112,36 @@ test('legacy non-executable files retain their established byte digest', () => {
   }
 })
 
+test('cold saved-menu snapshots accept legacy digests and refuse an owner-execute change', t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-saved-mode-parity-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const source = join(root, 'source'), helper = join(source, 'assets/z-run')
+  mkdirSync(join(source, 'assets'), { recursive: true })
+  writeFileSync(join(source, 'package.json'), JSON.stringify({
+    name: 'saved-mode-parity', title: 'Saved Mode Parity', commands: [{ name: 'run', mode: 'view' }],
+  }))
+  writeFileSync(join(source, 'run.js'), "throw Error('Saved menu reads cannot execute this command')\n")
+  writeFileSync(join(source, 'assets/data.bin'), Buffer.from([0, 1, 127, 255]))
+  writeFileSync(join(source, 'assets/A-first'), '')
+  writeFileSync(helper, '#!/bin/sh\nexit 1\n')
+
+  // Digests recorded with the pre-streaming reader for these exact files.
+  for (const [mode, digest] of [
+    [0o600, '57d479b84b9e37ec688d381f7b9f00fcde30390b7b786cb129a82c6fff4aa8bd'],
+    [0o700, 'e03d3aeff5e3a4060af5b51709e9a79bc3ec2c48cf46919011fa96837f2b5bb8'],
+  ] as const) {
+    chmodSync(helper, mode)
+    const data = join(root, `install-${mode}`), install = new UserRaycastInstall(data)
+    assert.equal(install.prepare(source).digest, digest)
+    install.approve(digest)
+    install.enable()
+    chmodSync(join(data, 'current/selection.json'), 0o700)
+    assert.equal(install.savedMenuSnapshot()?.candidate.digest, digest)
+    chmodSync(join(data, 'current/assets/z-run'), mode === 0o600 ? 0o700 : 0o600)
+    assert.equal(install.savedMenuSnapshot(), undefined)
+  }
+})
+
 test('review, approval and snapshot preserve executable and ordinary file modes', () => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-helper-mode-lifecycle-'))
   try {

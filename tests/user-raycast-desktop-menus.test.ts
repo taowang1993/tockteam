@@ -15,7 +15,7 @@ const liveTree = (title: string, eventId: string) => ({ type: 'root', props: {},
   { type: 'raycast-menu-item', props: { title: 'Run', actionEventId: eventId }, children: [] },
 ] }] })
 
-function fixture(t: TestContext) {
+function fixture(t: TestContext, script = "throw Error('Cold menu restoration must not import command code')") {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-desktop-menus-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const source = join(root, 'source'); mkdirSync(source)
@@ -23,14 +23,15 @@ function fixture(t: TestContext) {
     { name: 'run', mode: 'menu-bar', arguments: [{ name: 'query', type: 'text', required: true }] },
     { name: 'other', mode: 'menu-bar' },
   ] }))
-  for (const name of ['run', 'other']) writeFileSync(join(source, `${name}.js`), "throw Error('Cold menu restoration must not import command code')")
+  writeFileSync(join(source, 'run.js'), script)
+  writeFileSync(join(source, 'other.js'), "throw Error('Cold menu restoration must not import command code')")
   writeFileSync(join(source, 'icon.png'), readFileSync('assets/icon.png'))
   const catalog = new UserRaycastInstallCatalog({ root: join(root, 'catalog'), legacyRoot: join(root, 'legacy') })
   return { root, source, catalog }
 }
 
-async function installed(t: TestContext, options: { command?: string; buttonTitle?: string } = {}) {
-  const f = fixture(t), candidate = await f.catalog.prepare(f.source, options.command ?? 'run'), applied = await f.catalog.approve(candidate.digest)
+async function installed(t: TestContext, options: { command?: string; buttonTitle?: string; script?: string } = {}) {
+  const f = fixture(t, options.script), candidate = await f.catalog.prepare(f.source, options.command ?? 'run'), applied = await f.catalog.approve(candidate.digest)
   applied.install.enable()
   if (options.buttonTitle) {
     const launch = { arguments: { query: 'Saved query 李' } }
@@ -49,6 +50,46 @@ function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<t
   }, icon: bytes => bytes, open: async (target, saved) => { opens.push({ install: target.install, command: target.command, digest: target.digest, saved }) },
   send: (_owner, event) => { sends.push(event) }, onTracking: (_owner, sessionId, open) => tracks.push([sessionId, open]), onError: error => errors.push(error), ...extras })
   return { menus, natives, opens, sends, errors, tracks }
+}
+
+type CurrentRead = { generation: number; requestedLength: number; viewBytes: number; backingBytes: number; bytesRead: number }
+function watchCurrentRun(t: TestContext, targetPath: string, beforeRead?: (generation: number) => void) {
+  const opened = new Map<number, { path: string; generation: number }>(), reads: CurrentRead[] = []
+  let targetOpens = 0, active = false
+  const originalOpenSync = fs.openSync, originalReadSync = fs.readSync, originalCloseSync = fs.closeSync
+  const openMock = t.mock.method(fs, 'openSync', ((file: fs.PathLike, ...args: unknown[]) => {
+    const fd = (originalOpenSync as (...values: unknown[]) => number).apply(fs, [file, ...args])
+    const path = String(file), generation = path === targetPath ? ++targetOpens : 0
+    opened.set(fd, { path, generation })
+    return fd
+  }) as typeof fs.openSync)
+  const closeMock = t.mock.method(fs, 'closeSync', ((fd: number) => {
+    const result = originalCloseSync.call(fs, fd)
+    opened.delete(fd)
+    return result
+  }) as typeof fs.closeSync)
+  const readMock = t.mock.method(fs, 'readSync', ((fd: number, buffer: NodeJS.ArrayBufferView, ...args: unknown[]) => {
+    const selected = opened.get(fd)
+    if (active && selected?.path === targetPath) beforeRead?.(selected.generation)
+    const bytesRead = (originalReadSync as (...values: unknown[]) => number).apply(fs, [fd, buffer, ...args])
+    if (active && selected?.path === targetPath) {
+      const requestedLength = typeof args[1] === 'number' ? args[1] : buffer.byteLength
+      reads.push({ generation: selected.generation, requestedLength, viewBytes: buffer.byteLength,
+        backingBytes: buffer.buffer.byteLength, bytesRead })
+    }
+    return bytesRead
+  }) as typeof fs.readSync)
+  syncBuiltinESMExports()
+  return {
+    reads,
+    targetOpens: () => targetOpens,
+    start() { active = true },
+    stop() {
+      active = false
+      readMock.mock.restore(); closeMock.mock.restore(); openMock.mock.restore()
+      syncBuiltinESMExports()
+    },
+  }
 }
 
 test('saved menu restoration yields before publishing its authenticated batch', async t => {
@@ -95,6 +136,73 @@ test('saved menu restoration authenticates one bundle per discovery and reads no
   assert.deepEqual(view.errors, [])
   view.menus.close()
   assert.equal(view.natives[0]!.closes, 1)
+})
+
+test('saved menu restoration reads a large installed command in bounded scratch windows twice', async t => {
+  const size = 4 * 1024 * 1024, prefix = "throw Error('Restore must keep command code cold')\n//"
+  const script = prefix + 'x'.repeat(size - Buffer.byteLength(prefix))
+  assert.equal(Buffer.byteLength(script), size)
+  const f = await installed(t, { buttonTitle: 'Large Saved Run', script }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const runtime = f.install.runtimeDir()
+  assert.ok(runtime)
+  const watch = watchCurrentRun(t, join(runtime, 'run.js'))
+  let restored: boolean
+  try {
+    watch.start()
+    restored = await view.menus.restore()
+  } finally { watch.stop() }
+
+  assert.equal(restored, true)
+  assert.equal(watch.targetOpens(), 2, 'Discovery and final authorization must each read the installed command')
+  assert.deepEqual([...new Set(watch.reads.map(read => read.generation))].sort(), [1, 2])
+  for (const generation of [1, 2]) {
+    const selected = watch.reads.filter(read => read.generation === generation)
+    assert.ok(selected.length > 0)
+    assert.equal(selected.reduce((total, read) => total + read.bytesRead, 0), size)
+    for (const read of selected) {
+      assert.ok(read.requestedLength <= 256 * 1024)
+      assert.ok(read.viewBytes <= 256 * 1024)
+      assert.ok(read.backingBytes <= 256 * 1024)
+    }
+  }
+  assert.equal(view.natives.length, 1)
+  assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Large Saved Run')
+  assert.equal(view.natives[0]!.closes, 0)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+  view.menus.close()
+  assert.equal(view.natives[0]!.closes, 1)
+})
+
+test('a new current-bundle leaf during final command authentication withholds the restored button', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const runtime = f.install.runtimeDir()
+  assert.ok(runtime)
+  const targetPath = join(runtime, 'run.js'), addedPath = join(runtime, 'unreviewed.js')
+  let inserted = false
+  const watch = watchCurrentRun(t, targetPath, generation => {
+    if (generation === 2 && !inserted) {
+      writeFileSync(addedPath, "throw Error('Unreviewed current-bundle leaf')\n", { flag: 'wx', mode: 0o600 })
+      inserted = true
+    }
+  })
+  let restored: boolean
+  try {
+    watch.start()
+    restored = await view.menus.restore()
+  } finally { watch.stop() }
+
+  assert.equal(watch.targetOpens(), 2, 'The second command read is final authentication after directory enumeration')
+  assert.equal(inserted, true)
+  assert.equal(readFileSync(addedPath, 'utf8'), "throw Error('Unreviewed current-bundle leaf')\n")
+  assert.equal(restored, false)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
 })
 
 test('malformed saved menu state is reported once and skips cold button restoration', async t => {
