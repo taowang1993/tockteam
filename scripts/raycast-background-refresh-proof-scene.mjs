@@ -167,16 +167,28 @@ export async function runBackgroundRefreshProof(page, { fixtures, phase, shot, a
     assertIdle()
     await action(now).click()
     const [child] = await waitFor(activeChildren, children => children.length === 1, 10000)
-    await waitFor(() => read(command)?.lastRun, Number.isSafeInteger, 10000)
+    const admitted = await waitFor(() => read(command), record => Number.isSafeInteger(record?.lastRun), 10000)
     await waitFor(activeChildren, children => children.length === 0, 15000)
+    await waitFor(() => read(command), record => record?.lastRun === admitted.lastRun && record.revision !== admitted.revision, 10000)
     await assertQuery(command)
     await assertSelection(peer)
     return child
   }
+  const searchForOutcome = async (command, subtitle, label) => {
+    // Refresh Now acknowledges admission. A new search reads the latest published index.
+    const result = row(command).getByText(subtitle, { exact: true })
+    const status = indicator(command, label)
+    await waitFor(async () => {
+      const nextQuery = await search.inputValue() === command.title ? command.title + ' ' : command.title
+      await search.fill(nextQuery)
+      await result.waitFor({ timeout: 700 })
+      await status.waitFor({ timeout: 700 })
+      return true
+    }, Boolean, 10000)
+  }
   phase('background-refresh-once-success')
   const successfulChild = await runOnce(ready)
-  await row(ready).getByText(finished, { exact: true }).waitFor()
-  await indicator(ready, 'Background Refresh Off').waitFor()
+  await searchForOutcome(ready, finished, 'Background Refresh Off')
   assert.equal(target.install.launchInfo(ready.name).subtitle, finished)
 
   phase('background-refresh-once-failure')
@@ -185,9 +197,8 @@ export async function runBackgroundRefreshProof(page, { fixtures, phase, shot, a
   const failedChild = await runOnce(failure)
   assert.notEqual(failedChild, successfulChild)
   const warning = 'Background Refresh Off: ' + safeError
+  await searchForOutcome(failure, failedAfterStart, warning)
   const warningIndicator = indicator(failure, warning)
-  await warningIndicator.waitFor()
-  await row(failure).getByText(failedAfterStart, { exact: true }).waitFor()
   assert.equal(await warningIndicator.getAttribute('title'), warning)
   assert.equal(await warningIndicator.getAttribute('data-tockteam-error-tooltip'), '')
   await assertSafeText()
@@ -217,7 +228,7 @@ export async function runBackgroundRefreshProof(page, { fixtures, phase, shot, a
   await shot('packaged-background-refresh-settings.png')
   assertIdle()
   return { children: [successfulChild, failedChild], peerSelectionPreserved: true, queryAndPalettePreserved: true,
-    settingsChoices: ['default', 'on', 'off'], requiredInputStayedIdle: true,
+    settingsChoices: ['default', 'on', 'off'], requiredInputStayedIdle: true, outcomeVerifiedOnFreshSearch: true,
     success: { choice: 'off', lastRun: successful.lastRun, subtitle: finished },
     failure: { choice: 'default', lastRun: failed.lastRun, failures: failed.failures, subtitle: failedAfterStart, error: safeError } }
 }
