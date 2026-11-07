@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
@@ -8,7 +8,6 @@ import ts from 'typescript'
 import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
 import { LauncherActionStore, launcherActionCompletion } from '../src/launcher-actions.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
-import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
 import { USER_RAYCAST_SHORTCUT_HANDLER } from '../src/launcher-command-shortcut-intents.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
@@ -24,7 +23,7 @@ test('an explicit installed command launches independently of management selecti
   install.enable(); await catalog.select('legacy', f.selected.digest)
   const provider = createUserRaycastLauncherSearch(() => catalog)
   const sourceCode = ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
-  const execute = runInNewContext(sourceCode, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
+  const execute = runInNewContext(sourceCode, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus, assertDesktopPresentationAllowed() {} })
   const store = new LauncherActionStore({ execute }), actionOwner = { role: 'launcher' as const, webContentsId: 61 }
   for (const command of commands) {
     const row = (await provider.loadIndexedItems()).find(row => row.id.endsWith(':' + command.name))!
@@ -63,24 +62,38 @@ test('closing a launcher cancels a queued menu intent before saving inputs or im
 test('root fallback actions reach real view and no-view children without changing management or saved inputs', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, "throw Error('The management command must not run')")
   const source = join(f.root, 'fallback-source'); mkdirSync(source)
-  const commands = [{ name: 'view', mode: 'view' }, { name: 'run', mode: 'no-view' }]
+  const commands = [{ name: 'view', mode: 'view' }, { name: 'run', mode: 'no-view', interval: '1m' }]
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'root-fallback-fixture', title: 'Root Fallback', commands: commands.map(command => ({ ...command, arguments: [{ name: 'query', type: 'text', required: true }] })) }))
   const input = { arguments: { query: 'Separate Argument' }, fallbackText: '  Original 李 🙂  ' }
   for (const command of commands) writeFileSync(join(source, `${command.name}.js`), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=${command.mode === 'no-view' ? 'async ' : ''}props=>{if(JSON.stringify(props.arguments)!==${JSON.stringify(JSON.stringify(input.arguments))}||props.fallbackText!==${JSON.stringify(input.fallbackText)}||props.launchType!=='userInitiated')throw Error('Wrong fallback input');${command.mode === 'view' ? "return React.createElement(api.List,null,React.createElement(api.List.Item,{id:'view',title:'Fallback View'}))" : "await api.updateCommandMetadata({subtitle:'Fallback No-View Received'})"}}`)
-  const install = new UserRaycastInstall(join(f.root, 'fallback-installed')), selected = install.prepare(source, 'view'); install.approve(selected.digest); install.enable()
-  const catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'fallback-catalog'), legacyRoot: join(f.root, 'fallback-installed') })
-  const provider = createUserRaycastLauncherSearch(() => catalog, { readFallbacks: () => commands.map(command => ({ installationId: 'legacy', command: command.name })), writeFallbacks: () => { throw Error('Launch must not change fallback settings') } })
+  const catalog = f.catalog, selected = await catalog.prepare(source, 'view'), { id, install } = await catalog.approve(selected.digest)
+  install.enable(); await catalog.select('legacy', f.selected.digest)
+  const provider = createUserRaycastLauncherSearch(() => catalog, { readFallbacks: () => commands.map(command => ({ installationId: id, command: command.name })), writeFallbacks: () => { throw Error('Launch must not change fallback settings') } })
   const code = ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
-  const execute = runInNewContext(code, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
+  const execute = runInNewContext(code, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus, assertDesktopPresentationAllowed() {} })
   const actions = new LauncherActionStore({ execute }), owner = { role: 'launcher' as const, webContentsId: 61 }
-  for (const command of commands) {
+  const runFallback = async (command: typeof commands[number]) => {
+    const earlier = new Set(f.runtimeMessages)
     const row = (await provider.searchFallbacks(input.fallbackText)).find(row => row.id.endsWith(':' + command.name))!, published = actions.publish({ items: [row], owner })
     await actions.invoke({ owner, actionId: published.items[0]!.defaultAction.actionId, commandInput: input })
-    const message = await f.waitRuntime(message => message.extensionId === selected.extensionId && (command.mode === 'view' ? message.type === 'ready' : message.type === 'metadata' && message.command === command.name))
+    const message = await f.waitRuntime(message => !earlier.has(message) && message.extensionId === selected.extensionId && (command.mode === 'view' ? message.type === 'ready' : message.type === 'metadata' && message.command === command.name))
     if (command.mode === 'view') assert.equal((message.root as { props: { searchText: string } }).props.searchText, input.fallbackText)
-    else assert.equal(message.subtitle, 'Fallback No-View Received')
+    else {
+      assert.equal(message.subtitle, 'Fallback No-View Received')
+      const outcome = await f.waitRuntime(frame => frame.sessionId === message.sessionId && frame.type === 'outcome' && frame.eventId === 'run')
+      assert.equal(outcome.succeeded, true)
+    }
     await f.owner.close()
+    assert.equal(catalog.selected().id, 'legacy')
     assert.equal(f.install.launchInfo()!.command, 'source'); assert.equal(install.launchInfo()!.command, 'view')
   }
+  for (const command of commands) await runFallback(command)
+  assert.equal(install.noViewRefresh('run', selected.digest).record, undefined, 'A search fallback must not create refresh inputs')
+  const saved = install.setNoViewRefresh('run', selected.digest, true, { arguments: { query: 'Previously Saved Argument' } })
+  const refreshFile = install.statePath(selected.extensionId) + '.command-refresh.v1.json'
+  const before = readFileSync(refreshFile)
+  await runFallback(commands[1]!)
+  assert.deepEqual(install.noViewRefresh('run', selected.digest).record, saved)
+  assert.deepEqual(readFileSync(refreshFile), before)
   assert.equal(install.menuRecords().length, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })

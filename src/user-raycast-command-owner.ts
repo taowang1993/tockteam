@@ -16,7 +16,7 @@ export type UserRaycastCommandLaunchApproval = Readonly<{
   source: Readonly<{ extensionId: string; command: string; digest: string; sessionId: string; ownerOrAuthorName?: string }>
   target: Readonly<{ extensionId: string; command: string; digest: string; title: string; ownerOrAuthorName?: string } & UserRaycastCommandContext>
 }>
-type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand; savedLaunch?: UserRaycastLaunchProps; refresh?: { signal?: AbortSignal; started?: () => void } }>
+type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand; fromSearchFallback?: boolean; savedLaunch?: UserRaycastLaunchProps; refresh?: { signal?: AbortSignal; started?: () => void } }>
 type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; openInternalLink: UserRaycastInternalOpenProvider; launchCommand: UserRaycastCommandLaunchProvider; openPreferences: UserRaycastPreferenceOpenProvider; closeMainWindow: UserRaycastWindowCloseProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
 type Slot = { finishRun?: (error?: unknown) => void; runSucceeded?: boolean; starting?: Promise<void>; completion?: ReturnType<typeof Promise.withResolvers<void>>; failure?: Error; savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
@@ -62,12 +62,13 @@ export class UserRaycastCommandOwner {
     return this.launch(owner, { install, command: install.prepareCommandLaunch(undefined, input, expectedDigest) })
   }
   /** Explicit launcher activation does not change the management installation or its primary command. */
-  async startInstalledCommand(owner: UserRaycastOwner, install: UserRaycastInstall, commandName: string, input: UserRaycastLaunchInput | undefined, expectedDigest: string): Promise<void> {
+  async startInstalledCommand(owner: UserRaycastOwner, install: UserRaycastInstall, commandName: string, input: UserRaycastLaunchInput | undefined, expectedDigest: string, fromSearchFallback = false): Promise<void> {
     const current = () => !this.closing && this.options.isOwnerCurrent(owner)
     if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
     const command = install.prepareCommandLaunch(commandName, input, expectedDigest)
     if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
-    if (command.candidate.mode !== 'menu-bar') return this.launch(owner, { install, command })
+    if (command.candidate.mode !== 'menu-bar') return this.launch(owner, { install, command, fromSearchFallback })
+    if (fromSearchFallback) throw new UserRaycastCommandLaunchError('invalid-input')
     if (this.savedOpens.length >= 64 || [...this.slots].some(slot => slot.cleanupFailed)) throw new UserRaycastCommandLaunchError('busy')
     const active = [...this.slots].find(slot => !slot.retirement && slot.context.mode === 'menu-bar' && slot.install.sameInstallation(install)
       && slot.command.candidate.command === commandName && slot.command.candidate.digest === expectedDigest && JSON.stringify(slot.context.menu?.launch) === JSON.stringify(command.launch))
@@ -382,7 +383,8 @@ export class UserRaycastCommandOwner {
       if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
       target.refresh?.started?.()
       if (savedMenu && !target.refresh) { const finish = this.options.onMenuRun?.(context.menu!); if (finish) slot.finishRun = finish }
-      if (context.mode === 'no-view' && prepared.launch.launchType === 'userInitiated' && prepared.interval !== undefined) {
+      // Use Search Text is a single invocation. It cannot replace saved refresh inputs or opt in.
+      if (!target.fromSearchFallback && context.mode === 'no-view' && prepared.launch.launchType === 'userInitiated' && prepared.interval !== undefined) {
         try {
           const finish = this.options.onNoViewRun?.({ install, command: prepared.candidate.command, digest: prepared.candidate.digest, launch: prepared.launch })
           if (finish) slot.finishRun = finish

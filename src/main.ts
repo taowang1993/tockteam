@@ -3231,7 +3231,7 @@ function initializeLauncher(): void {
         if (!userRaycast || userRaycastSelection?.busy || userRaycastSourceBusy || quitting) throw new Error('Installed commands are unavailable or busy')
         const target = userRaycastSearch.resolve(record)
         if (target.fallback ? !commandInput?.fallbackText?.trim() || commandInput.fallbackText.length > 512 : commandInput?.fallbackText !== undefined) throw new Error('Fallback commands require bounded search text; ordinary commands do not accept it')
-        await userRaycast.startInstalledCommand(record.owner, target.install, target.command, commandInput, target.digest)
+        await userRaycast.startInstalledCommand(record.owner, target.install, target.command, commandInput, target.digest, target.fallback)
         restoreUserRaycastMenus()
         return launcherActionCompletion(true)
       }
