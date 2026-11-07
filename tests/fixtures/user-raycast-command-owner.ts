@@ -108,6 +108,7 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
       } })
     },
     USER_RAYCAST_IPC: { view: 'fixture-view' }, appendLog: (_channel: string, message: string) => errors.push(message), createUserRaycastDesktopMenus, UserRaycastCommandLaunchError,
+    menuNativePath: join(root, 'user-raycast', 'menu-native.node'),
     userRaycastDesktopMenu: undefined as ReturnType<typeof createUserRaycastDesktopMenus> | undefined, userRaycastMenuTray: undefined, userRaycastMenuTraySession: undefined,
     userRaycastColorMenu: undefined, userRaycastColorTracking: undefined, colorPickerMenu,
     Menu: { buildFromTemplate: (template: ReturnType<typeof colorPickerMenu>) => { const menu = Object.assign(new EventEmitter(), { template }); colorMenus.push(menu); return menu } },

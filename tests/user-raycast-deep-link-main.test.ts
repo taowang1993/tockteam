@@ -45,7 +45,7 @@ function harness(options: {
     resolveUserRaycastDeepLinkTarget: async () => { calls.push('resolve'); await options.resolve?.(); return target },
     BrowserWindow: { getAllWindows: () => state.windowPresent ? [window] : [] }, launcherWindowRegistry: { roleOf: () => options.registered === false ? undefined : 'launcher' },
     restoreUserRaycastMenus: () => { calls.push('menus') }, userRaycastLinkWindow: undefined,
-    dialog: { showMessageBox: async (_parent: unknown, dialogOptions: Record<string, unknown>) => { calls.push('question'); dialogs.push(dialogOptions); return options.question ? options.question() : { response: 1 } } },
+    showDesktopMessageBox: async (_parent: unknown, dialogOptions: Record<string, unknown>) => { calls.push('question'); dialogs.push(dialogOptions); return options.question ? options.question() : { response: 1 } },
   }
   return { calls, launches, dialogs, context, state, install, window, target, get holds() { return holds }, open: mainOpen(context) }
 }
@@ -91,7 +91,7 @@ test('a menu link asks before saving any inputs and starts only after a current 
     resolveUserRaycastDeepLinkTarget: async () => target,
     BrowserWindow: { getAllWindows: () => [window] }, launcherWindowRegistry: { roleOf: () => 'launcher' },
     restoreUserRaycastMenus: () => { calls.push('menus') }, userRaycastLinkWindow: undefined,
-    dialog: { showMessageBox: async (parent: unknown, options: Record<string, unknown>) => { dialogs.push({ parent, options }); return decision.promise } },
+    showDesktopMessageBox: async (parent: unknown, options: Record<string, unknown>) => { dialogs.push({ parent, options }); return decision.promise },
   }
   const pending = mainOpen(context)(parseUserRaycastDeepLink('tockteam://extensions/Studio/tools/menu')!, new AbortController().signal)
   void pending.catch(() => {})

@@ -64,9 +64,9 @@ async function fixture(t: Parameters<typeof commandOwnerFixture>[0]) {
     BrowserWindow: { getAllWindows: () => [window] }, launcherWindowRegistry: { roleOf: (candidate: unknown) => candidate === window ? 'launcher' : undefined },
     resolveUserRaycastDeepLinkTarget: (await import('../src/user-raycast-deep-link-target.ts')).resolveUserRaycastDeepLinkTarget,
     userRaycastLinkWindow: undefined,
-    dialog: { showMessageBox: async (parent: unknown, options: Record<string, unknown>) => {
+    showDesktopMessageBox: async (parent: unknown, options: Record<string, unknown>) => {
       state.dialogs.push({ parent, options }); state.onQuestion(); const decision = state.decisions.shift(); return decision ? decision() : { response: 1 }
-    } },
+    },
     restoreUserRaycastMenus: f.restoreMenus,
   }
   const openSource = ts.transpileModule(`${commandLinkMainBinding('openUserRaycastDeepLink')}\nopenUserRaycastDeepLink`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
