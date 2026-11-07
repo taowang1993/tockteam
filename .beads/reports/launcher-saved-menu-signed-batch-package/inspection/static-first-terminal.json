@@ -1,0 +1,35 @@
+{
+  "original": {
+    "chunk_id": "8fe9ab",
+    "wall_time_seconds": 0.112719,
+    "exit_code": 1,
+    "original_token_count": 248,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(stat.isFile()&&stat.size>=0n&&stat.size<160n*1024n*1024n)\n\n    at walk (file:///Users/taowang/projects/tockteam/[eval1]:169:12)\n    at walk (file:///Users/taowang/projects/tockteam/[eval1]:167:49)\n    at walk (file:///Users/taowang/projects/tockteam/[eval1]:167:49)\n    at walk (file:///Users/taowang/projects/tockteam/[eval1]:167:49)\n    at walk (file:///Users/taowang/projects/tockteam/[eval1]:167:49)\n    at walk (file:///Users/taowang/projects/tockteam/[eval1]:167:49)\n    at walk (file:///Users/taowang/projects/tockteam/[eval1]:167:49)\n    at file:///Users/taowang/projects/tockteam/[eval1]:178:1\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "scan": {
+    "large": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-wbhx0j/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "bytes": 182768480,
+        "identity": {
+          "dev": "16777234",
+          "ino": "525920203",
+          "uid": "501",
+          "mode": "33261",
+          "size": "182768480",
+          "mtimeNs": "1794064574605896902",
+          "ctimeNs": "1794064574606059446"
+        }
+      }
+    ],
+    "count": 292996,
+    "before": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-wbhx0j/output/mac-arm64/TockTeam Desktop.app",
+      "dev": 16777234,
+      "ino": 525920147,
+      "uid": 501,
+      "mode": 16877
+    }
+  },
+  "reason": "Admit the one documented Electron Framework executable measured by metadata. No build or package bytes changed."
+}

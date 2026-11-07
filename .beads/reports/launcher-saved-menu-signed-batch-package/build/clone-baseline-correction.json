@@ -1,0 +1,10 @@
+{
+  "previous": {
+    "chunk_id": "e23f90",
+    "wall_time_seconds": 0.058893375,
+    "exit_code": 1,
+    "original_token_count": 222,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610'\n- '3ab7a401f39d4a58dc9958fe57b5df3fec7ef81102f579a0cd72e84223e1a759'\n\n    at pinned (file:///Users/taowang/projects/tockteam/[eval1]:87:51)\n    at file:///Users/taowang/projects/tockteam/[eval1]:140:15\n    at Array.map (<anonymous>)\n    at file:///Users/taowang/projects/tockteam/[eval1]:135:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610',\n  expected: '3ab7a401f39d4a58dc9958fe57b5df3fec7ef81102f579a0cd72e84223e1a759',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "reason": "Use the separately recorded replacement addon as the accepted clone baseline. Validation stopped before any clone or project creation."
+}

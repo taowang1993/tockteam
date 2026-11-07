@@ -1,0 +1,5 @@
+{
+  "exitCode": 1,
+  "outputExcerpt": "Warning: truncated output (original token count: 6342)\nTotal output lines: 49\n\n{\"phase\":\"private-app-input-verified\",\"when\":\"before-builder-import\",\"files\":216,\"bytes\":67064747}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   ctimeNs: '1793899818346580539',\n-   ctimeNs: '1793898881365949838',\n    dev: '16777234',\n    ino: '522555071',\n    mode: '16877',\n+   mtimeNs: '1793899818346580539',",
+  "reason": "The accepted later wiring receipt adds ten top-level links and the updated parent identity"
+}

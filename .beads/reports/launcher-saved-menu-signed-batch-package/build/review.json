@@ -1,0 +1,85 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "scopePin": {
+    "name": "saved-menu-product-private-package-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-private-package-scope-04.json",
+    "bytes": 35641,
+    "sha256": "001532c4e5696683d1589b0904725a3887460f96695d2849f4aed1cc16d8ab10",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525917655",
+      "uid": "501",
+      "mode": "33152",
+      "size": "35641",
+      "mtimeNs": "1794064338959689670",
+      "ctimeNs": "1794064338959689670"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-native-addon-package/receipts/launcher-native-package-supervisor-02.mjs",
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "bytes": 7842,
+    "identity": {
+      "dev": "16777234",
+      "ino": "524942022",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793956563121000284",
+      "ctimeNs": "1793956563121000284"
+    }
+  },
+  "packageBuildGo": true,
+  "materialFindings": 0,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "wholeGoalComplete": false,
+  "checkedWorker": {
+    "name": "saved-menu-product-private-package-worker-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-private-package-worker-04.mjs",
+    "bytes": 10658,
+    "sha256": "111a29d676f88ce8f46671c9da5a37dddb5bf03c3a2ee36d202f8d067629bf20",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525917654",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10658",
+      "mtimeNs": "1794064338955941188",
+      "ctimeNs": "1794064338955941188"
+    }
+  },
+  "earlierFindingsClosed": [
+    "Exact live clone verified before and after",
+    "All accepted builder dependency bodies and alias paths verified before and after",
+    "Config, clone receipt and fingerprint helper used from checked buffers"
+  ],
+  "independentReviewer": "selection_application_review",
+  "independentScope04Go": true,
+  "actualReadOnlyPreflight": {
+    "exitCode": 0,
+    "output": "{\"phase\":\"private-app-input-verified\",\"when\":\"before-builder-import\",\"files\":216,\"bytes\":67064747}\n{\"phase\":\"private-builder-dependencies-verified\",\"when\":\"before-builder-import\",\"directories\":2024,\"files\":10790,\"aliases\":558,\"bytes\":86031275}\n{\"readOnlyPreflightPassed\":true,\"builderImported\":false,\"scopeSha256\":\"001532c4e5696683d1589b0904725a3887460f96695d2849f4aed1cc16d8ab10\",\"workerSha256\":\"111a29d676f88ce8f46671c9da5a37dddb5bf03c3a2ee36d202f8d067629bf20\"}\n"
+  },
+  "sample": {
+    "stage": "before-private-product-package",
+    "availableMemory": 38452199424,
+    "constrainedMemory": 0,
+    "freeMemory": 18135580672,
+    "totalMemory": 68719476736,
+    "rss": 55853056,
+    "heapTotal": 10813440,
+    "heapUsed": 5831504,
+    "external": 3582518,
+    "arrayBuffers": 274730,
+    "diskFreeBytes": 438216404992,
+    "constrainedMemoryState": "unknown-zero",
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  }
+}
