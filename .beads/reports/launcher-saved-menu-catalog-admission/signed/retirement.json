@@ -1,0 +1,64 @@
+{
+  "schema": "tockteam-saved-menu-catalog-retirement/v1",
+  "sourceCheckpoint": "611ec0c6b6426c49bf5a879c8bab442f2d6d2dea",
+  "terminalProcessesVerifiedByArchivedReports": true,
+  "removed": [
+    {
+      "kind": "profile",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-i3BoDX",
+      "identity": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-i3BoDX",
+        "dev": 16777234,
+        "ino": 529855932,
+        "uid": 501,
+        "mode": 16832
+      },
+      "directories": 140,
+      "regularFiles": 265,
+      "symlinks": 945,
+      "bytes": 45544587,
+      "removed": true
+    },
+    {
+      "kind": "supervisor",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-catalog-supervision.noindex-FCB4Wa",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-catalog-supervision.noindex-FCB4Wa",
+        "dev": 16777234,
+        "ino": 529855908,
+        "uid": 501,
+        "mode": 16832
+      },
+      "directories": 4,
+      "regularFiles": 5,
+      "symlinks": 0,
+      "bytes": 11849,
+      "removed": true
+    },
+    {
+      "kind": "verified-fixture",
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-a14d9780-7f4e-4eb5-88ee-b2f1f4659b44.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "925c204401ebeb3d3e954c35f00c5b3f435984f177145d776006447f110bcfee",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    {
+      "kind": "verified-fixture",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-e848af1b-3e23-4722-9d34-62c8ffd298cd.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "026d722a4da1377de267f85b7d8f76fe36252b844bb1682ee3d97d7736e24eee",
+      "files": 6,
+      "directories": 2,
+      "bytes": 680588,
+      "symlinks": 0
+    }
+  ],
+  "wholeGoalComplete": false
+}

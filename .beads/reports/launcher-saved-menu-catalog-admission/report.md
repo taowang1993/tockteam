@@ -20,4 +20,23 @@ The probe used staged Node 24.20.0, the actual catalog and Desktop controller, a
 
 The candidate had a smaller maximum gap in six of seven pairs. The medians represent separate distributions. Every round matched the same 64 button payloads after normalizing generation counters and closed every button once. The fixture's file identities and bytes matched its pre-run inventory before removal. The staged Node process finished normally. [Paired Probe](probe.mjs) · [Raw Samples and Cleanup](comparison.json)
 
-The compact fixture isolates receipt savings with real file hashing. Full-size signed Electron restoration and AppKit presentation still need a paired check for this source. The roughly 400 ms signed-app pause tracked in `tockteam-qwzg.8.13.8.1.9` remains open.
+The compact fixture isolates receipt savings with real file hashing. The signed-app run below exercised an equivalent full-size roster in Electron.
+
+## Full-Size Signed Electron Check
+
+The private signed Electron arm64 app included the rebuilt Main bundle. The archive comparison verified that `dist/main.js` was the only changed payload among 3,895 files. The native reader and renderer matched the preceding signed app. Both signing and deep strict verification passed. [Package Receipt](signed/package-proof.json) · [Archive Comparison](signed/package-static.json)
+
+The run used a source-matched instrumented restore module inside the signed Electron Main process and real AppKit status items. The separately seeded inert roster contained 64 current menu bundles of 16,773,120 bytes each and 3,292,041,188 bytes across the full fixture. Eight native batches authenticated all 64 menus. Every normalized button payload matched the prior signed run, each item closed once, and no command child started. [Button and Timing Receipt](signed/buttons-and-timing.json) · [Fixture Receipt](signed/fixture.json)
+
+| Observed Phase | Earlier Signed Run | Candidate Signed Run |
+| --- | ---: | ---: |
+| Longest event-loop gap | 462.41 ms | 384.04 ms |
+| Synchronous validation and publication | 406.98 ms | 330.13 ms |
+| Final validation | 277.72 ms | 214.94 ms |
+| Last native return to publication | 93.22 ms | 59.96 ms |
+| Native publication | 129.26 ms | 115.19 ms |
+| Time from proof close to next observer tick | 47.67 ms | 44.98 ms |
+
+Each signed column represents one run on an equivalent independently seeded fixture. The staged comparison above isolates catalog receipt reuse. The signed sample still contains a roughly 384 ms pause. The performance issue remains open. [Earlier Signed Trace](../launcher-saved-menu-restore-timeline/report.md) · [Candidate Trace](signed/terminal.json)
+
+The app and supervisor exited normally. All 15,424 protected files matched. The run recorded zero focused proof windows, failed requests, renderer errors, or remaining owned processes. The private profile, supervisor, roster, and proof-module roots were removed after verification. [App Receipt](signed/app.json) · [Supervisor Receipt](signed/supervisor.json) · [Retirement Receipt](signed/retirement.json)
