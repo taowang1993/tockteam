@@ -177,13 +177,14 @@ export function readPrivateMacProof(path, expectedSha256, options = {}) {
     assert.equal(proof.sourceBundle?.schemaVersion,1,'Source bundle requires schema version 1')
     assert.match(proof.sourceBundle?.sha256??'',/^[a-f0-9]{64}$/u,'Source bundle requires a SHA-256 digest')
   }
+  if(options.requireSigned)assert.equal(proof.signatureVerified,true,'Private package proof requires a verified signature')
   assert.equal(proof.installed,false);assert.equal(proof.work,realpathSync(root))
   const app=realpathSync(proof.privateApp)
   assert.ok(app.startsWith(root+'/')&&app.endsWith('.app'))
   assert.equal(proof.executable,join(app,'Contents/MacOS/TockTeam Desktop'))
   assert.equal(proof.inspection.appPath,join(app,'Contents/Resources/app.asar'))
   for(const name of [proof.executable,proof.inspection.appPath]){assert.equal(lstatSync(name).isFile(),true);assert.equal(lstatSync(name).isSymbolicLink(),false);assert.equal(realpathSync(name),name)}
-  if(options.requireBundleSeal||signedCopy)assert.match(proof.bundle?.sha256??'',/^[a-f0-9]{64}$/u,signedCopy?'Signed-copy proof requires a producer-sealed bundle':'Installed proof requires a producer-sealed bundle')
+  if(options.requireBundleSeal||options.requireSigned||signedCopy)assert.match(proof.bundle?.sha256??'',/^[a-f0-9]{64}$/u,options.requireSigned||signedCopy?'Signed proof requires a producer-sealed bundle':'Installed proof requires a producer-sealed bundle')
   if(proof.bundle)assert.deepEqual(fingerprintMacBundle(app),proof.bundle,'Private package bundle differs from its producer seal')
   return proof
 }
@@ -222,8 +223,7 @@ async function main(){
   const nativeOwnerScene=(nativeOwnerOnly||nativeQuitOnly)?await import('./raycast-native-owner-proof-scene.mjs'):undefined
   const nativeOwnerModule=(nativeOwnerOnly||nativeQuitOnly)?nativeOwnerScene.readPrivateNativeOwnerModule(values['native-owner-module'],values['native-owner-module-sha256']):undefined
   const nativeQuitScene=nativeQuitOnly?await import('./raycast-native-quit-proof-scene.mjs'):undefined
-  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:savedMenuRestoreOnly||values['disposable-installed']===true}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
-  if(savedMenuRestoreOnly)assert.equal(pkg.schema,'private-mac-signed-copy/v1','Saved menu restore requires the signed private copy')
+  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true,requireSigned:savedMenuRestoreOnly}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
   const privateInstall=values['disposable-installed']?createPrivateMacInstallation({root:realpathSync(mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))),source:pkg.privateApp,asarSha256,bundle:pkg.bundle}):undefined
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')

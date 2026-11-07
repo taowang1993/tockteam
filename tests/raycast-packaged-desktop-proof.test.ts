@@ -603,8 +603,12 @@ test('packaged Desktop proof accepts only pinned private app evidence', t => {
   const sealedProof={...proof,bundle:fingerprintMacBundle(app)}
   writeFileSync(path,JSON.stringify(sealedProof));const sealedSha=createHash('sha256').update(readFileSync(path)).digest('hex')
   assert.equal(readPrivateMacProof(path,sealedSha).executable,executable)
+  assert.throws(()=>readPrivateMacProof(path,sealedSha,{requireSigned:true}),/verified signature/u)
+  const signedLegacy={...sealedProof,signatureVerified:true}
+  writeFileSync(path,JSON.stringify(signedLegacy));const signedSha=createHash('sha256').update(readFileSync(path)).digest('hex')
+  assert.equal(readPrivateMacProof(path,signedSha,{requireSigned:true}).executable,executable)
   writeFileSync(executable,'changed executable with unchanged ASAR and native bytes')
-  assert.throws(()=>readPrivateMacProof(path,sealedSha),/Private package bundle differs/u)
+  assert.throws(()=>readPrivateMacProof(path,signedSha),/Private package bundle differs/u)
   assert.throws(()=>readPrivateMacProof(path,'0'.repeat(64)),/proof changed/)
   assert.throws(()=>readPrivateMacProof('/Applications/TockTeam Desktop.app/result.json',sha),/private package/)
 })
