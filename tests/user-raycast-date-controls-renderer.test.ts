@@ -150,7 +150,7 @@ test('pending actions, replaced fields and disposed views refuse old All Day con
   current.click(); await flush(); assert.equal(f.events.length, disposed); assert.equal(current.checked, false)
 })
 
-test('production CSS scans the shared date choice and keeps the redundant day-only choice hidden', async t => {
+test('production CSS supplies both date popups with an overlay fallback and hides redundant day-only choices', async t => {
   const build = readFileSync(resolve('scripts/build.mjs'), 'utf8')
   const source = build.match(/const launcherTailwindCss = await buildTailwindCss\(root, (\[[\s\S]*?\])\)/)?.[1]
   assert.ok(source)
@@ -171,8 +171,14 @@ test('production CSS scans the shared date choice and keeps the redundant day-on
   query.click()
   const popup = f.document.querySelector<HTMLElement>('[data-slot="date-suggestions"]')!
   assert.equal(popup.hidden, false); assert.equal(popup.classList.contains('flex'), true)
+  const popupBackground = 'bg-[var(--dsw-alias-bg-overlay,var(--dsw-alias-bg-layer-1,Canvas))]'
+  assert.ok(popup.classList.contains(popupBackground), 'Suggestions need an opaque system surface when no skin is active')
+  assert.match(css, /background-color:var\(--dsw-alias-bg-overlay,var\(--dsw-alias-bg-layer-1,canvas\)\)/iu)
   f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!.click()
   assert.equal(popup.hidden, true); assert.equal(popup.classList.contains('hidden'), true); assert.equal(popup.classList.contains('flex'), false)
+  const calendar = f.document.querySelector<HTMLElement>('[data-slot="date-calendar"]')!.parentElement!
+  assert.equal(calendar.hidden, false)
+  assert.ok(calendar.classList.contains(popupBackground), 'The calendar needs the same surface as suggestions')
   f.emit(detail(action('date', 'Choose a Day', { pickDateType: 'date' })))
   f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="date"]')!.click(); await flush()
   const actionHidden = f.document.querySelector<HTMLInputElement>('[data-date-action-picker] input[aria-label="All Day"]')!.closest('label')!

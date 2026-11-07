@@ -26,7 +26,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
   control.setAttribute('role', 'combobox'); control.setAttribute('aria-autocomplete', 'list'); control.setAttribute('aria-haspopup', 'listbox'); control.setAttribute('aria-expanded', 'false')
   calendar.type = 'button'; calendar.textContent = 'Calendar'; calendar.setAttribute('aria-expanded', 'false')
   calendar.className = 'shrink-0 rounded border-0 bg-transparent px-1 text-xs text-muted-foreground focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
-  const popupClass = 'fixed z-50 hidden box-border min-w-0 flex-col gap-2 overflow-auto rounded-md border border-border bg-background p-2 text-foreground shadow-md'
+  const popupClass = 'fixed z-50 hidden box-border min-w-0 flex-col gap-2 overflow-auto rounded-md border border-border bg-[var(--dsw-alias-bg-overlay,var(--dsw-alias-bg-layer-1,Canvas))] p-2 text-foreground shadow-md'
   editor.hidden = true; editor.className = popupClass; editor.id = id + '-calendar'
   panel.hidden = true; panel.className = popupClass
   panel.dataset.slot = 'date-suggestions'; list.id = id + '-suggestions'; list.setAttribute('role', 'listbox'); control.setAttribute('aria-controls', list.id)

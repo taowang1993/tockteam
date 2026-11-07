@@ -66,6 +66,23 @@ export function prepareDateControlsProof(fixture, userData) {
 export async function runDateControlsProof(page, { fixtures, phase, shot, activeChildren }) {
   const { fixture, install, identity } = fixtures
   const assertSingleChild = child => assert.deepEqual(activeChildren(), [child], 'The date view must remain owned by the one observed command child')
+  const popupSurfaces = {}
+  const capturePopup = async (descendant, kind, screenshot) => {
+    const surface = await descendant.evaluate((element, kind) => {
+      const popup = kind === 'calendar'
+        ? element.closest('[data-slot="date-calendar"]')?.parentElement
+        : element.closest('[data-slot="date-suggestions"]')
+      if (!popup) throw Error('Date popup surface is missing')
+      const backgroundColor = getComputedStyle(popup).backgroundColor
+      const pixel = document.createElement('canvas').getContext('2d')
+      pixel.fillStyle = backgroundColor
+      pixel.fillRect(0, 0, 1, 1)
+      return { backgroundColor, alpha: pixel.getImageData(0, 0, 1, 1).data[3] }
+    }, kind)
+    assert.equal(surface.alpha, 255, `${screenshot} requires an opaque popup surface (${surface.backgroundColor})`)
+    popupSurfaces[screenshot] = surface
+    await shot(screenshot)
+  }
   const result = page.locator('[data-slot="form-description"] p').first()
   const readResult = async () => {
     const text = await result.textContent()
@@ -122,7 +139,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   await expression.fill('tomorrow at 10am')
   const expressionSuggestion = page.getByRole('option').and(page.locator('[data-date-suggestion="expression"]'))
   await expressionSuggestion.waitFor({ state: 'visible' })
-  await shot('packaged-date-expression.png')
+  await capturePopup(expressionSuggestion, 'suggestions', 'packaged-date-expression.png')
   assertSingleChild(child)
   await expression.press('Enter')
   const timedDate = page.locator('input[aria-label="When"]')
@@ -152,7 +169,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   const activeDay = await expression.getAttribute('aria-activedescendant')
   assert.ok(activeDay?.endsWith('-' + expectedDay(expected.nextDay)), 'ArrowRight must move the calendar cursor to the expected next day')
   assert.equal(await dateField.inputValue(), expectedDay(expected.tomorrow), 'Moving the cursor must not change the selected date')
-  await shot('packaged-date-calendar.png')
+  await capturePopup(grid, 'calendar', 'packaged-date-calendar.png')
   await expression.press('Enter')
   await waitFor(() => dateField.inputValue(), value => value === expectedDay(expected.nextDay), 10000)
   await submit.click()
@@ -194,7 +211,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   await pickerExpression(noDateGroup).click()
   const noDateSuggestion = noDateGroup.getByRole('option', { name: 'No Date', exact: true })
   await noDateSuggestion.waitFor({ state: 'visible' })
-  await shot('packaged-pick-date-suggestions.png')
+  await capturePopup(noDateSuggestion, 'suggestions', 'packaged-pick-date-suggestions.png')
   await noDateSuggestion.click()
   await noDateGroup.waitFor({ state: 'detached' })
   const clearedRecord = await waitForResult(value => value?.calls === 4 && value.iso === null, 'PickDate No Date callback')
@@ -224,7 +241,8 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     oneCommandChildObserved: true,
     backToSearchRetiredChild: true,
     sourceSealUnchanged: true,
-    screenshotsCaptured: ['packaged-date-expression.png', 'packaged-date-calendar.png', 'packaged-pick-date-suggestions.png'],
+    popupSurfaces,
+    screenshotsCaptured: Object.keys(popupSurfaces),
   }
 }
 
