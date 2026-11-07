@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "head": "1ee66ff67ebc642fa72f67400d3e7b6de1f2f49a",
+  "signedTrace": {
+    "name": "saved-menu-timeline-electron-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-timeline-electron-terminal-01.json",
+    "bytes": 11657,
+    "sha256": "c486008cb6746060b95553b874383bf656ba855a5db2bbf8433225affd6b1694",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529474819",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11657",
+      "mtimeNs": "1794089585500802495",
+      "ctimeNs": "1794089585500802495"
+    }
+  },
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-6sqJpH/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1265680,
+    "sha256": "ce60f56f6695e5f70f94a5cea1169e8f3dba165635fd2c1ac17acc0e5668d9d8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529050089",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1265680",
+      "mtimeNs": "1794087588173626190",
+      "ctimeNs": "1794087588173626190"
+    }
+  },
+  "sourcePins": [
+    {
+      "name": "src/user-raycast-bundle-files.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts",
+      "bytes": 12479,
+      "sha256": "4d1cec044ea368a294b640d3729b657f3c54d2a930406bcd7d0a144418cde40a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525872047",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12479",
+        "mtimeNs": "1794062865483089318",
+        "ctimeNs": "1794062865483089318"
+      },
+      "projectedSha256": "f965c10c842344cf7052e5337b24d79aa03913c19489de728a7de939fd8acfee"
+    },
+    {
+      "name": "src/user-raycast-install.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 61136,
+      "sha256": "57b7aecd91757aff36d25bced9a4df3a38fac4dc99edc8d4d844aab5cdd1a4fc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "61136",
+        "mtimeNs": "1794081751137359091",
+        "ctimeNs": "1794081751137359091"
+      },
+      "projectedSha256": "05886a144309e6b3985ca1761798c2a11a2275b1cc23a87f59e0c50fddd3ffba"
+    },
+    {
+      "name": "src/user-raycast-catalog.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+      "bytes": 23616,
+      "sha256": "b6cec9b26a9c2393957a42970b3feeebc52c7e9838e2298f0b22a6f0a7770222",
+      "identity": {
+        "dev": "16777234",
+        "ino": "384487730",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23616",
+        "mtimeNs": "1794062865489840474",
+        "ctimeNs": "1794062865489840474"
+      },
+      "projectedSha256": "f055b0ee75706d75d6c4fc083d2877fb2da8af619d7249389f9ecbfe13a607bb"
+    }
+  ],
+  "roster": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-timeline-electron-roster-inventory-01.json",
+    "bytes": 7026831,
+    "sha256": "40fbfb8074d890487c3f6fd54f064a4bc5fc14f4d5f9e79cc516aae40e30073e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529472131",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7026831",
+      "mtimeNs": "1794089408384677376",
+      "ctimeNs": "1794089408384677376"
+    }
+  },
+  "immutableFixture": true,
+  "bundles": 64,
+  "batchLimit": 8,
+  "rounds": [
+    {
+      "index": 0,
+      "finalCatalogMs": 298.48875,
+      "postNativeMs": 104.02454200000011,
+      "unattributedPostNativeMs": 0.2454619999989518,
+      "spans": {
+        "catalog-membership": {
+          "ms": 33.7397470000019,
+          "calls": 64
+        },
+        "native-read": {
+          "ms": 116.8388730000006,
+          "calls": 8
+        },
+        "file-revisions": {
+          "ms": 23.592585999999756,
+          "calls": 64
+        },
+        "selection-and-directories": {
+          "ms": 1.716875000001437,
+          "calls": 64
+        },
+        "install-snapshots": {
+          "ms": 46.64879099999871,
+          "calls": 64
+        },
+        "catalog-namespace": {
+          "ms": 31.820828000001256,
+          "calls": 64
+        }
+      }
+    },
+    {
+      "index": 1,
+      "finalCatalogMs": 282.958791,
+      "postNativeMs": 99.40170800000033,
+      "unattributedPostNativeMs": 0.1310399999956644,
+      "spans": {
+        "catalog-membership": {
+          "ms": 32.65979399999969,
+          "calls": 64
+        },
+        "native-read": {
+          "ms": 113.38358299999982,
+          "calls": 8
+        },
+        "file-revisions": {
+          "ms": 21.95578999999998,
+          "calls": 64
+        },
+        "selection-and-directories": {
+          "ms": 1.5047070000005078,
+          "calls": 64
+        },
+        "install-snapshots": {
+          "ms": 43.88817000000154,
+          "calls": 64
+        },
+        "catalog-namespace": {
+          "ms": 31.922001000002638,
+          "calls": 64
+        }
+      }
+    },
+    {
+      "index": 2,
+      "finalCatalogMs": 276.43025000000034,
+      "postNativeMs": 99.20895900000005,
+      "unattributedPostNativeMs": 0.11724999999660213,
+      "spans": {
+        "catalog-membership": {
+          "ms": 30.620214000000033,
+          "calls": 64
+        },
+        "native-read": {
+          "ms": 112.24683299999924,
+          "calls": 8
+        },
+        "file-revisions": {
+          "ms": 21.921041999999943,
+          "calls": 64
+        },
+        "selection-and-directories": {
+          "ms": 1.444208000002618,
+          "calls": 64
+        },
+        "install-snapshots": {
+          "ms": 43.20449800000097,
+          "calls": 64
+        },
+        "catalog-namespace": {
+          "ms": 32.52196099999992,
+          "calls": 64
+        }
+      }
+    }
+  ],
+  "medians": {
+    "finalCatalogMs": 282.958791,
+    "postNativeMs": 99.40170800000033,
+    "spans": {
+      "catalog-membership": 32.65979399999969,
+      "native-read": 113.38358299999982,
+      "file-revisions": 21.95578999999998,
+      "selection-and-directories": 1.5047070000005078,
+      "install-snapshots": 43.88817000000154,
+      "catalog-namespace": 31.922001000002638
+    }
+  },
+  "checks": [
+    {
+      "stage": "before-post-read-inventory",
+      "availableMemory": 37016649728,
+      "constrainedMemory": 0,
+      "freeMemory": 10820124672,
+      "totalMemory": 68719476736,
+      "rss": 85770240,
+      "heapTotal": 31211520,
+      "heapUsed": 15044640,
+      "external": 17547469,
+      "arrayBuffers": 8022498,
+      "diskFreeBytes": 406170591232,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-post-read-round-0",
+      "availableMemory": 36802150400,
+      "constrainedMemory": 0,
+      "freeMemory": 10116300800,
+      "totalMemory": 68719476736,
+      "rss": 284295168,
+      "heapTotal": 70664192,
+      "heapUsed": 38625672,
+      "external": 34568641,
+      "arrayBuffers": 24306391,
+      "diskFreeBytes": 406169481216,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-post-read-round-1",
+      "availableMemory": 36748165120,
+      "constrainedMemory": 0,
+      "freeMemory": 10074947584,
+      "totalMemory": 68719476736,
+      "rss": 344195072,
+      "heapTotal": 118063104,
+      "heapUsed": 72926864,
+      "external": 46536936,
+      "arrayBuffers": 36235561,
+      "diskFreeBytes": 406169473024,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-post-read-round-2",
+      "availableMemory": 36738334720,
+      "constrainedMemory": 0,
+      "freeMemory": 10065117184,
+      "totalMemory": 68719476736,
+      "rss": 353452032,
+      "heapTotal": 106315776,
+      "heapUsed": 49163656,
+      "external": 31737703,
+      "arrayBuffers": 21436328,
+      "diskFreeBytes": 406169473024,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-post-read-rounds",
+      "availableMemory": 36726456320,
+      "constrainedMemory": 0,
+      "freeMemory": 10053222400,
+      "totalMemory": 68719476736,
+      "rss": 368689152,
+      "heapTotal": 170262528,
+      "heapUsed": 20330112,
+      "external": 20160865,
+      "arrayBuffers": 9859490,
+      "diskFreeBytes": 406169473024,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "scope": "Staged Node final catalog read, actual native checked reads, no menu creation or command execution",
+  "wholeGoalComplete": false
+}

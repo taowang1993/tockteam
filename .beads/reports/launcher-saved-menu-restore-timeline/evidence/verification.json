@@ -1,0 +1,93 @@
+{
+  "head": "1ee66ff67ebc642fa72f67400d3e7b6de1f2f49a",
+  "signedProduct": "256f364dc1103c79feeba7aad7de86f3d83a81bc",
+  "observer": {
+    "name": "saved-menu-timeline-observer-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-timeline-observer-01.mjs",
+    "bytes": 1908,
+    "sha256": "c2df8c70814c466b991b71f9f9f21081e44be58d9213383ac8d8e9f3ecb7f6e2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529412657",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1908",
+      "mtimeNs": "1794088922954115231",
+      "ctimeNs": "1794088922954115231"
+    }
+  },
+  "timing": {
+    "name": "saved-menu-timeline-timing-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-timeline-timing-01.mjs",
+    "bytes": 3337,
+    "sha256": "5669a7e678913d18b5fec3104ad56da5f46626cb1ac7aecd9501268d60743a1e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529412658",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3337",
+      "mtimeNs": "1794088922958729465",
+      "ctimeNs": "1794088922958729465"
+    }
+  },
+  "red": {
+    "chunk_id": "87b52b",
+    "wall_time_seconds": 0.000007,
+    "exit_code": 1,
+    "original_token_count": 138,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ undefined\n- {\n-   endMs: 220,\n-   startMs: 140\n- }\n\n    at file:///Users/taowang/projects/tockteam/[eval1]:29:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: { startMs: 140, endMs: 220 },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "green": {
+    "chunk_id": "366f35",
+    "wall_time_seconds": 0.000007834,
+    "exit_code": 0,
+    "original_token_count": 29,
+    "output": "{\"pass\":true,\"maximum\":{\"startMs\":140,\"endMs\":220},\"elapsed\":80}\n{\"phaseAccountingPassed\":true,\"knownGapMs\":410}\n"
+  },
+  "oneSignedRun": true,
+  "exact64Wires": true,
+  "protectedCount": 15403,
+  "finalOverlapMs": 406.9830830000001,
+  "outsideFinalMs": 55.42983399999957,
+  "maximumGap": {
+    "startMs": 7302.869208,
+    "endMs": 7765.282125,
+    "durationMs": 462.41291699999965,
+    "slices": {
+      "before-restore": 0,
+      "discovery": 0.03016699999989214,
+      "final-validation": 277.72116600000027,
+      "native-publication": 129.2619169999998,
+      "restore-continuation": 0.003958000000238826,
+      "teardown": 7.720792000000074,
+      "after-teardown": 47.67491699999937
+    }
+  },
+  "nativeGuardMs": 0.1266669999995429,
+  "validationSplit": {
+    "beforeNativeMs": 34.16379099999995,
+    "betweenNativeMs": 31.477708000000348,
+    "afterNativeMs": 93.2188329999999
+  },
+  "postRead": {
+    "name": "saved-menu-timeline-post-read-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-timeline-post-read-01.json",
+    "bytes": 8865,
+    "sha256": "bd99a36049a25bc80100a83daff601c563d8eb5a8276f4349e920343344f46b8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529474914",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8865",
+      "mtimeNs": "1794089783669640222",
+      "ctimeNs": "1794089783669640222"
+    }
+  },
+  "review": {
+    "materialFindings": 0,
+    "nativeWrapperVerifiedByEightMeasuredCalls": true
+  },
+  "wholeGoalComplete": false
+}
