@@ -74,6 +74,7 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
     actual => JSON.stringify(actual) === JSON.stringify(entries.map(choice)), 10000)
   const assertIdle = () => assert.deepEqual(activeChildren(), [])
   const search = page.locator('#launcher-search')
+  const waitForSearchFocus = () => page.waitForFunction(() => document.activeElement?.id === 'launcher-search')
   const fallbackGroup = page.getByRole('group', { name: 'Use Search Text With', exact: true })
   const row = (kind, { id, command }) => page.locator(`[data-result-id="${kind}:${id}:${command}"]`)
   const fallback = entry => row('user-raycast-fallback', entry)
@@ -112,7 +113,7 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   }
   const leaveTool = async () => {
     await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
-    await search.waitFor()
+    await waitForSearchFocus()
   }
   const visibility = page.getByRole('checkbox', { name: 'Show Installed Extension Commands', exact: true })
   const setVisibility = async visible => {
@@ -133,9 +134,9 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
       assert.ok(!bytes.includes(query.trim()) && !bytes.includes(note), 'Fallback launch inputs entered Launcher persistence')
     }
   }
-  const assertNoFallbacks = async calculatorQuery => {
+  const assertNoFallbacks = async (calculatorQuery, answer) => {
     await typeSearch(calculatorQuery)
-    await page.locator('[data-testid="tocklauncher-calculator-result"]').waitFor()
+    await page.locator('[data-testid="tocklauncher-calculator-result"]').filter({ hasText: answer }).waitFor()
     await fallbackGroup.waitFor({ state: 'hidden' })
   }
 
@@ -153,6 +154,7 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
     added.push(entry)
     await waitForChoices(...added)
     await menu.waitFor({ state: 'hidden' })
+    await waitForSearchFocus()
     assertIdle()
   }
   await typeSearch(target.title)
@@ -166,6 +168,7 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   await openActions(other.title)
   await action('Move Fallback Up').click()
   const reorderedChoices = await waitForChoices(other, target)
+  await waitForSearchFocus()
   await typeSearch(target.title)
   await ordinary(target).waitFor()
   await assertOrder(other, target)
@@ -210,16 +213,17 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   await openSettings()
   await setVisibility(false)
   await leaveTool()
-  await assertNoFallbacks('73 + 18')
+  await assertNoFallbacks('73 + 18', '91')
   await waitForChoices(other, target)
   await openSettings()
   const saved = page.getByRole('region', { name: 'Saved Text Actions', exact: true })
-  const remove = entry => saved.getByRole('button', { name: 'Remove ' + entry.title, exact: true })
+  const remove = entry => page.getByRole('button', { name: 'Remove ' + entry.title, exact: true })
   await remove(other).waitFor()
   await saved.getByRole('listitem').filter({ has: remove(other) }).getByText('Unavailable', { exact: true }).waitFor()
   await remove(target).waitFor()
   await saved.scrollIntoViewIfNeeded()
   await shot('packaged-search-fallback-saved-actions.png')
+  await remove(target).focus()
   await remove(target).click()
   await waitForChoices(other)
   await remove(target).waitFor({ state: 'hidden' })
@@ -233,7 +237,8 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   await selectRow(fallback(other))
   await page.getByRole('button', { name: 'Remove From Fallbacks', exact: true }).click()
   const finalChoices = await waitForChoices()
-  await assertNoFallbacks('91 + 17')
+  await waitForSearchFocus()
+  await assertNoFallbacks('91 + 17', '108')
   await assertPeer()
   await assertSearchPrivacy()
   assertIdle()
