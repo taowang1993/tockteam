@@ -744,9 +744,12 @@ const userRaycastLinks = new UserRaycastDeepLinkQueue({
   fail: showUserRaycastDeepLinkFailure,
 })
 
-function captureUserRaycastDeepLinks(argv: readonly string[], additionalData: unknown): boolean {
+function captureUserRaycastDeepLinks(argv: readonly string[], additionalData: unknown, initial = false): boolean {
   const urls = userRaycastDeepLinkArguments(argv, additionalData)
-  if (!quitting) for (const url of urls) userRaycastLinks.offer(url)
+  const proof = launcherProofMode.coldCommandLink
+  if (!quitting) for (const url of urls) {
+    if (!proof || (initial && url === proof.url)) userRaycastLinks.offer(url)
+  }
   return urls.length > 0 || argv.some(isUserRaycastDeepLinkProtocol)
 }
 
@@ -771,7 +774,9 @@ async function showUserRaycastDeepLinkFailure(signal: AbortSignal, background = 
 async function openUserRaycastDeepLink(intent: UserRaycastCommandLaunch, signal: AbortSignal): Promise<void> {
   const catalog = userRaycastCatalog, commandOwner = userRaycast, controller = launcherController, selection = userRaycastSelection
   if (!catalog || !commandOwner || !controller || !selection) throw new UserRaycastCommandLaunchError('unavailable')
-  const available = () => !quitting && !signal.aborted && !trustedRaycastDenyEffectsProofEnabled
+  const proof = trustedRaycastDenyEffectsProofEnabled ? launcherProofMode.coldCommandLink : undefined
+  const proofIntent = proof !== undefined && JSON.stringify(intent) === JSON.stringify(proof.intent)
+  const available = () => !quitting && !signal.aborted && (!trustedRaycastDenyEffectsProofEnabled || proofIntent)
     && userRaycastCatalog === catalog && userRaycast === commandOwner && launcherController === controller && userRaycastSelection === selection
     && !selection.busy && !selection.preferencesOpen && !userRaycastSourceBusy
   const check = (current: () => boolean) => { if (!current()) throw new UserRaycastCommandLaunchError('cancelled') }
@@ -782,6 +787,10 @@ async function openUserRaycastDeepLink(intent: UserRaycastCommandLaunch, signal:
   check(resolving)
   const target = await resolveUserRaycastDeepLinkTarget(catalog, intent, resolving)
   check(resolving)
+  if (proof && (target.installationId !== proof.installationId || target.digest !== proof.digest
+    || target.command !== proof.intent.name || target.mode !== 'view' || target.input.launchType !== 'userInitiated')) {
+    throw new UserRaycastCommandLaunchError('unavailable')
+  }
   const existingWindow = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
     && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
   const preparing = () => available() && (existingWindow === undefined || resolutionGeneration === launcherOwnerGeneration)
@@ -5799,7 +5808,7 @@ async function bootstrap(): Promise<void> {
   })
   const initialArguments = process.argv.slice(app.isPackaged ? 1 : 2)
     .filter(argument => !argument.startsWith('-') && argument !== '--toggle')
-  captureUserRaycastDeepLinks(initialArguments, undefined)
+  captureUserRaycastDeepLinks(initialArguments, undefined, true)
   queuedProtocolUrls.push(...initialArguments.filter(isTockTutorProtocol))
   queuedPaths.push(...initialArguments.filter(argument => !isTockTutorProtocol(argument) && !isUserRaycastDeepLinkProtocol(argument)))
   userRaycastLinksReady = true

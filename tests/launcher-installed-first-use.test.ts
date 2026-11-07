@@ -65,6 +65,24 @@ test('dedicated flag cannot silently fall through to ordinary smoke', () => {
   assert.throws(() => resolveLauncherProofMode({ ...base, argv: ['electron', '--tockteam-launcher-installed-first-use-smoke'], packagedSmokeEnabled: false }), /requires packaged smoke/u)
 })
 
+test('cold command-link proof requires installed first-use and one exact offline fixture link', () => {
+  const flag = '--tockteam-launcher-cold-command-link-proof'
+  const query = 'arguments=' + encodeURIComponent(JSON.stringify({ query: '  Target 李  ' }))
+    + '&fallbackText=' + encodeURIComponent('Fallback 文') + '&launchType=background'
+  const url = 'tockteam://extensions/Fixture%20Author/command-owner-proof/target?' + query
+  const proof = resolveLauncherProofMode({ ...base, argv: [...base.argv, flag, url] })
+  assert.equal(proof.coldCommandLink?.url, url)
+  assert.equal(proof.coldCommandLink?.intent.name, 'target')
+  assert.equal(proof.inactive, true)
+  assert.equal(resolveLauncherProofMode({ ...base, argv: [...base.argv, url] }).coldCommandLink, undefined)
+
+  assert.throws(() => resolveLauncherProofMode({ ...base, argv: ['electron', flag, url] }), /cold command-link proof requires installed first-use/u)
+  for (const links of [[], [url, url], [url, 'tockteam:unknown'], [url.replace('target?', 'background?')], [url + '&unknown=1']]) {
+    assert.throws(() => resolveLauncherProofMode({ ...base, argv: [...base.argv, flag, ...links] }), /one exact offline fixture link/u)
+  }
+  assert.throws(() => resolveLauncherProofMode({ ...base, argv: [...base.argv, flag, url], denyEffectsRequested: false }), /denied effects/u)
+})
+
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {
   const main = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
   const packaged = await readFile(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url), 'utf8')

@@ -6,6 +6,7 @@ import ts from 'typescript'
 import { commandLinkMainBinding } from '../scripts/user-raycast-deep-link-proof.mjs'
 import { UserRaycastCommandLaunchError } from '../src/user-raycast-launch.ts'
 import { parseUserRaycastDeepLink } from '../src/user-raycast-deep-link.ts'
+import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, type LauncherColdCommandLinkProof } from '../src/launcher-proof-mode.ts'
 
 function mainOpen(context: object): (...args: unknown[]) => Promise<void> {
   const code = ts.transpileModule(commandLinkMainBinding('openUserRaycastDeepLink') + '\nopenUserRaycastDeepLink', { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
@@ -23,6 +24,7 @@ function harness(options: {
   registered?: boolean
   initialWindowPresent?: boolean
   startError?: Error
+  coldCommandLink?: LauncherColdCommandLinkProof
 } = {}) {
   const calls: string[] = [], launches: unknown[][] = [], dialogs: Record<string, unknown>[] = []
   const state = { generation: 3, busy: false, preferencesOpen: false, sourceBusy: false, destroyed: false, visible: true, focused: true, reviewCount: 0, windowPresent: options.initialWindowPresent ?? true }
@@ -31,7 +33,8 @@ function harness(options: {
     isVisible: () => state.visible, isFocused: () => state.focused }
   const target = { installationId: 'legacy', install, command: 'run', digest: 'a'.repeat(64), mode: options.mode ?? 'view', input: options.input ?? { launchType: 'userInitiated' } }
   let holds = 0
-  const context = { UserRaycastCommandLaunchError, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+  const context = { UserRaycastCommandLaunchError, quitting: false, trustedRaycastDenyEffectsProofEnabled: options.coldCommandLink !== undefined,
+    launcherProofMode: { coldCommandLink: options.coldCommandLink },
     userRaycastSelection: { get busy() { return state.busy }, get preferencesOpen() { return state.preferencesOpen } },
     get userRaycastSourceBusy() { return state.sourceBusy },
     userRaycast: { startInstalledCommand: async (...args: unknown[]) => { calls.push('start'); launches.push(args); if (options.startError) throw options.startError } },
@@ -49,6 +52,34 @@ function harness(options: {
   }
   return { calls, launches, dialogs, context, state, install, window, target, get holds() { return holds }, open: mainOpen(context) }
 }
+
+test('private command-link dispatch admits only the pinned fixture intent and installed view', async () => {
+  const fixture = LAUNCHER_COLD_COMMAND_LINK_FIXTURE, intent = parseUserRaycastDeepLink(fixture.url)!
+  const coldCommandLink = { ...fixture, intent }
+  const prepare = () => {
+    const f = harness({ coldCommandLink })
+    Object.assign(f.target, { installationId: fixture.installationId, digest: fixture.digest, command: intent.name })
+    return f
+  }
+  const signal = new AbortController().signal
+  const accepted = prepare()
+  await accepted.open(intent, signal)
+  assert.equal(accepted.launches.length, 1)
+  assert.equal(accepted.dialogs.length, 0)
+  assert.ok(accepted.calls.includes('show'))
+
+  const changedIntent = prepare()
+  await assert.rejects(changedIntent.open({ ...intent, fallbackText: 'different' }, signal), /cancel/i)
+  assert.deepEqual(changedIntent.calls, [])
+  for (const change of [{ installationId: 'other' }, { digest: 'a'.repeat(64) }, { command: 'other' }, { mode: 'menu-bar' }, { input: { launchType: 'background' } }]) {
+    const refused = prepare()
+    Object.assign(refused.target, change)
+    await assert.rejects(refused.open(intent, signal), /unavailable/i)
+    assert.deepEqual(refused.calls, ['resolve'])
+    assert.deepEqual(refused.launches, [])
+    assert.deepEqual(refused.dialogs, [])
+  }
+})
 
 test('a foreground command link prepares and shows its real launcher owner before entering the existing command owner', async () => {
   const calls: string[] = [], launches: unknown[][] = []

@@ -7,12 +7,14 @@ import ts from 'typescript'
 import { commandLinkMainBinding, commandLinkMainEvent, commandLinkBootstrapSection } from '../scripts/user-raycast-deep-link-proof.mjs'
 import { isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments } from '../src/user-raycast-deep-link.ts'
 import { isTockTutorProtocol, parseSingleInstanceProtocolUrls } from '../src/desktop-native-policy.ts'
+import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE } from '../src/launcher-proof-mode.ts'
 
-function ingress() {
+function ingress(coldCommandLink?: { url: string }) {
   const offered: unknown[] = [], paths: string[] = [], protocols: string[] = [], calls: string[] = []
   const context = { isTockTutorProtocol, parseSingleInstanceProtocolUrls, isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments,
     userRaycastLinks: { offer: (value: unknown) => { offered.push(value); return true }, flush: async () => { calls.push('links-flush') } },
     queuedPaths: paths, queuedProtocolUrls: protocols, launcherLifecycle: undefined, quitting: false,
+    launcherProofMode: { coldCommandLink },
     launcherToggleQueue: { capture: () => { calls.push('toggle') } },
     app: { isPackaged: true, isReady: () => false, on: (name: string, _listener: unknown) => { calls.push('on:' + name) } }, runtimeUrl: undefined,
     buildMenu() {}, createWindow: () => ({}), assignMainWindow() {}, showSplash: async () => {},
@@ -69,6 +71,22 @@ test('startup captures command URLs with exact argv offsets and installs secure 
     assert.equal(f.calls.includes('on:before-quit'), true)
     assert.equal(f.calls.indexOf('on:before-quit') < f.calls.indexOf('links-flush'), true)
   }
+})
+
+test('the private command-link proof admits the fixture only from the initial argv', async () => {
+  const fixture = LAUNCHER_COLD_COMMAND_LINK_FIXTURE, f = ingress(fixture)
+  f.callback('open-url')({ preventDefault() {} }, fixture.url)
+  f.callback('second-instance')({}, ['Electron', fixture.url], '/', { tockTeamCommandUrls: [fixture.url] })
+  assert.deepEqual(f.offered, [])
+  assert.deepEqual(f.paths, [])
+  assert.deepEqual(f.protocols, [])
+  assert.equal(f.calls.includes('activate'), false)
+
+  Object.assign(f.context, { process: { argv: ['Electron', fixture.url, 'tockteam:unknown'] }, userRaycastLinksReady: false })
+  const source = '(async () => {\n' + commandLinkMainBinding('captureUserRaycastDeepLinks') + '\n' + commandLinkBootstrapSection('startup') + '\n})()'
+  await runInNewContext(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, f.context)
+  assert.deepEqual(f.offered, [fixture.url])
+  assert.deepEqual(f.paths, [])
 })
 
 test('single-instance data and macOS registration preserve both owned schemes without claiming Raycast', () => {
