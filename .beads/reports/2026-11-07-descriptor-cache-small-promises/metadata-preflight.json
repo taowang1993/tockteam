@@ -1,0 +1,13 @@
+{
+  "actualTool": {
+    "chunk_id": "0b3a4f",
+    "wall_time_seconds": 0.00000725,
+    "exit_code": 1,
+    "original_token_count": 179,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-source-review-01.json'\n- undefined\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/[eval1]:85:185\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-source-review-01.json',\n  expected: undefined,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "effect": "Metadata-only validation stopped before Root GO creation or test execution",
+  "resolution": "Explicit path replaces absent checkedFile path property; corrected Root GO and sole physical test are recorded separately",
+  "originalRetained": true,
+  "neverReplay": true
+}

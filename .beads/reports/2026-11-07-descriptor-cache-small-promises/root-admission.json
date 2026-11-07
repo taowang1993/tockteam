@@ -1,0 +1,70 @@
+{
+  "schema": "bulk-policy-small-promises-root-admission/v1",
+  "head": "f1da6503ad7d06edd9560c23bb375e1bb3a96488",
+  "decision": "ACCEPT_FINITE_SMALL_PROMISE_COMPATIBILITY_CONTROL",
+  "rootGo": {
+    "name": "descriptor-cache-setup-small-promises-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-root-go-01.json",
+    "bytes": 3484,
+    "sha256": "346f8ef7b2781173430a470a729265404b79832292f144ed9b9c5dde39ed94e5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644042",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3484",
+      "mtimeNs": "1794024445414822682",
+      "ctimeNs": "1794024445414822682"
+    }
+  },
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-small-promises-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-terminal-01.json",
+    "bytes": 1767,
+    "sha256": "df1e58aad017cc4b4f7f52ee518bf9557e935c07b89409fc03d0c49716d4adb4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644055",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1767",
+      "mtimeNs": "1794024471195754723",
+      "ctimeNs": "1794024471195754723"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-small-promises-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-result-01.json",
+    "bytes": 6716,
+    "sha256": "01b5455d1a25cb6c7bd42ab9ca7978d061210b2863890869862debe6231f47fb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644051",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6716",
+      "mtimeNs": "1794024452813823261",
+      "ctimeNs": "1794024452813823261"
+    }
+  },
+  "evidence": {
+    "tests": 1,
+    "pass": 1,
+    "payloadBytes": 17,
+    "exactNativeOpenPromises": 2,
+    "methodPromises": "ordinary native Promise shape and undefined result, no independent identity claim",
+    "closedFileHandles": 2,
+    "zeroPolicyCalls": true,
+    "readOnlyMutationEpochAndPolicyUnchanged": true,
+    "fullReceiptAndRestoredHash": true,
+    "globalsRestored": true,
+    "rootRemoved": true,
+    "resourceFloorSamples": 2
+  },
+  "limits": [
+    "no actual cache addon",
+    "no full setup or timed comparison",
+    "not whole-goal completion"
+  ],
+  "wholeGoalComplete": false
+}

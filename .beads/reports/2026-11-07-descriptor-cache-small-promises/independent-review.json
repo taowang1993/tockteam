@@ -1,0 +1,54 @@
+{
+  "schema": "descriptor-cache-setup-small-promises-review/v1",
+  "head": "f1da6503ad7d06edd9560c23bb375e1bb3a96488",
+  "disposition": "GO_FOR_ONE_BOUNDED_SMALL_PROMISE_COMPATIBILITY_CONTROL",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-small-promises.test.mjs",
+      "bytes": 15834,
+      "sha256": "3fe4554b3416b1a051db7615716225f965a7b20e12a85353c8ae54de3a018b7f"
+    },
+    "sourceNote": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-source-review-01.json",
+      "bytes": 2653,
+      "sha256": "dc032e10f5f8aa660e0d04edf7d897fa01df3a73bf431fa1cb3abb6734125587"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-scope-01.json",
+      "bytes": 12813,
+      "sha256": "3a3b2528f1611fad646c32ae25fdac8581a3806f2344f91b5e30c4fd46885d9b"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-driver-01.mjs",
+      "bytes": 13265,
+      "sha256": "8edd039931cc135c1828bde7961316f3ba26a20b4e043354a55c7e6caf455cd6"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47210,
+      "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea"
+    },
+    "previousPositiveAdmissions": {
+      "numericWriter": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2",
+      "promiseRead": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439",
+      "fileHandleWrite": "194b7613ca28dddd37855126b347669efe0fdc48ef95919e730213835b907efa",
+      "renameOverwrite": "36b0a41039b29a886e149b919c982512a03997693f82017a82bc2907aa73adc2"
+    }
+  },
+  "findings": [],
+  "review": {
+    "source": "The 17-byte fixture uses both guards enabled but remains below the 1 MiB policy threshold. It verifies the two promises.open calls return the exact ordinary native Promise objects recorded by the narrow spy, and that writeFile, sync, and close return ordinary Promises with the expected undefined results. It checks sequential handle closure, unchanged mutation/policy snapshots during the readonly open-close phase, receipt/hash, restored ordinary read, hook restoration, and cleanup. It does not claim independent promise identity for FileHandle methods.",
+    "driver": "The one-test driver pins the prior admitted vertical greens and requires one passing TAP test, exact open-call argument shape, the expected policy-free small-file state, handle/receipt/lifecycle checks, both resource-floor samples, and unchanged inputs/repository state. One bounded child run is authorized by this review.",
+    "limits": [
+      "This is a small-file Promise compatibility control only; no large-file policy call is exercised.",
+      "No native policy behavior, compilation/loading, broader failure matrix, full-owner integration, benchmark, or overall-goal completion is established."
+    ]
+  }
+}

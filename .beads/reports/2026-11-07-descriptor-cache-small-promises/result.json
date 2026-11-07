@@ -1,0 +1,230 @@
+{
+  "schema": "bulk-policy-small-promises-test-run/v1",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-small-promises-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-scope-01.json",
+    "bytes": 12813,
+    "sha256": "3a3b2528f1611fad646c32ae25fdac8581a3806f2344f91b5e30c4fd46885d9b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525643618",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12813",
+      "mtimeNs": "1794023357345845341",
+      "ctimeNs": "1794023357345845341"
+    }
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 22938,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-small-promises-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-01.stdout.log",
+    "bytes": 3835,
+    "sha256": "5cb671ad05dca1f5e2ae90ee8bf27eb51c57c5fd5f104efc2214c9c5b9f13d0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644049",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3835",
+      "mtimeNs": "1794024452661884646",
+      "ctimeNs": "1794024452661884646"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-small-promises-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644050",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794024452668813361",
+      "ctimeNs": "1794024452668847985"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "smallPromiseCompatibilityAccepted": true,
+    "problems": []
+  },
+  "cleanup": {
+    "event": "small-promises-cleanup",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-4090beb0-9a59-4146-8c9d-5f0d63c10503.noindex",
+    "payloadBytes": 17,
+    "openCalls": [
+      {
+        "arity": 3,
+        "flags": "wx",
+        "modeWasUndefined": false,
+        "modeValue": 384
+      },
+      {
+        "arity": 3,
+        "flags": "r",
+        "modeWasUndefined": true,
+        "modeValue": null
+      }
+    ],
+    "wxPromiseNative": true,
+    "readPromiseNative": true,
+    "wxPromiseMatched": true,
+    "readPromiseMatched": true,
+    "writePromiseNative": true,
+    "syncPromiseNative": true,
+    "writeClosePromiseNative": true,
+    "readClosePromiseNative": true,
+    "writeResultIsUndefined": true,
+    "syncResultIsUndefined": true,
+    "writeCloseResultIsUndefined": true,
+    "readCloseResultIsUndefined": true,
+    "writeHandleFd": 14,
+    "readHandleFd": 14,
+    "writeHandleClosed": true,
+    "readHandleClosed": true,
+    "writeHandleRetired": true,
+    "readHandleRetired": true,
+    "readOnlyBefore": {
+      "mutationEvents": 3,
+      "eventSha256": "4e0af648a68350a4b5579b20f8c3f4f21763aad04494f525d7ae043f3991ec8e",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "readOnlyAfter": {
+      "mutationEvents": 3,
+      "eventSha256": "4e0af648a68350a4b5579b20f8c3f4f21763aad04494f525d7ae043f3991ec8e",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "postReadSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 17,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 3,
+      "eventSha256": "4e0af648a68350a4b5579b20f8c3f4f21763aad04494f525d7ae043f3991ec8e",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "prePolicySnapshot": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 0,
+      "returnedUndefined": 0,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "85f8e8f4ad8edf0c7c80008d3a92b4b5b7967f678619d2234771a5e79e47ff0f"
+    },
+    "postReadPolicySnapshot": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 0,
+      "returnedUndefined": 0,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "85f8e8f4ad8edf0c7c80008d3a92b4b5b7967f678619d2234771a5e79e47ff0f"
+    },
+    "policyCalls": [],
+    "receipt": {
+      "totals": {
+        "files": 1,
+        "directories": 1,
+        "bytes": 17,
+        "symlinks": 0
+      },
+      "sha256": "87b1fb36282c1c67e68a2828557c6afe066e48d0869e3cd0959831b518a71343"
+    },
+    "restoredHash": "218589323cbe80b7ed077e3ee36f1663e7cb5f8f4e4ad02c938ad8a5c2c5a6b9",
+    "readResultLength": 17,
+    "ordinaryReadCallbackCountBefore": 0,
+    "ordinaryReadCallbackCountAfter": 0,
+    "cleanupSnapshot": {
+      "installed": false,
+      "restored": true,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 17,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 3,
+      "eventSha256": "4e0af648a68350a4b5579b20f8c3f4f21763aad04494f525d7ae043f3991ec8e",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "drained": true,
+    "restored": true,
+    "removed": true,
+    "lifecycle": {
+      "rootCreated": true,
+      "spyInstallAttempted": true,
+      "spyInstalled": true,
+      "witnessInstalled": true,
+      "writeOpenReturned": true,
+      "writeCompleted": true,
+      "writeSyncCompleted": true,
+      "writeHandleClosed": true,
+      "readOpenReturned": true,
+      "readHandleClosed": true,
+      "receiptCaptured": true,
+      "sealed": true,
+      "restoredReadCompleted": true,
+      "drained": true,
+      "hooksRestored": true,
+      "spyRestored": true,
+      "removed": true
+    },
+    "primaryError": null,
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "small-promises-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 19748798464,
+        "available": 39343423488,
+        "constraint": 0,
+        "rss": 56393728,
+        "disk": 436868505600,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 19744866304,
+        "available": 39339409408,
+        "constraint": 0,
+        "rss": 59441152,
+        "disk": 436868587520,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}
