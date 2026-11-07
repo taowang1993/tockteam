@@ -1,0 +1,52 @@
+{
+  "schema": "bulk-policy-failure-controls-root-source/v1",
+  "head": "b59afb8fe840cfe5b72326c1ab60fa5e02e01d1b",
+  "draft": {
+    "name": "saved-menu-fixture-bulk-policy-failure-controls-draft-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-failure-controls-draft-01.mjs",
+    "bytes": 14342,
+    "sha256": "d69db83877211cd7190d89df01eca1fba2290c8f3709802d6dc8da1b9587776a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644367",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14342",
+      "mtimeNs": "1794024661195585937",
+      "ctimeNs": "1794024661195585937"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-failure-controls.test.mjs",
+    "bytes": 17480,
+    "sha256": "cd23414a3e456b86a3da8cfbaa150411c561dda73a0b0d5b4abaf54f16240b01",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644065",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17480",
+      "mtimeNs": "1794024661200422130",
+      "ctimeNs": "1794024661200422130"
+    }
+  },
+  "sourceOnly": true,
+  "syntaxCheck": 0,
+  "authorReleasedOwnership": true,
+  "corrections": [
+    "Preserve exact thrown Errors; only bad-return cases expect TypeError",
+    "Caller closes tracked FD through witness hook before immediate EBADF; no raw native close bypass",
+    "Bind empty-file creator receipt to full held FD before promotion",
+    "Verify callback dev/ino/full7 and file constraints on every policy call",
+    "Read bulk bytes only after restoration; native readFile Buffer route otherwise enters failed hooks",
+    "Reject failed recapture/seal and retain mutation epoch/digest/independent policy ledger",
+    "Two group resource-floor samples, six sequential isolated owned roots, no native addon"
+  ],
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "execution": "UNRUN; independent review and exact tiny scope required",
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "descriptor-cache-setup-failure-controls-review/v1",
+  "head": "b59afb8fe840cfe5b72326c1ab60fa5e02e01d1b",
+  "disposition": "GO_FOR_ONE_BOUNDED_SIX_CASE_FAILURE_CONTROLS_RUN",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-failure-controls.test.mjs",
+      "bytes": 17480,
+      "sha256": "cd23414a3e456b86a3da8cfbaa150411c561dda73a0b0d5b4abaf54f16240b01"
+    },
+    "sourceReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-source-review-01.json",
+      "bytes": 2070,
+      "sha256": "2304722a80cb396f16fd5a047eff3b20491d3b79ff8f74143443f0efba71b990"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47210,
+      "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-scope-02.json",
+      "bytes": 14613,
+      "sha256": "87ec02e1df39e89c6cdd607493cd97af8c84dccfa8cd5d1a4d49d431d1c028b6"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-driver-02.mjs",
+      "bytes": 15764,
+      "sha256": "1e17343f003243aafb7b8a865d75d64e13246dfc49aab377d09f511cc7fae3ca"
+    },
+    "supersededScope01": "a0f2e4177565b488a4b70d7bb3a0951dd88a0ed04c672cb9ed7fdd3f6af7d80e"
+  },
+  "findings": [],
+  "review": {
+    "source": "The six cases remain sequential and stub-only: bulk string path refusal, two invalid callback returns (including a rejected Promise), two error-metadata shapes, and readonly-open refusal with immediate EBADF proof for the unreturned FD. Borrowed-FD cases bind the empty receipt to the held descriptor before callback failure, preserve the exact primary error where required, verify no mutation epoch advance, and close only caller-owned handles. The rejected Promise receives a rejection observer; throwing then/error-metadata getters are not invoked. The readonly case uses a pre-bound healthy receipt and verifies restored bytes after hook restoration.",
+    "driver": "The corrected scope02 is pinned before the one child run. The driver requires the exact single passing TAP case, all six named case records with expected error/ledger/FD/receipt/lifecycle states, both resource-floor samples, and unchanged source/repository pins. It does not retry.",
+    "supersession": "Scope01 excluded readonly injection despite listing readonly-open-refusal in its six accepted cases. It was superseded before execution; scope02 corrects the exclusion list and confirms scope01 was unrun.",
+    "limits": [
+      "This approves one bounded execution of the six explicitly declared stub controls only.",
+      "No native cache-policy call, compilation/loading, full-owner integration, large setup, benchmark, or overall-goal completion is established.",
+      "Close-failure and outside/directory controls remain excluded."
+    ]
+  }
+}

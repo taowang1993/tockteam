@@ -1,0 +1,167 @@
+{
+  "schema": "bulk-policy-failure-controls-root-admission/v1",
+  "head": "b59afb8fe840cfe5b72326c1ab60fa5e02e01d1b",
+  "decision": "ACCEPT_FINITE_SIX_CASE_FAILURE_CONTROLS",
+  "rootGo": {
+    "name": "descriptor-cache-setup-failure-controls-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-root-go-01.json",
+    "bytes": 3397,
+    "sha256": "757b018271c5e60d5f09726076d6cfd9e70336838ecc798aa69df8a765b8e1a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644537",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3397",
+      "mtimeNs": "1794024981057401901",
+      "ctimeNs": "1794024981057401901"
+    }
+  },
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-failure-controls-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-terminal-01.json",
+    "bytes": 1772,
+    "sha256": "46dcb2ff9d0df19b89fbb6b9494d0f46720bb7e421300f1ea3a894e492fa487b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644562",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1772",
+      "mtimeNs": "1794025010597876535",
+      "ctimeNs": "1794025010597876535"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-failure-controls-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-result-01.json",
+    "bytes": 31966,
+    "sha256": "f0252a2bb6675cf58cec30dfdd86ecad841b36d414999cf24eb0bafb6a5962f4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644554",
+      "uid": "501",
+      "mode": "33152",
+      "size": "31966",
+      "mtimeNs": "1794024990257755583",
+      "ctimeNs": "1794024990257755583"
+    }
+  },
+  "evidence": [
+    {
+      "case": "bulk-string-path",
+      "callbackCount": 0,
+      "errorType": "AssertionError",
+      "expectedErrorIdentity": false,
+      "policyDelta": {
+        "attempts": 0,
+        "returnedUndefined": 0,
+        "errors": 0,
+        "unknownOutcomes": 0
+      },
+      "failedCaptureAndSealRefused": true,
+      "mutationEpochAndDigestUnchanged": true,
+      "priorReceiptRemoved": true,
+      "callerClosed": false,
+      "immediateProbe": null,
+      "unhandledRejections": 0
+    },
+    {
+      "case": "throwing-accessor-return",
+      "callbackCount": 1,
+      "errorType": "TypeError",
+      "expectedErrorIdentity": false,
+      "policyDelta": {
+        "attempts": 1,
+        "returnedUndefined": 0,
+        "errors": 1,
+        "unknownOutcomes": 1
+      },
+      "failedCaptureAndSealRefused": true,
+      "mutationEpochAndDigestUnchanged": true,
+      "priorReceiptRemoved": true,
+      "callerClosed": true,
+      "immediateProbe": null,
+      "unhandledRejections": 0
+    },
+    {
+      "case": "rejected-promise-return",
+      "callbackCount": 1,
+      "errorType": "TypeError",
+      "expectedErrorIdentity": false,
+      "policyDelta": {
+        "attempts": 1,
+        "returnedUndefined": 0,
+        "errors": 1,
+        "unknownOutcomes": 1
+      },
+      "failedCaptureAndSealRefused": true,
+      "mutationEpochAndDigestUnchanged": true,
+      "priorReceiptRemoved": true,
+      "callerClosed": true,
+      "immediateProbe": null,
+      "unhandledRejections": 0
+    },
+    {
+      "case": "accessor-error-metadata",
+      "callbackCount": 1,
+      "errorType": "Error",
+      "expectedErrorIdentity": true,
+      "policyDelta": {
+        "attempts": 1,
+        "returnedUndefined": 0,
+        "errors": 1,
+        "unknownOutcomes": 1
+      },
+      "failedCaptureAndSealRefused": true,
+      "mutationEpochAndDigestUnchanged": true,
+      "priorReceiptRemoved": true,
+      "callerClosed": true,
+      "immediateProbe": null,
+      "unhandledRejections": 0
+    },
+    {
+      "case": "boolean-error-metadata",
+      "callbackCount": 1,
+      "errorType": "Error",
+      "expectedErrorIdentity": true,
+      "policyDelta": {
+        "attempts": 1,
+        "returnedUndefined": 0,
+        "errors": 1,
+        "unknownOutcomes": 0
+      },
+      "failedCaptureAndSealRefused": true,
+      "mutationEpochAndDigestUnchanged": true,
+      "priorReceiptRemoved": true,
+      "callerClosed": true,
+      "immediateProbe": null,
+      "unhandledRejections": 0
+    },
+    {
+      "case": "readonly-open-refusal",
+      "callbackCount": 4,
+      "errorType": "Error",
+      "expectedErrorIdentity": true,
+      "policyDelta": {
+        "attempts": 1,
+        "returnedUndefined": 0,
+        "errors": 1,
+        "unknownOutcomes": 1
+      },
+      "failedCaptureAndSealRefused": true,
+      "mutationEpochAndDigestUnchanged": true,
+      "priorReceiptRemoved": true,
+      "callerClosed": false,
+      "immediateProbe": {
+        "open": false,
+        "code": "EBADF"
+      },
+      "unhandledRejections": 0
+    }
+  ],
+  "resourceFloorSamples": 2,
+  "nativeCalls": 0,
+  "closeFailureAndExclusionCasesStillOpen": true,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,395 @@
+{
+  "schema": "bulk-policy-focused-test-scope/v1",
+  "head": "b59afb8fe840cfe5b72326c1ab60fa5e02e01d1b",
+  "target": "prototype",
+  "intent": "Six sequential stub-only refusal/return/diagnostic/read-open failure controls on unchanged private stage5",
+  "inputs": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-failure-controls.test.mjs",
+      "bytes": 17480,
+      "sha256": "cd23414a3e456b86a3da8cfbaa150411c561dda73a0b0d5b4abaf54f16240b01",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525644065",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17480",
+        "mtimeNs": "1794024661200422130",
+        "ctimeNs": "1794024661200422130"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47210,
+      "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525629568",
+        "uid": "501",
+        "mode": "33152",
+        "size": "47210",
+        "mtimeNs": "1794021839335695612",
+        "ctimeNs": "1794021839335695612"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-readonly-file-url.mjs",
+      "bytes": 839,
+      "sha256": "dd780a195871f072a9798b6785b2c6f0a161b8c737e03bced288e895a8f6d30b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521599572",
+        "uid": "501",
+        "mode": "33152",
+        "size": "839",
+        "mtimeNs": "1793535186685505379",
+        "ctimeNs": "1793535186685505379"
+      },
+      "imports": [
+        "import assert from 'node:assert/strict'",
+        "import { types } from 'node:util'",
+        "import { URL, fileURLToPath, pathToFileURL } from 'node:url'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521542372",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6072",
+        "mtimeNs": "1793501286875207911",
+        "ctimeNs": "1793501286875207911"
+      },
+      "imports": [
+        "import fs, * as fsExports from 'node:fs'",
+        "import promises, * as promiseExports from 'node:fs/promises'",
+        "import { syncBuiltinESMExports } from 'node:module'",
+        "import { types } from 'node:util'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521546003",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6168",
+        "mtimeNs": "1793502105102853049",
+        "ctimeNs": "1793502105102853049"
+      },
+      "imports": [
+        "import { types } from 'node:util'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      },
+      "imports": [
+        "import { types } from 'node:util'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      },
+      "imports": [
+        "import assert from 'node:assert/strict'",
+        "import { createHash } from 'node:crypto'",
+        "import { closeSync, constants, existsSync, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, rmdirSync, unlinkSync } from 'node:fs'",
+        "import { basename, dirname, isAbsolute, join, resolve } from 'node:path'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42312,
+      "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521550182",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42312",
+        "mtimeNs": "1793535186689864593",
+        "ctimeNs": "1793535186689864593"
+      },
+      "imports": [
+        "import assert from 'node:assert/strict'",
+        "import fs from 'node:fs'",
+        "import { createHash } from 'node:crypto'",
+        "import { dirname, isAbsolute, join, relative, resolve } from 'node:path'",
+        "import { types } from 'node:util'",
+        "import { normalizeReadonlyFilePath } from './saved-menu-readonly-file-url.mjs'",
+        "import { installFixtureFsHooks } from './saved-menu-fixture-fs-hooks.mjs'",
+        "import { installFixtureFileHandleHooks } from './saved-menu-fixture-file-handle-hooks.mjs'",
+        "import { createSnapshotPromiseObserver } from './saved-menu-snapshot-port-promises.mjs'",
+        "import { captureRosterFixture, removeRosterFixture } from '/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs'"
+      ]
+    },
+    {
+      "name": "descriptor-cache-setup-failure-controls-source-review-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-source-review-01.json",
+      "bytes": 2070,
+      "sha256": "2304722a80cb396f16fd5a047eff3b20491d3b79ff8f74143443f0efba71b990",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525644368",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2070",
+        "mtimeNs": "1794024661235898017",
+        "ctimeNs": "1794024661235898017"
+      }
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "work": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "dev": 16777234,
+    "ino": 520230562,
+    "uid": 501,
+    "mode": 16877
+  },
+  "argv": [
+    "--test",
+    "--test-isolation=none",
+    "--test-concurrency=4",
+    "--test-reporter=tap",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-failure-controls.test.mjs"
+  ],
+  "env": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52",
+    "TOCKTEAM_BULK_WITNESS_TARGET": "prototype"
+  },
+  "processes": {
+    "launcher": 1,
+    "testRunner": 1,
+    "testIsolation": "none",
+    "noWorkers": true,
+    "childTimeoutMs": 60000,
+    "killSignal": "SIGTERM",
+    "noCompiler": true,
+    "noNativeAddon": true,
+    "noExternalServices": true
+  },
+  "fixture": {
+    "maxRootsTotal": 6,
+    "maxLiveRoots": 1,
+    "maxFilesTotal": 5,
+    "maxLiveFiles": 1,
+    "maxWrittenPayloadBytes": 1048576,
+    "maxPayloadBufferBytesPerCase": 1048576,
+    "maxAsciiStringBytes": 1048576,
+    "maxLiveCallerDescriptors": 1,
+    "rootPattern": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-UUID.noindex",
+    "rootMode": "0700",
+    "fileMode": "0600",
+    "creatorReceiptRequired": true,
+    "preserveOnUncertainty": true,
+    "cleanupAuthority": "Latest healthy creator receipt only, empty borrowed receipts explicitly pre-bound to held FD; no failed recapture/seal/adoption"
+  },
+  "policy": "Ordinary synchronous stub only: undefined, bad thenable/rejected Promise return, or exact Error; no addon",
+  "resources": {
+    "totalBytes": 8589934592,
+    "freeBytes": 536870912,
+    "availableBytes": 4294967296,
+    "constraintKnownMinimum": 4294967296,
+    "rssMaximum": 2147483648,
+    "diskMinimum": 12884901888,
+    "samples": [
+      "before-group",
+      "after-cleanup"
+    ]
+  },
+  "acceptance": {
+    "testTitle": "Bulk Policy Failure Controls Preserve Receipts and Resource Ownership",
+    "cases": [
+      "bulk-string-path",
+      "throwing-accessor-return",
+      "rejected-promise-return",
+      "accessor-error-metadata",
+      "boolean-error-metadata",
+      "readonly-open-refusal"
+    ],
+    "require": "All six case diagnostics healthy and removed; expected errors/ledger/unchanged mutation epoch/failed recapture+seal/caller or unreturned close/receipt binding/full bytes after restoration/globals restored; exactly two floor samples and TAP1pass",
+    "noAutomaticRetry": true
+  },
+  "notAuthorized": [
+    "Actual cache-policy calls",
+    "Native compilation or loading",
+    "Full-owner integration",
+    "Large setup/comparison",
+    "Old actor queries",
+    "Purge/GC or floor changes",
+    "Retry or cases beyond the six explicitly declared stub controls",
+    "Close-failure injection, outside/directory controls, or unrelated rotation"
+  ],
+  "wholeGoalComplete": false,
+  "baselineRedAdmission": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-admission-02.json",
+    "sha256": "b7637f5ac2a8d70df7e177b7041ccc24c9e1f9390d67d5fb7412ae5297f42a92"
+  },
+  "notImplementedYet": [
+    "Close-failure and exclusion controls",
+    "Full-owner source closure and actual bulk native integration"
+  ],
+  "previousWriterGreen": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-admission-01.json",
+    "sha256": "0d4305180792f4ec00ba101316140c02136d235d3be3df5c7bd65ad4487633e7"
+  },
+  "readRedAdmission": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-admission-01.json",
+    "sha256": "c03fc8de4ce50ad65e005a99cc0afe3c158a60be4536558ac091e78fcfec2da0"
+  },
+  "previousReadGreen": {
+    "name": "descriptor-cache-setup-reads-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-admission-01.json",
+    "bytes": 1726,
+    "sha256": "bb81c26557a1f42f69a6dfaac7f49b4dc456337cf64e3c0446d9ee71b1f1fc65",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638900",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1726",
+      "mtimeNs": "1794016712560095535",
+      "ctimeNs": "1794016712560095535"
+    }
+  },
+  "previousNumericGreen": {
+    "name": "descriptor-cache-setup-numeric-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-admission-01.json",
+    "bytes": 1626,
+    "sha256": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640434",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1626",
+      "mtimeNs": "1794018806620723196",
+      "ctimeNs": "1794018806620723196"
+    }
+  },
+  "previousPromiseReadGreen": {
+    "name": "descriptor-cache-setup-promise-read-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-admission-01.json",
+    "bytes": 1710,
+    "sha256": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641482",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1710",
+      "mtimeNs": "1794020355367269944",
+      "ctimeNs": "1794020355367269944"
+    }
+  },
+  "previousHandleWriteGreen": {
+    "name": "descriptor-cache-setup-handle-write-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-green-admission-01.json",
+    "bytes": 1703,
+    "sha256": "194b7613ca28dddd37855126b347669efe0fdc48ef95919e730213835b907efa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642635",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1703",
+      "mtimeNs": "1794022187716150245",
+      "ctimeNs": "1794022187716150245"
+    }
+  },
+  "previousRenameProof": {
+    "name": "descriptor-cache-setup-rename-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-rename-admission-01.json",
+    "bytes": 1503,
+    "sha256": "36b0a41039b29a886e149b919c982512a03997693f82017a82bc2907aa73adc2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525643022",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1503",
+      "mtimeNs": "1794022694577006874",
+      "ctimeNs": "1794022694577006874"
+    }
+  },
+  "previousSmallPromiseCompatibility": {
+    "name": "descriptor-cache-setup-small-promises-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-admission-01.json",
+    "bytes": 2381,
+    "sha256": "e3c6abca59c131a5211f5656adcfb601d55aec8ed17432db6bc992bdbae0699e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644056",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2381",
+      "mtimeNs": "1794024471201070549",
+      "ctimeNs": "1794024471201070549"
+    }
+  },
+  "supersedes": {
+    "scope": {
+      "name": "descriptor-cache-setup-failure-controls-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-scope-01.json",
+      "bytes": 13883,
+      "sha256": "a0f2e4177565b488a4b70d7bb3a0951dd88a0ed04c672cb9ed7fdd3f6af7d80e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525644374",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13883",
+        "mtimeNs": "1794024683675309190",
+        "ctimeNs": "1794024683675309190"
+      }
+    },
+    "reason": "Remove inherited exclusion of the explicitly declared readonly policy failure case; source and six-case effects unchanged; neither scope executed"
+  }
+}
