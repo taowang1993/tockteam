@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, verifyPackagedSymbolJobs, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof, packagedProofFiles, packagedProofScene, observePackagedExtensionChildren } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -53,6 +53,17 @@ test('packaged background refresh is exclusive and requires the direct private s
     '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires the direct private signed app/u)
+})
+
+test('packaged background refresh keeps the child witness if ps replaces its command line', () => {
+  const child = { pid: 41, parent: 40, group: 41, birth: 'initial birth', command: '/private/tmp/tockteam-user-raycast-owned/child.mjs' }
+  const exiting = { ...child, command: '(node)' }
+  const reused = { ...exiting, birth: 'other birth' }
+  const witnesses = new Map()
+  assert.deepEqual(observePackagedExtensionChildren([child], witnesses), [child])
+  assert.deepEqual(observePackagedExtensionChildren([exiting], witnesses), [exiting])
+  assert.deepEqual(observePackagedExtensionChildren([reused], witnesses), [])
+  assert.deepEqual([...witnesses.values()], [child])
 })
 
 test('packaged image proof selects an exclusive scene before launching', () => {

@@ -196,6 +196,13 @@ export function packagedProofFiles(root) {
   visit(root);return files.sort()
 }
 const identity=row=>`${row.pid}:${row.birth}`
+export function observePackagedExtensionChildren(rows, witnessed) {
+  for (const row of rows) {
+    const key = identity(row)
+    if (!witnessed.has(key) && /tockteam-user-raycast-[^/]+\/child\.mjs(?:\s|$)/u.test(row.command)) witnessed.set(key, row)
+  }
+  return rows.filter(row => witnessed.has(identity(row)))
+}
 const census=()=>execFileSync('/bin/ps',['-axo','pid=,ppid=,pgid=,lstart=,command='],{encoding:'utf8',timeout:5000,env:{...process.env,LC_ALL:'C'}}).split('\n').flatMap(line=>{const m=line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\S+)\s+(.+)$/u);return m?[{pid:+m[1],parent:+m[2],group:+m[3],birth:m[4],command:m[5]}]:[]})
 // Capture links as links; never traverse profile links during a transition check.
 const profileInventory = root => {
@@ -252,11 +259,12 @@ async function main(){
   save(join(root,'protected-files.json'),protectedFiles)
   const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   let child,launched,browser,page,cdp,imageServer,securityAgentAppeared=false
-  const appExits=new WeakMap(),observed=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
+  const appExits=new WeakMap(),observed=new Map(),refreshChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
+  const observeRefreshChildren=rows=>observePackagedExtensionChildren(collectInstalledProcesses(rows,observed),refreshChildren)
   const phase=name=>{const event=progress.phase(name);(report.progress??=[]).push(event)}
   const cleanupPhase=name=>{try{if(!securityAgentAppeared)phase(name)}catch(error){report.progressFailure??=String(error)}}
   phase('prepared')
-  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
+  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(backgroundRefreshOnly)observeRefreshChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
   const stop=async()=>{cleanupPhase('cleanup-stop-processes');await browser?.close().catch(()=>{});launched?.workbench.close();await stopInstalledChild(child,observed,census(),stopChildProcess);await imageServer?.close();cleanupPhase('cleanup-settle-installation');await privateInstall?.settle()}
   const start=async(signal,index)=>{
     phase(`launch-${index}-bundle-validation`);signal.throwIfAborted();if(pkg.bundle)assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before launch');const port=await freePort(),placementPath=join(root,`placement-${index}.json`),nativeProofPath=join(root,`native-load-${index}.json`)
@@ -350,8 +358,7 @@ async function main(){
     if(backgroundRefreshOnly){
       const {prepareBackgroundRefreshProof,runBackgroundRefreshProof}=await import('./raycast-background-refresh-proof-scene.mjs')
       const fixtures=await prepareBackgroundRefreshProof(fixture,userData)
-      const isExtensionChild=row=>/tockteam-user-raycast-[^/]+\/child\.mjs(?:\s|$)/u.test(row.command)
-      const activeChildren=()=>collectInstalledProcesses(census(),observed).filter(isExtensionChild).map(identity)
+      const activeChildren=()=>observeRefreshChildren(census()).map(identity)
       report.backgroundRefresh={fixtures:fixtures.identity}
       const session=await start(signal,1)
       report.backgroundRefresh.flow=await runBackgroundRefreshProof(page,{fixtures,phase,shot,activeChildren})
@@ -361,7 +368,8 @@ async function main(){
       session.normalExit=await exit
       assert.deepEqual(session.normalExit,{code:0,signal:null})
       assert.deepEqual(activeChildren(),[])
-      assert.deepEqual([...observed.values()].filter(isExtensionChild).map(identity).sort(),[...report.backgroundRefresh.flow.children].sort())
+      report.backgroundRefresh.childWitnesses=[...refreshChildren.values()]
+      assert.deepEqual([...refreshChildren.keys()].sort(),[...report.backgroundRefresh.flow.children].sort())
       assert.deepEqual(report.errors,[])
       assert.deepEqual(report.failedRequests,[])
       report.checksPassed=true
