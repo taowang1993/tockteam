@@ -1,0 +1,57 @@
+{
+  "schema": "descriptor-cache-setup-concrete-design-review/v1",
+  "decision": "GO_PRIVATE_SOURCE_PROTOTYPE_ONLY",
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": [],
+  "pins": {
+    "design": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-concrete-design-02.md",
+      "bytes": 8634,
+      "sha256": "6577320d83c49c421b46065608d011f47f41ca473723939142c81ac9d9769d27"
+    },
+    "sourceResolution": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-source-resolution-01.json",
+      "bytes": 1999,
+      "sha256": "70349c0ab3cf1ffa597148e7f9bdaea77a45ebafd2117b8bd046add4f1b41e96"
+    },
+    "bulkIoAudit": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-bulk-io-audit-01.json",
+      "bytes": 12742,
+      "sha256": "43161454b02d9f3f68a2e2a2a2b372a9719a2b585b55707b08787093f57ca076"
+    },
+    "accessModeReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-result-01.json",
+      "sha256": "9bec21b14a3e7dd5aae0c4b5e5ed1d65c7746f1e45ca707265c114ac95178aef"
+    }
+  },
+  "review": {
+    "simplification": "The design reuses existing open/write/read/close and creator-tracking seams, adds one separate bounded policy ledger, and keeps the original snapshot schema and mutation epochs intact. The separate contents() seam is justified because that path uses captured native opens; no second cache subsystem is proposed.",
+    "security": "Policy is limited to current creator-attributed regular files after live descriptor identity, UID, mode, link-count and selected-metadata checks. Unreturned opened descriptors are closed by the hook that owns them; caller-borrowed descriptors stay caller-owned; unknown policy outcomes are not recorded as false or rollback. Rename-overwrite receives the source creator identity explicitly. The exact call graph must refuse before fixture I/O if bulk APIs or source bodies fall outside the admitted closure.",
+    "performance": "The fixed 1 MiB threshold limits policy work to bulk payload operations. The proposal does not retain payloads, change timed-comparison policy, or claim an optimization. The 130-write recipe and 8 KiB access-mode check establish bounded call volume and mode compatibility, not cache effect or performance gain.",
+    "sourceResolution": "The source-resolution record corrects the readFileSync Buffer-path interpretation: Node 24.20 uses openSync/readSync/closeSync for the no-encoding Buffer route, covered by synchronized exported bindings. It separately identifies captured native opens in contents() and exclusions for promise/encoded paths, which this design handles by a direct contents seam and a closed-call-graph refusal boundary.",
+    "prototypeScope": "Permission covers writing a private witness copy and focused test source only. Tests must establish the original behavior first and then exercise the copy with a recording setter. This review does not approve running tests, compiling/loading/calling native code, fixture integration, full-owner integration, resource sampling, or any setup/comparison experiment."
+  },
+  "implementationConditions": [
+    "Require the trusted setter to return the expected synchronous undefined result; do not treat a Promise or other return value as an accepted command.",
+    "Keep the setter once per descriptor lifetime, and record policy state separately from event hashes, receipts, mutation epochs, cleanup authority, and command authority.",
+    "Retain strict creator proof and nlink checks at the actual policy call; do not rely on exclusive creation or path/descriptor self-consistency as creator proof.",
+    "Keep promise and other excluded bulk APIs refused before I/O until an exact source-closure review proves the call graph stays within the admitted seams."
+  ],
+  "remainingLimits": [
+    "No implementation or test source was written or executed in this review.",
+    "No cache behavior, cache cause, eviction, reduction, performance effect, or full setup/comparison result is established.",
+    "Full-owner integration still requires its own exact source/hash/callsite admission and independent review."
+  ],
+  "prototypeWriteAllowed": true,
+  "fixtureExecutionAllowed": false,
+  "nativeCompileOrLoadAllowed": false,
+  "fullOwnerIntegrationAllowed": false,
+  "fullExperimentAllowed": false,
+  "wholeGoalComplete": false,
+  "rootDecisionStillRequired": true
+}

@@ -1,0 +1,55 @@
+{
+  "terminal": {
+    "name": "descriptor-cache-access-modes-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-terminal-01.json",
+    "bytes": 2140,
+    "sha256": "04e78bc8c302a25dca7061c0b1866ca9dbe990557468533a60771ee55947acb1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627895",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2140",
+      "mtimeNs": "1794013612903223046",
+      "ctimeNs": "1794013612903223046"
+    }
+  },
+  "result": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-result-01.json",
+    "bytes": 2782,
+    "sha256": "9bec21b14a3e7dd5aae0c4b5e5ed1d65c7746f1e45ca707265c114ac95178aef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627779",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2782",
+      "mtimeNs": "1794013365081796573",
+      "ctimeNs": "1794013365081796573"
+    }
+  },
+  "acceptedModeRequests": [
+    {
+      "access": "O_WRONLY",
+      "flags": "wx",
+      "callAccepted": true
+    },
+    {
+      "access": "O_RDONLY|O_NOFOLLOW|O_NONBLOCK",
+      "flags": 260,
+      "callAccepted": true
+    }
+  ],
+  "compilerInvocations": 0,
+  "data": {
+    "bytes": 8192,
+    "sha256": "f9d37ee5097ea1b1887763ea35d0aa52d1f8bf130a6c378a04ca77b135925b80",
+    "matches": true,
+    "eof": true
+  },
+  "resourcesPassed": true,
+  "ownedDescriptorLifetimesClosed": 2,
+  "fileAndRootRemoved": true,
+  "scope": "API acceptance for exact requested Node modes only; no F_GETFL readback, cache-effect, integration or performance claim",
+  "wholeGoalComplete": false
+}

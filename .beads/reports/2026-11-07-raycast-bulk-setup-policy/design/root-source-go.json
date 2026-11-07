@@ -1,0 +1,78 @@
+{
+  "schema": "bulk-setup-private-source-go/v1",
+  "head": "b08a9e7fd1c9a50fbd37d0be242774c007db7626",
+  "decision": "GO-new-private-witness-and-focused-test-source",
+  "design": {
+    "name": "descriptor-cache-setup-concrete-design-02.md",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-concrete-design-02.md",
+    "bytes": 8634,
+    "sha256": "6577320d83c49c421b46065608d011f47f41ca473723939142c81ac9d9769d27",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627967",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8634",
+      "mtimeNs": "1794013819492972603",
+      "ctimeNs": "1794013819492972603"
+    }
+  },
+  "sourceResolution": {
+    "name": "descriptor-cache-setup-source-resolution-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-source-resolution-01.json",
+    "bytes": 1999,
+    "sha256": "70349c0ab3cf1ffa597148e7f9bdaea77a45ebafd2117b8bd046add4f1b41e96",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627968",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1999",
+      "mtimeNs": "1794013819499124572",
+      "ctimeNs": "1794013819499124572"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-concrete-design-review-01.json",
+    "bytes": 4605,
+    "sha256": "abdfafaf5ca2804287af4f26d6a8d44ef3f2671a776ed67691241b502b710d83",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525628030",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4605",
+      "mtimeNs": "1794013996106971645",
+      "ctimeNs": "1794013996106971645"
+    }
+  },
+  "originalWitness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+    "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootFindingCount": 0,
+  "allowed": [
+    "Write focused test source first",
+    "After a separately approved baseline RED, create a new private witness module with the smallest tested change",
+    "Preserve all original files and source/authority contracts"
+  ],
+  "notAuthorized": [
+    "Test or fixture execution until a separate tiny scope is reviewed",
+    "Native policy/compilation/loading",
+    "Product or full-owner integration",
+    "Large setup/comparison or automatic retries",
+    "Resource/floor changes or purge/GC"
+  ],
+  "conditions": [
+    "Trusted ordinary sync setter returns undefined; reject other results",
+    "Never mutate original snapshot/mutation epoch or derive data authority from policy records",
+    "Unreturned open FD closes through retained cookie before policy error escapes; borrowed FD stays caller-owned",
+    "Closed source graph and full-owner integration still require separate admission"
+  ],
+  "wholeGoalComplete": false
+}

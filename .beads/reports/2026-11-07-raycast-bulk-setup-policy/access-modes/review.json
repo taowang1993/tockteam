@@ -1,0 +1,54 @@
+{
+  "schema": "descriptor-cache-access-modes-independent-review/v1",
+  "decision": "GO",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-scope-01.json",
+      "bytes": 3517,
+      "sha256": "b5fc89f77f37a662a7adec2a799f805a256a553f720a425d73d244735c506e47"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-driver-01.mjs",
+      "bytes": 14654,
+      "sha256": "5336820a409aad89dcf30bb0122832f3343046fe46450185457fdc1e888243ee"
+    },
+    "adapterSource": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc",
+      "bytes": 6138,
+      "sha256": "6243efbe3ca610cb5a5ec5bdc299f3cba7478a150d083dd6aead241b689c958b"
+    },
+    "reusedBinary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+      "bytes": 51536,
+      "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4"
+    },
+    "acceptedFunctionalReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-02.json",
+      "bytes": 6519,
+      "sha256": "0c9f809fcefff337ae2031755e5b5533f0b086ea7c5e7f05dc4b7dbbb02e7fe7"
+    }
+  },
+  "review": {
+    "exactOpenModes": "The fresh payload is opened first with Node's literal wx mode, so the adapter call is made on the write-only descriptor before any payload write. After that descriptor is closed, the same file is reopened with O_RDONLY|O_NOFOLLOW|O_NONBLOCK and the adapter call is made before reading. The driver records the requested modes and flags; no direct F_GETFL readback is claimed.",
+    "ownershipAndCleanup": "The driver creates one new private root and one exclusive 0600 single-link regular file. It tracks each opened descriptor before validation, checks descriptor and pathname identity, applies the adapter only to those live descriptors, verifies data and EOF, and closes through retained handles. Cleanup removes the file and root only after identity and namespace checks; uncertain state is preserved and reported.",
+    "failureAndReceipt": "Adapter errors retain attempted/accepted/errno fields when available, remain failures, and flow through close/cleanup. The bounded result is created exclusively with mode 0600 and read back through the pinned helper. Cleanup or receipt uncertainty is not converted into success.",
+    "simplification": "The one-file, sequential writer-then-reader fixture is a direct fit for the narrow mode-compatibility question; no extra fixture framework or production integration was introduced.",
+    "security": "Inputs are bound to the pinned scope, source, binary, prior receipt, Node runtime, work directory, and clean repository state. File creation is exclusive and cleanup is limited to the owned root and exact expected entry.",
+    "performance": "The driver performs bounded metadata checks and 8 KiB synchronous I/O solely in an isolated verifier. It makes no cache-performance or system-resource improvement claim."
+  },
+  "processAccountingNote": "The single native-addon-bearing Node process is the scope's nativeProcesses count. The driver also performs fixed, bounded Git metadata subprocess calls while checking repository state; those calls do not load the addon.",
+  "verificationLimits": [
+    "This is a source and launch-scope review only. I did not compile, load, or call the addon, run the driver, sample resources, or query processes.",
+    "A pass would show that F_NOCACHE was accepted on the two actual Node-created descriptors and that file metadata/data checks held. It would not prove cache bypass, eviction, reduced memory, performance, or setup integration.",
+    "The recorded mode strings describe the explicit Node open calls; the driver does not separately query descriptor status flags with F_GETFL."
+  ],
+  "wholeGoalComplete": false,
+  "rootLaunchDecisionPending": true
+}

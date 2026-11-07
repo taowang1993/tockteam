@@ -1,0 +1,56 @@
+{
+  "audit": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-bulk-io-audit-01.json",
+    "bytes": 12742,
+    "sha256": "43161454b02d9f3f68a2e2a2a2b372a9719a2b585b55707b08787093f57ca076",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627175",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12742",
+      "mtimeNs": "1794012353120298772",
+      "ctimeNs": "1794012353120298772"
+    }
+  },
+  "ownerConfirmedNoEdits": true,
+  "corrections": [
+    {
+      "topic": "readFileSync default Buffer route",
+      "correction": "Recipe no-options calls use mutable fs.openSync/readSync/closeSync in Node24.20, caught with synchronized hooks. Explicit UTF8 and hidden promise opens remain separate.",
+      "primary": "https://github.com/nodejs/node/blob/v24.20.0/lib/fs.js#L449-L510",
+      "hookSourceSha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"
+    },
+    {
+      "topic": "communicated SHA typo",
+      "correction": "Root records the actual programmatically computed64-character SHA; original audit bytes are unmodified."
+    }
+  ],
+  "modePrerequisite": {
+    "result": "descriptor-cache-access-modes-result-01.json",
+    "bytes": 2782,
+    "sha256": "9bec21b14a3e7dd5aae0c4b5e5ed1d65c7746f1e45ca707265c114ac95178aef",
+    "accepted": [
+      "wx/O_WRONLY",
+      "O_RDONLY|O_NOFOLLOW|O_NONBLOCK"
+    ],
+    "compilerInvocations": 0
+  },
+  "design": {
+    "name": "descriptor-cache-setup-concrete-design-02.md",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-concrete-design-02.md",
+    "bytes": 8634,
+    "sha256": "6577320d83c49c421b46065608d011f47f41ca473723939142c81ac9d9769d27",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627967",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8634",
+      "mtimeNs": "1794013819492972603",
+      "ctimeNs": "1794013819492972603"
+    }
+  },
+  "implementation": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,179 @@
+{
+  "schema": "descriptor-cache-setup-design-risks/v1",
+  "reviewMode": "source-only design review; no implementation or launch approval",
+  "disposition": {
+    "candidate": "NO_GO_PENDING_EXACT_PATCH_AND_CALLSITE_PROOF",
+    "implementationGo": false,
+    "launchGo": false,
+    "wholeGoalComplete": false
+  },
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "reviewedPins": {
+    "policyCandidate": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-policy-candidate-01.md",
+      "bytes": 4117,
+      "sha256": "45515b03caf03fc4b3ba5c800cdac52ea619e3d25758ba65ae9dc9d5f4df7ebd"
+    },
+    "fdInventory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-policy-fd-inventory-01.json",
+      "bytes": 9811,
+      "sha256": "81d0daec1020d965ceceae2a098c85e675701119fd7c3527605f031cc7acd99c"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+      "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"
+    },
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15508,
+      "sha256": "c3f65f2a5319e9e80548cc1fe53a9bfdc7225f78177112b26e84ba6def8e8264"
+    },
+    "recipe": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs",
+      "bytes": 14453,
+      "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde"
+    },
+    "emitter": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    "fsHooks": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks.mjs",
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"
+    },
+    "fileHandleHooks": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks.mjs",
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909"
+    },
+    "adapterReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-only-review-01.json",
+      "sha256": "74b095a8c5d7faf91a052b57b66c72f80dc8e13b4b2fdba8e1a1af8a691b3a"
+    },
+    "adapterSource": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc",
+      "bytes": 6138,
+      "sha256": "6243efbe3ca610cb5a5ec5bdc299f3cba7478a150d083dd6aead241b689c958b"
+    },
+    "adapterArgumentChecks": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-argument-checks-02.mjs",
+      "bytes": 2329,
+      "sha256": "abd9412492f1244503a7c518825b8cce9c314ffd0fe74eb75a2e51374a595c92"
+    },
+    "adapterFunctionalResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-02.json",
+      "bytes": 6519,
+      "sha256": "0c9f809fcefff337ae2031755e5b5533f0b086ea7c5e7f05dc4b7dbbb02e7fe7"
+    }
+  },
+  "designRisks": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "title": "Reject large UTF-8 path writes before Node's native fast path",
+      "evidence": [
+        "Node v24.20.0 lib/fs.js:2333-2345 sends string plus UTF-8 encoding directly to binding.writeFileUtf8; it does not call the exported openSync hook.",
+        "The witness writeFile wrapper accepts strings and runs the native writeFileSync call at witness:313-339; current large-input validation permits strings up to maxFile.",
+        "The frozen recipe's giant generated JavaScript values are Buffers (recipe:111-117, 126-133), so their path-based writes take the exported openSync route. It also uses small UTF-8 strings; the exact callsite table must keep them below the threshold."
+      ],
+      "requiredBeforeImplementation": "At the outer writeFileSync wrapper, reject any UTF-8 string payload at or above 1 MiB before invoking Node's original method, or prove through the pinned exact call graph that no such payload is reachable. Keep original arguments unchanged for admitted Buffer writes. Do not infer coverage from openSync alone."
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "title": "Promise APIs must fail closed before hidden opens or exposed handles",
+      "evidence": [
+        "Node v24.20.0 fs/promises.writeFile uses its lexical open helper and internal writeFileHandle (lib/internal/fs/promises.js:1835-1865); that helper opens with binding.openFileHandle (1271-1281) and writes through internal binding-backed helpers (1073-1106). It bypasses the witness's public promises.open and FileHandle.writeFile hooks.",
+        "Node fs/promises.readFile similarly opens and reads internally (1876-1887); FileHandle read/readFile use internal binding reads (1283-1337, 1154-1242). The current witness does not hook these APIs.",
+        "For the hooked promises.open path, trackAsync attaches an observer but returns the original Promise. Errors thrown by its fulfilled observer are caught into asyncErrors and the original Promise still fulfills (witness:188-219); FileHandle.read/read/write methods beyond writeFile/sync/close are not hooked."
+      ],
+      "requiredBeforeImplementation": "The pinned callsite map must prove large bulk reads/writes do not use promises.readFile/writeFile or unhooked handle methods. For known large read-only fixture files, reject a public promises.open before nativePromises.open unless the pre-exposure policy path can fail closed without changing the required Promise contract. A post-resolution observer error is not a refusal. Keep small metadata FileHandle operations on the existing path."
+    },
+    {
+      "id": "R3",
+      "priority": "P1",
+      "title": "Close a newly opened descriptor when policy application fails before return",
+      "evidence": [
+        "The witness open hook creates and tracks the FD, then returns it at witness:399-416; its read-only branch also opens and tracks before returning at 418-436.",
+        "Node writeFileSync assigns the result of fs.openSync before entering its try/finally (lib/fs.js:2351-2367). readFileSync likewise obtains the FD before its read/close path (449-510). If a hook throws after native open but before returning the FD, Node never receives the descriptor and its finally cannot close it.",
+        "The owner cleanup requires zero open descriptors/handles/pending operations and witness restore refuses while any remain (owner:177-193; witness:776-780); there is no existing close-all fallback."
+      ],
+      "requiredBeforeImplementation": "For a newly opened but unreturned FD, on setter failure close through the tracked closeKnown path while identity is still verified; aggregate a close failure and retain the descriptor record if closure is uncertain. Do not return the FD or allow data I/O. For a caller-owned FD or FileHandle, do not seize close authority; stop before the original write and let its existing caller finally close it. If cleanup cannot prove quiescence, preserve the fixture."
+    },
+    {
+      "id": "R4",
+      "priority": "P1",
+      "title": "Bind read-side policy to the creator identity, not a fresh path stat",
+      "evidence": [
+        "contents() opens a private native FD outside the exported hook and reads it directly (witness:148-175); it currently compares the FD to a fresh path stat, not necessarily to the tracked node identity before the read.",
+        "The read-only open hook checks a known node before open, but after native open records the new FD identity without comparing it to that creator node (witness:418-436). The adapter's accepted contract explicitly treats expected dev/ino as caller-supplied mismatch guards, not creator ownership.",
+        "A policy call based on the newly opened FD's own fstat could therefore mark a replaced regular file as if it were the tracked large fixture file. The private root reduces exposure but is not a same-user sandbox."
+      ],
+      "requiredBeforeImplementation": "Before applying policy or reading, compare the open FD against the tracked creator identity (node/record identity), not just the current path or the FD's self-derived stat. For a newly created O_EXCL file, bind to the creator FD record and verify the empty-file check. Apply before internal contents() reads and before hooked read-only FD users receive the FD. Keep policy events in a separate bounded ledger; read checks and policy attempts must not call event(), advance mutationEvents, or invalidate removal receipts."
+    },
+    {
+      "id": "R5",
+      "priority": "P2",
+      "title": "The accepted native check does not cover the integration's FD access modes",
+      "evidence": [
+        "The accepted functional adapter run's one accepted FD was opened O_RDWR|O_CREAT|O_EXCL|O_NOFOLLOW (functional-driver-02.mjs:155-156).",
+        "The proposed setup integration would call the adapter on O_WRONLY creator FDs from openSync('wx') and O_RDONLY content-verification/read FDs. The accepted functional-only report proves one successful call on a 4 KiB O_RDWR file, not those two access modes or large-file behavior."
+      ],
+      "requiredBeforeImplementation": "Before wiring both writer and reader descriptors, establish a narrowly bounded functional check for the actual O_WRONLY and O_RDONLY modes on creator-owned mode-0600, single-link files, or narrow the policy to a mode with evidence. This still would not prove cache eviction, lower memory use, or speed."
+    }
+  ],
+  "verifiedCallsiteFacts": {
+    "recipeLargeData": "The frozen recipe builds its synthetic JavaScript with Buffer.concat; for --max-capacity-saved-menus it emits one 16,609,628-byte JS Buffer per 16,773,120-byte bundle, plus 124 70-byte JS files and a 131,072-byte Buffer manifest. The full recipe creates 65 source folders and writes two versions, so the bounded target is 130 large Buffer writes; source recipe lines 111-143, 148-162, 169-181, 187-205.",
+    "writeFileSyncBufferRoute": "Node v24.20.0 fs.js:2346-2367 converts non-view inputs, then for Buffer path writes uses fs.openSync followed by fs.writeSync and closes the owned FD. The fixture hooks patch fs.openSync and fs.closeSync, so the exact large Buffer path can be intercepted before data writes.",
+    "readFileSyncDefaultBufferRoute": "Correction to the earlier audit claim: Node v24.20.0 fs.js:449-510 uses binding.readFileUtf8 only when UTF-8 encoding is explicitly selected. Default/no-options Buffer reads call fs.openSync at line 462, use fs.readSync, then fs.closeSync; the witness hook installer patches the fs object and calls syncBuiltinESMExports (saved-menu-fixture-fs-hooks.mjs:39-69), so its imported ESM openSync binding is synchronized. The recipe's readFileSync calls at lines 124 and 142 omit encoding and take this Buffer route. This does not cover explicit UTF-8 fast-path reads or async APIs with internal opens.",
+    "internalReadRoutes": "contents() bypasses exported hooks with captured native.openSync/native.readSync; it must set policy on its temporary descriptor itself before the first read if that read is in-scope. captureRosterFixture and the trusted reader use explicit descriptor reads that go through the synchronized open hook when hooks are active; the exact reader graph still needs a per-path/phase table.",
+    "setupBoundary": "The owner captures the complete root and calls sealAndRestore before exposing comparators (owner:156-161). sealAndRestore requires no open descriptors, handles, or pending operations and restore checks the same (witness:787-795, 776-780). A policy ledger should therefore be finalized with all policy-bearing FDs closed before seal; the comparator runs with original bindings and ordinary per-FD policy. Cleanup receipt reads after comparators are outside the setup treatment.",
+    "mutationLedger": "Witness mutationEvents advances through event() at witness:122-134, while contents() and its read loop do not call event(). Preserve this separation; do not use event() to record policy attempts or verification reads."
+  },
+  "performanceAndScopeLimits": [
+    "The prior full-setup attempt failed its unchanged free-memory floor; no evidence establishes page cache as the cause. F_NOCACHE on descriptors may alter caching behavior but will not remove the recipe's Buffer allocations or full-byte hashing/read work.",
+    "contents(), recipe readFileSync size checks, captureRosterFixture receipts, and product snapshot readers may each read large files during setup. If those reads get F_NOCACHE, that is part of the declared setup treatment and needs a bounded per-open ledger; do not expand policy into cleanup after comparators.",
+    "The functional adapter check establishes API argument/identity/accepted-call behavior only. It does not demonstrate that cache contents are evicted, memory usage falls, the previous floor is met, or execution is faster.",
+    "This changes setup treatment and can affect later filesystem-cache state. Keep all three comparators on the same normal policy after hooks and descriptors are restored, preserve the configured parity/rotation, and do not compare the result directly with the historical 735.324 ms observation or call it a cold-disk measurement."
+  ],
+  "primaryNodeSources": [
+    {
+      "url": "https://github.com/nodejs/node/blob/v24.20.0/lib/fs.js#L2320-L2367",
+      "supports": "writeFileSync UTF-8 string native fast path versus Buffer path through fs.openSync/fs.writeSync/finally close"
+    },
+    {
+      "url": "https://github.com/nodejs/node/blob/v24.20.0/lib/fs.js#L449-L510",
+      "supports": "readFileSync UTF-8 native fast path and default Buffer path through fs.openSync/fs.readSync/fs.closeSync"
+    },
+    {
+      "url": "https://github.com/nodejs/node/blob/v24.20.0/lib/internal/fs/promises.js#L1073-L1106",
+      "supports": "internal FileHandle writeFile loop"
+    },
+    {
+      "url": "https://github.com/nodejs/node/blob/v24.20.0/lib/internal/fs/promises.js#L1271-L1281",
+      "supports": "fs.promises.open uses binding.openFileHandle and constructs FileHandle"
+    },
+    {
+      "url": "https://github.com/nodejs/node/blob/v24.20.0/lib/internal/fs/promises.js#L1835-L1887",
+      "supports": "fs.promises.writeFile/readFile use internal open/read/write helpers"
+    },
+    {
+      "url": "https://github.com/nodejs/node/blob/v24.20.0/lib/internal/fs/promises.js#L1283-L1391",
+      "supports": "FileHandle read/write methods use internal binding calls"
+    }
+  ],
+  "reviewerActions": {
+    "readOnly": true,
+    "executedCode": false,
+    "ranTests": false,
+    "compiledOrLoadedAddon": false,
+    "calledPolicy": false,
+    "queriedProcessesOrResources": false,
+    "wroteOnlyThisReviewRecord": true
+  }
+}

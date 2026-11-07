@@ -1,0 +1,73 @@
+{
+  "schema": "descriptor-cache-access-modes-root-go/v1",
+  "head": "b08a9e7fd1c9a50fbd37d0be242774c007db7626",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2.3.17",
+  "decision": "GO-one-exact-access-mode-check",
+  "driver": {
+    "name": "descriptor-cache-access-modes-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-driver-01.mjs",
+    "bytes": 14654,
+    "sha256": "5336820a409aad89dcf30bb0122832f3343046fe46450185457fdc1e888243ee",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627640",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14654",
+      "mtimeNs": "1794012996267890363",
+      "ctimeNs": "1794012996267890363"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-access-modes-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-scope-01.json",
+    "bytes": 3517,
+    "sha256": "b5fc89f77f37a662a7adec2a799f805a256a553f720a425d73d244735c506e47",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627641",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3517",
+      "mtimeNs": "1794012996273897343",
+      "ctimeNs": "1794012996273897343"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-review-01.json",
+    "bytes": 4199,
+    "sha256": "4a7aa293f7a8e7b92c53fea6f414b1ad8aaf295360ac8d6bf81cfaf36ab7b85f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627734",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4199",
+      "mtimeNs": "1794013250766888392",
+      "ctimeNs": "1794013250766888392"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "rootFindings": 0,
+  "syntaxParseExit": 0,
+  "limits": {
+    "compilerInvocations": 0,
+    "addonBearingNodeProcesses": 1,
+    "ownedDataFiles": 1,
+    "dataBytes": 8192,
+    "sequentialFileDescriptorLifetimes": 2,
+    "setterInvocations": 2,
+    "externalOwnPtyDeadlineMs": 60000
+  },
+  "notes": [
+    "Only exact existing module/source/currentNode; no compiler or large fixture.",
+    "Original fixed resource floors and owned conditional cleanup remain.",
+    "Mode labels are actual requested Node open flags, not F_GETFL telemetry.",
+    "A failure stops this exact candidate; no automatic retry or performance/integration/full-goal claim."
+  ],
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "descriptor-cache-access-modes/v1",
+  "head": "b08a9e7fd1c9a50fbd37d0be242774c007db7626",
+  "compilerInvocations": 0,
+  "nativeLoadAttempted": true,
+  "nativeLoaded": true,
+  "adapterInvocations": 2,
+  "commandsReportedAccepted": 2,
+  "resources": [
+    {
+      "phase": "before-input-check",
+      "total": 68719476736,
+      "free": 16916004864,
+      "available": 36504748032,
+      "constraint": 0,
+      "rss": 53772288,
+      "disk": 436941819904,
+      "pass": true
+    },
+    {
+      "phase": "before-native-load",
+      "total": 68719476736,
+      "free": 16848060416,
+      "available": 36422221824,
+      "constraint": 0,
+      "rss": 56803328,
+      "disk": 436941819904,
+      "pass": true
+    },
+    {
+      "phase": "before-fixture",
+      "total": 68719476736,
+      "free": 16848060416,
+      "available": 36422221824,
+      "constraint": 0,
+      "rss": 57425920,
+      "disk": 436941819904,
+      "pass": true
+    },
+    {
+      "phase": "after-functional",
+      "total": 68719476736,
+      "free": 16848060416,
+      "available": 36422221824,
+      "constraint": 0,
+      "rss": 58900480,
+      "disk": 436941885440,
+      "pass": true
+    }
+  ],
+  "modeChecks": [
+    {
+      "access": "O_WRONLY",
+      "flags": "wx",
+      "pre": {
+        "dev": "16777234",
+        "ino": "525627778",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794013364937138038",
+        "ctimeNs": "1794013364937163372"
+      },
+      "post": {
+        "dev": "16777234",
+        "ino": "525627778",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794013364937138038",
+        "ctimeNs": "1794013364937163372"
+      },
+      "callAccepted": true
+    },
+    {
+      "access": "O_RDONLY|O_NOFOLLOW|O_NONBLOCK",
+      "flags": 260,
+      "pre": {
+        "dev": "16777234",
+        "ino": "525627778",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8192",
+        "mtimeNs": "1794013364937369795",
+        "ctimeNs": "1794013364937369795"
+      },
+      "post": {
+        "dev": "16777234",
+        "ino": "525627778",
+        "uid": "501",
+        "mode": "33152",
+        "size": "8192",
+        "mtimeNs": "1794013364937369795",
+        "ctimeNs": "1794013364937369795"
+      },
+      "callAccepted": true
+    }
+  ],
+  "closed": [
+    {
+      "fd": 16,
+      "access": "write-only"
+    },
+    {
+      "fd": 16,
+      "access": "read-only"
+    }
+  ],
+  "removedFile": true,
+  "removedRoot": true,
+  "errors": [],
+  "wholeGoalComplete": false,
+  "data": {
+    "bytes": 8192,
+    "sha256": "f9d37ee5097ea1b1887763ea35d0aa52d1f8bf130a6c378a04ca77b135925b80",
+    "matches": true,
+    "eof": true
+  },
+  "unresolvedDescriptors": [],
+  "cleanupPass": true,
+  "pass": true
+}

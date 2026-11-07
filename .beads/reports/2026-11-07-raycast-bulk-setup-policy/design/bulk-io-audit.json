@@ -1,0 +1,118 @@
+{
+  "schema": "descriptor-cache-setup-bulk-io-audit/v1",
+  "scope": "mechanical source-only I/O mapping; no fixture access, execution, resource or cache observation, or implementation approval",
+  "candidate": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-policy-candidate-01.md","bytes":4117,"sha256":"45515b03caf03fc4b3ba5c800cdac52ea619e3d25758ba65ae9dc9d5f4df7ebd"},
+  "sourcePins": [
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs","bytes":14453,"sha256":"2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde"},
+    {"path":"/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs","bytes":13545,"sha256":"0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-install.ts","bytes":62476,"sha256":"85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts","bytes":22445,"sha256":"6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"},
+    {"path":"/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts","bytes":9626,"sha256":"7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5"},
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs","bytes":42312,"sha256":"0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"},
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs","bytes":15508,"sha256":"c3f65f2a5319e9e80548cc1fe53a9bfdc7225f78177112b26e84ba6def8e8264","note":"current f09-pinned owner; historical 15440-byte 80c080ed source-input owner is separate"},
+    {"path":"/Users/taowang/projects/tockteam/src/launcher-persistence.ts","bytes":48234,"sha256":"9f8c780671d9ddd69f7a1ed13b7818871070db2a5ce98d3918259d7574d926f3"},
+    {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-policy-fd-inventory-01.json","bytes":9811,"sha256":"81d0daec1020d965ceceae2a098c85e675701119fd7c3527605f031cc7acd99c"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts","bytes":4034,"sha256":"a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-storage.ts","bytes":9014,"sha256":"2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-command-state.ts","bytes":4530,"sha256":"b40103597dd1e96c9554f5493c7e62b4e915917b8d9a06984c750bce6045e383"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-menu-state.ts","bytes":4283,"sha256":"b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489"},
+    {"path":"/Users/taowang/projects/tockteam/src/user-raycast-preference-store.ts","bytes":6619,"sha256":"22bf1bbd866afaca5f4bcb7b88bcf1bff87b037bc5a92d1f7d3fdd051c91799e"}
+  ],
+  "recipeArithmetic": {
+    "recipeMode":"--max-capacity-saved-menus",
+    "keyedInstallations":64,
+    "legacyInstallations":1,
+    "versionsPerInstallation":2,
+    "writeSourceCalls":130,
+    "menuProfile":true,
+    "compiledCommandsPerVersion":125,
+    "sourceFilesPerVersion":127,
+    "manifestBytesPerVersion":131072,
+    "iconBytesPerVersion":23740,
+    "javascriptBytesPerVersion":16618308,
+    "javascriptFilesPerVersion":125,
+    "smallJavascriptFilesPerVersion":124,
+    "smallJavascriptBytesEach":70,
+    "oneLargeJavascriptFileBytesPerVersion":16609628,
+    "bundleInputBytesPerVersion":16773120,
+    "limits": {"bundleInputBytes":16773120,"installerBundleBytes":16777216,"sourceFiles":127,"installFilesIncludingSelection":128,"installEntries":1152,"capturedFileBytes":16777216,"capturedTreeBytes":5368709120,"capturedEntries":100000},
+    "derivedBulkCounts": {
+      "generatedLargeSourceFiles":130,
+      "directRecipeReadFileSyncJavascriptBytes":2160380040,
+      "basis":"130 writeSource calls x exact 16618308 bytes summed across the 125 existing .js files read by inputBytes calculation; this is requested API byte volume, not physical I/O or a measured run",
+      "projectedFinalLargeCopiesIfFullRecipeCompleted":196,
+      "projectedFinalLargeCopiesBreakdown":"65 remaining v2 source files + 130 target current/previous installs + one catalog review-stage file; source v1 and replaced review stages are removed/replaced",
+      "projectionOnly":true
+    }
+  },
+  "bulkAndSmallIo": [
+    {
+      "path":"saved-menu-comparison-full-recipe-01.mjs:90-143",
+      "operation":"writeSource generator",
+      "data":"manifest, icon, and JS payloads are Buffers; manifestBytes uses Buffer.from(JSON.stringify(...)); menuProfile icon comes from readFileSync; JS comes from Buffer.concat/alloc",
+      "write":"writeFileSync(path, Buffer, {flag:'wx',mode:0600}) for package.json, icon.png and every .js; package.json exactly 131072 B; icon 23740 B; JS files 124 x 70 B plus 1 x 16609628 B",
+      "descriptorBeforeData":"No caller FD is passed to path-based writeFileSync; path/mode/data are visible to its wrapper before the original call, but the internal FD is not returned to recipe code",
+      "threshold":"one >=1MiB file per generated source version; all other generated files are <1MiB"
+    },
+    {
+      "path":"recipe:141-143; scripts/user-raycast-roster-saved-state.mjs:9-27,31-61",
+      "operation":"source byte count and removal receipt capture",
+      "data":"recipe readFileSyncs every generated command file to sum lengths (including the 16609628 B file); saved-state capture allocates size+1 and readSyncs the whole file into a Buffer, then hashes; capture is per-file sequential",
+      "descriptorBeforeData":"readFileSync does not expose a descriptor to recipe or exported open hook; receipt reader calls named openSync and then readSync. Root/witness hook can see the explicit open when bindings are synchronized, but readSync itself is not hooked",
+      "bound":"each fixture file <=16777216 B; each receipt tree <=5368709120 B and 100000 entries"
+    },
+    {
+      "path":"src/user-raycast-install.ts:53-89,632-654; src/user-raycast-file-modes.ts:18-20,51-77; src/user-raycast-catalog.ts:256-265",
+      "operation":"source admission and public stage copies",
+      "data":"readFiles builds UserRaycastFiles as Buffers; max 128 files, 1152 entries, 16777216 B total; package selection reserves 4096 B. writeUserRaycastFile takes Buffer/string; this recipe passes Buffers",
+      "write":"catalog.prepare performs synchronous install.prepare to review stage then prepareReviewed to target stage; file-mode helper openSync(path,'wx',mode), fchmodSync(fd,mode), writeFileSync(fd,bytes), closeSync; generated source has no execute bit so mode=0600. target stage inspection rereads via readFiles; approve renames stage to current and retains prior current",
+      "descriptorBeforeData":"yes for explicit stage-copy open: writer has numeric FD before writeFileSync(fd,Buffer); no bulk async FileHandle path"
+    },
+    {
+      "path":"src/trusted-raycast-artifact-admission.ts:29-52; src/user-raycast-install.ts:53-89,178-189",
+      "operation":"canonical source/stage reads",
+      "data":"lstat bound then openSync, fstat identity check, Buffer.alloc(stat.size), bounded readSync loop, path recheck and close; readFiles invokes per regular file, retains Buffers for the bundle",
+      "descriptorBeforeData":"yes, local fd exists and is fstat-checked before first read; no readFileSync fast path in readFiles",
+      "bound":"per-file caller bound <=16777216 B; total built bundle <=16777216 B"
+    },
+    {
+      "path":"saved-menu-fixture-mutation-witness.mjs:148-175,313-369,399-445,594-727",
+      "operation":"witness content verification and mutation tracking",
+      "data":"contents() hashes in 65536-byte chunks using captured native openSync/readSync; max individual file 16777216 B, whole fixture 5368709120 B, open/pending resources capped at 128. Path and descriptor write wrappers call contents after writes; unlink wrapper calls contents before deletion",
+      "descriptorBeforeData":"internal native open FD exists but bypasses patched exported open hook, so an exported-open adapter alone cannot mediate this large verification read. Explicit wrapped openSync returns/records caller FDs before reads/writes",
+      "note":"snapshot receipt capture uses separate saved-state reader and retains each file as a size+1 Buffer; removal additionally rechecks receipt contents and witness content before unlink"
+    },
+    {
+      "path":"scripts/user-raycast-roster-saved-state.mjs:64-97; recipe:170-203",
+      "operation":"cleanup receipt reads",
+      "data":"removeRosterFixture first calls captureRosterFixture (full file reads/hashes) before unlinking creator-receipted files; recipe removes v1 source folders through the fixtureIO wrapper, then keeps the v2 sources and current/previous installations for final fixture receipt",
+      "descriptorBeforeData":"explicit sync open before read; witness native contents verification is a separate direct captured-function path",
+      "bound":"same <=16777216 B/file and <=5368709120 B/tree bounds"
+    },
+    {
+      "path":"scripts/user-raycast-roster-saved-state.mjs:113-165; src/user-raycast-install.ts:190-205,435-458; src/user-raycast-command-state.ts:8-58; src/user-raycast-storage.ts:9-72",
+      "operation":"saved metadata, preferences and menu state",
+      "data":"seed sends strings/JSON state, not >=1MiB file content. 125 subtitle strings x 510 B per installation serialize to 65251 B for command names bench000..bench124; metadata and local-storage stores cap each file at 65536 B/256 keys. Preferences writer caps one file at 65536 B. Menu/refresh state caps one file at 1048576 B and 256 records; fixture seeds 64 menu records in 64 installation namespaces, one each",
+      "write":"install save and command-state update use exclusive openSync temp 0600 -> writeFileSync(fd,string) -> fsync/close -> rename; storage uses same sync pattern. All data is string; directory roots/state dirs use 0700",
+      "descriptorBeforeData":"yes for these direct sync writes; data/file caps are below the generated 16.6MB bundle file. Menu cap permits exactly 1MiB, but source-defined seeded record is a small fixed string/JSON payload, not a bulk artifact"
+    },
+    {
+      "path":"src/user-raycast-catalog.ts:71-120,241-246; src/launcher-persistence.ts:181-210,250-280",
+      "operation":"catalog and metadata atomic persistence",
+      "data":"catalog/member/selection/pending/trust JSON is read with 4096 B bound; writes are small JSON strings. Async atomicWrite uses FileHandle.open/writeFile/sync/close for metadata and directory sync only; no >=1MiB FileHandle operation is reachable from this recipe",
+      "descriptorBeforeData":"yes, FileHandle is returned by open before writeFile; paths/mode are exclusive temp and final 0600"
+    }
+  ],
+  "eligibilityLimits": {
+    "regularFiles":"recipe creates new file paths with exclusive wx writes, and witness/canonical readers reject symlinks and require regular files; `readFiles` checks regular type. These facts identify the intended targets, not an observed completed fixture.",
+    "mode":"recipe requests 0600 for generated files; stage writer fchmods to 0600. Direct source generation and later readers do not uniformly assert exact 0600 before I/O; witness records/limits modes to 0600 or 0700.",
+    "linkCount":"No named source path checks st_nlink==1. Exclusive creation and owned paths do not substitute for an explicit link-count observation at the future policy call; source-only review cannot certify all targets nlink1.",
+    "bulkApiCoverage":"recipe's direct readFileSync of all .js files bypasses the exported open hook. Witness contents() uses captured native openSync and bypasses it. Both are bulk read paths; receipt reads use explicit openSync and canonical readFiles uses explicit openSync before data I/O.",
+    "async":"Recipe state seeding is async for scheduling, but bulk bundle reads/writes in recipe/install are synchronous Buffer I/O. Catalog atomicWrite has async FileHandle I/O only for small JSON metadata. No source-indicated bulk async FileHandle read/write path was found."
+  },
+  "runStatus": {
+    "sourceInputs02":"historical pin set; not execution approval",
+    "f09":"accepted attempt stopped at 465174528 bytes free, below 536870912-byte floor; partial creator-owned data was removed; full recipe and comparison were not produced",
+    "claims": {"completeFixture":false,"cacheEffect":false,"memoryCause":false,"comparison":false,"performanceGain":false,"implementationGo":false}
+  }
+}

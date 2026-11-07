@@ -1,0 +1,26 @@
+{
+  "actual": {
+    "chunk_id": "35bf66",
+    "wall_time_seconds": 0.185179292,
+    "exit_code": 0,
+    "original_token_count": 323,
+    "output": "{\"event\":\"resource\",\"phase\":\"before-input-check\",\"total\":68719476736,\"free\":16916004864,\"available\":36504748032,\"constraint\":0,\"rss\":53772288,\"disk\":436941819904,\"pass\":true}\r\n{\"event\":\"resource\",\"phase\":\"before-native-load\",\"total\":68719476736,\"free\":16848060416,\"available\":36422221824,\"constraint\":0,\"rss\":56803328,\"disk\":436941819904,\"pass\":true}\r\n{\"event\":\"resource\",\"phase\":\"before-fixture\",\"total\":68719476736,\"free\":16848060416,\"available\":36422221824,\"constraint\":0,\"rss\":57425920,\"disk\":436941819904,\"pass\":true}\r\n{\"event\":\"resource\",\"phase\":\"after-functional\",\"total\":68719476736,\"free\":16848060416,\"available\":36422221824,\"constraint\":0,\"rss\":58900480,\"disk\":436941885440,\"pass\":true}\r\n{\"event\":\"result\",\"record\":{\"name\":\"descriptor-cache-access-modes-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-result-01.json\",\"bytes\":2782,\"sha256\":\"9bec21b14a3e7dd5aae0c4b5e5ed1d65c7746f1e45ca707265c114ac95178aef\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525627779\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2782\",\"mtimeNs\":\"1794013365081796573\",\"ctimeNs\":\"1794013365081796573\"}},\"pass\":true,\"nativeLoaded\":true,\"compilerInvocations\":0,\"modeChecks\":[\"O_WRONLY\",\"O_RDONLY|O_NOFOLLOW|O_NONBLOCK\"],\"accepted\":2,\"cleanupPass\":true,\"error\":null}\r\n"
+  },
+  "retired": true,
+  "neverQueryAgain": true,
+  "result": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-result-01.json",
+    "bytes": 2782,
+    "sha256": "9bec21b14a3e7dd5aae0c4b5e5ed1d65c7746f1e45ca707265c114ac95178aef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525627779",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2782",
+      "mtimeNs": "1794013365081796573",
+      "ctimeNs": "1794013365081796573"
+    }
+  },
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "descriptor-cache-access-modes-scope/v1",
+  "head": "b08a9e7fd1c9a50fbd37d0be242774c007db7626",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2.3.17",
+  "question": "Does the accepted private API command work on exact separate writer and reader access modes used by setup?",
+  "configuration": {
+    "head": "b08a9e7fd1c9a50fbd37d0be242774c007db7626",
+    "issue": "tockteam-qwzg.8.13.8.1.9.2.3.17",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+    },
+    "runtime": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes.noindex-01",
+    "resultName": "descriptor-cache-access-modes-result-01.json",
+    "binary": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+      "bytes": 51536,
+      "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622002",
+        "uid": "501",
+        "mode": "33216",
+        "size": "51536",
+        "mtimeNs": "1794004686857427807",
+        "ctimeNs": "1794004686857427807"
+      }
+    },
+    "source": {
+      "name": "descriptor-cache-adapter-02.cc",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-02.cc",
+      "bytes": 6138,
+      "sha256": "6243efbe3ca610cb5a5ec5bdc299f3cba7478a150d083dd6aead241b689c958b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525621334",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6138",
+        "mtimeNs": "1794003336939462176",
+        "ctimeNs": "1794003336939462176"
+      }
+    },
+    "acceptedReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-functional-result-02.json",
+      "bytes": 6519,
+      "sha256": "0c9f809fcefff337ae2031755e5b5533f0b086ea7c5e7f05dc4b7dbbb02e7fe7"
+    },
+    "floors": {
+      "total": 8589934592,
+      "free": 536870912,
+      "available": 4294967296,
+      "constraint": 4294967296,
+      "rss": 2147483648,
+      "disk": 12884901888
+    }
+  },
+  "bounds": {
+    "nativeProcesses": 1,
+    "compilerInvocations": 0,
+    "testDataFiles": 1,
+    "testDataBytes": 8192,
+    "sequentialOwnedFileDescriptors": 2,
+    "adapterInvocations": 2,
+    "expectedAcceptedCalls": 2,
+    "externalOwnedPtyDeadlineMs": 60000
+  },
+  "supervision": "Fresh retained own tool PTY only; at60s interrupt that PTY and await actual terminal. Preserve abnormal/missing result without descendant or success claim. No recovered PID/session authority.",
+  "failurePolicy": "Stop on any failure, preserve uncertainty, no automatic retry, compiler/backend fallback, floor relaxation, purge or GC.",
+  "limits": [
+    "Both modes were absent from the earlier O_RDWR-only accepted call; previous results remain unchanged.",
+    "No setup-witness or product integration; no large data fixture, cache effect/cause/reduction, benchmark or performance claim.",
+    "Fixed staged Node/exact existing module and source, fresh input checks; original resource floors; bounded diagnostic receipt and owner-checked close/removal.",
+    "No source/SDK compiler execution or new build. No app, account, profile, Keychain or global cache controls."
+  ],
+  "decision": "Root and independent all3 source/launch review pending",
+  "wholeGoalComplete": false
+}
