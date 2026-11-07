@@ -1,0 +1,37 @@
+{
+  "old": {
+    "name": "launcher-storage-app-supervisor-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-app-supervisor-04.mjs",
+    "bytes": 8084,
+    "sha256": "499653b578a074e09e6878a03aa347952438ee0df23375def437f8a6f284e897",
+    "identity": {
+      "dev": "16777234",
+      "ino": "523413636",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8084",
+      "mtimeNs": "1793933279785391916",
+      "ctimeNs": "1793933279785391916"
+    }
+  },
+  "controller": {
+    "name": "launcher-storage-transition-supervisor-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-storage-transition-supervisor-01.mjs",
+    "bytes": 9111,
+    "sha256": "dcc9e933ab21738f12db459e101c2dc5fbc8167506315b8fe9d4a2f31959e863",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529859968",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9111",
+      "mtimeNs": "1794092166084900118",
+      "ctimeNs": "1794092166084900118"
+    }
+  },
+  "deadlineMs": 1800000,
+  "cleanupGraceMs": 600000,
+  "deterministicCases": 19,
+  "terminalBytes": 131072,
+  "historicalFailure": "cleanup-remove-owned-copies at the prior 30-minute outer deadline"
+}

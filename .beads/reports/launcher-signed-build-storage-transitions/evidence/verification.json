@@ -1,0 +1,33 @@
+{
+  "source": "88aad93c6e170e08cd03b13935f1aca28eaa2601",
+  "signedProduct": "151a39e32139e97ea4c98c9a6509500cb04d10a7",
+  "protectedFiles": {
+    "count": 15437,
+    "manifestSha256": "8d2b1a1d779c31ea5e84aa9df8bed0cd284e916e1d4af167112b030bc55592f6",
+    "changed": 0
+  },
+  "focused": {
+    "command": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' TMPDIR=\"$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)\" LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 tests/install-mac.test.ts tests/raycast-private-bundle.test.ts tests/raycast-packaged-desktop-proof.test.ts",
+    "exitCode": 0,
+    "passed": 68,
+    "skipped": 0
+  },
+  "deadlineBoundaryCases": 19,
+  "visualInspection": {
+    "captures": 5,
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "pixels": [
+      3024,
+      1898
+    ],
+    "theme": "dark",
+    "skin": null
+  },
+  "launchToolExit": 0,
+  "cleanupPassed": true,
+  "wholeGoalComplete": false
+}
