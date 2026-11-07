@@ -1,0 +1,70 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-small-promises.test.mjs",
+    "bytes": 15622,
+    "sha256": "dd569411173db7fd38c4a84e98909d215186e3839d1a35bafb8bf3dd2abce6f1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642895",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15622",
+      "mtimeNs": "1794022607747963334",
+      "ctimeNs": "1794022626008516414"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-small-promises.test.mjs",
+    "bytes": 15834,
+    "sha256": "3fe4554b3416b1a051db7615716225f965a7b20e12a85353c8ae54de3a018b7f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642895",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15834",
+      "mtimeNs": "1794022789168400688",
+      "ctimeNs": "1794022789168400688"
+    }
+  },
+  "changes": [
+    {
+      "before": "flags:args[1],modeWasUndefined:args[2]===undefined",
+      "after": "flags:args[1],modeWasUndefined:args[2]===undefined,modeValue:args[2]===undefined?null:args[2]"
+    },
+    {
+      "field": "modeValue",
+      "reason": "Explicit mode and omitted-mode boolean distinguish native argument shape"
+    },
+    {
+      "before": "[{arity:3,flags:'wx',modeWasUndefined:false},{arity:3,flags:'r',modeWasUndefined:true}]",
+      "after": "[{arity:3,flags:'wx',modeWasUndefined:false,modeValue:0o600},{arity:3,flags:'r',modeWasUndefined:true,modeValue:null}]"
+    },
+    {
+      "before": "  preSealSnapshot=witness.snapshot();prePolicySnapshot=witness.policySnapshot()\n  sealed=",
+      "after": "  sealed="
+    },
+    {
+      "before": "const result=await promise;if(isWriteHandle)",
+      "after": "assert.ok(shape,'Require an ordinary native cleanup-close Promise');const result=await promise;if(isWriteHandle)"
+    },
+    {
+      "before": "if(!settled.restored)witness.restore();restored=true",
+      "after": "assert.equal(witness.restore(),true);restored=true"
+    },
+    {
+      "before": "if(created&&owner&&cleanupReceipt&&drained&&restored&&",
+      "after": "if(created&&owner&&cleanupReceipt&&cleanupErrors.length===0&&drained&&restored&&"
+    },
+    {
+      "before": "postReadSnapshot,postReadPolicySnapshot,policyCalls",
+      "after": "postReadSnapshot,prePolicySnapshot,postReadPolicySnapshot,policyCalls"
+    },
+    {
+      "before": " assert.deepEqual(postReadPolicySnapshot,{enabled:true",
+      "after": " assert.deepEqual(postReadPolicySnapshot,prePolicySnapshot)\n assert.deepEqual(postReadPolicySnapshot,{enabled:true"
+    }
+  ],
+  "sourceOnly": true,
+  "unrun": true
+}

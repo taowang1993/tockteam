@@ -1,0 +1,121 @@
+{
+  "schema": "bulk-policy-handle-write-red-root-go/v1",
+  "head": "5075e9876e173f8207d540aa5aee4400b912dc7b",
+  "decision": "GO_SINGLE_FILEHANDLE_WRITE_BASELINE_RED",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-handle-write.test.mjs",
+    "bytes": 12872,
+    "sha256": "5e2ce2388ad08a052b0d4d13e0cd7b9048b7b736ccaa5eb1ae204b86e09d6094",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641523",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12872",
+      "mtimeNs": "1794020695343431296",
+      "ctimeNs": "1794020695343431296"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 47072,
+    "sha256": "dafc44651fb55e8cc68841376abec02f82662bcc09ad4af2eca2d9b6b57402c8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47072",
+      "mtimeNs": "1794020039316496050",
+      "ctimeNs": "1794020039316496050"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-handle-write-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-scope-01.json",
+    "bytes": 11868,
+    "sha256": "9b57fb2d1e3ecfb8d49b26781070a9f82e538aafa8fffcb4d66cb89595c4c5c5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642135",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11868",
+      "mtimeNs": "1794020977467944699",
+      "ctimeNs": "1794020977467944699"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-handle-write-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-driver-01.mjs",
+    "bytes": 13938,
+    "sha256": "b78abe5efe76ce3dae8e4b57121a3d63d3563fba9cb6db5e74c035aea6943fef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642152",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13938",
+      "mtimeNs": "1794021048166328463",
+      "ctimeNs": "1794021048166328463"
+    }
+  },
+  "previousPromiseReadGreen": {
+    "name": "descriptor-cache-setup-promise-read-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-admission-01.json",
+    "bytes": 1710,
+    "sha256": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641482",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1710",
+      "mtimeNs": "1794020355367269944",
+      "ctimeNs": "1794020355367269944"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "conditions": [
+    "One fresh-process1MiB fake-setter test only",
+    "Accept only missing pre-I/O guard assertion after healthy ordinary Promise transfer and exact handle close/drain/full receipt/restoration/removal",
+    "Pre-operation empty receipt must be bound to the held caller FD before use; never capture/seal failed state",
+    "No actual cache addon or full-owner/large experiment; no automatic retry; observe actual terminal"
+  ],
+  "wholeGoalComplete": false,
+  "sourceNote": {
+    "name": "descriptor-cache-setup-handle-write-source-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-source-review-01.json",
+    "bytes": 3280,
+    "sha256": "8f9b972d7ceeb482f3de3410a3ee7982dab497f335ee0250ce923081bfe3ace6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641630",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3280",
+      "mtimeNs": "1794020695369553907",
+      "ctimeNs": "1794020695369553907"
+    }
+  },
+  "independentSha256": "abc30ed019598dc30e1e04cc71699e85ac5e24df5929bd93db0dc541e709259e",
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-review-02.json",
+    "bytes": 3228,
+    "sha256": "abc30ed019598dc30e1e04cc71699e85ac5e24df5929bd93db0dc541e709259e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642277",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3228",
+      "mtimeNs": "1794021336250019958",
+      "ctimeNs": "1794021336250019958"
+    }
+  }
+}

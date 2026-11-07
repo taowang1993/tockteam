@@ -1,0 +1,52 @@
+{
+  "schema": "descriptor-cache-setup-handle-write-review/v1",
+  "head": "5075e9876e173f8207d540aa5aee4400b912dc7b",
+  "disposition": "GO_FOR_ONE_BOUNDED_BASELINE_RED",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-handle-write.test.mjs",
+      "bytes": 12872,
+      "sha256": "5e2ce2388ad08a052b0d4d13e0cd7b9048b7b736ccaa5eb1ae204b86e09d6094"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47072,
+      "sha256": "dafc44651fb55e8cc68841376abec02f82662bcc09ad4af2eca2d9b6b57402c8"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-scope-01.json",
+      "bytes": 11868,
+      "sha256": "9b57fb2d1e3ecfb8d49b26781070a9f82e538aafa8fffcb4d66cb89595c4c5c5"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-driver-01.mjs",
+      "bytes": 13938,
+      "sha256": "b78abe5efe76ce3dae8e4b57121a3d63d3563fba9cb6db5e74c035aea6943fef"
+    },
+    "sourceNote": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-source-review-01.json",
+      "bytes": 3280,
+      "sha256": "8f9b972d7ceeb482f3de3410a3ee7982dab497f335ee0250ce923081bfe3ace6"
+    },
+    "previousNumericGreen": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2",
+    "previousPromiseReadGreen": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439"
+  },
+  "findings": [],
+  "review": {
+    "source": "The test exercises the existing FileHandle.writeFile path with a single newly created 0600 file and a 1 MiB buffer. It captures and binds the empty-file creator receipt to the still-open FD before the write, then checks the returned ordinary Promise, completed bytes/hash, stable FD identity, policy readbacks, exact handle retirement, drain, restoration, sealed receipt, and cleanup before the final missing-pre-I/O assertion can count as RED.",
+    "driver": "The driver accepts only one child failure with the exact intended AssertionError and TAP totals, while also requiring successful cleanup, both resource-floor samples, unchanged source pins/repository state, and the detailed lifecycle/payload/policy checks. It separately pins the previously admitted numeric-writer and promise-read GREEN evidence.",
+    "limits": [
+      "This review approves only one bounded baseline RED run for the FileHandle.writeFile guard.",
+      "The callback is a pure recording stub; no native cache policy is called or measured.",
+      "No native compilation/loading, full-owner integration, benchmark, broader failure matrix, or overall-goal completion is established."
+    ]
+  },
+  "correction": "Only pins.sourceNote.sha256 was corrected after verifying the source-note file; review01 is preserved. All other pins, findings, references, and disposition are unchanged."
+}

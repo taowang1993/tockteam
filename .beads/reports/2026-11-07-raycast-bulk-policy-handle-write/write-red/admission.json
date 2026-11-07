@@ -1,0 +1,41 @@
+{
+  "decision": "ACCEPT_MEANINGFUL_FILEHANDLE_WRITE_RED",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-handle-write-red-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-terminal-01.json",
+    "bytes": 1842,
+    "sha256": "91012882fb5b03f968af71354d27e5b4626df74195f337ece12408c88596b0dd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642385",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1842",
+      "mtimeNs": "1794021471053151057",
+      "ctimeNs": "1794021471053151057"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-handle-write-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-result-01.json",
+    "bytes": 8371,
+    "sha256": "5fec226003481fff5bfe883c30ff242d70dc792fbbac484c4bfa8589f5bc7eae",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642373",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8371",
+      "mtimeNs": "1794021432827020444",
+      "ctimeNs": "1794021432827020444"
+    }
+  },
+  "ordinaryWritePromiseFulfilled": true,
+  "fullPayloadAndCallerHandleRetirement": true,
+  "healthyReceiptSealRestoreRemoval": true,
+  "resourceRows": 2,
+  "sourceAllowed": "Minimum before-trackAsync bulk FileHandle write refusal only",
+  "nativeAllowed": false,
+  "fullOwnerIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

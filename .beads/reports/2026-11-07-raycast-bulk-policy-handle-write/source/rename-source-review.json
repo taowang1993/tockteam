@@ -1,0 +1,91 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-rename.test.mjs",
+    "bytes": 13631,
+    "sha256": "3787ba14208fe038c5a8f30b835a5cabf5b13c8d540cd2ae981f317004bad22d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642231",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13631",
+      "mtimeNs": "1794021334166041812",
+      "ctimeNs": "1794021338843383441"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-rename.test.mjs",
+    "bytes": 14268,
+    "sha256": "dca08a6a7771d983b2501a7cf7eaf1246bbd152523a6fda6de454f4ee9af89a6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642231",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14268",
+      "mtimeNs": "1794022224131405172",
+      "ctimeNs": "1794022224131405172"
+    }
+  },
+  "changes": [
+    {
+      "before": "let sourceCreator,destinationCreator,renameResult",
+      "after": "let preRenameSnapshot,postRenameSnapshot,cleanupSnapshot,sourceCreator,destinationCreator,renameResult"
+    },
+    {
+      "before": "policyCalls.push({fd,path:open?.path??null,phase:open?.phase??phase,flags:open?.flags??null,dev:String(dev),ino:String(ino),actualDev:",
+      "after": "policyCalls.push({fd,fdOpen:true,path:open?.path??null,phase:open?.phase??phase,flags:open?.flags??null,devType:typeof dev,inoType:typeof ino,dev:String(dev),ino:String(ino),actualDev:"
+    },
+    {
+      "before": "  preReceipt=witness.fixtureIO.captureRosterFixture(root)",
+      "after": "  phase='pre-receipt';preReceipt=witness.fixtureIO.captureRosterFixture(root)"
+    },
+    {
+      "before": "  phase='rename';lifecycle.renameAttempted=true",
+      "after": "  preRenameSnapshot=witness.snapshot();phase='rename';lifecycle.renameAttempted=true"
+    },
+    {
+      "before": "const renameSettled=witness.snapshot()",
+      "after": "const renameSettled=postRenameSnapshot=witness.snapshot()"
+    },
+    {
+      "before": "  postReceipt=witness.fixtureIO.captureRosterFixture(root);",
+      "after": "  phase='post-receipt';postReceipt=witness.fixtureIO.captureRosterFixture(root);"
+    },
+    {
+      "before": "  callbacksBeforeRestoredRead=policyCalls.length",
+      "after": "  phase='restored';callbacksBeforeRestoredRead=policyCalls.length"
+    },
+    {
+      "before": "}catch(error){primary=error;cleanupReceipt=preReceipt}",
+      "after": "}catch(error){primary=error}"
+    },
+    {
+      "before": "if(!state.restored)witness.restore();lifecycle.hooksRestored=true",
+      "after": "assert.equal(witness.restore(),true);cleanupSnapshot=witness.snapshot();lifecycle.hooksRestored=true"
+    },
+    {
+      "before": "if(created&&owner&&cleanupReceipt&&lifecycle.drained&&lifecycle.hooksRestored&&lifecycle.spyRestored)",
+      "after": "if(created&&owner&&cleanupReceipt&&cleanupErrors.length===0&&lifecycle.drained&&lifecycle.hooksRestored&&lifecycle.spyRestored)"
+    },
+    {
+      "before": "renameResult:renameResult===undefined?null:renameResult,sourceAbsentAfterRename",
+      "after": "renameResultWasUndefined:renameResult===undefined,preRenameSnapshot,postRenameSnapshot,cleanupSnapshot,sourceAbsentAfterRename"
+    },
+    {
+      "before": "for(const row of renameCalls){assert.equal(row.fdOpen,true);",
+      "after": "for(const row of renameCalls){assert.equal(row.fdOpen,true);assert.equal(row.devType,'bigint');assert.equal(row.inoType,'bigint');assert.equal(row.regular,true);"
+    },
+    {
+      "before": " assert.equal(lifecycle.hooksRestored,true);assert.equal(lifecycle.spyRestored,true)",
+      "after": " assert.equal(lifecycle.hooksRestored,true);assert.equal(lifecycle.spyRestored,true)\n assert.equal(postRenameSnapshot.mutationEvents,preRenameSnapshot.mutationEvents+1)\n assert.equal(cleanupSnapshot.mutationEvents,postRenameSnapshot.mutationEvents);assert.equal(cleanupSnapshot.eventSha256,postRenameSnapshot.eventSha256)"
+    }
+  ],
+  "sourceOnly": true,
+  "unrun": true,
+  "notes": [
+    "Separate receipt/read phases from rename itself",
+    "Track callback success explicitly",
+    "Retain only the latest promoted creator receipt on failure; no raw adoption"
+  ]
+}

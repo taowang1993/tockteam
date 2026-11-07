@@ -1,0 +1,70 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-handle-write.test.mjs",
+    "bytes": 12199,
+    "sha256": "dc200c74af9070009cb9952546fe0e571d3fd71e1b59622d2153c60c7102eb83",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641523",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12199",
+      "mtimeNs": "1794020489260149047",
+      "ctimeNs": "1794020489260149047"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-handle-write.test.mjs",
+    "bytes": 12872,
+    "sha256": "5e2ce2388ad08a052b0d4d13e0cd7b9048b7b736ccaa5eb1ae204b86e09d6094",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641523",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12872",
+      "mtimeNs": "1794020695343431296",
+      "ctimeNs": "1794020695343431296"
+    }
+  },
+  "changes": [
+    {
+      "before": "import { test } from 'node:test'",
+      "after": "import { test } from 'node:test'\nimport { types } from 'node:util'"
+    },
+    {
+      "before": "const originalSyncDescriptors=",
+      "after": "const ordinaryPromise=value=>types.isPromise(value)&&Object.getPrototypeOf(value)===Promise.prototype\nconst originalSyncDescriptors="
+    },
+    {
+      "before": "  handle=await openPromise;",
+      "after": "  assert.ok(ordinaryPromise(openPromise),'Require an ordinary native FileHandle-open Promise')\n  handle=await openPromise;"
+    },
+    {
+      "before": "  receipt=candidateReceipt;lifecycle.preReceiptCaptured=true;",
+      "after": "  preReceipt=candidateReceipt;receipt=preReceipt;lifecycle.preReceiptCaptured=true;"
+    },
+    {
+      "before": "   writePromiseNativeShape=writePromise instanceof Promise&&Object.getPrototypeOf(writePromise)===Promise.prototype\n   await writePromise;",
+      "after": "   writePromiseNativeShape=ordinaryPromise(writePromise)\n   assert.equal(writePromiseNativeShape,true,'Require an ordinary native FileHandle-write Promise')\n   await writePromise;"
+    },
+    {
+      "before": "   try{await handle.close();handleCloseCompleted=true;",
+      "after": "   try{const closePromise=handle.close();assert.ok(ordinaryPromise(closePromise),'Require an ordinary native FileHandle-close Promise');await closePromise;handleCloseCompleted=true;"
+    },
+    {
+      "before": "if(created&&owner&&receipt&&handleCloseCompleted&&handleFdRetired&&drained&&restored&&cleanupSnapshot&&",
+      "after": "if(created&&owner&&receipt&&cleanupErrors.length===0&&handleCloseCompleted&&handleFdRetired&&drained&&restored&&cleanupSnapshot&&"
+    },
+    {
+      "before": "receiptBinding,writePromiseReturned,writePromiseNativeShape,",
+      "after": "receiptBinding,usedPreOperationReceipt:!!preReceipt&&receipt===preReceipt,primaryError:primary?String(primary.message).slice(0,512):null,writePromiseReturned,writePromiseNativeShape,"
+    },
+    {
+      "before": " assert.equal(handleCloseCompleted,true);assert.equal(handleFdRetired,true)",
+      "after": " assert.equal(handleCloseCompleted,true);assert.equal(handleFdRetired,true)\n assert.strictEqual(receipt,preReceipt,'The failed witness must use the pre-operation creator receipt')"
+    }
+  ],
+  "sourceOnly": true,
+  "unrun": true
+}

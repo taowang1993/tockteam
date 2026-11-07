@@ -1,0 +1,52 @@
+{
+  "schema": "descriptor-cache-setup-rename-review/v1",
+  "head": "5075e9876e173f8207d540aa5aee4400b912dc7b",
+  "disposition": "GO_FOR_ONE_BOUNDED_RENAME_OVERWRITE_VERIFICATION",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-rename.test.mjs",
+      "bytes": 14268,
+      "sha256": "dca08a6a7771d983b2501a7cf7eaf1246bbd152523a6fda6de454f4ee9af89a6"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47210,
+      "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-rename-scope-01.json",
+      "bytes": 12252,
+      "sha256": "34a5430258f21bf68720c406d16601bd91513cb437c1df86a6e75a0a40a9aabe"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-rename-driver-01.mjs",
+      "bytes": 13806,
+      "sha256": "7b7548dd5d4af57bab135cc54ed05e94887f4b8da5b9591359c669cb811c4b4a"
+    },
+    "sourceReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-rename-source-review-01.json",
+      "bytes": 4217,
+      "sha256": "c100351f3a64f9760ef97fe4310168d9d68bb28c007b9295ab9306655bbf8350"
+    },
+    "previousHandleWriteGreen": "194b7613ca28dddd37855126b347669efe0fdc48ef95919e730213835b907efa",
+    "previousNumericGreen": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2",
+    "previousPromiseReadGreen": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439"
+  },
+  "findings": [],
+  "review": {
+    "source": "The test uses distinct 0600 source and destination files and verifies the moved source identity at both the source-side pre-rename policy check and destination-side post-rename check. It binds the pre-operation and post-operation receipts, checks the destination bytes/hash/identity, requires exactly one rename event, and verifies the ordinary restored read does not trigger another policy observation. The callback records FD/path/phase/stat metadata without changing native policy state.",
+    "driver": "The one-pass driver pins the previously admitted numeric, promise-read, and FileHandle-write GREEN results, then requires one passing TAP case, the exact six policy observations and phase/path/flag/identity joins, full lifecycle and receipt cleanup, both resource floors, and unchanged source/repository pins.",
+    "limits": [
+      "This approves one bounded positive rename-overwrite verification only.",
+      "The setter is a pure recorder; no native cache-policy call, compilation, or loading is authorized or established.",
+      "Additional rename rotations, failure cases, full-owner integration, benchmark, and overall-goal completion remain outside this slice."
+    ]
+  }
+}

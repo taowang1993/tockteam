@@ -1,0 +1,287 @@
+{
+  "schema": "bulk-policy-handle-write-test-run/v1",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-handle-write-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-scope-01.json",
+    "bytes": 11868,
+    "sha256": "9b57fb2d1e3ecfb8d49b26781070a9f82e538aafa8fffcb4d66cb89595c4c5c5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642135",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11868",
+      "mtimeNs": "1794020977467944699",
+      "ctimeNs": "1794020977467944699"
+    }
+  },
+  "child": {
+    "status": 1,
+    "signal": null,
+    "pid": 21100,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-handle-write-red-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-01.stdout.log",
+    "bytes": 5554,
+    "sha256": "441414804eef4ea776129aaa0a0f1bbf4f4ecbe173cdb804c6d2e76cd0623d6f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642371",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5554",
+      "mtimeNs": "1794021432686498336",
+      "ctimeNs": "1794021432686498336"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-handle-write-red-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642372",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794021432690741590",
+      "ctimeNs": "1794021432690777339"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralRedAccepted": true,
+    "problems": [],
+    "bulkWriteBeforeGuardCounterexample": true
+  },
+  "cleanup": {
+    "event": "bulk-filehandle-write-cleanup",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-f67ff8a2-dad1-4f28-b973-13eab9ffaf3c.noindex",
+    "callerFd": 14,
+    "receiptBinding": {
+      "entryPath": "payload.bin",
+      "entryKind": "file",
+      "entryDev": "16777234",
+      "entryIno": "525642370",
+      "entryUid": "501",
+      "entryMode": 33152,
+      "entryCtimeNs": "1794021432676872456",
+      "entryBytes": 0,
+      "entrySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptOwner": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-f67ff8a2-dad1-4f28-b973-13eab9ffaf3c.noindex",
+        "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-f67ff8a2-dad1-4f28-b973-13eab9ffaf3c.noindex",
+        "dev": "16777234",
+        "ino": "525642369",
+        "uid": "501",
+        "mode": 16832
+      },
+      "fd": 14,
+      "fdBefore": {
+        "dev": "16777234",
+        "ino": "525642370",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794021432676844249",
+        "ctimeNs": "1794021432676872456"
+      },
+      "fdAfter": {
+        "dev": "16777234",
+        "ino": "525642370",
+        "uid": "501",
+        "mode": "33152",
+        "size": "0",
+        "mtimeNs": "1794021432676844249",
+        "ctimeNs": "1794021432676872456"
+      },
+      "entryMatchesFd": true,
+      "receiptMatchesRoot": true,
+      "postWriteReceipt": {
+        "totals": {
+          "files": 1,
+          "directories": 1,
+          "bytes": 1048576,
+          "symlinks": 0
+        },
+        "entryBytes": 1048576,
+        "entrySha256": "bf63d8a95fcc2e64619813aae35fdcbe871fdd9264caa3f365eb3aed0f679129",
+        "entryMode": 33152
+      }
+    },
+    "usedPreOperationReceipt": false,
+    "primaryError": null,
+    "writePromiseReturned": true,
+    "writePromiseNativeShape": true,
+    "writePromiseFulfilled": true,
+    "syncError": null,
+    "asyncError": null,
+    "postWriteFstat": {
+      "fd": 14,
+      "dev": "16777234",
+      "ino": "525642370",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1048576",
+      "mtimeNs": "1794021432678993416",
+      "ctimeNs": "1794021432678993416",
+      "open": true,
+      "nlink": "1",
+      "regular": true,
+      "handleFd": 14
+    },
+    "preWriteSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 0,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 1,
+      "eventSha256": "c4b3541e4d5f33ddea2656c8798d110f09952cb2b884305aa153c6130b7dc9b3",
+      "openDescriptors": 0,
+      "openFileHandles": 1,
+      "pendingOperations": 0
+    },
+    "postWriteSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 1,
+      "pendingOperations": 0
+    },
+    "preWritePolicySnapshot": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 0,
+      "returnedUndefined": 0,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "85f8e8f4ad8edf0c7c80008d3a92b4b5b7967f678619d2234771a5e79e47ff0f"
+    },
+    "postWritePolicySnapshot": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 1,
+      "returnedUndefined": 1,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "5a99564a44b2c9ab52fbc09d09e5bfaafd6338e9f3b35a7653c817a8ed119657"
+    },
+    "cleanupSnapshot": {
+      "installed": false,
+      "restored": true,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "policyCalls": [
+      {
+        "fd": 15,
+        "dev": "16777234",
+        "ino": "525642370",
+        "actualDev": "16777234",
+        "actualIno": "525642370",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "1048576"
+      },
+      {
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525642370",
+        "actualDev": "16777234",
+        "actualIno": "525642370",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "1048576"
+      }
+    ],
+    "handleCloseCompleted": true,
+    "handleFdRetired": true,
+    "drained": true,
+    "restored": true,
+    "removed": true,
+    "lifecycle": {
+      "rootCreated": true,
+      "handleOpened": true,
+      "preReceiptCaptured": true,
+      "preReceiptBound": true,
+      "writeAttempted": true,
+      "writePromiseReturned": true,
+      "writePromiseFulfilled": true,
+      "synchronousRefusal": false,
+      "postAttemptFdProbed": true,
+      "handleCloseCompleted": true,
+      "handleFdRetired": true,
+      "drained": true,
+      "hooksRestored": true,
+      "removed": true
+    },
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "bulk-filehandle-write-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 19792363520,
+        "available": 39518879744,
+        "constraint": 0,
+        "rss": 56377344,
+        "disk": 436891922432,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 19789348864,
+        "available": 39515832320,
+        "constraint": 0,
+        "rss": 61014016,
+        "disk": 436891906048,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

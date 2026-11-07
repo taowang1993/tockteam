@@ -1,0 +1,42 @@
+{
+  "stage": "Fifth vertical slice: refuse bulk FileHandle.writeFile before native I/O",
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 47072,
+    "sha256": "dafc44651fb55e8cc68841376abec02f82662bcc09ad4af2eca2d9b6b57402c8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47072",
+      "mtimeNs": "1794020039316496050",
+      "ctimeNs": "1794020039316496050"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 47210,
+    "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47210",
+      "mtimeNs": "1794021839335695612",
+      "ctimeNs": "1794021839335695612"
+    }
+  },
+  "change": {
+    "before": "      const sha256 = hash(data)\n      return trackAsync(() => Reflect.apply(record.originals.writeFile, receiver, args), () => {",
+    "after": "      assert.ok(applyBulkNoCache === undefined || bytes < bulkThresholdBytes, 'Bulk FileHandle writes are unsupported before native I/O')\n      const sha256 = hash(data)\n      return trackAsync(() => Reflect.apply(record.originals.writeFile, receiver, args), () => {"
+  },
+  "redAdmissionSha256": "954300afef3d724a5fb17b82daf22f4f6361392fc699b85b5f11f94145c442f7",
+  "remaining": [
+    "Failure/rename/metadata Promise/fullledger validation matrix",
+    "Full-owner source closure and actual bulk native integration"
+  ],
+  "nativeAllowed": false,
+  "wholeGoalComplete": false
+}

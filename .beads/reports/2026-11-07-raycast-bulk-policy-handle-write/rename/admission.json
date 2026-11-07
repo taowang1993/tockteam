@@ -1,0 +1,46 @@
+{
+  "decision": "ACCEPT_FINITE_RENAME_OVERWRITE_CREATOR_PROOF",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-rename-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-rename-terminal-01.json",
+    "bytes": 1707,
+    "sha256": "f451085fee60d09f0843ccf273ee9b6fc16ed2639cdc1d81c066e56636f31bab",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525643021",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1707",
+      "mtimeNs": "1794022694570915914",
+      "ctimeNs": "1794022694570915914"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-rename-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-rename-result-01.json",
+    "bytes": 13280,
+    "sha256": "6131c659b8d7b814c623b35f70bd5415c891eb27126b8106a04537fdf2e4c24d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525642979",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13280",
+      "mtimeNs": "1794022634553515408",
+      "ctimeNs": "1794022634553515408"
+    }
+  },
+  "movedSourceCreatorVerifiedAtBothNames": true,
+  "displacedCreatorNeverUsed": true,
+  "bytesVerified": 1048576,
+  "originalRenameMutationEvents": 1,
+  "policyCalls": 6,
+  "renamePolicyCalls": 2,
+  "restoredReadNoPolicy": true,
+  "receiptRemoval": true,
+  "resourceRows": 2,
+  "newRedCycle": false,
+  "nativePolicyAllowed": false,
+  "fullOwnerIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "descriptor-cache-setup-prototype-stage-review/v1",
+  "head": "5075e9876e173f8207d540aa5aee4400b912dc7b",
+  "disposition": "GO_FOR_ONE_BOUNDED_FILEHANDLE_WRITE_GREEN",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47210,
+      "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea"
+    },
+    "stageDelta": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-05.json",
+      "bytes": 1766,
+      "sha256": "bf712bd4dbb90400b71783c75630ceb9154c41a4ecd1f3a1c0f1ad253ad5bf72"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-handle-write.test.mjs",
+      "bytes": 12872,
+      "sha256": "5e2ce2388ad08a052b0d4d13e0cd7b9048b7b736ccaa5eb1ae204b86e09d6094"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-green-scope-01.json",
+      "bytes": 12350,
+      "sha256": "447558243b08d5e283400b7383dd427340d47ea7957dcf1ca29f6e57e9b70e13"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-green-driver-01.mjs",
+      "bytes": 13612,
+      "sha256": "422b56c7fb1166739bc6e265abe69f12515b0dd492e6176adf677bed932333a7"
+    },
+    "baselineRedAdmission": "954300afef3d724a5fb17b82daf22f4f6361392fc699b85b5f11f94145c442f7",
+    "previousNumericGreen": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2",
+    "previousPromiseReadGreen": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439"
+  },
+  "findings": [],
+  "review": {
+    "source": "The guard follows witnessed handle, option, input, and size validation, but precedes hashing and trackAsync/native FileHandle.writeFile invocation. With policy enabled it refuses inputs at or above the 1 MiB threshold; disabled policy and smaller writes retain the existing path. The refusal marks the witness failed without discarding the still-open caller handle, allowing the test to verify that the file stayed empty and the original bound creator receipt remains the only cleanup authority.",
+    "driver": "The one-test GREEN classifier requires the admitted baseline RED, a single passing TAP test, synchronous refusal with no Promise return, unchanged file/FD metadata and mutation/policy snapshots, no failed capture/seal, caller close and FD retirement, drained/restored hooks, removal using the original receipt, both resource floors, and unchanged inputs/repository state.",
+    "limits": [
+      "This approves one bounded GREEN run for the FileHandle.writeFile guard only.",
+      "The callback remains a pure recording stub; no native cache-policy call, compile, or load is authorized or established.",
+      "Failure, rename, broader metadata/promise, full-owner integration, and benchmark coverage remain outside this slice; overall completion is false."
+    ]
+  }
+}
