@@ -25,7 +25,7 @@ function mainActions(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
     coreSearch: { recordUsage: async () => { throw Error('Refresh Now is not a default command launch') }, executeAction: async () => { throw Error('Refresh Now was not routed by Main') } },
     trustedRaycastCommands: [], trustedRaycastFirstUse: undefined, TRUSTED_RAYCAST_TRUST_HANDLER: 'trust',
     BrowserWindow: { getAllWindows: () => live ? [{ isDestroyed: () => false, webContents: { id: 61, isDestroyed: () => false } }] : [] },
-    restoreUserRaycastMenus: () => f.restoreMenus(), rescan: async () => undefined,
+    restoreUserRaycastMenus: () => f.restoreMenus(), rescan: async () => undefined, assertDesktopPresentationAllowed() {},
   }
   store = runInNewContext(ts.transpileModule(`(${rootSearchMainBindings('actions')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
   const publish = async () => store.publish({ items: await provider.loadIndexedItems(), owner })

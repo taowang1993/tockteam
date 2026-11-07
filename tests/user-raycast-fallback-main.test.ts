@@ -25,7 +25,7 @@ async function fixture(t: TestContext) {
   const calls: unknown[][] = [], owner = { role: 'launcher' as const, webContentsId: 61 }
   const execute = runInNewContext(ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText,
     { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider,
-      userRaycast: { startInstalledCommand: async (...args: unknown[]) => { calls.push(args) } }, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus() {} })
+      userRaycast: { startInstalledCommand: async (...args: unknown[]) => { calls.push(args) } }, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus() {}, assertDesktopPresentationAllowed() {} })
   const actions = new LauncherActionStore({ execute })
   const choose = async () => {
     const row = (await provider.loadIndexedItems())[0]!, published = actions.publish({ items: [row], owner })

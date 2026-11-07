@@ -30,7 +30,7 @@ function mainActions(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
     launcherWorkflowFixtureActionTtlMs: undefined, workflow: { cancelAction: async () => false }, coreSearch: { recordUsage: async () => {}, executeAction: async () => { throw Error('Refresh setting was not routed by Main') } },
     trustedRaycastCommands: [], trustedRaycastFirstUse: undefined, TRUSTED_RAYCAST_TRUST_HANDLER: 'trust',
     BrowserWindow: { getAllWindows: () => live ? [{ isDestroyed: () => false, webContents: { id: 61, isDestroyed: () => false } }] : [] },
-    restoreUserRaycastMenus: () => f.restoreMenus(),
+    restoreUserRaycastMenus: () => f.restoreMenus(), assertDesktopPresentationAllowed() {},
     rescan: async () => { rescans++; store.publish({ items: await provider.loadIndexedItems(), owner }) },
   }
   store = runInNewContext(ts.transpileModule(`(${rootSearchMainBindings('actions')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
