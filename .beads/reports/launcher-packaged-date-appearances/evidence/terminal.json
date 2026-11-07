@@ -1,0 +1,331 @@
+{
+  "head": "b812695459fce65cd0b425fc0bc57809a24735bc",
+  "product": "151a39e32139e97ea4c98c9a6509500cb04d10a7",
+  "packageFixtureCheck": {
+    "name": "packaged-date-appearance-signed-renderer-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-appearance-signed-renderer-01.json",
+    "bytes": 2371,
+    "sha256": "e1e80ad9cad85a39abcc3fe39e14ccc583054ca303c1289de1a98f22554b05aa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "530809611",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2371",
+      "mtimeNs": "1794095074713356630",
+      "ctimeNs": "1794095074713356630"
+    }
+  },
+  "closure": {
+    "name": "packaged-date-appearance-launch-closure-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-appearance-launch-closure-01.json",
+    "bytes": 52842,
+    "sha256": "3f05fab58da82cba6aaa542db07856c27e3dc5df98d8a367484b8df25525ad2f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "530809610",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52842",
+      "mtimeNs": "1794095074707818189",
+      "ctimeNs": "1794095074707818189"
+    }
+  },
+  "terminals": [
+    {
+      "appearance": {
+        "id": "default-light",
+        "activeId": null,
+        "fallbackTheme": "light",
+        "version": 2
+      },
+      "scopePin": {
+        "name": "packaged-date-appearance-default-light-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-appearance-default-light-scope-01.json",
+        "bytes": 22835,
+        "sha256": "2094b5063c54de2a0cbbe85b7a90a17872eb5687187905ae1405ac01e73c6581",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530809614",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22835",
+          "mtimeNs": "1794095074913164143",
+          "ctimeNs": "1794095074913164143"
+        }
+      },
+      "claim": {
+        "name": "packaged-date-appearance-default-light-claim-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-appearance-default-light-claim-01.json",
+        "bytes": 1270,
+        "sha256": "0f9e60fc81abfb400243071620bcb590bd48b38df62148094a39c705d10e69db",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530809615",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1270",
+          "mtimeNs": "1794095074941839361",
+          "ctimeNs": "1794095074941839361"
+        }
+      },
+      "terminal": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-date-appearance-supervision.noindex-1FX0OU/supervisor-result.json",
+        "bytes": 16606,
+        "sha256": "87837b8532a803c4835e8b575c60454135728cd032d3a6e88494ac69f027f3bf",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530813186",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16606",
+          "mtimeNs": "1794095216700459412",
+          "ctimeNs": "1794095216700459412"
+        }
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-udY95Q/result.json",
+        "bytes": 32537,
+        "sha256": "ab15703b3ad757dfa0cb737745f1bc6075dbba8b11eb1e6a48b487eb5b551300",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530813185",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32537",
+          "mtimeNs": "1794095216488884822",
+          "ctimeNs": "1794095216488884822"
+        }
+      },
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-date-appearance-supervision.noindex-1FX0OU",
+      "consumerRoot": "/private/tmp/raycast-packaged-desktop.noindex-udY95Q",
+      "rootOwner": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-date-appearance-supervision.noindex-1FX0OU",
+        "dev": 16777234,
+        "ino": 530809612,
+        "uid": 501,
+        "mode": 16832
+      },
+      "consumerOwner": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-udY95Q",
+        "dev": 16777234,
+        "ino": 530809640,
+        "uid": 501,
+        "mode": 16832
+      },
+      "protectedFiles": 15453,
+      "surfaces": {
+        "packaged-date-expression.png": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "color(srgb 0.84 0.84 0.84)",
+            "alpha": 255,
+            "maxChannelDelta": 41
+          }
+        },
+        "packaged-date-calendar.png": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "color(srgb 0.84 0.84 0.84)",
+            "alpha": 255,
+            "maxChannelDelta": 41
+          },
+          "cursorOutline": {
+            "color": "rgb(39, 39, 42)",
+            "width": "2px",
+            "style": "solid",
+            "alpha": 255,
+            "maxChannelDelta": 216
+          }
+        },
+        "packaged-pick-date-suggestions.png": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "color(srgb 0.84 0.84 0.84)",
+            "alpha": 255,
+            "maxChannelDelta": 41
+          }
+        }
+      },
+      "accessibility": {
+        "expression": {
+          "active": "Mon, Nov 9, 2026, 10:00 AM",
+          "selected": false
+        },
+        "calendar": {
+          "active": "Tuesday, November 10, 2026",
+          "activeSelected": false,
+          "selected": "Monday, November 9, 2026"
+        },
+        "presets": {
+          "active": [
+            "No Date",
+            "Now Sun, Nov 8, 2026, 7:46 AM",
+            "No Date"
+          ],
+          "selected": "No Date"
+        }
+      },
+      "actualCallbacks": {
+        "afterCancel": 2,
+        "afterTomorrow": 3,
+        "afterNoDate": 4
+      },
+      "processObservations": {
+        "consumer": 36,
+        "supervisor": 34
+      }
+    },
+    {
+      "appearance": {
+        "id": "jade-light",
+        "activeId": "tockteam-skin-jade",
+        "fallbackTheme": "light",
+        "version": 2
+      },
+      "scopePin": {
+        "name": "packaged-date-appearance-jade-light-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-appearance-jade-light-scope-01.json",
+        "bytes": 22845,
+        "sha256": "12f15c8929ae64a799b3f59a7c7eb790766df4f7131d8639410e89a5f45d47fd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530813189",
+          "uid": "501",
+          "mode": "33152",
+          "size": "22845",
+          "mtimeNs": "1794095217084161651",
+          "ctimeNs": "1794095217084161651"
+        }
+      },
+      "claim": {
+        "name": "packaged-date-appearance-jade-light-claim-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-appearance-jade-light-claim-01.json",
+        "bytes": 1280,
+        "sha256": "41ec0bb6307703f5267ffd3c965c39e235500273235aa0c4800f56b5fe3b9b30",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530813190",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1280",
+          "mtimeNs": "1794095217113933974",
+          "ctimeNs": "1794095217113933974"
+        }
+      },
+      "terminal": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-date-appearance-supervision.noindex-H7Vznw/supervisor-result.json",
+        "bytes": 15736,
+        "sha256": "c1d31c2130cdb9ff7dec8223e5b079eeb2625acce4f7ce8d0c594ea7c4b0d2b2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530816742",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15736",
+          "mtimeNs": "1794095360249853398",
+          "ctimeNs": "1794095360249853398"
+        }
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-S1Oyd2/result.json",
+        "bytes": 32302,
+        "sha256": "9170fe0297f270f944422c1f887b84a125cb14111da7871af00a8d5db4a7190f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "530816741",
+          "uid": "501",
+          "mode": "33152",
+          "size": "32302",
+          "mtimeNs": "1794095360043851016",
+          "ctimeNs": "1794095360043851016"
+        }
+      },
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-date-appearance-supervision.noindex-H7Vznw",
+      "consumerRoot": "/private/tmp/raycast-packaged-desktop.noindex-S1Oyd2",
+      "rootOwner": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-date-appearance-supervision.noindex-H7Vznw",
+        "dev": 16777234,
+        "ino": 530813187,
+        "uid": 501,
+        "mode": 16832
+      },
+      "consumerOwner": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-S1Oyd2",
+        "dev": 16777234,
+        "ino": 530813206,
+        "uid": 501,
+        "mode": 16832
+      },
+      "protectedFiles": 15453,
+      "surfaces": {
+        "packaged-date-expression.png": {
+          "backgroundColor": "rgb(252, 255, 251)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "rgb(204, 227, 210)",
+            "alpha": 255,
+            "maxChannelDelta": 48
+          }
+        },
+        "packaged-date-calendar.png": {
+          "backgroundColor": "rgb(252, 255, 251)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "rgb(204, 227, 210)",
+            "alpha": 255,
+            "maxChannelDelta": 48
+          },
+          "cursorOutline": {
+            "color": "rgb(27, 53, 41)",
+            "width": "2px",
+            "style": "solid",
+            "alpha": 255,
+            "maxChannelDelta": 225
+          }
+        },
+        "packaged-pick-date-suggestions.png": {
+          "backgroundColor": "rgb(252, 255, 251)",
+          "alpha": 255,
+          "highlight": {
+            "backgroundColor": "rgb(204, 227, 210)",
+            "alpha": 255,
+            "maxChannelDelta": 48
+          }
+        }
+      },
+      "accessibility": {
+        "expression": {
+          "active": "Mon, Nov 9, 2026, 10:00 AM",
+          "selected": false
+        },
+        "calendar": {
+          "active": "Tuesday, November 10, 2026",
+          "activeSelected": false,
+          "selected": "Monday, November 9, 2026"
+        },
+        "presets": {
+          "active": [
+            "No Date",
+            "Now Sun, Nov 8, 2026, 7:48 AM",
+            "No Date"
+          ],
+          "selected": "No Date"
+        }
+      },
+      "actualCallbacks": {
+        "afterCancel": 2,
+        "afterTomorrow": 3,
+        "afterNoDate": 4
+      },
+      "processObservations": {
+        "consumer": 34,
+        "supervisor": 30
+      }
+    }
+  ],
+  "wholeGoalComplete": false
+}
