@@ -1,0 +1,457 @@
+{
+  "schema": "tockteam-saved-menu-manifest-comparison/v1",
+  "product": {
+    "head": "5b8a55c8494fa753d5fc465b012aaf48ccfe9dfd",
+    "parent": "08115e9dbae45061db432e873b1a010058d9bb9f",
+    "files": [
+      {
+        "name": "src/user-raycast-install.ts",
+        "sha256": "57b7aecd91757aff36d25bced9a4df3a38fac4dc99edc8d4d844aab5cdd1a4fc"
+      },
+      {
+        "name": "tests/user-raycast-desktop-menus.test.ts",
+        "sha256": "c78abaf4d6a47fbce2dd5eb4f75f8da75bc9a2118f624508a9294954236df492"
+      }
+    ]
+  },
+  "resourcePreflight": {
+    "diskBytesMin": 12884901888,
+    "availableBytesMin": 4294967296,
+    "freeBytesMin": 536870912
+  },
+  "scope": {
+    "stagedNodeVersion": "v24.20.0",
+    "installations": 64,
+    "warmupIterationsPerVariant": 1,
+    "measuredIterationsPerVariant": 7,
+    "realSavedMenuRestoreController": true,
+    "nativeReaderAndButtons": "simulated",
+    "signedElectronRun": false
+  },
+  "probeCommand": "test \"$(/usr/sbin/sysctl -n vm.page_free_count)\" -ge 32768 && test \"$(/usr/bin/vm_stat | /usr/bin/awk '/Pages free:|Pages inactive:|Pages speculative:/ { gsub(/[^0-9]/,\"\",$0); n+=$0 } END {print n}')\" -ge 262144 && /usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --input-type=module < .beads/reports/launcher-saved-menu-manifest-reuse/probe.mjs",
+  "baseline": {
+    "version": "v24.20.0",
+    "cleanup": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "28ddc365c4b1978760792a1300117c1ec067c466082dcf93e3380cb121b3dacd",
+      "files": 8643,
+      "directories": 197,
+      "bytes": 907877,
+      "symlinks": 0
+    },
+    "measurements": [
+      {
+        "measures": {
+          "catalogBefore": 14.582542000000103,
+          "planning": 22.62291500000174,
+          "revisionAndSelection": 13.688208999999915,
+          "savedStateAndIdentity": 23.63091600000007,
+          "catalogAfterAndController": 14.916250000000218,
+          "simulatedPort": 0.2725429999982225,
+          "finalBeforePublication": 89.71337500000027,
+          "restoreAndCloseWall": 293.5037919999995
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 16.372457999999824,
+          "planning": 23.649626000000353,
+          "revisionAndSelection": 15.39416699999947,
+          "savedStateAndIdentity": 25.749582999999802,
+          "catalogAfterAndController": 14.561209000000417,
+          "simulatedPort": 0.23662400000011985,
+          "finalBeforePublication": 95.96366699999999,
+          "restoreAndCloseWall": 318.5208329999996
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 13.874667000000045,
+          "planning": 21.0726250000007,
+          "revisionAndSelection": 11.392249999999876,
+          "savedStateAndIdentity": 23.84412499999962,
+          "catalogAfterAndController": 14.884334000000308,
+          "simulatedPort": 0.19141599999966274,
+          "finalBeforePublication": 85.25941700000021,
+          "restoreAndCloseWall": 297.96199999999953
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 14.013291999999637,
+          "planning": 22.377666000001227,
+          "revisionAndSelection": 11.620374999999513,
+          "savedStateAndIdentity": 22.356834000000163,
+          "catalogAfterAndController": 14.027749999999287,
+          "simulatedPort": 0.11204199999883713,
+          "finalBeforePublication": 84.50795899999866,
+          "restoreAndCloseWall": 286.7883329999995
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 13.923749999999927,
+          "planning": 20.18145800000093,
+          "revisionAndSelection": 11.738750000000437,
+          "savedStateAndIdentity": 24.244791999999507,
+          "catalogAfterAndController": 13.639499999999316,
+          "simulatedPort": 0.10433399999965332,
+          "finalBeforePublication": 83.83258399999977,
+          "restoreAndCloseWall": 281.2124590000003
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 13.487500000001091,
+          "planning": 20.926833000001352,
+          "revisionAndSelection": 11.407499999999345,
+          "savedStateAndIdentity": 22.28179199999977,
+          "catalogAfterAndController": 13.876500000000306,
+          "simulatedPort": 0.07641699999840057,
+          "finalBeforePublication": 82.05654200000026,
+          "restoreAndCloseWall": 274.18924999999945
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 14.007332999999562,
+          "planning": 19.771247999999105,
+          "revisionAndSelection": 11.150417000000743,
+          "savedStateAndIdentity": 21.981291999998575,
+          "catalogAfterAndController": 13.555958000000828,
+          "simulatedPort": 0.10425200000099721,
+          "finalBeforePublication": 80.57049999999981,
+          "restoreAndCloseWall": 275.83200000000033
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 14.01141600000119,
+          "planning": 21.02341599999636,
+          "revisionAndSelection": 12.789415999999619,
+          "savedStateAndIdentity": 24.910499999999956,
+          "catalogAfterAndController": 13.719750000000204,
+          "simulatedPort": 0.08341800000380317,
+          "finalBeforePublication": 86.53791600000113,
+          "restoreAndCloseWall": 278.55624999999964
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 256,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      }
+    ]
+  },
+  "after": {
+    "version": "v24.20.0",
+    "cleanup": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "f013144d618e8cf6f2459e340101da7e4725fdea7b4600723cfbd1da2346261d",
+      "files": 8643,
+      "directories": 197,
+      "bytes": 907877,
+      "symlinks": 0
+    },
+    "measurements": [
+      {
+        "measures": {
+          "catalogBefore": 15.854500000000371,
+          "planning": 24.911206000000675,
+          "revisionAndSelection": 14.650375000000167,
+          "savedStateAndIdentity": 19.769374999999854,
+          "catalogAfterAndController": 14.765957999999955,
+          "simulatedPort": 0.2839609999991808,
+          "finalBeforePublication": 90.2353750000002,
+          "restoreAndCloseWall": 305.0392089999996
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 14.03045900000052,
+          "planning": 20.846416999999747,
+          "revisionAndSelection": 11.129832999999962,
+          "savedStateAndIdentity": 19.214582999999948,
+          "catalogAfterAndController": 14.40441699999974,
+          "simulatedPort": 0.22670800000014424,
+          "finalBeforePublication": 79.85241700000006,
+          "restoreAndCloseWall": 273.2627080000002
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 14.183582999999999,
+          "planning": 19.870334000002003,
+          "revisionAndSelection": 10.855916999999863,
+          "savedStateAndIdentity": 19.651833000000806,
+          "catalogAfterAndController": 13.86658399999942,
+          "simulatedPort": 0.18562399999791523,
+          "finalBeforePublication": 78.61387500000001,
+          "restoreAndCloseWall": 269.2186249999995
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 14.092542000000321,
+          "planning": 19.47203999999965,
+          "revisionAndSelection": 14.545250000000124,
+          "savedStateAndIdentity": 18.3453329999993,
+          "catalogAfterAndController": 14.095084000000497,
+          "simulatedPort": 0.0725430000002234,
+          "finalBeforePublication": 80.62279200000012,
+          "restoreAndCloseWall": 273.0520830000005
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 13.789166999998997,
+          "planning": 19.962208000000828,
+          "revisionAndSelection": 11.316792000001442,
+          "savedStateAndIdentity": 18.75262499999917,
+          "catalogAfterAndController": 14.113916000000245,
+          "simulatedPort": 0.10187499999847205,
+          "finalBeforePublication": 78.03658299999915,
+          "restoreAndCloseWall": 271.0471669999988
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 13.767125000000306,
+          "planning": 19.70558300000266,
+          "revisionAndSelection": 12.22925000000032,
+          "savedStateAndIdentity": 18.304665999999997,
+          "catalogAfterAndController": 14.413167000000612,
+          "simulatedPort": 0.07170899999618996,
+          "finalBeforePublication": 78.49150000000009,
+          "restoreAndCloseWall": 266.20616699999846
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 13.744500000000698,
+          "planning": 19.51383099999839,
+          "revisionAndSelection": 10.972667000000001,
+          "savedStateAndIdentity": 18.711499999999432,
+          "catalogAfterAndController": 14.414666999999099,
+          "simulatedPort": 0.0985850000015489,
+          "finalBeforePublication": 77.45574999999917,
+          "restoreAndCloseWall": 268.62425000000076
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      },
+      {
+        "measures": {
+          "catalogBefore": 13.92370800000026,
+          "planning": 19.42924999999741,
+          "revisionAndSelection": 10.938249999999243,
+          "savedStateAndIdentity": 19.690958000001046,
+          "catalogAfterAndController": 14.011833000000479,
+          "simulatedPort": 0.07520900000235997,
+          "finalBeforePublication": 78.0692080000008,
+          "restoreAndCloseWall": 267.25004199999967
+        },
+        "receiptOpens": {
+          "catalog.v1.json": 256,
+          "member.v1.json": 128,
+          "selection.json": 64,
+          "trust.json": 64,
+          "menu-commands.v1.json": 64
+        },
+        "manifestParses": 64,
+        "wireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+      }
+    ]
+  },
+  "comparison": {
+    "catalogBefore": [
+      14.007332999999562,
+      13.92370800000026
+    ],
+    "planning": [
+      21.02341599999636,
+      19.70558300000266
+    ],
+    "revisionAndSelection": [
+      11.620374999999513,
+      11.129832999999962
+    ],
+    "savedStateAndIdentity": [
+      23.84412499999962,
+      18.75262499999917
+    ],
+    "catalogAfterAndController": [
+      13.876500000000306,
+      14.113916000000245
+    ],
+    "simulatedPort": [
+      0.10433399999965332,
+      0.0985850000015489
+    ],
+    "finalBeforePublication": [
+      84.50795899999866,
+      78.49150000000009
+    ],
+    "restoreAndCloseWall": [
+      281.2124590000003,
+      269.2186249999995
+    ]
+  },
+  "verification": {
+    "focusedRedGreen": {
+      "command": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern 'readSavedMenuBatch parses each authenticated final restore manifest once per installation' tests/user-raycast-desktop-menus.test.ts",
+      "before": {
+        "exitCode": 1,
+        "output": "✖ readSavedMenuBatch parses each authenticated final restore manifest once per installation (170.935833ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 269.118709\n\n✖ failing tests:\n\ntest at tests/user-raycast-desktop-menus.test.ts:108:1\n✖ readSavedMenuBatch parses each authenticated final restore manifest once per installation (170.935833ms)\n  AssertionError [ERR_ASSERTION]: The final authenticated snapshot parses each installation manifest once\n  + actual - expected\n  \n    [\n  +   4,\n  +   4\n  -   1,\n  -   1\n    ]\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-desktop-menus.test.ts:146:12)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ 4, 4 ],\n    expected: [ 1, 1 ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "after": {
+        "exitCode": 0,
+        "output": "✔ readSavedMenuBatch parses each authenticated final restore manifest once per installation (170.576375ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 269.840042\n"
+      }
+    },
+    "suite": {
+      "command": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' TMPDIR=\"$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)\" LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-desktop-menus.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-install.test.ts tests/user-raycast-install-selection.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-launch-input.test.ts tests/user-raycast-launch-context.test.ts tests/user-raycast-launch.test.ts tests/trusted-raycast-artifact-admission.test.ts",
+      "exitCode": 0,
+      "passed": 160,
+      "failed": 0,
+      "skipped": 8,
+      "firstRun": "Omitting TMPDIR failed the macOS /var alias fixture precondition. The passing run supplies DARWIN_USER_TEMP_DIR."
+    },
+    "typecheck": {
+      "command": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0
+    }
+  }
+}
