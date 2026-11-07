@@ -1,0 +1,141 @@
+{
+  "schema": "descriptor-cache-setup-comparison-profile-terminal-review/v1",
+  "currentHead": "4465c26faf8cb349e1c6741b619ddf4f9d72a73b",
+  "profileParentHead": "151988fbab123f49f50147bea6f6e573bf1fd8e3",
+  "admissionPin": {
+    "name": "descriptor-cache-setup-comparison-profile-terminal-admission-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-terminal-admission-03.json",
+    "bytes": 22623,
+    "sha256": "4a805a5dc9709aa4160c1abad32a30ec4f37cd9b8ff3c4dcbf3bd3352a1cdce6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525715855",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22623",
+      "mtimeNs": "1794033793486509312",
+      "ctimeNs": "1794033793486509312"
+    }
+  },
+  "reportPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-bulk-policy-full-profile-4465c26f/report.md",
+    "bytes": 2852,
+    "sha256": "5ba68323541cd886c556e19bcc8094a068ba551245be41dc81cb508f6741c8c0"
+  },
+  "manifestPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-bulk-policy-full-profile-4465c26f/manifest.json",
+    "bytes": 8877,
+    "sha256": "5ae8acb113a1978d0affc9cdee0a32d1b836f88b0fbabb9062b01c5cd96bd637",
+    "listedBodies": 49,
+    "exportedFilesIncludingManifest": 50,
+    "gitBodyBytes": 622431
+  },
+  "verifiedScope": {
+    "scopeId": "03",
+    "sha256": "d1b726c20692952327adc2a64b01c9dd3ecfbffe122ec0aa65afb5f777092db6",
+    "runDirectory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex",
+    "noReplay": true,
+    "singleAuthorizedRun": true
+  },
+  "verifiedEvidence": {
+    "rawResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-bulk-policy-full-profile-4465c26f/evidence/comparison-result.json",
+      "bytes": 9073,
+      "sha256": "8ac09900053caf650e173834e7248ed7af2510a378e09ab9ba2556351d28ea76",
+      "savedBeforeAssessment": true,
+      "controlsAtSaveResultSaved": false,
+      "parsedRowsMatchedCollectedRows": true,
+      "completedCases": 9
+    },
+    "assessment": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-bulk-policy-full-profile-4465c26f/evidence/comparison-assessment.json",
+      "bytes": 1461,
+      "sha256": "abaad7e6f7c5829ba39b4e633e622b938bad4188f001187de14d621b5b7c641c",
+      "rawReceiptMatches": true,
+      "controlsResultSaved": true,
+      "evaluated": true,
+      "materialGain": true
+    },
+    "lifecycle": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-bulk-policy-full-profile-4465c26f/evidence/parent-lifecycle.json",
+      "bytes": 16941,
+      "sha256": "35bd6e7e44a7aaea8bc52932353c976c984023502def368588fe2e9cde7e4348",
+      "childExit": {
+        "code": 0,
+        "signal": null
+      },
+      "childClose": {
+        "code": 0,
+        "signal": null
+      },
+      "outerToolExit": 0,
+      "outerToolRetired": true,
+      "checkpointSequences": "0..18",
+      "acknowledgements": 19,
+      "childResourceRows": 610,
+      "childResourceRowsPassed": 610,
+      "parentResourceChecks": 2,
+      "fixtureRemoved": true,
+      "temporaryRemoved": true,
+      "noSignals": true,
+      "cleanupFailures": 0
+    },
+    "setupPolicy": {
+      "thresholdBytes": 1048576,
+      "attempts": 22203,
+      "returnedUndefined": 22203,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "sealedLedgerUnchanged": true
+    },
+    "native": {
+      "digestCalls": 32,
+      "threadsPerCall": 4,
+      "threadsJoinedPerCall": 4,
+      "timedMaxCallMs": 11.175875000015367
+    },
+    "profile": {
+      "parityCases": 3,
+      "timedCases": 9,
+      "restores": 12,
+      "buttonsPerRestore": 64,
+      "simulatedControllersClosed": 768,
+      "medians": {
+        "currentNode": {
+          "wallMs": 1360.2045,
+          "maxEventLoopGapMs": 641.941292
+        },
+        "batchedNode": {
+          "wallMs": 1343.678833,
+          "maxEventLoopGapMs": 643.842458
+        },
+        "batchedNativeFour": {
+          "wallMs": 1114.098209,
+          "maxEventLoopGapMs": 411.702042
+        }
+      },
+      "allMatchedRoundsImprovedWallAndGap": true
+    },
+    "stdoutReconstruction": {
+      "manifestPath": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-bulk-policy-full-profile-4465c26f/evidence/child-stdout-parts.json",
+      "parts": 5,
+      "concatenatedSha256": "a4b21b9450d2b00a7393e122897f564267f914ceb09646a52a7f2889de46d8a3",
+      "equalsOriginalLogSha256": true
+    }
+  },
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "disposition": "ACCEPT_FINITE_EXPERIMENT",
+  "wholeGoalComplete": false,
+  "limits": [
+    "One private Node controller profile on the exact setup-treated fixture; this is not a GUI or production result.",
+    "The run does not establish that the setup policy caused any resource outcome or measure OS cache residency or eviction.",
+    "Production behavior, the earlier packaged restore pause, and overall acceptance remain open.",
+    "No tests, profile execution, target imports, or live/retired actor queries were performed by this reviewer."
+  ]
+}

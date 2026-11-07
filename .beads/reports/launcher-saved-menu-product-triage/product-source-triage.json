@@ -1,0 +1,479 @@
+{
+  "schema": "saved-menu-product-pause-source-triage/v1",
+  "head": "4465c26faf8cb349e1c6741b619ddf4f9d72a73b",
+  "report": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-bulk-policy-full-profile-4465c26f/report.md",
+  "profileAdmission": {
+    "name": "descriptor-cache-setup-comparison-profile-terminal-admission-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-terminal-admission-03.json",
+    "bytes": 22623,
+    "sha256": "4a805a5dc9709aa4160c1abad32a30ec4f37cd9b8ff3c4dcbf3bd3352a1cdce6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525715855",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22623",
+      "mtimeNs": "1794033793486509312",
+      "ctimeNs": "1794033793486509312"
+    }
+  },
+  "disposition": "SOURCE_FEASIBILITY_ONLY_NO_PRODUCT_INTEGRATION_OR_RUNTIME_AUTHORITY",
+  "completedPrivateEvidence": {
+    "rows": 9,
+    "materialGain": true,
+    "currentNodeMedianGapMs": 641.9412920000032,
+    "nativeFourMedianGapMs": 411.702042000019,
+    "nativeMedianWallMs": 1114.0982089999598,
+    "observer": "Private fixed Node controller and simulated native menu ports; not packaged Electron or visible freeze."
+  },
+  "product": {
+    "main": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/main.ts",
+        "bytes": 320528,
+        "sha256": "ae6aadc5776306e1e1b39016e3ec7777056d854e19ba75a3f662c9da0c543ddd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "235488532",
+          "uid": "501",
+          "mode": "33188",
+          "size": "320528",
+          "mtimeNs": "1793972611060495445",
+          "ctimeNs": "1793972611060495445"
+        }
+      },
+      "anchors": [
+        {
+          "line": 2567,
+          "anchor": "const trustedCandidateRoot ="
+        },
+        {
+          "line": 2710,
+          "anchor": "userRaycastDesktopMenu = createUserRaycastDesktopMenus"
+        },
+        {
+          "line": 5116,
+          "anchor": "function restoreUserRaycastMenus()"
+        }
+      ]
+    },
+    "desktop": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+        "bytes": 7430,
+        "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+        "identity": {
+          "dev": "16777234",
+          "ino": "393511786",
+          "uid": "501",
+          "mode": "33188",
+          "size": "7430",
+          "mtimeNs": "1793325353795358195",
+          "ctimeNs": "1793325353795358195"
+        }
+      },
+      "anchors": [
+        {
+          "line": 41,
+          "anchor": "restore: async"
+        },
+        {
+          "line": 47,
+          "anchor": "for (const item of options.catalog.iterateSavedMenuSnapshots())"
+        },
+        {
+          "line": 66,
+          "anchor": "Only button-bearing targets need a final fresh read"
+        },
+        {
+          "line": 73,
+          "anchor": "value = options.catalog.savedMenuSnapshot"
+        },
+        {
+          "line": 85,
+          "anchor": "for (const item of verified)"
+        }
+      ]
+    },
+    "catalog": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+        "bytes": 22445,
+        "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "384487730",
+          "uid": "501",
+          "mode": "33188",
+          "size": "22445",
+          "mtimeNs": "1793364340943974213",
+          "ctimeNs": "1793364340943974213"
+        }
+      },
+      "anchors": [
+        {
+          "line": 171,
+          "anchor": "savedMenuSnapshot(id: string)"
+        },
+        {
+          "line": 173,
+          "anchor": "if (snapshot) this.assertNamespace"
+        }
+      ]
+    },
+    "install": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+        "bytes": 62476,
+        "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+        "identity": {
+          "dev": "16777234",
+          "ino": "400078741",
+          "uid": "501",
+          "mode": "33188",
+          "size": "62476",
+          "mtimeNs": "1793364340943653851",
+          "ctimeNs": "1793364340943653851"
+        }
+      },
+      "anchors": [
+        {
+          "line": 53,
+          "anchor": "export function readFiles"
+        },
+        {
+          "line": 91,
+          "anchor": "export function digestFiles"
+        },
+        {
+          "line": 178,
+          "anchor": "private inspectSnapshot"
+        },
+        {
+          "line": 413,
+          "anchor": "savedMenuSnapshot(): UserRaycastSavedMenuSnapshot"
+        }
+      ]
+    },
+    "reader": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts",
+        "bytes": 9626,
+        "sha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496125",
+          "uid": "501",
+          "mode": "33188",
+          "size": "9626",
+          "mtimeNs": "1792382137286792797",
+          "ctimeNs": "1792382137286792797"
+        }
+      },
+      "anchors": [
+        {
+          "line": 29,
+          "anchor": "export function readTrustedRaycastFileSnapshot"
+        },
+        {
+          "line": 23,
+          "anchor": "O_NOFOLLOW"
+        },
+        {
+          "line": 39,
+          "anchor": "stat.dev !== selected.dev"
+        },
+        {
+          "line": 48,
+          "anchor": "const current = lstatSync"
+        }
+      ]
+    },
+    "modes": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts",
+        "bytes": 4034,
+        "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+        "identity": {
+          "dev": "16777234",
+          "ino": "471147490",
+          "uid": "501",
+          "mode": "33188",
+          "size": "4034",
+          "mtimeNs": "1792437172236171283",
+          "ctimeNs": "1792437172236171283"
+        }
+      },
+      "anchors": [
+        {
+          "line": 5,
+          "anchor": "class UserRaycastFiles"
+        }
+      ]
+    },
+    "nativeBuild": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-menu-build.mjs",
+        "bytes": 2122,
+        "sha256": "2635f89cd57f955f35e59642009eede8beb419612d985a9976aaa0a567c894d6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "388964793",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2122",
+          "mtimeNs": "1792462741418793127",
+          "ctimeNs": "1792462741418793127"
+        }
+      },
+      "anchors": [
+        {
+          "line": 11,
+          "anchor": "export async function buildUserRaycastMacMenu"
+        },
+        {
+          "line": 16,
+          "anchor": "node_api.h"
+        },
+        {
+          "line": 22,
+          "anchor": "'arm64', '-arch', 'x86_64'"
+        }
+      ]
+    },
+    "nativeMenu": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+        "bytes": 33822,
+        "sha256": "04b6e9ef3047360d81799848231ec3e7c52f84ffed5b01abc5c5062647c41413",
+        "identity": {
+          "dev": "16777234",
+          "ino": "388964512",
+          "uid": "501",
+          "mode": "33188",
+          "size": "33822",
+          "mtimeNs": "1793950473144815092",
+          "ctimeNs": "1793950473144815092"
+        }
+      },
+      "anchors": [
+        {
+          "line": 458,
+          "anchor": "NAPI_MODULE_INIT()"
+        }
+      ]
+    },
+    "nativeMenuLoader": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-mac-menu.ts",
+        "bytes": 1303,
+        "sha256": "61c8e031d5bb35c8f6cdb7b8eb79ecd6a0a52e39daa99972605eb884ea180139",
+        "identity": {
+          "dev": "16777234",
+          "ino": "388964922",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1303",
+          "mtimeNs": "1792426348700870347",
+          "ctimeNs": "1792426348700870347"
+        }
+      },
+      "anchors": [
+        {
+          "line": 7,
+          "anchor": "export function createUserRaycastMacMenu"
+        }
+      ]
+    },
+    "candidateRoot": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-paths.ts",
+        "bytes": 1577,
+        "sha256": "f5b4685c5313c88796c7d63638db4eec68314fc7043ea2a8df4a7b5aded9d3e8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "176496161",
+          "uid": "501",
+          "mode": "33188",
+          "size": "1577",
+          "mtimeNs": "1789280980342868462",
+          "ctimeNs": "1789280980342868462"
+        }
+      },
+      "anchors": [
+        {
+          "line": 12,
+          "anchor": "export function trustedRaycastCandidateRoot"
+        }
+      ]
+    },
+    "package": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/package.json",
+        "bytes": 12397,
+        "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+        "identity": {
+          "dev": "16777234",
+          "ino": "443833219",
+          "uid": "501",
+          "mode": "33188",
+          "size": "12397",
+          "mtimeNs": "1792803285091196058",
+          "ctimeNs": "1792803285091196058"
+        }
+      },
+      "anchors": [
+        {
+          "line": 153,
+          "anchor": "\"electron\": \"42.3.0\""
+        },
+        {
+          "line": 171,
+          "anchor": "\"asarUnpack\""
+        },
+        {
+          "line": 50,
+          "anchor": "\"dist/user-raycast/**\""
+        },
+        {
+          "line": 209,
+          "anchor": "\"node-runtime/**/*\""
+        }
+      ]
+    },
+    "tests": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-desktop-menus.test.ts",
+        "bytes": 24504,
+        "sha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
+        "identity": {
+          "dev": "16777234",
+          "ino": "393511994",
+          "uid": "501",
+          "mode": "33188",
+          "size": "24504",
+          "mtimeNs": "1793325480341347754",
+          "ctimeNs": "1793325480341347754"
+        }
+      },
+      "anchors": [
+        {
+          "line": 115,
+          "anchor": "malformed saved menu state at final authorization"
+        },
+        {
+          "line": 193,
+          "anchor": "a live menu accepted during restoration"
+        },
+        {
+          "line": 227,
+          "anchor": "['disable', 'digest', 'launch']"
+        }
+      ]
+    }
+  },
+  "research": {
+    "rawHash": {
+      "pin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash.cc",
+        "bytes": 12053,
+        "sha256": "63c98f6e78caaa290209dcd63dfc6fbdb695b602e10bd29aea271d56e5afa5ad",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521199876",
+          "uid": "501",
+          "mode": "33188",
+          "size": "12053",
+          "mtimeNs": "1793468392984512828",
+          "ctimeNs": "1793468392984512828"
+        }
+      },
+      "anchors": [
+        {
+          "line": 2,
+          "anchor": "No product integration, stable ABI"
+        },
+        {
+          "line": 36,
+          "anchor": "std::shared_ptr<v8::BackingStore>"
+        },
+        {
+          "line": 251,
+          "anchor": "NODE_MODULE_CONTEXT_AWARE"
+        }
+      ]
+    },
+    "nativePort": {
+      "pin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-native.mjs",
+        "bytes": 6132,
+        "sha256": "f0c255f9d098cb39b60cc8ff9753269e005994f16ea81fbbefeaaa06630febfb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521526736",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6132",
+          "mtimeNs": "1793495624522393630",
+          "ctimeNs": "1793495624522393630"
+        }
+      },
+      "anchors": [
+        {
+          "line": 25,
+          "anchor": "get(backing.resizable, buffer)"
+        },
+        {
+          "line": 25,
+          "anchor": "Require fixed ordinary byte storage"
+        },
+        {
+          "line": 69,
+          "anchor": "createSavedMenuNativeHashBackend"
+        }
+      ]
+    },
+    "nodeApiHeader": {
+      "pin": {
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api.h",
+        "bytes": 33158,
+        "sha256": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788",
+        "identity": {
+          "dev": "16777234",
+          "ino": "469485803",
+          "uid": "501",
+          "mode": "33188",
+          "size": "33158",
+          "mtimeNs": "1787733581000000000",
+          "ctimeNs": "1792374336720307372"
+        }
+      },
+      "anchors": [
+        {
+          "line": 464,
+          "anchor": "napi_get_typedarray_info"
+        },
+        {
+          "line": 613,
+          "anchor": "napi_is_detached_arraybuffer"
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Production restore and actual AppKit menu creation are owned by Electron main. The shipped source pins Electron 42.3.0 and includes dist/user-raycast in its unpacked resources; a bundled standalone Node runtime is separate.",
+    "The experiment hash binary is tied to staged Node/V8 and exports a fault-control entry in addition to digestJobs. It is not an approved shipped-runtime artifact. The existing AppKit addon build shows a first-party Node-API pattern, not hash addon compatibility.",
+    "The private batch preserves full-byte descriptor checks and file-mode framing, but the matched native result still leaves a median maximum gap near 412 ms. It does not partition the remaining cost or establish a production result."
+  ],
+  "next": [
+    "Design a same-tool attribution pass for the final synchronous section: bounded file walk/read, digest framing/hash, decision/state/namespace, and controller publication. Keep nested spans non-additive and avoid any await between final authentication and publication. Separate simulated CPU evidence from actual packaged native behavior.",
+    "In parallel evaluate a narrowly scoped first-party Node-API digest candidate against exact packaged runtime and build constraints. Confirm proxy, shared/resizable/detached backing, stable input lifetime, original framing, joined worker and error contracts rather than assuming the current private V8 module or staged headers suffice.",
+    "Use the existing public restore tests as regression anchors for stale digest/launch/disable, malformed or absent saved state, live accepted menu dedupe, final no-yield, same reader/mode instance and cleanup. Define missing regressions and exact production launch/fidelity scope before changing code.",
+    "If performance acceptance still requires a different architecture, keep fresh full-byte authority, command/namespace/trust/state checks and all-or-nothing publication. Do not introduce persistent digest authority, weaken identity checks, or reuse a private fixture setup treatment on user files."
+  ],
+  "noCodeChanged": true,
+  "noBuildOrAppRun": true,
+  "noPrivateProfileReplay": true,
+  "productPauseResolved": false,
+  "wholeGoalComplete": false
+}
