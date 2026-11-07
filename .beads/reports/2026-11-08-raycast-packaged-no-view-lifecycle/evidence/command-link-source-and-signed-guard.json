@@ -1,0 +1,47 @@
+{
+  "sourceRevision": "6ee9da71963ebb077788d8b48abbde1066800475",
+  "tests": [
+    "tests/user-raycast-deep-link-main.test.ts",
+    "tests/user-raycast-deep-link-child.test.ts",
+    "tests/user-raycast-deep-link-queue.test.ts"
+  ],
+  "scope": "Staged Node 24.20.0 with first-party children and fake Desktop windows, dialog, menu presentation and OS ingress effects.",
+  "red": {
+    "total": 33,
+    "pass": 27,
+    "fail": 4,
+    "cancelled": 2,
+    "exit": 1,
+    "reason": "VM lacked the current Desktop dialog wrapper."
+  },
+  "partial": {
+    "total": 33,
+    "pass": 32,
+    "fail": 1,
+    "exit": 1,
+    "reason": "Extracted menu setup lacked its lexical menuNativePath."
+  },
+  "green": {
+    "total": 33,
+    "pass": 33,
+    "fail": 0,
+    "cancelled": 0,
+    "exit": 0,
+    "reportedGroupRetirements": 3,
+    "reportedOwnedFixtureRemovals": 3,
+    "typesExit": 0
+  },
+  "signedMainRead": {
+    "receipt": "ae02db27a52aa4ed173dc2fb7b10c34a3895d94f7407e59ec0c974b2cf0e46b0",
+    "archive": "79380f7e6070f5d0afb66329e9822d8bdc280027dd5c1d40b7ba25e09a94a2d4",
+    "main": "e0ec2a99c49b57186d3e1ff0e1ffe19f481cd7820f793c4f759049f8aae85724",
+    "checks": {
+      "guardedDispatch": true,
+      "guardedFailureEffects": true,
+      "authenticatedFirstUseDeniesEffects": true,
+      "firstUseSuppressesProtocolRegistration": true
+    },
+    "appLaunched": false
+  },
+  "finiteStatus": "Source real-child and owner consent verified. The signed private app uses authenticated installed first-use and that guard suppresses cold link dispatch. OS link registration and installed acceptance stay open."
+}

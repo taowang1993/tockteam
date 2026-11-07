@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "name": "no-view-lifecycle-packaged-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/no-view-lifecycle-packaged-launch-scope-01.json",
+    "bytes": 21883,
+    "sha256": "8faef23c57d458a74b6b9aaba82913c2674640d479f2da6f889b8729be47c22b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526319289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21883",
+      "mtimeNs": "1794073010864427023",
+      "ctimeNs": "1794073010864427023"
+    }
+  },
+  "launchGo": true,
+  "materialFindings": 0,
+  "reviewer": "independent selection_application_review",
+  "reviewReferences": [
+    "TockLauncher",
+    "Architecture",
+    "TockTutor"
+  ],
+  "checks": "Exact UI target and consent-free fixture, no history entry, real scheduled opt-in, timed start and outcome, two retired children, reuse of authorized inactive launch and cleanup gates. Source and scope review only."
+}

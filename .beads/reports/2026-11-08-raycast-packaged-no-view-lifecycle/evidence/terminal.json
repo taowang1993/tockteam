@@ -1,0 +1,148 @@
+{
+  "schema": "raycast-no-view-lifecycle-terminal/v1",
+  "scope": {
+    "name": "no-view-lifecycle-packaged-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/no-view-lifecycle-packaged-launch-scope-01.json",
+    "bytes": 21883,
+    "sha256": "8faef23c57d458a74b6b9aaba82913c2674640d479f2da6f889b8729be47c22b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526319289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21883",
+      "mtimeNs": "1794073010864427023",
+      "ctimeNs": "1794073010864427023"
+    }
+  },
+  "claim": {
+    "name": "no-view-lifecycle-packaged-claim-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/no-view-lifecycle-packaged-claim-01.json",
+    "bytes": 1585,
+    "sha256": "3926971aa31157ccfb6a2ca094af104672542db9543bae21acffa2c20f263c9d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526319403",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1585",
+      "mtimeNs": "1794073198728725233",
+      "ctimeNs": "1794073198728725233"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-no-view-lifecycle-supervision.noindex-3a97XZ/supervisor-result.json",
+    "bytes": 25325,
+    "sha256": "6aca91357667175714ff4923c7441d39b004e986e35ea6e8407fa086cf22d64f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526324104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25325",
+      "mtimeNs": "1794073404273641268",
+      "ctimeNs": "1794073404273641268"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-Cpm8mq/result.json",
+    "bytes": 38255,
+    "sha256": "d63d6703ae0aa0e606e7004a6d911511a35f0bc15e69c3c0f94daf2c197bce1a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526324103",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38255",
+      "mtimeNs": "1794073404081954298",
+      "ctimeNs": "1794073404081954298"
+    }
+  },
+  "observed": {
+    "root": "/private/tmp/raycast-packaged-desktop.noindex-Cpm8mq",
+    "rootIdentity": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-Cpm8mq",
+      "dev": 16777234,
+      "ino": 526319539,
+      "uid": 501,
+      "mode": 16832
+    },
+    "output": "/private/tmp/raycast-packaged-desktop.noindex-Cpm8mq/unpublished",
+    "outputIdentity": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-Cpm8mq/unpublished",
+      "dev": 16777234,
+      "ino": 526319542,
+      "uid": 501,
+      "mode": 16832
+    },
+    "captures": [
+      {
+        "file": "packaged-no-view-fallback.png",
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-Cpm8mq/unpublished/packaged-no-view-fallback.png",
+        "bytes": 477167,
+        "sha256": "a07ab86aa6f511fba2fb11757bd2640a0779fb483edcefb7a26ccc6f5d598ebc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "526322243",
+          "uid": "501",
+          "mode": "33152",
+          "size": "477167",
+          "mtimeNs": "1794073299438967263",
+          "ctimeNs": "1794073299438967263"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      },
+      {
+        "file": "packaged-no-view-automatic-refresh.png",
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-Cpm8mq/unpublished/packaged-no-view-automatic-refresh.png",
+        "bytes": 551198,
+        "sha256": "d636b6a30cf1668a8bdfe0ea7288f85a1f7842de917eff78e90171965188795c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "526324054",
+          "uid": "501",
+          "mode": "33152",
+          "size": "551198",
+          "mtimeNs": "1794073365173536240",
+          "ctimeNs": "1794073365173536240"
+        },
+        "pixels": [
+          3024,
+          1898
+        ]
+      }
+    ],
+    "flow": {
+      "children": [
+        "86850:Sun Nov  8 01:41:39 2026",
+        "88098:Sun Nov  8 01:42:42 2026"
+      ],
+      "fallbackInputsVerified": true,
+      "historyInputsAbsent": true,
+      "noCommandView": true,
+      "automaticElapsedMs": 60793,
+      "lastRun": 1794073362559,
+      "backgroundInputsVerified": true,
+      "launcherFocusPreserved": true,
+      "explicitOffRetainedLastRun": true
+    },
+    "appClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "workerClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "appOwned": 79,
+    "supervisorOwned": 90,
+    "supervisorChildCorroborated": 2,
+    "handledDesktopIpcRejectionObserved": true
+  },
+  "passed": true,
+  "endedAt": "2026-11-07T17:43:24.501Z",
+  "wholeGoalComplete": false
+}
