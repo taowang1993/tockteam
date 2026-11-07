@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { lstatSync, mkdirSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
+import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 function pngChunk(type, data) {
@@ -196,7 +197,7 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
     assert.equal(await original.isEnabled(), true)
     phase('icon-editor-reset-original')
     await original.press('Enter')
-    await page.waitForFunction(async () => (await window.tockteamLauncher.userRaycastState()).extensionAppearance === null)
+    await waitForHostFunction(page, async () => (await window.tockteamLauncher.userRaycastState()).extensionAppearance === null)
     assert.equal(await original.isDisabled(), true, 'Use Original must disable after the reset is confirmed')
     const resetFocus = await focusEvidence(page)
     assert.deepEqual((await status()).extensionAppearance, null)
@@ -244,7 +245,7 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
   const star = editor.locator('button[data-symbol="star.fill"]')
   assert.equal(await star.count(), 1); await star.click()
   await editor.getByRole('button', { name: 'Color Red', exact: true }).click()
-  await page.waitForFunction(async () => {
+  await waitForHostFunction(page, async () => {
     const image = document.querySelector('[aria-label="Extension Icon"] img')
     if (!image || image.hidden || image.naturalWidth !== 80) return false
     try { await image.decode(); return true } catch { return false }
@@ -255,7 +256,7 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
   phase('icon-editor-save-red-disabled')
   const save = editor.getByRole('button', { name: 'Save Icon', exact: true })
   assert.equal(await save.isEnabled(), true); await save.press('Enter')
-  await page.waitForFunction(async () => JSON.stringify((await window.tockteamLauncher.userRaycastState()).extensionAppearance) === JSON.stringify({ symbol: 'star.fill', tint: 'red' }))
+  await waitForHostFunction(page, async () => JSON.stringify((await window.tockteamLauncher.userRaycastState()).extensionAppearance) === JSON.stringify({ symbol: 'star.fill', tint: 'red' }))
   assert.equal(await editor.locator('[role="alert"]:not([hidden])').count(), 0, 'Confirmed icon save has no errors')
   const savedFocus = await focusEvidence(page), savedPreviewHash = hash(Buffer.from(redPreview.source.slice('data:image/png;base64,'.length), 'base64'))
   assert.deepEqual((await status()).extensionAppearance, { symbol: 'star.fill', tint: 'red' })
@@ -270,7 +271,7 @@ export async function runIconEditorProof(page, { phase, shot, reopened = false }
   assertPixel(editorSamples[1].rgba, [255, 255, 255, 255], 'Saved preview screenshot center')
 
   await editor.getByRole('button', { name: 'Color Blue', exact: true }).click()
-  await page.waitForFunction(async () => {
+  await waitForHostFunction(page, async () => {
     const image = document.querySelector('[aria-label="Extension Icon"] img')
     if (!image || image.hidden || image.naturalWidth !== 80) return false
     try { await image.decode(); return document.querySelector('[aria-label="Extension Icon"] [aria-label="Color Blue"]')?.getAttribute('aria-pressed') === 'true' } catch { return false }
