@@ -1,0 +1,54 @@
+{
+  "head": "151a39e32139e97ea4c98c9a6509500cb04d10a7",
+  "baseline": "b16dfdd578277ad94893ea8f76d771703e378bc6",
+  "redGreen": {
+    "command": "TMPDIR=\"$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)\" /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern='readSavedMenuBatch joins two restore snapshots before same-turn publication' tests/user-raycast-desktop-menus.test.ts",
+    "red": {
+      "exitCode": 1,
+      "selected": 1,
+      "assertion": "Final admission shares the opening receipt and reopens it after each member",
+      "catalogOpens": 4,
+      "expected": 3
+    },
+    "green": {
+      "exitCode": 0,
+      "selected": 1,
+      "passed": 1
+    }
+  },
+  "faultControls": {
+    "command": "TMPDIR=\"$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)\" /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern='readSavedMenuBatch' tests/user-raycast-desktop-menus.test.ts",
+    "exitCode": 0,
+    "passed": 7
+  },
+  "focused": {
+    "command": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' TMPDIR=\"$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)\" LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-desktop-menus.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-install.test.ts tests/user-raycast-install-selection.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-launch-input.test.ts tests/user-raycast-launch-context.test.ts tests/user-raycast-launch.test.ts tests/trusted-raycast-artifact-admission.test.ts",
+    "exitCode": 0,
+    "passed": 162,
+    "skipped": 8,
+    "failed": 0
+  },
+  "types": {
+    "command": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "review": {
+    "materialFindings": 0,
+    "reviewers": [
+      "parent",
+      "independent"
+    ],
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ]
+  },
+  "comparison": {
+    "command": "set -euC\numask 077\ncatalog_work='/Users/taowang/projects/tockteam/.cache/raycast-catalog-receipts.noindex-ZJsxzR7L'\ntest \"$(/usr/sbin/sysctl -n vm.page_free_count)\" -ge 32768\ntest \"$(/usr/bin/vm_stat | /usr/bin/awk '/Pages free:|Pages inactive:|Pages speculative:/ { gsub(/[^0-9]/,\"\",$0); n+=$0 } END {print n}')\" -ge 262144\ntest \"$(/usr/bin/shasum -a 256 \"$catalog_work/probe.mjs\" | /usr/bin/awk '{print $1}')\" = '7a0569b40a77e7a711bd01f84f8f54d47fa2d65dcf3bd222a5e545ce52d510b4'\n/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' TMPDIR=\"$catalog_work\" LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --input-type=module - b16dfdd578277ad94893ea8f76d771703e378bc6 151a39e32139e97ea4c98c9a6509500cb04d10a7 '/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-6sqJpH/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node' < \"$catalog_work/probe.mjs\" > \"$catalog_work/comparison.json\" 2> \"$catalog_work/comparison.stderr\"\ntest ! -s \"$catalog_work/comparison.stderr\"\n/usr/bin/shasum -a 256 \"$catalog_work/comparison.json\"",
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "fixtureRemoved": true,
+    "electronAppLaunched": false
+  }
+}

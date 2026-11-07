@@ -1,0 +1,226 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash, randomUUID } from 'node:crypto'
+import fs, { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { createRequire, registerHooks, syncBuiltinESMExports } from 'node:module'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { performance } from 'node:perf_hooks'
+import { pathToFileURL } from 'node:url'
+import { captureRosterFixture, removeRosterFixture } from './scripts/user-raycast-roster-saved-state.mjs'
+
+const [baseline, candidate, nativePath] = process.argv.slice(2)
+assert.equal(process.argv.length, 5)
+assert.ok([baseline, candidate].every(value => /^[a-f0-9]{40}$/.test(value)))
+assert.equal(process.version, 'v24.20.0')
+const repo = realpathSync(process.cwd())
+const git = args => execFileSync('/usr/bin/git', ['-C', repo, ...args], { maxBuffer: 128 * 1024 })
+const checkCheckout = () => {
+  assert.equal(git(['rev-parse', 'HEAD']).toString().trim(), candidate)
+  assert.equal(git(['status', '--porcelain=v1', '--untracked-files=all']).toString(), '')
+}
+const paths = ['src/user-raycast-catalog.ts', 'src/user-raycast-desktop-menus.ts']
+checkCheckout()
+assert.deepEqual(git(['diff', '--name-only', baseline, candidate]).toString().trim().split('\n'), [
+  ...paths, 'tests/user-raycast-desktop-menus.test.ts',
+])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const pinNative = () => {
+  assert.equal(realpathSync(nativePath), nativePath)
+  const before = lstatSync(nativePath, { bigint: true })
+  assert.ok(before.isFile() && before.size === 1265680n)
+  const sha256 = hash(readFileSync(nativePath))
+  assert.equal(sha256, 'ce60f56f6695e5f70f94a5cea1169e8f3dba165635fd2c1ac17acc0e5668d9d8')
+  const after = lstatSync(nativePath, { bigint: true })
+  const pin = stat => [stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs].map(String)
+  assert.deepEqual(pin(before), pin(after))
+  return { path: nativePath, sha256, identity: pin(before) }
+}
+const native = pinNative()
+const addon = createRequire(join(repo, 'package.json'))(nativePath)
+assert.equal(addon.abiVersion, 6)
+assert.equal(typeof addon.readSavedMenuBatch, 'function')
+
+const declarations = new Map()
+const variants = Object.entries({ baseline, candidate }).map(([name, commit]) => ({
+  name, commit,
+  urls: paths.map(path => {
+    const source = git(['show', commit + ':' + path])
+    if (name === 'candidate') assert.deepEqual(source, readFileSync(join(repo, path)))
+    const url = pathToFileURL(join(repo, path)).href + '?saved-menu-proof=' + name
+    declarations.set(url, source)
+    return { url, path, sha256: hash(source) }
+  }),
+}))
+const loaded = new Set()
+const hook = registerHooks({ load(url, context, nextLoad) {
+  const source = declarations.get(url)
+  if (!source) return nextLoad(url, context)
+  assert.ok(!loaded.has(url))
+  loaded.add(url)
+  return { format: 'module-typescript', source, shortCircuit: true }
+} })
+try {
+  for (const variant of variants) {
+    const [catalog, controller] = await Promise.all(variant.urls.map(({ url }) => import(url)))
+    variant.Catalog = catalog.UserRaycastInstallCatalog
+    variant.createMenus = controller.createUserRaycastDesktopMenus
+  }
+} finally {
+  hook.deregister()
+}
+assert.equal(loaded.size, 4)
+
+const count = 64
+const root = join(realpathSync(tmpdir()), 'tockteam-user-raycast-roster-' + randomUUID() + '.noindex')
+const space = fs.statfsSync(dirname(root))
+assert.ok(space.bavail * space.bsize >= 12 * 1024 ** 3)
+mkdirSync(root, { mode: 0o700 })
+const owner = lstatSync(root, { bigint: true })
+const source = join(root, 'source-000')
+const catalogRoot = join(root, 'catalog')
+const legacyRoot = join(root, 'legacy')
+const catalogReceipt = join(catalogRoot, 'catalog.v1.json')
+const expectedTitles = []
+const memberReceipts = new Set()
+const originalOpen = fs.openSync
+let fixture, cleanup, active, wireSha256
+const rows = []
+try {
+  const seed = new variants[0].Catalog({ root: catalogRoot, legacyRoot })
+  mkdirSync(source, { mode: 0o700 })
+  const icon = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+Xq9sAAAAASUVORK5CYII=', 'base64')
+  writeFileSync(join(source, 'icon.png'), icon)
+  const commands = Array.from({ length: 125 }, (_, index) => ({
+    name: 'bench' + String(index).padStart(3, '0'), title: 'Benchmark Command ' + index, mode: index === 0 ? 'menu-bar' : 'view',
+    ...(index === 0 ? { arguments: [{ name: 'query', type: 'text', required: true }] } : {}),
+  }))
+  for (const command of commands) writeFileSync(join(source, command.name + '.js'), 'throw Error("Fixture must never run")')
+  for (let i = 0; i < count; i++) {
+    const name = 'benchmark-' + String(i).padStart(3, '0'), title = 'Saved ' + name
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name, title, author: 'Fixture Author', commands }))
+    const candidate = await seed.prepare(source, commands[0].name)
+    const { id, install } = await seed.approve(candidate.digest)
+    install.enable()
+    const launch = { arguments: { query: 'Synthetic query 李 ' + name } }
+    install.activateMenu(commands[0].name, launch, candidate.digest)
+    install.updateMenuButton(candidate.extensionId, commands[0].name, candidate.digest, launch, {
+      type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title, icon: 'Circle' }, children: [] }],
+    })
+    memberReceipts.add(join(catalogRoot, id, 'member.v1.json'))
+    expectedTitles.push(title)
+  }
+  fixture = captureRosterFixture(root)
+  assert.ok(fixture.totals.files < 9000 && fixture.totals.bytes < 2 * 1024 ** 2)
+  assert.equal(memberReceipts.size, count)
+  fs.openSync = function (path, ...args) {
+    if (active) {
+      if (path === catalogReceipt) active.opens[active.phase].catalog++
+      else if (memberReceipts.has(path)) active.opens[active.phase].member++
+    }
+    return originalOpen(path, ...args)
+  }
+  syncBuiltinESMExports()
+
+  async function measure({ name, Catalog, createMenus }, round) {
+    const sample = { name, round, opens: { admission: { catalog: 0, member: 0 }, namespace: { catalog: 0, member: 0 } }, phase: 'admission', batches: [] }
+    const catalog = new Catalog({ root: catalogRoot, legacyRoot })
+    const begin = () => { assert.equal(active, undefined); active = sample; sample.start = performance.now() }
+    const end = () => { sample.finalEnd = performance.now(); active = undefined }
+    if (name === 'baseline') {
+      const read = catalog.finalSavedMenuSnapshots.bind(catalog)
+      catalog.finalSavedMenuSnapshots = function* (...args) {
+        begin()
+        try { yield* read(...args) } finally { end() }
+      }
+    } else {
+      const read = catalog.visitFinalSavedMenuSnapshots.bind(catalog)
+      catalog.visitFinalSavedMenuSnapshots = function (...args) {
+        begin()
+        try { return read(...args) } finally { end() }
+      }
+    }
+    const handles = []
+    const menus = createMenus({
+      catalog, icon: bytes => bytes,
+      readSavedMenuBatch(jobs) {
+        assert.equal(active, sample)
+        assert.equal(jobs.length, 8)
+        assert.ok(jobs.every(([, files]) => files.length === 127))
+        const start = performance.now()
+        const output = addon.readSavedMenuBatch(jobs)
+        const end = performance.now()
+        assert.ok(output?.length === 8 && output.every(Boolean))
+        sample.batches.push([start, end])
+        if (sample.batches.length === 8) sample.phase = 'namespace'
+        return output
+      },
+      createNative() {
+        assert.equal(active, undefined)
+        const handle = { closes: 0 }
+        handles.push(handle)
+        return { update(wire) { assert.equal(handle.wire, undefined); handle.wire = JSON.parse(wire) }, close() { handle.closes++ } }
+      },
+      open() { throw Error('Cold restore opened a command') },
+      send() { throw Error('Cold restore sent an event') },
+      onTracking() { throw Error('Cold restore started tracking') },
+      onError(error) { throw error },
+    })
+    const wallStart = performance.now()
+    let previous = wallStart, maxGapMs = 0, immediate
+    const tick = () => {
+      const now = performance.now()
+      maxGapMs = Math.max(maxGapMs, now - previous)
+      previous = now
+      immediate = setImmediate(tick)
+    }
+    immediate = setImmediate(tick)
+    try {
+      try { assert.equal(await menus.restore(), true) }
+      finally { menus.close() }
+      await new Promise(resolve => setImmediate(resolve))
+    } finally {
+      clearImmediate(immediate)
+    }
+    assert.equal(sample.batches.length, 8)
+    assert.deepEqual(handles.map(handle => handle.wire.title).sort(), expectedTitles)
+    assert.ok(handles.every(handle => handle.closes === 1 && handle.wire.placeholder && handle.wire.rows.length === 1 && handle.wire.rows[0].title === 'Loading…'))
+    const normalizedWires = handles.map(({ wire: { generation, ...wire } }) => wire)
+    const wire = hash(JSON.stringify(normalizedWires))
+    wireSha256 ??= wire
+    assert.equal(wire, wireSha256)
+    const receipts = { catalog: name === 'baseline' ? count * 2 : count + 1, member: count }
+    assert.deepEqual(sample.opens, { admission: receipts, namespace: receipts })
+    rows.push({
+      name, round, opens: sample.opens, nativeBatches: sample.batches.length, wires: handles.length,
+      finalMs: sample.finalEnd - sample.start, throughFirstNativeMs: sample.batches[0][0] - sample.start,
+      nativeMs: sample.batches.reduce((sum, [start, end]) => sum + end - start, 0),
+      postNativeMs: sample.finalEnd - sample.batches.at(-1)[1],
+      maxGapMs, observedWallMs: performance.now() - wallStart,
+    })
+  }
+
+  for (let round = 0; round <= 7; round++) {
+    for (const variant of (round % 2 ? [...variants].reverse() : variants)) await measure(variant, round)
+  }
+  checkCheckout()
+  assert.deepEqual(pinNative(), native)
+} finally {
+  fs.openSync = originalOpen
+  syncBuiltinESMExports()
+  const current = lstatSync(root, { bigint: true })
+  assert.deepEqual([current.dev, current.ino], [owner.dev, owner.ino])
+  assert.ok(fixture, 'Fixture setup did not complete; preserved owned root at ' + root)
+  cleanup = removeRosterFixture(root, fixture)
+}
+
+const medians = Object.fromEntries(variants.map(({ name }) => {
+  const measured = rows.filter(row => row.name === name && row.round > 0)
+  assert.equal(measured.length, 7)
+  const median = key => measured.map(row => row[key]).sort((a, b) => a - b)[3]
+  return [name, Object.fromEntries(['finalMs', 'throughFirstNativeMs', 'nativeMs', 'postNativeMs', 'maxGapMs', 'observedWallMs'].map(key => [key, median(key)]))]
+}))
+console.log(JSON.stringify({
+  node: process.version, variants: variants.map(({ name, commit, urls }) => ({ name, commit, sources: urls })),
+  native, fixture: cleanup, normalizedWireSha256: wireSha256, rows, medians,
+}))
