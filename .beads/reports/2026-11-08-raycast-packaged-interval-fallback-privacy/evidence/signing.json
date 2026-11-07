@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "head": "9006454eb3f8e579795de663f3a1c29f0217609f",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 526384315,
+    "uid": 501,
+    "mode": 16877
+  },
+  "build": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/build-result.json",
+    "bytes": 2839,
+    "sha256": "f686431514da5d921a438451baf8d5cb08e581951bbe175fadcfd38158ccca77",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526677428",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2839",
+      "mtimeNs": "1794074300390837340",
+      "ctimeNs": "1794074300390837340"
+    }
+  },
+  "inspection": {
+    "name": "interval-fallback-private-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/interval-fallback-private-package-static-01.json",
+    "bytes": 36378,
+    "sha256": "9a3775d5a6761e7d5d63ce45bb833c69aa0cec263624a7a87c12383eaf34c5b6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526677453",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36378",
+      "mtimeNs": "1794074337934028536",
+      "ctimeNs": "1794074337934028536"
+    }
+  },
+  "signing": {
+    "label": "ad-hoc-sign-private-product-app",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "ownedProcessTreeStopped": true
+  },
+  "verification": {
+    "label": "verify-private-product-signature",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "ownedProcessTreeStopped": true
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "b120089889a7b22b96b0cc267e2c6f15caed80fa856f4e9d777434241d66c667",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101976248
+  },
+  "payloadUnchanged": true,
+  "containedAliases": 18845,
+  "noExternalHardlinks": true,
+  "homePreserved": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

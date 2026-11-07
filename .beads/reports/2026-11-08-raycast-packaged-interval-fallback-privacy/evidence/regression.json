@@ -1,0 +1,49 @@
+{
+  "source": "c8fa6b2f23a8ad52f94be488a7aa313c95d549a8",
+  "harness": "9006454eb3f8e579795de663f3a1c29f0217609f",
+  "red": {
+    "exit": 1,
+    "expected": "A search fallback must not create refresh inputs",
+    "observed": "An enabled record held exact synthetic search text and separately entered argument."
+  },
+  "green": {
+    "focused": 28,
+    "harnessAndCommandLinks": 84,
+    "typesExit": 0
+  },
+  "fixture": {
+    "installationId": "legacy",
+    "digest": "a433b736d58f3fe4b768e2b2e1938cc598d6e671ec8f25c68da25b26339c018f",
+    "primary": "scheduled",
+    "interval": 60000,
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "5267e6a3773aef2b93a3d2a58fe9f3738e66bcd2ceaf1a47297f9db58a1fcc77",
+      "files": 3,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1254
+    }
+  },
+  "review": {
+    "reviewer": "selection_application_review",
+    "findings": 0
+  },
+  "previousSignedReport": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-packaged-no-view-lifecycle-e60f06f5/report.md",
+  "previousSignedCleanup": {
+    "name": "no-view-lifecycle-owned-retirement-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/no-view-lifecycle-owned-retirement-01.json",
+    "bytes": 1601,
+    "sha256": "e64f0fc64f08d7aa20d56c04566e8daa7ba97ce35bd153501e7314b19d43a2c2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526324338",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1601",
+      "mtimeNs": "1794073550021927211",
+      "ctimeNs": "1794073550021927211"
+    }
+  },
+  "existingRecords": "Preserved. Source provenance is unavailable."
+}

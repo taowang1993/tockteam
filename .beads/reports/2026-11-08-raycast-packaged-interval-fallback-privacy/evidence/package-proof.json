@@ -1,0 +1,83 @@
+{
+  "built": true,
+  "launched": false,
+  "installed": false,
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app",
+  "inspection": {
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "archive": {
+      "bytes": 37187859,
+      "sha256": "49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab"
+    },
+    "native": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "bytes": 1248064,
+      "sha256": "98f9bf88bcbe8eb98819f00299e1bead7ae8ef5bb6a66dd0addf15f39ffc6d9e"
+    },
+    "main": {
+      "path": "dist/main.js",
+      "bytes": 4468050,
+      "sha256": "d71096226a2f0b125ef7f8eb52e75e40465e84737722d1b36e141bf46d69f52c",
+      "unpacked": false
+    }
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "b120089889a7b22b96b0cc267e2c6f15caed80fa856f4e9d777434241d66c667",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101976248
+  },
+  "homePreserved": true,
+  "adHoc": true,
+  "notarized": false,
+  "sourceBuildResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/build-result.json",
+    "bytes": 2839,
+    "sha256": "f686431514da5d921a438451baf8d5cb08e581951bbe175fadcfd38158ccca77",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526677428",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2839",
+      "mtimeNs": "1794074300390837340",
+      "ctimeNs": "1794074300390837340"
+    }
+  },
+  "sourceStaticInspection": {
+    "name": "interval-fallback-private-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/interval-fallback-private-package-static-01.json",
+    "bytes": 36378,
+    "sha256": "9a3775d5a6761e7d5d63ce45bb833c69aa0cec263624a7a87c12383eaf34c5b6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526677453",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36378",
+      "mtimeNs": "1794074337934028536",
+      "ctimeNs": "1794074337934028536"
+    }
+  },
+  "signing": {
+    "name": "interval-fallback-private-package-signing-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/interval-fallback-private-package-signing-01.json",
+    "bytes": 2835,
+    "sha256": "21641addcfec6deaf4b0de74b7c63ee8853e6d8abd29efca94e08fa80f2e40aa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526677585",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2835",
+      "mtimeNs": "1794074477945532543",
+      "ctimeNs": "1794074477945532543"
+    }
+  },
+  "signatureVerified": true,
+  "wholeGoalComplete": false
+}

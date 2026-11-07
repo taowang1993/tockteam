@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "head": "9006454eb3f8e579795de663f3a1c29f0217609f",
+  "productBase": "9c38d0639ac0783494433061fd7fb2b5fe2d9416",
+  "version": "0.1.14",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-interval-fallback-main-build.noindex-zbrT96",
+    "dev": 16777234,
+    "ino": 526383914,
+    "uid": 501,
+    "mode": 16832
+  },
+  "artifacts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-interval-fallback-main-build.noindex-zbrT96/main.js",
+      "bytes": 4468050,
+      "sha256": "d71096226a2f0b125ef7f8eb52e75e40465e84737722d1b36e141bf46d69f52c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "526383915",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4468050",
+        "mtimeNs": "1794074102447967371",
+        "ctimeNs": "1794074102447967371"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-interval-fallback-main-build.noindex-zbrT96/main.js.map",
+      "bytes": 9265141,
+      "sha256": "3121805b2d08373ea4e44801a0d31d688acea20cc15148e5fdb832a671089806",
+      "identity": {
+        "dev": "16777234",
+        "ino": "526383916",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9265141",
+        "mtimeNs": "1794074102448620492",
+        "ctimeNs": "1794074102448620492"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-interval-fallback-main-build.noindex-zbrT96/main-build-metafile.json",
+      "bytes": 1586416,
+      "sha256": "f06c535c3f75c6bf66ca30f3389201d614dde2409d8de824ebaaddf63beb7d20",
+      "identity": {
+        "dev": "16777234",
+        "ino": "526383917",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1586416",
+        "mtimeNs": "1794074102448958615",
+        "ctimeNs": "1794074102448958615"
+      }
+    }
+  ],
+  "sourcePins": [
+    {
+      "relative": "src/main.ts",
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "bytes": 320745,
+      "sha256": "96f50d4bffb315f706e966ad395fef9e617ea9934641ffde2300a296a2bfc865",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320745",
+        "mtimeNs": "1794073717442878774",
+        "ctimeNs": "1794073717442878774"
+      }
+    },
+    {
+      "relative": "src/user-raycast-command-owner.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-owner.ts",
+      "bytes": 41525,
+      "sha256": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "380752679",
+        "uid": "501",
+        "mode": "33188",
+        "size": "41525",
+        "mtimeNs": "1794073717440434081",
+        "ctimeNs": "1794073717440434081"
+      }
+    }
+  ],
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "args": [
+      "src/main.ts",
+      "--bundle",
+      "--define:__TOCKTEAM_BUILD_VERSION__=\"0.1.14\"",
+      "--log-level=info",
+      "--sourcemap",
+      "--target=node24",
+      "--platform=node",
+      "--format=esm",
+      "--external:electron",
+      "--outfile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-interval-fallback-main-build.noindex-zbrT96/main.js",
+      "--metafile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-interval-fallback-main-build.noindex-zbrT96/main-build-metafile.json"
+    ],
+    "groupRetired": true,
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "\n  ...ork/launcher-interval-fallback-main-build.noindex-zbrT96/main.js  4.3mb ⚠️\n  ...launcher-interval-fallback-main-build.noindex-zbrT96/main.js.map  8.8mb\n\n⚡ Done in 205ms\n"
+  },
+  "inputs": 1083,
+  "scope": "Current Desktop Main bundle in owned output. Signed package and app run pending."
+}
