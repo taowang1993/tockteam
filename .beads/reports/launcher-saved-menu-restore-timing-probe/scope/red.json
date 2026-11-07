@@ -1,0 +1,91 @@
+{
+  "schema": "saved-menu-restore-timing-red-scope/v1",
+  "head": "2fb471aec25dc9dbb1a57b5fcb154c684b7d64dc",
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    },
+    "version": "24.20.0",
+    "modules": "137",
+    "architecture": "arm64"
+  },
+  "tests": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing.test.mjs",
+    "bytes": 5495,
+    "sha256": "bd34db0b3e6e060d90cfed3d19c96b47f2fcf880cdbbc8655f67ffe871efc6d5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525724133",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5495",
+      "mtimeNs": "1794042059856614335",
+      "ctimeNs": "1794042059856614335"
+    }
+  },
+  "baseline": {
+    "name": "saved-menu-restore-timing.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing.mjs",
+    "bytes": 485,
+    "sha256": "a83ca66343d78d3d6d6dbeb59df6fa9af1fee7e4e7818e0403f2d92200888b39",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525724142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "485",
+      "mtimeNs": "1794041945327113606",
+      "ctimeNs": "1794041945327113606"
+    }
+  },
+  "savedRed": {
+    "name": "saved-menu-restore-timing-red-baseline-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing-red-baseline-01.mjs",
+    "bytes": 485,
+    "sha256": "a83ca66343d78d3d6d6dbeb59df6fa9af1fee7e4e7818e0403f2d92200888b39",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525724198",
+      "uid": "501",
+      "mode": "33152",
+      "size": "485",
+      "mtimeNs": "1794042059860971735",
+      "ctimeNs": "1794042059860971735"
+    }
+  },
+  "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+  "args": [
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^completed reports validate nested exclusive timing totals and measure preserves operation results$",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing.test.mjs"
+  ],
+  "environment": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+  },
+  "expectation": {
+    "selected": 1,
+    "pass": 0,
+    "fail": 1,
+    "baselineStatus": "invalid",
+    "expectedStatus": "complete",
+    "exitCode": 1
+  },
+  "allowedEffects": "One staged Node process, built-in test/assert plus the two private files. No fixture, command, app, profile, addon, or additional test.",
+  "timeoutMs": 15000,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "saved-menu-restore-probe-independent-review/v1",
+  "head": "2fb471aec25dc9dbb1a57b5fcb154c684b7d64dc",
+  "reviewer": "selection_application_review",
+  "red": {
+    "scope": {
+      "name": "saved-menu-restore-timing-red-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing-red-scope-01.json",
+      "bytes": 2965,
+      "sha256": "8ce7ea66b379a363c9ebcafa04b61b59808c5b342ead9180ed73eef36862c6dd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525724199",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2965",
+        "mtimeNs": "1794042059906758238",
+        "ctimeNs": "1794042059906758238"
+      }
+    },
+    "decision": "GO",
+    "findings": 0,
+    "expected": "One assertion failing on invalid versus complete."
+  },
+  "green": {
+    "scope": {
+      "name": "saved-menu-restore-probe-green-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-probe-green-scope-01.json",
+      "bytes": 46594,
+      "sha256": "ebe74afa29b4c93668a3e07adcd0202913bcf0b6b15923b1c743f5eec01218b1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525724568",
+        "uid": "501",
+        "mode": "33152",
+        "size": "46594",
+        "mtimeNs": "1794042786178179083",
+        "ctimeNs": "1794042786178179083"
+      }
+    },
+    "decision": "GO",
+    "findings": 0,
+    "references": [
+      "original restore, catalog, install and dependency closure",
+      "exact private recorder and copy emitter",
+      "deterministic and public restore tests, fixture custody and launch scope"
+    ],
+    "decisionText": "GO for the single combined GREEN scope at the matching HEAD. The synchronous exact-anchor wrappers preserve original return and throw behavior. All four fixture roots are private and receipt-bound. Scope runs six tests serially with the pinned Node and closed environment. Execution is limited to the bounded in-process restore probe, subject to Root pre/post input verification."
+  },
+  "wholeGoalComplete": false
+}

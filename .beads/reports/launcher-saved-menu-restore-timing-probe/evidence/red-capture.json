@@ -1,0 +1,26 @@
+{
+  "schema": "saved-menu-restore-timing-red-result/v1",
+  "scope": {
+    "name": "saved-menu-restore-timing-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing-red-scope-01.json",
+    "bytes": 2965,
+    "sha256": "8ce7ea66b379a363c9ebcafa04b61b59808c5b342ead9180ed73eef36862c6dd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525724199",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2965",
+      "mtimeNs": "1794042059906758238",
+      "ctimeNs": "1794042059906758238"
+    }
+  },
+  "status": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "✖ completed reports validate nested exclusive timing totals and measure preserves operation results (0.642792ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5.476375\n\n✖ failing tests:\n\ntest at saved-menu-restore-timing.test.mjs:27:1\n✖ completed reports validate nested exclusive timing totals and measure preserves operation results (0.642792ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'invalid'\n  - 'complete'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing.test.mjs:38:9)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'invalid',\n    expected: 'complete',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+  "stderr": "",
+  "postflight": true,
+  "expected": false,
+  "wholeGoalComplete": false
+}

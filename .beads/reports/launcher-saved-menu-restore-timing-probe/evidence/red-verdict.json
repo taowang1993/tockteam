@@ -1,0 +1,42 @@
+{
+  "schema": "saved-menu-restore-timing-red-verdict/v1",
+  "capture": {
+    "name": "saved-menu-restore-timing-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing-red-result-01.json",
+    "bytes": 1841,
+    "sha256": "4e680c561d8cd06569905258143a3c8fee080deadf715e1c4d3f0a965adbef80",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525724331",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1841",
+      "mtimeNs": "1794042326276856001",
+      "ctimeNs": "1794042326276856001"
+    }
+  },
+  "scope": {
+    "name": "saved-menu-restore-timing-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing-red-scope-01.json",
+    "bytes": 2965,
+    "sha256": "8ce7ea66b379a363c9ebcafa04b61b59808c5b342ead9180ed73eef36862c6dd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525724199",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2965",
+      "mtimeNs": "1794042059906758238",
+      "ctimeNs": "1794042059906758238"
+    }
+  },
+  "expectedFailureObserved": true,
+  "exit": 1,
+  "selected": 1,
+  "passed": 0,
+  "failed": 1,
+  "actual": "invalid",
+  "expected": "complete",
+  "redTestsRerun": false,
+  "correction": "The default reporter emitted spec format. The initial TAP-specific matcher rejected its envelope. This verdict verifies the preserved stdout and exit without relaunching."
+}

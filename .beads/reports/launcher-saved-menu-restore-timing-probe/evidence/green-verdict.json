@@ -1,0 +1,94 @@
+{
+  "schema": "saved-menu-restore-probe-green-verdict/v1",
+  "scope": {
+    "name": "saved-menu-restore-probe-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-probe-green-scope-01.json",
+    "bytes": 46594,
+    "sha256": "ebe74afa29b4c93668a3e07adcd0202913bcf0b6b15923b1c743f5eec01218b1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525724568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46594",
+      "mtimeNs": "1794042786178179083",
+      "ctimeNs": "1794042786178179083"
+    }
+  },
+  "capturedRun": {
+    "name": "saved-menu-restore-probe-green-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-probe-green-result-01.json",
+    "bytes": 6285,
+    "sha256": "e20a39df9d32b3cd55dd19b8391fa97913278d03486d9895bdaaa1ac7818de0e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525725373",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6285",
+      "mtimeNs": "1794043410027532737",
+      "ctimeNs": "1794043410027532737"
+    }
+  },
+  "review": {
+    "name": "saved-menu-restore-probe-independent-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-probe-independent-review-01.json",
+    "bytes": 2085,
+    "sha256": "5d8ebea4ac181fc2fa4fabdb2f96343491888a56e3144de2b624935f09dc4f91",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525725140",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2085",
+      "mtimeNs": "1794043408815449989",
+      "ctimeNs": "1794043408815449989"
+    }
+  },
+  "accepted": true,
+  "exit": 0,
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "fixtureRemovals": [
+    {
+      "fixtureRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-17342d59-7ce2-494e-b1cf-cb73a9165045.noindex",
+      "fixtureRemoved": true,
+      "entries": 45,
+      "bytes": 216136
+    },
+    {
+      "fixtureRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-46e2f883-3b2a-4a9f-9739-6ad72aa9865a.noindex",
+      "fixtureRemoved": true,
+      "entries": 45,
+      "bytes": 216136
+    },
+    {
+      "fixtureRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-b6230f97-c9ed-433d-ae6f-c443413e2563.noindex",
+      "fixtureRemoved": true,
+      "entries": 45,
+      "bytes": 216136
+    },
+    {
+      "fixtureRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-cd3b6eea-db42-4892-92e0-c1a31eed0b56.noindex",
+      "fixtureRemoved": true,
+      "entries": 45,
+      "bytes": 216133
+    }
+  ],
+  "remainingFixtureRoots": [],
+  "observedOrder": [
+    "two saved menus restore with complete checked snapshot and digest timing",
+    "late authentication refusal withholds both buttons and retains only the exact changed fixture receipt",
+    "cancelling inside the first native update retains that controller until explicit close",
+    "span overflow invalidates timing evidence while preserving successful restore",
+    "completed reports validate nested exclusive timing totals and measure preserves operation results",
+    "invalid evidence and refusal outcomes report their exact timing status"
+  ],
+  "testReruns": 0,
+  "correction": "The wrapper assumed argument order for two test files. The runner registered and ran the fixture tests first. Exact membership, unique sequential TAP indices, all six successful results and four cleanup diagnostics were verified from preserved bytes without a relaunch.",
+  "productSourceChanged": false,
+  "stagedNodeOnly": true,
+  "simulatedNativePorts": true,
+  "wholeGoalComplete": false
+}
