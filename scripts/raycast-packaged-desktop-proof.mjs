@@ -6,6 +6,7 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { SKIN_ID } from '../plugins/skins/src/skin-ids.ts'
 import { CdpPage, launchPackaged, freePort, waitFor, resolvePackagedLaunchEnvironment, smokeEnvironment } from './launcher-packaged-smoke.mjs'
 import { armInstalledBeforeEntry, installInstalledPrimaryPlacement, collectInstalledProcesses, stopInstalledChild } from './tocktutor-installed-proof.mjs'
 import { superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
@@ -19,6 +20,12 @@ import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-privat
 import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-storage-proof-scene.mjs'
 import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } from './raycast-saved-menu-restore-proof-scene.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
+
+const dateProofAppearances = {
+  'default-dark': { activeId: null, fallbackTheme: 'dark', version: 2 },
+  'default-light': { activeId: null, fallbackTheme: 'light', version: 2 },
+  'jade-light': { activeId: SKIN_ID.jade, fallbackTheme: 'light', version: 2 },
+}
 
 export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, searchFallbacksOnly = false, noViewLifecycleOnly = false, bundledInstalledOnly = false, coldCommandLinkOnly = false, warmCommandLinkOnly = false, dateControlsOnly = false } = {}) {
   assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,searchFallbacksOnly,noViewLifecycleOnly,bundledInstalledOnly,coldCommandLinkOnly,warmCommandLinkOnly,dateControlsOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
@@ -219,7 +226,7 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'date-controls-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'date-controls-only':{type:'boolean'},'date-appearance':{type:'string'}}})
   const singleInstall=values['single-install']===true
   assert.ok(values['bundled-installed-only']!==true||singleInstall&&values['disposable-installed']===true,'Bundled command verification requires --disposable-installed and --single-install')
   assert.ok(!singleInstall||values['disposable-installed']===true,'Single-install mode requires --disposable-installed')
@@ -230,6 +237,10 @@ async function main(){
   const bundledInstalledOnly=scene==='bundled-installed'
   const coldCommandLinkOnly=scene==='cold-command-link'
   const warmCommandLinkOnly=scene==='warm-command-link'
+  const dateAppearance = values['date-appearance'] ?? 'default-dark'
+  assert.ok(values['date-appearance'] === undefined || scene === 'date-controls', '--date-appearance requires --date-controls-only')
+  assert.ok(Object.hasOwn(dateProofAppearances, dateAppearance), 'Unknown date proof appearance')
+  const datePreferences = scene === 'date-controls' ? dateProofAppearances[dateAppearance] : undefined
   const signedScenes={
     'date-controls': {label:'Date controls',reportKey:'dateControls',checkpoint:'afterDateControls',
       load:()=>import('./raycast-date-controls-proof-scene.mjs').then(({prepareDateControlsProof:prepare,runDateControlsProof:run})=>({prepare,run}))},
@@ -267,7 +278,7 @@ async function main(){
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
   const root=privateInstall?.root??realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')),userData=join(root,'user-data'),fixture=join(root,'first-party-command'),output=join(root,'unpublished'),deadline=Date.now()+(privateInstall?1800000:600000)
   for(const path of emptyNative||savedMenuRestoreOnly||bundledInstalledOnly?[userData,output]:[userData,fixture,output])mkdirSync(path,{mode:0o700})
-  if(!emptyNative&&!savedMenuRestoreOnly)save(join(userData,'skins.json'),{activeId:null,fallbackTheme:'dark'})
+  if(!emptyNative&&!savedMenuRestoreOnly)save(join(userData,'skins.json'),datePreferences ?? {activeId:null,fallbackTheme:'dark'})
   if(bundledScene)await bundledScene.prepareBundledInstalledProof(userData)
   const storageFixtures=storageOnly?prepareBuildStorageProof(userData):undefined
   const imageScene=imageOnly?await import('./raycast-image-proof-scene.mjs'):undefined
@@ -336,10 +347,42 @@ async function main(){
     page.on('pageerror',error=>report.errors.push(String(error)));page.on('console',message=>{if(message.type()==='error')report.errors.push(message.text())});page.on('requestfailed',request=>report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}))
     cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:true});await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false})
     await page.waitForFunction(()=>document.documentElement.dataset.launcherReady==='true')
+    if (datePreferences) await page.waitForFunction(({ activeId, fallbackTheme }) => {
+      const root = document.documentElement
+      return root.style.colorScheme === fallbackTheme && (root.dataset.tockteamSkin ?? null) === activeId
+    }, datePreferences)
     phase(`launch-${index}-ready`)
     return session
   }
-  const shot=async (name,theme='dark')=>{const state=await page.evaluate(async()=>{await document.fonts.ready;return{geometry:[innerWidth,innerHeight,devicePixelRatio],route:location.pathname,colorScheme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,node:typeof window.require,text:document.body.innerText}});assert.deepEqual(state.geometry,[1512,949,2]);assert.ok(theme==='dark'||theme==='light');assert.equal(state.colorScheme,theme);assert.equal(state.skin,null);assert.equal(state.bodySkin,null);assert.equal(state.node,'undefined');assert.ok(page.url().startsWith(pathToFileURL(asar).href+'/'));const bytes=await page.screenshot({type:'png',animations:'disabled',scale:'device'});assert.deepEqual(pngDimensions(bytes),[3024,1898]);assert.ok(bytes.length<=8*1024*1024);writeFileSync(join(output,name),bytes,{mode:0o600,flag:'wx'});report.captures.push({file:name,sha256:hash(bytes),bytes:bytes.length,pixels:[3024,1898],state,geometryEmulated:true,mode:'composed-packaged-launcher',canonicalDark:theme==='dark'});return bytes}
+  const shot = async (name, theme = datePreferences?.fallbackTheme ?? 'dark') => {
+    const state = await page.evaluate(async () => {
+      await document.fonts.ready
+      return {
+        geometry: [innerWidth, innerHeight, devicePixelRatio], route: location.pathname,
+        colorScheme: document.documentElement.style.colorScheme,
+        skin: document.documentElement.dataset.tockteamSkin ?? null,
+        bodySkin: document.body.dataset.tockteamSkin ?? null,
+        node: typeof window.require, text: document.body.innerText,
+      }
+    })
+    const expectedSkin = datePreferences?.activeId ?? null
+    assert.deepEqual(state.geometry, [1512, 949, 2])
+    assert.ok(theme === 'dark' || theme === 'light')
+    assert.equal(state.colorScheme, theme)
+    assert.equal(state.skin, expectedSkin)
+    assert.equal(state.bodySkin, null)
+    assert.equal(state.node, 'undefined')
+    assert.ok(page.url().startsWith(pathToFileURL(asar).href + '/'))
+    const bytes = await page.screenshot({ type: 'png', animations: 'disabled', scale: 'device' })
+    assert.deepEqual(pngDimensions(bytes), [3024, 1898])
+    assert.ok(bytes.length <= 8 * 1024 * 1024)
+    writeFileSync(join(output, name), bytes, { mode: 0o600, flag: 'wx' })
+    report.captures.push({
+      file: name, sha256: hash(bytes), bytes: bytes.length, pixels: [3024, 1898], state,
+      geometryEmulated: true, mode: 'composed-packaged-launcher', canonicalDark: theme === 'dark' && expectedSkin === null,
+    })
+    return bytes
+  }
   const assertNativeOnlyEmptyState=async name=>{phase(name);const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,false);assert.equal(state.enabled,false);const ownedChildren=collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command));assert.equal(ownedChildren.length,0);return{installed:false,enabled:false,ownedRaycastChildren:0}}
   const evaluateOwnedNativeMain=async(proofFunction,extraArgs,phaseName,signal)=>{
     phase(phaseName);signal.throwIfAborted();inspect()
@@ -457,6 +500,7 @@ async function main(){
       const fixtures=await proof.prepare(fixture,userData)
       const activeChildren=()=>observeCommandSceneChildren(census()).map(identity)
       const commandReport={fixtures:fixtures.identity}
+      if (datePreferences) commandReport.appearance = { id: dateAppearance, ...datePreferences }
       report[signedProof.reportKey]=commandReport
       const session=await start(signal,1,fixtures.startupArgs)
       if(warmCommandLinkOnly){
@@ -465,7 +509,7 @@ async function main(){
         session.beforeWarmCommandLink=await launched.focus.checkpoint('before-warm-command-link')
         await deliverWarmCommandLink(signal,commandReport)
       }
-      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren})
+      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp})
       session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
       const exit=appExits.get(child)
       await shutdown(session)

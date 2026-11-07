@@ -63,32 +63,86 @@ export function prepareDateControlsProof(fixture, userData) {
   return { fixture, install, identity }
 }
 
-export async function runDateControlsProof(page, { fixtures, phase, shot, activeChildren }) {
+async function readDateAccessibilityNode(cdp, locator, role) {
+  const id = await locator.getAttribute('id')
+  assert.ok(id, 'The date control must have an accessibility target ID')
+  const { result: { objectId } } = await cdp.send('Runtime.evaluate', {
+    expression: 'document.getElementById(' + JSON.stringify(id) + ')',
+  })
+  assert.ok(objectId)
+  try {
+    const { nodes } = await cdp.send('Accessibility.getPartialAXTree', { objectId, fetchRelatives: false })
+    assert.equal(nodes.length, 1)
+    const [node] = nodes
+    assert.equal(node.ignored, false)
+    assert.equal(node.role?.value, role)
+    assert.ok(node.backendDOMNodeId)
+    const property = name => node.properties?.find(item => item.name === name)?.value
+    return {
+      id, name: node.name?.value, backendDOMNodeId: node.backendDOMNodeId,
+      selected: property('selected')?.value ?? false,
+      expanded: property('expanded')?.value,
+      activeDescendants: property('activedescendant')?.relatedNodes?.map(item => item.backendDOMNodeId),
+    }
+  } finally {
+    await cdp.send('Runtime.releaseObject', { objectId })
+  }
+}
+
+async function readActiveDateChoice(cdp, control, choice, role) {
+  const input = await readDateAccessibilityNode(cdp, control, 'combobox')
+  const active = await readDateAccessibilityNode(cdp, choice, role)
+  assert.equal(await control.evaluate(element => element.ownerDocument.activeElement === element), true, 'The combobox must retain keyboard focus')
+  assert.equal(await control.getAttribute('aria-activedescendant'), active.id)
+  assert.equal(input.expanded, true)
+  assert.deepEqual(input.activeDescendants, [active.backendDOMNodeId])
+  return active
+}
+
+export async function runDateControlsProof(page, { fixtures, phase, shot, activeChildren, cdp }) {
   const { fixture, install, identity } = fixtures
   const assertSingleChild = child => assert.deepEqual(activeChildren(), [child], 'The date view must remain owned by the one observed command child')
   const popupSurfaces = {}
-  const capturePopup = async (descendant, kind, screenshot) => {
-    const surface = await descendant.evaluate((element, kind) => {
+  const capturePopup = async (descendant, kind, screenshot, cursorId) => {
+    const surface = await descendant.evaluate((element, { kind, cursorId }) => {
       const popup = kind === 'calendar'
         ? element.closest('[data-slot="date-calendar"]')?.parentElement
         : element.closest('[data-slot="date-suggestions"]')
       if (!popup) throw Error('Date popup surface is missing')
       const pixel = document.createElement('canvas').getContext('2d')
-      const background = node => {
-        const color = getComputedStyle(node).backgroundColor
+      const sample = color => {
         pixel.clearRect(0, 0, 1, 1)
         pixel.fillStyle = color
         pixel.fillRect(0, 0, 1, 1)
         return { color, rgba: Array.from(pixel.getImageData(0, 0, 1, 1).data) }
       }
-      const base = background(popup)
-      const choice = background(element)
-      const maxChannelDelta = Math.max(...choice.rgba.slice(0, 3).map((channel, index) => Math.abs(channel - base.rgba[index])))
-      return { backgroundColor: base.color, alpha: base.rgba[3], highlight: { backgroundColor: choice.color, alpha: choice.rgba[3], maxChannelDelta } }
-    }, kind)
+      const base = sample(getComputedStyle(popup).backgroundColor)
+      const delta = color => Math.max(...color.rgba.slice(0, 3).map((channel, index) => Math.abs(channel - base.rgba[index])))
+      const choice = sample(getComputedStyle(element).backgroundColor)
+      let cursorOutline
+      if (cursorId) {
+        const cursor = document.getElementById(cursorId)?.querySelector('button')
+        if (!cursor || !popup.contains(cursor)) throw Error('The calendar cursor is outside its popup')
+        const style = getComputedStyle(cursor)
+        const outline = sample(style.outlineColor)
+        cursorOutline = { color: outline.color, width: style.outlineWidth, style: style.outlineStyle, alpha: outline.rgba[3], maxChannelDelta: delta(outline) }
+      }
+      return {
+        backgroundColor: base.color, alpha: base.rgba[3],
+        highlight: { backgroundColor: choice.color, alpha: choice.rgba[3], maxChannelDelta: delta(choice) },
+        ...(cursorOutline ? { cursorOutline } : {}),
+      }
+    }, { kind, cursorId })
     assert.equal(surface.alpha, 255, `${screenshot} requires an opaque popup surface (${surface.backgroundColor})`)
     assert.equal(surface.highlight.alpha, 255, `${screenshot} requires an opaque selection fill`)
     assert.ok(surface.highlight.maxChannelDelta >= 20, `${screenshot} selection fill must stand out from the popup`)
+    if (cursorId) {
+      const outline = surface.cursorOutline
+      assert.equal(outline.style, 'solid')
+      assert.ok(Number.parseFloat(outline.width) >= 2, 'The calendar cursor must have a visible outline')
+      assert.equal(outline.alpha, 255)
+      assert.ok(outline.maxChannelDelta >= 20, 'The calendar cursor outline must stand out from the popup')
+    }
     popupSurfaces[screenshot] = surface
     await shot(screenshot)
   }
@@ -148,6 +202,8 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   await expression.fill('tomorrow at 10am')
   const expressionSuggestion = page.getByRole('option').and(page.locator('[data-date-suggestion="expression"]'))
   await expressionSuggestion.waitFor({ state: 'visible' })
+  const activeExpression = await readActiveDateChoice(cdp, expression, expressionSuggestion, 'option')
+  assert.equal(activeExpression.selected, false, 'The suggested date is unselected before Enter')
   await capturePopup(expressionSuggestion, 'suggestions', 'packaged-date-expression.png')
   assertSingleChild(child)
   await expression.press('Enter')
@@ -175,11 +231,16 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   const dayButton = nextCell.getByRole('button')
   assert.equal(await dayButton.isDisabled(), false, 'The expected next calendar day must be selectable')
   await expression.press('ArrowRight')
-  const activeDay = await expression.getAttribute('aria-activedescendant')
-  assert.ok(activeDay?.endsWith('-' + expectedDay(expected.nextDay)), 'ArrowRight must move the calendar cursor to the expected next day')
+  const activeDay = await readActiveDateChoice(cdp, expression, nextCell, 'gridcell')
+  assert.equal(activeDay.selected, false, 'The keyboard cursor must leave the next day unselected')
   assert.equal(await dateField.inputValue(), expectedDay(expected.tomorrow), 'Moving the cursor must not change the selected date')
-  const selectedDay = grid.locator('td[aria-selected="true"]').getByRole('button')
-  await capturePopup(selectedDay, 'calendar', 'packaged-date-calendar.png')
+  const selectedDay = grid.locator('td[aria-selected="true"]')
+  assert.equal(await selectedDay.count(), 1)
+  const selectedDayState = await readDateAccessibilityNode(cdp, selectedDay, 'gridcell')
+  assert.ok(selectedDayState.id.endsWith('-' + expectedDay(expected.tomorrow)))
+  assert.equal(selectedDayState.selected, true)
+  assert.notEqual(selectedDayState.backendDOMNodeId, activeDay.backendDOMNodeId)
+  await capturePopup(selectedDay.getByRole('button'), 'calendar', 'packaged-date-calendar.png', activeDay.id)
   await expression.press('Enter')
   await waitFor(() => dateField.inputValue(), value => value === expectedDay(expected.nextDay), 10000)
   await submit.click()
@@ -222,15 +283,17 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   await presetExpression.click()
   const noDateSuggestion = noDateGroup.getByRole('option', { name: 'No Date', exact: true })
   await noDateSuggestion.waitFor({ state: 'visible' })
-  const noDateId = await noDateSuggestion.getAttribute('id')
-  assert.ok(noDateId)
-  assert.equal(await presetExpression.getAttribute('aria-activedescendant'), noDateId)
+  const initialPreset = await readActiveDateChoice(cdp, presetExpression, noDateSuggestion, 'option')
+  assert.equal(initialPreset.selected, true)
   await presetExpression.press('ArrowDown')
-  const nowId = await noDateGroup.getByRole('option', { name: /^Now\b/u }).getAttribute('id')
-  assert.ok(nowId)
-  assert.equal(await presetExpression.getAttribute('aria-activedescendant'), nowId)
+  const nowSuggestion = noDateGroup.getByRole('option', { name: /^Now\b/u })
+  const activeNow = await readActiveDateChoice(cdp, presetExpression, nowSuggestion, 'option')
+  assert.equal(activeNow.selected, false)
+  assert.equal((await readDateAccessibilityNode(cdp, noDateSuggestion, 'option')).selected, true)
   await presetExpression.press('ArrowUp')
-  assert.equal(await presetExpression.getAttribute('aria-activedescendant'), noDateId)
+  const returnedPreset = await readActiveDateChoice(cdp, presetExpression, noDateSuggestion, 'option')
+  assert.equal(returnedPreset.id, initialPreset.id)
+  assert.equal(returnedPreset.selected, true)
   await capturePopup(noDateSuggestion, 'suggestions', 'packaged-pick-date-suggestions.png')
   await noDateSuggestion.click()
   await noDateGroup.waitFor({ state: 'detached' })
@@ -261,6 +324,11 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     oneCommandChildObserved: true,
     backToSearchRetiredChild: true,
     sourceSealUnchanged: true,
+    accessibility: {
+      expression: { active: activeExpression.name, selected: activeExpression.selected },
+      calendar: { active: activeDay.name, activeSelected: activeDay.selected, selected: selectedDayState.name },
+      presets: { active: [initialPreset.name, activeNow.name, returnedPreset.name], selected: returnedPreset.name },
+    },
     popupSurfaces,
     screenshotsCaptured: Object.keys(popupSurfaces),
   }
