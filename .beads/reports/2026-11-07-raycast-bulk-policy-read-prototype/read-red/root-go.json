@@ -1,0 +1,107 @@
+{
+  "schema": "bulk-policy-read-red-root-go/v1",
+  "head": "8ee5f4a5f357db876050effb94f752fc807f8bbd",
+  "decision": "GO_SINGLE_READ_BEHAVIOR_RED",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-reads.test.mjs",
+    "bytes": 16631,
+    "sha256": "d346bcd4444dab1cc6d3ad87f0d32305050c95ecc9b10e904ce73eed73ab3b2a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525630426",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16631",
+      "mtimeNs": "1794016011738962028",
+      "ctimeNs": "1794016011738962028"
+    }
+  },
+  "witness": {
+    "name": "saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46289,
+    "sha256": "dacd89a49f0803994dcf38cc2e5424311191a8fb8becfcdd4d4504aee5804eef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46289",
+      "mtimeNs": "1794015282678394452",
+      "ctimeNs": "1794015282678394452"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-reads-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-scope-01.json",
+    "bytes": 9849,
+    "sha256": "6746035e3decd8837f0913a20b62c66cb1fca3b4ebb865f365474bc0486e8c71",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525630721",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9849",
+      "mtimeNs": "1794016098768705286",
+      "ctimeNs": "1794016098768705286"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-reads-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-driver-01.mjs",
+    "bytes": 12673,
+    "sha256": "61332869723b1646ea89c1482114c53cb83cb58f378a52e9ca5884324ff501db",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525630738",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12673",
+      "mtimeNs": "1794016125502552612",
+      "ctimeNs": "1794016125502552612"
+    }
+  },
+  "previousWriterGreen": {
+    "name": "descriptor-cache-setup-prototype-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-admission-01.json",
+    "bytes": 1653,
+    "sha256": "0d4305180792f4ec00ba101316140c02136d235d3be3df5c7bd65ad4487633e7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525630027",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1653",
+      "mtimeNs": "1794015638144156368",
+      "ctimeNs": "1794015638144156368"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "conditions": [
+    "One fresh-process Node test and1MiB fixture, stage1 prototype unchanged",
+    "Only missing before-read assertion after complete lifecycle/receipt/removal/resources may be accepted RED",
+    "Separate mutation epoch/digest and per-FD-generation timing evidence must agree",
+    "Pure recorder only; no native or broader integration/experiment",
+    "No automatic retry; actual tool terminal required separately"
+  ],
+  "wholeGoalComplete": false,
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-review-01.json",
+    "bytes": 2510,
+    "sha256": "652039c13211055758499e3823288245cdbcb077c07a1b2ea775663611b6aa33",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525632812",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2510",
+      "mtimeNs": "1794016294403084377",
+      "ctimeNs": "1794016299929347156"
+    }
+  }
+}

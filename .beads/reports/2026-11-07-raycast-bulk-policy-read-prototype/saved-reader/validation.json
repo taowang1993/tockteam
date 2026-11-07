@@ -1,0 +1,111 @@
+{
+  "schema": "bulk-policy-saved-test-validation/v2",
+  "input": {
+    "result": {
+      "name": "descriptor-cache-setup-unreturned-failure-result-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-result-02.json",
+      "bytes": 6485,
+      "sha256": "797b6a6093517f801941df64d0a958f5ac5966b8ad126fd26ba6957a0dc7a2fc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525639126",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6485",
+        "mtimeNs": "1794017138057509250",
+        "ctimeNs": "1794017138057509250"
+      }
+    },
+    "terminal": {
+      "name": "descriptor-cache-setup-unreturned-failure-terminal-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-terminal-02.json",
+      "bytes": 1968,
+      "sha256": "5e82dd492d53a59399526fd1442e761742b23b6441178851f6d3c3a35155f92d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525639194",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1968",
+        "mtimeNs": "1794017214752849483",
+        "ctimeNs": "1794017214752849483"
+      }
+    },
+    "rootGo": {
+      "name": "descriptor-cache-setup-unreturned-failure-root-go-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-root-go-02.json",
+      "bytes": 3846,
+      "sha256": "63ce2041bbcc417907a22e2839659176b99cdb230413d367bf215233da5c4be3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525639119",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3846",
+        "mtimeNs": "1794017130494131410",
+        "ctimeNs": "1794017130494131410"
+      }
+    },
+    "scope": {
+      "name": "descriptor-cache-setup-unreturned-failure-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-scope-02.json",
+      "bytes": 11321,
+      "sha256": "2d127785005a371e80111db66ed4147fcbb1488b23488c896f5d647098e2dfc2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525639023",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11321",
+        "mtimeNs": "1794016931484880037",
+        "ctimeNs": "1794016931484880037"
+      }
+    },
+    "driver": {
+      "name": "descriptor-cache-setup-unreturned-failure-driver-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-driver-02.mjs",
+      "bytes": 12707,
+      "sha256": "4ac90aeb01aa04b814acd59f25c8454e76184d8b1069932999d23c4c59d7fc9e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525639032",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12707",
+        "mtimeNs": "1794016945180063640",
+        "ctimeNs": "1794016945180063640"
+      }
+    },
+    "review": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-review-02.json",
+      "bytes": 3091,
+      "sha256": "e46707fc9db591a7267963e74603ecfe6f0ffb5fcef265037c08b19d74cb12a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525639093",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3091",
+        "mtimeNs": "1794017098090158615",
+        "ctimeNs": "1794017098090158615"
+      }
+    }
+  },
+  "classification": {
+    "savedEvidenceChecksPassed": true,
+    "problems": []
+  },
+  "originalToolStatus": 2,
+  "originalChildStatus": 0,
+  "originalWrapperFailurePreserved": true,
+  "originalWrapperReclassified": false,
+  "newTestExecutions": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "sourceInputsReadOnly": true,
+  "receiptUidProtocol": "JSON canonical decimal string, checked exactly against current UID string",
+  "cleanupRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-27086ca0-0d40-4726-8b5c-f00102478f54.noindex",
+  "removed": true,
+  "resourceRowsRead": 2,
+  "wholeGoalComplete": false
+}

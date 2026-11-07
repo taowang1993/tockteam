@@ -1,0 +1,51 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-unreturned-failure.test.mjs",
+    "bytes": 14247,
+    "sha256": "52269c0e1a57274ec7cd2e29fb137425661da2ecc01b495f9da402e376d13697",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14247",
+      "mtimeNs": "1794016326766597187",
+      "ctimeNs": "1794016326766597187"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-unreturned-failure.test.mjs",
+    "bytes": 14269,
+    "sha256": "81b8d0bfbdfb140608184d0a04396a90a9181fac910ededc75c0704a77135ff0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14269",
+      "mtimeNs": "1794016505615412056",
+      "ctimeNs": "1794016505615412056"
+    }
+  },
+  "changes": [
+    {
+      "before": "assert.equal(postAttemptFstat?.open, false); assert.equal(postAttemptFstat?.code, 'EBADF'); assert.equal(postAttemptFstat?.errno, 9)",
+      "after": "assert.equal(postAttemptFstat?.open, false); assert.equal(postAttemptFstat?.code, 'EBADF')"
+    },
+    {
+      "before": "assert.equal(callbackRecord.actualUid, BigInt(process.getuid()))",
+      "after": "assert.equal(callbackRecord.uid, BigInt(process.getuid()))"
+    },
+    {
+      "before": "writerReturned, writerError: writerError ? String(writerError.message).slice(0, 512) : null,",
+      "after": "writerReturned, primaryError: primary ? String(primary.message).slice(0, 512) : null, writerError: writerError ? String(writerError.message).slice(0, 512) : null,"
+    }
+  ],
+  "rootReview": [
+    "Assert EBADF code without an incorrect positive errno assumption",
+    "Assert actual file UID, not just the separately computed process UID",
+    "Expose unexpected primary errors explicitly in cleanup diagnostic"
+  ],
+  "sourceOnly": true,
+  "unrun": true
+}

@@ -1,0 +1,45 @@
+{
+  "decision": "ACCEPT_FINITE_SAVED_CHILD_CUSTODY_EVIDENCE",
+  "validation": {
+    "name": "descriptor-cache-setup-unreturned-failure-saved-validation-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-validation-02.json",
+    "bytes": 4044,
+    "sha256": "bb02c2acf57023b090698ed80c08a2aa5113341dfc41fb1fc37e8f98d52deeec",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639355",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4044",
+      "mtimeNs": "1794017571685387648",
+      "ctimeNs": "1794017571685387648"
+    }
+  },
+  "metadataReaderTerminal": {
+    "name": "descriptor-cache-setup-unreturned-failure-saved-terminal-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-terminal-02.json",
+    "bytes": 980,
+    "sha256": "1195e03d447a2994cd18ad3cbf2f226e9dac9c14b8ebcd19a6f52c7713216db2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639364",
+      "uid": "501",
+      "mode": "33152",
+      "size": "980",
+      "mtimeNs": "1794017596304446328",
+      "ctimeNs": "1794017596304446328"
+    }
+  },
+  "originalPhysicalToolExit": 2,
+  "originalWrapperStatus": "FAILED_PRESERVED",
+  "originalChildExit": 0,
+  "originalChildTest": "PASS_1_OF_1",
+  "underlyingEvidence": "Exact injected Error identity, creator-bound receipt before failure, unreturned FD closed with EBADF, failed state maintained, zero resources, original snapshot schema/epoch/digest, separate ledger and complete cleanup",
+  "newTestExecutions": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "originalWrapperReclassified": false,
+  "fullFailureMatrixComplete": false,
+  "fullOwnerIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

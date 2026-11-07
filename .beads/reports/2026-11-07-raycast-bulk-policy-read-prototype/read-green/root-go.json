@@ -1,0 +1,122 @@
+{
+  "schema": "bulk-policy-read-green-root-go/v1",
+  "head": "8ee5f4a5f357db876050effb94f752fc807f8bbd",
+  "decision": "GO_SINGLE_READ_GREEN",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-reads.test.mjs",
+    "bytes": 16631,
+    "sha256": "d346bcd4444dab1cc6d3ad87f0d32305050c95ecc9b10e904ce73eed73ab3b2a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525630426",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16631",
+      "mtimeNs": "1794016011738962028",
+      "ctimeNs": "1794016011738962028"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46743,
+    "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46743",
+      "mtimeNs": "1794016397279620717",
+      "ctimeNs": "1794016397279620717"
+    }
+  },
+  "stage": {
+    "name": "descriptor-cache-setup-prototype-stage-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-02.json",
+    "bytes": 3783,
+    "sha256": "2e2e50a5c3c97fc0f22f90368bf5bd3a9756ad0dcd4619b9b5fe7d3a0072ad23",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525636703",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3783",
+      "mtimeNs": "1794016397305462117",
+      "ctimeNs": "1794016397305462117"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-reads-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-scope-01.json",
+    "bytes": 9966,
+    "sha256": "187533cbafa294a55fd8f3ce46262c706608e24044e705c3a69343e8b74d8a60",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525637283",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9966",
+      "mtimeNs": "1794016416367680912",
+      "ctimeNs": "1794016416367680912"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-reads-green-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-driver-01.mjs",
+    "bytes": 12455,
+    "sha256": "a57ba5de4135fac368a9ef61155f980f0803e34808bddd79c0ff3a0e6b006bea",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638771",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12455",
+      "mtimeNs": "1794016440339405484",
+      "ctimeNs": "1794016440339405484"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-02-review.json",
+    "bytes": 3216,
+    "sha256": "effd6879d8ad4ee43b759d1ac67794c53bce66e137aad731a4242973672c4193",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638851",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3216",
+      "mtimeNs": "1794016609187237846",
+      "ctimeNs": "1794016609187237846"
+    }
+  },
+  "readRedAdmission": {
+    "name": "descriptor-cache-setup-reads-red-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-admission-01.json",
+    "bytes": 1638,
+    "sha256": "c03fc8de4ce50ad65e005a99cc0afe3c158a60be4536558ac091e78fcfec2da0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525635369",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1638",
+      "mtimeNs": "1794016353230277265",
+      "ctimeNs": "1794016353230277265"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "exactPatchReconstruction": true,
+  "conditions": [
+    "Identical read test source as accepted RED, one1MiB fake-setter fixture only",
+    "Require writer and both bulk reads callback-before-I/O on exact FD generations",
+    "Complete receipt/restoration/removal/resource/source checks and unchanged mutation epoch/digest",
+    "Actual tool terminal required; no automatic retry",
+    "No native/fullowner/large experiment; other matrix unfinished"
+  ],
+  "wholeGoalComplete": false
+}

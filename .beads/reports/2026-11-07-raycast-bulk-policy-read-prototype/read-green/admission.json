@@ -1,0 +1,48 @@
+{
+  "decision": "ACCEPT_READ_VERTICAL_GREEN",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-reads-green-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-terminal-01.json",
+    "bytes": 1772,
+    "sha256": "988ae8e3f13a9770e8d41ff9d4fbb9b414eb40371ef54f62b5dfe6eb9ea006c8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638899",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1772",
+      "mtimeNs": "1794016712554243359",
+      "ctimeNs": "1794016712554243359"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-reads-green-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-result-01.json",
+    "bytes": 9346,
+    "sha256": "6afada1c21e82692a63ff7ddd4da6db1fe7de62e24e9309c6e7af11837067d76",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638887",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9346",
+      "mtimeNs": "1794016690023829918",
+      "ctimeNs": "1794016690023829918"
+    }
+  },
+  "sameReadTestSourceSha256": "d346bcd4444dab1cc6d3ad87f0d32305050c95ecc9b10e904ce73eed73ab3b2a",
+  "prototypeSha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c",
+  "onlyBehaviorProved": "Pure policy callback before writer plus internal verification and receipt bulk reads on their own FD lifetimes",
+  "callbackCount": 3,
+  "coveredReadGenerations": [
+    3,
+    4
+  ],
+  "mutationEpochDigestUnchanged": true,
+  "healthyReceiptSealRestoreRemoval": true,
+  "resourceRows": 2,
+  "nativeAllowed": false,
+  "fullIntegrationAllowed": false,
+  "fullExperimentAllowed": false,
+  "wholeGoalComplete": false
+}

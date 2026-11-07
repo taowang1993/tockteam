@@ -1,0 +1,276 @@
+{
+  "schema": "bulk-policy-test-run/v2",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-reads-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-scope-01.json",
+    "bytes": 9849,
+    "sha256": "6746035e3decd8837f0913a20b62c66cb1fca3b4ebb865f365474bc0486e8c71",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525630721",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9849",
+      "mtimeNs": "1794016098768705286",
+      "ctimeNs": "1794016098768705286"
+    }
+  },
+  "child": {
+    "status": 1,
+    "signal": null,
+    "pid": 16770,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-reads-red-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-01.stdout.log",
+    "bytes": 5434,
+    "sha256": "9959842c6142279f558fe0c59e4220dd84dfaa67adbd32899eec7a09e33f094f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634888",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5434",
+      "mtimeNs": "1794016333124230448",
+      "ctimeNs": "1794016333124230448"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-reads-red-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634889",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794016333136000301",
+      "ctimeNs": "1794016333136034511"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralRedAccepted": true,
+    "problems": [],
+    "missingReadGenerations": [
+      3,
+      4
+    ]
+  },
+  "cleanup": {
+    "event": "bulk-policy-test-cleanup",
+    "mode": "prototype",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-86dc2019-1d8d-4753-9b9e-b1b286a27047.noindex",
+    "removed": true,
+    "drained": true,
+    "restored": true,
+    "lifecycle": {
+      "writeReturned": true,
+      "receiptVerified": true,
+      "sealVerified": true,
+      "ordinaryReadVerified": true,
+      "hooksRestored": true
+    },
+    "writeReturnWasUndefined": true,
+    "primaryError": null,
+    "policyCalls": [
+      {
+        "sequence": 5,
+        "fd": 14,
+        "generation": 1,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-86dc2019-1d8d-4753-9b9e-b1b286a27047.noindex/payload.bin",
+        "phase": "write",
+        "dev": "16777234",
+        "ino": "525634887",
+        "matchesCurrent": true,
+        "flags": "wx",
+        "size": "0",
+        "uid": "501",
+        "mode": "33152",
+        "nlink": "1",
+        "regular": true
+      }
+    ],
+    "readLifetimes": [
+      {
+        "fd": 15,
+        "generation": 2,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-86dc2019-1d8d-4753-9b9e-b1b286a27047.noindex/payload.bin",
+        "flags": 260,
+        "phaseAtOpen": "write",
+        "openSequence": 2,
+        "dev": "16777234",
+        "ino": "525634887",
+        "uidAtOpen": "501",
+        "sizeAtOpen": "0",
+        "modeAtOpen": "33152",
+        "nlinkAtOpen": "1",
+        "regularAtOpen": true,
+        "firstPolicySequence": null,
+        "firstReadSequence": null,
+        "firstReadPhase": null,
+        "readCalls": 1,
+        "bytesRead": 0,
+        "firstReadSize": null,
+        "firstReadMode": null,
+        "firstReadNlink": null,
+        "firstReadRegular": null,
+        "closeSequence": 4,
+        "closed": true
+      },
+      {
+        "fd": 14,
+        "generation": 1,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-86dc2019-1d8d-4753-9b9e-b1b286a27047.noindex/payload.bin",
+        "flags": "wx",
+        "phaseAtOpen": "write",
+        "openSequence": 1,
+        "dev": "16777234",
+        "ino": "525634887",
+        "uidAtOpen": "501",
+        "sizeAtOpen": "0",
+        "modeAtOpen": "33152",
+        "nlinkAtOpen": "1",
+        "regularAtOpen": true,
+        "firstPolicySequence": 5,
+        "firstReadSequence": null,
+        "firstReadPhase": null,
+        "readCalls": 0,
+        "bytesRead": 0,
+        "firstReadSize": null,
+        "firstReadMode": null,
+        "firstReadNlink": null,
+        "firstReadRegular": null,
+        "closeSequence": 6,
+        "closed": true
+      },
+      {
+        "fd": 14,
+        "generation": 3,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-86dc2019-1d8d-4753-9b9e-b1b286a27047.noindex/payload.bin",
+        "flags": 260,
+        "phaseAtOpen": "write",
+        "openSequence": 7,
+        "dev": "16777234",
+        "ino": "525634887",
+        "uidAtOpen": "501",
+        "sizeAtOpen": "1048576",
+        "modeAtOpen": "33152",
+        "nlinkAtOpen": "1",
+        "regularAtOpen": true,
+        "firstPolicySequence": null,
+        "firstReadSequence": 8,
+        "firstReadPhase": "write",
+        "readCalls": 17,
+        "bytesRead": 1048576,
+        "firstReadSize": "1048576",
+        "firstReadMode": "33152",
+        "firstReadNlink": "1",
+        "firstReadRegular": true,
+        "closeSequence": 25,
+        "closed": true
+      },
+      {
+        "fd": 14,
+        "generation": 4,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-86dc2019-1d8d-4753-9b9e-b1b286a27047.noindex/payload.bin",
+        "flags": 260,
+        "phaseAtOpen": "capture",
+        "openSequence": 26,
+        "dev": "16777234",
+        "ino": "525634887",
+        "uidAtOpen": "501",
+        "sizeAtOpen": "1048576",
+        "modeAtOpen": "33152",
+        "nlinkAtOpen": "1",
+        "regularAtOpen": true,
+        "firstPolicySequence": null,
+        "firstReadSequence": 27,
+        "firstReadPhase": "capture",
+        "readCalls": 2,
+        "bytesRead": 1048576,
+        "firstReadSize": "1048576",
+        "firstReadMode": "33152",
+        "firstReadNlink": "1",
+        "firstReadRegular": true,
+        "closeSequence": 29,
+        "closed": true
+      },
+      {
+        "fd": 14,
+        "generation": 5,
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-86dc2019-1d8d-4753-9b9e-b1b286a27047.noindex/payload.bin",
+        "flags": "r",
+        "phaseAtOpen": "restored",
+        "openSequence": 30,
+        "dev": "16777234",
+        "ino": "525634887",
+        "uidAtOpen": "501",
+        "sizeAtOpen": "1048576",
+        "modeAtOpen": "33152",
+        "nlinkAtOpen": "1",
+        "regularAtOpen": true,
+        "firstPolicySequence": null,
+        "firstReadSequence": 31,
+        "firstReadPhase": "restored",
+        "readCalls": 1,
+        "bytesRead": 1048576,
+        "firstReadSize": "1048576",
+        "firstReadMode": "33152",
+        "firstReadNlink": "1",
+        "firstReadRegular": true,
+        "closeSequence": 32,
+        "closed": true
+      }
+    ],
+    "untrackedReads": [],
+    "activeDescriptorCount": 0,
+    "historyOverflow": false,
+    "mutationSnapshots": [
+      {
+        "mutationEvents": 2,
+        "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0"
+      },
+      {
+        "mutationEvents": 2,
+        "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0"
+      },
+      {
+        "mutationEvents": 2,
+        "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0"
+      }
+    ],
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "bulk-policy-test-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 18187468800,
+        "available": 38586155008,
+        "constraint": 0,
+        "rss": 56066048,
+        "disk": 437231562752,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 18180407296,
+        "available": 38579077120,
+        "constraint": 0,
+        "rss": 62111744,
+        "disk": 437231558656,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "descriptor-cache-setup-prototype-stage-review/v1",
+  "decision": "GO_FOR_ONE_BOUNDED_READ_PATH_GREEN",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedPins": {
+    "head": "8ee5f4a5f357db876050effb94f752fc807f8bbd",
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46743,
+      "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c"
+    },
+    "stageRecord": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-02.json",
+      "bytes": 3783,
+      "sha256": "2e2e50a5c3c97fc0f22f90368bf5bd3a9756ad0dcd4619b9b5fe7d3a0072ad23"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-reads.test.mjs",
+      "bytes": 16631,
+      "sha256": "d346bcd4444dab1cc6d3ad87f0d32305050c95ecc9b10e904ce73eed73ab3b2a"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-scope-01.json",
+      "bytes": 9966,
+      "sha256": "187533cbafa294a55fd8f3ce46262c706608e24044e705c3a69343e8b74d8a60"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-driver-01.mjs",
+      "bytes": 12455,
+      "sha256": "a57ba5de4135fac368a9ef61155f980f0803e34808bddd79c0ff3a0e6b006bea"
+    },
+    "baselineReadRedAdmissionSha256": "c03fc8de4ce50ad65e005a99cc0afe3c158a60be4536558ac091e78fcfec2da0"
+  },
+  "boundedGreenGo": true,
+  "reviewSummary": "Stage 2 applies the synchronous callback to internal bulk-content reads and known hooked read-only opens before the first read, retaining full identity and creator checks. Rename verification supplies the moved entry identity explicitly. Callback failures preserve the primary error and close an unreturned descriptor; contents closes in its existing error-aggregating path. The unchanged test exercises writer plus write-verification and receipt-capture reads, then verifies restored ordinary reads do not call policy. The driver requires one exact passing test, all three expected policy calls, both read phases, per-generation ordering, unchanged mutation snapshots, resource floors, and successful cleanup.",
+  "limits": [
+    "The prior admitted RED demonstrated missing policy on the two bulk read generations while write, receipt, seal, restore, removal, resource, and mutation-snapshot checks succeeded.",
+    "This approval covers one bounded pure-recorder GREEN only. Numeric-FD writes, promise guards, rename/overwrite and callback-failure matrices, full-owner integration, and actual native policy calls remain unimplemented or unapproved.",
+    "I did not run the test, driver, compiler, native code, or resource sampling; the actual child and tool terminal must still be independently classified by the configured driver and Root."
+  ],
+  "rootFinalExecutionDecisionRequired": true,
+  "nativeIntegrationGo": false,
+  "wholeGoalComplete": false
+}

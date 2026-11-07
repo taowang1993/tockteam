@@ -1,0 +1,43 @@
+{
+  "schema": "descriptor-cache-setup-reads-red-review/v1",
+  "decision": "GO_FOR_BOUNDED_READ_PATH_BASELINE_RED_ONLY",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedPins": {
+    "repositoryHead": "8ee5f4a5f357db876050effb94f752fc807f8bbd",
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-reads.test.mjs",
+      "bytes": 16631,
+      "sha256": "d346bcd4444dab1cc6d3ad87f0d32305050c95ecc9b10e904ce73eed73ab3b2a"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-scope-01.json",
+      "bytes": 9849,
+      "sha256": "6746035e3decd8837f0913a20b62c66cb1fca3b4ebb865f365474bc0486e8c71"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-driver-01.mjs",
+      "bytes": 12673,
+      "sha256": "61332869723b1646ea89c1482114c53cb83cb58f378a52e9ca5884324ff501db"
+    },
+    "prototypeWitness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46289,
+      "sha256": "dacd89a49f0803994dcf38cc2e5424311191a8fb8becfcdd4d4504aee5804eef"
+    }
+  },
+  "boundedBaselineRedGo": true,
+  "summary": "The test performs a healthy write, receipt/seal/restore, restored ordinary read, and owned cleanup before its final assertion. Its read-phase spies identify descriptor generations and require policy callbacks before first bulk reads; the driver accepts only the single intended missing-read-policy AssertionError plus complete lifecycle, cleanup, integrity, and resource checks. Other setup, integrity, cleanup, or resource failures are rejected rather than classified as the expected RED.",
+  "reviewerExecution": "No test, driver, resource sample, fixture operation, compiler, or native code was executed for this review.",
+  "limits": [
+    "This is authorization for one bounded baseline RED observation only; it does not approve implementation, native loading, a full-owner integration, benchmarking, or a full setup retry.",
+    "The expected read-policy failure has not been observed by this reviewer; the driver still must produce and validate its own actual terminal result.",
+    "Root retains the final execution decision and all later gates."
+  ],
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,50 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-descriptor-write.test.mjs",
+    "bytes": 8582,
+    "sha256": "092f59f77d2faa94b039d4f02c245ec8bf318834cb75a60821e2c2980b9e62cb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638945",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8582",
+      "mtimeNs": "1794016821378470611",
+      "ctimeNs": "1794016830569527537"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-descriptor-write.test.mjs",
+    "bytes": 9192,
+    "sha256": "9dca9916b73192082a14f208321602c4e5254d0c763e1f4cd8b21c5b864c38c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638945",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9192",
+      "mtimeNs": "1794017023322357924",
+      "ctimeNs": "1794017023322357924"
+    }
+  },
+  "changes": [
+    {
+      "before": "  Object.defineProperty(fs,'openSync',{...originals.openSync,value:spy});",
+      "after": "  assert.deepEqual(Object.getOwnPropertyDescriptor(fs,'openSync'),originals.openSync);assert.strictEqual(fsNamespace.openSync,originals.openSync.value)\n  Object.defineProperty(fs,'openSync',{...originals.openSync,value:spy});"
+    },
+    {
+      "before": "calls.push({fd,flags:open?.flags??null,mode:open?.mode??null,dev:String(dev)",
+      "after": "calls.push({fd,path:open?.path??null,flags:open?.flags??null,mode:open?.mode??null,devType:typeof dev,inoType:typeof ino,dev:String(dev)"
+    },
+    {
+      "before": "assert.equal(d.configurable,originals.openSync.configurable);Object.defineProperty",
+      "after": "assert.equal(d.configurable,originals.openSync.configurable);assert.equal(d.enumerable,originals.openSync.enumerable);Object.defineProperty"
+    },
+    {
+      "before": " assert.ok(calls.some(row=>row.fd===callerFd",
+      "after": " for(const row of calls){assert.equal(row.path,path);assert.equal(row.devType,'bigint');assert.equal(row.inoType,'bigint');assert.equal(row.dev,row.actualDev);assert.equal(row.ino,row.actualIno);assert.equal(row.uid,String(process.getuid()));assert.equal(row.permissionBits,0o600);assert.equal(row.nlink,'1');assert.equal(row.regular,true)}\n assert.ok(calls.some(row=>row.fd===callerFd"
+    }
+  ],
+  "unrun": true,
+  "sourceOnly": true
+}

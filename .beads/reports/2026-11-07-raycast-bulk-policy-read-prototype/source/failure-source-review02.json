@@ -1,0 +1,47 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-unreturned-failure.test.mjs",
+    "bytes": 14269,
+    "sha256": "81b8d0bfbdfb140608184d0a04396a90a9181fac910ededc75c0704a77135ff0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14269",
+      "mtimeNs": "1794016505615412056",
+      "ctimeNs": "1794016505615412056"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-unreturned-failure.test.mjs",
+    "bytes": 15698,
+    "sha256": "4cb7a9f46f70646f0d99ab804194f217c9d44b5a13cc2dbb6c34ffb2e1fc88de",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15698",
+      "mtimeNs": "1794016891982536541",
+      "ctimeNs": "1794016891982536541"
+    }
+  },
+  "changes": [
+    {
+      "before": "writerAttempted: false, callbackEntered: false, callbackReceiptCaptured: false,",
+      "after": "writerAttempted: false, callbackEntered: false, callbackReceiptCaptured: false, callbackReceiptBoundToDescriptor: false,"
+    },
+    {
+      "before": "    callbackReceipt = captureRosterFixture(root)\n    callbackReceiptSummary = {",
+      "after": "    assert.ok(stat && callbackRecord.regular && callbackRecord.sameDev && callbackRecord.sameIno, 'Require the retained creator descriptor before a failure receipt')\n    assert.equal(stat.uid, BigInt(process.getuid())); assert.equal(Number(stat.mode) & 0o7777, 0o600); assert.equal(stat.nlink, 1n); assert.equal(stat.size, 0n)\n    const candidate = captureRosterFixture(root), payloadEntry = candidate.entries.find(entry => entry.path === 'payload.bin')\n    assert.ok(payloadEntry && payloadEntry.kind === 'file', 'Failure receipt must include the known writer file')\n    for (const key of ['dev', 'ino', 'uid']) assert.equal(BigInt(String(payloadEntry[key])), stat[key], 'Refuse a failure receipt for a different creator file')\n    const afterReceipt = native.fstat(fd, { bigint: true })\n    for (const key of ['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs']) assert.equal(afterReceipt[key], stat[key], 'Writer metadata changed while issuing its failure receipt')\n    callbackRecord.postReceiptFdUnchanged = true\n    callbackReceipt = candidate\n    lifecycle.callbackReceiptBoundToDescriptor = true\n    callbackReceiptSummary = {"
+    },
+    {
+      "before": "  assert.equal(callbackRecord.sameDev, true); assert.equal(callbackRecord.sameIno, true)",
+      "after": "  assert.equal(callbackRecord.sameDev, true); assert.equal(callbackRecord.sameIno, true)\n  assert.equal(callbackRecord.postReceiptFdUnchanged, true); assert.equal(lifecycle.callbackReceiptBoundToDescriptor, true)\n  for (const key of ['dev', 'ino', 'uid']) assert.equal(BigInt(String(callbackReceiptSummary.payload[key])), callbackRecord[key], 'Failure cleanup receipt remains bound to the same descriptor creator')"
+    }
+  ],
+  "resolves": "Review01 custody finding: bind candidate receipt dev/ino/uid to retained writer FD before promotion; preserve failed fixture if mismatch",
+  "sourceOnly": true,
+  "unrun": true
+}

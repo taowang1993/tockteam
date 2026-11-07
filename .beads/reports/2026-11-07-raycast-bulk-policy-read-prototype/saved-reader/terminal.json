@@ -1,0 +1,14 @@
+{
+  "actualMetadataReaderTool": {
+    "chunk_id": "1f2e4f",
+    "wall_time_seconds": 0.00000925,
+    "exit_code": 0,
+    "original_token_count": 153,
+    "output": "{\"record\":{\"name\":\"descriptor-cache-setup-unreturned-failure-saved-validation-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-validation-02.json\",\"bytes\":4044,\"sha256\":\"bb02c2acf57023b090698ed80c08a2aa5113341dfc41fb1fc37e8f98d52deeec\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525639355\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4044\",\"mtimeNs\":\"1794017571685387648\",\"ctimeNs\":\"1794017571685387648\"}},\"classification\":{\"savedEvidenceChecksPassed\":true,\"problems\":[]},\"originalWrapperFailurePreserved\":true,\"newTestExecutions\":0,\"newResourceSamples\":0}\n"
+  },
+  "metadataOnly": true,
+  "retired": true,
+  "newTestExecutions": 0,
+  "newResourceSamples": 0,
+  "originalWrapperFailurePreserved": true
+}

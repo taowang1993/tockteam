@@ -1,0 +1,216 @@
+{
+  "schema": "bulk-policy-custody-test-run/v1",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-unreturned-failure-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-scope-02.json",
+    "bytes": 11321,
+    "sha256": "2d127785005a371e80111db66ed4147fcbb1488b23488c896f5d647098e2dfc2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639023",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11321",
+      "mtimeNs": "1794016931484880037",
+      "ctimeNs": "1794016931484880037"
+    }
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 17521,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-unreturned-failure-02.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-02.stdout.log",
+    "bytes": 3501,
+    "sha256": "1298727c67b66a4a7b7309e27bc44a6c2a5b17b0cd7a1d52e5ca175bb0e3b417",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639123",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3501",
+      "mtimeNs": "1794017137922127499",
+      "ctimeNs": "1794017137922127499"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-unreturned-failure-02.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-02.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639124",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794017137927345511",
+      "ctimeNs": "1794017137927369678"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "custodyCheckAccepted": false,
+    "problems": [
+      {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\n'501' !== 501\n"
+      }
+    ]
+  },
+  "cleanup": {
+    "event": "bulk-policy-unreturned-failure-cleanup",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-27086ca0-0d40-4726-8b5c-f00102478f54.noindex",
+    "removed": true,
+    "drained": true,
+    "restored": true,
+    "lifecycle": {
+      "writerAttempted": true,
+      "callbackEntered": true,
+      "callbackReceiptCaptured": true,
+      "callbackReceiptBoundToDescriptor": true,
+      "injectedErrorThrown": true,
+      "postAttemptDescriptorProbed": true,
+      "receiptPreserved": true,
+      "drained": true,
+      "hooksRestored": true,
+      "removed": true
+    },
+    "callbackCount": 1,
+    "callbackRecord": {
+      "fd": 14,
+      "dev": "16777234",
+      "ino": "525639122",
+      "uid": "501",
+      "mode": "33152",
+      "nlink": "1",
+      "size": "0",
+      "regular": true,
+      "sameDev": true,
+      "sameIno": true,
+      "actualUid": "501",
+      "permissionBits": 384,
+      "postReceiptFdUnchanged": true
+    },
+    "callbackReceipt": {
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-27086ca0-0d40-4726-8b5c-f00102478f54.noindex",
+      "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-27086ca0-0d40-4726-8b5c-f00102478f54.noindex",
+      "totals": {
+        "files": 1,
+        "directories": 1,
+        "bytes": 0,
+        "symlinks": 0
+      },
+      "sha256": "c4acee522d0509735b600ecf3abef0c526973f947d94b3a4fcf5e1fe092be854",
+      "payload": {
+        "path": "payload.bin",
+        "dev": "16777234",
+        "ino": "525639122",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794017137917084366",
+        "kind": "file",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "writerReturned": false,
+    "primaryError": null,
+    "writerError": "injected synchronous bulk policy refusal",
+    "writerErrorIsInjected": true,
+    "injectedErrorDataFlags": {
+      "policyAttempted": true,
+      "policyCallAccepted": false
+    },
+    "postAttemptFstat": {
+      "open": false,
+      "code": "EBADF",
+      "errno": -9
+    },
+    "postAttemptSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": true,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 0,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 1,
+      "eventSha256": "c4b3541e4d5f33ddea2656c8798d110f09952cb2b884305aa153c6130b7dc9b3",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "postAttemptPolicySnapshot": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 1,
+      "returnedUndefined": 0,
+      "errors": 1,
+      "unknownOutcomes": 0,
+      "eventSha256": "d0a0f9adab00ec26d3a10c10e70c492368ea9468284d798d132bd984925c8ca3"
+    },
+    "mutationSnapshots": [
+      {
+        "mutationEvents": 1,
+        "eventSha256": "c4b3541e4d5f33ddea2656c8798d110f09952cb2b884305aa153c6130b7dc9b3"
+      },
+      {
+        "mutationEvents": 1,
+        "eventSha256": "c4b3541e4d5f33ddea2656c8798d110f09952cb2b884305aa153c6130b7dc9b3"
+      },
+      {
+        "mutationEvents": 1,
+        "eventSha256": "c4b3541e4d5f33ddea2656c8798d110f09952cb2b884305aa153c6130b7dc9b3"
+      },
+      {
+        "mutationEvents": 1,
+        "eventSha256": "c4b3541e4d5f33ddea2656c8798d110f09952cb2b884305aa153c6130b7dc9b3"
+      }
+    ],
+    "resourceStateBeforeRestore": {
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0,
+      "failed": true,
+      "restored": false
+    },
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "bulk-policy-unreturned-failure-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 20387086336,
+        "available": 39637647360,
+        "constraint": 0,
+        "rss": 56016896,
+        "disk": 436925341696,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 20387299328,
+        "available": 39637827584,
+        "constraint": 0,
+        "rss": 58359808,
+        "disk": 436925317120,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "injectedFlagsAreNotActualNativeState": true,
+  "wholeGoalComplete": false
+}

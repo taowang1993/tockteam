@@ -1,0 +1,106 @@
+{
+  "schema": "bulk-policy-unreturned-failure-root-go/v2",
+  "head": "8ee5f4a5f357db876050effb94f752fc807f8bbd",
+  "decision": "GO_SINGLE_UNRETURNED_WRITER_FAILURE_CHECK",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-unreturned-failure.test.mjs",
+    "bytes": 15698,
+    "sha256": "4cb7a9f46f70646f0d99ab804194f217c9d44b5a13cc2dbb6c34ffb2e1fc88de",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634659",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15698",
+      "mtimeNs": "1794016891982536541",
+      "ctimeNs": "1794016891982536541"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46743,
+    "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46743",
+      "mtimeNs": "1794016397279620717",
+      "ctimeNs": "1794016397279620717"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-unreturned-failure-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-scope-02.json",
+    "bytes": 11321,
+    "sha256": "2d127785005a371e80111db66ed4147fcbb1488b23488c896f5d647098e2dfc2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639023",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11321",
+      "mtimeNs": "1794016931484880037",
+      "ctimeNs": "1794016931484880037"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-unreturned-failure-driver-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-driver-02.mjs",
+    "bytes": 12707,
+    "sha256": "4ac90aeb01aa04b814acd59f25c8454e76184d8b1069932999d23c4c59d7fc9e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639032",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12707",
+      "mtimeNs": "1794016945180063640",
+      "ctimeNs": "1794016945180063640"
+    }
+  },
+  "previousReadGreen": {
+    "name": "descriptor-cache-setup-reads-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-admission-01.json",
+    "bytes": 1726,
+    "sha256": "bb81c26557a1f42f69a6dfaac7f49b4dc456337cf64e3c0446d9ee71b1f1fc65",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525638900",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1726",
+      "mtimeNs": "1794016712560095535",
+      "ctimeNs": "1794016712560095535"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "conditions": [
+    "One fresh-process test with one known empty file,1MiB allocation, fake injected error only",
+    "Cleanup receipt must bind retained writer dev/ino/UID before promotion; preserve on mismatch",
+    "Require actual terminal0 plus original error identity, EBADF, failed-state/zero-resource/schema/ledger/cleanup/resource gates",
+    "No actual native state is inferred from injected flags",
+    "No automatic retry, broader failure cases, full-owner or large experiment"
+  ],
+  "wholeGoalComplete": false,
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-review-02.json",
+    "bytes": 3091,
+    "sha256": "e46707fc9db591a7267963e74603ecfe6f0ffb5fcef265037c08b19d74cb12a0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3091",
+      "mtimeNs": "1794017098090158615",
+      "ctimeNs": "1794017098090158615"
+    }
+  }
+}

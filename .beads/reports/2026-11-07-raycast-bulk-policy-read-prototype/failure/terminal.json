@@ -1,0 +1,13 @@
+{
+  "actualTool": {
+    "chunk_id": "f47b95",
+    "wall_time_seconds": 0.192226834,
+    "exit_code": 2,
+    "original_token_count": 378,
+    "output": "{\"record\":{\"name\":\"descriptor-cache-setup-unreturned-failure-result-02.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-result-02.json\",\"bytes\":6485,\"sha256\":\"797b6a6093517f801941df64d0a958f5ac5966b8ad126fd26ba6957a0dc7a2fc\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525639126\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"6485\",\"mtimeNs\":\"1794017138057509250\",\"ctimeNs\":\"1794017138057509250\"}},\"childStatus\":0,\"childSignal\":null,\"classification\":{\"custodyCheckAccepted\":false,\"problems\":[{\"name\":\"AssertionError\",\"message\":\"Expected values to be strictly equal:\\n\\n'501' !== 501\\n\"}]},\"stdout\":{\"name\":\"descriptor-cache-setup-unreturned-failure-02.stdout.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-02.stdout.log\",\"bytes\":3501,\"sha256\":\"1298727c67b66a4a7b7309e27bc44a6c2a5b17b0cd7a1d52e5ca175bb0e3b417\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525639123\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3501\",\"mtimeNs\":\"1794017137922127499\",\"ctimeNs\":\"1794017137922127499\"}},\"stderr\":{\"name\":\"descriptor-cache-setup-unreturned-failure-02.stderr.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-02.stderr.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525639124\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1794017137927345511\",\"ctimeNs\":\"1794017137927369678\"}},\"postError\":null}\r\n"
+  },
+  "retired": true,
+  "neverQueryOrReplay": true,
+  "strictWrapperRefusalPreserved": true,
+  "childTestPassedButWrapperFailed": true
+}

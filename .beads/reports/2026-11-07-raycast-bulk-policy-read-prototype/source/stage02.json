@@ -1,0 +1,73 @@
+{
+  "stage": "Second vertical slice: internal and hooked readonly bulk reads",
+  "before": {
+    "name": "saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46289,
+    "sha256": "dacd89a49f0803994dcf38cc2e5424311191a8fb8becfcdd4d4504aee5804eef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46289",
+      "mtimeNs": "1794015282678394452",
+      "ctimeNs": "1794015282678394452"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46743,
+    "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46743",
+      "mtimeNs": "1794016397279620717",
+      "ctimeNs": "1794016397279620717"
+    }
+  },
+  "readRedAdmissionSha256": "c03fc8de4ce50ad65e005a99cc0afe3c158a60be4536558ac091e78fcfec2da0",
+  "changes": [
+    {
+      "before": "  function contents(path, expectedBytes, expectedHash) {",
+      "after": "  function contents(path, expectedBytes, expectedHash, creatorIdentity) {"
+    },
+    {
+      "before": "    descriptors.set(fd, { path, identity: selected.identity, internal: true })",
+      "after": "    const record = { path, identity: selected.identity, internal: true }; descriptors.set(fd, record)"
+    },
+    {
+      "before": "      assert.deepEqual(identity(native.fstatSync(fd, { bigint: true })), selected.identity)\n      const digest = createHash('sha256'), buffer = Buffer.alloc(65536)",
+      "after": "      assert.deepEqual(identity(native.fstatSync(fd, { bigint: true })), selected.identity)\n      if (BigInt(selected.identity.size) >= BigInt(bulkThresholdBytes)) {\n        applyBulkPolicy(fd, record, creatorIdentity ?? nodes.get(path)?.identity, selected.identity)\n      }\n      const digest = createHash('sha256'), buffer = Buffer.alloc(65536)"
+    },
+    {
+      "before": "    let allowMissing = false\n    try {\n      live()\n      path = normalizeReadonlyFilePath(path)",
+      "after": "    let allowMissing = false, knownNode\n    try {\n      live()\n      path = normalizeReadonlyFilePath(path)"
+    },
+    {
+      "before": "        const node = nodes.get(path)\n        if (node) checkNode(node)\n        else assert.ok(noEntry(path), 'Refuse to open an existing unwitnessed fixture entry')",
+      "after": "        knownNode = nodes.get(path)\n        if (knownNode) checkNode(knownNode)\n        else assert.ok(noEntry(path), 'Refuse to open an existing unwitnessed fixture entry')"
+    },
+    {
+      "before": "      record.identity = identity(native.fstatSync(fd, { bigint: true }))\n      return fd",
+      "after": "      record.identity = identity(native.fstatSync(fd, { bigint: true }))\n      if (knownNode?.kind === 'file' && BigInt(knownNode.identity.size) >= BigInt(bulkThresholdBytes)) {\n        applyBeforeOpenReturns(fd, record, knownNode.identity, knownNode.identity)\n      }\n      return fd"
+    },
+    {
+      "before": "contents(move.path, move.node.bytes, move.node.sha256)",
+      "after": "contents(move.path, move.node.bytes, move.node.sha256, move.identity)"
+    }
+  ],
+  "notImplementedYet": [
+    "Numeric-FD bulk write policy",
+    "Promise bulk guards",
+    "Rename/overwrite proof tests",
+    "Callback/close/borrowed-FD/readonly failures and full ledger matrix",
+    "Full-owner closed source admission and actual bulk native integration"
+  ],
+  "nativeAllowed": false,
+  "fullIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

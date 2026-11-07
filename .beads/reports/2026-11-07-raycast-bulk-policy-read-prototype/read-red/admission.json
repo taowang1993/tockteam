@@ -1,0 +1,46 @@
+{
+  "decision": "ACCEPT_MEANINGFUL_READ_BASELINE_RED",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-reads-red-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-terminal-01.json",
+    "bytes": 1789,
+    "sha256": "326a9f2f7d4db77784568f53cabda486e29f5527d7ca768263ab815961be5f91",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525635368",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1789",
+      "mtimeNs": "1794016353220331717",
+      "ctimeNs": "1794016353220331717"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-reads-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-result-01.json",
+    "bytes": 8344,
+    "sha256": "10111877c966cb86ffb4a40e657f1dd077bede81abf3ed3112e93d4812fc8f13",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525634890",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8344",
+      "mtimeNs": "1794016333266758557",
+      "ctimeNs": "1794016333266758557"
+    }
+  },
+  "expectedAssertion": "Policy callback must precede the first bulk read on each descriptor lifetime",
+  "missingReadGenerations": [
+    3,
+    4
+  ],
+  "healthyWriterReceiptSealRestoreRemoval": true,
+  "resourceRows": 2,
+  "mutationEpochDigestUnchanged": true,
+  "implementationSourceAllowed": "Minimum private internal contents and hooked readonly-open policy seams; preserve known moved-file creator proof",
+  "nativeAllowed": false,
+  "fullIntegrationAllowed": false,
+  "fullExperimentAllowed": false,
+  "wholeGoalComplete": false
+}

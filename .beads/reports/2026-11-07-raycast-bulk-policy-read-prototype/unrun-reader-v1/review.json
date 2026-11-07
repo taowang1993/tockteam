@@ -1,0 +1,55 @@
+{
+  "schema": "descriptor-cache-setup-unreturned-failure-saved-reader-review/v1",
+  "decision": "NO_GO_PENDING_ROOT_GO_DECISION_ASSERTION",
+  "materialFindingCount": 1,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedPins": {
+    "reader": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-reader-01.mjs",
+      "bytes": 14929,
+      "sha256": "c25cf7b09108083beb5dfc82c063efa18867ac6e608eecd3d340f9d2e011a108"
+    },
+    "savedResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-result-02.json",
+      "bytes": 6485,
+      "sha256": "797b6a6093517f801941df64d0a958f5ac5966b8ad126fd26ba6957a0dc7a2fc"
+    },
+    "savedTerminal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-terminal-02.json",
+      "bytes": 1968,
+      "sha256": "5e82dd492d53a59399526fd1442e761742b23b6441178851f6d3c3a35155f92d"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-scope-02.json",
+      "bytes": 11321,
+      "sha256": "2d127785005a371e80111db66ed4147fcbb1488b23488c896f5d647098e2dfc2"
+    },
+    "priorIndependentReviewSha256": "e46707fc9db591a7267963e74603ecfe6f0ffb5fcef265037c08b19d74cb12a0",
+    "rootGo": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-root-go-02.json",
+      "bytes": 3846,
+      "sha256": "63ce2041bbcc417907a22e2839659176b99cdb230413d367bf215233da5c4be3"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P2",
+      "title": "Assert the pinned Root GO decision",
+      "details": "The reader loads the pinned root-go artifact and joins its scope, driver, and independent-review references, but does not assert the GO decision or zero finding count. It could therefore label the saved child evidence accepted without enforcing the approval represented by that artifact. The current pinned Root GO is valid, but the reader's own admission checks omit this required semantic gate.",
+      "fix": "Require the expected literal Root GO decision and zero material findings before setting savedEvidenceChecksPassed; also require the bound independent review's GO/zero-findings fields. Keep the original wrapper refusal unchanged."
+    }
+  ],
+  "savedEvidenceAssessment": "The pinned child result contains one TAP pass, status 0, exact injected error and EBADF/receipt/cleanup evidence. The pinned wrapper terminal is status 2 and records the strict UID string-versus-number refusal. The reader's intended separation is sound, but its Root GO semantic assertion must be completed before it can independently admit the child result.",
+  "execution": "The reader was not executed. No test, fixture, resource sample, native code, compiler, process query, or file mutation beyond this review record was performed.",
+  "limits": [
+    "This finding is limited to the saved-evidence reader's approval check; it is not a defect in the already executed child test or the preserved wrapper failure.",
+    "No new test run or resource sample is warranted for this metadata-only change."
+  ],
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "descriptor-cache-setup-unreturned-failure-saved-reader-review/v2",
+  "decision": "GO_FOR_ONE_METADATA_ONLY_SAVED_EVIDENCE_VALIDATION",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedPins": {
+    "reader": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-reader-02.mjs",
+      "bytes": 16090,
+      "sha256": "16df5a9aed89e47d587892f3076f9b815184f288ef7dad4206859b7a6f413d8f"
+    },
+    "savedResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-result-02.json",
+      "bytes": 6485,
+      "sha256": "797b6a6093517f801941df64d0a958f5ac5966b8ad126fd26ba6957a0dc7a2fc"
+    },
+    "savedTerminal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-terminal-02.json",
+      "bytes": 1968,
+      "sha256": "5e82dd492d53a59399526fd1442e761742b23b6441178851f6d3c3a35155f92d"
+    },
+    "rootGo": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-root-go-02.json",
+      "bytes": 3846,
+      "sha256": "63ce2041bbcc417907a22e2839659176b99cdb230413d367bf215233da5c4be3"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-scope-02.json",
+      "bytes": 11321,
+      "sha256": "2d127785005a371e80111db66ed4147fcbb1488b23488c896f5d647098e2dfc2"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-driver-02.mjs",
+      "bytes": 12707,
+      "sha256": "4ac90aeb01aa04b814acd59f25c8454e76184d8b1069932999d23c4c59d7fc9e"
+    },
+    "independentSourceReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-review-02.json",
+      "bytes": 3091,
+      "sha256": "e46707fc9db591a7267963e74603ecfe6f0ffb5fcef265037c08b19d74cb12a0"
+    },
+    "priorReaderFindingResolved": "d15045b9925ab16895b7f894d88275a7c3c9c6e912467509f57be26e3067bcf9"
+  },
+  "metadataOnlyValidationGo": true,
+  "reviewSummary": "Reader 02 closes the prior approval-check gap by requiring the literal Root GO, zero findings, and all three perspectives; it also validates the independent review's GO/zero-findings/all-three fields. It joins Root GO to the pinned head, test, witness, scope, driver, review, and admitted read GREEN. It verifies the actual terminal's exit 2/retired status and joins its output record, classification, child status/signal, stdout, and stderr to the separately pinned saved result. The original strict wrapper refusal and exact UID string-versus-number mismatch remain required; the child PASS and its EBADF, receipt identity, failure state, ledger, snapshot, cleanup, and resource evidence are validated independently.",
+  "limits": [
+    "This approves only one metadata-only validation of already saved evidence; the reader was not run by this reviewer.",
+    "The original wrapper remains failed and is not reclassified. The reader's eventual tool terminal is a separate required record.",
+    "No new test, resource sample, native call, compiler run, process query, or fixture operation is authorized or claimed.",
+    "The validated evidence covers only the one injected unreturned-writer failure case; it does not approve additional failure cases or full-owner integration."
+  ],
+  "rootFinalDecisionRequired": true,
+  "originalWrapperFailurePreserved": true,
+  "originalWrapperReclassified": false,
+  "newTestExecutions": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "wholeGoalComplete": false
+}

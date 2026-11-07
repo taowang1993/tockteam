@@ -1,0 +1,75 @@
+{
+  "schema": "bulk-policy-saved-custody-evidence-root-go/v2",
+  "decision": "GO_METADATA_ONLY_SAVED_VALIDATION",
+  "reader": {
+    "name": "descriptor-cache-setup-unreturned-failure-saved-reader-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-reader-02.mjs",
+    "bytes": 16090,
+    "sha256": "16df5a9aed89e47d587892f3076f9b815184f288ef7dad4206859b7a6f413d8f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639293",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16090",
+      "mtimeNs": "1794017441383637179",
+      "ctimeNs": "1794017441383637179"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-review-02.json",
+    "bytes": 3827,
+    "sha256": "3b6ec7dc9df61b94fb79a5886de3186a59063ec5e0782502a1629a254e1f0894",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639330",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3827",
+      "mtimeNs": "1794017524612423624",
+      "ctimeNs": "1794017524612423624"
+    }
+  },
+  "originalResult": {
+    "name": "descriptor-cache-setup-unreturned-failure-result-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-result-02.json",
+    "bytes": 6485,
+    "sha256": "797b6a6093517f801941df64d0a958f5ac5966b8ad126fd26ba6957a0dc7a2fc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639126",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6485",
+      "mtimeNs": "1794017138057509250",
+      "ctimeNs": "1794017138057509250"
+    }
+  },
+  "originalTerminal": {
+    "name": "descriptor-cache-setup-unreturned-failure-terminal-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-terminal-02.json",
+    "bytes": 1968,
+    "sha256": "5e82dd492d53a59399526fd1442e761742b23b6441178851f6d3c3a35155f92d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525639194",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1968",
+      "mtimeNs": "1794017214752849483",
+      "ctimeNs": "1794017214752849483"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "originalWrapperRemainsFailed": true,
+  "originalWrapperReclassified": false,
+  "newTestExecutions": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "wholeGoalComplete": false
+}

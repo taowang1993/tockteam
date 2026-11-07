@@ -1,0 +1,46 @@
+{
+  "schema": "descriptor-cache-setup-unreturned-failure-review/v2",
+  "decision": "GO_FOR_ONE_BOUNDED_FAILURE_PATH_CUSTODY_PASS",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedPins": {
+    "head": "8ee5f4a5f357db876050effb94f752fc807f8bbd",
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-unreturned-failure.test.mjs",
+      "bytes": 15698,
+      "sha256": "4cb7a9f46f70646f0d99ab804194f217c9d44b5a13cc2dbb6c34ffb2e1fc88de"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-scope-02.json",
+      "bytes": 11321,
+      "sha256": "2d127785005a371e80111db66ed4147fcbb1488b23488c896f5d647098e2dfc2"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-driver-02.mjs",
+      "bytes": 12707,
+      "sha256": "4ac90aeb01aa04b814acd59f25c8454e76184d8b1069932999d23c4c59d7fc9e"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46743,
+      "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c"
+    },
+    "sourceReviewNoteSha256": "b613d4be3da4e06d881be9a5aeb6ebd0c1c8a8abe265615c14f6c38531fc5c93",
+    "readGreenAdmissionSha256": "bb81c26557a1f42f69a6dfaac7f49b4dc456337cf64e3c0446d9ee71b1f1fc65"
+  },
+  "boundedPassGo": true,
+  "reviewSummary": "The callback validates the live writer descriptor, captures a candidate receipt, matches its payload dev/ino/uid to that descriptor before promoting it to cleanup authority, and verifies the descriptor's full tracked metadata remains unchanged across capture. If binding fails, the receipt remains unpromoted; failed-state cleanup does not recapture it, so the fixture is preserved. The driver independently requires the binding lifecycle flag and checks the receipt identity join, EBADF probe, exact injected error identity, failed-state/resource invariants, unchanged snapshot schema and mutation epoch/digest, restored hooks, complete receipt-backed removal, and resource floors. It also verifies the prior admitted read-path GREEN before launching this single test.",
+  "limits": [
+    "This permits one bounded pure-recorder test pass only. It does not authorize actual cache-policy/native calls, compilation/loading, close-failure or borrowed-FD cases, numeric-FD writes, promise guards, full-owner integration, large setup, or benchmarking.",
+    "The fixture's policy outcome flags are injected test data; they are not observations of native cache state.",
+    "I did not execute the test, driver, compiler, native code, or resource sampling. The configured driver and Root must still verify the actual child and tool terminal."
+  ],
+  "rootFinalExecutionDecisionRequired": true,
+  "nativeIntegrationGo": false,
+  "wholeGoalComplete": false
+}

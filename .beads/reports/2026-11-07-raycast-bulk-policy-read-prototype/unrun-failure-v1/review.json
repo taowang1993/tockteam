@@ -1,0 +1,56 @@
+{
+  "schema": "descriptor-cache-setup-unreturned-failure-review/v1",
+  "decision": "NO_GO_PENDING_RECEIPT_TO_DESCRIPTOR_IDENTITY_BINDING",
+  "materialFindingCount": 1,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewedPins": {
+    "head": "8ee5f4a5f357db876050effb94f752fc807f8bbd",
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-unreturned-failure.test.mjs",
+      "bytes": 14269,
+      "sha256": "81b8d0bfbdfb140608184d0a04396a90a9181fac910ededc75c0704a77135ff0"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-scope-01.json",
+      "bytes": 10406,
+      "sha256": "a8f79bf21bddd2b09a903f2542c11b00167786a4e01b14fd3de3098bdd528b05"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-driver-01.mjs",
+      "bytes": 12173,
+      "sha256": "6cf86ed3a46de88be59aa1b8aa8dd006e8a577276e7e715f6590a66379f01773"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46743,
+      "sha256": "ef8a283ee23738adb80e2afdee0ca6687b61f357e449df10cbac0a5a53a5e16c"
+    },
+    "baselineReadRedAdmissionSha256": "c03fc8de4ce50ad65e005a99cc0afe3c158a60be4536558ac091e78fcfec2da0"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P2",
+      "title": "Bind cleanup receipt to the writer descriptor",
+      "details": "The callback records the writer FD's dev/ino/uid and captures a root receipt before throwing, but the test and driver validate these observations independently. They never require the receipt payload row's dev/ino (and uid) to equal the retained writer descriptor identity. A same-UID process could replace the private-root path between the callback's fstat and receipt capture; the receipt could then authorize cleanup of a different empty file while the failed writer FD referred to another inode. The 0700 directory limits other users but is not same-UID isolation. This leaves the scope's 'known empty-file creator receipt' claim insufficiently tied to the descriptor whose close is being tested.",
+      "fix": "Capture into a candidate receipt, compare its payload dev/ino/uid to the callback's recorded descriptor identity before promoting it to cleanup authority, and expose a boolean the driver requires. On mismatch, preserve the root and reject the run. This is a constant-time identity check with no extra filesystem scan."
+    }
+  ],
+  "allThreePerspectiveNotes": {
+    "codeSimplification": "Use the existing captured descriptor identity and receipt row; no new abstraction is needed.",
+    "securityAndHardening": "Receipt-to-descriptor identity binding is required before using the receipt to delete the fixture after a failed witness operation.",
+    "performanceOptimization": "The proposed comparison is O(1) over three fields and adds no I/O or meaningful runtime cost."
+  },
+  "execution": "No test, driver, resource sample, fixture operation, compiler, or native code was run for this review.",
+  "limitations": [
+    "This finding concerns the custody proof and cleanup authority in this finite failure test, not a confirmed defect in the stage 2 witness or native policy behavior.",
+    "The test also does not cover close failure, borrowed descriptors, promise guards, numeric-FD writes, or full-owner integration; those remain outside this scope.",
+    "No baseline RED/GREEN or native-policy claim is made by this review."
+  ],
+  "wholeGoalComplete": false
+}
