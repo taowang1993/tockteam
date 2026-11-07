@@ -1,0 +1,52 @@
+{
+  "schema": "descriptor-cache-setup-close-exclusions-review/v1",
+  "head": "d142dcaaa0e6fc0f1d8bc0d190fa6121a10b328c",
+  "sourcePins": {
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-close-exclusions.test.mjs",
+      "bytes": 23491,
+      "sha256": "dd5bb49b149d0916d437a056b9e708614833dbf1e6a15a14cb8e8656272cf046"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47210,
+      "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea"
+    },
+    "sourceReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-source-review-01.json",
+      "bytes": 1909,
+      "sha256": "72e93aa7db05e26030b3917e175a8cc40852b1db0fc678c75a96a3356f4ce75e"
+    },
+    "scope": {
+      "name": "descriptor-cache-setup-close-exclusions-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-scope-02.json",
+      "bytes": 15498,
+      "sha256": "41189992668e75839852dffb1e36527d41fcfcf11d3f70d26052d2c754c8b8351"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-driver-02.mjs",
+      "bytes": 16385,
+      "sha256": "bbb387a3d85e3492e90047216bdc967d30e832db693b0049966a7fe8cb334283"
+    }
+  },
+  "supersedes": {
+    "unrunScope": "descriptor-cache-setup-close-exclusions-scope-01.json",
+    "reason": "Scope 02 makes the per-phase seed-buffer budget explicit, including the simultaneously live 17-byte and 1 MiB payloads."
+  },
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "allThreeReferencesApplied": true,
+  "materialFindingCount": 0,
+  "findings": [],
+  "disposition": "GO_FOR_ONE_BOUNDED_CLOSE_AND_EXCLUSION_CONTROL_RUN",
+  "rootLaunchGoIssued": false,
+  "reviewSummary": "The callback-bound writer FD is checked against a creator receipt and root identity before that receipt becomes cleanup authority. The one-shot close refusal preserves the exact policy error and close error, leaves the known FD open for explicit close/EBADF verification, and keeps failed-state, epoch, policy ledger, and receipt rules intact. The follow-up phase checks sequential small-file, root-directory, and outside-root readonly opens, ordinary readback, zero policy calls, restoration, and exact-root cleanup.",
+  "limits": [
+    "This reviews only the finite stubbed test and its bounded single-run driver; it does not verify actual cache-policy calls, native compilation or loading, full-owner integration, large setup/comparison, performance gains, or the broader goal.",
+    "The reviewer did not execute the test or driver and makes no outcome claim.",
+    "Scope 02 bounds seed payload buffers at 1,048,576 bytes for phase 1 and 1,048,593 bytes for phase 2; receipt/readback buffers are additional and explicitly bounded by source sizes and the existing RSS floor."
+  ]
+}

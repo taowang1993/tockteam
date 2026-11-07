@@ -1,0 +1,101 @@
+{
+  "schema": "bulk-policy-close-exclusions-root-go/v1",
+  "head": "d142dcaaa0e6fc0f1d8bc0d190fa6121a10b328c",
+  "decision": "GO_SINGLE_CLOSE_AND_EXCLUSION_CONTROL",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-close-exclusions.test.mjs",
+    "bytes": 23491,
+    "sha256": "dd5bb49b149d0916d437a056b9e708614833dbf1e6a15a14cb8e8656272cf046",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644527",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23491",
+      "mtimeNs": "1794025162633256885",
+      "ctimeNs": "1794025162633256885"
+    }
+  },
+  "sourceReview": {
+    "name": "descriptor-cache-setup-close-exclusions-source-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-source-review-01.json",
+    "bytes": 1909,
+    "sha256": "72e93aa7db05e26030b3917e175a8cc40852b1db0fc678c75a96a3356f4ce75e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644830",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1909",
+      "mtimeNs": "1794025162673490426",
+      "ctimeNs": "1794025162673490426"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 47210,
+    "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47210",
+      "mtimeNs": "1794021839335695612",
+      "ctimeNs": "1794021839335695612"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-close-exclusions-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-scope-02.json",
+    "bytes": 15498,
+    "sha256": "41189992668e75839852dffb1e36527d41fcfcf11d3f70d26052d2c754c8b835",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644901",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15498",
+      "mtimeNs": "1794025384787925394",
+      "ctimeNs": "1794025384787925394"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-close-exclusions-driver-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-driver-02.mjs",
+    "bytes": 16385,
+    "sha256": "bbb387a3d85e3492e90047216bdc967d30e832db693b0049966a7fe8cb334283",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644907",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16385",
+      "mtimeNs": "1794025394931098577",
+      "ctimeNs": "1794025394931098577"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-review-02.json",
+    "bytes": 3144,
+    "sha256": "59210b3da99b324cdc1856bf0aebe8a52111057e6d8d8585bf70a8cc138b22f6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525645009",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3144",
+      "mtimeNs": "1794025628032381734",
+      "ctimeNs": "1794025628032381734"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "noAutomaticRetry": true,
+  "nativeAllowed": false,
+  "wholeGoalComplete": false
+}

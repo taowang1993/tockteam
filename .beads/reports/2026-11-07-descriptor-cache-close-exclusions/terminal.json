@@ -1,0 +1,11 @@
+{
+  "actualTool": {
+    "chunk_id": "979309",
+    "wall_time_seconds": 0.2015335,
+    "exit_code": 0,
+    "original_token_count": 353,
+    "output": "{\"record\":{\"name\":\"descriptor-cache-setup-close-exclusions-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-result-01.json\",\"bytes\":12902,\"sha256\":\"fc26b626b8aebd82d874c2c751800c45e03b1a27065d854049e067eeb2335317\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525645041\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"12902\",\"mtimeNs\":\"1794025670836631175\",\"ctimeNs\":\"1794025670836631175\"}},\"childStatus\":0,\"childSignal\":null,\"classification\":{\"closeExclusionsAccepted\":true,\"problems\":[]},\"stdout\":{\"name\":\"descriptor-cache-setup-close-exclusions-01.stdout.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-01.stdout.log\",\"bytes\":8251,\"sha256\":\"e12665b88faea198d7a25a667890f3f2117bfece656c5570b1e8858dc4d2dc09\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525645039\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"8251\",\"mtimeNs\":\"1794025670695304620\",\"ctimeNs\":\"1794025670695304620\"}},\"stderr\":{\"name\":\"descriptor-cache-setup-close-exclusions-01.stderr.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-01.stderr.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525645040\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1794025670699933794\",\"ctimeNs\":\"1794025670699964501\"}},\"postError\":null}\r\n"
+  },
+  "retired": true,
+  "neverQueryOrReplay": true
+}

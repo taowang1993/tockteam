@@ -1,0 +1,67 @@
+{
+  "schema": "bulk-policy-close-exclusions-root-admission/v1",
+  "head": "d142dcaaa0e6fc0f1d8bc0d190fa6121a10b328c",
+  "decision": "ACCEPT_FINITE_CLOSE_AND_EXCLUSION_CONTROLS",
+  "rootGo": {
+    "name": "descriptor-cache-setup-close-exclusions-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-root-go-01.json",
+    "bytes": 3399,
+    "sha256": "d921ac62b516479395bd1f84ecea5759f2fe46019ae1f24db05cc81876b4983e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525645029",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3399",
+      "mtimeNs": "1794025661450510164",
+      "ctimeNs": "1794025661450510164"
+    }
+  },
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-close-exclusions-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-terminal-01.json",
+    "bytes": 1769,
+    "sha256": "92a312aff644b962c943de927ff8b3bb570048124858bba8f07e75e6148324e9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525645051",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1769",
+      "mtimeNs": "1794025697509730160",
+      "ctimeNs": "1794025697509730160"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-close-exclusions-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-result-01.json",
+    "bytes": 12902,
+    "sha256": "fc26b626b8aebd82d874c2c751800c45e03b1a27065d854049e067eeb2335317",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525645041",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12902",
+      "mtimeNs": "1794025670836631175",
+      "ctimeNs": "1794025670836631175"
+    }
+  },
+  "evidence": {
+    "testPass": 1,
+    "phases": 2,
+    "exactAggregateErrorMembersAndCause": true,
+    "unreturnedFdRetainedEmptyFull7": true,
+    "explicitKnownCloseThenEbadf": true,
+    "failedStateAndEpochRetained": true,
+    "failedCaptureAndSealRefused": true,
+    "smallDirectoryAndOutsideBulkExcluded": true,
+    "zeroExclusionPolicyCalls": true,
+    "exactPriorReceiptsRemoved": true,
+    "rootsRemoved": 3,
+    "hooksSpyGlobalsRestored": true,
+    "resourceFloorSamples": 2,
+    "nativeCalls": 0
+  },
+  "wholeGoalComplete": false
+}

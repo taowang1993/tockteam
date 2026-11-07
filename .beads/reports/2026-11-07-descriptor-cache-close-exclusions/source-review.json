@@ -1,0 +1,50 @@
+{
+  "schema": "bulk-policy-close-exclusions-root-source/v1",
+  "head": "d142dcaaa0e6fc0f1d8bc0d190fa6121a10b328c",
+  "draft": {
+    "name": "saved-menu-fixture-bulk-policy-close-exclusions-draft-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-close-exclusions-draft-01.mjs",
+    "bytes": 22796,
+    "sha256": "d9391ff5b4e7a5efd90b0c4e095924ea8a6cf366322aa2f284463a4f6666436d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644829",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22796",
+      "mtimeNs": "1794025162627484885",
+      "ctimeNs": "1794025162627484885"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-close-exclusions.test.mjs",
+    "bytes": 23491,
+    "sha256": "dd5bb49b149d0916d437a056b9e708614833dbf1e6a15a14cb8e8656272cf046",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525644527",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23491",
+      "mtimeNs": "1794025162633256885",
+      "ctimeNs": "1794025162633256885"
+    }
+  },
+  "authorReleasedOwnership": true,
+  "sourceOnly": true,
+  "syntaxCheck": 0,
+  "corrections": [
+    "Promote raw empty-file receipt only after held-FD full7 and original root identity binding",
+    "Correct root-directory type assertion to match emitted kind",
+    "Track actual callback and empty-receipt lifecycle, exact two AggregateError members",
+    "Assert restoration result and failed state/epoch/digest/policy preservation",
+    "Prevent healthy-phase seal of failed witness, bound unexpected recorder calls, assert each removed root absent"
+  ],
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "execution": "UNRUN; exact two-phase scope/driver/independent review required",
+  "wholeGoalComplete": false
+}

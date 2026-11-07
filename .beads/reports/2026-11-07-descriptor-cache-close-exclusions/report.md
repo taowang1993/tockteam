@@ -1,0 +1,13 @@
+# Close Failure and Policy Exclusions
+
+The unchanged private stage5 witness passed one fresh-process test with two sequential phases. Actual tool979309 and child exited0; TAP1/1, empty stderr, both unchanged resource-floor samples, input/postflight and cleanup passed. Actor retired without session or replay.
+
+The first phase injected exactly one close refusal on the callback-bound unreturned writer descriptor. The outer AggregateError retained exactly the policy Error, close Error and primary cause. The same descriptor stayed open, empty and full-metadata-stable; an explicit tracked close then proved EBADF. Failed state, original mutation epoch/digest and the separate1attempt/1error/0return/0unknown ledger remained intact. Failed recapture/seal were refused; only the preissued empty-file receipt authorized removal.
+
+The second phase held a small17-byte file inside the witness and a separate1MiB outside file. Three sequential readonly opens covered the small file, known root directory and outside bulk file, with0 policy calls or ledger changes. The original epoch/digest remained stable. Healthy seal, restored ordinary full reads/hashes, both exact creator receipts, zero retained resources and root removal passed. The owned close spy and all original global descriptors/named bindings were restored. All3roots were removed.
+
+Root and independent all-three-reference review found0 current material findings. Scope01/driver01 stayed unrun; scope02 clarifies the17-byte simultaneous seed-buffer allowance and excludes additional bounded readback buffers from that seed-only figure. Review01 had a65-character scope digest; it remains preserved and was superseded by programmatically derived review02 before Root GO or execution.
+
+Source work also saved a lexical runtime import map: all84 declared byte/hash pins were independently verified (728769 bytes). Its regex/parser, external/skins and generated-source limits remain explicit; this is not final full-owner closure. Root source-derived bounds identify a1903-byte fixed menu envelope,16609628-byte giant JS Buffer and conservative generated-source bounds below1MiB. These are projections, not actual full-profile counts or performance.
+
+Next native-smoke test19733B/535a443f is syntax-checked SOURCE UNRUN, with a separate source note. It requires a new exact native load/call scope and review at this saved HEAD before execution. No actual addon, compiler, product, original witness, canonical reader, mode-module instance, hash module, owner or recipe changed here. Full-owner closure/integration, tiny native admission, full64 comparison, and whole37-group/131-clause goal remain open.

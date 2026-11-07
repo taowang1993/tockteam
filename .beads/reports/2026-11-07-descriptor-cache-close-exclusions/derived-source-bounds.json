@@ -1,0 +1,279 @@
+{
+  "schema": "bulk-policy-full-owner-derived-source-bounds/v1",
+  "head": "d142dcaaa0e6fc0f1d8bc0d190fa6121a10b328c",
+  "kind": "Source-derived arithmetic only; no owner/recipe/emitter/product imports or fixture/native effects",
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs",
+      "bytes": 14453,
+      "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521623085",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14453",
+        "mtimeNs": "1793555125626906455",
+        "ctimeNs": "1793555125626906455"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-variant-01.mjs",
+      "bytes": 15522,
+      "sha256": "667607197bcb1bf5821b12d8f08f6f00e2732fa16b453afbfefba2a8295928ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521634573",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15522",
+        "mtimeNs": "1793567137417039817",
+        "ctimeNs": "1793567137417039817"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "62476",
+        "mtimeNs": "1793364340943653851",
+        "ctimeNs": "1793364340943653851"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "384487730",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22445",
+        "mtimeNs": "1793364340943974213",
+        "ctimeNs": "1793364340943974213"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-storage.ts",
+      "bytes": 9014,
+      "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "284029784",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9014",
+        "mtimeNs": "1791178272108619994",
+        "ctimeNs": "1791178272108619994"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-state.ts",
+      "bytes": 4530,
+      "sha256": "b40103597dd1e96c9554f5493c7e62b4e915917b8d9a06984c750bce6045e383",
+      "identity": {
+        "dev": "16777234",
+        "ino": "476191007",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4530",
+        "mtimeNs": "1792423591492309390",
+        "ctimeNs": "1792423591492309390"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-state.ts",
+      "bytes": 4283,
+      "sha256": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078742",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4283",
+        "mtimeNs": "1792423135616309365",
+        "ctimeNs": "1792423135616309365"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-preference-store.ts",
+      "bytes": 6619,
+      "sha256": "22bf1bbd866afaca5f4bcb7b88bcf1bff87b037bc5a92d1f7d3fdd051c91799e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "448358165",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6619",
+        "mtimeNs": "1792357565111089203",
+        "ctimeNs": "1792357565111089203"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-launch.ts",
+      "bytes": 10806,
+      "sha256": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379477389",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10806",
+        "mtimeNs": "1792282339292408281",
+        "ctimeNs": "1792282339292408281"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu.ts",
+      "bytes": 7506,
+      "sha256": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "289162796",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7506",
+        "mtimeNs": "1792423124052570177",
+        "ctimeNs": "1792423124052570177"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts",
+      "bytes": 4034,
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471147490",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4034",
+        "mtimeNs": "1792437172236171283",
+        "ctimeNs": "1792437172236171283"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/assets/icon.png",
+      "bytes": 23740,
+      "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959487",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23740",
+        "mtimeNs": "1788196337884621632",
+        "ctimeNs": "1788196337884621632"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511786",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7430",
+        "mtimeNs": "1793325353795358195",
+        "ctimeNs": "1793325353795358195"
+      }
+    }
+  ],
+  "thresholdBytes": 1048576,
+  "recipe": {
+    "installations": 65,
+    "sourceVersions": 2,
+    "bundleBytes": 16773120,
+    "manifestBytes": 131072,
+    "iconBytes": 23740,
+    "compiledJsFiles": 125,
+    "smallJsFiles": 124,
+    "smallJsBytes": 70,
+    "giantJsBytes": 16609628,
+    "giantSourceWrites": 130,
+    "bulkWriteDataType": "Buffer by recipe and numeric-FD staged copy; no bulk path string write in selected saved-menu branch"
+  },
+  "metadata": {
+    "menuEnvelopeBytesWithLargestFixedExtensionIdAndMaximumLegalTimestamp": 1903,
+    "menuBoundBasis": "Exactly one bench000 record per keyed installation in fresh state, fixed seed query/context/title/button, optional refresh added to same record, codec copies only admitted fields. General1MiB cap alone was not used.",
+    "otherWrites": [
+      {
+        "kind": "Subtitle metadata/preferences",
+        "upperBoundBytes": 65536,
+        "basis": "Product enforces64KiB before these sync numeric-FD writes"
+      },
+      {
+        "kind": "Catalog base/member/pending/selection JSON",
+        "upperBoundBytes": 4096,
+        "basis": "Source constructs fixed fields from UUID36/digest64/recipe extension16/owner22 and safe integer identities; no payload or unbounded external property"
+      },
+      {
+        "kind": "Trust/selection candidate JSON",
+        "upperBoundBytes": 4096,
+        "basis": "Recipe candidate has fixed bench000/digest64/extension<=16/title128/mode/version, no license/source fields; decision has digest64/enabled"
+      }
+    ],
+    "promiseRoutes": "Setup calls catalog atomicWrite with backup:false/preserveDirectoryMode:true; only fixed small catalog JSON uses FileHandle.writeFile. Directory sync/stat/close allowed. No backup bulk read route is reachable from those catalog calls."
+  },
+  "privateSourceBounds": [
+    {
+      "name": "user-raycast-install.ts",
+      "originalBytes": 62476,
+      "emitterBytes": 15522,
+      "maxImportLines": 1058,
+      "relocationPrefixBytes": 37,
+      "conservativeOutputBytes": 117144
+    },
+    {
+      "name": "user-raycast-catalog.ts",
+      "originalBytes": 22445,
+      "emitterBytes": 15522,
+      "maxImportLines": 610,
+      "relocationPrefixBytes": 37,
+      "conservativeOutputBytes": 60537
+    },
+    {
+      "name": "user-raycast-desktop-menus.ts",
+      "originalBytes": 7430,
+      "emitterBytes": 15522,
+      "maxImportLines": 395,
+      "relocationPrefixBytes": 37,
+      "conservativeOutputBytes": 37567
+    }
+  ],
+  "privateSourceBoundBasis": "All transformation replacements add only literals contained in pinned emitter; replacements remove source spans. Each relocation changes at most one anchored from target per import line, adds no more than the absolute src prefix. Original+emitter line counts conservatively bound relocated lines. This bounds generated UTF8 path-string writes below1MiB without emitting.",
+  "readerRoutes": {
+    "recipeAndEmitterBufferReadFileSync": "Pinned earlier Node24.20 source resolution70349c0a: no-options Buffer path uses live fs.openSync/readSync/closeSync; explicitUTF8 fastpath is a separate unsupported bulk route",
+    "canonical": "Original trusted-raycast-artifact-admission readTrustedRaycastFileSnapshot uses synchronous live openSync flags/numeric readSync and finallyclose, unchanged original module instance",
+    "receipts": "Original creator receipt reader uses synchronous live openSync/readSync/finallyclose; all metadata/custody validation remains",
+    "unhookedDirectoryReads": "opendirSync/Dir.readSync/closeSync enumerate directory entries only; no regular-file bulk data",
+    "timing": "Owner restores all setup hooks/resources before ready; comparator/warmup/cleanup fairness still requires full integration/launch review"
+  },
+  "limitations": [
+    "Import closure and reachability audit still in progress",
+    "This record alone is not source GO or any native/full fixture launch authority",
+    "Arithmetic is projected source fact, not actual profile I/O counts/completion/cache effect/performance"
+  ],
+  "wholeGoalComplete": false
+}
