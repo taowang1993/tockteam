@@ -1,0 +1,364 @@
+{
+  "schema": "descriptor-cache-setup-full-owner-closure-independent-review/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "candidateHead": "fb0d6350bf27044ce9903c53d03acc663de62ae6",
+  "disposition": {
+    "finitePrototype": "CLOSE_FINITE_PER_SLICE_EVIDENCE",
+    "privateOwnerVariantDrafting": "GO_SOURCE_DRAFTING_ONLY",
+    "fullOwnerIntegrationOrExecutionGo": false,
+    "wholeGoalComplete": false
+  },
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "reviewerActions": {
+    "testsRun": false,
+    "compilerRun": false,
+    "nativeLoadedOrCalled": false,
+    "ownerFixtureExecuted": false,
+    "sourceOrRepoModified": false
+  },
+  "verifiedClosure": {
+    "astPinCount": 94,
+    "additionalLeafCount": 1,
+    "totalSourcePins": 95,
+    "importEdges": 250,
+    "typeEdges": 24,
+    "dynamicImportSites": 6,
+    "barePackageRoots": [
+      "color",
+      "fast-xml-parser",
+      "node:assert/strict",
+      "node:crypto",
+      "node:fs",
+      "node:fs/promises",
+      "node:module",
+      "node:path",
+      "node:url",
+      "node:util",
+      "node:zlib"
+    ],
+    "outsideLeaf": {
+      "path": "/Users/taowang/projects/tockteam/plugins/skins/src/skin-ids.ts",
+      "bytes": 335,
+      "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e"
+    },
+    "parseDiagnostics": 0,
+    "astPinsVerifiedAgainstCurrentBytes": 94,
+    "remainingLeafVerifiedAgainstCurrentBytes": true,
+    "derivedBoundInputPinCount": 14,
+    "derivedBoundInputsVerifiedAgainstCurrentBytes": 14,
+    "nativeSmoke": {
+      "admission": "ACCEPT_FINITE_NATIVE_BULK_SMOKE",
+      "calls": 4,
+      "sizes": [
+        "0",
+        "1048576",
+        "1048576",
+        "1048576"
+      ],
+      "eachReturnedUndefinedAndStatFull7StayedStable": true,
+      "compilerInvocations": 0,
+      "noCacheFlagReadbackOrCacheEffectOrPerformanceEvidence": true
+    }
+  },
+  "finitePrototype": {
+    "acceptedStages": [
+      "access-mode prerequisite",
+      "path-based Buffer writer",
+      "synchronous bulk reads",
+      "unreturned writer failure custody",
+      "numeric-FD writer",
+      "large Promise readonly-open refusal",
+      "borrowed-FD failure custody",
+      "FileHandle writer refusal",
+      "rename-overwrite creator identity",
+      "17-byte Promise compatibility",
+      "six-case failure controls",
+      "close-failure and exclusion controls",
+      "one bounded native setter smoke"
+    ],
+    "stageCount": 13,
+    "savedAdmissionRecords": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-admission-02.json",
+        "bytes": 1501,
+        "sha256": "b7637f5ac2a8d70df7e177b7041ccc24c9e1f9390d67d5fb7412ae5297f42a92",
+        "decision": "ACCEPT_MEANINGFUL_BASELINE_RED",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-admission-01.json",
+        "bytes": 1653,
+        "sha256": "0d4305180792f4ec00ba101316140c02136d235d3be3df5c7bd65ad4487633e7",
+        "decision": "ACCEPT_FIRST_VERTICAL_GREEN",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-red-admission-01.json",
+        "bytes": 1638,
+        "sha256": "c03fc8de4ce50ad65e005a99cc0afe3c158a60be4536558ac091e78fcfec2da0",
+        "decision": "ACCEPT_MEANINGFUL_READ_BASELINE_RED",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-reads-green-admission-01.json",
+        "bytes": 1726,
+        "sha256": "bb81c26557a1f42f69a6dfaac7f49b4dc456337cf64e3c0446d9ee71b1f1fc65",
+        "decision": "ACCEPT_READ_VERTICAL_GREEN",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-unreturned-failure-saved-admission-02.json",
+        "bytes": 1798,
+        "sha256": "78e9990a59ceb28e7642c9c7e94f64f2933a01b9284ad647adc686e288335f6e",
+        "decision": "ACCEPT_FINITE_SAVED_CHILD_CUSTODY_EVIDENCE",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-red-admission-01.json",
+        "bytes": 1433,
+        "sha256": "457407b26f32aa65114d67e5c3047320cb3f40c1fa8bb1d9c111c92d70c1a160",
+        "decision": "ACCEPT_MEANINGFUL_NUMERIC_WRITER_RED",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-admission-01.json",
+        "bytes": 1626,
+        "sha256": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2",
+        "decision": "ACCEPT_NUMERIC_WRITER_VERTICAL_GREEN",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-admission-01.json",
+        "bytes": 1689,
+        "sha256": "7df9eee7b559a1b6162a63639c625916af4e520e30af853caa7771e4c8d211ae",
+        "decision": "ACCEPT_MEANINGFUL_PROMISE_READ_RED_FROM_SAVED_CHILD",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-admission-01.json",
+        "bytes": 1710,
+        "sha256": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439",
+        "decision": "ACCEPT_PROMISE_READ_VERTICAL_GREEN",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-borrowed-failure-admission-01.json",
+        "bytes": 1627,
+        "sha256": "65a588113ad4e680fc843b1e4cf83c1e6a8f699f5ae2e772c13ea0f2d93d5e8b",
+        "decision": "ACCEPT_FINITE_BORROWED_FD_FAILURE_CUSTODY",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-red-admission-01.json",
+        "bytes": 1466,
+        "sha256": "954300afef3d724a5fb17b82daf22f4f6361392fc699b85b5f11f94145c442f7",
+        "decision": "ACCEPT_MEANINGFUL_FILEHANDLE_WRITE_RED",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-handle-write-green-admission-01.json",
+        "bytes": 1703,
+        "sha256": "194b7613ca28dddd37855126b347669efe0fdc48ef95919e730213835b907efa",
+        "decision": "ACCEPT_FILEHANDLE_WRITE_VERTICAL_GREEN",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-rename-admission-01.json",
+        "bytes": 1503,
+        "sha256": "36b0a41039b29a886e149b919c982512a03997693f82017a82bc2907aa73adc2",
+        "decision": "ACCEPT_FINITE_RENAME_OVERWRITE_CREATOR_PROOF",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-small-promises-admission-01.json",
+        "bytes": 2381,
+        "sha256": "e3c6abca59c131a5211f5656adcfb601d55aec8ed17432db6bc992bdbae0699e",
+        "decision": "ACCEPT_FINITE_SMALL_PROMISE_COMPATIBILITY_CONTROL",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-failure-controls-admission-01.json",
+        "bytes": 4975,
+        "sha256": "5970837878d07ade1a50ec7116890f6e45de9d29d5d4e75f559d7049354ad470",
+        "decision": "ACCEPT_FINITE_SIX_CASE_FAILURE_CONTROLS",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-close-exclusions-admission-01.json",
+        "bytes": 2329,
+        "sha256": "10a4dfd804c375331d8b2547bb2ceed96e1af5eac8d2ae6fde0b2d94fe10302b",
+        "decision": "ACCEPT_FINITE_CLOSE_AND_EXCLUSION_CONTROLS",
+        "wholeGoalComplete": false
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-admission-01.json",
+        "bytes": 4022,
+        "sha256": "012572feffd0bb5ce58504aebb603edee2e3b667f44d1952f87dc39f5f17ea0c",
+        "decision": "ACCEPT_FINITE_NATIVE_BULK_SMOKE",
+        "wholeGoalComplete": false
+      }
+    ],
+    "reviewDidNotReplayAdmissions": true,
+    "qualifications": [
+      "Some wrapper runs remain strict failures where a separate saved child result was admitted by a metadata-only reader; the wrapper failures remain preserved and are not reclassified as successful wrapper runs.",
+      "The native smoke proves one bounded setter call pattern and unchanged metadata only; it does not prove flag readback, cache eviction, cache behavior, or performance."
+    ]
+  },
+  "sourceRouteAssessment": {
+    "largePayloadRoutes": [
+      "Recipe source Buffer path writes register the created empty file and apply the setter before write bytes.",
+      "Installed staged copies use the original UserRaycastFiles and numeric-FD writer seam, applying before native data write.",
+      "Canonical artifact/snapshot readers use synchronous open/read/finally-close paths; known bulk descriptors are checked before first payload read.",
+      "Pinned Node 24.20 no-options Buffer readFileSync uses the live sync open/read/close route; UTF-8 fast paths remain separately excluded.",
+      "Creator receipt/witness reads are bounded and close in finally; rename-overwrite uses moved-source identity at both paths."
+    ],
+    "smallOrExcludedRoutes": [
+      "Fixed menu envelope is bounded to 1,903 bytes; subtitle/preferences at or below 65,536 bytes; catalog/trust/selection JSON at or below 4,096 bytes.",
+      "Generated source strings are conservatively bounded at 117,144, 60,537, and 37,567 bytes, below the 1 MiB threshold.",
+      "Catalog atomic writes use backup:false; no large backup/FileHandle route is selected.",
+      "Directory traversal enumerates entries rather than file payloads; directory handles close in existing finally blocks.",
+      "The policy is limited to known creator-owned fixture files, not universal filesystem mediation."
+    ],
+    "closureDecisionBasis": "The exact 95-source set plus the explicit setup call chain makes the known selected bulk payload routes reviewable enough to draft a private owner variant. No unguarded selected large payload route was found in the candidate."
+  },
+  "staleHeadQualification": {
+    "currentHead": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+    "candidateAndAstOriginHead": "fb0d6350bf27044ce9903c53d03acc663de62ae6",
+    "derivedBoundsOriginHead": "d142dcaaa0e6fc0f1d8bc0d190fa6121a10b328c",
+    "candidateToCurrentChangedPaths": [
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/adapter.cc",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/adapter.node",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/ast-imports.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/draft-unrun.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/driver.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/independent-review.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/private-witness.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/report.md",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/result.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/root-admission.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/root-go.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/scope.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/source-closure-candidate.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/source-review.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/stderr.log",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/stdout.log",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/terminal.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/test.mjs"
+    ],
+    "boundsToCurrentChangedPaths": [
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/derived-source-bounds.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/draft-unrun.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/driver01-unrun.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/driver02.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/independent-review01-superseded.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/independent-review02.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/native-smoke-source-review.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/native-smoke-unrun.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/report.md",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/result.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/root-admission.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/root-go.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/runtime-import-map.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/runtime-import-pins.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/scope01-unrun.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/scope02.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/source-review.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/stderr.log",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/stdout.log",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/terminal.json",
+      ".beads/reports/2026-11-07-descriptor-cache-close-exclusions/test.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/adapter.cc",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/adapter.node",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/ast-imports.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/draft-unrun.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/driver.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/independent-review.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/private-witness.mjs",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/report.md",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/result.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/root-admission.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/root-go.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/scope.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/source-closure-candidate.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/source-review.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/stderr.log",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/stdout.log",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/terminal.json",
+      ".beads/reports/2026-11-07-descriptor-cache-native-bulk-smoke/test.mjs"
+    ],
+    "allChangesAreBeadsReports": true,
+    "explanation": "The source audit artifacts were generated at earlier heads. Byte-pinned source inputs still match now; the intervening Git changes are report-only. The derived-bounds head label is older, so its arithmetic is treated as pinned-input evidence, not a fresh current-head audit."
+  },
+  "limitations": [
+    "This GO permits only drafting an isolated private owner variant. The exact diff must receive a new independent source review before any owner execution.",
+    "No full owner setup, timed comparison, actual cache effect, eviction behavior, flag readback, performance gain, or full-goal completion is established.",
+    "The AST closure does not traverse the 11 bare package roots. Package/module initialization side effects are not claimed absent, and this is not a same-user filesystem sandbox.",
+    "The profile bounds and import reachability are static source evidence, not actual owner I/O counts or completion evidence.",
+    "The original owner, recipe, emitter, product files, and fixture witness remain unchanged; no new private owner variant exists yet.",
+    "The candidate predates the accepted native smoke; its statement that the smoke was unrun is superseded by the later admission pinned here."
+  ],
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-closure-candidate-01.json",
+      "bytes": 8619,
+      "sha256": "807b6b0598e03c1abb34e7a97da49676fdb3db040a8338d2ac9476fb987950e9"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-ast-imports-01.json",
+      "bytes": 64104,
+      "sha256": "a9f3a3f6a6c58e11abd2851d87ae1360ff17382958d096d011d6d7b6752f86fa"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-derived-bounds-01.json",
+      "bytes": 10476,
+      "sha256": "7f55f083efe772ca5f782e45bc382b0f6868875ed15240e59c02c819548e4a51"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15508,
+      "sha256": "c3f65f2a5319e9e80548cc1fe53a9bfdc7225f78177112b26e84ba6def8e8264"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs",
+      "bytes": 14453,
+      "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-variant-01.mjs",
+      "bytes": 15522,
+      "sha256": "667607197bcb1bf5821b12d8f08f6f00e2732fa16b453afbfefba2a8295928ac"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47210,
+      "sha256": "3479237600aa6b8aaa9a2d00253b89fed63738d2f409447ae21e5eb855add5ea"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-source-resolution-01.json",
+      "bytes": 1999,
+      "sha256": "70349c0ab3cf1ffa597148e7f9bdaea77a45ebafd2117b8bd046add4f1b41e96"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-native-smoke-admission-01.json",
+      "bytes": 4022,
+      "sha256": "012572feffd0bb5ce58504aebb603edee2e3b667f44d1952f87dc39f5f17ea0c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-access-modes-result-01.json",
+      "bytes": 2782,
+      "sha256": "9bec21b14a3e7dd5aae0c4b5e5ed1d65c7746f1e45ca707265c114ac95178aef"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/plugins/skins/src/skin-ids.ts",
+      "bytes": 335,
+      "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e"
+    }
+  ],
+  "remainingFindings": []
+}

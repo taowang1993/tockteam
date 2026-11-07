@@ -1,0 +1,63 @@
+{
+  "schema": "bulk-policy-owner-constructor-class-red-admission/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "decision": "ACCEPT_MEANINGFUL_PURE_OWNER_CONSTRUCTOR_CLASS_RED",
+  "rootGo": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-root-go-01.json",
+    "bytes": 2073,
+    "sha256": "3e348acc411ac89c76f9b39d8f86b6e610094509fb1234c16e4a4593f26184d6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653098",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2073",
+      "mtimeNs": "1794028657254713069",
+      "ctimeNs": "1794028657254713069"
+    }
+  },
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-terminal-01.json",
+    "bytes": 1833,
+    "sha256": "8c570d5ac805bf711de57664bb4c979e83fe0c951085dc18531a06ccab118916",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653110",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1833",
+      "mtimeNs": "1794028688628567925",
+      "ctimeNs": "1794028688628567925"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-result-01.json",
+    "bytes": 2139,
+    "sha256": "0eb62ab369ce264cd525b79202d447ba12c124ba543cca008bc78aeb4ed16a1a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653105",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2139",
+      "mtimeNs": "1794028667664649579",
+      "ctimeNs": "1794028667664649579"
+    }
+  },
+  "evidence": {
+    "tests": 2,
+    "intendedMissingClassTypeErrorFailures": 1,
+    "firstInvalidShapeFailure": "class-constructor",
+    "priorInvalidShapeAssertionsPassed": 9,
+    "validConstructorSnapshotPasses": 1,
+    "sourceBoundedConstructionAndSnapshotOnly": true,
+    "setupOrDisposeCalls": 0,
+    "fixtureAcquisition": false,
+    "policyNativeCalls": 0
+  },
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

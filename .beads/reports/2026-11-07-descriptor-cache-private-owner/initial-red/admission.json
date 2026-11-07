@@ -1,0 +1,63 @@
+{
+  "schema": "bulk-policy-owner-constructor-red-admission/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "decision": "ACCEPT_MEANINGFUL_PURE_OWNER_CONSTRUCTOR_RED",
+  "rootGo": {
+    "name": "descriptor-cache-setup-owner-constructor-red-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-red-root-go-01.json",
+    "bytes": 2031,
+    "sha256": "d24a9775230c830e00986612ce77ee7dcb2020d4ed9be7b25e3968490cab2cec",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652298",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2031",
+      "mtimeNs": "1794027978202027596",
+      "ctimeNs": "1794027978202027596"
+    }
+  },
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-owner-constructor-red-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-red-terminal-01.json",
+    "bytes": 1797,
+    "sha256": "380033f2e9a2dd6f6757677479d6965edb00c9488a4eb861ba124f760c2cdec4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652310",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1797",
+      "mtimeNs": "1794028004105433063",
+      "ctimeNs": "1794028004105433063"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-owner-constructor-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-red-result-01.json",
+    "bytes": 2106,
+    "sha256": "915eeda8cc0d39a906f6562e8ed59bc7b3087cda81e8166825659b01aaae8ce3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652304",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2106",
+      "mtimeNs": "1794027987707736287",
+      "ctimeNs": "1794027987707736287"
+    }
+  },
+  "evidence": {
+    "tests": 2,
+    "intendedMissingTypeErrorFailures": 1,
+    "validConstructorSnapshotPasses": 1,
+    "firstInvalidSetter": "undefined",
+    "sourceBoundedConstructionAndSnapshotOnly": true,
+    "setupOrDisposeCalls": 0,
+    "fixtureAcquisition": false,
+    "policyNativeCalls": 0,
+    "originalFsBindingsCheckedByPassingControl": true
+  },
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "bulk-policy-owner-constructor-class-green-admission/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "decision": "ACCEPT_FINITE_PRIVATE_OWNER_SOURCE_AND_PURE_CONSTRUCTOR",
+  "rootGo": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-root-go-01.json",
+    "bytes": 2087,
+    "sha256": "b8b48694b243422694796a589f7967e1f55454d09ea043c884109095def89312",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653235",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2087",
+      "mtimeNs": "1794029079178059367",
+      "ctimeNs": "1794029079178059367"
+    }
+  },
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-terminal-01.json",
+    "bytes": 1844,
+    "sha256": "e22fa6ba5a6473f6e2154b04e72bf50188780fc32ce99ba9dc365b29c7315d5d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653267",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1844",
+      "mtimeNs": "1794029150434530283",
+      "ctimeNs": "1794029150434530283"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-result-01.json",
+    "bytes": 2152,
+    "sha256": "a9ca3cbf331b0eb6d0042dc286374526ea9d3071778e3ed9787ac52e19b68d0c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653252",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2152",
+      "mtimeNs": "1794029108169336568",
+      "ctimeNs": "1794029108169336568"
+    }
+  },
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "bytes": 17025,
+    "sha256": "f42a43e40902202e3fd7595ac837ba788dbc14a66efb4ce53de0d15b35877782",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17025",
+      "mtimeNs": "1794028734812123354",
+      "ctimeNs": "1794028734812123354"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-bulk-owner-constructor.test.mjs",
+    "bytes": 5971,
+    "sha256": "ba2e54713dce87769d4798daea3f43b413e2ff75938175bcb178f3f4df71dbf7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651364",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5971",
+      "mtimeNs": "1794028429780618464",
+      "ctimeNs": "1794028429780618464"
+    }
+  },
+  "evidence": {
+    "tests": 2,
+    "pass": 2,
+    "invalidSetterCases": 12,
+    "including": [
+      "class-constructor",
+      "bound-class-constructor",
+      "opaque-native-function"
+    ],
+    "allRejectedByEarlyTypeError": true,
+    "zeroPortsOrLifetimeWorkCalls": true,
+    "proxyPrototypeTrapCalls": 0,
+    "validSetterInvocations": 0,
+    "validSetterOwnToStringGetterCalls": 0,
+    "validNewPhaseSnapshot": true,
+    "originalFsDescriptorsAndNamedBindingsUnchanged": true,
+    "fixtureRootsCreated": 0,
+    "nativeAdapterLoadsOrCalls": 0,
+    "ownerSetupOrDisposeCalls": 0
+  },
+  "limits": [
+    "Finite private source integration and constructor/snapshot only",
+    "No full fixture, native re-run, setup ledger runtime, comparison, cache or performance result"
+  ],
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

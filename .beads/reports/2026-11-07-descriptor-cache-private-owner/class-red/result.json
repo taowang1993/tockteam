@@ -1,0 +1,63 @@
+{
+  "schema": "bulk-policy-owner-constructor-pure-run/v1",
+  "target": "class-shape-regression-baseline",
+  "scope": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-scope-01.json",
+    "bytes": 23710,
+    "sha256": "d0c724f2d15dad582b51c491e157f08da6b31c5cf765b2eabd0f37a20cbff1ee",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652979",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23710",
+      "mtimeNs": "1794028475856909332",
+      "ctimeNs": "1794028475856909332"
+    }
+  },
+  "child": {
+    "status": 1,
+    "signal": null,
+    "pid": 27316,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-01.stdout.log",
+    "bytes": 1288,
+    "sha256": "27d4dabfa8c499e4cbbd4c84b6b6c84c97908ccfea0849e02f889e437db831d5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653103",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1288",
+      "mtimeNs": "1794028667527518219",
+      "ctimeNs": "1794028667527518219"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794028667532524201",
+      "ctimeNs": "1794028667532559033"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralRedAccepted": true,
+    "problems": []
+  },
+  "pureSourceLimit": "Construction/snapshot only by pinned source; no setup/dispose/native/fixture calls permitted or claimed",
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

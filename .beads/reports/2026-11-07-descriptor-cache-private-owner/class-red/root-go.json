@@ -1,0 +1,60 @@
+{
+  "schema": "bulk-policy-owner-constructor-class-red-root-go/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "decision": "GO_SINGLE_PURE_OWNER_CONSTRUCTOR_CLASS_RED",
+  "scope": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-scope-01.json",
+    "bytes": 23710,
+    "sha256": "d0c724f2d15dad582b51c491e157f08da6b31c5cf765b2eabd0f37a20cbff1ee",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652979",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23710",
+      "mtimeNs": "1794028475856909332",
+      "ctimeNs": "1794028475856909332"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-driver-01.mjs",
+    "bytes": 9426,
+    "sha256": "364532317a51801da9fa89e97f8a028bc05208aaad8c3599fbb84ba8ec50d6fe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652981",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9426",
+      "mtimeNs": "1794028475918551319",
+      "ctimeNs": "1794028475918551319"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-review-01.json",
+    "bytes": 20474,
+    "sha256": "14ea7c527b32e3ab7e25d0176bc5dc3ca73d8cd3257aa1a7bc3953bcbfd2ea67",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653079",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20474",
+      "mtimeNs": "1794028588977061879",
+      "ctimeNs": "1794028588977061879"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "ownerConstructionAndSnapshotOnly": true,
+  "fullOwnerRunGo": false,
+  "fixtureOrNativeRunGo": false,
+  "noAutomaticRetry": true,
+  "wholeGoalComplete": false
+}

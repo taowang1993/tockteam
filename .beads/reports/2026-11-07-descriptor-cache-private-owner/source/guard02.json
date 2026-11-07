@@ -1,0 +1,100 @@
+{
+  "schema": "bulk-policy-private-owner-source-defined-guard/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "bytes": 16652,
+    "sha256": "1c7e34c94be6037ce6a880fc4d701bef3cd2417e0307a36c518718bdc806081c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16652",
+      "mtimeNs": "1794028039732653107",
+      "ctimeNs": "1794028039732653107"
+    }
+  },
+  "baseline": {
+    "name": "saved-menu-comparison-full-fixture-owner-bulk-policy-before-class-guard-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy-before-class-guard-01.mjs",
+    "bytes": 16652,
+    "sha256": "1c7e34c94be6037ce6a880fc4d701bef3cd2417e0307a36c518718bdc806081c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653131",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16652",
+      "mtimeNs": "1794028734807030000",
+      "ctimeNs": "1794028734807030000"
+    }
+  },
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "bytes": 17025,
+    "sha256": "f42a43e40902202e3fd7595ac837ba788dbc14a66efb4ce53de0d15b35877782",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17025",
+      "mtimeNs": "1794028734812123354",
+      "ctimeNs": "1794028734812123354"
+    }
+  },
+  "classRedAdmission": {
+    "name": "descriptor-cache-setup-owner-constructor-class-red-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-red-admission-01.json",
+    "bytes": 2290,
+    "sha256": "84b8e51b68c062a2992f2bd25d9a53dd1804ba546800e29ae1c0530b75bd2dac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653111",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2290",
+      "mtimeNs": "1794028688633180584",
+      "ctimeNs": "1794028688633180584"
+    }
+  },
+  "unchangedTest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-bulk-owner-constructor.test.mjs",
+    "bytes": 5971,
+    "sha256": "ba2e54713dce87769d4798daea3f43b413e2ff75938175bcb178f3f4df71dbf7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651364",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5971",
+      "mtimeNs": "1794028429780618464",
+      "ctimeNs": "1794028429780618464"
+    }
+  },
+  "unchangedFactory": {
+    "name": "saved-menu-comparison-full-harness-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness-bulk-policy.mjs",
+    "bytes": 621,
+    "sha256": "480d8aca1149f55a140ea7a709bd162d68873b06af3b14ba14f895909ad01e76",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651944",
+      "uid": "501",
+      "mode": "33152",
+      "size": "621",
+      "mtimeNs": "1794027357527738719",
+      "ctimeNs": "1794027357527738719"
+    }
+  },
+  "change": "Capture Function.prototype.toString and inspect source after existing ordinary-sync/non-proxy/prototype checks; reject class constructor source and opaque native/bound source before state or fixture work. Never invoke the setter or access its own toString property.",
+  "trustedAdapterContract": "Full driver must pass its own reviewed source-defined synchronous JavaScript wrapper around the exact native export; direct native or bound functions are deliberately excluded.",
+  "classSourceDisambiguation": "Class keyword plus own prototype excludes actual class constructors without excluding ordinary class-named methods, which have no own prototype.",
+  "addedGuardSource": "  const callbackSource = Reflect.apply(functionSourceText, applyBulkNoCache, [])\n  if ((/^class(?=\\s|[{/])/u.test(callbackSource) && Object.hasOwn(applyBulkNoCache, 'prototype')) ||\n    /\\{\\s*\\[native code\\]\\s*\\}$/u.test(callbackSource)) throw new TypeError('Require an ordinary synchronous setup bulk policy setter')",
+  "sourceOnly": true,
+  "syntaxCheck": 0,
+  "greenTest": "UNRUN; separate exact reviewed pure test scope required",
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

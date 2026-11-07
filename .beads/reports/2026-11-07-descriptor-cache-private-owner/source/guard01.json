@@ -1,0 +1,99 @@
+{
+  "schema": "bulk-policy-private-owner-early-guard/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "before": {
+    "name": "saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "bytes": 16321,
+    "sha256": "9b0b89152448a82d2987f81a75e97d72ac9715d390f1bd02c3164d0c44e52906",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16321",
+      "mtimeNs": "1794027357520450691",
+      "ctimeNs": "1794027357520450691"
+    }
+  },
+  "baseline": {
+    "name": "saved-menu-comparison-full-fixture-owner-bulk-policy-before-guard-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy-before-guard-01.mjs",
+    "bytes": 16321,
+    "sha256": "9b0b89152448a82d2987f81a75e97d72ac9715d390f1bd02c3164d0c44e52906",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652331",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16321",
+      "mtimeNs": "1794028039727430622",
+      "ctimeNs": "1794028039727430622"
+    }
+  },
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "bytes": 16652,
+    "sha256": "1c7e34c94be6037ce6a880fc4d701bef3cd2417e0307a36c518718bdc806081c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16652",
+      "mtimeNs": "1794028039732653107",
+      "ctimeNs": "1794028039732653107"
+    }
+  },
+  "redAdmission": {
+    "name": "descriptor-cache-setup-owner-constructor-red-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-red-admission-01.json",
+    "bytes": 2234,
+    "sha256": "2955f2bdde610274c968b33768b888602c4469f90dbd277ac9c76011ff684a6a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652311",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2234",
+      "mtimeNs": "1794028004110350598",
+      "ctimeNs": "1794028004110350598"
+    }
+  },
+  "unchangedTest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-bulk-owner-constructor.test.mjs",
+    "bytes": 5602,
+    "sha256": "ded52e1475d6f1402946097131ede18ac7fd5a825ebf2eda48331b70ae8c4700",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651364",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5602",
+      "mtimeNs": "1794026673533722484",
+      "ctimeNs": "1794026673533722484"
+    }
+  },
+  "unchangedFactory": {
+    "name": "saved-menu-comparison-full-harness-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness-bulk-policy.mjs",
+    "bytes": 621,
+    "sha256": "480d8aca1149f55a140ea7a709bd162d68873b06af3b14ba14f895909ad01e76",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651944",
+      "uid": "501",
+      "mode": "33152",
+      "size": "621",
+      "mtimeNs": "1794027357527738719",
+      "ctimeNs": "1794027357527738719"
+    }
+  },
+  "change": "Only an early ordinary synchronous setter TypeError guard inserted before state/lifetime/ports/fixture work; types.isProxy precedes getPrototypeOf; generator/async/foreign prototypes refused",
+  "guardSource": "  if (!(typeof applyBulkNoCache === 'function' && !types.isProxy(applyBulkNoCache) &&\n    Object.getPrototypeOf(applyBulkNoCache) === Function.prototype && !types.isAsyncFunction(applyBulkNoCache) &&\n    !types.isGeneratorFunction(applyBulkNoCache))) throw new TypeError('Require an ordinary synchronous setup bulk policy setter')",
+  "sourceOnly": true,
+  "syntaxCheck": 0,
+  "greenTest": "UNRUN; requires new exact pure scope/independent review",
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,15 @@
+# Private Full Owner Source and Constructor Proof
+
+The bounded private bulk-policy prototype is closed as issue .16.1. The saved one-file native control at178875ec accepted four cache-policy commands with full byte, metadata, receipt, restoration and resource checks. Independent final review e9efaf76 found0 material issues in that evidence and the95-source I/O closure for source drafting. Root GO b1dd3f93 covers only isolated source copies, not full-owner execution.
+
+The new private owner and factory select the validated witness, pass a trusted setup setter, share the original work ports/lifetime, and expose a separate policy snapshot. The owner records that ledger after setup seal/restore and requires equality after the comparison and disposal. Original owner, recipe, product, canonical reader, file-mode module, hash module and witness snapshot/receipt authority are unchanged. The ledger integration has source review; its full setup runtime has not run.
+
+Constructor verification used three one-file fresh-process runs with no fixture, setup/dispose, native adapter or compiler effects:
+
+- Initial RED f4260e: child exited1 for the expected missing TypeError on undefined; valid construction/snapshot passed. The launcher accepted only that intended failure and retired.
+- The initial early guard failed source review on class constructors; that GREEN scope/driver remain unrun. Expanded test5971B/ba2e5471 then gave a separate genuine class RED a96827 (child1; original nine invalid checks passed before class rejection was missing, valid control passed). Retired.
+- Final GREEN e89242: same5971B test, both cases passed. All12 invalid shapes were rejected before work, including class, bound class and opaque native functions. The valid source-defined setter and its own toString getter were never invoked, the proxy prototype trap stayed untouched, original new-phase snapshot and all FS bindings matched. Launcher and child exited0, retired.
+
+The final guard captures Function.prototype.toString and uses the intrinsic only after non-proxy, ordinary synchronous function/prototype checks. It refuses class constructor and opaque bound/native shapes. The future driver must supply a reviewed source-defined JavaScript wrapper around the exact native export. Final all-three-reference review found0 material issues. Initial scope01 wording and one pre-effect Root metadata comparison were corrected without launching; raw prior records and actual terminal evidence are retained.
+
+The next-stage plan pins the reused guard/observer/worker/dispatcher/collector/assessment, both prebuilt binaries and current private owner. It preserves the original resource/deadline/recipe/custody bounds, ordinary comparator I/O, three untimed parity/warmup restores, nine rotated timed restores and unchanged gain gates. The plan authorizes no launch. Full owner setup and 64-menu comparison need new exact parent/child sources and their own review/launch decision. No cache-effect or performance conclusion and no whole-goal completion are claimed.

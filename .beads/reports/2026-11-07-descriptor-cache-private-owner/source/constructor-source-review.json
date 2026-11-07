@@ -1,0 +1,30 @@
+{
+  "schema": "bulk-policy-owner-constructor-source/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-bulk-owner-constructor.test.mjs",
+    "bytes": 5602,
+    "sha256": "ded52e1475d6f1402946097131ede18ac7fd5a825ebf2eda48331b70ae8c4700",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651364",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5602",
+      "mtimeNs": "1794026673533722484",
+      "ctimeNs": "1794026673533722484"
+    }
+  },
+  "authorReleasedOwnership": true,
+  "sourceOnly": true,
+  "syntaxCheck": 0,
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "acceptance": "Invalid setter matrix requires TypeError before any ports/lifetime/callback/proxy trap; valid constructor+snapshot retains original new phase, empty root/custody/ledger and unchanged FS bindings, never setup/run/dispose",
+  "meaningfulRed": "Future new private owner copy may first omit constructor validation: same test must fail only invalid-setter assertion with no fixtures/hooks/native calls; then smallest early TypeError guard GREEN",
+  "requires": "Independent source closure GO before new owner draft; exact pure scope and source review before test execution",
+  "wholeGoalComplete": false
+}

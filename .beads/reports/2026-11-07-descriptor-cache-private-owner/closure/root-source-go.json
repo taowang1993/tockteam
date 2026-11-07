@@ -1,0 +1,34 @@
+{
+  "schema": "bulk-policy-full-owner-root-source-go/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "decision": "GO_PRIVATE_OWNER_SOURCE_DRAFT_ONLY",
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-closure-review-01.json",
+    "bytes": 19807,
+    "sha256": "e9efaf764b32bc3c731699e959c4c9ce3c34714b439a9b889dece95f7fb29682",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651806",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19807",
+      "mtimeNs": "1794027262362797124",
+      "ctimeNs": "1794027262362797124"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "finitePrototypeClosed": true,
+  "verifiedSourceFiles": 95,
+  "derivedBoundInputs": 14,
+  "originalOwnerMustRemainUnchanged": true,
+  "newPrivateOwnerAndFactoryOnly": true,
+  "constructorTestMeaningfulRedThenGreenRequired": true,
+  "fullOwnerRunGo": false,
+  "allNativeOrFixtureExecutionRequiresSeparateScope": true,
+  "wholeGoalComplete": false
+}

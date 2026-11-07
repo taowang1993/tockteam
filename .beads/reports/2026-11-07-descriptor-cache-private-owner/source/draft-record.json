@@ -1,0 +1,105 @@
+{
+  "schema": "bulk-policy-private-owner-source-draft/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "rootSourceGo": {
+    "name": "descriptor-cache-setup-full-owner-source-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-source-go-01.json",
+    "bytes": 1130,
+    "sha256": "b1dd3f930e61b8c98a6113e729a09aac0470802b1db253bf52c32ad4ec125068",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651938",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1130",
+      "mtimeNs": "1794027346474334265",
+      "ctimeNs": "1794027346474334265"
+    }
+  },
+  "original": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs",
+    "bytes": 15508,
+    "sha256": "c3f65f2a5319e9e80548cc1fe53a9bfdc7225f78177112b26e84ba6def8e8264",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521623061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15508",
+      "mtimeNs": "1793567137443411370",
+      "ctimeNs": "1793567137443411370"
+    }
+  },
+  "owner": {
+    "name": "saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "bytes": 16321,
+    "sha256": "9b0b89152448a82d2987f81a75e97d72ac9715d390f1bd02c3164d0c44e52906",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16321",
+      "mtimeNs": "1794027357520450691",
+      "ctimeNs": "1794027357520450691"
+    }
+  },
+  "factory": {
+    "name": "saved-menu-comparison-full-harness-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness-bulk-policy.mjs",
+    "bytes": 621,
+    "sha256": "480d8aca1149f55a140ea7a709bd162d68873b06af3b14ba14f895909ad01e76",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651944",
+      "uid": "501",
+      "mode": "33152",
+      "size": "621",
+      "mtimeNs": "1794027357527738719",
+      "ctimeNs": "1794027357527738719"
+    }
+  },
+  "constructorGuard": "Intentionally absent for meaningful pure constructor RED; no setup/profile/runtime call permitted",
+  "sourceOnly": true,
+  "syntaxCheck": 0,
+  "edits": [
+    {
+      "beforeSha256": "010a0b77829a433b4f9e023874332f3b7b89dbf117bbe110ba356e2a1d95fb24",
+      "afterSha256": "6aef79945cebe5ac7a9dc057d7e1f251e8f756e1f313de222bd706164bda8da1"
+    },
+    {
+      "beforeSha256": "8f0ef2ca4062c7602b5a55b32fb450997b4ad68975c9ed92712b4a6720c354a4",
+      "afterSha256": "83c40a022ad44980d0df685ae6e2395e95aa995069bc31389a0c353c28751b4c"
+    },
+    {
+      "beforeSha256": "263b0733ed0403531953dbb9c064bf183c434a13fcad51ad81721a44690c5de3",
+      "afterSha256": "69cc4347a2a456b6f801de58837b7d7400d1d6f07f6f85fb33fc3e8ba586d176"
+    },
+    {
+      "beforeSha256": "56d54b2c87977f928ec2ab2cef2d769170f38e1ebb9dd7cf8fc3a828e5bac5a1",
+      "afterSha256": "0c62ff0772cf2372f21f9ce6611575f8646af82ae86d1e5e4a3c1ac4ddc08fdd"
+    },
+    {
+      "beforeSha256": "4831f8a31a0d4036b0f596fa836b02dc050d2c2e8bfac584b786d2ecd94c877e",
+      "afterSha256": "f9f05015b6abe5bfd9f26158d6ce7f243107847494b09f25439e54d1cb743070"
+    },
+    {
+      "beforeSha256": "56d994ea50617c582a87d67398fc05b21f5479490484000a156b4e4ce98d9db1",
+      "afterSha256": "a3080534ce6dc57427ec051395142cc1d1f98d9427cf5875d46c5e5edea58d7f"
+    },
+    {
+      "beforeSha256": "64b4b6f908d19e15624a8e32c208e521c1680fa6c8c0ba23e6aae16abf7fc248",
+      "afterSha256": "9b81e2a29d240ff796ec1855bd3446f6a2f134f8273d17d4ef52b58e11577273"
+    },
+    {
+      "beforeSha256": "eb6550b9159f1080a7213d9bb3a7e7f4c85df401144e186bbfad4079e530ec5c",
+      "afterSha256": "a361c5717372c201901c12936ddef85340863f9b30dc92a2813f7f4c59858bc6"
+    }
+  ],
+  "sharedOriginalPortsLifetime": true,
+  "separatePolicyLedger": true,
+  "originalWitnessSnapshotSchemaUnchanged": true,
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

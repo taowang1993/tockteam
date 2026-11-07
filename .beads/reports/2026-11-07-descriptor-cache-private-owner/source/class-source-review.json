@@ -1,0 +1,88 @@
+{
+  "schema": "bulk-policy-owner-constructor-class-regression-source/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-bulk-owner-constructor.test.mjs",
+    "bytes": 5971,
+    "sha256": "ba2e54713dce87769d4798daea3f43b413e2ff75938175bcb178f3f4df71dbf7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651364",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5971",
+      "mtimeNs": "1794028429780618464",
+      "ctimeNs": "1794028429780618464"
+    }
+  },
+  "baseline": {
+    "name": "saved-menu-comparison-bulk-owner-constructor-before-class-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-bulk-owner-constructor-before-class-01.mjs",
+    "bytes": 5602,
+    "sha256": "ded52e1475d6f1402946097131ede18ac7fd5a825ebf2eda48331b70ae8c4700",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652942",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5602",
+      "mtimeNs": "1794028429775389730",
+      "ctimeNs": "1794028429775389730"
+    }
+  },
+  "previousTest": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-bulk-owner-constructor.test.mjs",
+    "bytes": 5602,
+    "sha256": "ded52e1475d6f1402946097131ede18ac7fd5a825ebf2eda48331b70ae8c4700",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651364",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5602",
+      "mtimeNs": "1794026673533722484",
+      "ctimeNs": "1794026673533722484"
+    }
+  },
+  "currentOwner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+    "bytes": 16652,
+    "sha256": "1c7e34c94be6037ce6a880fc4d701bef3cd2417e0307a36c518718bdc806081c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651943",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16652",
+      "mtimeNs": "1794028039732653107",
+      "ctimeNs": "1794028039732653107"
+    }
+  },
+  "noGo": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-green-review-01.json",
+    "bytes": 20198,
+    "sha256": "f8476885d3d825c142b7673d4019b445a858dcf499bf3662f27de21b4c11effb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525652458",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20198",
+      "mtimeNs": "1794028358859347887",
+      "ctimeNs": "1794028358859347887"
+    }
+  },
+  "syntaxCheck": 0,
+  "sourceOnly": true,
+  "changes": [
+    "Add class, bound class, and opaque native function to invalid setter matrix after original9 cases",
+    "Valid callback own toString getter must not be invoked"
+  ],
+  "meaningfulRed": "Current guard accepts class shape, so test1 must fail only missing expected TypeError for class-constructor after the original9 assertions; test2 passes pure snapshot",
+  "limits": [
+    "Original test source and first genuine RED retained",
+    "Prior GREEN scope/driver remain unrun NO-GO",
+    "No setup/profile/native/fixture work"
+  ],
+  "wholeGoalComplete": false
+}

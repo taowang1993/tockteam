@@ -1,0 +1,63 @@
+{
+  "schema": "bulk-policy-owner-constructor-pure-run/v1",
+  "target": "source-defined-constructor-green",
+  "scope": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-scope-01.json",
+    "bytes": 26931,
+    "sha256": "a7eaf4d6f9bab2d144c6ea67573829da0b3909abc8e71b9dff965170d85508fd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653149",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26931",
+      "mtimeNs": "1794028790759456848",
+      "ctimeNs": "1794028790759456848"
+    }
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 27611,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-01.stdout.log",
+    "bytes": 546,
+    "sha256": "41065e8f93dd5a83972bc488d45ad4317f3f7e7b644621dc792c6df6e77418c4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653250",
+      "uid": "501",
+      "mode": "33152",
+      "size": "546",
+      "mtimeNs": "1794029108039431044",
+      "ctimeNs": "1794029108039431044"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653251",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794029108044402776",
+      "ctimeNs": "1794029108044451275"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralGreenAccepted": true,
+    "problems": []
+  },
+  "pureSourceLimit": "Construction/snapshot only by pinned source; no setup/dispose/native/fixture calls permitted or claimed",
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

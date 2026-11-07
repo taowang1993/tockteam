@@ -1,0 +1,60 @@
+{
+  "schema": "bulk-policy-owner-constructor-class-green-root-go/v1",
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "decision": "GO_SINGLE_PURE_OWNER_CONSTRUCTOR_CLASS_GREEN",
+  "scope": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-scope-01.json",
+    "bytes": 26931,
+    "sha256": "a7eaf4d6f9bab2d144c6ea67573829da0b3909abc8e71b9dff965170d85508fd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653149",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26931",
+      "mtimeNs": "1794028790759456848",
+      "ctimeNs": "1794028790759456848"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-owner-constructor-class-green-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-driver-01.mjs",
+    "bytes": 9951,
+    "sha256": "edfeef31065f7d8d83b4e752aabc38eb1aa33c18efcf2bfb3d6c5b3517e5b5ac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653151",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9951",
+      "mtimeNs": "1794028790822279755",
+      "ctimeNs": "1794028790822279755"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-owner-constructor-class-green-review-01.json",
+    "bytes": 22150,
+    "sha256": "a7765c870179d7efd5a3e0c5788fdd861013fdaf0af9e242c95485eafa26a5f8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653207",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22150",
+      "mtimeNs": "1794029003251195475",
+      "ctimeNs": "1794029003251195475"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "ownerConstructionAndSnapshotOnly": true,
+  "fullOwnerRunGo": false,
+  "fixtureOrNativeRunGo": false,
+  "noAutomaticRetry": true,
+  "wholeGoalComplete": false
+}

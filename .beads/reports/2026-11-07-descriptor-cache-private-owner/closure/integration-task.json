@@ -1,0 +1,34 @@
+{
+  "head": "178875ec1be22a49054b7c6ae2bacb504cdd86f7",
+  "previousFinite": {
+    "name": "descriptor-cache-setup-prototype-finite-close-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-finite-close-01.json",
+    "bytes": 12238,
+    "sha256": "f1a4004a7b8234384a2a0b7a8daf4e182dc78a9e4432d6986f6a1e365cd5040a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525651594",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12238",
+      "mtimeNs": "1794026964687303407",
+      "ctimeNs": "1794026964687303407"
+    }
+  },
+  "created": {
+    "acceptance_criteria": "Exact original sources pinned/unchanged; source-closure all3 review GO (explicit limits); new private owner/factory diff all3 reviewed; same constructor test genuine intended RED then GREEN, rejects invalid sync/async/generator/proxy setter before any lifetime/ports/fixture/hook and valid new-phase snapshot pure. Separate enabled policy ledger sealed at ready and unchanged across comparator/cleanup; original witness16-key snapshot/custody unchanged. Syntax/source/owned evidence committed/exported and handoff current. Separate changed-treatment full profile scope/launch remains required.",
+    "assignee": "taowang",
+    "created_at": "2026-11-07T04:49:25.557381Z",
+    "created_by": "taowang",
+    "description": "After completed bounded private prototype .16.1 and actual native1MiB admission012572fe at178875ec, finish independent full-owner source closure B. Only then create NEW private owner/factory copies (never overwrite originals), selecting stage5 witness and trusted synchronous native setter with separate setup policy accounting. Preserve original product/canonical reader/mode-module/hash/recipe instances, custody/epoch/close/floors. Use the source-only5602B constructor testded52e14 for meaningful missing early-validation RED then smallest TypeError guard GREEN under separately reviewed pure scope. No full setup or native/profile effects here.",
+    "id": "tockteam-qwzg.8.13.8.1.9.2.3.16.2",
+    "issue_type": "task",
+    "owner": "twang293@gmail.com",
+    "priority": 2,
+    "schema_version": 1,
+    "status": "in_progress",
+    "title": "Integrate Bulk Policy Into the Private Full Fixture Owner",
+    "updated_at": "2026-11-07T04:49:25.557381Z"
+  },
+  "wholeGoalComplete": false
+}
