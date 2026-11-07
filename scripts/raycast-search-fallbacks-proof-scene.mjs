@@ -134,9 +134,10 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
       assert.ok(!bytes.includes(query.trim()) && !bytes.includes(note), 'Fallback launch inputs entered Launcher persistence')
     }
   }
-  const assertNoFallbacks = async (calculatorQuery, answer) => {
-    await typeSearch(calculatorQuery)
-    await page.locator('[data-testid="tocklauncher-calculator-result"]').filter({ hasText: answer }).waitFor()
+  const assertNoFallbacks = async destination => {
+    await typeSearch(destination)
+    const results = page.getByRole('group', { name: 'Results', exact: true })
+    await results.locator(`[data-result-id="tockteam-route:${destination.toLowerCase()}"]`).waitFor()
     await fallbackGroup.waitFor({ state: 'hidden' })
   }
 
@@ -213,7 +214,7 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   await openSettings()
   await setVisibility(false)
   await leaveTool()
-  await assertNoFallbacks('73 + 18', '91')
+  await assertNoFallbacks('TockTutor')
   await waitForChoices(other, target)
   await openSettings()
   const saved = page.getByRole('region', { name: 'Saved Text Actions', exact: true })
@@ -238,7 +239,7 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   await page.getByRole('button', { name: 'Remove From Fallbacks', exact: true }).click()
   const finalChoices = await waitForChoices()
   await waitForSearchFocus()
-  await assertNoFallbacks('91 + 17', '108')
+  await assertNoFallbacks('TockCoder')
   await assertPeer()
   await assertSearchPrivacy()
   assertIdle()
