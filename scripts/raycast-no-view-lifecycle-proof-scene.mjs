@@ -13,13 +13,13 @@ const noteLabel = 'Proof Note'
 const historyControl = 'Ordinary History Control'
 const extensionId = 'no-view-lifecycle-proof'
 const installationId = 'legacy'
-const fallback = { name: 'fallback', title: 'Packaged Headless Fallback', mode: 'no-view',
+const fallback = { name: 'fallback', title: 'Packaged Headless Fallback', mode: 'no-view', interval: '1m',
   arguments: [{ name: 'note', type: 'text', placeholder: noteLabel, required: true }] }
 const scheduled = { name: 'scheduled', title: 'Packaged Automatic Refresh', mode: 'no-view', interval: '1m' }
 const interval = 60_000
 const fallbackSubtitle = 'No-View Fallback Accepted'
 const refreshSubtitle = 'Automatic Refresh Finished'
-const expectedDigest = 'f3da003d016237c6b3ba7ef0672f6ee5c32e92b4bb84dad5de0c4baccf1b5b85'
+const expectedDigest = 'a433b736d58f3fe4b768e2b2e1938cc598d6e671ec8f25c68da25b26339c018f'
 
 const fallbackSource = `const api = require('@raycast/api')
 exports.default = async props => {
@@ -61,6 +61,7 @@ export async function prepareNoViewLifecycleProof(fixture, userData) {
   install.approve(expectedDigest)
   install.enable()
   assert.equal(install.launchInfo().command, scheduled.name)
+  assert.deepEqual(install.noViewRefresh(fallback.name, expectedDigest), { interval })
   assert.deepEqual(install.noViewRefresh(scheduled.name, expectedDigest), { interval })
   return { launcher, install, identity: { installationId, digest: expectedDigest,
     primary: scheduled.name, interval, sourceSeal: fingerprintMacBundle(fixture) } }
@@ -123,6 +124,7 @@ export async function runNoViewLifecycleProof(page, { fixtures, phase, shot, act
   assert.equal(await extensionSearch.count(), 0)
   await assertSelection()
   await assertSearchPrivacy()
+  assert.equal(install.noViewRefresh(fallback.name, identity.digest).record, undefined)
   assert.equal(readRefresh(), undefined)
   assert.equal(existsSync(join(launcher, 'user-raycast-install', 'state', extensionId + '.json.command-refresh.v1.json')), false)
 
@@ -176,7 +178,8 @@ export async function runNoViewLifecycleProof(page, { fixtures, phase, shot, act
   assert.equal(await control.inputValue(), 'off')
   assertIdle()
   await assertSearchPrivacy()
+  assert.equal(install.noViewRefresh(fallback.name, identity.digest).record, undefined)
   return { children: [fallbackChild, refreshChild], fallbackInputsVerified: true, historyInputsAbsent: true,
-    noCommandView: true, automaticElapsedMs: started.lastRun - enabledAt, lastRun: started.lastRun,
+    noCommandView: true, fallbackRefreshRecordAbsent: true, automaticElapsedMs: started.lastRun - enabledAt, lastRun: started.lastRun,
     backgroundInputsVerified: true, launcherFocusPreserved: true, explicitOffRetainedLastRun: true }
 }
