@@ -1,0 +1,36 @@
+{
+  "schema": "saved-menu-restore-roster-independent-review/v1",
+  "head": "3be75ef03b8fa538154c955c7fdbdc39cfdbcb44",
+  "scope": {
+    "name": "saved-menu-restore-roster-scope-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-scope-05.json",
+    "bytes": 59555,
+    "sha256": "aabbd5f581634d29a46f4826540f89ebc0a71eab127a83f0e395feda2f4fe227",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726781",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59555",
+      "mtimeNs": "1794044966356339048",
+      "ctimeNs": "1794044966356339048"
+    }
+  },
+  "reviewer": "selection_application_review",
+  "decision": "GO",
+  "remainingMaterialFindings": 0,
+  "references": [
+    "canonical restore and owned fixture recipe",
+    "private driver, recorder and independent span assessor",
+    "exact outer runner, launcher, supervisor, scope and evidence custody"
+  ],
+  "decisionText": "Final GO for one bounded staged-Node attribution run under scope 05 at the pinned clean HEAD. The outer template binds WORK identity before the review write and around every evidence write. Fixed capped allowlist and wx 0600, fsync, close and checked readback verified. The final-section attribution and descriptive, warmup-confounded paired comparisons are explicit in scope 05.",
+  "revisedFindings": [
+    "Detailed timing restricted to final synchronous authentication/publication; discovery covered only by wall/gap.",
+    "Paired wall/gap deltas descriptive due to distinct probe graph warmup.",
+    "Exact evidence output root/names and byte cap enforced.",
+    "Exact exclusive writer pinned and bound to scoped WORK identity."
+  ],
+  "noTestOrRunByReviewer": true,
+  "wholeGoalComplete": false
+}

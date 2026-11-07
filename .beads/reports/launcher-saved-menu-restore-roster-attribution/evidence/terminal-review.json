@@ -1,0 +1,55 @@
+{
+  "schema": "saved-menu-restore-roster-terminal-review/v1",
+  "head": "3be75ef03b8fa538154c955c7fdbdc39cfdbcb44",
+  "scope": {
+    "name": "saved-menu-restore-roster-scope-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-scope-05.json",
+    "bytes": 59555,
+    "sha256": "aabbd5f581634d29a46f4826540f89ebc0a71eab127a83f0e395feda2f4fe227",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726781",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59555",
+      "mtimeNs": "1794044966356339048",
+      "ctimeNs": "1794044966356339048"
+    }
+  },
+  "terminal": {
+    "name": "saved-menu-restore-roster-supervisor-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-supervisor-result-01.json",
+    "bytes": 23048,
+    "sha256": "891789d9e7f7630bfe8c4845f02c7d85515593063fe09cd8ac37014f5db3b937",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525786448",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23048",
+      "mtimeNs": "1794045456244173227",
+      "ctimeNs": "1794045456244173227"
+    }
+  },
+  "reviewer": "selection_application_review",
+  "accepted": true,
+  "materialFindings": 0,
+  "exit": 0,
+  "close": 0,
+  "fixtureAbsences": 4,
+  "stdoutBytes": 228708,
+  "stdoutSha256": "f687b4e2a4e5b7c706eb23adaf775a94d13ebbe441b1f1f929ac1a6dab071971",
+  "stderrBytes": 0,
+  "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+  "samples": 6,
+  "spansPerProbe": 579,
+  "closedControllers": 384,
+  "timing": {
+    "finalMs": 677.2193330000155,
+    "filesMs": 231.1446289997548,
+    "digestMs": 318.92391099978704,
+    "publicationMs": 2.918874999973923
+  },
+  "limit": "Descriptive final staged-Node timing, with simulated controller ports and overall acceptance open.",
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "saved-menu-restore-roster-launch/v1",
+  "scope": {
+    "name": "saved-menu-restore-roster-scope-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-scope-05.json",
+    "bytes": 59555,
+    "sha256": "aabbd5f581634d29a46f4826540f89ebc0a71eab127a83f0e395feda2f4fe227",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726781",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59555",
+      "mtimeNs": "1794044966356339048",
+      "ctimeNs": "1794044966356339048"
+    }
+  },
+  "review": {
+    "name": "saved-menu-restore-roster-independent-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-independent-review-01.json",
+    "bytes": 1755,
+    "sha256": "e4021b3f244bfa775b1876161e62e9a412578c11e8124d99e0ee7f3e408e0f02",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726848",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1755",
+      "mtimeNs": "1794045052364767237",
+      "ctimeNs": "1794045052364767237"
+    }
+  },
+  "launcher": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-launcher.mjs",
+    "bytes": 3389,
+    "sha256": "d4958a2c009cf60ae239fbc181a6e2bb8cf8d74c9e876c0043a6a332c53b8dfa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726611",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3389",
+      "mtimeNs": "1794044694738631977",
+      "ctimeNs": "1794044694738631977"
+    }
+  },
+  "supervisor": {
+    "name": "saved-menu-restore-roster-supervisor.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-supervisor.mjs",
+    "bytes": 12661,
+    "sha256": "b75a6cca90416fd0b47e1d2776a977924381864a58283cd0941622e342dadd22",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726406",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12661",
+      "mtimeNs": "1794044188772844945",
+      "ctimeNs": "1794044188772844945"
+    }
+  },
+  "head": "3be75ef03b8fa538154c955c7fdbdc39cfdbcb44",
+  "supervisorPid": 41178,
+  "argv": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-attribution.mjs"
+  ],
+  "exactChildRelease": "run\n",
+  "startedAt": "2026-11-07T09:50:52.497Z",
+  "wholeGoalComplete": false
+}

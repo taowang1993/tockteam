@@ -1,0 +1,698 @@
+{
+  "schema": "saved-menu-restore-roster-supervisor-result/v1",
+  "scope": {
+    "name": "saved-menu-restore-roster-scope-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-scope-05.json",
+    "bytes": 59555,
+    "sha256": "aabbd5f581634d29a46f4826540f89ebc0a71eab127a83f0e395feda2f4fe227",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726781",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59555",
+      "mtimeNs": "1794044966356339048",
+      "ctimeNs": "1794044966356339048"
+    }
+  },
+  "review": {
+    "name": "saved-menu-restore-roster-independent-review-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-independent-review-01.json",
+    "bytes": 1755,
+    "sha256": "e4021b3f244bfa775b1876161e62e9a412578c11e8124d99e0ee7f3e408e0f02",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525726848",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1755",
+      "mtimeNs": "1794045052364767237",
+      "ctimeNs": "1794045052364767237"
+    }
+  },
+  "accepted": true,
+  "validationError": null,
+  "actor": {
+    "pid": 41207,
+    "ppid": 41178,
+    "uid": 501,
+    "startedAt": "Sat Nov  7 17:50:52 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-attribution.mjs",
+    "rawSha256": "04d1a6da19070591345813f9d063f5694e524ab30a771f83ff90ad1e1ee817c3"
+  },
+  "released": true,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "close": {
+    "code": 0,
+    "signal": null
+  },
+  "signals": [],
+  "errors": [],
+  "durationMs": 403563.44070800004,
+  "logs": {
+    "stdout": {
+      "bytes": 228708,
+      "sha256": "f687b4e2a4e5b7c706eb23adaf775a94d13ebbe441b1f1f929ac1a6dab071971",
+      "parts": [
+        {
+          "name": "saved-menu-restore-roster-stdout-01-part-1.ndjson",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-stdout-01-part-1.ndjson",
+          "bytes": 60000,
+          "sha256": "d5d231041a8865cb752bd47655e1bd3e5f9e169ad27f31254c1a29a676e9bd1a",
+          "identity": {
+            "dev": "16777234",
+            "ino": "525786444",
+            "uid": "501",
+            "mode": "33152",
+            "size": "60000",
+            "mtimeNs": "1794045455986493517",
+            "ctimeNs": "1794045455986493517"
+          }
+        },
+        {
+          "name": "saved-menu-restore-roster-stdout-01-part-2.ndjson",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-stdout-01-part-2.ndjson",
+          "bytes": 60000,
+          "sha256": "78e56842347f53d80c1b38a2cc292a89ad97d2d9970f914ae764c391d91dba54",
+          "identity": {
+            "dev": "16777234",
+            "ino": "525786445",
+            "uid": "501",
+            "mode": "33152",
+            "size": "60000",
+            "mtimeNs": "1794045455995348056",
+            "ctimeNs": "1794045455995348056"
+          }
+        },
+        {
+          "name": "saved-menu-restore-roster-stdout-01-part-3.ndjson",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-stdout-01-part-3.ndjson",
+          "bytes": 60000,
+          "sha256": "e3875fda5c7318011304716532e0b5cf4e243fbbcb2b5a681250c33adb9bb6cb",
+          "identity": {
+            "dev": "16777234",
+            "ino": "525786446",
+            "uid": "501",
+            "mode": "33152",
+            "size": "60000",
+            "mtimeNs": "1794045455999473158",
+            "ctimeNs": "1794045455999473158"
+          }
+        },
+        {
+          "name": "saved-menu-restore-roster-stdout-01-part-4.ndjson",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-stdout-01-part-4.ndjson",
+          "bytes": 48708,
+          "sha256": "13a3225046df81bb1d6a6d262036570ba9102b4577d9ff29407758907691e9a5",
+          "identity": {
+            "dev": "16777234",
+            "ino": "525786447",
+            "uid": "501",
+            "mode": "33152",
+            "size": "48708",
+            "mtimeNs": "1794045456004686597",
+            "ctimeNs": "1794045456004686597"
+          }
+        }
+      ]
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": []
+    }
+  },
+  "fixtures": {
+    "created": [
+      {
+        "event": "created",
+        "role": "roster",
+        "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-5ce6ad5e-4dcc-4dd3-b4fe-885a8fd32f9e.noindex",
+        "identity": {
+          "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-5ce6ad5e-4dcc-4dd3-b4fe-885a8fd32f9e.noindex",
+          "dev": 16777234,
+          "ino": 525726850,
+          "uid": 501,
+          "mode": 16832
+        }
+      },
+      {
+        "event": "created",
+        "role": "probe-1",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c147dab1-d0f5-4be4-ac8f-0c6adfb2838f.noindex",
+        "identity": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c147dab1-d0f5-4be4-ac8f-0c6adfb2838f.noindex",
+          "dev": 16777234,
+          "ino": 525786328,
+          "uid": 501,
+          "mode": 16832
+        }
+      },
+      {
+        "event": "created",
+        "role": "probe-2",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-e1d40c7b-32cb-499a-8943-d8e926717d35.noindex",
+        "identity": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-e1d40c7b-32cb-499a-8943-d8e926717d35.noindex",
+          "dev": 16777234,
+          "ino": 525786334,
+          "uid": 501,
+          "mode": 16832
+        }
+      },
+      {
+        "event": "created",
+        "role": "probe-3",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-744e746d-dfce-4b9a-9f01-f018e12ef5c0.noindex",
+        "identity": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-744e746d-dfce-4b9a-9f01-f018e12ef5c0.noindex",
+          "dev": 16777234,
+          "ino": 525786340,
+          "uid": 501,
+          "mode": 16832
+        }
+      }
+    ],
+    "removed": [
+      {
+        "event": "removed",
+        "role": "roster",
+        "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-5ce6ad5e-4dcc-4dd3-b4fe-885a8fd32f9e.noindex",
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "a1f2ca265484f71c3d8eba5620fb95a2fd715acd5e747827363ffe5c520cf9f2",
+        "files": 25415,
+        "directories": 329,
+        "bytes": 3292041188,
+        "symlinks": 0
+      },
+      {
+        "event": "removed",
+        "role": "probe-1",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c147dab1-d0f5-4be4-ac8f-0c6adfb2838f.noindex",
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "2e43627754ce1c53c79ef3f073d97ace7f2f5ecfd0ce0f43512f2a670c8494e6",
+        "files": 4,
+        "directories": 2,
+        "bytes": 94570,
+        "symlinks": 0
+      },
+      {
+        "event": "removed",
+        "role": "probe-2",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-e1d40c7b-32cb-499a-8943-d8e926717d35.noindex",
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "9e7c096bb9a391204d28973c890ff4a9c5f96a13dc06a3d7e6ee0ab9a835bd8c",
+        "files": 4,
+        "directories": 2,
+        "bytes": 94570,
+        "symlinks": 0
+      },
+      {
+        "event": "removed",
+        "role": "probe-3",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-744e746d-dfce-4b9a-9f01-f018e12ef5c0.noindex",
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "ee85ee5ed174b18aa0fea36f8d9012f7f94c426e2a044aee258bb7794d6e2200",
+        "files": 4,
+        "directories": 2,
+        "bytes": 94570,
+        "symlinks": 0
+      }
+    ],
+    "sealed": {
+      "event": "sealed",
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-5ce6ad5e-4dcc-4dd3-b4fe-885a8fd32f9e.noindex",
+      "totals": {
+        "files": 25415,
+        "directories": 329,
+        "bytes": 3292041188,
+        "symlinks": 0
+      },
+      "receiptSha256": "a1f2ca265484f71c3d8eba5620fb95a2fd715acd5e747827363ffe5c520cf9f2",
+      "witness": {
+        "installed": false,
+        "restored": true,
+        "failed": false,
+        "trackedEntries": 25744,
+        "liveFiles": 25415,
+        "liveDirectories": 329,
+        "liveBytes": 3292041188,
+        "createdFiles": 58691,
+        "createdDirectories": 520,
+        "removedFiles": 33276,
+        "removedDirectories": 192,
+        "mutationEvents": 189943,
+        "eventSha256": "fa7fd58ed863979a452be55dcaecc38e8972f9ad568c4b5528d22b8a89b64466",
+        "openDescriptors": 0,
+        "openFileHandles": 0,
+        "pendingOperations": 0
+      },
+      "privateMetadata": {
+        "subtitleRecords": 8125,
+        "subtitleBytesPerRecord": 510,
+        "preferenceNamespaces": 65,
+        "savedMenuRecords": 64,
+        "valuesVerified": true
+      }
+    }
+  },
+  "summary": {
+    "event": "complete",
+    "result": {
+      "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+      "rows": [
+        {
+          "event": "sample",
+          "round": 1,
+          "comparator": "ordinary",
+          "restoredButtons": 64,
+          "closed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+          "wallMs": 1380.4248749999679,
+          "maxEventLoopGapMs": 638.7835839999607,
+          "initialTimerLatenessMs": 0.17183399997884408,
+          "timing": null
+        },
+        {
+          "event": "sample",
+          "round": 1,
+          "comparator": "probe",
+          "restoredButtons": 64,
+          "closed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+          "wallMs": 1348.6395410000114,
+          "maxEventLoopGapMs": 646.6182499999995,
+          "initialTimerLatenessMs": 0.1501249999855645,
+          "timing": {
+            "timings": {
+              "final": {
+                "count": 1,
+                "inclusiveMs": 646.3301249999786,
+                "exclusiveMs": 0.026666999969165772
+              },
+              "validation": {
+                "count": 1,
+                "inclusiveMs": 643.3845830000355,
+                "exclusiveMs": 0.40308700007153675
+              },
+              "catalog": {
+                "count": 64,
+                "inclusiveMs": 642.981495999964,
+                "exclusiveMs": 0.16145499952835962
+              },
+              "lookup": {
+                "count": 64,
+                "inclusiveMs": 22.028913999907672,
+                "exclusiveMs": 22.028913999907672
+              },
+              "install": {
+                "count": 64,
+                "inclusiveMs": 597.3670830004849,
+                "exclusiveMs": 24.514078000676818
+              },
+              "files": {
+                "count": 64,
+                "inclusiveMs": 209.02708099980373,
+                "exclusiveMs": 209.02708099980373
+              },
+              "digest": {
+                "count": 64,
+                "inclusiveMs": 317.0865029999404,
+                "exclusiveMs": 317.0865029999404
+              },
+              "trust": {
+                "count": 64,
+                "inclusiveMs": 3.54208500002278,
+                "exclusiveMs": 3.54208500002278
+              },
+              "state": {
+                "count": 64,
+                "inclusiveMs": 43.197336000041105,
+                "exclusiveMs": 43.197336000041105
+              },
+              "namespace": {
+                "count": 64,
+                "inclusiveMs": 23.424044000043068,
+                "exclusiveMs": 23.424044000043068
+              },
+              "publication": {
+                "count": 1,
+                "inclusiveMs": 2.918874999973923,
+                "exclusiveMs": 0.10512400016887113
+              },
+              "controller": {
+                "count": 64,
+                "inclusiveMs": 2.813750999805052,
+                "exclusiveMs": 2.813750999805052
+              }
+            }
+          }
+        },
+        {
+          "event": "sample",
+          "round": 2,
+          "comparator": "probe",
+          "restoredButtons": 64,
+          "closed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+          "wallMs": 1573.93179100001,
+          "maxEventLoopGapMs": 737.1812499999651,
+          "initialTimerLatenessMs": 0.16204199998173863,
+          "timing": {
+            "timings": {
+              "final": {
+                "count": 1,
+                "inclusiveMs": 736.8875830000034,
+                "exclusiveMs": 0.007540999969933182
+              },
+              "validation": {
+                "count": 1,
+                "inclusiveMs": 733.9521250000107,
+                "exclusiveMs": 0.42604300001403317
+              },
+              "catalog": {
+                "count": 64,
+                "inclusiveMs": 733.5260819999967,
+                "exclusiveMs": 0.14729200000874698
+              },
+              "lookup": {
+                "count": 64,
+                "inclusiveMs": 33.930416999792214,
+                "exclusiveMs": 33.930416999792214
+              },
+              "install": {
+                "count": 64,
+                "inclusiveMs": 663.2862500002375,
+                "exclusiveMs": 25.664338000002317
+              },
+              "files": {
+                "count": 64,
+                "inclusiveMs": 255.8991240002797,
+                "exclusiveMs": 255.8991240002797
+              },
+              "digest": {
+                "count": 64,
+                "inclusiveMs": 318.92391099978704,
+                "exclusiveMs": 318.92391099978704
+              },
+              "trust": {
+                "count": 64,
+                "inclusiveMs": 5.83808299980592,
+                "exclusiveMs": 5.83808299980592
+              },
+              "state": {
+                "count": 64,
+                "inclusiveMs": 56.96079400036251,
+                "exclusiveMs": 56.96079400036251
+              },
+              "namespace": {
+                "count": 64,
+                "inclusiveMs": 36.16212299995823,
+                "exclusiveMs": 36.16212299995823
+              },
+              "publication": {
+                "count": 1,
+                "inclusiveMs": 2.927917000022717,
+                "exclusiveMs": 0.10225399979390204
+              },
+              "controller": {
+                "count": 64,
+                "inclusiveMs": 2.825663000228815,
+                "exclusiveMs": 2.825663000228815
+              }
+            }
+          }
+        },
+        {
+          "event": "sample",
+          "round": 2,
+          "comparator": "ordinary",
+          "restoredButtons": 64,
+          "closed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+          "wallMs": 1651.254208999977,
+          "maxEventLoopGapMs": 793.6055000000051,
+          "initialTimerLatenessMs": 1.0672909999848343,
+          "timing": null
+        },
+        {
+          "event": "sample",
+          "round": 3,
+          "comparator": "ordinary",
+          "restoredButtons": 64,
+          "closed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+          "wallMs": 1693.4312919999938,
+          "maxEventLoopGapMs": 788.5743340000045,
+          "initialTimerLatenessMs": 0.08479100000113249,
+          "timing": null
+        },
+        {
+          "event": "sample",
+          "round": 3,
+          "comparator": "probe",
+          "restoredButtons": 64,
+          "closed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "wireSha256": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+          "wallMs": 1523.4665000000386,
+          "maxEventLoopGapMs": 677.4798750000191,
+          "initialTimerLatenessMs": 0.12358299997868016,
+          "timing": {
+            "timings": {
+              "final": {
+                "count": 1,
+                "inclusiveMs": 677.2193330000155,
+                "exclusiveMs": 0.003958000044804066
+              },
+              "validation": {
+                "count": 1,
+                "inclusiveMs": 674.4209580000024,
+                "exclusiveMs": 0.42599499988136813
+              },
+              "catalog": {
+                "count": 64,
+                "inclusiveMs": 673.9949630001211,
+                "exclusiveMs": 0.13000800041481853
+              },
+              "lookup": {
+                "count": 64,
+                "inclusiveMs": 23.517582999833394,
+                "exclusiveMs": 23.517582999833394
+              },
+              "install": {
+                "count": 64,
+                "inclusiveMs": 625.7964570002514,
+                "exclusiveMs": 24.636451000638772
+              },
+              "files": {
+                "count": 64,
+                "inclusiveMs": 231.1446289997548,
+                "exclusiveMs": 231.1446289997548
+              },
+              "digest": {
+                "count": 64,
+                "inclusiveMs": 319.2759140000562,
+                "exclusiveMs": 319.2759140000562
+              },
+              "trust": {
+                "count": 64,
+                "inclusiveMs": 5.35746100009419,
+                "exclusiveMs": 5.35746100009419
+              },
+              "state": {
+                "count": 64,
+                "inclusiveMs": 45.38200199970743,
+                "exclusiveMs": 45.38200199970743
+              },
+              "namespace": {
+                "count": 64,
+                "inclusiveMs": 24.550914999621455,
+                "exclusiveMs": 24.550914999621455
+              },
+              "publication": {
+                "count": 1,
+                "inclusiveMs": 2.7944169999682344,
+                "exclusiveMs": 0.11233299970626831
+              },
+              "controller": {
+                "count": 64,
+                "inclusiveMs": 2.682084000261966,
+                "exclusiveMs": 2.682084000261966
+              }
+            }
+          }
+        }
+      ],
+      "matchedObserverDeltas": [
+        {
+          "round": 1,
+          "wallMs": -31.785333999956492,
+          "maxEventLoopGapMs": 7.834666000038851
+        },
+        {
+          "round": 2,
+          "wallMs": -77.322417999967,
+          "maxEventLoopGapMs": -56.42425000004005
+        },
+        {
+          "round": 3,
+          "wallMs": -169.9647919999552,
+          "maxEventLoopGapMs": -111.09445899998536
+        }
+      ],
+      "medians": {
+        "wallMs": {
+          "ordinary": 1651.254208999977,
+          "probe": 1523.4665000000386
+        },
+        "maxEventLoopGapMs": {
+          "ordinary": 788.5743340000045,
+          "probe": 677.4798750000191
+        }
+      },
+      "timingMedians": {
+        "catalog": {
+          "count": 64,
+          "inclusiveMs": 673.9949630001211,
+          "exclusiveMs": 0.14729200000874698
+        },
+        "controller": {
+          "count": 64,
+          "inclusiveMs": 2.813750999805052,
+          "exclusiveMs": 2.813750999805052
+        },
+        "digest": {
+          "count": 64,
+          "inclusiveMs": 318.92391099978704,
+          "exclusiveMs": 318.92391099978704
+        },
+        "files": {
+          "count": 64,
+          "inclusiveMs": 231.1446289997548,
+          "exclusiveMs": 231.1446289997548
+        },
+        "final": {
+          "count": 1,
+          "inclusiveMs": 677.2193330000155,
+          "exclusiveMs": 0.007540999969933182
+        },
+        "install": {
+          "count": 64,
+          "inclusiveMs": 625.7964570002514,
+          "exclusiveMs": 24.636451000638772
+        },
+        "lookup": {
+          "count": 64,
+          "inclusiveMs": 23.517582999833394,
+          "exclusiveMs": 23.517582999833394
+        },
+        "namespace": {
+          "count": 64,
+          "inclusiveMs": 24.550914999621455,
+          "exclusiveMs": 24.550914999621455
+        },
+        "publication": {
+          "count": 1,
+          "inclusiveMs": 2.918874999973923,
+          "exclusiveMs": 0.10512400016887113
+        },
+        "state": {
+          "count": 64,
+          "inclusiveMs": 45.38200199970743,
+          "exclusiveMs": 45.38200199970743
+        },
+        "trust": {
+          "count": 64,
+          "inclusiveMs": 5.35746100009419,
+          "exclusiveMs": 5.35746100009419
+        },
+        "validation": {
+          "count": 1,
+          "inclusiveMs": 674.4209580000024,
+          "exclusiveMs": 0.42599499988136813
+        }
+      }
+    },
+    "samples": 6,
+    "resourceCount": 219,
+    "deadline": {
+      "stage": "observe-restore",
+      "phase": "comparison",
+      "startedAt": 16.674542,
+      "observedNow": 399666.593208,
+      "elapsedMs": 399649.918666,
+      "setupBudgetMs": 2700000,
+      "overallBudgetMs": 3600000,
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    "controller": "simulated",
+    "stagedNode": true,
+    "wholeGoalComplete": false
+  },
+  "parentResources": [
+    {
+      "stage": "before-spawn",
+      "availableMemory": 37895798784,
+      "constrainedMemory": 0,
+      "freeMemory": 15380840448,
+      "totalMemory": 68719476736,
+      "rss": 70500352,
+      "heapTotal": 11599872,
+      "heapUsed": 6588920,
+      "external": 3349464,
+      "arrayBuffers": 274730,
+      "diskFreeBytes": 437789241344,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-close",
+      "availableMemory": 37754601472,
+      "constrainedMemory": 0,
+      "freeMemory": 16201105408,
+      "totalMemory": 68719476736,
+      "rss": 72843264,
+      "heapTotal": 11862016,
+      "heapUsed": 7157664,
+      "external": 3518372,
+      "arrayBuffers": 994338,
+      "diskFreeBytes": 437798739968,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "remainingFixtureNames": [
+    [],
+    []
+  ],
+  "wholeGoalComplete": false
+}

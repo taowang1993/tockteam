@@ -1,0 +1,75 @@
+{
+  "inputs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485738",
+        "uid": "501",
+        "mode": "33261",
+        "size": "121911744",
+        "mtimeNs": "1787733929000000000",
+        "ctimeNs": "1792374337724547415"
+      },
+      "version": "24.20.0",
+      "modules": "137",
+      "architecture": "arm64"
+    },
+    {
+      "name": "saved-menu-restore-roster-assess.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-assess.test.mjs",
+      "bytes": 2576,
+      "sha256": "b0e68f6897714ceacf131691aae432ee3959875f19fdab4365a06e23f7af0119",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525726026",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2576",
+        "mtimeNs": "1794043884437852205",
+        "ctimeNs": "1794043884437852205"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-assess.mjs",
+      "bytes": 5634,
+      "sha256": "1b9aa0003eeac3112da8822c4997d6a9708f960c7db16a3a9b0fe89f72f791a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525725908",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5634",
+        "mtimeNs": "1794043965765332535",
+        "ctimeNs": "1794043965765332535"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-timing.mjs",
+      "bytes": 4308,
+      "sha256": "ce9342378026afa1fb27843a8a33591685e51f03f5a0a2ddd9bad45ec7ecd454",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525724142",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4308",
+        "mtimeNs": "1794042391498142023",
+        "ctimeNs": "1794042391498142023"
+      }
+    }
+  ],
+  "args": [
+    "--test",
+    "--test-isolation=none",
+    "--test-reporter=tap",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-restore-roster-assess.test.mjs"
+  ],
+  "status": 0,
+  "signal": null,
+  "stdout": "TAP version 13\n# Subtest: assesses numeric parents and independently partitions all six roster samples\nok 1 - assesses numeric parents and independently partitions all six roster samples\n  ---\n  duration_ms: 3.888333\n  type: 'test'\n  ...\n# Subtest: rejects missing final event-loop coverage, wrong ancestry, or unequal simulated wire\nok 2 - rejects missing final event-loop coverage, wrong ancestry, or unequal simulated wire\n  ---\n  duration_ms: 3.289875\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 12.802833\n",
+  "stderr": "",
+  "accepted": true
+}
