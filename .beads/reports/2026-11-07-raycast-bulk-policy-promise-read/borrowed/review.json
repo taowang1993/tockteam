@@ -1,0 +1,65 @@
+{
+  "schema": "descriptor-cache-setup-borrowed-failure-review/v1",
+  "head": "7f25ccba1d8e862c75482dca0e07e9567db9acae",
+  "target": "prototype",
+  "decision": "GO_FOR_ONE_BOUNDED_BORROWED_FD_FAILURE_GREEN",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47072,
+      "sha256": "dafc44651fb55e8cc68841376abec02f82662bcc09ad4af2eca2d9b6b57402c8"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-borrowed-failure.test.mjs",
+      "bytes": 14526,
+      "sha256": "eb14ffd1d4d457b4175cfb00beca2f944b43853ae5872d4c99f3b944343502bd"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-borrowed-failure-scope-01.json",
+      "bytes": 11744,
+      "sha256": "6350e9b652d4da7323af19842f130047399282944fd21127a05760579e64e644"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-borrowed-failure-driver-01.mjs",
+      "bytes": 13934,
+      "sha256": "7f12626c91b2cc45d41b00d3799ffb3ecc5906fd721f7343e52b5b5df339e646"
+    },
+    "sourceReviewNote": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-borrowed-failure-source-review-01.json",
+      "bytes": 4216,
+      "sha256": "f1db41e1a72f0a12344a2f7ffe76e7a3842556d1ebbf3d4ecf49d7701d149305"
+    },
+    "priorNumericGreen": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-admission-01.json",
+      "bytes": 1626,
+      "sha256": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2"
+    },
+    "priorPromiseReadGreen": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-admission-01.json",
+      "bytes": 1710,
+      "sha256": "2b411faedf0f496e1757218a96531d34807b644d15736b7467e17cdc6d9b2439"
+    }
+  },
+  "findings": [],
+  "review": {
+    "test": "The test binds the prior empty-file receipt to the same held caller FD using dev/ino/UID/mode/ctime/size and unchanged descriptor identity before invoking the 1 MiB write. It requires one injected policy error with preserved object identity, then immediately proves the FD remains open and empty with unchanged full metadata. The caller closes it, confirms EBADF, drains/restores the failed witness, and removes only via the previously bound receipt; it does not recapture or seal after failure.",
+    "driver": "The driver requires one passing TAP test and checks the callback uses the caller FD, receipt-to-FD identity joins, unchanged file metadata, error flags/ledger, failed witness state with no epoch change, caller close/EBADF, resource cleanup, and exact source pins. It requires both prior numeric-writer and Promise-read GREEN admissions.",
+    "sourceBehavior": "The existing numeric write path calls the synchronous policy callback before native writeFileSync. If the callback throws, applyBulkPolicy records the failure and mutation marks the witness failed; the borrowed descriptor remains tracked for caller close. The test does not add or simulate an actual native cache call."
+  },
+  "limits": [
+    "This approves only one bounded verification of callback-failure custody for the caller-owned numeric descriptor; it is not a new RED/GREEN cycle.",
+    "Injected error flags are test metadata, not proof of actual native policy state. No native cache operation, compilation, addon load, full-owner integration, other failure modes, or benchmark is covered.",
+    "The reviewer read pinned artifacts only and did not execute the test, driver, resource sampler, compiler, native code, or process operations."
+  ],
+  "injectedPolicyFlagsAreTestOnly": true,
+  "actualNativePolicyCall": false,
+  "fullOwnerIntegrationApproved": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "descriptor-cache-cache-promise-read-saved-reader-review/v1",
+  "head": "7f25ccba1d8e862c75482dca0e07e9567db9acae",
+  "decision": "GO_FOR_ONE_METADATA_ONLY_SAVED_EVIDENCE_VALIDATION",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "reader": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-saved-reader-01.mjs",
+      "bytes": 16147,
+      "sha256": "758ab1fe00714910f516939462e9083110ccafc2059a641f03a34eedcb46d771"
+    },
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-result-01.json",
+      "bytes": 7650,
+      "sha256": "2b3cd7e868a789767eeb6c3931b651420277de94aaf5a6165fdfeab15d609fbc"
+    },
+    "terminal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-terminal-01.json",
+      "bytes": 2178,
+      "sha256": "a53ee087cc4bee6a15edfd6012b4a5cbccc911d3587ea07bd25441de538e08c2"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-scope-01.json",
+      "bytes": 11694,
+      "sha256": "2dc5038f8c380827607f7e9b46daf477ef0240cb1c0da92b16af754fd694ce9f"
+    },
+    "priorReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-review-02.json",
+      "bytes": 3724,
+      "sha256": "15a03a1ee73d2cd1fb5eeeb054109468820a3ee154676b9fc4a7bf0cdde6a2d3"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-promise-read.test.mjs",
+      "bytes": 11821,
+      "sha256": "6101d3a4339d8ca350f62cf4c318a3397f08c439bf95f5f49960292b263ed1b2"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-driver-01.mjs",
+      "bytes": 12301,
+      "sha256": "db47afa876d04f96294dfd770f56ebfe40d80ee28bca14c61585692fa692c26a"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46838,
+      "sha256": "743d41b6257d9d97f3c194b30bdb3a21e8f1c52ce903b2669f1c860aa31b2101"
+    }
+  },
+  "findings": [],
+  "review": {
+    "verifiedJoins": [
+      "The reader pins the original result, strict wrapper terminal, root GO, scope, driver, independent review, original source inputs, and the prior accepted numeric GREEN.",
+      "It requires terminal exit 2 while preserving child status 1 and the exact one saved classifier mismatch. The mismatch is precisely the omitted mode argument being serialized as null; openAsync invokes the original with [path, flags, mode].",
+      "It validates the actual TAP failure and diagnostics, successful Promise identity/handle close/drain/restore, unchanged policy and mutation snapshots, unchanged restored-read hash/callback count, removed owned root, and the two saved passing resource rows.",
+      "It writes only a new bounded validation JSON using exclusive mode-0600 creation; it does not change the saved failure, retry the fixture, or reclassify the original wrapper."
+    ],
+    "nonMaterialObservation": "The reader contains an unused execFileSync/Git helper and unused imports, but no git() call site exists; this is dead boilerplate, not a subprocess or a material safety issue.",
+    "executionByReviewer": "Not executed; this is a source review of the metadata-only reader."
+  },
+  "limits": [
+    "This decision covers only the one saved-data validation reader. Root must still execute that reader and inspect its terminal before admitting the child-level baseline evidence.",
+    "The original wrapper result remains a strict failure and is not accepted or reclassified.",
+    "No test rerun, resource sampling, native call, compiler, fixture creation/deletion, or process-control operation was performed."
+  ],
+  "originalWrapperFailurePreserved": true,
+  "originalWrapperReclassified": false,
+  "newTestsExecuted": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "wholeGoalComplete": false
+}

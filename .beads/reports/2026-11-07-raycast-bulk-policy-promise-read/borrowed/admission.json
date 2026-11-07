@@ -1,0 +1,47 @@
+{
+  "decision": "ACCEPT_FINITE_BORROWED_FD_FAILURE_CUSTODY",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-borrowed-failure-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-borrowed-failure-terminal-01.json",
+    "bytes": 1766,
+    "sha256": "181e75bd1517261242c4400439728a7332cb6e95cb492dddaf4a3d684bb7b5e2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641619",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1766",
+      "mtimeNs": "1794020664309911691",
+      "ctimeNs": "1794020664309911691"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-borrowed-failure-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-borrowed-failure-result-01.json",
+    "bytes": 8405,
+    "sha256": "ade6e744a2137a0e01f194ecfdd9bcd24f83a8d2bf281df7efce471e7b20bb75",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641611",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8405",
+      "mtimeNs": "1794020643399986229",
+      "ctimeNs": "1794020643399986229"
+    }
+  },
+  "originalErrorIdentity": true,
+  "callerFdStayedOpenAndEmptyAfterFailure": true,
+  "callerClosedOnlyItsOwnFd": true,
+  "ebadfAfterCallerClose": true,
+  "failedStateMaintained": true,
+  "originalEpochDigestUnchanged": true,
+  "separateLedgerObserved": true,
+  "priorCreatorBoundReceiptRemoval": true,
+  "resourceRows": 2,
+  "injectedFlagsAreNotActualNativeState": true,
+  "newRedCycle": false,
+  "nativeAllowed": false,
+  "fullOwnerIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

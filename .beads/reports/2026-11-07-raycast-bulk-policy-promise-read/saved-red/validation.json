@@ -1,0 +1,111 @@
+{
+  "schema": "bulk-policy-saved-promise-read-baseline/v1",
+  "input": {
+    "result": {
+      "name": "descriptor-cache-setup-promise-read-red-result-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-result-01.json",
+      "bytes": 7650,
+      "sha256": "2b3cd7e868a789767eeb6c3931b651420277de94aaf5a6165fdfeab15d609fbc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525641052",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7650",
+        "mtimeNs": "1794019556374571636",
+        "ctimeNs": "1794019556374571636"
+      }
+    },
+    "terminal": {
+      "name": "descriptor-cache-setup-promise-read-red-terminal-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-terminal-01.json",
+      "bytes": 2178,
+      "sha256": "a53ee087cc4bee6a15edfd6012b4a5cbccc911d3587ea07bd25441de538e08c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525641092",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2178",
+        "mtimeNs": "1794019630044314797",
+        "ctimeNs": "1794019630044314797"
+      }
+    },
+    "rootGo": {
+      "name": "descriptor-cache-setup-promise-read-red-root-go-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-root-go-01.json",
+      "bytes": 3871,
+      "sha256": "c78a89378bc832233e7414f3102cc3beaad7e2af7287e13abe154b4d6d016c2c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525641043",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3871",
+        "mtimeNs": "1794019546981072815",
+        "ctimeNs": "1794019546981072815"
+      }
+    },
+    "scope": {
+      "name": "descriptor-cache-setup-promise-read-red-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-scope-01.json",
+      "bytes": 11694,
+      "sha256": "2dc5038f8c380827607f7e9b46daf477ef0240cb1c0da92b16af754fd694ce9f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525640883",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11694",
+        "mtimeNs": "1794019202226919948",
+        "ctimeNs": "1794019202226919948"
+      }
+    },
+    "driver": {
+      "name": "descriptor-cache-setup-promise-read-red-driver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-driver-01.mjs",
+      "bytes": 12301,
+      "sha256": "db47afa876d04f96294dfd770f56ebfe40d80ee28bca14c61585692fa692c26a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525640894",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12301",
+        "mtimeNs": "1794019244264480456",
+        "ctimeNs": "1794019244264480456"
+      }
+    },
+    "review": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-review-02.json",
+      "bytes": 3724,
+      "sha256": "15a03a1ee73d2cd1fb5eeeb054109468820a3ee154676b9fc4a7bf0cdde6a2d3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525641008",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3724",
+        "mtimeNs": "1794019491500204922",
+        "ctimeNs": "1794019491500204922"
+      }
+    }
+  },
+  "classification": {
+    "savedEvidenceChecksPassed": true,
+    "problems": [],
+    "nativeOpenBeforeGuardCounterexample": true
+  },
+  "originalToolStatus": 2,
+  "originalChildStatus": 1,
+  "originalWrapperFailurePreserved": true,
+  "originalWrapperReclassified": false,
+  "newTestExecutions": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "argumentProtocol": "Original openAsync passes path, flags, and mode; omitted mode is undefined and serializes as null in the saved positional array",
+  "cleanupRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-3392c9d1-9b63-41fc-adb2-1c9b1370d6cf.noindex",
+  "removed": true,
+  "resourceRowsRead": 2,
+  "wholeGoalComplete": false
+}

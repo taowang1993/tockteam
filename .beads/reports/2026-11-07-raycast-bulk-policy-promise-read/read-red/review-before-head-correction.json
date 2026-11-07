@@ -1,0 +1,51 @@
+{
+  "schema": "descriptor-cache-setup-promise-read-red-review/v1",
+  "head": "5a3915c50ad24de2131f46dbd7f7f00e6768a690",
+  "target": "prototype",
+  "decision": "GO_FOR_ONE_BOUNDED_BASELINE_RED",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-promise-read.test.mjs",
+      "bytes": 11821,
+      "sha256": "6101d3a4339d8ca350f62cf4c318a3397f08c439bf95f5f49960292b263ed1b2"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-scope-01.json",
+      "bytes": 11694,
+      "sha256": "2dc5038f8c380827607f7e9b46daf477ef0240cb1c0da92b16af754fd694ce9f"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-driver-01.mjs",
+      "bytes": 12301,
+      "sha256": "db47afa876d04f96294dfd770f56ebfe40d80ee28bca14c61585692fa692c26a"
+    },
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46838,
+      "sha256": "743d41b6257d9d97f3c194b30bdb3a21e8f1c52ce903b2669f1c860aa31b2101"
+    },
+    "priorNumericGreen": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-admission-01.json",
+      "bytes": 1626,
+      "sha256": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2"
+    }
+  },
+  "assessment": {
+    "test": "The fixture seeds one bounded 1 MiB mode-0600 file and captures a creator receipt before probing fs.promises.open(path, r). Its spy delegates to the original open with the same receiver and arguments, records the exact returned Promise, and installs before witness import. It then drains and closes any returned handle, verifies snapshots and receipt, restores hooks, performs a normal read, removes only the owned root, and samples resources before asserting that the large Promise open should have been rejected before native I/O.",
+    "redClassification": "The driver accepts only one exact not-ok TAP case with the expected AssertionError/message, child status 1 and no signal/error/stderr, after checking that the native open was called exactly once with the intended path and r flag, returned the exact Promise observed by the spy, and completed handle close, drain, seal/restore, ordinary read, cleanup, and resource gates. Setup, cleanup, timeout, and unrelated failures are rejected.",
+    "safety": "The scope limits the run to one new private root and one file with no native policy call, compiler, addon, external service, retry, or broader integration. Failure cleanup retains the seed receipt and requires owner/drain/restore checks before removing the fixture."
+  },
+  "limits": [
+    "This approves only the bounded baseline RED observation for the known-bulk readonly Promise-open path; it does not approve a guard implementation or GREEN.",
+    "It does not establish native cache-policy behavior, FileHandle write guards, the remaining failure/rename/ledger matrix, full-owner integration, or performance.",
+    "The reviewer read the pinned source and scope and did not execute the test, driver, resource sampler, compiler, or native code; the stated syntax result is the supplied saved status."
+  ],
+  "wholeGoalComplete": false
+}

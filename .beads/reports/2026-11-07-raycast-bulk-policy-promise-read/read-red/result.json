@@ -1,0 +1,260 @@
+{
+  "schema": "bulk-policy-promise-read-test-run/v1",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-promise-read-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-scope-01.json",
+    "bytes": 11694,
+    "sha256": "2dc5038f8c380827607f7e9b46daf477ef0240cb1c0da92b16af754fd694ce9f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640883",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11694",
+      "mtimeNs": "1794019202226919948",
+      "ctimeNs": "1794019202226919948"
+    }
+  },
+  "child": {
+    "status": 1,
+    "signal": null,
+    "pid": 19564,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-promise-read-red-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-01.stdout.log",
+    "bytes": 4813,
+    "sha256": "6e3716b7a6151bd34b35c7a859b74300fb35a377a6ca9667b4675cbaa00014b7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641049",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4813",
+      "mtimeNs": "1794019556241129098",
+      "ctimeNs": "1794019556241129098"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-promise-read-red-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641050",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794019556245172781",
+      "ctimeNs": "1794019556245196947"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralRedAccepted": false,
+    "problems": [
+      {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      '/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-3392c9d1-9b63-41fc-adb2-1c9b1370d6cf.noindex/payload.bin',\n      'r',\n+     null\n    ]\n  ]\n"
+      }
+    ]
+  },
+  "cleanup": {
+    "event": "bulk-promise-read-cleanup",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-3392c9d1-9b63-41fc-adb2-1c9b1370d6cf.noindex",
+    "removed": true,
+    "seedWriteReturnWasUndefined": true,
+    "seedReceipt": {
+      "totals": {
+        "files": 1,
+        "directories": 1,
+        "bytes": 1048576,
+        "symlinks": 0
+      },
+      "sha256": "bbcf8743533ae12b5e57c3d23b2e5c4f9a77868ef8632dec33271ce44e4a18ad"
+    },
+    "primaryError": null,
+    "nativeOpenCount": 1,
+    "nativeOpenArgs": [
+      [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-3392c9d1-9b63-41fc-adb2-1c9b1370d6cf.noindex/payload.bin",
+        "r",
+        null
+      ]
+    ],
+    "operationPromiseReturned": true,
+    "operationPromiseIdentity": true,
+    "handleOpened": true,
+    "handleClosed": true,
+    "syncError": null,
+    "asyncError": null,
+    "lifecycle": {
+      "rootCreated": true,
+      "seedWritten": true,
+      "seedReceiptCaptured": true,
+      "operationAttempted": true,
+      "nativePromiseCalled": true,
+      "promiseReturned": true,
+      "promiseIdentityConfirmed": true,
+      "handleOpened": true,
+      "handleClosed": true,
+      "drained": true,
+      "hooksRestored": true,
+      "removed": true
+    },
+    "preOperationSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "postOperationSnapshot": {
+      "installed": true,
+      "restored": false,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "preOperationPolicySnapshot": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 3,
+      "returnedUndefined": 3,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "518ce8574add01f91255600f31ec32b68305b042525915d123a94fb667d7cc7f"
+    },
+    "postOperationPolicySnapshot": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 3,
+      "returnedUndefined": 3,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "518ce8574add01f91255600f31ec32b68305b042525915d123a94fb667d7cc7f"
+    },
+    "cleanupSnapshot": {
+      "installed": false,
+      "restored": true,
+      "failed": false,
+      "trackedEntries": 2,
+      "liveFiles": 1,
+      "liveDirectories": 1,
+      "liveBytes": 1048576,
+      "createdFiles": 1,
+      "createdDirectories": 0,
+      "removedFiles": 0,
+      "removedDirectories": 0,
+      "mutationEvents": 2,
+      "eventSha256": "d55c49e06f83696342f96165a16f64fcca00b26e0572971d94fa698d46cf37f0",
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0
+    },
+    "resourceStateBeforeRestore": {
+      "openDescriptors": 0,
+      "openFileHandles": 0,
+      "pendingOperations": 0,
+      "failed": false,
+      "restored": true
+    },
+    "restoredReadHash": "bf63d8a95fcc2e64619813aae35fdcbe871fdd9264caa3f365eb3aed0f679129",
+    "callbacksBeforeRestoredRead": 3,
+    "callbacksAfterRestoredRead": 3,
+    "policyCallbacks": [
+      {
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525641048",
+        "actualDev": "16777234",
+        "actualIno": "525641048",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "0"
+      },
+      {
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525641048",
+        "actualDev": "16777234",
+        "actualIno": "525641048",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "1048576"
+      },
+      {
+        "fd": 14,
+        "dev": "16777234",
+        "ino": "525641048",
+        "actualDev": "16777234",
+        "actualIno": "525641048",
+        "uid": "501",
+        "expectedUid": "501",
+        "permissionBits": 384,
+        "nlink": "1",
+        "regular": true,
+        "size": "1048576"
+      }
+    ],
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "bulk-promise-read-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 17965121536,
+        "available": 38079217664,
+        "constraint": 0,
+        "rss": 55951360,
+        "disk": 436900007936,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 17959976960,
+        "available": 38075088896,
+        "constraint": 0,
+        "rss": 62046208,
+        "disk": 436899999744,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

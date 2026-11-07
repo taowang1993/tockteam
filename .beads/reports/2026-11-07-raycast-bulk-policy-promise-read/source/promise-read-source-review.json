@@ -1,0 +1,59 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-promise-read.test.mjs",
+    "bytes": 11686,
+    "sha256": "ae668245ec126e2251613c9673be89ede2f22b5c91d128dcfcf362ace263abdb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640565",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11686",
+      "mtimeNs": "1794019023877056252",
+      "ctimeNs": "1794019023877056252"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-promise-read.test.mjs",
+    "bytes": 11821,
+    "sha256": "6101d3a4339d8ca350f62cf4c318a3397f08c439bf95f5f49960292b263ed1b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640565",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11821",
+      "mtimeNs": "1794019144972497066",
+      "ctimeNs": "1794019144972497066"
+    }
+  },
+  "changes": [
+    {
+      "before": "  Object.defineProperty(promises,'open',{...originalPromiseDescriptors.open,value:openSpy});syncBuiltinESMExports();spyInstalled=true",
+      "after": "  assert.deepEqual(Object.getOwnPropertyDescriptor(promises,'open'),originalPromiseDescriptors.open);assert.strictEqual(promiseNamespace.open,originalOpen)\n  Object.defineProperty(promises,'open',{...originalPromiseDescriptors.open,value:openSpy});spyInstalled=true;syncBuiltinESMExports()"
+    },
+    {
+      "before": "  if(handle){\n   try{await handle.close()",
+      "after": "  if(handle){\n   await witness.drain()\n   try{await handle.close()"
+    },
+    {
+      "before": "   receipt=witness.fixtureIO.captureRosterFixture(root)\n   sealed=witness.sealAndRestore(receipt)",
+      "after": "   sealed=witness.sealAndRestore(receipt)"
+    },
+    {
+      "before": "if(!state.failed&&!sealed){receipt=witness.fixtureIO.captureRosterFixture(root);sealed=witness.sealAndRestore(receipt)}",
+      "after": "if(!state.failed&&!sealed){sealed=witness.sealAndRestore(receipt)}"
+    },
+    {
+      "before": "nativeOpenCount:nativeOpenCalls.length,nativeOpenArgs:",
+      "after": "primaryError:primary?String(primary.message).slice(0,512):null,nativeOpenCount:nativeOpenCalls.length,nativeOpenArgs:"
+    }
+  ],
+  "sourceOnly": true,
+  "unrun": true,
+  "notes": [
+    "Drain fulfilled open observer before caller close",
+    "Keep the same pre-operation creator receipt; no unnecessary recapture",
+    "Restore an installed spy even if ESM synchronization throws"
+  ]
+}

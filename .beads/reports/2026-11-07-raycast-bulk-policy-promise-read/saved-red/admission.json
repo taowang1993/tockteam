@@ -1,0 +1,46 @@
+{
+  "decision": "ACCEPT_MEANINGFUL_PROMISE_READ_RED_FROM_SAVED_CHILD",
+  "validation": {
+    "name": "descriptor-cache-setup-promise-read-saved-validation-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-saved-validation-01.json",
+    "bytes": 4097,
+    "sha256": "0ba14e4569ced16e1ce053cf65585c343d69b8594a1746021219fb933ff62ac3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641189",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4097",
+      "mtimeNs": "1794019927027041960",
+      "ctimeNs": "1794019927027041960"
+    }
+  },
+  "metadataReaderTerminal": {
+    "name": "descriptor-cache-setup-promise-read-saved-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-saved-terminal-01.json",
+    "bytes": 970,
+    "sha256": "abf76db23ee3b35b783eb1ca68ff0b34a67c52a52ee7ffc9e6e6dde26f4d2e1e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641211",
+      "uid": "501",
+      "mode": "33152",
+      "size": "970",
+      "mtimeNs": "1794019958210301696",
+      "ctimeNs": "1794019958210301696"
+    }
+  },
+  "originalPhysicalToolExit": 2,
+  "originalWrapperStatus": "FAILED_PRESERVED",
+  "originalChildExit": 1,
+  "expectedChildAssertionOnly": true,
+  "nativeOpenAndExactOriginalPromiseObserved": true,
+  "healthyHandleCloseReceiptRestoreRemoval": true,
+  "sourceAllowed": "Minimum known-bulk readonly promises.open pre-native guard only",
+  "newTestExecutions": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "originalWrapperReclassified": false,
+  "fullOwnerIntegrationAllowed": false,
+  "wholeGoalComplete": false
+}

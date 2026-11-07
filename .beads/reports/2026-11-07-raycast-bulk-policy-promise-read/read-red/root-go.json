@@ -1,0 +1,106 @@
+{
+  "schema": "bulk-policy-promise-read-red-root-go/v1",
+  "head": "7f25ccba1d8e862c75482dca0e07e9567db9acae",
+  "decision": "GO_SINGLE_PROMISE_READ_BASELINE_RED",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-promise-read.test.mjs",
+    "bytes": 11821,
+    "sha256": "6101d3a4339d8ca350f62cf4c318a3397f08c439bf95f5f49960292b263ed1b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640565",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11821",
+      "mtimeNs": "1794019144972497066",
+      "ctimeNs": "1794019144972497066"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46838,
+    "sha256": "743d41b6257d9d97f3c194b30bdb3a21e8f1c52ce903b2669f1c860aa31b2101",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46838",
+      "mtimeNs": "1794018493159444603",
+      "ctimeNs": "1794018493159444603"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-promise-read-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-scope-01.json",
+    "bytes": 11694,
+    "sha256": "2dc5038f8c380827607f7e9b46daf477ef0240cb1c0da92b16af754fd694ce9f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640883",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11694",
+      "mtimeNs": "1794019202226919948",
+      "ctimeNs": "1794019202226919948"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-promise-read-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-driver-01.mjs",
+    "bytes": 12301,
+    "sha256": "db47afa876d04f96294dfd770f56ebfe40d80ee28bca14c61585692fa692c26a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640894",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12301",
+      "mtimeNs": "1794019244264480456",
+      "ctimeNs": "1794019244264480456"
+    }
+  },
+  "previousNumericGreen": {
+    "name": "descriptor-cache-setup-numeric-green-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-admission-01.json",
+    "bytes": 1626,
+    "sha256": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640434",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1626",
+      "mtimeNs": "1794018806620723196",
+      "ctimeNs": "1794018806620723196"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "conditions": [
+    "One fresh-process1MiB fake-setter fixture only",
+    "Only final missing pre-native-open refusal assertion after healthy baseline NativePromise/handle close/receipt/restoration/removal/resources can be accepted RED",
+    "Original native Promise identity must match and observer must drain before closing returned handle",
+    "Retain the pre-operation creator receipt; never seal or capture failed state",
+    "No native cache policy/full-owner/large experiment; actual terminal required; no automatic retry"
+  ],
+  "wholeGoalComplete": false,
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-review-02.json",
+    "bytes": 3724,
+    "sha256": "15a03a1ee73d2cd1fb5eeeb054109468820a3ee154676b9fc4a7bf0cdde6a2d3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641008",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3724",
+      "mtimeNs": "1794019491500204922",
+      "ctimeNs": "1794019491500204922"
+    }
+  }
+}

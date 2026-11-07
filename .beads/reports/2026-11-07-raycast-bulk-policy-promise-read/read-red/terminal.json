@@ -1,0 +1,13 @@
+{
+  "actualTool": {
+    "chunk_id": "2108be",
+    "wall_time_seconds": 0.191917417,
+    "exit_code": 2,
+    "original_token_count": 427,
+    "output": "{\"record\":{\"name\":\"descriptor-cache-setup-promise-read-red-result-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-result-01.json\",\"bytes\":7650,\"sha256\":\"2b3cd7e868a789767eeb6c3931b651420277de94aaf5a6165fdfeab15d609fbc\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525641052\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7650\",\"mtimeNs\":\"1794019556374571636\",\"ctimeNs\":\"1794019556374571636\"}},\"childStatus\":1,\"childSignal\":null,\"classification\":{\"behavioralRedAccepted\":false,\"problems\":[{\"name\":\"AssertionError\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      '/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-3392c9d1-9b63-41fc-adb2-1c9b1370d6cf.noindex/payload.bin',\\n      'r',\\n+     null\\n    ]\\n  ]\\n\"}]},\"stdout\":{\"name\":\"descriptor-cache-setup-promise-read-red-01.stdout.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-01.stdout.log\",\"bytes\":4813,\"sha256\":\"6e3716b7a6151bd34b35c7a859b74300fb35a377a6ca9667b4675cbaa00014b7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525641049\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4813\",\"mtimeNs\":\"1794019556241129098\",\"ctimeNs\":\"1794019556241129098\"}},\"stderr\":{\"name\":\"descriptor-cache-setup-promise-read-red-01.stderr.log\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-01.stderr.log\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525641050\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"0\",\"mtimeNs\":\"1794019556245172781\",\"ctimeNs\":\"1794019556245196947\"}},\"postError\":null}\r\n"
+  },
+  "retired": true,
+  "neverQueryOrReplay": true,
+  "strictWrapperRefusalPreserved": true,
+  "expectedChildAssertionButWrapperFailed": true
+}

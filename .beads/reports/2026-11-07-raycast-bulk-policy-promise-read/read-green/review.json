@@ -1,0 +1,66 @@
+{
+  "schema": "descriptor-cache-setup-promise-read-green-review/v1",
+  "head": "7f25ccba1d8e862c75482dca0e07e9567db9acae",
+  "target": "prototype",
+  "decision": "GO_FOR_ONE_BOUNDED_PROMISE_READ_GREEN",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "witness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 47072,
+      "sha256": "dafc44651fb55e8cc68841376abec02f82662bcc09ad4af2eca2d9b6b57402c8"
+    },
+    "stageRecord": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-04.json",
+      "bytes": 2017,
+      "sha256": "ae53ac025bedd50057cd73c7d45178d95686ae4e1d685d0f132dc2f67d1fd547"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-promise-read.test.mjs",
+      "bytes": 11821,
+      "sha256": "6101d3a4339d8ca350f62cf4c318a3397f08c439bf95f5f49960292b263ed1b2"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-scope-01.json",
+      "bytes": 11626,
+      "sha256": "7e428083654b4cc2ccc95fe20579b914d3ae00ea555d8368e7c04fd934c27abe"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-driver-01.mjs",
+      "bytes": 12744,
+      "sha256": "95a9ac0dddc56b0822bf0db198be96c5c4b425aa6bb0fb02e5c558c9f3133b17"
+    },
+    "savedRedAdmission": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-admission-01.json",
+      "bytes": 1689,
+      "sha256": "7df9eee7b559a1b6162a63639c625916af4e520e30af853caa7771e4c8d211ae"
+    },
+    "priorNumericGreen": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-numeric-green-admission-01.json",
+      "bytes": 1626,
+      "sha256": "ff4d2f63f2ab791b5b3f20bc707c6d45e36e28ad365ebbe12f903a4e5ee7a9a2"
+    }
+  },
+  "findings": [],
+  "review": {
+    "source": "The only change is in openAsync after a tracked node passes checkNode: with policy enabled, a known file at or above the bulk threshold throws the specified synchronous refusal before async resource reservation and trackAsync/native promises.open. Small files, directories, disabled-policy calls, and outside-root/missing paths retain their prior flow.",
+    "test": "The unchanged test requires no native open, no Promise or FileHandle, the exact synchronous error, failed witness state, zero resources, unchanged mutation and policy snapshots, no failed capture/seal, a normal restored read, and cleanup using the previously captured receipt.",
+    "driver": "The driver first validates the saved child-level Promise-read RED admission and prior numeric GREEN, then accepts only one exact passing TAP result with the refused-call diagnostics, no native invocation, complete cleanup, two saved passing resource rows, and current source/repository pins. Setup or unrelated failures do not count as GREEN."
+  },
+  "limits": [
+    "This approves only one bounded prototype GREEN for refusing a known-bulk readonly Promise open before native I/O.",
+    "The saved physical wrapper run remains a strict failure; the admitted child-level RED was recovered by the separate metadata reader and is not a reclassification of that wrapper.",
+    "No FileHandle.write guard, remaining failure/rename/ledger matrix, native cache call, addon load, full-owner integration, or performance claim is established.",
+    "The reviewer read pinned source/scope/driver and saved admissions only; did not execute the test, driver, resources, compiler, or native code."
+  ],
+  "originalWrapperFailurePreserved": true,
+  "fullOwnerIntegrationApproved": false,
+  "nativeAllowed": false,
+  "wholeGoalComplete": false
+}

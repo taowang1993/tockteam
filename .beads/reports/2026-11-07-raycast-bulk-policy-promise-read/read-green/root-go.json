@@ -1,0 +1,115 @@
+{
+  "schema": "bulk-policy-promise-read-green-root-go/v1",
+  "head": "7f25ccba1d8e862c75482dca0e07e9567db9acae",
+  "decision": "GO_SINGLE_PROMISE_READ_GREEN",
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-promise-read.test.mjs",
+    "bytes": 11821,
+    "sha256": "6101d3a4339d8ca350f62cf4c318a3397f08c439bf95f5f49960292b263ed1b2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640565",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11821",
+      "mtimeNs": "1794019144972497066",
+      "ctimeNs": "1794019144972497066"
+    }
+  },
+  "witness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 47072,
+    "sha256": "dafc44651fb55e8cc68841376abec02f82662bcc09ad4af2eca2d9b6b57402c8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47072",
+      "mtimeNs": "1794020039316496050",
+      "ctimeNs": "1794020039316496050"
+    }
+  },
+  "stage": {
+    "name": "descriptor-cache-setup-prototype-stage-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-04.json",
+    "bytes": 2017,
+    "sha256": "ae53ac025bedd50057cd73c7d45178d95686ae4e1d685d0f132dc2f67d1fd547",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641299",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2017",
+      "mtimeNs": "1794020039343286881",
+      "ctimeNs": "1794020039343286881"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-promise-read-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-scope-01.json",
+    "bytes": 11626,
+    "sha256": "7e428083654b4cc2ccc95fe20579b914d3ae00ea555d8368e7c04fd934c27abe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641318",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11626",
+      "mtimeNs": "1794020081494452929",
+      "ctimeNs": "1794020081494452929"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-promise-read-green-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-green-driver-01.mjs",
+    "bytes": 12744,
+    "sha256": "95a9ac0dddc56b0822bf0db198be96c5c4b425aa6bb0fb02e5c558c9f3133b17",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641328",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12744",
+      "mtimeNs": "1794020110684426827",
+      "ctimeNs": "1794020110684426827"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-04-review.json",
+    "bytes": 4016,
+    "sha256": "9b4ac8233088b17553e51fc83fe27cf2eb58abdb2386ced80edb2a5c2b4c1e66",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641401",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4016",
+      "mtimeNs": "1794020202021824101",
+      "ctimeNs": "1794020202021824101"
+    }
+  },
+  "redAdmission": {
+    "name": "descriptor-cache-setup-promise-read-red-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-admission-01.json",
+    "bytes": 1689,
+    "sha256": "7df9eee7b559a1b6162a63639c625916af4e520e30af853caa7771e4c8d211ae",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641212",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1689",
+      "mtimeNs": "1794019958215900118",
+      "ctimeNs": "1794019958215900118"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "originalWrapperFailurePreserved": true,
+  "wholeGoalComplete": false
+}

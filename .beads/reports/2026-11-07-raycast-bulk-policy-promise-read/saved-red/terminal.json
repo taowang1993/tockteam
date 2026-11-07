@@ -1,0 +1,13 @@
+{
+  "actualMetadataReaderTool": {
+    "chunk_id": "e4a153",
+    "wall_time_seconds": 0.00001175,
+    "exit_code": 0,
+    "original_token_count": 160,
+    "output": "{\"record\":{\"name\":\"descriptor-cache-setup-promise-read-saved-validation-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-saved-validation-01.json\",\"bytes\":4097,\"sha256\":\"0ba14e4569ced16e1ce053cf65585c343d69b8594a1746021219fb933ff62ac3\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"525641189\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4097\",\"mtimeNs\":\"1794019927027041960\",\"ctimeNs\":\"1794019927027041960\"}},\"classification\":{\"savedEvidenceChecksPassed\":true,\"problems\":[],\"nativeOpenBeforeGuardCounterexample\":true},\"originalWrapperFailurePreserved\":true,\"newTestExecutions\":0,\"newResourceSamples\":0}\n"
+  },
+  "metadataOnly": true,
+  "retired": true,
+  "newTestExecutions": 0,
+  "newResourceSamples": 0
+}

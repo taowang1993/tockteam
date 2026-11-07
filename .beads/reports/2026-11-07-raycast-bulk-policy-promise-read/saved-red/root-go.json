@@ -1,0 +1,74 @@
+{
+  "schema": "bulk-policy-promise-read-saved-root-go/v1",
+  "decision": "GO_METADATA_ONLY_SAVED_BASELINE_VALIDATION",
+  "reader": {
+    "name": "descriptor-cache-setup-promise-read-saved-reader-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-saved-reader-01.mjs",
+    "bytes": 16147,
+    "sha256": "758ab1fe00714910f516939462e9083110ccafc2059a641f03a34eedcb46d771",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641107",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16147",
+      "mtimeNs": "1794019686900693593",
+      "ctimeNs": "1794019686900693593"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-saved-review-01.json",
+    "bytes": 4272,
+    "sha256": "9720cbecdced1f82ca126272bb2c129639208e551ce33723caa5236556e2785e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641162",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4272",
+      "mtimeNs": "1794019857957396941",
+      "ctimeNs": "1794019857957396941"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-promise-read-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-result-01.json",
+    "bytes": 7650,
+    "sha256": "2b3cd7e868a789767eeb6c3931b651420277de94aaf5a6165fdfeab15d609fbc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641052",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7650",
+      "mtimeNs": "1794019556374571636",
+      "ctimeNs": "1794019556374571636"
+    }
+  },
+  "terminal": {
+    "name": "descriptor-cache-setup-promise-read-red-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-promise-read-red-terminal-01.json",
+    "bytes": 2178,
+    "sha256": "a53ee087cc4bee6a15edfd6012b4a5cbccc911d3587ea07bd25441de538e08c2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525641092",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2178",
+      "mtimeNs": "1794019630044314797",
+      "ctimeNs": "1794019630044314797"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "originalWrapperReclassified": false,
+  "newTests": 0,
+  "newResourceSamples": 0,
+  "nativeCalls": 0,
+  "wholeGoalComplete": false
+}

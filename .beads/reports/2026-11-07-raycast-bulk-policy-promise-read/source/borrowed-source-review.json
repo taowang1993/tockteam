@@ -1,0 +1,78 @@
+{
+  "before": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-borrowed-failure.test.mjs",
+    "bytes": 13442,
+    "sha256": "c799a844690bb907b6d42d20c19a4f3732247adaab056ca7b7ca2445911f5b15",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640958",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13442",
+      "mtimeNs": "1794019485470406053",
+      "ctimeNs": "1794019489165117284"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-borrowed-failure.test.mjs",
+    "bytes": 14526,
+    "sha256": "eb14ffd1d4d457b4175cfb00beca2f944b43853ae5872d4c99f3b944343502bd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525640958",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14526",
+      "mtimeNs": "1794020171710470125",
+      "ctimeNs": "1794020171710470125"
+    }
+  },
+  "changes": [
+    {
+      "before": "import { syncBuiltinESMExports } from 'node:module'\n",
+      "after": ""
+    },
+    {
+      "before": "callerFd,preReceipt,candidateReceiptBinding",
+      "after": "callerFd,candidateReceiptBinding"
+    },
+    {
+      "before": "let callerCloseCompleted=false,drained=false",
+      "after": "let postCallerCloseProbe,restoredSnapshot,callerCloseCompleted=false,drained=false"
+    },
+    {
+      "before": "callbackRecord={fd,dev:String(dev),ino:String(ino),actualDev:",
+      "after": "callbackRecord={fd,devType:typeof dev,inoType:typeof ino,dev:String(dev),ino:String(ino),actualDev:"
+    },
+    {
+      "before": "assert.deepEqual(candidateReceipt.totals,{files:1,directories:1,bytes:0,symlinks:0})",
+      "after": "assert.deepEqual(candidateReceipt.totals,{files:1,directories:1,bytes:0,symlinks:0});assert.equal(entry.sha256,hash(Buffer.alloc(0)))"
+    },
+    {
+      "before": "   try{fs.closeSync(callerFd);callerCloseCompleted=true;samplesLifecycle.callerCloseCompleted=true}catch(error){cleanupErrors.push(error)}",
+      "after": "   try{\n    fs.closeSync(callerFd);callerCloseCompleted=true;samplesLifecycle.callerCloseCompleted=true\n    try{native.fstat(callerFd,{bigint:true});postCallerCloseProbe={open:true}}catch(error){postCallerCloseProbe={open:false,code:error.code}}\n    assert.deepEqual(postCallerCloseProbe,{open:false,code:'EBADF'})\n   }catch(error){cleanupErrors.push(error)}"
+    },
+    {
+      "before": "if(restored){globalsRestored();samplesLifecycle.hooksRestored=true}",
+      "after": "if(restored){globalsRestored();restoredSnapshot=witness.snapshot();samplesLifecycle.hooksRestored=true}"
+    },
+    {
+      "before": "if(created&&owner&&cleanupReceipt&&callerCloseCompleted&&drained&&restored&&cleanupSnapshot&&",
+      "after": "if(created&&owner&&cleanupReceipt&&callerCloseCompleted&&postCallerCloseProbe?.code==='EBADF'&&cleanupErrors.length===0&&drained&&restored&&cleanupSnapshot&&"
+    },
+    {
+      "before": "cleanupSnapshot,callerCloseCompleted,drained,restored,removed,lifecycle:",
+      "after": "cleanupSnapshot,restoredSnapshot,postCallerCloseProbe,primaryError:primary?String(primary.message).slice(0,512):null,callerCloseCompleted,drained,restored,removed,lifecycle:"
+    },
+    {
+      "before": "assert.equal(callbackRecord?.size,'0')",
+      "after": "assert.equal(callbackRecord?.size,'0');assert.equal(callbackRecord?.devType,'bigint');assert.equal(callbackRecord?.inoType,'bigint')"
+    },
+    {
+      "before": " assert.equal(callerCloseCompleted,true);assert.equal(drained,true);assert.equal(restored,true)",
+      "after": " assert.equal(callerCloseCompleted,true);assert.equal(drained,true);assert.equal(restored,true)\n assert.deepEqual(postCallerCloseProbe,{open:false,code:'EBADF'})\n assert.equal(restoredSnapshot?.failed,true);assert.equal(restoredSnapshot?.restored,true);assert.equal(restoredSnapshot?.openDescriptors,0);assert.equal(restoredSnapshot?.openFileHandles,0);assert.equal(restoredSnapshot?.pendingOperations,0)\n for(const snapshot of [cleanupSnapshot,restoredSnapshot]){assert.equal(snapshot.mutationEvents,preAttemptSnapshot.mutationEvents);assert.equal(snapshot.eventSha256,preAttemptSnapshot.eventSha256)}"
+    }
+  ],
+  "sourceOnly": true,
+  "unrun": true
+}
