@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root/selection_application_review",
+  "reviewReferences": [
+    "Code Simplification",
+    "Security and Hardening",
+    "Performance Optimization"
+  ],
+  "materialFindings": 0,
+  "finiteEvidenceAccepted": true,
+  "strictConsumerResult": "failed",
+  "strictWorkerExit": 1,
+  "evidence": "The signed run completed the finite Settings and Launcher flow, captured the three views and quit normally. The outer supervisor preserved both exact child command lines. The consumer final census replaced one line with (node) under the same PID and birth. The two records independently establish both observations and process cleanup. The independent reviewer checked all three hashes, dimensions and visible states. The handled Desktop IPC sender diagnostic remains separately reported."
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "raycast-background-refresh-reconciled-evidence/v1",
+  "scope": {
+    "name": "background-refresh-packaged-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-launch-scope-02.json",
+    "bytes": 22515,
+    "sha256": "1a69f2ab8f74e02276e78a56ffa5d2d06a6e73d8d607b69a62e6e1098f53ebde",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282883",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22515",
+      "mtimeNs": "1794068237876515391",
+      "ctimeNs": "1794068237876515391"
+    }
+  },
+  "terminal": {
+    "name": "background-refresh-packaged-terminal-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-terminal-02.json",
+    "bytes": 2422,
+    "sha256": "50e7583b70f9d7031f51db394e27e011659699f28dddd8213ed549121a1934fa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526287418",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2422",
+      "mtimeNs": "1794068518802939464",
+      "ctimeNs": "1794068518802939464"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-zfhPW2/result.json",
+    "bytes": 42216,
+    "sha256": "b9d564e9880f75005d21905b47a2ce91e7a91d3cefa76661f97cf805df74a5fa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526287416",
+      "uid": "501",
+      "mode": "33152",
+      "size": "42216",
+      "mtimeNs": "1794068518504818105",
+      "ctimeNs": "1794068518504818105"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-background-refresh-supervision.noindex-kVCDgg/supervisor-result.json",
+    "bytes": 24497,
+    "sha256": "3c6bb9499fab22981ce73edd63db6fee3ec39f8a7f642e32044e2bf3f8e21e39",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526287417",
+      "uid": "501",
+      "mode": "33152",
+      "size": "24497",
+      "mtimeNs": "1794068518797932957",
+      "ctimeNs": "1794068518797932957"
+    }
+  },
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-zfhPW2",
+  "rootIdentity": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-zfhPW2",
+    "dev": 16777234,
+    "ino": 526282973,
+    "uid": 501,
+    "mode": 16832
+  },
+  "captures": [
+    {
+      "file": "packaged-background-refresh-actions.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-zfhPW2/unpublished/packaged-background-refresh-actions.png",
+      "bytes": 501215,
+      "sha256": "38fadff07c35cd96cf15ed57da24dbce51262d6d25b22325bbe3a2cdfa4faa2b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "526285651",
+        "uid": "501",
+        "mode": "33152",
+        "size": "501215",
+        "mtimeNs": "1794068469669436866",
+        "ctimeNs": "1794068469669436866"
+      },
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "packaged-background-refresh-warning.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-zfhPW2/unpublished/packaged-background-refresh-warning.png",
+      "bytes": 463757,
+      "sha256": "e14a8462d60b5eb4f8b60a47f2eb0940454d2aa7ded99b095669c7fd534af19a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "526287356",
+        "uid": "501",
+        "mode": "33152",
+        "size": "463757",
+        "mtimeNs": "1794068476958366859",
+        "ctimeNs": "1794068476958366859"
+      },
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "packaged-background-refresh-settings.png",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-zfhPW2/unpublished/packaged-background-refresh-settings.png",
+      "bytes": 666255,
+      "sha256": "5c2bcfe09314fa2a11092bd953eedf44d4429942414d382e097ebdce87819a03",
+      "identity": {
+        "dev": "16777234",
+        "ino": "526287362",
+        "uid": "501",
+        "mode": "33152",
+        "size": "666255",
+        "mtimeNs": "1794068477632149550",
+        "ctimeNs": "1794068477632149550"
+      },
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "flow": {
+    "children": [
+      "71575:Sun Nov  8 00:21:09 2026",
+      "72196:Sun Nov  8 00:21:13 2026"
+    ],
+    "peerSelectionPreserved": true,
+    "queryAndPalettePreserved": true,
+    "settingsChoices": [
+      "default",
+      "on",
+      "off"
+    ],
+    "requiredInputStayedIdle": true,
+    "outcomeVerifiedOnFreshSearch": true,
+    "success": {
+      "choice": "off",
+      "lastRun": 1794068469711,
+      "subtitle": "Packaged Refresh Finished"
+    },
+    "failure": {
+      "choice": "default",
+      "lastRun": 1794068473259,
+      "failures": 1,
+      "subtitle": "Packaged Refresh Failure Reached",
+      "error": "The background refresh failed. Try again later."
+    }
+  },
+  "actualAppNormalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "actualWorkerExit": {
+    "code": 1,
+    "signal": null
+  },
+  "strictAppChecksPassed": false,
+  "exactTerminalDifference": "A recorded child still had the same PID and birth, while its command text was reduced to (node). The independent supervisor retained the exact original path.",
+  "witnessedChildIdentities": [
+    "71575:Sun Nov  8 00:21:09 2026",
+    "72196:Sun Nov  8 00:21:13 2026"
+  ],
+  "correctedCollectorReplayedAgainstBothReceipts": true,
+  "handledDesktopIpcRejectionObserved": true,
+  "runtimeProductFlowVerified": true,
+  "inactiveWindowChecksPassed": true,
+  "protectedInputsUnchanged": true,
+  "processCleanupPassed": true,
+  "published": false,
+  "wholeGoalComplete": false
+}

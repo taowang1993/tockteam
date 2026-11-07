@@ -1,0 +1,46 @@
+{
+  "schema": "raycast-background-refresh-process-witness-checks/v1",
+  "red": {
+    "chunk_id": "429fd6",
+    "wall_time_seconds": 0.459362917,
+    "exit_code": 1,
+    "original_token_count": 315,
+    "output": "✖ packaged background refresh keeps the child witness if ps replaces its command line (1.164042ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 551.072875\n\n✖ failing tests:\n\ntest at tests/raycast-packaged-desktop-proof.test.ts:58:1\n✖ packaged background refresh keeps the child witness if ps replaces its command line (1.164042ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n  + []\n  - [\n  -   {\n  -     birth: 'initial birth',\n  -     command: '(node)',\n  -     group: 41,\n  -     parent: 40,\n  -     pid: 41\n  -   }\n  - ]\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-packaged-desktop-proof.test.ts:64:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [],\n    expected: [ { pid: 41, parent: 40, group: 41, birth: 'initial birth', command: '(node)' } ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+  },
+  "green": {
+    "chunk_id": "c18248",
+    "wall_time_seconds": 0.000015458,
+    "exit_code": 0,
+    "original_token_count": 169,
+    "output": "✔ packaged icon editor proof selects an exclusive scene before launching (1.261125ms)\n✔ packaged saved menu restore selects a dedicated scene before launch (0.383ms)\n✔ packaged saved menu restore refuses disposable installation before reading a package (309.101333ms)\n✔ packaged background refresh is exclusive and requires the direct private signed app (309.825125ms)\n✔ packaged background refresh keeps the child witness if ps replaces its command line (0.492625ms)\n✔ packaged image proof selects an exclusive scene before launching (0.316875ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1199.581875\n"
+  },
+  "types": {
+    "chunk_id": "fb05a3",
+    "wall_time_seconds": 0.000005625,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "refreshNowRenderer": {
+    "chunk_id": "d2acd5",
+    "wall_time_seconds": 0.783339667,
+    "exit_code": 0,
+    "original_token_count": 99,
+    "output": "✔ the search-preservation action hint crosses the bounded public contract without execution authority (1.164291ms)\n✔ Refresh Now keeps the search and argument drafts after success (77.732459ms)\n✔ Refresh Now keeps the search and argument drafts after failure (34.475208ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 818.829958\n"
+  },
+  "capturedEvidenceReconciliation": {
+    "name": "background-refresh-packaged-reconciliation-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-reconciliation-01.json",
+    "bytes": 5493,
+    "sha256": "2532cb559cc1454cb94eda28ba2e1dbc645d23762620255360d41e4cdc6eb321",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526287597",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5493",
+      "mtimeNs": "1794068805513482282",
+      "ctimeNs": "1794068805513482282"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "raycast-background-refresh-focused-checks/v1",
+  "sourceCommit": "8b66085bb0234b739e6d00c78dd2de4ec6bf2883",
+  "tests": [
+    {
+      "name": "Exclusive signed package guard baseline",
+      "passed": false,
+      "reason": "The new exclusive scene initially resolved to commands",
+      "result": {
+        "chunk_id": "a7f4fc",
+        "wall_time_seconds": 0.4162585,
+        "exit_code": 1,
+        "original_token_count": 271,
+        "output": "✖ packaged background refresh is exclusive and requires the direct private signed app (0.83125ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 505.640667\n\n✖ failing tests:\n\ntest at tests/raycast-packaged-desktop-proof.test.ts:45:1\n✖ packaged background refresh is exclusive and requires the direct private signed app (0.83125ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'commands'\n  - 'background-refresh'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/raycast-packaged-desktop-proof.test.ts:46:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'commands',\n    expected: 'background-refresh',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      }
+    },
+    {
+      "name": "Exclusive signed package and neighboring guard checks",
+      "passed": true,
+      "tests": 5,
+      "result": {
+        "chunk_id": "c38a1c",
+        "wall_time_seconds": 1.029670667,
+        "exit_code": 0,
+        "original_token_count": 144,
+        "output": "✔ packaged icon editor proof selects an exclusive scene before launching (1.164375ms)\n✔ packaged saved menu restore selects a dedicated scene before launch (0.353375ms)\n✔ packaged saved menu restore refuses disposable installation before reading a package (283.136458ms)\n✔ packaged background refresh is exclusive and requires the direct private signed app (281.586ms)\n✔ packaged image proof selects an exclusive scene before launching (0.348708ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1117.624958\n"
+      }
+    },
+    {
+      "name": "Refresh Settings and Launcher renderer/Host action contract",
+      "passed": true,
+      "tests": 21,
+      "result": {
+        "chunk_id": "3b2a27",
+        "wall_time_seconds": 0.952332917,
+        "exit_code": 0,
+        "original_token_count": 912,
+        "output": "✔ the search-preservation action hint crosses the bounded public contract without execution authority (1.365083ms)\n✔ Refresh Now keeps the search and argument drafts after success (80.917167ms)\n✔ Refresh Now keeps the search and argument drafts after failure (34.851833ms)\n✔ Settings distinguishes the first-run default from a saved off choice, including required-input commands (86.982833ms)\n✔ refresh choices are single-flight and retain the current control and keyboard focus (17.950666ms)\n✔ a failed choice reconciles a published result and leaves a readable error without losing its draft (11.021083ms)\n✔ refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off (10.852834ms)\n✔ optional metadata errors expose no controls and disposed or detached choices cannot mutate (16.587667ms)\n✔ Reload Details reads current history without starting a command or losing its draft and focus (14.673916ms)\n✔ a rejected write with failed reconciliation withholds further changes until details can be read (11.987041ms)\n✔ a late Settings choice reply cannot retire a newer command (16.776125ms)\n✔ a late Settings reload reply cannot retire a newer command (15.382625ms)\n✔ closing Settings while a reload is pending ignores its late result (12.80725ms)\n✔ Settings choice clears review consent when the next source changes (13.080459ms)\n✔ Settings reload clears review consent when the next source changes (10.417292ms)\n✔ Reload Details clears removal confirmation when the selected installation changes (10.385583ms)\n✔ command surfaces do not mount management refresh controls (4.081958ms)\n✔ feedback surfaces do not mount management refresh controls (3.961125ms)\n✔ eligible root and fallback rows expose state-correct refresh actions beside fallback settings (118.841875ms)\nℹ Owned root refresh action fixture: {\"path\":\"/tmp/tockteam-root-refresh-actions-WIEplg\",\"dev\":16777234,\"ino\":526277055}\nℹ Removed root refresh action fixture: /tmp/tockteam-root-refresh-actions-WIEplg\n✔ refresh resolver pins exact action intent and exact installation across selection changes (172.781958ms)\nℹ Owned root refresh action fixture: {\"path\":\"/tmp/tockteam-root-refresh-actions-SrodE6\",\"dev\":16777234,\"ino\":526277095}\nℹ Removed root refresh action fixture: /tmp/tockteam-root-refresh-actions-SrodE6\n✔ unavailable, disabled, updated, removed, and ineligible targets cannot resolve stale refresh actions (450.925875ms)\nℹ Owned root refresh action fixture: {\"path\":\"/tmp/tockteam-root-refresh-actions-F9tSdc\",\"dev\":16777234,\"ino\":526277150}\nℹ Owned root refresh action fixture: {\"path\":\"/tmp/tockteam-root-refresh-actions-Hvvm4R\",\"dev\":16777234,\"ino\":526277184}\nℹ Owned root refresh action fixture: {\"path\":\"/tmp/tockteam-root-refresh-actions-Ui79mM\",\"dev\":16777234,\"ino\":526277217}\nℹ Owned root refresh action fixture: {\"path\":\"/tmp/tockteam-root-refresh-actions-PTYrHP\",\"dev\":16777234,\"ino\":526277268}\nℹ Owned root refresh action fixture: {\"path\":\"/tmp/tockteam-root-refresh-actions-RcpCzI\",\"dev\":16777234,\"ino\":526277303}\nℹ Removed root refresh action fixture: /tmp/tockteam-root-refresh-actions-F9tSdc\nℹ Removed root refresh action fixture: /tmp/tockteam-root-refresh-actions-Hvvm4R\nℹ Removed root refresh action fixture: /tmp/tockteam-root-refresh-actions-Ui79mM\nℹ Removed root refresh action fixture: /tmp/tockteam-root-refresh-actions-PTYrHP\nℹ Removed root refresh action fixture: /tmp/tockteam-root-refresh-actions-RcpCzI\nℹ tests 21\nℹ suites 0\nℹ pass 21\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1055.406541\n"
+      }
+    }
+  ],
+  "types": {
+    "args": [
+      "./node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "passed": true,
+    "result": {
+      "chunk_id": "d4a8f0",
+      "wall_time_seconds": 0.000012375,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "fixture": {
+    "target": {
+      "id": "6dcb76cbcda8dc8470f15f109b20cd44475f3a8a96d4a9dfac1506a0ced27d76",
+      "digest": "c726c28580940d82b7488f086abeed43b9532e6db2e93153917d39d5e39d3a64",
+      "command": "ready",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "e07b2d7a81f421e9d04adc688d80190fc855e07deed7829f5ac41f37eb680c5c",
+        "files": 4,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 1239
+      }
+    },
+    "peer": {
+      "id": "f162a269f6662149c6df63572cea762365ae1ca4b7c46abdb67d55ff01e42b63",
+      "digest": "88e7256a6d399263332286d8777685fff52797ae8d5db2e7b579dcebae8de381",
+      "command": "peer",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "665a646c8490b9158f2799a57b1d7555e49e9b3c6bd76f66e120cf144b57818e",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 249
+      }
+    }
+  },
+  "scope": {
+    "name": "background-refresh-packaged-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-launch-scope-01.json",
+    "bytes": 22515,
+    "sha256": "5976d7ff40fecaf7e5fe1495284c79d1601afff3bde0047af0e55c5d7a005f41",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526278746",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22515",
+      "mtimeNs": "1794067564497923983",
+      "ctimeNs": "1794067564497923983"
+    }
+  },
+  "closure": {
+    "name": "background-refresh-packaged-launch-closure-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-launch-closure-01.json",
+    "bytes": 50849,
+    "sha256": "26e8cebf69f417bb315e46d241c27c678616643656110d74394cf2367e0cea0c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526278575",
+      "uid": "501",
+      "mode": "33152",
+      "size": "50849",
+      "mtimeNs": "1794067545719116458",
+      "ctimeNs": "1794067545719116458"
+    }
+  },
+  "wholeGoalComplete": false
+}

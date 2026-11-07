@@ -1,0 +1,65 @@
+{
+  "schema": "raycast-background-refresh-terminal/v1",
+  "scope": {
+    "name": "background-refresh-packaged-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-launch-scope-01.json",
+    "bytes": 22515,
+    "sha256": "5976d7ff40fecaf7e5fe1495284c79d1601afff3bde0047af0e55c5d7a005f41",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526278746",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22515",
+      "mtimeNs": "1794067564497923983",
+      "ctimeNs": "1794067564497923983"
+    }
+  },
+  "claim": {
+    "name": "background-refresh-packaged-launch-claim-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-launch-claim-01.json",
+    "bytes": 1595,
+    "sha256": "48d9ad4432a35eeeb280c2eb1e6bccb28bfd2d84722c384d81d8f38c67c29cbd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526278822",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1595",
+      "mtimeNs": "1794067687803011935",
+      "ctimeNs": "1794067687803011935"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-background-refresh-supervision.noindex-OlGT1f/supervisor-result.json",
+    "bytes": 20343,
+    "sha256": "a435b3ca9708ad524c9b2ec3cb25fbb47a326fb9b3665d8165bf6defad092f47",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282496",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20343",
+      "mtimeNs": "1794067855916585480",
+      "ctimeNs": "1794067855916585480"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-thCdpb/result.json",
+    "bytes": 33426,
+    "sha256": "e7d6fc73ab29e3d48d6440b3ce4e3ef8d0f55a3540e4c1f03deec4a7307e9c57",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282495",
+      "uid": "501",
+      "mode": "33152",
+      "size": "33426",
+      "mtimeNs": "1794067855642721937",
+      "ctimeNs": "1794067855642721937"
+    }
+  },
+  "failure": "Error: Packaged-command supervision failed\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:58:33)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///Users/taowang/projects/tockteam/[eval1]:124:14",
+  "passed": false,
+  "endedAt": "2026-11-07T16:10:55.920Z",
+  "wholeGoalComplete": false
+}

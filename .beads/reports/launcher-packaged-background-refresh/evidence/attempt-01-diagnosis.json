@@ -1,0 +1,98 @@
+{
+  "schema": "raycast-background-refresh-attempt-diagnosis/v1",
+  "profilePin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-thCdpb",
+    "dev": 16777234,
+    "ino": 526278879,
+    "uid": 501,
+    "mode": 16832
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-thCdpb/result.json",
+    "bytes": 33426,
+    "sha256": "e7d6fc73ab29e3d48d6440b3ce4e3ef8d0f55a3540e4c1f03deec4a7307e9c57",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282495",
+      "uid": "501",
+      "mode": "33152",
+      "size": "33426",
+      "mtimeNs": "1794067855642721937",
+      "ctimeNs": "1794067855642721937"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-background-refresh-supervision.noindex-OlGT1f/supervisor-result.json",
+    "bytes": 20343,
+    "sha256": "a435b3ca9708ad524c9b2ec3cb25fbb47a326fb9b3665d8165bf6defad092f47",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282496",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20343",
+      "mtimeNs": "1794067855916585480",
+      "ctimeNs": "1794067855916585480"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-terminal-01.json",
+    "bytes": 2422,
+    "sha256": "78c9e8f5a60c6e1f782a1873341fd541f9b953d94bdcff06ae8b08fae3c18ba2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282497",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2422",
+      "mtimeNs": "1794067855921681423",
+      "ctimeNs": "1794067855921681423"
+    }
+  },
+  "diagnosis": "The child completed with explicit Off and persisted its subtitle. The open row kept its earlier search snapshot. The proof now checks the outcome on a fresh search after proving the original query survived.",
+  "exactFailure": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('option').filter({ has: getByText('Packaged Refresh Ready', { exact: true }) }).getByText('Packaged Refresh Finished', { exact: true }) to be visible\n\n    at runBackgroundRefreshProof (/Users/taowang/projects/tockteam/scripts/raycast-background-refresh-proof-scene.mjs:178:57)\n    at capture (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:357:37)\n    at superviseMainDisplayCapture (/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:333:7)",
+  "visibleText": "TockLauncher\nSearch TockTeam\nResults\nPackaged Refresh Ready\nPackaged Refresh Proof\n⌘\n1\nPackaged Refresh Ready\nLocal Extensions\n\n216 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK",
+  "metadata": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-thCdpb/user-data/launcher/user-raycast-catalog/6dcb76cbcda8dc8470f15f109b20cd44475f3a8a96d4a9dfac1506a0ced27d76/state/background-refresh-proof.json.command-metadata.v1.json",
+    "bytes": 37,
+    "sha256": "f916b355d5895681b9713ed0c253086f39320a7ea4b236518f77f8791939915c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282442",
+      "uid": "501",
+      "mode": "33152",
+      "size": "37",
+      "mtimeNs": "1794067799951729045",
+      "ctimeNs": "1794067799955235465"
+    },
+    "subtitle": "Packaged Refresh Finished"
+  },
+  "refresh": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-thCdpb/user-data/launcher/user-raycast-catalog/6dcb76cbcda8dc8470f15f109b20cd44475f3a8a96d4a9dfac1506a0ced27d76/state/background-refresh-proof.json.command-refresh.v1.json",
+    "bytes": 320,
+    "sha256": "56fa0f15b8445c1fc4c068b457234b3c459390b271403069653726423ccb23c8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282445",
+      "uid": "501",
+      "mode": "33152",
+      "size": "320",
+      "mtimeNs": "1794067800122030071",
+      "ctimeNs": "1794067800126659936"
+    },
+    "enabled": false,
+    "lastRun": 1794067797796,
+    "failures": 0
+  },
+  "processCleanupPassed": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "unpublishedCaptures": [
+    {
+      "file": "packaged-background-refresh-actions.png",
+      "bytes": 501241,
+      "sha256": "1b03c867f509f69a09cbf41ad6a2de7394b25a04524233184784bf4ac0a4cd55"
+    }
+  ],
+  "wholeGoalComplete": false
+}

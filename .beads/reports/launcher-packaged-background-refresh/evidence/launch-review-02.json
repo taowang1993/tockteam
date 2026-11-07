@@ -1,0 +1,58 @@
+{
+  "scope": {
+    "name": "background-refresh-packaged-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-launch-scope-02.json",
+    "bytes": 22515,
+    "sha256": "1a69f2ab8f74e02276e78a56ffa5d2d06a6e73d8d607b69a62e6e1098f53ebde",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282883",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22515",
+      "mtimeNs": "1794068237876515391",
+      "ctimeNs": "1794068237876515391"
+    }
+  },
+  "driver": {
+    "name": "background-refresh-packaged-launch-body-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-launch-body-02.mjs",
+    "bytes": 9388,
+    "sha256": "f23dbaf58dca911cd67def3905a0b118743b28f8327a45e19367e3c1d744319c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282878",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9388",
+      "mtimeNs": "1794068237545379266",
+      "ctimeNs": "1794068237545379266"
+    }
+  },
+  "reviewer": "/root/selection_application_review",
+  "reviewReferences": [
+    "Code Simplification",
+    "Security and Hardening",
+    "Performance Optimization"
+  ],
+  "sourceReview": "The proof waits for the same lastRun with a changed revision after child exit, then queries normally until the new subtitle and safe status appear. Exact query and peer selection are checked before another search.",
+  "scopeReview": "GO for the single retry. Fresh private root and exact updated source pins. Same signed app, fixture digests, environment, one app start and two-child cap. The bounded byte reader checks identity, EOF and digest.",
+  "materialFindings": 0,
+  "launchGo": true,
+  "singleUse": true,
+  "priorStrictDiagnosis": {
+    "name": "background-refresh-packaged-attempt-01-diagnosis.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/background-refresh-packaged-attempt-01-diagnosis.json",
+    "bytes": 4324,
+    "sha256": "9e58255bb1b0cc1ca5dadddfb743e4aa0fcebb928ef6a32df61461632b3f2dee",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526282850",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4324",
+      "mtimeNs": "1794068210145160558",
+      "ctimeNs": "1794068210145160558"
+    }
+  }
+}
