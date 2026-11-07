@@ -6,7 +6,7 @@ import { readTrustedRaycastBuildIdentity, readTrustedRaycastDerivedFile } from '
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
 import { trustedRaycastDataPaths } from '../src/trusted-raycast-paths.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
-import { runBundledTrustedRaycastInstalledSmoke, runCanIUseInstalledSmoke, runTrustedRaycastInstalledRestartSmoke } from './trusted-raycast-can-i-use-installed-proof.mjs'
+import { runBundledTrustedRaycastInstalledSmoke, runCanIUseInstalledSmoke, runTrustedRaycastInstalledRestartSmoke, waitForInstalledCommand } from './trusted-raycast-can-i-use-installed-proof.mjs'
 
 const expected = {
   'google-translate': ['trusted-raycast', '75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c'],
@@ -67,11 +67,12 @@ export async function runBundledInstalledProof(page, { userData, identities, pha
       const section = page.locator('section[aria-label="Google Translate"]')
       await languages.selectOption('manage')
       await section.getByRole('button', { name: 'Add New Language Set…', exact: true }).click()
-      await section.getByRole('combobox', { name: 'Target Language 1', exact: true }).selectOption('fr')
+      const target = section.getByRole('combobox', { name: 'Target Language 1', exact: true })
+      await target.filter({ has: page.locator('option[value="en"]:checked') }).selectOption('fr')
       await section.getByRole('button', { name: 'Add Language Set', exact: true }).click()
       await section.getByText(/Language set was saved/).waitFor()
       await section.getByRole('button', { name: '‹ Back' }).click()
-      await languages.waitFor()
+      await waitForInstalledCommand(launcher, waitFor, id)
       await assertFrench()
       assert.equal(await section.locator('#trusted-raycast-search').inputValue(), '')
       await shot('packaged-bundled-google-translate.png')
