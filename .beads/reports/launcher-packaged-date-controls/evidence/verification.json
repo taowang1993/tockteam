@@ -1,0 +1,106 @@
+{
+  "sourceRevision": "5195f376837c7bc75060f96745cc8ccaad70228f",
+  "signedProduct": "5195f376837c7bc75060f96745cc8ccaad70228f",
+  "fixture": {
+    "installationId": "legacy",
+    "digest": "459d22e89ae9f0df66cd733f48340ca082305ee15c3a329c6140d8c585a97b6d",
+    "command": "date-controls",
+    "title": "Packaged Date Proof",
+    "extensionTitle": "Packaged Date Proof Fixture",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "688fa0d5d437d6a2f6921cbccd549dbc846b23f9af9765c4af1992bfae7c6695",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1527
+    }
+  },
+  "commands": [
+    "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 tests/raycast-packaged-desktop-proof.test.ts tests/user-raycast-calendar-renderer.test.ts tests/user-raycast-calendar.test.ts tests/user-raycast-date-controls-renderer.test.ts tests/user-raycast-date-controls-runtime.test.ts tests/user-raycast-date-expression-calendar.test.ts tests/user-raycast-date-expression-renderer.test.ts tests/user-raycast-date-expression-runtime.test.ts tests/user-raycast-date-expression.test.ts tests/user-raycast-date-suggestions.test.ts tests/user-raycast-form-date-renderer.test.ts tests/user-raycast-form-date-reset.test.ts tests/user-raycast-form-date.test.ts tests/user-raycast-pick-date-renderer.test.ts tests/user-raycast-pick-date.test.ts",
+    "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' node_modules/typescript/bin/tsc --noEmit",
+    "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 tests/launcher-control-styles.test.ts tests/launcher-user-raycast-extension-appearance.test.ts"
+  ],
+  "redCommand": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern 'production CSS supplies both date popups' tests/user-raycast-date-controls-renderer.test.ts",
+  "focusedPassed": 150,
+  "appearanceAndCssPassed": 23,
+  "typecheckExit": 0,
+  "appExit": {
+    "code": 0,
+    "signal": null
+  },
+  "supervisorExit": {
+    "code": 0,
+    "signal": null
+  },
+  "protectedFiles": 15349,
+  "processObservations": {
+    "consumer": 50,
+    "supervisor": 45,
+    "soleCommandChild": "29515:Sun Nov  8 05:07:54 2026",
+    "corroborated": true
+  },
+  "popupSurfaces": {
+    "packaged-date-expression.png": {
+      "backgroundColor": "rgb(27, 27, 27)",
+      "alpha": 255
+    },
+    "packaged-date-calendar.png": {
+      "backgroundColor": "rgb(27, 27, 27)",
+      "alpha": 255
+    },
+    "packaged-pick-date-suggestions.png": {
+      "backgroundColor": "rgb(27, 27, 27)",
+      "alpha": 255
+    }
+  },
+  "openVisualFinding": "Default dark accent does not distinguish the selected day from nearby cells or mark the active suggestion.",
+  "originalVisualResult": "Transparent suggestions and calendar confirmed by visual inspection.",
+  "terminal": {
+    "scope": {
+      "name": "packaged-date-controls-launch-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-controls-launch-scope-02.json",
+      "bytes": 22099,
+      "sha256": "ebdafdbae6155f2b503c623e474aa7a9e6dcce417f26e9ee0debcc30ffa690ae",
+      "identity": {
+        "dev": "16777234",
+        "ino": "528646925",
+        "uid": "501",
+        "mode": "33152",
+        "size": "22099",
+        "mtimeNs": "1794085555600920855",
+        "ctimeNs": "1794085555600920855"
+      }
+    },
+    "renderer": {
+      "name": "packaged-date-controls-signed-renderer-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/packaged-date-controls-signed-renderer-02.json",
+      "bytes": 2066,
+      "sha256": "2c8b6a5a02936f188d59b364ed0dcd640ea320e73cb6477ffab6debb108f1dcc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "528646922",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2066",
+        "mtimeNs": "1794085555532436426",
+        "ctimeNs": "1794085555532436426"
+      }
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-date-controls-supervision.noindex-FzhSog/supervisor-result.json",
+      "bytes": 18412,
+      "sha256": "31932adfcc52338bee45354b92c208315a9a4be1b0b89954b8c3765d1000a58e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "528650877",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18412",
+        "mtimeNs": "1794085713251306427",
+        "ctimeNs": "1794085713251306427"
+      }
+    }
+  },
+  "wholeGoalComplete": false
+}

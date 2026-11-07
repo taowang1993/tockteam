@@ -1,0 +1,132 @@
+{
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n",
+  "built": true,
+  "installed": false,
+  "launched": false,
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "homePreserved": true,
+  "inspection": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "version": "0.1.14",
+    "appPathUsesAsar": true,
+    "assetCount": 66,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "node": {
+      "executed": false
+    },
+    "productName": "TockTeam Desktop",
+    "assetsVerified": true,
+    "noticesVerified": true,
+    "vendorScan": {
+      "scope": "bounded-no-follow",
+      "maxDepth": 2,
+      "maxEntries": 4096,
+      "checkedEntries": 253,
+      "forbiddenSourceFound": false,
+      "launcherSourceAbsent": true
+    },
+    "extraResources": {
+      "checkedEntries": 253,
+      "roots": [
+        "dsh-runtime",
+        "node-runtime",
+        "tockteam-desktop.png",
+        "lib/tockteam/cli.js",
+        "lib/tockteam/package.json",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ],
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false
+      }
+    },
+    "main": {
+      "path": "dist/main.js",
+      "bytes": 4471683,
+      "sha256": "f807540ef85069e7fb2c440bc39b4205f7f1248553d3853d0d8f75db42fbb941",
+      "unpacked": false
+    },
+    "asarSha256": "a9d5d913c8ef42fed6aa2a6844df81baaed5e3727ec1d51d47e87e7f4e7392c0",
+    "nativeSha256": "98f9bf88bcbe8eb98819f00299e1bead7ae8ef5bb6a66dd0addf15f39ffc6d9e",
+    "launcher": {
+      "dist/launcher.js": {
+        "bytes": 1153908,
+        "sha256": "aaa7acb80d4d87bca2424773ce1d23ba404f3dc02816bd052939891f11d08c2b"
+      },
+      "dist/launcher.js.map": {
+        "bytes": 2214452,
+        "sha256": "3f1f44fb821f981c0c006e56225556501d8cfe855308efea158ec710f9341174"
+      },
+      "dist/launcher.css": {
+        "bytes": 1567540,
+        "sha256": "e903991f083bc589bedab027de500b15e13ab8d014dcfa6f9d8e1a3a5e937a2a"
+      }
+    }
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "974df3ba878af3f38f5116eab629b8677baa4eba71ad7bc94c972f6531686041",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101986568
+  },
+  "adHoc": true,
+  "notarized": false,
+  "signatureVerified": true,
+  "sourceBuildResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/build-result.json",
+    "bytes": 2811,
+    "sha256": "7c0fc5afc95454145c20058bf3d6e3a5741e203d787e0bb6586c4ec4e61857ae",
+    "identity": {
+      "dev": "16777234",
+      "ino": "528646755",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2811",
+      "mtimeNs": "1794085316352017842",
+      "ctimeNs": "1794085316352017842"
+    }
+  },
+  "sourceStaticInspection": {
+    "name": "date-popup-private-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/date-popup-private-package-static-01.json",
+    "bytes": 6800,
+    "sha256": "ae8a96902479dacc6ca85c22cf342820a8d1b574bb2f689a9aebce1aa375fec5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "528646776",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6800",
+      "mtimeNs": "1794085375757603625",
+      "ctimeNs": "1794085375757603625"
+    }
+  },
+  "signing": {
+    "name": "date-popup-private-signing-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/date-popup-private-signing-01.json",
+    "bytes": 1803,
+    "sha256": "05cc2226f615965d4abc22b886124a8f26d0a84876eeb9e72833208e43dd416f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "528646886",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1803",
+      "mtimeNs": "1794085482784550587",
+      "ctimeNs": "1794085482784550587"
+    }
+  },
+  "wholeGoalComplete": false
+}

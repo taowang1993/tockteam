@@ -1,0 +1,56 @@
+{
+  "schema": "tockteam-date-popup-signing/v1",
+  "head": "5195f376837c7bc75060f96745cc8ccaad70228f",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app",
+  "staticResult": {
+    "name": "date-popup-private-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/date-popup-private-package-static-01.json",
+    "bytes": 6800,
+    "sha256": "ae8a96902479dacc6ca85c22cf342820a8d1b574bb2f689a9aebce1aa375fec5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "528646776",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6800",
+      "mtimeNs": "1794085375757603625",
+      "ctimeNs": "1794085375757603625"
+    }
+  },
+  "signing": {
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "ownedGroupRetired": true
+  },
+  "verification": {
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-ADXy2n/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "ownedGroupRetired": true
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "974df3ba878af3f38f5116eab629b8677baa4eba71ad7bc94c972f6531686041",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101986568
+  }
+}
