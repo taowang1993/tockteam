@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: Saved menu restore requires the signed private copy
++ actual - expected
+
++ undefined
+- 'private-mac-signed-copy/v1'
+
+    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:226:34)
+    at file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:380:56 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 'private-mac-signed-copy/v1',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

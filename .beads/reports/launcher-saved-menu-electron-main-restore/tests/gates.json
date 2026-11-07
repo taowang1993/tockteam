@@ -1,0 +1,69 @@
+{
+  "entries": [
+    {
+      "file": {
+        "name": "saved-menu-electron-two-selection-red-01.tap",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-selection-red-01.tap",
+        "bytes": 1086,
+        "sha256": "6a97ad3fb8ad2afe06c65f084254086a97ea9fe16f15086e654fd378cc6f10fc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525802933",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1086",
+          "mtimeNs": "1794057120384895891",
+          "ctimeNs": "1794057120384895891"
+        }
+      },
+      "exit": 1,
+      "wallSeconds": 0.415846041
+    },
+    {
+      "file": {
+        "name": "saved-menu-electron-two-signature-red-01.tap",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-signature-red-01.tap",
+        "bytes": 941,
+        "sha256": "e50d1434d202e9a81370cbfdff0dee9953a88df01ab1b91afba19a7072a3efd6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525802934",
+          "uid": "501",
+          "mode": "33152",
+          "size": "941",
+          "mtimeNs": "1794057120389407868",
+          "ctimeNs": "1794057120389407868"
+        }
+      },
+      "exit": 1,
+      "wallSeconds": 0.399978
+    },
+    {
+      "file": {
+        "name": "saved-menu-electron-two-source-green-01.tap",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-source-green-01.tap",
+        "bytes": 11849,
+        "sha256": "2b9a1d5fc59c675ab2d81e3ae7a46c3ed4daa7b37fe92b12dd9c7d5c7090d8af",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525802935",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11849",
+          "mtimeNs": "1794057120394021470",
+          "ctimeNs": "1794057120394021470"
+        }
+      },
+      "exit": 0,
+      "wallSeconds": 0.945034333
+    }
+  ],
+  "typecheckExit": 0,
+  "cases": 58,
+  "expectedFailures": [
+    "Dedicated scene absent",
+    "Unsigned receipt not rejected by required signature option"
+  ],
+  "finalCommand": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/raycast-packaged-desktop-proof.test.ts tests/raycast-native-owner-proof.test.ts tests/raycast-native-quit-proof.test.ts",
+  "typecheckCommand": ".stage/node-runtime/bin/node node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit"
+}

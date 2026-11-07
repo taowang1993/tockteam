@@ -1,0 +1,16 @@
+{
+  "proof": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/result.json",
+  "sha256": "4ad279720f37a567d4394e99aa52c374d86f7a64dd850a850ec23015b218e4c3",
+  "legacyProducerFormat": true,
+  "signedFlag": true,
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "fec1b9f5a9bba3e52932a6b2e6ca630007778b8f29466d22553faf2e2a053497",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101942775
+  },
+  "codesignDeepStrictExit": 0,
+  "appStarted": false
+}

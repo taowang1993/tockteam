@@ -1,0 +1,30 @@
+{
+  "manifest": {
+    "name": "saved-menu-electron-two-fixture-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-fixture-01.json",
+    "bytes": 21989,
+    "sha256": "f2bebbd0adee65c168c81fc05c57e144a9dbf000181f140d8f022212f40a7133",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525799345",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21989",
+      "mtimeNs": "1794055323689619572",
+      "ctimeNs": "1794055323689619572"
+    }
+  },
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-7532d30b-972a-4ce3-91bb-0aedd72d4f5e.noindex",
+  "removal": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "2c3ef004539abe7803baad1b2a821eae2ec3766c859365c414a31ae134fcfd64",
+    "files": 39,
+    "directories": 14,
+    "bytes": 942166,
+    "symlinks": 0
+  },
+  "reason": "First staged wire assertion used the wrong cold-row placeholder expectation.",
+  "nativeStarted": false
+}

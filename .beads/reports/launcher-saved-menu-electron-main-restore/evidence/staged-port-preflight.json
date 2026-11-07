@@ -1,0 +1,30 @@
+{
+  "schema": "saved-menu-electron-port-preflight/v1",
+  "fixture": {
+    "name": "saved-menu-electron-two-fixture-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-fixture-02.json",
+    "bytes": 21989,
+    "sha256": "2439336b3db6ab3ab6871d22acbf5cadf5d255d0d8d7871c5660073dd5a4712c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525799526",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21989",
+      "mtimeNs": "1794055514754540984",
+      "ctimeNs": "1794055514754540984"
+    }
+  },
+  "restored": true,
+  "updated": 2,
+  "closed": 2,
+  "failingCreated": 2,
+  "failingClosed": 2,
+  "buttons": [
+    "Zeta Button",
+    "Alpha Button"
+  ],
+  "spanCount": 21,
+  "nativeControllerSimulated": true,
+  "fixtureUnchanged": true
+}

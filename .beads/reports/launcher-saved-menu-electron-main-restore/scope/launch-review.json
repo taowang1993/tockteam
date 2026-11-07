@@ -1,0 +1,45 @@
+{
+  "schema": "saved-menu-electron-two-launch-review/v1",
+  "scopePin": {
+    "name": "saved-menu-electron-two-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-launch-scope-02.json",
+    "bytes": 20833,
+    "sha256": "8b07cceb24efc752afcc54d295c5bda654c69d244178ef953d393e5a80e7e46c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525802892",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20833",
+      "mtimeNs": "1794057038268316337",
+      "ctimeNs": "1794057038268316337"
+    }
+  },
+  "launcher": {
+    "name": "saved-menu-electron-two-launch-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-launch-03.mjs",
+    "bytes": 12915,
+    "sha256": "337123c8314532b6b50d64d59adb5dd0e3959a638e537aa4b832877419426ec0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525802905",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12915",
+      "mtimeNs": "1794057054002968710",
+      "ctimeNs": "1794057054002968710"
+    }
+  },
+  "launchGo": true,
+  "materialFindings": 0,
+  "singleUse": true,
+  "wholeGoalComplete": false,
+  "independentReviewer": "selection_application_review",
+  "references": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "review": "Scope 02 and wrapper 03 GO. Receipt-format fix requires signatureVerified and producer bundle seal in this mode, and the proof runs codesign --verify --deep --strict. Corrected source and preserved pre-app failure are pinned. Same one-start and two-controller limits. Prior worker fully stopped before app/profile creation.",
+  "rootReview": "Actual exact legacy receipt with 3.1 GB seal and fresh deep strict signature verification exit zero. Two deterministic REDs, 58 focused tests and TypeScript pass, staged success and update failure close both. Use existing inactive launch and application-scoped authorization."
+}

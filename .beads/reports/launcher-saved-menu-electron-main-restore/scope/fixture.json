@@ -1,0 +1,664 @@
+{
+  "schema": "saved-menu-electron-two-fixture/v1",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex",
+  "receipt": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex",
+    "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex",
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex",
+      "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex",
+      "dev": "16777234",
+      "ino": "525799459",
+      "uid": "501",
+      "mode": 16832
+    },
+    "entries": [
+      {
+        "path": "",
+        "dev": "16777234",
+        "ino": "525799459",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514723490483",
+        "kind": "directory"
+      },
+      {
+        "path": "bundle-inputs",
+        "dev": "16777234",
+        "ino": "525799517",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514697383461",
+        "kind": "directory"
+      },
+      {
+        "path": "bundle-inputs/entry.mjs",
+        "dev": "16777234",
+        "ino": "525799522",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514697411002",
+        "kind": "file",
+        "bytes": 886,
+        "sha256": "60d11446c53e12a0fe8cd94c37165288d9ca8c5adf19c75ef55806a6d39bac82"
+      },
+      {
+        "path": "bundle-inputs/restore-timing-instance.mjs",
+        "dev": "16777234",
+        "ino": "525799521",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514697354460",
+        "kind": "file",
+        "bytes": 192,
+        "sha256": "c8ef92e47f197802646cbedf0f84fcadd96b5e51f99d1c0779c5bcc8e60271de"
+      },
+      {
+        "path": "bundle-inputs/user-raycast-catalog.ts",
+        "dev": "16777234",
+        "ino": "525799518",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514696899375",
+        "kind": "file",
+        "bytes": 22774,
+        "sha256": "64bc45a3e587eeced8557927d8cb49e0a4816c02dbfe0ee574074ae87a60b747"
+      },
+      {
+        "path": "bundle-inputs/user-raycast-desktop-menus.ts",
+        "dev": "16777234",
+        "ino": "525799519",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514697056459",
+        "kind": "file",
+        "bytes": 8008,
+        "sha256": "079d3a00e1b84480b6495540565b35226b07ffd564b4c3a1cf51dd33af082bb7"
+      },
+      {
+        "path": "bundle-inputs/user-raycast-install.ts",
+        "dev": "16777234",
+        "ino": "525799520",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514697231585",
+        "kind": "file",
+        "bytes": 63386,
+        "sha256": "4c0a82b22eaecd73557276e19e83af416c58c16c8e0a0bb3e1d7a45efe209144"
+      },
+      {
+        "path": "bundle-metafile.json",
+        "dev": "16777234",
+        "ino": "525799524",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514723536358",
+        "kind": "file",
+        "bytes": 88867,
+        "sha256": "ff3a88260bfd75aac1d733f0a359858223d2f59b38a762ae69bd6a57bdd12343"
+      },
+      {
+        "path": "catalog",
+        "dev": "16777234",
+        "ino": "525799469",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514680110265",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d",
+        "dev": "16777234",
+        "ino": "525799502",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514687421128",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/current",
+        "dev": "16777234",
+        "ino": "525799504",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514663364281",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/current/icon.png",
+        "dev": "16777234",
+        "ino": "525799505",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514646082419",
+        "kind": "file",
+        "bytes": 23740,
+        "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/current/package.json",
+        "dev": "16777234",
+        "ino": "525799506",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514646207336",
+        "kind": "file",
+        "bytes": 114,
+        "sha256": "ac3cc90c2a88dac6c3e801e5d812966c79159bfa298dfc66cac59f5c08d9bf05"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/current/run.js",
+        "dev": "16777234",
+        "ino": "525799507",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514646316336",
+        "kind": "file",
+        "bytes": 60,
+        "sha256": "da697639eed4e524af0018a9b1ffb2481f31e596a6937b8bfe3e0d51d8a79225"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/current/selection.json",
+        "dev": "16777234",
+        "ino": "525799508",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514650195269",
+        "kind": "file",
+        "bytes": 159,
+        "sha256": "94185889e96078458822679de8900da2a619e87c72c2916832c00b28bad81118"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/member.v1.json",
+        "dev": "16777234",
+        "ino": "525799503",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514642184445",
+        "kind": "file",
+        "bytes": 187,
+        "sha256": "9bbffff7c3874b1ab8a719d5562f0b7581cce44a82058fc388e90fb52eb815e2"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/state",
+        "dev": "16777234",
+        "ino": "525799514",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514696380540",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/state/menu-zeta.json.menu-commands.v1.json",
+        "dev": "16777234",
+        "ino": "525799516",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514696380540",
+        "kind": "file",
+        "bytes": 286,
+        "sha256": "9803a55f16075cef717769dd448be1b937c4e2f55c053fb4caf08ccb72c410bc"
+      },
+      {
+        "path": "catalog/306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d/trust.json",
+        "dev": "16777234",
+        "ino": "525799513",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514687077169",
+        "kind": "file",
+        "bytes": 92,
+        "sha256": "ae3b4ef529e0cb809f3fac0a3de36d35669910abb4e7b6a62f65652961cdbe98"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2",
+        "dev": "16777234",
+        "ino": "525799478",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514617745679",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/current",
+        "dev": "16777234",
+        "ino": "525799480",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514593687831",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/current/icon.png",
+        "dev": "16777234",
+        "ino": "525799481",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514578174185",
+        "kind": "file",
+        "bytes": 23740,
+        "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/current/package.json",
+        "dev": "16777234",
+        "ino": "525799482",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514578260060",
+        "kind": "file",
+        "bytes": 116,
+        "sha256": "1eb305842c014574ae0d9dfe0e874e518b7a9ae24f7a526ef9f5396ad0862faf"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/current/run.js",
+        "dev": "16777234",
+        "ino": "525799483",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514578324852",
+        "kind": "file",
+        "bytes": 60,
+        "sha256": "da697639eed4e524af0018a9b1ffb2481f31e596a6937b8bfe3e0d51d8a79225"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/current/selection.json",
+        "dev": "16777234",
+        "ino": "525799484",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514582168576",
+        "kind": "file",
+        "bytes": 161,
+        "sha256": "f6f4cb5fc5696360ab04704ca019d32810333e7ef4c93b0b6e976e4c78e1da5b"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/member.v1.json",
+        "dev": "16777234",
+        "ino": "525799479",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514574194919",
+        "kind": "file",
+        "bytes": 188,
+        "sha256": "a1bd1ec9c8ce0d2e55d2e2220ec2cb8588e798d8ea8b9ba3367535dc3eee50ee"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/state",
+        "dev": "16777234",
+        "ino": "525799490",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514627340718",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/state/menu-alpha.json.menu-commands.v1.json",
+        "dev": "16777234",
+        "ino": "525799492",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514627340718",
+        "kind": "file",
+        "bytes": 288,
+        "sha256": "767e6b2f1cd1a009ed3b749e743f59682ea0874a11c96b4b8a54e16cc8c9860d"
+      },
+      {
+        "path": "catalog/aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2/trust.json",
+        "dev": "16777234",
+        "ino": "525799489",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514617085009",
+        "kind": "file",
+        "bytes": 92,
+        "sha256": "857e42f478c5652f80410648b60685a79b363177ff4580853eee5b4ab0fae809"
+      },
+      {
+        "path": "catalog/catalog.v1.json",
+        "dev": "16777234",
+        "ino": "525799470",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514547283976",
+        "kind": "file",
+        "bytes": 91,
+        "sha256": "32835295adb0d974adf238a2efe49b8497b3cda9f819cde111d1524c9c8f98d1"
+      },
+      {
+        "path": "catalog/pending.v1.json",
+        "dev": "16777234",
+        "ino": "525799512",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514680200141",
+        "kind": "file",
+        "bytes": 28,
+        "sha256": "25f6bfbfadcc55f4d2f6293b7454863a895828c9500ae8d1307fe48f3327b77b"
+      },
+      {
+        "path": "catalog/review",
+        "dev": "16777234",
+        "ino": "525799471",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514637235133",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/review/member.v1.json",
+        "dev": "16777234",
+        "ino": "525799472",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514556308137",
+        "kind": "file",
+        "bytes": 107,
+        "sha256": "f36d180c80dc203cfe7febfe54c54d612fa749ddfd55f45ee1e8f373625ba48d"
+      },
+      {
+        "path": "catalog/review/stage",
+        "dev": "16777234",
+        "ino": "525799497",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514637235091",
+        "kind": "directory"
+      },
+      {
+        "path": "catalog/review/stage/icon.png",
+        "dev": "16777234",
+        "ino": "525799498",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514631274525",
+        "kind": "file",
+        "bytes": 23740,
+        "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+      },
+      {
+        "path": "catalog/review/stage/package.json",
+        "dev": "16777234",
+        "ino": "525799499",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514631345526",
+        "kind": "file",
+        "bytes": 114,
+        "sha256": "ac3cc90c2a88dac6c3e801e5d812966c79159bfa298dfc66cac59f5c08d9bf05"
+      },
+      {
+        "path": "catalog/review/stage/run.js",
+        "dev": "16777234",
+        "ino": "525799500",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514631412276",
+        "kind": "file",
+        "bytes": 60,
+        "sha256": "da697639eed4e524af0018a9b1ffb2481f31e596a6937b8bfe3e0d51d8a79225"
+      },
+      {
+        "path": "catalog/review/stage/selection.json",
+        "dev": "16777234",
+        "ino": "525799501",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514636737089",
+        "kind": "file",
+        "bytes": 159,
+        "sha256": "94185889e96078458822679de8900da2a619e87c72c2916832c00b28bad81118"
+      },
+      {
+        "path": "catalog/selected.v1.json",
+        "dev": "16777234",
+        "ino": "525799511",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514671289688",
+        "kind": "file",
+        "bytes": 85,
+        "sha256": "f896427456edd9c14a2151298970aa9ad33c0f3fcf4ecadc326f9583c9980d16"
+      },
+      {
+        "path": "probe",
+        "dev": "16777234",
+        "ino": "525799460",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514488474945",
+        "kind": "directory"
+      },
+      {
+        "path": "probe/restore-timing-instance.mjs",
+        "dev": "16777234",
+        "ino": "525799464",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514488536987",
+        "kind": "file",
+        "bytes": 199,
+        "sha256": "ee8628dae52a5278e12b7d8fd420ff4910c801713606c35a6bee97bc414203fc"
+      },
+      {
+        "path": "probe/user-raycast-catalog.ts",
+        "dev": "16777234",
+        "ino": "525799462",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514480777872",
+        "kind": "file",
+        "bytes": 22802,
+        "sha256": "5c0a11b2c5367d8b0a588ec930c785ad5eddc2ebd3ad5113a4c582f3ed920426"
+      },
+      {
+        "path": "probe/user-raycast-desktop-menus.ts",
+        "dev": "16777234",
+        "ino": "525799461",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514474553014",
+        "kind": "file",
+        "bytes": 8036,
+        "sha256": "3fd50bc413cc6b371a2b3fb1edb74e6121fad5ded46ee9e97b4b18e662b486ec"
+      },
+      {
+        "path": "probe/user-raycast-install.ts",
+        "dev": "16777234",
+        "ino": "525799463",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514484765430",
+        "kind": "file",
+        "bytes": 63533,
+        "sha256": "6836208f64d099ee6ecb494421b8f857eee5ebee900c4cb6a69d2d7c30fbf630"
+      },
+      {
+        "path": "restore.mjs",
+        "dev": "16777234",
+        "ino": "525799523",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514723393191",
+        "kind": "file",
+        "bytes": 542287,
+        "sha256": "149c296a5f6237f883f373e16e5190e1dac8c3d223bdbdd6de077e74dbd80615"
+      },
+      {
+        "path": "source-menu-alpha",
+        "dev": "16777234",
+        "ino": "525799465",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514542599290",
+        "kind": "directory"
+      },
+      {
+        "path": "source-menu-alpha/icon.png",
+        "dev": "16777234",
+        "ino": "525799468",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514542649332",
+        "kind": "file",
+        "bytes": 23740,
+        "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+      },
+      {
+        "path": "source-menu-alpha/package.json",
+        "dev": "16777234",
+        "ino": "525799466",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514542478706",
+        "kind": "file",
+        "bytes": 116,
+        "sha256": "1eb305842c014574ae0d9dfe0e874e518b7a9ae24f7a526ef9f5396ad0862faf"
+      },
+      {
+        "path": "source-menu-alpha/run.js",
+        "dev": "16777234",
+        "ino": "525799467",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514542569123",
+        "kind": "file",
+        "bytes": 60,
+        "sha256": "da697639eed4e524af0018a9b1ffb2481f31e596a6937b8bfe3e0d51d8a79225"
+      },
+      {
+        "path": "source-menu-zeta",
+        "dev": "16777234",
+        "ino": "525799493",
+        "uid": "501",
+        "mode": 16832,
+        "ctimeNs": "1794055514627798928",
+        "kind": "directory"
+      },
+      {
+        "path": "source-menu-zeta/icon.png",
+        "dev": "16777234",
+        "ino": "525799496",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514627833428",
+        "kind": "file",
+        "bytes": 23740,
+        "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+      },
+      {
+        "path": "source-menu-zeta/package.json",
+        "dev": "16777234",
+        "ino": "525799494",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514627726803",
+        "kind": "file",
+        "bytes": 114,
+        "sha256": "ac3cc90c2a88dac6c3e801e5d812966c79159bfa298dfc66cac59f5c08d9bf05"
+      },
+      {
+        "path": "source-menu-zeta/run.js",
+        "dev": "16777234",
+        "ino": "525799495",
+        "uid": "501",
+        "mode": 33152,
+        "ctimeNs": "1794055514627777386",
+        "kind": "file",
+        "bytes": 60,
+        "sha256": "da697639eed4e524af0018a9b1ffb2481f31e596a6937b8bfe3e0d51d8a79225"
+      }
+    ],
+    "totals": {
+      "files": 39,
+      "directories": 14,
+      "bytes": 942467,
+      "symlinks": 0
+    },
+    "sha256": "c59d34c7be98a4344e6fd7fb81e69c5fed79e9b835dff0354f58cc42b45ee1d6"
+  },
+  "module": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex/restore.mjs",
+    "bytes": 542287,
+    "sha256": "149c296a5f6237f883f373e16e5190e1dac8c3d223bdbdd6de077e74dbd80615",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525799523",
+      "uid": "501",
+      "mode": "33152",
+      "size": "542287",
+      "mtimeNs": "1794055514723393191",
+      "ctimeNs": "1794055514723393191"
+    }
+  },
+  "metafile": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex/bundle-metafile.json",
+    "bytes": 88867,
+    "sha256": "ff3a88260bfd75aac1d733f0a359858223d2f59b38a762ae69bd6a57bdd12343",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525799524",
+      "uid": "501",
+      "mode": "33152",
+      "size": "88867",
+      "mtimeNs": "1794055514723536358",
+      "ctimeNs": "1794055514723536358"
+    }
+  },
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "bytes": 9934834,
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482745675",
+      "uid": "501",
+      "mode": "33261",
+      "size": "9934834",
+      "mtimeNs": "1788208892964740628",
+      "ctimeNs": "1792706569408967215"
+    }
+  },
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex/bundle-inputs/entry.mjs",
+    "--bundle",
+    "--platform=node",
+    "--target=node24",
+    "--format=esm",
+    "--log-level=warning",
+    "--banner:js=import { createRequire as requireForProof } from 'node:module'; const require = requireForProof(import.meta.url);",
+    "--metafile=/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex/bundle-metafile.json",
+    "--outfile=/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ae988db3-7e0e-4222-a8d2-f4fe3ac40e44.noindex/restore.mjs"
+  ],
+  "compiledPin": {
+    "name": "saved-menu-electron-two-compile-inputs-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-compile-inputs-02.json",
+    "bytes": 51595,
+    "sha256": "625ed2605762f76d8eeec5cfd7756d43cad53988c6681f9c69542d8f34a31e65",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525799525",
+      "uid": "501",
+      "mode": "33152",
+      "size": "51595",
+      "mtimeNs": "1794055514750591010",
+      "ctimeNs": "1794055514750591010"
+    }
+  },
+  "installations": [
+    {
+      "name": "menu-alpha",
+      "id": "aafba6f1227a7c05fae34ae9ed8c1a9017b3c85d81643e1c9d5eb0f38fd137a2",
+      "digest": "c8e6f580415cb5cbf50709ff88e52f8862ff16a4f0e580a2601d843ad79a3992",
+      "title": "Alpha Button"
+    },
+    {
+      "name": "menu-zeta",
+      "id": "306dbb4a54e06fb130f62abc82079a7f94e4712a309cb2ab091a6382e240900d",
+      "digest": "e09333db23b33f406bfde8198fa069c996a52b5396a0bfc04db561e83399a54b",
+      "title": "Zeta Button"
+    }
+  ],
+  "stagedNodeModuleLoad": true,
+  "nativeStarted": false
+}

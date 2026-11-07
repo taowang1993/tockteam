@@ -1,0 +1,348 @@
+{
+  "schema": "saved-menu-electron-two-terminal/v1",
+  "scopePin": {
+    "name": "saved-menu-electron-two-launch-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-launch-scope-02.json",
+    "bytes": 20833,
+    "sha256": "8b07cceb24efc752afcc54d295c5bda654c69d244178ef953d393e5a80e7e46c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525802892",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20833",
+      "mtimeNs": "1794057038268316337",
+      "ctimeNs": "1794057038268316337"
+    }
+  },
+  "claim": {
+    "name": "saved-menu-electron-two-launch-claim-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-two-launch-claim-02.json",
+    "bytes": 797,
+    "sha256": "c192e71449133f8c8d9f71d2a1282754795dcb9cfb8f26aefd8f11311f2636ae",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525803095",
+      "uid": "501",
+      "mode": "33152",
+      "size": "797",
+      "mtimeNs": "1794057204626641609",
+      "ctimeNs": "1794057204626641609"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-restore-supervision.noindex-AiZctY/supervisor-result.json",
+    "bytes": 14187,
+    "sha256": "cec31d2a1b9ffbb4a633b58fbc0c8518987e59ef32ae1c72a640a5f5479dc506",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525805741",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14187",
+      "mtimeNs": "1794057341180846374",
+      "ctimeNs": "1794057341180846374"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-hSMKQe/result.json",
+    "bytes": 29615,
+    "sha256": "b8ca074d16c48ffcda02568a9c33b3c353402293523ca155dbc96123a897e6e6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525805740",
+      "uid": "501",
+      "mode": "33152",
+      "size": "29615",
+      "mtimeNs": "1794057340958997965",
+      "ctimeNs": "1794057340958997965"
+    }
+  },
+  "result": {
+    "versions": {
+      "node": "24.15.0",
+      "acorn": "8.16.0",
+      "ada": "3.4.4",
+      "amaro": "1.1.8",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.3.1",
+      "merve": "1.2.2",
+      "modules": "146",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.0",
+      "openssl": "0.0.0",
+      "simdjson": "4.5.0",
+      "simdutf": "7.7.0",
+      "sqlite": "3.51.3",
+      "tz": "2025c",
+      "undici": "7.24.4",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "14.8.178.22-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "42.3.0",
+      "chrome": "148.0.7778.180"
+    },
+    "arch": "arm64",
+    "type": "browser",
+    "abiVersion": 6,
+    "mainPid": 49813,
+    "appClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "appOwnedObservations": 41,
+    "fixtureRemoved": true,
+    "profileHadNoInstallationMarkers": true,
+    "measuredColdPlaceholderOnly": true,
+    "measurement": {
+      "restored": true,
+      "wallMs": 29.53245799999968,
+      "iconMs": [
+        0.7449590000005628,
+        0.6865420000003724
+      ],
+      "buttons": [
+        {
+          "title": "Zeta Button",
+          "wireSha256": "878c862ad3ac73eff324facae46eb0ab5120e428fada57bce3f64e38a7a13e5c",
+          "constructorMs": 1.8109160000003612,
+          "updateMs": 5.5477920000003,
+          "closeMs": 0.22579099999984464,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Alpha Button",
+          "wireSha256": "1599eb592b9f7dc56c447e62653aaa0e71b5c2104a359b9b878c421637431df7",
+          "constructorMs": 0.0906249999998181,
+          "updateMs": 2.0722500000001673,
+          "closeMs": 0.07416700000067067,
+          "closeAttempts": 1
+        }
+      ],
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "timing": {
+        "status": "complete",
+        "fault": null,
+        "publicationStarted": true,
+        "catalogCalls": 2,
+        "spans": [
+          {
+            "kind": "final",
+            "parent": null,
+            "start": 5742.716667,
+            "end": 5756.447417
+          },
+          {
+            "kind": "validation",
+            "parent": 0,
+            "start": 5742.722542,
+            "end": 5746.40325
+          },
+          {
+            "kind": "catalog",
+            "parent": 1,
+            "start": 5742.725375,
+            "end": 5744.57325
+          },
+          {
+            "kind": "lookup",
+            "parent": 2,
+            "start": 5742.730542,
+            "end": 5743.234
+          },
+          {
+            "kind": "install",
+            "parent": 2,
+            "start": 5743.235458,
+            "end": 5744.043042
+          },
+          {
+            "kind": "files",
+            "parent": 4,
+            "start": 5743.238917,
+            "end": 5743.382458
+          },
+          {
+            "kind": "digest",
+            "parent": 4,
+            "start": 5743.393833,
+            "end": 5743.415292
+          },
+          {
+            "kind": "trust",
+            "parent": 4,
+            "start": 5743.419292,
+            "end": 5743.444167
+          },
+          {
+            "kind": "state",
+            "parent": 4,
+            "start": 5743.448458,
+            "end": 5744.036958
+          },
+          {
+            "kind": "namespace",
+            "parent": 2,
+            "start": 5744.044125,
+            "end": 5744.572917
+          },
+          {
+            "kind": "catalog",
+            "parent": 1,
+            "start": 5744.583042,
+            "end": 5746.4005
+          },
+          {
+            "kind": "lookup",
+            "parent": 10,
+            "start": 5744.583625,
+            "end": 5745.098042
+          },
+          {
+            "kind": "install",
+            "parent": 10,
+            "start": 5745.098333,
+            "end": 5745.941125
+          },
+          {
+            "kind": "files",
+            "parent": 12,
+            "start": 5745.100875,
+            "end": 5745.213958
+          },
+          {
+            "kind": "digest",
+            "parent": 12,
+            "start": 5745.22175,
+            "end": 5745.238417
+          },
+          {
+            "kind": "trust",
+            "parent": 12,
+            "start": 5745.24025,
+            "end": 5745.259292
+          },
+          {
+            "kind": "state",
+            "parent": 12,
+            "start": 5745.261708,
+            "end": 5745.936875
+          },
+          {
+            "kind": "namespace",
+            "parent": 10,
+            "start": 5745.941458,
+            "end": 5746.400375
+          },
+          {
+            "kind": "publication",
+            "parent": 0,
+            "start": 5746.4035,
+            "end": 5756.447208
+          },
+          {
+            "kind": "controller",
+            "parent": 18,
+            "start": 5746.404417,
+            "end": 5754.168292
+          },
+          {
+            "kind": "controller",
+            "parent": 18,
+            "start": 5754.200792,
+            "end": 5756.442917
+          }
+        ],
+        "timings": {
+          "final": {
+            "count": 1,
+            "inclusiveMs": 13.730750000000626,
+            "exclusiveMs": 0.00633400000151596
+          },
+          "validation": {
+            "count": 1,
+            "inclusiveMs": 3.6807079999998678,
+            "exclusiveMs": 0.015374999999949068
+          },
+          "catalog": {
+            "count": 2,
+            "inclusiveMs": 3.6653329999999187,
+            "exclusiveMs": 0.009372999999868625
+          },
+          "lookup": {
+            "count": 2,
+            "inclusiveMs": 1.017874999999549,
+            "exclusiveMs": 1.017874999999549
+          },
+          "install": {
+            "count": 2,
+            "inclusiveMs": 1.6503760000005059,
+            "exclusiveMs": 0.04804200000035053
+          },
+          "files": {
+            "count": 2,
+            "inclusiveMs": 0.2566240000005564,
+            "exclusiveMs": 0.2566240000005564
+          },
+          "digest": {
+            "count": 2,
+            "inclusiveMs": 0.03812599999946542,
+            "exclusiveMs": 0.03812599999946542
+          },
+          "trust": {
+            "count": 2,
+            "inclusiveMs": 0.0439169999999649,
+            "exclusiveMs": 0.0439169999999649
+          },
+          "state": {
+            "count": 2,
+            "inclusiveMs": 1.2636670000001686,
+            "exclusiveMs": 1.2636670000001686
+          },
+          "namespace": {
+            "count": 2,
+            "inclusiveMs": 0.9877089999999953,
+            "exclusiveMs": 0.9877089999999953
+          },
+          "publication": {
+            "count": 1,
+            "inclusiveMs": 10.043707999999242,
+            "exclusiveMs": 0.03770799999801966
+          },
+          "controller": {
+            "count": 2,
+            "inclusiveMs": 10.006000000001222,
+            "exclusiveMs": 10.006000000001222
+          }
+        }
+      }
+    }
+  },
+  "removal": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "c59d34c7be98a4344e6fd7fb81e69c5fed79e9b835dff0354f58cc42b45ee1d6",
+    "files": 39,
+    "directories": 14,
+    "bytes": 942467,
+    "symlinks": 0
+  },
+  "endedAt": "2026-11-07T13:15:41.444Z",
+  "passed": true,
+  "externalToolExitZeroStillRequired": true,
+  "wholeGoalComplete": false
+}

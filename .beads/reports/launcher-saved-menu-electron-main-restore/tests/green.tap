@@ -1,0 +1,365 @@
+TAP version 13
+# Subtest: native owner proof has an exclusive scene with no extension effects
+ok 1 - native owner proof has an exclusive scene with no extension effects
+  ---
+  duration_ms: 1.135917
+  type: 'test'
+  ...
+# Subtest: native owner CLI refuses installation before reading a package
+ok 2 - native owner CLI refuses installation before reading a package
+  ---
+  duration_ms: 320.947583
+  type: 'test'
+  ...
+# Subtest: native owner proof refuses plain Node before reading any helper or native file
+ok 3 - native owner proof refuses plain Node before reading any helper or native file
+  ---
+  duration_ms: 0.465334
+  type: 'test'
+  ...
+# Subtest: native owner module requires a bounded digest before any filesystem read
+ok 4 - native owner module requires a bounded digest before any filesystem read
+  ---
+  duration_ms: 0.2995
+  type: 'test'
+  ...
+# Subtest: native owner module refuses paths outside its private cache before any read
+ok 5 - native owner module refuses paths outside its private cache before any read
+  ---
+  duration_ms: 0.160958
+  type: 'test'
+  ...
+# Subtest: native owner CLI requires its authenticated helper before reading a package
+ok 6 - native owner CLI requires its authenticated helper before reading a package
+  ---
+  duration_ms: 324.974708
+  type: 'test'
+  ...
+# Subtest: serialized native owner loader works in a context without a dynamic import callback
+ok 7 - serialized native owner loader works in a context without a dynamic import callback
+  ---
+  duration_ms: 5.925291
+  type: 'test'
+  ...
+# Subtest: records the app quit event after the early quit listener emits fake Node exit
+ok 8 - records the app quit event after the early quit listener emits fake Node exit
+  ---
+  duration_ms: 30.366041
+  type: 'test'
+  ...
+# Subtest: native pending-quit proof has an exclusive uninstalled scene
+ok 9 - native pending-quit proof has an exclusive uninstalled scene
+  ---
+  duration_ms: 1.409834
+  type: 'test'
+  ...
+# Subtest: native pending-quit CLI refuses installation before package reads
+ok 10 - native pending-quit CLI refuses installation before package reads
+  ---
+  duration_ms: 322.113708
+  type: 'test'
+  ...
+# Subtest: native pending-quit CLI requires its helper before package reads
+ok 11 - native pending-quit CLI requires its helper before package reads
+  ---
+  duration_ms: 325.950791
+  type: 'test'
+  ...
+# Subtest: packaged symbol job proof refuses plain Node before reading files
+ok 12 - packaged symbol job proof refuses plain Node before reading files
+  ---
+  duration_ms: 0.604875
+  type: 'test'
+  ...
+# Subtest: packaged icon editor proof selects an exclusive scene before launching
+ok 13 - packaged icon editor proof selects an exclusive scene before launching
+  ---
+  duration_ms: 0.802167
+  type: 'test'
+  ...
+# Subtest: packaged saved menu restore selects a dedicated scene before launch
+ok 14 - packaged saved menu restore selects a dedicated scene before launch
+  ---
+  duration_ms: 0.362792
+  type: 'test'
+  ...
+# Subtest: packaged saved menu restore refuses disposable installation before reading a package
+ok 15 - packaged saved menu restore refuses disposable installation before reading a package
+  ---
+  duration_ms: 320.184541
+  type: 'test'
+  ...
+# Subtest: packaged image proof selects an exclusive scene before launching
+ok 16 - packaged image proof selects an exclusive scene before launching
+  ---
+  duration_ms: 0.385166
+  type: 'test'
+  ...
+# Subtest: private Mac installation preserves its source and profile through reinstall and forced rollback
+ok 17 - private Mac installation preserves its source and profile through reinstall and forced rollback
+  ---
+  duration_ms: 36.988458
+  type: 'test'
+  ...
+# Subtest: private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+    # Subtest: non-private root
+    ok 1 - non-private root
+      ---
+      duration_ms: 2.016709
+      type: 'test'
+      ...
+    # Subtest: symlink root
+    ok 2 - symlink root
+      ---
+      duration_ms: 1.535083
+      type: 'test'
+      ...
+    # Subtest: replaced owner root
+    ok 3 - replaced owner root
+      ---
+      duration_ms: 2.523
+      type: 'test'
+      ...
+    1..3
+ok 18 - private installation rejects non-private, symlinked, or replaced owner roots before touching their data
+  ---
+  duration_ms: 6.337959
+  type: 'test'
+  ...
+# Subtest: private installation refuses foreign Applications and Backups entries without deleting them
+    # Subtest: Applications entry
+    ok 1 - Applications entry
+      ---
+      duration_ms: 11.2535
+      type: 'test'
+      ...
+    # Subtest: Backups entry
+    ok 2 - Backups entry
+      ---
+      duration_ms: 18.277834
+      type: 'test'
+      ...
+    1..2
+ok 19 - private installation refuses foreign Applications and Backups entries without deleting them
+  ---
+  duration_ms: 29.775625
+  type: 'test'
+  ...
+# Subtest: private installation validates source and installed ASAR before reinstall or removal
+    # Subtest: source payload
+    ok 1 - source payload
+      ---
+      duration_ms: 11.249875
+      type: 'test'
+      ...
+    # Subtest: installed payload
+    ok 2 - installed payload
+      ---
+      duration_ms: 7.84375
+      type: 'test'
+      ...
+    1..2
+ok 20 - private installation validates source and installed ASAR before reinstall or removal
+  ---
+  duration_ms: 19.313541
+  type: 'test'
+  ...
+# Subtest: a failed bundle copy preserves the existing private installation and profile
+ok 21 - a failed bundle copy preserves the existing private installation and profile
+  ---
+  duration_ms: 8.079125
+  type: 'test'
+  ...
+# Subtest: aborting an in-flight bundle copy waits for transaction settlement before owned removal
+ok 22 - aborting an in-flight bundle copy waits for transaction settlement before owned removal
+  ---
+  duration_ms: 12.629542
+  type: 'test'
+  ...
+# Subtest: aborting final validation rolls back to the original private installation
+ok 23 - aborting final validation rolls back to the original private installation
+  ---
+  duration_ms: 15.278875
+  type: 'test'
+  ...
+# Subtest: owned removal excludes a new install while its destination validation is pending
+ok 24 - owned removal excludes a new install while its destination validation is pending
+  ---
+  duration_ms: 9.959709
+  type: 'test'
+  ...
+# Subtest: packaged native loader refuses plain Node before reading files or scheduling app work
+ok 25 - packaged native loader refuses plain Node before reading files or scheduling app work
+  ---
+  duration_ms: 0.152208
+  type: 'test'
+  ...
+# Subtest: packaged proof progress records phases and detects only new SecurityAgent identities
+ok 26 - packaged proof progress records phases and detects only new SecurityAgent identities
+  ---
+  duration_ms: 1.75375
+  type: 'test'
+  ...
+# Subtest: packaged proof progress preserves a replaced evidence root
+ok 27 - packaged proof progress preserves a replaced evidence root
+  ---
+  duration_ms: 1.070125
+  type: 'test'
+  ...
+# Subtest: packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite
+ok 28 - packaged proof checkpoint snapshots pre-cleanup checks and refuses overwrite
+  ---
+  duration_ms: 0.761166
+  type: 'test'
+  ...
+# Subtest: packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up
+ok 29 - packaged proof checkpoint rejects a replaced symlink root but finalization still cleans up
+  ---
+  duration_ms: 0.998708
+  type: 'test'
+  ...
+# Subtest: packaged proof finalization waits for cleanup and preserves an existing terminal receipt
+ok 30 - packaged proof finalization waits for cleanup and preserves an existing terminal receipt
+  ---
+  duration_ms: 0.558916
+  type: 'test'
+  ...
+# Subtest: packaged proof finalization refuses replaced evidence roots after completing process stop
+    # Subtest: directory
+    ok 1 - directory
+      ---
+      duration_ms: 0.946375
+      type: 'test'
+      ...
+    # Subtest: symlink
+    ok 2 - symlink
+      ---
+      duration_ms: 0.9325
+      type: 'test'
+      ...
+    1..2
+ok 31 - packaged proof finalization refuses replaced evidence roots after completing process stop
+  ---
+  duration_ms: 2.035166
+  type: 'test'
+  ...
+# Subtest: packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+    # Subtest: the supervisor stop sees the already persisted event
+    ok 1 - the supervisor stop sees the already persisted event
+      ---
+      duration_ms: 0.772166
+      type: 'test'
+      ...
+    # Subtest: a receipt write failure still interrupts and reaches supervised stop
+    ok 2 - a receipt write failure still interrupts and reaches supervised stop
+      ---
+      duration_ms: 0.531667
+      type: 'test'
+      ...
+    1..2
+ok 32 - packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt
+  ---
+  duration_ms: 2.066666
+  type: 'test'
+  ...
+# Subtest: packaged outer supervision records the consumer phase before stopping during final cleanup
+ok 33 - packaged outer supervision records the consumer phase before stopping during final cleanup
+  ---
+  duration_ms: 2.28125
+  type: 'test'
+  ...
+# Subtest: packaged outer supervision keeps recording while a failed consumer stops
+ok 34 - packaged outer supervision keeps recording while a failed consumer stops
+  ---
+  duration_ms: 20.887208
+  type: 'test'
+  ...
+# Subtest: packaged outer supervision retains inspection failures when cleanup is absent or fails
+    # Subtest: omitted / during-stop
+    ok 1 - omitted / during-stop
+      ---
+      duration_ms: 21.64725
+      type: 'test'
+      ...
+    # Subtest: omitted / terminal-only
+    ok 2 - omitted / terminal-only
+      ---
+      duration_ms: 0.886583
+      type: 'test'
+      ...
+    # Subtest: throws / during-stop
+    ok 3 - throws / during-stop
+      ---
+      duration_ms: 20.601125
+      type: 'test'
+      ...
+    # Subtest: throws / terminal-only
+    ok 4 - throws / terminal-only
+      ---
+      duration_ms: 0.760417
+      type: 'test'
+      ...
+    1..4
+ok 35 - packaged outer supervision retains inspection failures when cleanup is absent or fails
+  ---
+  duration_ms: 44.175833
+  type: 'test'
+  ...
+# Subtest: packaged cleanup failures still stop and cannot become a successful result
+    # Subtest: undefined
+    ok 1 - undefined
+      ---
+      duration_ms: 0.09275
+      type: 'test'
+      ...
+    # Subtest: Error: Cleanup failed
+    ok 2 - Error: Cleanup failed
+      ---
+      duration_ms: 0.053666
+      type: 'test'
+      ...
+    1..2
+ok 36 - packaged cleanup failures still stop and cannot become a successful result
+  ---
+  duration_ms: 0.239
+  type: 'test'
+  ...
+# Subtest: packaged outer interruption preserves process evidence when its consumer phase is unreadable
+ok 37 - packaged outer interruption preserves process evidence when its consumer phase is unreadable
+  ---
+  duration_ms: 0.374333
+  type: 'test'
+  ...
+# Subtest: packaged fault recorder preserves fatal exception behavior
+ok 38 - packaged fault recorder preserves fatal exception behavior
+  ---
+  duration_ms: 21.275542
+  type: 'test'
+  ...
+# Subtest: packaged Desktop proof accepts only pinned private app evidence
+ok 39 - packaged Desktop proof accepts only pinned private app evidence
+  ---
+  duration_ms: 5.056125
+  type: 'test'
+  ...
+# Subtest: packaged Desktop proof accepts and strictly validates private signed-copy evidence
+ok 40 - packaged Desktop proof accepts and strictly validates private signed-copy evidence
+  ---
+  duration_ms: 4.159
+  type: 'test'
+  ...
+# Subtest: packaged protected-file enumeration includes sorted regular files and skips links
+ok 41 - packaged protected-file enumeration includes sorted regular files and skips links
+  ---
+  duration_ms: 1.847
+  type: 'test'
+  ...
+1..41
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1050.284708
