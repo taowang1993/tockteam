@@ -19,8 +19,9 @@ import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-
 import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } from './raycast-saved-menu-restore-proof-scene.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
-export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false } = {}) {
-  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, searchFallbacksOnly = false } = {}) {
+  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,searchFallbacksOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+  if(searchFallbacksOnly)return 'search-fallbacks'
   if(backgroundRefreshOnly)return 'background-refresh'
   if(savedMenuRestoreOnly)return 'saved-menu-restore'
   return nativeQuitOnly ? 'native-quit' : nativeOwnerOnly ? 'native-owner' : artworkOnly ? 'native-artwork' : iconEditorOnly ? 'icon-editor' : nativeOnly ? 'native' : imageOnly ? 'images' : storageOnly ? 'storage' : 'commands'
@@ -212,19 +213,21 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'}}})
   const singleInstall=values['single-install']===true
   assert.ok(!singleInstall||values['disposable-installed']===true,'Single-install mode requires --disposable-installed')
   assert.ok(!(values['native-owner-only']===true&&values['disposable-installed']===true),'--native-owner-only cannot be combined with --disposable-installed')
   assert.ok(!(values['native-quit-only']===true&&values['disposable-installed']===true),'--native-quit-only cannot be combined with --disposable-installed')
-  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
+  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
   const savedMenuRestoreOnly=scene==='saved-menu-restore'
   const backgroundRefreshOnly=scene==='background-refresh'
+  const signedCommandScene=backgroundRefreshOnly||scene==='search-fallbacks'
+  const signedCommandLabel=backgroundRefreshOnly?'Background refresh':'Search fallbacks'
   const emptyNative=nativeOnly||artworkOnly||nativeOwnerOnly||nativeQuitOnly
   assert.ok(!((emptyNative||iconEditorOnly)&&values['disposable-installed']===true),'--native-only, --icon-editor-only, and --artwork-only cannot be combined with --disposable-installed')
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
   assert.ok(!savedMenuRestoreOnly||values['disposable-installed']!==true,'Saved menu restore requires the direct private signed app')
-  assert.ok(!backgroundRefreshOnly||values['disposable-installed']!==true,'Background refresh requires the direct private signed app')
+  assert.ok(!signedCommandScene||values['disposable-installed']!==true,signedCommandLabel+' requires the direct private signed app')
   assert.ok(savedMenuRestoreOnly||(values['saved-menu-restore-module']===undefined&&values['saved-menu-restore-module-sha256']===undefined),'Saved menu restore module options require --saved-menu-restore-only')
   const savedMenuRestoreModule=savedMenuRestoreOnly?readPrivateSavedMenuRestoreModule(values['saved-menu-restore-module'],values['saved-menu-restore-module-sha256']):undefined
   assert.ok(nativeOwnerOnly||nativeQuitOnly||(values['native-owner-module']===undefined&&values['native-owner-module-sha256']===undefined),'Native owner module options require --native-owner-only or --native-quit-only')
@@ -233,7 +236,7 @@ async function main(){
   const nativeOwnerScene=(nativeOwnerOnly||nativeQuitOnly)?await import('./raycast-native-owner-proof-scene.mjs'):undefined
   const nativeOwnerModule=(nativeOwnerOnly||nativeQuitOnly)?nativeOwnerScene.readPrivateNativeOwnerModule(values['native-owner-module'],values['native-owner-module-sha256']):undefined
   const nativeQuitScene=nativeQuitOnly?await import('./raycast-native-quit-proof-scene.mjs'):undefined
-  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true||backgroundRefreshOnly,requireSigned:savedMenuRestoreOnly||backgroundRefreshOnly}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
+  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true||signedCommandScene,requireSigned:savedMenuRestoreOnly||signedCommandScene}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
   const privateInstall=values['disposable-installed']?createPrivateMacInstallation({root:realpathSync(mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))),source:pkg.privateApp,asarSha256,bundle:pkg.bundle}):undefined
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
@@ -247,7 +250,7 @@ async function main(){
   const iconFixtures=iconEditorOnly?iconScene.prepareIconEditorProofFixture(fixture):undefined
   const artworkScene=artworkOnly?await import('./raycast-native-artwork-proof-scene.mjs'):undefined
   let install,candidate
-  if(!storageOnly&&!emptyNative&&!savedMenuRestoreOnly&&!backgroundRefreshOnly){
+  if(!storageOnly&&!emptyNative&&!savedMenuRestoreOnly&&!signedCommandScene){
   if(!imageOnly&&!iconEditorOnly){
   save(join(fixture,'package.json'),{name:'command-owner-proof',title:'Offline Full Desktop Proof',author:'Fixture Author',commands:[{name:'show',title:'Primary Command',mode:'view',arguments:[{name:'query',type:'text',placeholder:'Primary Query',required:true},{name:'secret',type:'password',placeholder:'Primary Password',required:true}]},{name:'target',title:'Target Command',mode:'view',arguments:[{name:'query',type:'text',required:true}]},{name:'background',title:'Background Command',mode:'no-view',arguments:[{name:'query',type:'text',required:true}]}]})
   for(const[name,source]of Object.entries(commandOwnerCommands()))writeFileSync(join(fixture,name),source,{mode:0o600,flag:'wx'})
@@ -259,23 +262,23 @@ async function main(){
   save(join(root,'protected-files.json'),protectedFiles)
   const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   let child,launched,browser,page,cdp,imageServer,securityAgentAppeared=false
-  const appExits=new WeakMap(),observed=new Map(),refreshChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
-  const observeRefreshChildren=rows=>observePackagedExtensionChildren(collectInstalledProcesses(rows,observed),refreshChildren)
+  const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
+  const observeCommandSceneChildren=rows=>observePackagedExtensionChildren(collectInstalledProcesses(rows,observed),commandSceneChildren)
   const phase=name=>{const event=progress.phase(name);(report.progress??=[]).push(event)}
   const cleanupPhase=name=>{try{if(!securityAgentAppeared)phase(name)}catch(error){report.progressFailure??=String(error)}}
   phase('prepared')
-  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(backgroundRefreshOnly)observeRefreshChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
+  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(signedCommandScene)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
   const stop=async()=>{cleanupPhase('cleanup-stop-processes');await browser?.close().catch(()=>{});launched?.workbench.close();await stopInstalledChild(child,observed,census(),stopChildProcess);await imageServer?.close();cleanupPhase('cleanup-settle-installation');await privateInstall?.settle()}
   const start=async(signal,index)=>{
     phase(`launch-${index}-bundle-validation`);signal.throwIfAborted();if(pkg.bundle)assert.deepEqual(fingerprintMacBundle(runtimeApp),pkg.bundle,'Installed bundle changed before launch');const port=await freePort(),placementPath=join(root,`placement-${index}.json`),nativeProofPath=join(root,`native-load-${index}.json`)
     const writePlacement=`proof=>{const fs=process.getBuiltinModule('fs'),path=${JSON.stringify(placementPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
     const writeFault=`proof=>{process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(join(root,`main-fault-${index}.json`))},JSON.stringify(proof),{mode:0o600,flag:'wx'})}`
     const writeNative=`proof=>{process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(nativeProofPath)},JSON.stringify(proof),{mode:0o600,flag:'wx'})}`
-    const skipNativeLoad=storageOnly||imageOnly||savedMenuRestoreOnly||backgroundRefreshOnly
+    const skipNativeLoad=storageOnly||imageOnly||savedMenuRestoreOnly||signedCommandScene
     const beforeEntryNative=skipNativeLoad?'':`void (${installPackagedNativeLoad.toString()})(electron,${JSON.stringify(nativePath)},${JSON.stringify(nativeSha256)},${writeNative}).catch(error=>(${writeNative})({succeeded:false,message:String(error)}));`
     phase(`launch-${index}-starting`)
     launched=await launchPackaged(executable,userData,port,['--inspect-brk=127.0.0.1:0','--lang=en-US'],{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;const exit=new Promise((resolve,reject)=>{const onError=error=>reject(error);actual.once('error',onError);actual.once('close',(code,signal)=>{actual.removeListener('error',onError);resolve({code,signal})})});exit.catch(()=>{});appExits.set(actual,exit);const row=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid);assert.ok(row,'Fresh packaged app identity missing');observed.set(identity(row),row);inspect();await armInstalledBeforeEntry(child,0,`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');const placement=(${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement});${beforeEntryNative}return placement})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
-    const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};if(!skipNativeLoad){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:backgroundRefreshOnly?'Background refresh scene':savedMenuRestoreOnly?'Saved-menu restore scene':imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
+    const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};if(!skipNativeLoad){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:signedCommandScene?signedCommandLabel+' scene':savedMenuRestoreOnly?'Saved-menu restore scene':imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
     assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)
     if(savedMenuRestoreOnly){phase(`launch-${index}-ready`);return session}
     await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')
@@ -355,21 +358,24 @@ async function main(){
       report.checksPassed=true
       return
     }
-    if(backgroundRefreshOnly){
-      const {prepareBackgroundRefreshProof,runBackgroundRefreshProof}=await import('./raycast-background-refresh-proof-scene.mjs')
-      const fixtures=await prepareBackgroundRefreshProof(fixture,userData)
-      const activeChildren=()=>observeRefreshChildren(census()).map(identity)
-      report.backgroundRefresh={fixtures:fixtures.identity}
+    if(signedCommandScene){
+      const proof=backgroundRefreshOnly
+        ? await import('./raycast-background-refresh-proof-scene.mjs').then(module=>({prepare:module.prepareBackgroundRefreshProof,run:module.runBackgroundRefreshProof}))
+        : await import('./raycast-search-fallbacks-proof-scene.mjs').then(module=>({prepare:module.prepareSearchFallbacksProof,run:module.runSearchFallbacksProof}))
+      const fixtures=await proof.prepare(fixture,userData)
+      const activeChildren=()=>observeCommandSceneChildren(census()).map(identity)
+      const commandReport={fixtures:fixtures.identity}
+      report[backgroundRefreshOnly?'backgroundRefresh':'searchFallbacks']=commandReport
       const session=await start(signal,1)
-      report.backgroundRefresh.flow=await runBackgroundRefreshProof(page,{fixtures,phase,shot,activeChildren})
-      session.afterBackgroundRefresh=await launched.focus.checkpoint('after-background-refresh')
+      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren})
+      session[backgroundRefreshOnly?'afterBackgroundRefresh':'afterSearchFallbacks']=await launched.focus.checkpoint('after-'+scene)
       const exit=appExits.get(child)
       await shutdown(session)
       session.normalExit=await exit
       assert.deepEqual(session.normalExit,{code:0,signal:null})
       assert.deepEqual(activeChildren(),[])
-      report.backgroundRefresh.childWitnesses=[...refreshChildren.values()]
-      assert.deepEqual([...refreshChildren.keys()].sort(),[...report.backgroundRefresh.flow.children].sort())
+      commandReport.childWitnesses=[...commandSceneChildren.values()]
+      assert.deepEqual([...commandSceneChildren.keys()].sort(),[...commandReport.flow.children].sort())
       assert.deepEqual(report.errors,[])
       assert.deepEqual(report.failedRequests,[])
       report.checksPassed=true

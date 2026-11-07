@@ -66,6 +66,19 @@ test('packaged background refresh keeps the child witness if ps replaces its com
   assert.deepEqual([...witnesses.values()], [child])
 })
 
+test('packaged search fallbacks select one exclusive signed private scene', () => {
+  assert.equal(packagedProofScene({ searchFallbacksOnly: true }), 'search-fallbacks')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly']) {
+    assert.throws(() => packagedProofScene({ searchFallbacksOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--search-fallbacks-only', '--disposable-installed',
+    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /requires the direct private signed app/u)
+})
+
 test('packaged image proof selects an exclusive scene before launching', () => {
   assert.equal(typeof packagedProofScene, 'function')
   assert.equal(packagedProofScene({}), 'commands')
