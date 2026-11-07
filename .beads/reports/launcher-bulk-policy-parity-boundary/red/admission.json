@@ -1,0 +1,147 @@
+{
+  "schema": "bulk-policy-comparison-work-pure-red-admission/v1",
+  "head": "7c37c15a545e8bd69fbf8aff4871beed519de76e",
+  "scope": {
+    "name": "descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "bytes": 12517,
+    "sha256": "5b5d86b9c758bb527d5173cf816abc485c296673af784108d14ce8c19ce7c4ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654592",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12517",
+      "mtimeNs": "1794030568686960846",
+      "ctimeNs": "1794030568686960846"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "bytes": 10096,
+    "sha256": "003aad25d383ec35b79ca695341ae7a34fe768c90e281a2a54666d26fa58589a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654597",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10096",
+      "mtimeNs": "1794030588436853417",
+      "ctimeNs": "1794030588436853417"
+    }
+  },
+  "rootGo": {
+    "name": "descriptor-cache-setup-comparison-work-red-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-root-go-01.json",
+    "bytes": 3518,
+    "sha256": "2246acc51996bb78b40d0bfe703c6cb47c96c6a6926240c21cb6ba5f17deb682",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654853",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3518",
+      "mtimeNs": "1794030992942121895",
+      "ctimeNs": "1794030992942121895"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-review-01.json",
+    "bytes": 10469,
+    "sha256": "63c69227ac5810624ae70a57d13bcb84fb69622183e92015bd4e68bfe7ffbe1a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654815",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10469",
+      "mtimeNs": "1794030943260930397",
+      "ctimeNs": "1794030943260930397"
+    }
+  },
+  "entrypointCorrection": {
+    "name": "descriptor-cache-setup-comparison-work-red-entrypoint-correction-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-entrypoint-correction-01.json",
+    "bytes": 3167,
+    "sha256": "99c29fab9867b9e9a0b22718167ef003d9e4f1c0d602949665fd2e825c43923b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654867",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3167",
+      "mtimeNs": "1794031035432268352",
+      "ctimeNs": "1794031035432268352"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-comparison-work-red-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-result-01.json",
+    "bytes": 3829,
+    "sha256": "ede742cf6e1a34e12408df9b1c3b36871d944046ce2798332d810ce3a792183a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654876",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3829",
+      "mtimeNs": "1794031055904610078",
+      "ctimeNs": "1794031055904610078"
+    }
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-comparison-work-red-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-01.stdout.log",
+    "bytes": 1120,
+    "sha256": "2d4c7f0858ce8b0c6222b30f3ea2eada5b678d442a11fb660bb3ded9341a61af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654874",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1120",
+      "mtimeNs": "1794031055773790824",
+      "ctimeNs": "1794031055773790824"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-comparison-work-red-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654875",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794031055778517488",
+      "ctimeNs": "1794031055778551821"
+    }
+  },
+  "terminal": {
+    "chunk_id": "673799",
+    "exit_code": 2,
+    "session_id": null
+  },
+  "child": {
+    "status": 1,
+    "signal": null,
+    "pid": 29221,
+    "error": null
+  },
+  "launcherStrictClassificationRetained": false,
+  "launcherFailure": "Node reporter encoded custom strictEqual diagnostics as a YAML block, not the exact quoted scalar in the classifier.",
+  "independentOfLauncherClassification": "Root separately checked saved raw TAP and fixed source pins; no wrapper result changed.",
+  "pureBehavioralRedAdmitted": true,
+  "failedTitle": "Changed Setup Policy Refuses Before Parity",
+  "passedTitle": "Synthetic Initial Resource Refusal Settles and Disposes Without an Owner",
+  "expectedParityCalls": 0,
+  "actualParityCalls": 1,
+  "actorTerminalAndRetired": true,
+  "noReplay": true,
+  "fullOwnerRunGo": false,
+  "fixtureOrNativeRunGo": false,
+  "wholeGoalComplete": false
+}

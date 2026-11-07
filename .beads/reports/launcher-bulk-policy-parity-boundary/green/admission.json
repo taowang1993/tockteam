@@ -1,0 +1,196 @@
+{
+  "schema": "bulk-policy-comparison-work-pure-green-admission/v1",
+  "head": "7c37c15a545e8bd69fbf8aff4871beed519de76e",
+  "scope": {
+    "name": "descriptor-cache-setup-comparison-work-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-scope-01.json",
+    "bytes": 15656,
+    "sha256": "e204845684e75ca54b8480b1e33dcdde634f1cd4bac86fbbc04a78e6d15dea6e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654903",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15656",
+      "mtimeNs": "1794031153981787340",
+      "ctimeNs": "1794031153981787340"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-comparison-work-green-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-driver-01.mjs",
+    "bytes": 9855,
+    "sha256": "30daa789e9e35000a63f838d82d363dd5d550c4bd9971da121a0a9371d98f8f9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654914",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9855",
+      "mtimeNs": "1794031177433742023",
+      "ctimeNs": "1794031177433742023"
+    }
+  },
+  "rootGo": {
+    "name": "descriptor-cache-setup-comparison-work-green-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-root-go-01.json",
+    "bytes": 3486,
+    "sha256": "73e82b3a8326fa68848ec83e0111f4ffb6b4cff1f9cd9ff5966f1f9a899ee1ef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655119",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3486",
+      "mtimeNs": "1794031652209778191",
+      "ctimeNs": "1794031652209778191"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-review-01.json",
+    "bytes": 16280,
+    "sha256": "f79a91ea4ae6588d3af098b58351376db02b0fef00bc8cd6410bc49ab0d16eb5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655089",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16280",
+      "mtimeNs": "1794031572595746727",
+      "ctimeNs": "1794031572595746727"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-comparison-work-green-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-result-01.json",
+    "bytes": 2130,
+    "sha256": "445db98cb9dc6838e9dd97ae9e0c50bab0e324f27264a48eb0b0eb6015d1486c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655129",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2130",
+      "mtimeNs": "1794031668954200787",
+      "ctimeNs": "1794031668954200787"
+    }
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-comparison-work-green-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-01.stdout.log",
+    "bytes": 488,
+    "sha256": "41a3250fd6494d7bbccc5ff08277fea855ac1e940a88b396bd6582e3319a072c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655127",
+      "uid": "501",
+      "mode": "33152",
+      "size": "488",
+      "mtimeNs": "1794031668817067563",
+      "ctimeNs": "1794031668817067563"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-comparison-work-green-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655128",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794031668822103222",
+      "ctimeNs": "1794031668822133805"
+    }
+  },
+  "terminal": {
+    "chunk_id": "62cc6b",
+    "exit_code": 0,
+    "session_id": null
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 29808,
+    "error": null
+  },
+  "priorRedAdmission": {
+    "name": "descriptor-cache-setup-comparison-work-red-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-admission-01.json",
+    "bytes": 5282,
+    "sha256": "9fdc28d1d631d492810244fc5eaa642c871f9f2f225c0491638bd4f577f0d7af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654882",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5282",
+      "mtimeNs": "1794031088660933153",
+      "ctimeNs": "1794031088660933153"
+    }
+  },
+  "minimalChange": {
+    "name": "descriptor-cache-setup-comparison-work-recheck-change-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-recheck-change-01.json",
+    "bytes": 2306,
+    "sha256": "1f523de46b719cb0db810b119d62a5a5091b26b5abd22d0600b354e885f7210b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654895",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2306",
+      "mtimeNs": "1794031127061525902",
+      "ctimeNs": "1794031127061525902"
+    }
+  },
+  "workSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+    "bytes": 4108,
+    "sha256": "0708f3ec22553d94508be5920cc47d16b18c53e02ef5a5a4b02a542863226f05",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4108",
+      "mtimeNs": "1794031127057899301",
+      "ctimeNs": "1794031127057899301"
+    }
+  },
+  "testSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs",
+    "bytes": 5529,
+    "sha256": "4ae39124c8eccf89bb8afbab85d14d2cc17694e04b3dbd72320300588449cb01",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654404",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5529",
+      "mtimeNs": "1794030128914163892",
+      "ctimeNs": "1794030128917750912"
+    }
+  },
+  "testsPassed": 2,
+  "testsFailed": 0,
+  "acceptedCases": [
+    "Changed Setup Policy Refuses Before Parity",
+    "Synthetic Initial Resource Refusal Settles and Disposes Without an Owner"
+  ],
+  "evidence": [
+    "A changed, separately valid sealed setup policy is refused before any synthetic parity, comparison case or request; failure survives a later notification error; disposal still succeeds.",
+    "A below-floor synthetic reading refuses before creating the owner and disposes the ownerless guard."
+  ],
+  "realFixtureRoots": 0,
+  "nativeLoadsOrCalls": 0,
+  "realResourceSampling": false,
+  "performanceMeasured": false,
+  "actorTerminalAndRetired": true,
+  "noReplay": true,
+  "fullOwnerRunGo": false,
+  "fixtureOrNativeRunGo": false,
+  "wholeGoalComplete": false
+}

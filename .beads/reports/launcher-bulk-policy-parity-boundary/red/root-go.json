@@ -1,0 +1,104 @@
+{
+  "schema": "bulk-policy-comparison-work-pure-root-go/v1",
+  "head": "7c37c15a545e8bd69fbf8aff4871beed519de76e",
+  "target": "bulk-work-before-parity-ledger-red",
+  "decision": "GO_SINGLE_PURE_WORK_RED",
+  "scope": {
+    "name": "descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "bytes": 12517,
+    "sha256": "5b5d86b9c758bb527d5173cf816abc485c296673af784108d14ce8c19ce7c4ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654592",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12517",
+      "mtimeNs": "1794030568686960846",
+      "ctimeNs": "1794030568686960846"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "bytes": 10096,
+    "sha256": "003aad25d383ec35b79ca695341ae7a34fe768c90e281a2a54666d26fa58589a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654597",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10096",
+      "mtimeNs": "1794030588436853417",
+      "ctimeNs": "1794030588436853417"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-review-01.json",
+    "bytes": 10469,
+    "sha256": "63c69227ac5810624ae70a57d13bcb84fb69622183e92015bd4e68bfe7ffbe1a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654815",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10469",
+      "mtimeNs": "1794030943260930397",
+      "ctimeNs": "1794030943260930397"
+    }
+  },
+  "source": {
+    "name": "saved-menu-bulk-policy-comparison-work.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+    "bytes": 3995,
+    "sha256": "ed9ec528fd393706b6cd938e9a3d0fcde28b16bd3f7d5c856e42716d77930598",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3995",
+      "mtimeNs": "1794029891957123328",
+      "ctimeNs": "1794029891957123328"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs",
+    "bytes": 5529,
+    "sha256": "4ae39124c8eccf89bb8afbab85d14d2cc17694e04b3dbd72320300588449cb01",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654404",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5529",
+      "mtimeNs": "1794030128914163892",
+      "ctimeNs": "1794030128917750912"
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "expected": "Only the first assertion is RED because fake parity was invoked; low-resource no-owner control passes.",
+  "fullOwnerRunGo": false,
+  "fixtureOrNativeRunGo": false,
+  "noAutomaticRetry": true,
+  "wholeGoalComplete": false
+}

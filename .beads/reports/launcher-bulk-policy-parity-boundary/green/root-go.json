@@ -1,0 +1,103 @@
+{
+  "schema": "bulk-policy-comparison-work-pure-root-go/v1",
+  "head": "7c37c15a545e8bd69fbf8aff4871beed519de76e",
+  "target": "bulk-work-before-parity-ledger-green",
+  "decision": "GO_SINGLE_PURE_WORK_GREEN",
+  "scope": {
+    "name": "descriptor-cache-setup-comparison-work-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-scope-01.json",
+    "bytes": 15656,
+    "sha256": "e204845684e75ca54b8480b1e33dcdde634f1cd4bac86fbbc04a78e6d15dea6e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654903",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15656",
+      "mtimeNs": "1794031153981787340",
+      "ctimeNs": "1794031153981787340"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-comparison-work-green-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-driver-01.mjs",
+    "bytes": 9855,
+    "sha256": "30daa789e9e35000a63f838d82d363dd5d550c4bd9971da121a0a9371d98f8f9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654914",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9855",
+      "mtimeNs": "1794031177433742023",
+      "ctimeNs": "1794031177433742023"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-review-01.json",
+    "bytes": 16280,
+    "sha256": "f79a91ea4ae6588d3af098b58351376db02b0fef00bc8cd6410bc49ab0d16eb5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655089",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16280",
+      "mtimeNs": "1794031572595746727",
+      "ctimeNs": "1794031572595746727"
+    }
+  },
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+    "bytes": 4108,
+    "sha256": "0708f3ec22553d94508be5920cc47d16b18c53e02ef5a5a4b02a542863226f05",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4108",
+      "mtimeNs": "1794031127057899301",
+      "ctimeNs": "1794031127057899301"
+    }
+  },
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs",
+    "bytes": 5529,
+    "sha256": "4ae39124c8eccf89bb8afbab85d14d2cc17694e04b3dbd72320300588449cb01",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654404",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5529",
+      "mtimeNs": "1794030128914163892",
+      "ctimeNs": "1794030128917750912"
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "expected": "Both tests pass. Changed policy refuses before synthetic parity; initial resource refusal disposes without an owner.",
+  "fullOwnerRunGo": false,
+  "fixtureOrNativeRunGo": false,
+  "noAutomaticRetry": true,
+  "wholeGoalComplete": false
+}

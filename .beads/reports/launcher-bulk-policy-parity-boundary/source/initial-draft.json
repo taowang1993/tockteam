@@ -1,0 +1,56 @@
+{
+  "schema": "bulk-policy-comparison-work-source-draft/v1",
+  "head": "7c37c15a545e8bd69fbf8aff4871beed519de76e",
+  "source": {
+    "name": "saved-menu-bulk-policy-comparison-work.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+    "bytes": 3995,
+    "sha256": "ed9ec528fd393706b6cd938e9a3d0fcde28b16bd3f7d5c856e42716d77930598",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3995",
+      "mtimeNs": "1794029891957123328",
+      "ctimeNs": "1794029891957123328"
+    }
+  },
+  "plan": {
+    "name": "descriptor-cache-setup-changed-treatment-plan-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-changed-treatment-plan-01.json",
+    "bytes": 15729,
+    "sha256": "d655b9db92b75464fef32de4ee813848ab979253450b9b9444cf3655e515a6b8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525653306",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15729",
+      "mtimeNs": "1794029239806773268",
+      "ctimeNs": "1794029239806773268"
+    }
+  },
+  "ipcReuseMap": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-ipc-reuse-map-01.json",
+    "bytes": 10979,
+    "sha256": "888eeec22fd478fb8d6d3eec9a837bba3a0e6c2ed7e6ca5a3fca4eb8ab0121dd",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654200",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10979",
+      "mtimeNs": "1794029761357200274",
+      "ctimeNs": "1794029761357200274"
+    }
+  },
+  "verifiedReusePins": 27,
+  "sourceOnly": true,
+  "syntaxCheck": 0,
+  "execution": "UNRUN; no module imports, fixture, native call, or profile effect",
+  "boundary": "Guarded full setup -> restored policy receipt/resources check -> caller preparation before parity -> original worker 64-button parity/rotation -> synchronous work-settled note -> physical disposal -> final original contract/policy equality. Client/parent drain is caller-owned after physical disposal.",
+  "remaining": "Draft exact transport/owned parent and child bindings, verify failure and lifecycle boundaries with meaningful focused evidence, then exact launch scope and independent review.",
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

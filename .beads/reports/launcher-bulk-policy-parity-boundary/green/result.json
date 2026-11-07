@@ -1,0 +1,63 @@
+{
+  "schema": "bulk-policy-comparison-work-pure-run/v1",
+  "target": "bulk-work-before-parity-ledger-green",
+  "scope": {
+    "name": "descriptor-cache-setup-comparison-work-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-scope-01.json",
+    "bytes": 15656,
+    "sha256": "e204845684e75ca54b8480b1e33dcdde634f1cd4bac86fbbc04a78e6d15dea6e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654903",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15656",
+      "mtimeNs": "1794031153981787340",
+      "ctimeNs": "1794031153981787340"
+    }
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 29808,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-comparison-work-green-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-01.stdout.log",
+    "bytes": 488,
+    "sha256": "41a3250fd6494d7bbccc5ff08277fea855ac1e940a88b396bd6582e3319a072c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655127",
+      "uid": "501",
+      "mode": "33152",
+      "size": "488",
+      "mtimeNs": "1794031668817067563",
+      "ctimeNs": "1794031668817067563"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-comparison-work-green-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-green-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655128",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794031668822103222",
+      "ctimeNs": "1794031668822133805"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralGreenAccepted": true,
+    "problems": []
+  },
+  "pureSourceLimit": "In-memory synthetic owner, resources, and clock only. No full owner, fixture, native calls, real system sampling, or profiling.",
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

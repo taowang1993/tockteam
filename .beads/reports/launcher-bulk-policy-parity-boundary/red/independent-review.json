@@ -1,0 +1,295 @@
+{
+  "schema": "descriptor-cache-setup-comparison-work-red-independent-review/v1",
+  "currentHead": "7c37c15a545e8bd69fbf8aff4871beed519de76e",
+  "decision": "GO_PURE_RED_ONLY",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "scopePin": {
+    "name": "descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "bytes": 12517,
+    "sha256": "5b5d86b9c758bb527d5173cf816abc485c296673af784108d14ce8c19ce7c4ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654592",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12517",
+      "mtimeNs": "1794030568686960846",
+      "ctimeNs": "1794030568686960846"
+    }
+  },
+  "wrapperPin": {
+    "name": "descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "bytes": 10096,
+    "sha256": "003aad25d383ec35b79ca695341ae7a34fe768c90e281a2a54666d26fa58589a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654597",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10096",
+      "mtimeNs": "1794030588436853417",
+      "ctimeNs": "1794030588436853417"
+    }
+  },
+  "sourcePins": {
+    "work": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+      "bytes": 3995,
+      "sha256": "ed9ec528fd393706b6cd938e9a3d0fcde28b16bd3f7d5c856e42716d77930598",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525654290",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3995",
+        "mtimeNs": "1794029891957123328",
+        "ctimeNs": "1794029891957123328"
+      }
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs",
+      "bytes": 5529,
+      "sha256": "4ae39124c8eccf89bb8afbab85d14d2cc17694e04b3dbd72320300588449cb01",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525654404",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5529",
+        "mtimeNs": "1794030128914163892",
+        "ctimeNs": "1794030128917750912"
+      }
+    }
+  },
+  "scopeInputPinsVerified": true,
+  "scopeInputPinCount": 14,
+  "scopeInputs": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs",
+      "bytes": 5529,
+      "sha256": "4ae39124c8eccf89bb8afbab85d14d2cc17694e04b3dbd72320300588449cb01",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525654404",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5529",
+        "mtimeNs": "1794030128914163892",
+        "ctimeNs": "1794030128917750912"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+      "bytes": 3995,
+      "sha256": "ed9ec528fd393706b6cd938e9a3d0fcde28b16bd3f7d5c856e42716d77930598",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525654290",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3995",
+        "mtimeNs": "1794029891957123328",
+        "ctimeNs": "1794029891957123328"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness.mjs",
+      "bytes": 9265,
+      "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521606239",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9265",
+        "mtimeNs": "1793541328425041999",
+        "ctimeNs": "1793541328425041999"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521580199",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2556",
+        "mtimeNs": "1793523767845797400",
+        "ctimeNs": "1793523767845797400"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521254575",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3392",
+        "mtimeNs": "1793481023540637588",
+        "ctimeNs": "1793481023540637588"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521254055",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4479",
+        "mtimeNs": "1793480991486296246",
+        "ctimeNs": "1793480991486296246"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521515578",
+        "uid": "501",
+        "mode": "33188",
+        "size": "893",
+        "mtimeNs": "1793492107523017586",
+        "ctimeNs": "1793492107523017586"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521579127",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10539",
+        "mtimeNs": "1793523615100582594",
+        "ctimeNs": "1793523615100582594"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521506085",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4094",
+        "mtimeNs": "1793491473003263479",
+        "ctimeNs": "1793491473003263479"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521569218",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15105",
+        "mtimeNs": "1793514136047845482",
+        "ctimeNs": "1793514136047845482"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521250886",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2285",
+        "mtimeNs": "1793479252763155047",
+        "ctimeNs": "1793479252763155047"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-changed-treatment-work-draft-01.json",
+      "bytes": 2345,
+      "sha256": "ff36d3ac7a615cf9f816cfa7a04d452e52d55328d931a080fe84edfd89e71f1b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525654291",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2345",
+        "mtimeNs": "1794029891981995978",
+        "ctimeNs": "1794029891981995978"
+      }
+    }
+  ],
+  "nodePin": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "limits": {
+    "approvedBoundary": "One pure Node test run may verify that a changed but individually valid setup-policy ledger is refused before parity.",
+    "expectedRed": "Only the named first test should fail its strictEqual assertion (parityCalls actual 1, expected 0); the synthetic initial-resource-refusal test should pass.",
+    "effects": "Synthetic in-memory owner, resource readings, clock, and callbacks only; zero fixture roots, test file writes, native loads/calls, production owner imports, real resource sampling, or profiling.",
+    "launcher": "One fixed Node 24.20.0 runner, 60-second child timeout, 64-KiB output buffer, exact source/input pins checked before and after, three exclusive launcher metadata outputs.",
+    "reviewVerification": "Read-only source/scope/driver review and pin verification only; reviewer did not run test or driver.",
+    "notApproved": "No full owner run, fixture or native run, profile, performance claim, or whole-goal completion; actual launch remains subject to Root GO."
+  },
+  "findings": []
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "bulk-policy-comparison-work-single-change/v1",
+  "redAdmission": {
+    "name": "descriptor-cache-setup-comparison-work-red-admission-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-admission-01.json",
+    "bytes": 5282,
+    "sha256": "9fdc28d1d631d492810244fc5eaa642c871f9f2f225c0491638bd4f577f0d7af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654882",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5282",
+      "mtimeNs": "1794031088660933153",
+      "ctimeNs": "1794031088660933153"
+    }
+  },
+  "before": {
+    "name": "saved-menu-bulk-policy-comparison-work.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+    "bytes": 3995,
+    "sha256": "ed9ec528fd393706b6cd938e9a3d0fcde28b16bd3f7d5c856e42716d77930598",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3995",
+      "mtimeNs": "1794029891957123328",
+      "ctimeNs": "1794029891957123328"
+    }
+  },
+  "backup": {
+    "name": "saved-menu-bulk-policy-comparison-work.red.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.red.mjs",
+    "bytes": 3995,
+    "sha256": "ed9ec528fd393706b6cd938e9a3d0fcde28b16bd3f7d5c856e42716d77930598",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654894",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3995",
+      "mtimeNs": "1794031127053255427",
+      "ctimeNs": "1794031127053255427"
+    }
+  },
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+    "bytes": 4108,
+    "sha256": "0708f3ec22553d94508be5920cc47d16b18c53e02ef5a5a4b02a542863226f05",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4108",
+      "mtimeNs": "1794031127057899301",
+      "ctimeNs": "1794031127057899301"
+    }
+  },
+  "change": "After preparation and before parity, require the same restored sealed setup ledger observed at ready.",
+  "sourceOnly": true,
+  "noGreenLaunched": true,
+  "fullOwnerRunGo": false,
+  "wholeGoalComplete": false
+}

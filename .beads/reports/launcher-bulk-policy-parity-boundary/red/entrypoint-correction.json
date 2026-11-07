@@ -1,0 +1,64 @@
+{
+  "schema": "bulk-policy-comparison-work-entrypoint-correction/v1",
+  "head": "7c37c15a545e8bd69fbf8aff4871beed519de76e",
+  "scopePin": {
+    "name": "descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "bytes": 12517,
+    "sha256": "5b5d86b9c758bb527d5173cf816abc485c296673af784108d14ce8c19ce7c4ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654592",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12517",
+      "mtimeNs": "1794030568686960846",
+      "ctimeNs": "1794030568686960846"
+    }
+  },
+  "driverPin": {
+    "name": "descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-driver-01.mjs",
+    "bytes": 10096,
+    "sha256": "003aad25d383ec35b79ca695341ae7a34fe768c90e281a2a54666d26fa58589a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654597",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10096",
+      "mtimeNs": "1794030588436853417",
+      "ctimeNs": "1794030588436853417"
+    }
+  },
+  "rootGo": {
+    "name": "descriptor-cache-setup-comparison-work-red-root-go-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-root-go-01.json",
+    "bytes": 3518,
+    "sha256": "2246acc51996bb78b40d0bfe703c6cb47c96c6a6926240c21cb6ba5f17deb682",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654853",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3518",
+      "mtimeNs": "1794030992942121895",
+      "ctimeNs": "1794030992942121895"
+    }
+  },
+  "wrongInvocationTerminal": {
+    "chunk_id": "d002aa",
+    "wall_time_seconds": 0.000015333,
+    "exit_code": 1,
+    "original_token_count": 163,
+    "output": "node:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n\r\n2 !== 1\r\n\r\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-driver-01.mjs:8:8\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\r\n    at async node:internal/modules/esm/loader:647:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 2,\r\n  expected: 1,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.20.0\r\n"
+  },
+  "reason": "A path argv invoked the stdin-only launcher with process.argv.length 2. The first startup assertion expected 1 and exited before imports beyond builtins, scope checks, spawnSync, or output writes.",
+  "noTestProcessStarted": true,
+  "wrongInvocationRetired": true,
+  "noWrongCommandReplay": true,
+  "allScopedOutputsAbsent": true,
+  "correctMode": "Exact reviewed bytes through fixed Node --input-type=module stdin redirection under E6; no path argument. One remaining pure child launch only.",
+  "noFullProfile": true,
+  "wholeGoalComplete": false
+}

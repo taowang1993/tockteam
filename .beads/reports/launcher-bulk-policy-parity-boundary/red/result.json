@@ -1,0 +1,68 @@
+{
+  "schema": "bulk-policy-comparison-work-pure-run/v1",
+  "target": "bulk-work-before-parity-ledger-red",
+  "scope": {
+    "name": "descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-scope-01.json",
+    "bytes": 12517,
+    "sha256": "5b5d86b9c758bb527d5173cf816abc485c296673af784108d14ce8c19ce7c4ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654592",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12517",
+      "mtimeNs": "1794030568686960846",
+      "ctimeNs": "1794030568686960846"
+    }
+  },
+  "child": {
+    "status": 1,
+    "signal": null,
+    "pid": 29221,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-comparison-work-red-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-01.stdout.log",
+    "bytes": 1120,
+    "sha256": "2d4c7f0858ce8b0c6222b30f3ea2eada5b678d442a11fb660bb3ded9341a61af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654874",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1120",
+      "mtimeNs": "1794031055773790824",
+      "ctimeNs": "1794031055773790824"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-comparison-work-red-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-work-red-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654875",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794031055778517488",
+      "ctimeNs": "1794031055778551821"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralRedAccepted": false,
+    "problems": [
+      {
+        "name": "AssertionError",
+        "message": "The input did not match the regular expression /error: ['\"]Changed setup policy must refuse before parity['\"]/u. Input:\n\n'TAP version 13\\n' +\n  '# Subtest: Changed Setup Policy Refuses Before Parity\\n' +\n  'not ok 1 - Changed Setup Policy Refuses Before Parity\\n' +\n  '  ---\\n' +\n  '  duration_ms: 1.72175\\n' +\n  \"  type: 'test'\\n\" +\n  \"  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs:19:1'\\n\" +\n  \"  failureType: 'testCodeFailure'\\n\" +\n  '  error: |-\\n' +\n  '    Changed setup policy must refuse before parity\\n' +\n  '    \\n' +\n  '    1 !== 0\\n' +\n  '    \\n' +\n  \"  code: 'ERR_ASSERTION'\\n\" +\n  \"  name: 'AssertionError'\\n\" +\n  '  expected: 0\\n' +\n  '  actual: 1\\n' +\n  \"  operator: 'strictEqual'\\n\" +\n  '  stack: |-\\n' +\n  '    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs:42:9)\\n' +\n  '    async Test.run (node:internal/test_runner/test:1404:7)\\n' +\n  '    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\\n' +\n  '  ...\\n' +\n  '# Subtest: Synthetic Initial Resource Refusal Settles and Disposes Without an Owner\\n' +\n  'ok 2 - Synthetic Initial Resource Refusal Settles and Disposes Without an Owner\\n' +\n  '  ---\\n' +\n  '  duration_ms: 0.18325\\n' +\n  \"  type: 'test'\\n\" +\n  '  ...\\n' +\n  '1..2\\n' +\n  '# tests 2\\n' +\n  '# suites 0\\n' +\n  '# pass 1\\n' +\n  '# fail 1\\n' +\n  '# cancelled 0\\n' +\n  '# skipped 0\\n' +\n  '# todo 0\\n' +\n  '# duration_ms 10.363375\\n'\n"
+      }
+    ]
+  },
+  "pureSourceLimit": "In-memory synthetic owner, resources, and clock only. No full owner, fixture, native calls, real system sampling, or profiling.",
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

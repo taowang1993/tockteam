@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: Changed Setup Policy Refuses Before Parity
+not ok 1 - Changed Setup Policy Refuses Before Parity
+  ---
+  duration_ms: 1.72175
+  type: 'test'
+  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Changed setup policy must refuse before parity
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.test.mjs:42:9)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: Synthetic Initial Resource Refusal Settles and Disposes Without an Owner
+ok 2 - Synthetic Initial Resource Refusal Settles and Disposes Without an Owner
+  ---
+  duration_ms: 0.18325
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10.363375
