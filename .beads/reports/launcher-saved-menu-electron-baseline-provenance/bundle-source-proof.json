@@ -1,0 +1,138 @@
+{
+  "schema": "saved-menu-electron-bundle-source-proof/v1",
+  "head": "2ffed2461009337a84657db827d229cbb0983acf",
+  "staticStart": {
+    "name": "saved-menu-electron-baseline-static-start-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-electron-baseline-static-start-01.json",
+    "bytes": 3232,
+    "sha256": "29ea3c2253735b95f93e6302b7490e921c7e46a7179c53c955eb08d1ed9f1f80",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525787101",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3232",
+      "mtimeNs": "1794045876204439846",
+      "ctimeNs": "1794045876204439846"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-next-cpu-build-actual-admission-02.json",
+      "bytes": 29201,
+      "sha256": "d9e9543d3ecc7b94acad4da2c178515a69baea23afa5b841e7258550bda839d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521796402",
+        "uid": "501",
+        "mode": "33152",
+        "size": "29201",
+        "mtimeNs": "1793599151823056583",
+        "ctimeNs": "1793599151823056583"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-app-clone-01.json",
+      "bytes": 48936,
+      "sha256": "d48c2c9a7a1d16d4d49912947ce6f8535ce83e62895cf73da9eb0a981b737b46",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524648358",
+        "uid": "501",
+        "mode": "33152",
+        "size": "48936",
+        "mtimeNs": "1793955857246539230",
+        "ctimeNs": "1793955857246539230"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-package-static-inspection-01.json",
+      "bytes": 37005,
+      "sha256": "f66eb8e10f0ff840635714057b7a29089e4f2de6e69e71bbe29c6d3d093c226b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524941712",
+        "uid": "501",
+        "mode": "33152",
+        "size": "37005",
+        "mtimeNs": "1793956192800122338",
+        "ctimeNs": "1793956192800122338"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-package-asar-header-frame-01.mjs",
+      "bytes": 1819,
+      "sha256": "7408b25a5eb58355159c7c07771f3fe625182fda8cf3f6ba400861217157c192",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521979985",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1819",
+        "mtimeNs": "1793760865147214251",
+        "ctimeNs": "1793760865147214251"
+      }
+    }
+  ],
+  "recordedSource": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "cpuAdmissionHead": "c707508c362b24f7d9b616bd2560f38ac1a234da",
+  "compiledMember": {
+    "path": "dist/main.js",
+    "bytes": 4456417,
+    "sha256": "63b799873d93d01d34536f708fe43fef8e33af6a03e68b11f7e3b67347e1e052",
+    "frame": {
+      "headerSize": 1029992,
+      "jsonBytes": 1029984,
+      "paddingBytes": 0,
+      "headerStart": 8,
+      "jsonStart": 16,
+      "jsonEndExclusive": 1030000,
+      "dataStart": 1030000
+    },
+    "anchors": {
+      "function createUserRaycastDesktopMenus(options) {": 38722,
+      "function createUserRaycastMacMenu(": 38855,
+      "function restoreUserRaycastMenus() {": 110622
+    }
+  },
+  "retainedBuildBody": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-private-application-k3xivg/app/dist/main.js",
+    "bytes": 4456417,
+    "sha256": "63b799873d93d01d34536f708fe43fef8e33af6a03e68b11f7e3b67347e1e052",
+    "identity": {
+      "dev": "16777234",
+      "ino": "522419050",
+      "uid": "501",
+      "mode": "33188",
+      "size": "4456417",
+      "mtimeNs": "1793889809997620172",
+      "ctimeNs": "1793889809997620172"
+    }
+  },
+  "signedArchive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37176226,
+    "sha256": "b88bea9c5e4d0b9d9802ef2b782ac4a43c094631c927359b17a364d065932ffc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524649005",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37176226",
+      "mtimeNs": "1793955965444236279",
+      "ctimeNs": "1793955965444236279"
+    },
+    "mainSha256": "63b799873d93d01d34536f708fe43fef8e33af6a03e68b11f7e3b67347e1e052"
+  },
+  "sourceCompare": {
+    "modules": 81,
+    "changes": [],
+    "macPortsUnchanged": true,
+    "restoreFenceUnchanged": true,
+    "loaderUnchanged": true
+  },
+  "next": "Scope the public restore probe in an owned inactive packaged Electron main. Validate actual runtime, canonical graph, native menu update/teardown and separate launch custody. Begin with two owned installs and compare expected real controller counts.",
+  "appStarted": false,
+  "nativeLoaded": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "saved-menu-electron-baseline-static-start/v1",
+  "head": "2ffed2461009337a84657db827d229cbb0983acf",
+  "recordedPackagedSourceCheckpoint": "0745183c1715c27001ffdd3be860ca96c6557bb6",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-packaged-native-addon-load/receipts/package-proof.json",
+    "bytes": 2473,
+    "sha256": "4ad279720f37a567d4394e99aa52c374d86f7a64dd850a850ec23015b218e4c3"
+  },
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app",
+  "archive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37176226,
+    "sha256": "b88bea9c5e4d0b9d9802ef2b782ac4a43c094631c927359b17a364d065932ffc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524649005",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37176226",
+      "mtimeNs": "1793955965444236279",
+      "ctimeNs": "1793955965444236279"
+    }
+  },
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1226224,
+    "sha256": "154cf98d92811b5f3d3b1a0187b57768e967c10baaffac6ea063e30dfb047610",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524649084",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1226224",
+      "mtimeNs": "1793955965444930904",
+      "ctimeNs": "1793955965444930904"
+    }
+  },
+  "executable": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "bytes": 51920,
+    "sha256": "ae646ed6eb6bd1ea385864cf62af0206acb933937833e01559d9c9204acbeb21",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524942002",
+      "uid": "501",
+      "mode": "33261",
+      "size": "51920",
+      "mtimeNs": "1793956540833335896",
+      "ctimeNs": "1793956540833401898"
+    }
+  },
+  "framework": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Mp4EHN/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/Info.plist",
+    "bytes": 920,
+    "sha256": "1ab8b45cb274a2f2ca76a90a91e3146156e696a37598d7db0dbcb629054ce86f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524648533",
+      "uid": "501",
+      "mode": "33188",
+      "size": "920",
+      "mtimeNs": "1793955962506866921",
+      "ctimeNs": "1793955962506914834"
+    },
+    "electronVersion": "42.3.0"
+  },
+  "sourceCompare": {
+    "modules": 81,
+    "changes": [],
+    "macPortsUnchanged": true,
+    "restoreFenceUnchanged": true,
+    "loaderUnchanged": true
+  },
+  "scope": "Read-only archive and addon byte check, installed framework plist and source-seam comparison. The signed package is a baseline candidate. Recheck launch integrity and its bundle-to-source mapping under a separate scope.",
+  "appStarted": false,
+  "nativeLoaded": false,
+  "wholeGoalComplete": false
+}
