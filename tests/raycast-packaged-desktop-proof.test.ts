@@ -92,6 +92,18 @@ test('packaged no-view lifecycle selects one exclusive signed private scene', ()
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
+test('packaged bundled installed scene is exclusive and requires disposable single-install before package validation', () => {
+  assert.equal(packagedProofScene({ bundledInstalledOnly: true }), 'bundled-installed')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly']) {
+    assert.throws(() => packagedProofScene({ bundledInstalledOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--bundled-installed-only', '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /requires --disposable-installed and --single-install/u)
+})
+
 test('packaged image proof selects an exclusive scene before launching', () => {
   assert.equal(typeof packagedProofScene, 'function')
   assert.equal(packagedProofScene({}), 'commands')

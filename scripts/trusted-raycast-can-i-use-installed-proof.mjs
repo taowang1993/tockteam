@@ -36,19 +36,24 @@ export async function waitForInstalledCommand(launcher, waitFor, extensionId) {
   await wait(ready)
 }
 
-/** Real packaged renderer/main/child flow. The caller owns the disposable app and cleanup. */
-export async function runCanIUseInstalledSmoke(launcher, userData, { waitFor, clickExactText }, { firstUseOnly = false, clickSelector = selector => launcher.clickSelector(selector) } = {}) {
-  if (process.platform !== 'darwin') return Object.freeze({ verified: false, reason: 'Trusted compatibility invocation is macOS-only' })
+function installedSearch(launcher, waitFor, openResult) {
   const wait = expression => waitFor(() => launcher.evaluate(expression), value => value === true, 15000)
   const input = (selector, value) => launcher.evaluate(`(() => { const input = document.querySelector(${JSON.stringify(selector)}); if (!(input instanceof HTMLInputElement)) throw Error('Expected input is missing'); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new Event('input', { bubbles: true })); })()`)
-  const click = async text => {
-    await wait(`([...document.querySelectorAll('button, summary')].some(element => element.textContent?.trim() === ${JSON.stringify(text)} && element.getClientRects().length && !element.matches(':disabled')))`)
-    assert.equal(await clickExactText(launcher, text), true, `Could not click ${text}`)
-  }
-  const open = async (query, id) => {
+  const open = openResult ?? (async (query, id) => {
     await input('#launcher-search', query)
     await wait(`document.querySelector('[data-result-id="trusted-raycast:${id}"]') !== null`)
     await launcher.pressKey('Enter')
+  })
+  return { wait, input, open }
+}
+
+/** Real packaged renderer/main/child flow. The caller owns the disposable app and cleanup. */
+export async function runCanIUseInstalledSmoke(launcher, userData, { waitFor, clickExactText }, { firstUseOnly = false, clickSelector = selector => launcher.clickSelector(selector), openResult, onReady } = {}) {
+  if (process.platform !== 'darwin') return Object.freeze({ verified: false, reason: 'Trusted compatibility invocation is macOS-only' })
+  const { wait, input, open } = installedSearch(launcher, waitFor, openResult)
+  const click = async text => {
+    await wait(`([...document.querySelectorAll('button, summary')].some(element => element.textContent?.trim() === ${JSON.stringify(text)} && element.getClientRects().length && !element.matches(':disabled')))`)
+    assert.equal(await clickExactText(launcher, text), true, `Could not click ${text}`)
   }
   const trust = () => launcher.evaluate(`window.tockteamLauncher.getTrustedRaycastTrust('can-i-use')`)
   const legacyPaths = (['google-translate', 'kaomoji-search']).flatMap(id => {
@@ -78,6 +83,7 @@ export async function runCanIUseInstalledSmoke(launcher, userData, { waitFor, cl
   await wait(`document.querySelector('section[aria-label="Can I Use"] [role="status"]')?.textContent?.includes('Showing 1 of 1 matches.') === true`)
   assert.equal(await clickSelector('button[aria-label="Show Details"]'), true, 'Can I Use Show Details is not actionable')
   await wait(`document.querySelector('section[aria-label="Can I Use"] [role="status"]')?.textContent?.includes('Showing 14 of 14 browsers.') === true`)
+  await onReady?.('can-i-use', 'details')
   if (firstUseOnly) {
     assert.equal(await clickSelector('button[aria-label="Open in Browser"]'), true, 'Can I Use browser effect is not actionable')
     await wait(`document.querySelector('[role="alert"]')?.textContent?.includes('Browser opening is disabled') === true`)
@@ -91,6 +97,7 @@ export async function runCanIUseInstalledSmoke(launcher, userData, { waitFor, cl
     await open('Can I Use', 'can-i-use:index')
     await wait(`document.querySelector('section[aria-label="Can I Use"] [role="status"]')?.textContent?.includes('Showing 64 of 581 matches.') === true && document.querySelector('section[data-view="preference-setup"]') === null`)
     assert.equal(await launcher.evaluate(`[...document.querySelectorAll('button')].some(button => button.textContent === 'Approve and Open')`), false, 'warm Can I Use unexpectedly requested approval')
+    await onReady?.('can-i-use', 'warm')
     await launcher.pressKey('Escape')
     await wait(`document.querySelector('section[aria-label="Can I Use"]') === null`)
     warmReopen = true
@@ -132,10 +139,9 @@ async function assertBundledTrust(launcher, userData, expectedEnabled) {
 }
 
 /** Real packaged cold/warm command entry for every bundled extension; mutations stay in the main-owned trust view. */
-export async function runBundledTrustedRaycastInstalledSmoke(launcher, userData, { waitFor, clickExactText }, { clickSelector = selector => launcher.clickSelector(selector) } = {}) {
+export async function runBundledTrustedRaycastInstalledSmoke(launcher, userData, { waitFor, clickExactText }, { clickSelector = selector => launcher.clickSelector(selector), openResult, onReady } = {}) {
   if (process.platform !== 'darwin') return Object.freeze({ verified: false, reason: 'Trusted compatibility invocation is macOS-only' })
-  const wait = expression => waitFor(() => launcher.evaluate(expression), value => value === true, 15000)
-  const input = (selector, value) => launcher.evaluate(`(() => { const input = document.querySelector(${JSON.stringify(selector)}); if (!(input instanceof HTMLInputElement)) throw Error('Expected input is missing'); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new Event('input', { bubbles: true })); })()`)
+  const { wait, input, open } = installedSearch(launcher, waitFor, openResult)
   const click = async text => {
     await wait(`([...document.querySelectorAll('button, summary')].some(element => { const label = element.textContent?.trim() ?? ''; return (label === ${JSON.stringify(text)} || label.startsWith(${JSON.stringify(text)})) && element.getClientRects().length && !element.matches(':disabled') }))`)
     if (await clickExactText(launcher, text)) return
@@ -144,14 +150,15 @@ export async function runBundledTrustedRaycastInstalledSmoke(launcher, userData,
   const clickElement = async selector => {
     assert.equal(await clickSelector(selector), true, `Could not click ${selector}`)
   }
-  const open = async (query, id, section) => {
-    await input('#launcher-search', query)
-    await wait(`document.querySelector('[data-result-id="trusted-raycast:${id}"]') !== null`)
-    await launcher.pressKey('Enter')
+  const openSection = async (query, id, section) => {
+    await open(query, id)
     await wait(`document.querySelector(${JSON.stringify(section)}) !== null`)
     assert.equal(await launcher.evaluate(`document.querySelector('section[data-view="extension-first-use"]') !== null`), false, `${query} unexpectedly opened approval`)
   }
-  const assertLoaded = extensionId => waitForInstalledCommand(launcher, waitFor, extensionId)
+  const assertLoaded = async (extensionId, stage) => {
+    await waitForInstalledCommand(launcher, waitFor, extensionId)
+    await onReady?.(extensionId, stage)
+  }
   const close = async section => {
     await launcher.pressKey('Escape')
     await wait(`document.querySelector(${JSON.stringify(section)}) === null`)
@@ -159,26 +166,26 @@ export async function runBundledTrustedRaycastInstalledSmoke(launcher, userData,
   const enabled = Object.fromEntries(BUNDLED_TRUSTED_RAYCAST_IDS.map(extensionId => [extensionId, true]))
   const cold = await assertBundledTrust(launcher, userData, enabled)
 
-  await open('Translate', 'google-translate:translate', 'section[aria-label="Google Translate"]')
+  await openSection('Translate', 'google-translate:translate', 'section[aria-label="Google Translate"]')
   await wait(`document.querySelector('section[data-view="preference-setup"]') !== null || (${installedCommandReady.toString()})(document, 'google-translate')`)
   if (await launcher.evaluate(`document.querySelector('section[data-view="preference-setup"]') !== null`)) {
     await click('Continue')
     await wait(`document.querySelector('section[aria-label="Google Translate"] #trusted-raycast-search') !== null`)
   }
-  await assertLoaded('google-translate')
+  await assertLoaded('google-translate', 'cold')
   await close('section[aria-label="Google Translate"]')
-  await open('Translate', 'google-translate:translate', 'section[aria-label="Google Translate"]')
-  await assertLoaded('google-translate')
+  await openSection('Translate', 'google-translate:translate', 'section[aria-label="Google Translate"]')
+  await assertLoaded('google-translate', 'warm')
   await close('section[aria-label="Google Translate"]')
 
-  await open('Kaomoji Search', 'kaomoji-search:index', 'section[aria-label="Kaomoji Search"]')
-  await assertLoaded('kaomoji-search')
+  await openSection('Kaomoji Search', 'kaomoji-search:index', 'section[aria-label="Kaomoji Search"]')
+  await assertLoaded('kaomoji-search', 'cold')
   await close('section[aria-label="Kaomoji Search"]')
-  await open('Kaomoji Search', 'kaomoji-search:index', 'section[aria-label="Kaomoji Search"]')
-  await assertLoaded('kaomoji-search')
+  await openSection('Kaomoji Search', 'kaomoji-search:index', 'section[aria-label="Kaomoji Search"]')
+  await assertLoaded('kaomoji-search', 'warm')
   await close('section[aria-label="Kaomoji Search"]')
 
-  await open('Extensions', 'trust', 'section[aria-label="Extensions"]')
+  await openSection('Extensions', 'trust', 'section[aria-label="Extensions"]')
   await clickElement('[role="tab"][data-extension-id="kaomoji-search"]')
   await wait(`document.querySelector('section[aria-label="Extensions"] [role="status"]')?.textContent?.includes('Installed · Enabled') === true`)
   await click('Disable Extension')
@@ -201,26 +208,22 @@ export async function runBundledTrustedRaycastInstalledSmoke(launcher, userData,
 }
 
 /** Reopen the same packaged app after an explicit disablement and prove bootstrap did not re-enable it. */
-export async function runTrustedRaycastInstalledRestartSmoke(launcher, userData, { waitFor }) {
+export async function runTrustedRaycastInstalledRestartSmoke(launcher, userData, { waitFor }, { openResult, onReady } = {}) {
   if (process.platform !== 'darwin') return Object.freeze({ verified: false, reason: 'Trusted compatibility invocation is macOS-only' })
-  const wait = expression => waitFor(() => launcher.evaluate(expression), value => value === true, 15000)
-  const input = (selector, value) => launcher.evaluate(`(() => { const input = document.querySelector(${JSON.stringify(selector)}); if (!(input instanceof HTMLInputElement)) throw Error('Expected input is missing'); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new Event('input', { bubbles: true })); })()`)
+  const { wait, input, open } = installedSearch(launcher, waitFor, openResult)
   const expectedEnabled = Object.fromEntries(BUNDLED_TRUSTED_RAYCAST_IDS.map(extensionId => [extensionId, extensionId !== 'kaomoji-search']))
   const trust = await assertBundledTrust(launcher, userData, expectedEnabled)
   for (const [query, command, extensionId] of [['Translate', 'google-translate:translate', 'google-translate'], ['Can I Use', 'can-i-use:index', 'can-i-use']]) {
-    await input('#launcher-search', query)
-    await wait(`document.querySelector('[data-result-id="trusted-raycast:${command}"]') !== null`)
-    await launcher.pressKey('Enter')
+    await open(query, command)
     await waitForInstalledCommand(launcher, waitFor, extensionId)
+    await onReady?.(extensionId, 'restart')
     await launcher.pressKey('Escape')
     await wait(`document.querySelector('#trusted-raycast-search') === null`)
   }
   await input('#launcher-search', 'Kaomoji Search')
   await wait(`document.querySelector('[data-result-id="trusted-raycast:setup:kaomoji-search"]') !== null`)
   assert.equal(await launcher.evaluate(`document.querySelector('[data-result-id="trusted-raycast:kaomoji-search:index"]') !== null`), false, 'restart bootstrap re-enabled disabled Kaomoji')
-  await input('#launcher-search', 'Extensions')
-  await wait(`document.querySelector('[data-result-id="trusted-raycast:trust"]') !== null`)
-  await launcher.pressKey('Enter')
+  await open('Extensions', 'trust')
   await wait(`document.querySelector('section[aria-label="Extensions"]') !== null`)
   assert.equal(await launcher.evaluate(`(() => { const tab = document.querySelector('[role="tab"][data-extension-id="kaomoji-search"]'); if (!(tab instanceof HTMLElement)) return false; tab.click(); return true })()`), true, 'restart trust management omitted Kaomoji')
   await wait(`document.querySelector('section[aria-label="Extensions"] [role="status"]')?.textContent?.includes('Installed · Disabled') === true`)
