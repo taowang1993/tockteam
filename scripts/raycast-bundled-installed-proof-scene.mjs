@@ -71,7 +71,7 @@ export async function runBundledInstalledProof(page, { userData, identities, pha
       await target.filter({ has: page.locator('option[value="en"]:checked') }).selectOption('fr')
       await section.getByRole('button', { name: 'Add Language Set', exact: true }).click()
       await section.getByText(/Language set was saved/).waitFor()
-      await section.getByRole('button', { name: '‹ Back' }).click()
+      await section.locator('header').getByRole('button', { name: 'Back', exact: true }).click()
       await waitForInstalledCommand(launcher, waitFor, id)
       await assertFrench()
       assert.equal(await section.locator('#trusted-raycast-search').inputValue(), '')
