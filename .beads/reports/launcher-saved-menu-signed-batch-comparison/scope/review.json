@@ -1,0 +1,48 @@
+{
+  "schema": "saved-menu-product-electron-launch-review/v1",
+  "scope": {
+    "name": "saved-menu-product-electron-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-electron-launch-scope-01.json",
+    "bytes": 23134,
+    "sha256": "52f87d7d3c25d9e1c3760a965a3795b1e78ec264b2041276ca958bd2732b7f07",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526273406",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23134",
+      "mtimeNs": "1794065825546707389",
+      "ctimeNs": "1794065825546707389"
+    }
+  },
+  "launcher": {
+    "name": "saved-menu-product-electron-launch-body-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-electron-launch-body-01.mjs",
+    "bytes": 9934,
+    "sha256": "a7a73e220ade4a25235b9b3acd9a66ca0de66ab866c88d242d96a333cd49b423",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526273414",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9934",
+      "mtimeNs": "1794065850538552956",
+      "ctimeNs": "1794065850538552956"
+    }
+  },
+  "launchGo": true,
+  "materialFindings": 0,
+  "singleUse": true,
+  "independentReviewer": "selection_application_review",
+  "reviewedOnly": "One owned inactive private signed Electron cold-placeholder restore and cleanup",
+  "scopeConfirmed": [
+    "unchanged app-scoped launcher and mock Keychain route",
+    "bounded one start and 64 real native closes",
+    "exact fixture and signed package",
+    "protected inputs and full process retirement"
+  ],
+  "noExtensionOpen": true,
+  "noGlobalInput": true,
+  "noInstall": true,
+  "wholeGoalComplete": false
+}

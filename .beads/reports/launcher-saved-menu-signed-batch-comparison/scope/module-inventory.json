@@ -1,0 +1,105 @@
+{
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c27dc6b7-36ad-4603-965c-d1d2475d899b.noindex",
+  "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c27dc6b7-36ad-4603-965c-d1d2475d899b.noindex",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c27dc6b7-36ad-4603-965c-d1d2475d899b.noindex",
+    "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c27dc6b7-36ad-4603-965c-d1d2475d899b.noindex",
+    "dev": "16777234",
+    "ino": "526213755",
+    "uid": "501",
+    "mode": 16832
+  },
+  "entries": [
+    {
+      "path": "",
+      "dev": "16777234",
+      "ino": "526213755",
+      "uid": "501",
+      "mode": 16832,
+      "ctimeNs": "1794065215079363466",
+      "kind": "directory"
+    },
+    {
+      "path": "bundle-inputs",
+      "dev": "16777234",
+      "ino": "526213757",
+      "uid": "501",
+      "mode": 16832,
+      "ctimeNs": "1794065215013057968",
+      "kind": "directory"
+    },
+    {
+      "path": "bundle-inputs/entry.mjs",
+      "dev": "16777234",
+      "ino": "526213761",
+      "uid": "501",
+      "mode": 33152,
+      "ctimeNs": "1794065215013092843",
+      "kind": "file",
+      "bytes": 2314,
+      "sha256": "3745f5daa83176d62feebf68d26baab1bc538b069ed0a2fb351c01c93c3f8868"
+    },
+    {
+      "path": "bundle-inputs/measure.mjs",
+      "dev": "16777234",
+      "ino": "526213760",
+      "uid": "501",
+      "mode": 33152,
+      "ctimeNs": "1794065215013022884",
+      "kind": "file",
+      "bytes": 4935,
+      "sha256": "cf43c8ace9a4cbc3bd114972c04a246b7428bba7ce1f18401fba794850f86543"
+    },
+    {
+      "path": "bundle-inputs/product-restore-timing.mjs",
+      "dev": "16777234",
+      "ino": "526213758",
+      "uid": "501",
+      "mode": 33152,
+      "ctimeNs": "1794065215012568381",
+      "kind": "file",
+      "bytes": 1229,
+      "sha256": "2441bcf457f587ddd120e369fd0272334d641c6e4ca1cf1d8081e59ecd5d724c"
+    },
+    {
+      "path": "bundle-inputs/user-raycast-desktop-menus.ts",
+      "dev": "16777234",
+      "ino": "526213759",
+      "uid": "501",
+      "mode": 33152,
+      "ctimeNs": "1794065215012890717",
+      "kind": "file",
+      "bytes": 8181,
+      "sha256": "eda6bbae370ae6d62ca70fe412d50773ba3b74b891f96c67e0d891535d74a80e"
+    },
+    {
+      "path": "bundle-metafile.json",
+      "dev": "16777234",
+      "ino": "526213763",
+      "uid": "501",
+      "mode": 33188,
+      "ctimeNs": "1794065215079423425",
+      "kind": "file",
+      "bytes": 93036,
+      "sha256": "1d10def2601727d1487bdba8464d3611d61747be3aa5e7421c2fc07a28bb5c0f"
+    },
+    {
+      "path": "restore.mjs",
+      "dev": "16777234",
+      "ino": "526213762",
+      "uid": "501",
+      "mode": 33152,
+      "ctimeNs": "1794065326263135224",
+      "kind": "file",
+      "bytes": 563091,
+      "sha256": "ff55fbd0b76c3dd7174ebba3fc3ba620e3f9ff807ccb11e20ff6ca3758ba6eb4"
+    }
+  ],
+  "totals": {
+    "files": 6,
+    "directories": 2,
+    "bytes": 672786,
+    "symlinks": 0
+  },
+  "sha256": "508389404b428f57362d1ac166105c8451e984bc9cecb8f299864427dea24472"
+}

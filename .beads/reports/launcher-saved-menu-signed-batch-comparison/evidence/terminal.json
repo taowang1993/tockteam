@@ -1,0 +1,848 @@
+{
+  "schema": "saved-menu-product-electron-terminal/v1",
+  "scope": {
+    "name": "saved-menu-product-electron-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-electron-launch-scope-01.json",
+    "bytes": 23134,
+    "sha256": "52f87d7d3c25d9e1c3760a965a3795b1e78ec264b2041276ca958bd2732b7f07",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526273406",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23134",
+      "mtimeNs": "1794065825546707389",
+      "ctimeNs": "1794065825546707389"
+    }
+  },
+  "claim": {
+    "name": "saved-menu-product-electron-launch-claim-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-electron-launch-claim-01.json",
+    "bytes": 1709,
+    "sha256": "e9d4553b224004c069726e87e5b91db11b51ab7897e133c075e64da1412cd73a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526273448",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1709",
+      "mtimeNs": "1794065960497824367",
+      "ctimeNs": "1794065960497824367"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-product-restore-supervision.noindex-FgEO9j/supervisor-result.json",
+    "bytes": 15674,
+    "sha256": "6441c259813ec2e859b8a2ab6b8f72c4d464922e375d258d68c0f69481fc2674",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526276190",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15674",
+      "mtimeNs": "1794066114492445332",
+      "ctimeNs": "1794066114492445332"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-DTYICn/result.json",
+    "bytes": 47206,
+    "sha256": "ddd702bfd12fec17dd4ddab7ba3979acb51804dacdce5f30f5c6b1c7b401c3af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "526276189",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47206",
+      "mtimeNs": "1794066114293829089",
+      "ctimeNs": "1794066114293829089"
+    }
+  },
+  "result": {
+    "comparison": {
+      "before": {
+        "restoreMs": 2073.364042,
+        "finalMs": 727.8170420000006,
+        "eventLoopGapMs": 785.1948750000001,
+        "closeMs": 7.388249999999971,
+        "checkedReadAndDigestMs": 523.4356659999976,
+        "publicationMs": 125.94312499999978
+      },
+      "after": {
+        "restoreMs": 1682.3198750000001,
+        "finalMs": 389.8919160000005,
+        "eventLoopGapMs": 445.4559170000002,
+        "closeMs": 6.292333000000326,
+        "nativeBatchMs": 147.60024900000008,
+        "publicationMs": 123.46512500000063
+      },
+      "identical64PlaceholderWires": true,
+      "finalImproved": true,
+      "gapImproved": true
+    },
+    "appStartedAt": "2026-11-07T15:40:22.585Z",
+    "appEndedAt": "2026-11-07T15:41:54.293Z",
+    "versions": {
+      "node": "24.15.0",
+      "acorn": "8.16.0",
+      "ada": "3.4.4",
+      "amaro": "1.1.8",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.3.1",
+      "merve": "1.2.2",
+      "modules": "146",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.0",
+      "openssl": "0.0.0",
+      "simdjson": "4.5.0",
+      "simdutf": "7.7.0",
+      "sqlite": "3.51.3",
+      "tz": "2025c",
+      "undici": "7.24.4",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "14.8.178.22-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "42.3.0",
+      "chrome": "148.0.7778.180"
+    },
+    "abiVersion": 6,
+    "arch": "arm64",
+    "appClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "workerClosed": {
+      "code": 0,
+      "signal": null
+    },
+    "appOwnedObservations": 39,
+    "supervisorObservations": 38,
+    "profileHadNoInstallationMarkers": true,
+    "coldPlaceholderOnly": true,
+    "handledDesktopIpcRejectionObserved": true,
+    "measurement": {
+      "restored": true,
+      "wallMs": 1682.3198750000001,
+      "closeLoopMs": 6.292333000000326,
+      "iconMs": [
+        0.9355420000001686,
+        0.734375,
+        0.7019999999993161,
+        0.6995000000006257,
+        0.6829999999999927,
+        0.6946250000000873,
+        0.6400000000003274,
+        0.6225409999997282,
+        0.712083000000348,
+        0.7073329999993803,
+        0.7082080000000133,
+        0.6647910000001502,
+        0.6121670000002268,
+        0.7026249999998981,
+        0.6754170000003796,
+        0.6693750000004002,
+        0.6792919999998048,
+        0.6720839999998134,
+        0.7026660000001357,
+        0.6948749999992287,
+        0.6553329999997004,
+        0.621791999999914,
+        0.6820419999994556,
+        0.6523340000003373,
+        0.6767499999996289,
+        0.6986249999999927,
+        0.7183340000001408,
+        0.668416999999863,
+        0.6944999999996071,
+        0.6485000000002401,
+        0.6495420000001104,
+        0.6095420000001468,
+        0.6496250000000146,
+        0.6978330000001733,
+        0.6109999999998763,
+        0.6257910000003903,
+        0.6862080000000788,
+        0.6447920000000522,
+        0.6273330000003625,
+        0.6385000000000218,
+        0.6440419999998994,
+        0.6105000000006839,
+        0.6305419999998776,
+        0.6030840000003082,
+        0.5957079999998314,
+        0.6805420000000595,
+        0.6347079999995913,
+        0.5924169999998412,
+        0.6455839999998716,
+        0.6237919999994119,
+        0.6505000000006476,
+        0.7082500000005894,
+        0.6779159999996409,
+        0.6729999999997744,
+        0.6422080000002097,
+        0.6342079999994894,
+        0.6302920000007362,
+        0.663749999999709,
+        0.6209159999998519,
+        0.6850410000006377,
+        0.6597499999998035,
+        0.6942090000002281,
+        0.6198750000003201,
+        0.6414159999994808
+      ],
+      "buttons": [
+        {
+          "title": "Saved benchmark-005",
+          "wireSha256": "5d1cc911241a897051c4c90b01786d2e663ab507e02141636925af17cfb196d3",
+          "constructorMs": 0.11433300000044255,
+          "updateMs": 4.008541999999579,
+          "closeMs": 0.25912499999958527,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-062",
+          "wireSha256": "18c4072a93862bfe98fc88f09b19aa78c0b3f19c44d37e0d6951519bf98852db",
+          "constructorMs": 0.08404200000040873,
+          "updateMs": 1.9991250000002765,
+          "closeMs": 0.12100000000009459,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-027",
+          "wireSha256": "285ec3c0ff1e89be6ca3adb37268461f05efc6bda075dd7e5124293d946fba6b",
+          "constructorMs": 0.045166999999310065,
+          "updateMs": 2.1669169999995574,
+          "closeMs": 0.09183299999949668,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-006",
+          "wireSha256": "677cb01797c3468014c40a00526375a3eb8b0f9e82ba17d7721047248b2ab844",
+          "constructorMs": 0.05520799999976589,
+          "updateMs": 1.9237080000002607,
+          "closeMs": 0.08779200000026322,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-016",
+          "wireSha256": "cd73f2cc6254a46866d8339bc81c3d8bb6bbd037721c008c13a076189855804e",
+          "constructorMs": 0.03208300000005693,
+          "updateMs": 1.8713749999997162,
+          "closeMs": 0.11824999999953434,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-034",
+          "wireSha256": "0bf17546c293685f9978cf8d8b05e0307222cfea36f56525eebbed2ce8004f80",
+          "constructorMs": 0.026875000000472937,
+          "updateMs": 1.7617920000002414,
+          "closeMs": 0.14058299999942392,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-059",
+          "wireSha256": "631007a773faa33c6c3cc48f17400f1be9b8fb08587923efac533ee87ddf67bd",
+          "constructorMs": 0.02712500000052387,
+          "updateMs": 1.7085419999993974,
+          "closeMs": 0.10208299999976589,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-057",
+          "wireSha256": "552fc7bf458b71520828b94ac01e35357deb237d76718fc8e9db5ab5e2c856e5",
+          "constructorMs": 0.038458999999420485,
+          "updateMs": 1.9078330000002097,
+          "closeMs": 0.0892920000005688,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-047",
+          "wireSha256": "3e74bb31284b99c1eae457d3f7dfc12a98b2ebee96afb5c769b323f74e8312ad",
+          "constructorMs": 0.04216600000017934,
+          "updateMs": 1.6780840000001263,
+          "closeMs": 0.09054100000048493,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-051",
+          "wireSha256": "98e7c422265ba4e2331d8d1f1d738d7db54643476849fbea6856304c1cb4e20c",
+          "constructorMs": 0.04100000000016735,
+          "updateMs": 1.6132090000000971,
+          "closeMs": 0.08854199999950652,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-003",
+          "wireSha256": "9fb06a2abff3fa5f84772e479a6ee040bedee1cc320fa00ac6a8dafdbd1c58ac",
+          "constructorMs": 0.03283300000020972,
+          "updateMs": 1.7754580000000715,
+          "closeMs": 0.08779099999992468,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-040",
+          "wireSha256": "8f0381e11282738724594cfc69abfa7a7b4ef0ed8580e01e25b6cc464ae8e3d7",
+          "constructorMs": 0.03962500000034197,
+          "updateMs": 1.933458999999857,
+          "closeMs": 0.08637499999986176,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-028",
+          "wireSha256": "79cb42ed0534eb2e6ec7b504e438ecd1ab3b1bd4de7d0e00bb8f8a178bef6941",
+          "constructorMs": 0.03258300000015879,
+          "updateMs": 1.8242079999999987,
+          "closeMs": 0.09112499999991996,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-036",
+          "wireSha256": "36096fcda4bf28d99d3566c095e13baeef172b1994ad4877c7e7a9cc2837996c",
+          "constructorMs": 0.0290419999992082,
+          "updateMs": 1.7778749999997672,
+          "closeMs": 0.08720799999991868,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-007",
+          "wireSha256": "47145b4b88c9bd8659a3c2f5957773142bb939e96bed734c50592469740f27b1",
+          "constructorMs": 0.028957999999875028,
+          "updateMs": 1.8860420000000886,
+          "closeMs": 0.07825000000048021,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-063",
+          "wireSha256": "984519847a58d2fa16a5db7b6e82d7c0eb7ed3d0166fe1525048173017ae0ac2",
+          "constructorMs": 0.043750000000727596,
+          "updateMs": 1.669332999999824,
+          "closeMs": 0.08279100000072503,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-046",
+          "wireSha256": "55d54a81694a184c6bc10bba251469d7d929376b113938ba64505fe2bc93e818",
+          "constructorMs": 0.03241700000035053,
+          "updateMs": 1.6462499999997817,
+          "closeMs": 0.08500000000003638,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-043",
+          "wireSha256": "bfaffd123a4bcb490a25178ed6727e1ad1d0594e828b663309307d293a10e0f2",
+          "constructorMs": 0.025000000000545697,
+          "updateMs": 1.5319580000004862,
+          "closeMs": 0.07879200000024866,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-018",
+          "wireSha256": "73170c167b6a367402d47f903fde397c851632864851b35eb7e2f9517b1cee83",
+          "constructorMs": 0.030082999999649473,
+          "updateMs": 1.7826670000004015,
+          "closeMs": 0.11095899999963876,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-041",
+          "wireSha256": "6fc2f0909cdb3840445a8651c44cf379abcfd66543f637ee24180579da49d4b9",
+          "constructorMs": 0.025209000000359083,
+          "updateMs": 1.5307919999995647,
+          "closeMs": 0.10750000000007276,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-030",
+          "wireSha256": "a9e3402c56be5393b2721e3f13d300d0c2fce79dbf5f59e1e2cfe995fa9dee58",
+          "constructorMs": 0.023584000000482774,
+          "updateMs": 1.5678749999997308,
+          "closeMs": 0.08208400000057736,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-035",
+          "wireSha256": "281fb696b6e685ba95d4e41f2ed02912b0ad7628ed3268f1989a4bc00322d50d",
+          "constructorMs": 0.02520899999944959,
+          "updateMs": 1.5410409999994954,
+          "closeMs": 0.08487500000046566,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-009",
+          "wireSha256": "87050778a5768633f3214b6deee077174f41a713fe73282f2d8bc62b55483df4",
+          "constructorMs": 0.020790999999917403,
+          "updateMs": 1.496874999999818,
+          "closeMs": 0.2015000000001237,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-021",
+          "wireSha256": "b6c4ce697856318f05c87e583280f12803cf629c8ea013131eb6416d1106e409",
+          "constructorMs": 0.028208000000631728,
+          "updateMs": 1.714916999999332,
+          "closeMs": 0.10316599999987375,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-012",
+          "wireSha256": "31abea8c0e2fa5dea751fb874e701f6e1bf2bd3a338577656e1dd0942288b934",
+          "constructorMs": 0.02087500000016007,
+          "updateMs": 1.5405000000000655,
+          "closeMs": 0.12075000000004366,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-017",
+          "wireSha256": "d2e67afc2aeb80eee8047671063073130b269ad45f228199f61cb40686c21e7e",
+          "constructorMs": 0.02699999999913416,
+          "updateMs": 1.5310420000005251,
+          "closeMs": 0.09458300000005693,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-058",
+          "wireSha256": "6a5f8af98e927f372ed3e3ab6882f61d69a08e76c32429a900fbf43fce90033f",
+          "constructorMs": 0.032791000000543136,
+          "updateMs": 1.6221250000007785,
+          "closeMs": 0.08887500000037107,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-037",
+          "wireSha256": "b5ba3009ed7a19b2b9ef2d051125626eed1adde36332842d215f7b84fbe26d4b",
+          "constructorMs": 0.029708000000027823,
+          "updateMs": 1.7038330000004862,
+          "closeMs": 0.07858399999986432,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-026",
+          "wireSha256": "aa7cffefda31fd29423ee390b2efaa222cd181230f247c10968d750e2a0b78f8",
+          "constructorMs": 0.046542000000044936,
+          "updateMs": 1.7772500000000946,
+          "closeMs": 0.08062499999959982,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-008",
+          "wireSha256": "d368be80c2a2d3fe0fae8c818cc430af3f0dd75c801d09272d6143a7661e01c4",
+          "constructorMs": 0.04549999999926513,
+          "updateMs": 1.8699159999996482,
+          "closeMs": 0.07999999999992724,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-000",
+          "wireSha256": "84d745b13ccaa6672034821b607759217c8c5f3d48c318dac124eb27c9fae6a8",
+          "constructorMs": 0.04100000000016735,
+          "updateMs": 1.8182080000005953,
+          "closeMs": 0.08245900000019901,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-049",
+          "wireSha256": "ffa14e7f5196de1d4d6d704385fea0b751a7962a3fc872789f4eaa2082175b7f",
+          "constructorMs": 0.04516700000021956,
+          "updateMs": 2.1654579999994894,
+          "closeMs": 0.08266699999967386,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-045",
+          "wireSha256": "0a732be828122e6317bb84c5f2c976488a7efa587b7d7b18c823cf6e94ad8d74",
+          "constructorMs": 0.06924999999955617,
+          "updateMs": 2.096958000000086,
+          "closeMs": 0.08541700000023411,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-056",
+          "wireSha256": "38c42b425b9cd6bf1135e91d8cfaf7e0fbdcdd156cece9817aba5bdc6d99550e",
+          "constructorMs": 0.0562499999996362,
+          "updateMs": 1.740458999999646,
+          "closeMs": 0.11458399999992253,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-038",
+          "wireSha256": "32feb91f4e25acf2f240bd55f3f7498fc681689e83ee40f9dee17da024320f2e",
+          "constructorMs": 0.04579199999989214,
+          "updateMs": 1.781207999999424,
+          "closeMs": 0.15020800000002055,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-004",
+          "wireSha256": "0b317610b79c420326f9dda95353f48bdfba98737d12a45036fc4b6f97122333",
+          "constructorMs": 0.04929199999969569,
+          "updateMs": 1.8797089999998207,
+          "closeMs": 0.1392919999998412,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-032",
+          "wireSha256": "a39c099df03ac658bef01db1367d48201a563bb912d9444fd9dcd2b320084fa5",
+          "constructorMs": 0.03933400000005349,
+          "updateMs": 1.8595829999994749,
+          "closeMs": 0.09116699999958655,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-033",
+          "wireSha256": "c35fd9a4aaff59c4f45f4b8846f8731774973443797cd2c268616d4129d2c52e",
+          "constructorMs": 0.04675000000042928,
+          "updateMs": 1.8220830000000205,
+          "closeMs": 0.2684580000004644,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-019",
+          "wireSha256": "90a517cae659518c7350bb565aeab33698b84d61a2cda355b3a9f6f5e5a7e8d7",
+          "constructorMs": 0.04345900000043912,
+          "updateMs": 1.7454999999999927,
+          "closeMs": 0.13774999999986903,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-023",
+          "wireSha256": "11cd6127a1f85234698ee1f0724dcf83ce839db1020b0040fc60a54091fbc549",
+          "constructorMs": 0.0398750000003929,
+          "updateMs": 1.7684580000004644,
+          "closeMs": 0.13695800000004965,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-029",
+          "wireSha256": "d6b0c2b0f846b7f0080a8a1f36cdd4343707ea5450de063069dc4966a0c6160c",
+          "constructorMs": 0.035834000000249944,
+          "updateMs": 1.7605419999999867,
+          "closeMs": 0.09395899999981339,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-048",
+          "wireSha256": "c91f19d3e84fc2212c8b037c6f478422fe619b2888e315f971147119155570e2",
+          "constructorMs": 0.05012499999975262,
+          "updateMs": 1.8471659999995609,
+          "closeMs": 0.08487499999955617,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-050",
+          "wireSha256": "443b3ea209656107699176dd72f5e1ced3c0e87a122104502d8db9303a366e88",
+          "constructorMs": 0.043333000000529864,
+          "updateMs": 1.7874160000001211,
+          "closeMs": 0.0812499999992724,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-001",
+          "wireSha256": "37383d504b80e0ed51258039f1a212d3ac4e7c10329e1152c92315eb20dd4fad",
+          "constructorMs": 0.04570899999998801,
+          "updateMs": 1.855916999999863,
+          "closeMs": 0.09879100000034668,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-025",
+          "wireSha256": "701dcdd4f41fd6af9b9665bb7b12ba75d77cb124cd6b660d3d8af729fec39eaa",
+          "constructorMs": 0.04470799999944575,
+          "updateMs": 1.8401249999997162,
+          "closeMs": 0.08470799999940937,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-011",
+          "wireSha256": "2f68b989be501b7f8f41b1fb62486420f051fd345c0c68b50c1d69dc3b17c4b2",
+          "constructorMs": 0.04637499999989814,
+          "updateMs": 1.7101670000001832,
+          "closeMs": 0.0830839999998716,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-054",
+          "wireSha256": "8b3340fe0d60e5c5ea2dc88fd6da4c5e151f8e4c8fa064802b6238a377bd1666",
+          "constructorMs": 0.04250000000047294,
+          "updateMs": 1.8595420000001468,
+          "closeMs": 0.10683400000016263,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-060",
+          "wireSha256": "d8862dc758baa0c37e940e6c30f8c6d716c637bda52080fcd1a9875bb9592150",
+          "constructorMs": 0.042792000000190455,
+          "updateMs": 1.7832909999997355,
+          "closeMs": 0.06445799999983137,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-061",
+          "wireSha256": "b57ce424fe0c8954fb92a0ad193c7b2466e5b9d4b8be3f0da34475724bf174a0",
+          "constructorMs": 0.05145799999991141,
+          "updateMs": 2.121458999999959,
+          "closeMs": 0.06425000000035652,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-022",
+          "wireSha256": "b78f8157d83892a1e0a9f68f3df1484f5420ac606e625acd5d33f8cdfdc95589",
+          "constructorMs": 0.056375000000116415,
+          "updateMs": 1.77350000000024,
+          "closeMs": 0.06316700000024866,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-042",
+          "wireSha256": "31583d98f49b96a4d88d548d0014aa0309ee9568cce1e434ca1ae1a8bfff303f",
+          "constructorMs": 0.03816599999936443,
+          "updateMs": 1.9271669999998267,
+          "closeMs": 0.06149999999979627,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-055",
+          "wireSha256": "9e8d56572b245327843879fb797feb20eaacd64edabea0c256964db534e22107",
+          "constructorMs": 0.0402909999993426,
+          "updateMs": 1.8866669999997612,
+          "closeMs": 0.06166699999994307,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-010",
+          "wireSha256": "b513722049464bdc99c15afbed10c533196b0690b513a78bc2d3cc1e48af44e7",
+          "constructorMs": 0.037417000000459666,
+          "updateMs": 1.682332999999744,
+          "closeMs": 0.06237499999951979,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-020",
+          "wireSha256": "91d4e96f66e253e842d4f90b5559734e45ce4f7e352834511fe0de8b2908dc81",
+          "constructorMs": 0.03374999999959982,
+          "updateMs": 1.7697909999997137,
+          "closeMs": 0.061208000000078755,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-015",
+          "wireSha256": "8b68d880afed81b56a51079a8ad8508c500f194d1c48ad624b7693ec78e2467d",
+          "constructorMs": 0.04554199999984121,
+          "updateMs": 1.8969999999999345,
+          "closeMs": 0.06116699999984121,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-044",
+          "wireSha256": "8fa6c9f597c026c17b89bc7dcfb75707b97f52346a54922176fe8e33db771397",
+          "constructorMs": 0.044499999999970896,
+          "updateMs": 1.7680829999999332,
+          "closeMs": 0.05841599999985192,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-053",
+          "wireSha256": "d4633114c02f10ae2f9fd0cbf6d860d17d532dc6fa648b166dae7813d1c15a9f",
+          "constructorMs": 0.038667000000714324,
+          "updateMs": 1.7852090000005774,
+          "closeMs": 0.052665999999589985,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-024",
+          "wireSha256": "768368eebe7a1f875043a01b06d279e86bbfa6f3942a6f30498084e4a2e1aaca",
+          "constructorMs": 0.03999999999996362,
+          "updateMs": 1.763332999999875,
+          "closeMs": 0.05495900000005349,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-013",
+          "wireSha256": "c8b8971b0363afbc104934c78b19e74d3bf3403ca80029b00bdb931ecfd830a3",
+          "constructorMs": 0.042000000000371074,
+          "updateMs": 2.128250000000662,
+          "closeMs": 0.05362499999955617,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-052",
+          "wireSha256": "a8ab85802604411dc7cb6e63bcd8182404db34a7d5b13c1ae1c07130400f9e62",
+          "constructorMs": 0.04304200000024139,
+          "updateMs": 2.205500000000029,
+          "closeMs": 0.05333299999983865,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-039",
+          "wireSha256": "1a38250f907fbf9cf2304beb4299753fe1db597a2c9aab14318619195236dc71",
+          "constructorMs": 0.0507499999994252,
+          "updateMs": 2.1218339999995806,
+          "closeMs": 0.059333000000151515,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-014",
+          "wireSha256": "c4e7abed28f062cd04cafb1e18cad5a91cc4a896479ff4083aab9c031e85a6cf",
+          "constructorMs": 0.0365830000000642,
+          "updateMs": 2.00591600000007,
+          "closeMs": 0.05983399999968242,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-002",
+          "wireSha256": "184641b1f7af961007f7ab02e0618c0ac06ec0dba63b579a9316d18b68f7e020",
+          "constructorMs": 0.04770900000039546,
+          "updateMs": 1.8181249999997817,
+          "closeMs": 0.11804099999972095,
+          "closeAttempts": 1
+        },
+        {
+          "title": "Saved benchmark-031",
+          "wireSha256": "b044ff424ed6b35751fec80d25e182ae26548a96b2c72fdb4045fb78b9580478",
+          "constructorMs": 0.0378340000006574,
+          "updateMs": 1.8363749999998618,
+          "closeMs": 0.08554100000037579,
+          "closeAttempts": 1
+        }
+      ],
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "maxEventLoopGapThroughTeardownMs": 445.4559170000002,
+      "initialTimerLatenessMs": 0.1029579999994894,
+      "timing": {
+        "finalMs": 389.8919160000005,
+        "publicationMs": 123.46512500000063,
+        "checkedBeforePublicationMs": 266.42679099999987,
+        "nativeBatchMs": 147.60024900000008,
+        "nativeBatches": [
+          {
+            "jobs": 8,
+            "ms": 21.142291000000114
+          },
+          {
+            "jobs": 8,
+            "ms": 18.095416000000114
+          },
+          {
+            "jobs": 8,
+            "ms": 17.968041000000085
+          },
+          {
+            "jobs": 8,
+            "ms": 17.916125000000648
+          },
+          {
+            "jobs": 8,
+            "ms": 18.092916999999943
+          },
+          {
+            "jobs": 8,
+            "ms": 18.27954199999931
+          },
+          {
+            "jobs": 8,
+            "ms": 18.194666999999754
+          },
+          {
+            "jobs": 8,
+            "ms": 17.91125000000011
+          }
+        ]
+      },
+      "resources": [
+        {
+          "stage": "before-restore",
+          "availableMemory": 14320058368,
+          "constrainedMemory": 0,
+          "freeMemory": 14320058368,
+          "totalMemory": 68719476736,
+          "rss": 363298816,
+          "heapTotal": 98648064,
+          "heapUsed": 37636076,
+          "external": 10810828,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 430666043392,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "before-native-create",
+          "availableMemory": 13383106560,
+          "constrainedMemory": 0,
+          "freeMemory": 13381943296,
+          "totalMemory": 68719476736,
+          "rss": 410664960,
+          "heapTotal": 115916800,
+          "heapUsed": 69007180,
+          "external": 20801077,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 430665199616,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        },
+        {
+          "stage": "after-teardown",
+          "availableMemory": 13381746688,
+          "constrainedMemory": 0,
+          "freeMemory": 13381746688,
+          "totalMemory": 68719476736,
+          "rss": 413040640,
+          "heapTotal": 115916800,
+          "heapUsed": 70956300,
+          "external": 20803597,
+          "arrayBuffers": 0,
+          "diskFreeBytes": 430665129984,
+          "constrainedMemoryState": "unknown-zero",
+          "promiseObservation": "not-a-promise",
+          "passed": true,
+          "issues": ""
+        }
+      ]
+    }
+  },
+  "removals": [
+    {
+      "role": "roster",
+      "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-75ef22d4-6bd8-44da-b7e5-c3b14c301589.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "0bde4345a25631d749aa5482e7a7f5a4cf3d4f547c8a4a3fa33aaaef7c13a7fb",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    {
+      "role": "module",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c27dc6b7-36ad-4603-965c-d1d2475d899b.noindex",
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "508389404b428f57362d1ac166105c8451e984bc9cecb8f299864427dea24472",
+      "files": 6,
+      "directories": 2,
+      "bytes": 672786,
+      "symlinks": 0
+    }
+  ],
+  "cleanupErrors": [],
+  "passed": true,
+  "endedAt": "2026-11-07T15:41:59.491Z",
+  "wholeGoalComplete": false
+}

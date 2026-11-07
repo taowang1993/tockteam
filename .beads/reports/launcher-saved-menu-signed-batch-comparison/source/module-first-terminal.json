@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "chunk_id": "00fcc1",
+    "wall_time_seconds": 0.05593825,
+    "exit_code": 1,
+    "original_token_count": 251,
+    "output": "{\"phase\":\"product-proof-owned-roots\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c27dc6b7-36ad-4603-965c-d1d2475d899b.noindex\",\"roster\":\"/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-75ef22d4-6bd8-44da-b7e5-c3b14c301589.noindex\",\"rosterIdentity\":{\"path\":\"/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-75ef22d4-6bd8-44da-b7e5-c3b14c301589.noindex\",\"dev\":16777234,\"ino\":526213756,\"uid\":501,\"mode\":16832}}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Unrecognized proof input\n    at file:///Users/taowang/projects/tockteam/[eval1]:182:9\n    at Array.map (<anonymous>)\n    at file:///Users/taowang/projects/tockteam/[eval1]:179:43\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "owner": {
+    "phase": "product-proof-owned-roots",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-c27dc6b7-36ad-4603-965c-d1d2475d899b.noindex",
+    "roster": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-75ef22d4-6bd8-44da-b7e5-c3b14c301589.noindex",
+    "rosterIdentity": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-75ef22d4-6bd8-44da-b7e5-c3b14c301589.noindex",
+      "dev": 16777234,
+      "ino": 526213756,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "graph": {
+    "count": 124,
+    "extras": [
+      "/Users/taowang/projects/tockteam/plugins/skins/src/skin-ids.ts",
+      "/Users/taowang/projects/tockteam/plugins/skins/src/skins.ts"
+    ],
+    "outputs": [
+      "restore.mjs"
+    ]
+  },
+  "compiledBeforeAssertion": true
+}
