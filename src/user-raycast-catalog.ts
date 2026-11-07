@@ -3,6 +3,7 @@ import { lstatSync, mkdirSync, opendirSync, readdirSync, renameSync, rmdirSync, 
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { atomicWrite } from './launcher-persistence.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
+import { USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT, type UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
 import { isUserRaycastCreatorName } from './user-raycast-environment.ts'
 import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity, type UserRaycastInventoryOptions, type UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
 import { canonicalSupportRoot, directoryIdentity } from './user-raycast-owned-directory.ts'
@@ -172,6 +173,28 @@ export class UserRaycastInstallCatalog {
     const snapshot = this.installation(id).savedMenuSnapshot()
     if (snapshot) this.assertNamespace(id, snapshot)
     return snapshot
+  }
+  /** Synchronous final reads preserve ordered ownership and namespace errors. */
+  *finalSavedMenuSnapshots(ids: readonly string[], readBatch?: UserRaycastSavedMenuBatchReader): Generator<SavedMenuEntry> {
+    if (ids.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu installations')
+    if (!readBatch) {
+      for (const id of ids) {
+        const snapshot = this.savedMenuSnapshot(id)
+        yield snapshot ? { id, snapshot } : { id }
+      }
+      return
+    }
+    const members = ids.map(id => {
+      try { return { id, install: this.installation(id) } }
+      catch (error) { return { id, error } }
+    })
+    const snapshots = UserRaycastInstall.savedMenuSnapshots(members.map(member => member.install), readBatch)
+    for (const [index, member] of members.entries()) {
+      if ('error' in member) throw member.error
+      const snapshot = snapshots[index]
+      if (snapshot) this.assertNamespace(member.id, snapshot)
+      yield snapshot ? { id: member.id, snapshot } : { id: member.id }
+    }
   }
   private *entryIds(requireOwned = false): Generator<string> {
     const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])]

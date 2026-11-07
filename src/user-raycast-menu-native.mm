@@ -8,6 +8,7 @@
 #include "user-raycast-menu-artwork.h"
 #include "user-raycast-menu-svg-draw.h"
 #include "user-raycast-menu-reconcile.h"
+#include "user-raycast-menu-bundle-native.h"
 #include "launcher-symbol-native.h"
 
 static const size_t WireBytes = 2 * 1024 * 1024;
@@ -459,6 +460,7 @@ NAPI_MODULE_INIT() {
   napi_value factory, version;
   if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, nullptr, &factory) != napi_ok || napi_set_named_property(env, exports, "create", factory) != napi_ok
     || napi_create_int32(env, 6, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok
-    || !TockTeamLauncherSymbol::install(env, exports)) return nullptr;
+    || !TockTeamLauncherSymbol::install(env, exports)
+    || !TockTeamSavedMenuBundle::install(env, exports)) return nullptr;
   return exports;
 }

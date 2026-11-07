@@ -56,7 +56,7 @@ import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection 
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
-import { createUserRaycastMacMenu } from './user-raycast-mac-menu.ts'
+import { createUserRaycastMacMenu, readUserRaycastMacMenuBatch } from './user-raycast-mac-menu.ts'
 import { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'
 import { createUserRaycastDesktopAlerts, type UserRaycastAlertWindow } from './user-raycast-desktop-alert.ts'
 import { createUserRaycastDesktopWindowCloser } from './user-raycast-desktop-window.ts'
@@ -2707,9 +2707,11 @@ function initializeLauncher(): void {
       }),
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
+    const menuNativePath = join(trustedCandidateRoot, 'user-raycast', 'menu-native.node')
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
       catalog: userRaycastCatalog,
-      createNative: (click, tracking) => createUserRaycastMacMenu(join(trustedCandidateRoot, 'user-raycast', 'menu-native.node'), click, tracking),
+      readSavedMenuBatch: jobs => process.platform === 'darwin' ? readUserRaycastMacMenuBatch(menuNativePath, jobs) : undefined,
+      createNative: (click, tracking) => createUserRaycastMacMenu(menuNativePath, click, tracking),
       icon: bytes => {
         const image = nativeImage.createFromBuffer(bytes).resize({ width: 36, height: 36 })
         if (image.isEmpty()) throw new Error('Approved menu icon is invalid')

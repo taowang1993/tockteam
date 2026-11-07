@@ -41,6 +41,22 @@ async function installed(t: TestContext, options: { command?: string; buttonTitl
   return { ...f, install: applied.install, candidate, id: applied.id }
 }
 
+async function addInstalled(catalog: UserRaycastInstallCatalog, root: string, name: string, buttonTitle: string) {
+  const source = join(root, `source-${name}`)
+  mkdirSync(source)
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name, author: 'Fixture Author', title: `Menu ${name}`, commands: [
+    { name: 'run', mode: 'menu-bar', arguments: [{ name: 'query', type: 'text', required: true }] },
+  ] }))
+  writeFileSync(join(source, 'run.js'), "throw Error('Cold menu restoration must not import command code')")
+  writeFileSync(join(source, 'icon.png'), readFileSync('assets/icon.png'))
+  const candidate = await catalog.prepare(source, 'run'), applied = await catalog.approve(candidate.digest)
+  applied.install.enable()
+  const launch = { arguments: { query: `Saved query ${name}` } }
+  applied.install.activateMenu('run', launch, candidate.digest)
+  applied.install.updateMenuButton(candidate.extensionId, 'run', candidate.digest, launch, button(`Saved ${buttonTitle}`))
+  return { id: applied.id, install: applied.install, candidate }
+}
+
 type NativeRecord = { click: UserRaycastMacMenuClick; tracking: UserRaycastMacMenuTracking; snapshots: UserRaycastMacMenuSnapshot[]; closes: number; failClose: boolean }
 function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]> = {}) {
   const natives: NativeRecord[] = [], opens: Array<{ install: UserRaycastInstall; command: string; digest: string; saved: unknown }> = [], sends: unknown[] = [], errors: Error[] = [], tracks: unknown[] = []
@@ -50,6 +66,145 @@ function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<t
   }, icon: bytes => bytes, open: async (target, saved) => { opens.push({ install: target.install, command: target.command, digest: target.digest, saved }) },
   send: (_owner, event) => { sends.push(event) }, onTracking: (_owner, sessionId, open) => tracks.push([sessionId, open]), onError: error => errors.push(error), ...extras })
   return { menus, natives, opens, sends, errors, tracks }
+}
+
+test('readSavedMenuBatch joins two restore snapshots before same-turn publication', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const bundles = [first, second]
+  let view!: ReturnType<typeof roster>
+  let calls = 0, jobsSeen: readonly SavedMenuBatchJob[] | undefined
+  const nativeCounts: number[] = []
+  let microtaskTitles: string[] | undefined
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    calls++
+    jobsSeen = jobs
+    nativeCounts.push(view.natives.length)
+    const outputs = jobs.map(job => batchOutput(job, bundles))
+    nativeCounts.push(view.natives.length)
+    queueMicrotask(() => { microtaskTitles = view.natives.map(record => record.snapshots.at(-1)?.title ?? '').sort() })
+    return outputs
+  } }
+  view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), true)
+  assert.equal(calls, 1, 'The optional Host batch reader must receive both restore jobs once')
+  assert.ok(jobsSeen)
+  assert.equal(jobsSeen.length, 2)
+  const orderedIds = jobsSeen.map(job => bundles.find(bundle => job[1].some(file => file[0] === join(bundle.install.runtimeDir()!, 'package.json')))?.id)
+  assert.deepEqual(orderedIds, bundles.map(bundle => bundle.id).sort(), 'Batch jobs preserve catalog discovery order')
+  assert.deepEqual(nativeCounts, [0, 0], 'No native controller is allocated while the batch port is running')
+  assert.deepEqual(view.natives.map(record => record.snapshots.at(-1)?.title).sort(), ['Saved Batch One', 'Saved Batch Two'])
+  assert.deepEqual(microtaskTitles, ['Saved Batch One', 'Saved Batch Two'], 'The queued microtask observes the complete published batch')
+  assert.deepEqual(view.natives.map(record => record.closes), [0, 0])
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+  view.menus.close()
+  assert.deepEqual(view.natives.map(record => record.closes), [1, 1])
+})
+
+test('readSavedMenuBatch rejects the whole restore when one entry fails', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const bundles = [first, second]
+  let view!: ReturnType<typeof roster>
+  let calls = 0
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    calls++
+    const outputs = jobs.map(job => batchOutput(job, bundles)) as Array<readonly [string, Buffer, Buffer] | undefined>
+    assert.equal(outputs.length, 2)
+    outputs[1] = undefined
+    assert.equal(view.natives.length, 0)
+    return outputs
+  } }
+  view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), false, 'A failed authenticated batch entry refuses all native publication')
+  assert.equal(calls, 1)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+})
+
+test('readSavedMenuBatch rechecks an earlier file revision after the batch joins', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const bundles = [first, second]
+  let changed = false
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    const results = jobs.map(job => batchOutput(job, bundles))
+    const path = jobs[0]?.[1].find(([file]) => file.endsWith('/run.js'))?.[0]
+    assert.ok(path)
+    const directory = join(path, '..'), before = fs.lstatSync(directory, { bigint: true })
+    const body = readFileSync(path)
+    body[0] = body[0]! ^ 1
+    writeFileSync(path, body, { flag: 'r+' })
+    const after = fs.lstatSync(directory, { bigint: true })
+    assert.equal(before.mtimeNs, after.mtimeNs, 'The in-place file edit leaves the directory revision intact')
+    assert.equal(before.ctimeNs, after.ctimeNs)
+    changed = true
+    return results
+  } }
+  const view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), false, 'A late same-size file edit refuses the authenticated batch')
+  assert.equal(changed, true)
+  assert.deepEqual(view.natives, [])
+  assert.deepEqual(view.errors, [])
+})
+
+test('readSavedMenuBatch rechecks the first group after later groups join', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' }), bundles = [first]
+  for (let index = 1; index < 10; index++) {
+    bundles.push({ ...first, ...await addInstalled(first.catalog, first.root, `menu-fixture-${index}`, `Batch ${index}`) })
+  }
+  const groupSizes: number[] = []
+  let earlierPath: string | undefined
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    const results = jobs.map(job => batchOutput(job, bundles))
+    groupSizes.push(jobs.length)
+    if (groupSizes.length === 1) {
+      earlierPath = jobs[0]?.[1].find(([file]) => file.endsWith('/run.js'))?.[0]
+      assert.ok(earlierPath)
+    } else {
+      assert.ok(earlierPath)
+      const body = readFileSync(earlierPath)
+      body[0] = body[0]! ^ 1
+      writeFileSync(earlierPath, body, { flag: 'r+' })
+    }
+    return results
+  } }
+  const view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), false, 'An edit during a later group invalidates an earlier group')
+  assert.deepEqual(groupSizes, [8, 2])
+  assert.deepEqual(view.natives, [])
+  assert.deepEqual(view.errors, [])
+})
+
+type SavedMenuBatchFile = readonly [path: string, frame: string, dev: bigint, ino: bigint, mode: bigint, size: bigint, mtimeNs: bigint, ctimeNs: bigint, retain: 0 | 1 | 2]
+type SavedMenuBatchJob = readonly [executable: boolean, files: readonly SavedMenuBatchFile[]]
+type SavedMenuBatchResult = readonly (readonly [digest: string, manifest: Buffer, icon: Buffer] | undefined)[] | undefined
+type SavedMenuBatchPort = Readonly<{ readSavedMenuBatch(jobs: readonly SavedMenuBatchJob[]): SavedMenuBatchResult }>
+
+function batchOutput(job: SavedMenuBatchJob, bundles: readonly Awaited<ReturnType<typeof addInstalled>>[]) {
+  const bundle = bundles.find(entry => job[1].some(file => file[0] === join(entry.install.runtimeDir()!, 'package.json')))
+  assert.ok(bundle, 'Each batch job must identify one approved current install')
+  const runtime = bundle.install.runtimeDir()
+  assert.ok(runtime)
+  const manifest = job[1].find(file => file[0] === join(runtime, 'package.json'))
+  const icon = job[1].find(file => file[0] === join(runtime, 'icon.png'))
+  assert.ok(manifest && icon, 'The batch input must bind manifest and icon paths')
+  assert.equal(manifest[8], 1)
+  assert.equal(icon[8], 2)
+  assert.ok(job[1].some(file => file[0] === join(runtime, 'run.js') && file[8] === 0))
+  return [bundle.candidate.digest, readFileSync(manifest[0]), readFileSync(icon[0])] as const
 }
 
 type CurrentRead = { generation: number; requestedLength: number; viewBytes: number; backingBytes: number; bytesRead: number }

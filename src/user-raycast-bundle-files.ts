@@ -8,8 +8,12 @@ import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
 const MAX_FILES = 128
 // Every file can have a distinct path at the depth limit.
 export const USER_RAYCAST_BUNDLE_LIMITS = Object.freeze({ files: MAX_FILES, entries: MAX_FILES * 9, bytes: 16 * 1024 * 1024 })
+export const USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT = 64
+const nativeBatchLimit = 8
 const selectionLimit = 4096
 const chunkLimit = 256 * 1024
+const manifestLimit = 128n * 1024n
+const iconLimit = 1024n * 1024n
 
 type Stat = Stats | BigIntStats
 
@@ -84,11 +88,23 @@ export function digestFiles(files: Map<string, Buffer>): string {
 
 type CandidateMetadata = 'package.json' | 'icon.png'
 export type UserRaycastCandidateFiles = Readonly<{ has(path: string): boolean; get(path: CandidateMetadata): Buffer | undefined }>
+export type UserRaycastSavedMenuBundle = Readonly<{ files: UserRaycastCandidateFiles; selection?: Buffer; digest: string }>
+type RetainedFile = 0 | 1 | 2
+type NativeFilePlan = readonly [path: string, frame: string, dev: bigint, ino: bigint, mode: bigint, size: bigint, mtimeNs: bigint, ctimeNs: bigint, retain: RetainedFile]
+type NativeJob = readonly [executable: boolean, files: readonly NativeFilePlan[]]
+type NativeResult = readonly [digest: string, manifest: Buffer, icon: Buffer]
+/** An absent bridge returns undefined. An individual undefined slot is a failed read. */
+export type UserRaycastSavedMenuBatchReader = (jobs: readonly NativeJob[]) => readonly (NativeResult | undefined)[] | undefined
 type FilePlan = Readonly<{ path: string; stat: BigIntStats }>
 const ownsExecute = (stat: BigIntStats): boolean => (stat.mode & 0o100n) !== 0n
 
-/** Fresh cold-menu data retains metadata and names, while hashing every bundle byte. */
-export function readSavedMenuBundle(directory: string): Readonly<{ files: UserRaycastCandidateFiles; selection?: Buffer; digest: string }> {
+function retainedFile(name: string, stat: BigIntStats): RetainedFile {
+  if (name === 'package.json' && stat.size <= manifestLimit) return 1
+  if (name === 'icon.png' && stat.size <= iconLimit) return 2
+  return 0
+}
+
+function planSavedMenuBundle(directory: string) {
   const limits = USER_RAYCAST_BUNDLE_LIMITS, plan = new Map<string, FilePlan>(), directories: FilePlan[] = []
   let total = 0, largestBody = 0
   walkBundleFiles(directory, limits.entries, path => lstatSync(path, { bigint: true }), (name, path, stat) => {
@@ -98,31 +114,115 @@ export function readSavedMenuBundle(directory: string): Readonly<{ files: UserRa
     const size = Number(stat.size)
     total += size
     plan.set(name, { path, stat })
-    if (name !== 'selection.json' && name !== 'package.json' && name !== 'icon.png') largestBody = Math.max(largestBody, size)
+    if (name !== 'selection.json' && !retainedFile(name, stat)) largestBody = Math.max(largestBody, size)
   }, (path, stat) => directories.push({ path, stat }))
 
   // The stored selection is read and checked, but is outside the approved bundle digest.
   const selectionFile = plan.get('selection.json')
   plan.delete('selection.json')
-  const executable = [...plan.values()].some(({ stat }) => ownsExecute(stat)), hash = startBundleDigest(executable)
-  const scratch = Buffer.alloc(Math.min(chunkLimit, largestBody))
-  const metadata = new Map<CandidateMetadata, Buffer>()
-  for (const [name, { path, stat }] of [...plan].sort(([left], [right]) => comparePaths(left, right))) {
-    const size = Number(stat.size), frame = frameBundleFile(name, size, executable, ownsExecute(stat))
-    if (name === 'package.json' || name === 'icon.png') {
-      const { bytes } = readTrustedRaycastFileSnapshot(path, size, stat)
-      hash.update(frame).update(bytes)
-      metadata.set(name, bytes)
-    } else hashTrustedRaycastFileSnapshot(path, stat, scratch, hash, frame)
-  }
+  const executable = [...plan.values()].some(({ stat }) => ownsExecute(stat))
+  const frames = [...plan].sort(([left], [right]) => comparePaths(left, right)).map(([name, { path, stat }]) => ({
+    path, stat, frame: frameBundleFile(name, Number(stat.size), executable, ownsExecute(stat)), retain: retainedFile(name, stat),
+  }))
+  return { plan, directories, selectionFile, largestBody, executable, frames }
+}
+type BundlePlan = ReturnType<typeof planSavedMenuBundle>
+type BundleBytes = Readonly<{ get: UserRaycastCandidateFiles['get']; digest: string }>
+
+function currentEntry({ path, stat }: FilePlan): boolean {
+  const current = lstatSync(path, { bigint: true })
+  return current.dev === stat.dev && current.ino === stat.ino && current.mode === stat.mode && current.size === stat.size
+    && current.mtimeNs === stat.mtimeNs && current.ctimeNs === stat.ctimeNs
+}
+function completeBundle({ plan, directories, selectionFile }: BundlePlan, { get, digest }: BundleBytes): UserRaycastSavedMenuBundle {
   const selection = selectionFile && readTrustedRaycastFileSnapshot(selectionFile.path, selectionLimit, selectionFile.stat).bytes
   // File checks bind the bytes to their descriptors. Recheck the directory namespace
   // too, so a new leaf added after enumeration cannot be omitted from approval.
-  for (const { path, stat } of directories) {
-    const current = lstatSync(path, { bigint: true })
-    if (!current.isDirectory() || current.dev !== stat.dev || current.ino !== stat.ino || current.mode !== stat.mode
-      || current.mtimeNs !== stat.mtimeNs || current.ctimeNs !== stat.ctimeNs) throw new Error('Extension directory changed while reading')
+  if (!directories.every(currentEntry)) throw new Error('Extension directory changed while reading')
+  const files = Object.freeze({ has: (path: string) => plan.has(path), get })
+  return { files, ...(selection ? { selection } : {}), digest }
+}
+
+function readPlannedBytes(plan: BundlePlan): BundleBytes {
+  const hash = startBundleDigest(plan.executable)
+  const scratch = Buffer.alloc(Math.min(chunkLimit, plan.largestBody))
+  const metadata = new Map<CandidateMetadata, Buffer>()
+  for (const { path, stat, frame, retain } of plan.frames) {
+    if (retain) {
+      const { bytes } = readTrustedRaycastFileSnapshot(path, Number(stat.size), stat)
+      hash.update(frame).update(bytes)
+      metadata.set(retain === 1 ? 'package.json' : 'icon.png', bytes)
+    } else hashTrustedRaycastFileSnapshot(path, stat, scratch, hash, frame)
   }
-  const files = Object.freeze({ has: (path: string) => plan.has(path), get: (path: CandidateMetadata) => metadata.get(path) })
-  return { files, ...(selection ? { selection } : {}), digest: hash.digest('hex') }
+  return { get: path => metadata.get(path), digest: hash.digest('hex') }
+}
+
+/** Fresh cold-menu data retains metadata and names, while hashing every bundle byte. */
+export function readSavedMenuBundle(directory: string): UserRaycastSavedMenuBundle {
+  const plan = planSavedMenuBundle(directory)
+  return completeBundle(plan, readPlannedBytes(plan))
+}
+
+function nativeJob({ plan, executable, frames }: BundlePlan): NativeJob | undefined {
+  const manifest = plan.get('package.json'), icon = plan.get('icon.png')
+  // A non-menu selection can legitimately lack an icon. Keep the general reader
+  // for any bundle outside the native metadata limits.
+  if (!manifest || manifest.stat.size > manifestLimit || !icon || icon.stat.size > iconLimit) return
+  return [executable, frames.map(({ path, stat, frame, retain }) => [
+    path, frame, stat.dev, stat.ino, stat.mode, stat.size, stat.mtimeNs, stat.ctimeNs, retain,
+  ])]
+}
+
+function nativeBytes(plan: BundlePlan, result: NativeResult | undefined): BundleBytes | undefined {
+  if (!result || !Array.isArray(result) || result.length !== 3) return
+  const [digest, manifest, icon] = result
+  if (typeof digest !== 'string' || !/^[a-f0-9]{64}$/.test(digest) || !Buffer.isBuffer(manifest) || !Buffer.isBuffer(icon)
+    || BigInt(manifest.length) !== plan.plan.get('package.json')!.stat.size || BigInt(icon.length) !== plan.plan.get('icon.png')!.stat.size) return
+  return { get: path => path === 'package.json' ? manifest : icon, digest }
+}
+
+type ReadBundle = Readonly<{ plan: BundlePlan; bytes: BundleBytes }>
+function readBundleGroup(directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): (ReadBundle | undefined)[] {
+  const jobs: NativeJob[] = []
+  const entries = directories.map(directory => {
+    if (directory === undefined) return
+    try {
+      const plan = planSavedMenuBundle(directory), job = nativeJob(plan)
+      const index = job ? jobs.push(job) - 1 : undefined
+      return { plan, index }
+    } catch { return }
+  })
+  let results: ReturnType<UserRaycastSavedMenuBatchReader>
+  if (jobs.length > 1) {
+    try {
+      results = readBatch(jobs)
+      if (results !== undefined && (!Array.isArray(results) || results.length !== jobs.length)) throw new Error('Invalid saved menu batch result')
+    } catch {
+      results = jobs.map(() => undefined)
+    }
+  }
+  return entries.map(entry => {
+    if (!entry) return
+    try {
+      const bytes = results && entry.index !== undefined ? nativeBytes(entry.plan, results[entry.index]) : readPlannedBytes(entry.plan)
+      return bytes && { plan: entry.plan, bytes }
+    } catch { return }
+  })
+}
+
+/** A native refusal stays refused. Finish all reads before checking the full roster's revisions. */
+export function readSavedMenuBundles(directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): readonly (UserRaycastSavedMenuBundle | undefined)[] {
+  if (directories.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu bundle reads')
+  const read: (ReadBundle | undefined)[] = []
+  for (let offset = 0; offset < directories.length; offset += nativeBatchLimit) {
+    read.push(...readBundleGroup(directories.slice(offset, offset + nativeBatchLimit), readBatch))
+  }
+  return read.map(entry => {
+    if (!entry) return
+    try {
+      // An in-place edit during any later group's read leaves its directory unchanged.
+      if (!entry.plan.frames.every(currentEntry)) return
+      return completeBundle(entry.plan, entry.bytes)
+    } catch { return }
+  })
 }

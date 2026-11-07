@@ -1,18 +1,19 @@
 import { createUserRaycastDesktopMenu, type UserRaycastMenuOpen } from './user-raycast-desktop-menu.ts'
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
+import { USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT, type UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
 import type { UserRaycastMenuCommand } from './user-raycast-command-owner.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
-import type { UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
 import type { UserRaycastOwner, UserRaycastMessage } from './user-raycast-manager.ts'
 
 type Controller = ReturnType<typeof createUserRaycastDesktopMenu>
 type Entry = { target: UserRaycastMenuCommand; menu: Controller; reopening?: object; retiringSession?: string }
 type MenuOptions = Parameters<typeof createUserRaycastDesktopMenu>[0]
-const limit = 64
+const limit = USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT
 
 /** Desktop-only native custody. Cold buttons contain no session, revision or callback handles. */
 export function createUserRaycastDesktopMenus(options: Readonly<{
   catalog: UserRaycastInstallCatalog
+  readSavedMenuBatch?: UserRaycastSavedMenuBatchReader
   createNative: MenuOptions['createNative']
   icon: (bytes: Buffer) => Buffer
   open: (target: UserRaycastMenuCommand, saved: UserRaycastSavedMenu, opening: UserRaycastMenuOpen) => Promise<void>
@@ -65,21 +66,23 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       }
       // Only button-bearing targets need a final fresh read. No await may split
       // this validation from publication; a live accepted menu wins the dedupe.
-      const checked = new Map<string, UserRaycastSavedMenuSnapshot>()
+      const byInstallation = new Map<string, typeof prepared>()
       const verified: typeof prepared = []
       for (const item of prepared) {
-        let value = checked.get(item.id)
-        if (!value) {
-          value = options.catalog.savedMenuSnapshot(item.id)
-          if (!value?.enabled) return false
-          if (value.error) throw value.error
-          checked.set(item.id, value)
+        const existing = byInstallation.get(item.id)
+        if (existing) existing.push(item)
+        else byInstallation.set(item.id, [item])
+      }
+      for (const { id, snapshot } of options.catalog.finalSavedMenuSnapshots([...byInstallation.keys()], options.readSavedMenuBatch)) {
+        if (!snapshot?.enabled) return false
+        if (snapshot.error) throw snapshot.error
+        for (const item of byInstallation.get(id)!) {
+          if (snapshot.candidate.digest !== item.target.digest) return false
+          const saved = snapshot.records.find(saved => saved.command === item.target.command && saved.digest === item.target.digest)
+          if (!saved?.button) continue
+          if (JSON.stringify(saved.launch) !== JSON.stringify(item.saved.launch)) return false
+          verified.push({ ...item, saved })
         }
-        if (value.candidate.digest !== item.target.digest) return false
-        const saved = value.records.find(saved => saved.command === item.target.command && saved.digest === item.target.digest)
-        if (!saved?.button) continue
-        if (JSON.stringify(saved.launch) !== JSON.stringify(item.saved.launch)) return false
-        verified.push({ ...item, saved })
       }
       if (!current()) return false
       for (const item of verified) {

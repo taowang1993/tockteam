@@ -3,7 +3,8 @@ import { closeSync, existsSync, fchmodSync, fsyncSync, lstatSync, mkdirSync, ope
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
-import { digestFiles, readFiles, readSavedMenuBundle, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles } from './user-raycast-bundle-files.ts'
+import { digestFiles, readFiles, readSavedMenuBundle, readSavedMenuBundles, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles,
+  type UserRaycastSavedMenuBatchReader, type UserRaycastSavedMenuBundle } from './user-raycast-bundle-files.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
@@ -140,9 +141,11 @@ export class UserRaycastInstall {
       return verifySelectedCandidate(files, selection, () => digestFiles(files))
     } catch { return undefined }
   }
-  private inspectSavedMenuSnapshot(): InstallSnapshot<UserRaycastCandidateFiles> | undefined {
+  private inspectSavedMenuSnapshot(readBundle: () => UserRaycastSavedMenuBundle | undefined): InstallSnapshot<UserRaycastCandidateFiles> | undefined {
     try {
-      const { files, selection, digest } = readSavedMenuBundle(this.path('current'))
+      const bundle = readBundle()
+      if (!bundle) return
+      const { files, selection, digest } = bundle
       return verifySelectedCandidate(files, selection, () => digest)
     } catch { return undefined }
   }
@@ -372,7 +375,15 @@ export class UserRaycastInstall {
   }
   /** One fresh authenticated read for cold restoration, without unrelated command inventory metadata. */
   savedMenuSnapshot(): UserRaycastSavedMenuSnapshot | undefined {
-    const snapshot = this.inspectSavedMenuSnapshot(), decision = this.readDecision()
+    return this.snapshotSavedMenu(() => readSavedMenuBundle(this.path('current')))
+  }
+  /** The batch changes only bundle I/O. Every installation still reads its own trust and menu state. */
+  static savedMenuSnapshots(installs: readonly (UserRaycastInstall | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): readonly (UserRaycastSavedMenuSnapshot | undefined)[] {
+    const bundles = readSavedMenuBundles(installs.map(install => install?.path('current')), readBatch)
+    return installs.map((install, index) => install?.snapshotSavedMenu(() => bundles[index]))
+  }
+  private snapshotSavedMenu(readBundle: () => UserRaycastSavedMenuBundle | undefined): UserRaycastSavedMenuSnapshot | undefined {
+    const snapshot = this.inspectSavedMenuSnapshot(readBundle), decision = this.readDecision()
     if (!snapshot || decision.digest !== snapshot.candidate.digest) return
     const identity = installationIdentity(snapshot)
     if (!decision.enabled) return Object.freeze({ ...identity, enabled: false, records: Object.freeze([]) })
