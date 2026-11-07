@@ -100,17 +100,20 @@ test('clearing the captured launcher cancels pending links before draining its e
   const window = { webContents: { id: 71 } }, calls: string[] = []
   const context = { userRaycastLinkWindow: window as typeof window | undefined, userRaycastLinks: { cancel: () => { calls.push('cancel') } },
     trustedRaycastOrigin: { clear() {} }, userRaycastApplications: { clear() {} }, userRaycastSelections: { clear() {} }, trustedRaycastFirstUse: undefined, trustedRaycast: undefined,
-    userRaycast: { closeOwner: async () => { calls.push('close-owner') } }, userRaycastSelection: { dismissPreferences() {}, closePreferences: async () => {} },
+    commandShortcutRecording: undefined, commandShortcutIntents: undefined,
+    launcherResultImages: { clearOwner: ({ webContentsId }: { webContentsId: number }) => { calls.push('clear-images:' + webContentsId) } },
+    userRaycast: { closeOwner: async ({ webContentsId }: { webContentsId: number }) => { calls.push('close-owner:' + webContentsId) } },
+    userRaycastSelection: { dismissPreferences() {}, closePreferences: async () => {} },
     invalidateAllLauncherProviders() {}, launcherOwnerGeneration: 4, launcherOwnerReady: Promise.resolve(),
-    waitForLauncherProvidersIdle: async () => {}, quitting: false, rescan: async () => {}, appendLog() {},
+    waitForLauncherProvidersIdle: async () => {}, quitting: false, rescan: async () => {}, appendLog: () => assert.fail('Fake owner cleanup must succeed'),
   }
   const code = ts.transpileModule('(' + commandLinkMainBinding('onWindowCleared') + ')', { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
-  const clear = runInNewContext(code, context) as (window: { webContents: { id: number } }) => void
-  clear(window); await context.launcherOwnerReady
-  assert.deepEqual(calls, ['cancel', 'close-owner']); assert.equal(context.userRaycastLinkWindow, undefined)
+  const clear = runInNewContext(code, context) as (window: { webContents: { id: number } }, webContentsId: number) => void
+  clear(window, 71); await context.launcherOwnerReady
+  assert.deepEqual(calls, ['cancel', 'clear-images:71', 'close-owner:71']); assert.equal(context.userRaycastLinkWindow, undefined)
   assert.equal(context.launcherOwnerGeneration, 5)
-  clear({ webContents: { id: 72 } }); await context.launcherOwnerReady
-  assert.equal(calls.filter(call => call === 'cancel').length, 1)
+  clear({ webContents: { id: 72 } }, 72); await context.launcherOwnerReady
+  assert.deepEqual(calls, ['cancel', 'clear-images:71', 'close-owner:71', 'clear-images:72', 'close-owner:72'])
 })
 
 test('secure quit aborts the link buffer before waiting for existing workflow and child cleanup', async () => {
@@ -146,7 +149,7 @@ test('a command-only second instance avoids opening the workbench and never turn
 test('command-link failures show one bounded generic owned message and obey shutdown or abort', async () => {
   const calls: unknown[][] = [], parent = { isDestroyed: () => false }
   const context = { quitting: false, trustedRaycastDenyEffectsProofEnabled: false, app: { isReady: () => true }, mainWindow: parent,
-    dialog: { showMessageBox: async (...args: unknown[]) => { calls.push(args); return { response: 0 } } },
+    showDesktopMessageBox: async (...args: unknown[]) => { calls.push(args); return { response: 0 } },
   }
   const code = ts.transpileModule(commandLinkMainBinding('showUserRaycastDeepLinkFailure') + '\nshowUserRaycastDeepLinkFailure', { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
   const fail = runInNewContext(code, context) as (signal: AbortSignal) => Promise<void>
@@ -173,7 +176,7 @@ test('background link failures use only a generic silent notification and never 
   }
   const context = { quitting: false, trustedRaycastDenyEffectsProofEnabled: false, app: { isReady: () => true }, mainWindow: { isDestroyed: () => false },
     Notification: FakeNotification, appendLog: (_kind: string, text: string) => { calls.push('log'); assert.equal(text.includes('private'), false) },
-    dialog: { showMessageBox: async () => { calls.push('dialog'); return { response: 0 } } },
+    showDesktopMessageBox: async () => { calls.push('dialog'); return { response: 0 } },
   }
   const code = ts.transpileModule(commandLinkMainBinding('showUserRaycastDeepLinkFailure') + '\nshowUserRaycastDeepLinkFailure', { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
   const fail = runInNewContext(code, context) as (signal: AbortSignal, background: boolean) => Promise<void>
