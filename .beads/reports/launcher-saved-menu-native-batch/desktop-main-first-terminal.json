@@ -1,0 +1,39 @@
+{
+  "driver": {
+    "name": "saved-menu-product-main-build-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-main-build-01.mjs",
+    "bytes": 16549,
+    "sha256": "d43751d567e961d9e4bbb12fba12e86325a2033c793a3107e8e20fd8a8f1b5da",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525913142",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16549",
+      "mtimeNs": "1794063137626554363",
+      "ctimeNs": "1794063137626554363"
+    }
+  },
+  "observed": {
+    "chunk_id": "bc9bc6",
+    "wall_time_seconds": 0.263196083,
+    "exit_code": 1,
+    "original_token_count": 157,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(before.size >= 0n && before.size <= BigInt(maximum))\n\n    at checkedFile (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs:46:10)\n    at file:///Users/taowang/projects/tockteam/[eval1]:125:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-main-build-e880ddd6-c68f-463e-b4a3-d60862e4a6ab.noindex",
+    "dev": 16777234,
+    "ino": 525913144,
+    "uid": 501,
+    "mode": 16832
+  },
+  "completedBuildGuards": [
+    "compiler retired",
+    "exit 0",
+    "no signal",
+    "output namespace checked"
+  ],
+  "failingMetadataBound": 1048576,
+  "observedMetadataBytes": 1586462
+}

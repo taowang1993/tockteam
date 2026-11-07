@@ -1,0 +1,710 @@
+{
+  "schema": 1,
+  "base": "ba5539ed7f73402d9b9343cb051308d9180a5cf7",
+  "compiler": {
+    "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "args": [
+      "-arch",
+      "arm64",
+      "-arch",
+      "x86_64",
+      "-mmacosx-version-min=12.0",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-std=c++17",
+      "-O2",
+      "-fobjc-arc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-bundle",
+      "-undefined",
+      "dynamic_lookup",
+      "-I",
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "AppKit",
+      "-framework",
+      "CoreGraphics",
+      "-framework",
+      "CoreText",
+      "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+      "-o",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/menu-native.node"
+    ],
+    "code": 0,
+    "signal": null,
+    "processGroupRetired": true,
+    "stdout": "",
+    "stderr": ""
+  },
+  "inputs": [
+    {
+      "relative": "src/main.ts",
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "bytes": 320728,
+      "sha256": "d3f26d36064163c8d6b14cb6f6837e6ceb1a42a7742451c34b095bc7611d881c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "320728",
+        "mtimeNs": "1794062865507246102",
+        "ctimeNs": "1794062865507246102"
+      }
+    },
+    {
+      "relative": "src/user-raycast-bundle-files.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts",
+      "bytes": 12479,
+      "sha256": "4d1cec044ea368a294b640d3729b657f3c54d2a930406bcd7d0a144418cde40a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525872047",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12479",
+        "mtimeNs": "1794062865483089318",
+        "ctimeNs": "1794062865483089318"
+      }
+    },
+    {
+      "relative": "src/user-raycast-catalog.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+      "bytes": 23616,
+      "sha256": "b6cec9b26a9c2393957a42970b3feeebc52c7e9838e2298f0b22a6f0a7770222",
+      "identity": {
+        "dev": "16777234",
+        "ino": "384487730",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23616",
+        "mtimeNs": "1794062865489840474",
+        "ctimeNs": "1794062865489840474"
+      }
+    },
+    {
+      "relative": "src/user-raycast-desktop-menus.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+      "bytes": 7762,
+      "sha256": "b92e0fb6c1a802e2b4f7e860010d0724c8a1c1894787d69bec39a5945f9b6d8b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511786",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7762",
+        "mtimeNs": "1794062865494861184",
+        "ctimeNs": "1794062865494861184"
+      }
+    },
+    {
+      "relative": "src/user-raycast-install.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 61319,
+      "sha256": "7bbe816879e7d7e3ca39a2a5ab73aeb8f19eae0523647aa4e178c22065622135",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "61319",
+        "mtimeNs": "1794062101636928666",
+        "ctimeNs": "1794062101636928666"
+      }
+    },
+    {
+      "relative": "src/user-raycast-mac-menu.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-mac-menu.ts",
+      "bytes": 2199,
+      "sha256": "17ef37e216c23e47e4eb04908cbb7a95baec206ce1fbbac8d33862aa2617199f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964922",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2199",
+        "mtimeNs": "1794062865499593264",
+        "ctimeNs": "1794062865499593264"
+      }
+    },
+    {
+      "relative": "src/user-raycast-menu-native.mm",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+      "bytes": 33922,
+      "sha256": "f331e8d6a0951ad8233a707ec2b34c9f0f5c47fd66df05524f0310be81ba6787",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964512",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33922",
+        "mtimeNs": "1794062213108220498",
+        "ctimeNs": "1794062213108220498"
+      }
+    },
+    {
+      "relative": "src/user-raycast-menu-bundle-native.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-bundle-native.h",
+      "bytes": 10256,
+      "sha256": "57130025f1bde020d76d09312acc9a554d8e343af7d078813328db787585538e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525893502",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10256",
+        "mtimeNs": "1794062213104355878",
+        "ctimeNs": "1794062213104355878"
+      }
+    },
+    {
+      "relative": "tests/user-raycast-desktop-menus.test.ts",
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-desktop-menus.test.ts",
+      "bytes": 37917,
+      "sha256": "52182e0025b6f50bc403a396a4a0a77450a448e625e9251f72afb9cc03fcd27c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511994",
+        "uid": "501",
+        "mode": "33188",
+        "size": "37917",
+        "mtimeNs": "1794062792083705309",
+        "ctimeNs": "1794062792083705309"
+      }
+    },
+    {
+      "relative": "src/user-raycast-menu-raster.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h",
+      "bytes": 13150,
+      "sha256": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477830559",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13150",
+        "mtimeNs": "1792444643910395370",
+        "ctimeNs": "1792444643910395370"
+      }
+    },
+    {
+      "relative": "src/user-raycast-menu-artwork.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-artwork.h",
+      "bytes": 2330,
+      "sha256": "5cbfe65f590553ea0d8066a61ef8c5a676725d53dac3763c4df427e5919c2bc7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479664478",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2330",
+        "mtimeNs": "1792446118863991881",
+        "ctimeNs": "1792446118863991881"
+      }
+    },
+    {
+      "relative": "src/user-raycast-menu-svg-draw.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-draw.h",
+      "bytes": 37691,
+      "sha256": "8d2531082af925de2f613ed031114bf8cdbc50bcea6a1907f8ec2d8ed53ebc41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479703338",
+        "uid": "501",
+        "mode": "33188",
+        "size": "37691",
+        "mtimeNs": "1792541710264351015",
+        "ctimeNs": "1792541710264351015"
+      }
+    },
+    {
+      "relative": "src/user-raycast-menu-reconcile.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-reconcile.h",
+      "bytes": 715,
+      "sha256": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477878198",
+        "uid": "501",
+        "mode": "33188",
+        "size": "715",
+        "mtimeNs": "1792426348698291071",
+        "ctimeNs": "1792426348698291071"
+      }
+    },
+    {
+      "relative": "src/launcher-symbol-native.h",
+      "path": "/Users/taowang/projects/tockteam/src/launcher-symbol-native.h",
+      "bytes": 13959,
+      "sha256": "52b6ed6fd6006fd0a76a36bd36c8968d746626466bda412d5a24aa82ecf6fca6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519070283",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13959",
+        "mtimeNs": "1793365254290150719",
+        "ctimeNs": "1793365254290150719"
+      }
+    },
+    {
+      "relative": "src/trusted-raycast-artifact-admission.ts",
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts",
+      "bytes": 10918,
+      "sha256": "6e3bd6c0af49f4693cdbf977f504997b59ca383c81851e105be08b04da5ce299",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496125",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10918",
+        "mtimeNs": "1794059958003880835",
+        "ctimeNs": "1794059958003880835"
+      }
+    },
+    {
+      "relative": "src/user-raycast-file-modes.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts",
+      "bytes": 4034,
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471147490",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4034",
+        "mtimeNs": "1792437172236171283",
+        "ctimeNs": "1792437172236171283"
+      }
+    },
+    {
+      "relative": "src/user-raycast-source-limits.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-source-limits.ts",
+      "bytes": 214,
+      "sha256": "33c338751640c23a985bd392a2d0e4ad3df34a2983d148e7ea15a513450c21a1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479013970",
+        "uid": "501",
+        "mode": "33188",
+        "size": "214",
+        "mtimeNs": "1792437670225515204",
+        "ctimeNs": "1792437670225515204"
+      }
+    }
+  ],
+  "runtime": "v24.20.0",
+  "addon": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/menu-native.node",
+    "bytes": 1248064,
+    "sha256": "98f9bf88bcbe8eb98819f00299e1bead7ae8ef5bb6a66dd0addf15f39ffc6d9e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525901770",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1248064",
+      "mtimeNs": "1794062511944326662",
+      "ctimeNs": "1794062511944326662"
+    },
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex",
+      "dev": 16777234,
+      "ino": 525901752,
+      "uid": 501,
+      "mode": 16832
+    },
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "abi": 6
+  },
+  "scope": "Exact product reader and addon in staged Node, without catalog trust, saved state, Electron Main or native menu publication",
+  "bundles": 8,
+  "bodyBytes": 132120576,
+  "files": 1016,
+  "allDigestsAndMetadataMatch": true,
+  "cases": [
+    "matching-digest-and-metadata",
+    "optional-bridge-absence",
+    "malformed-bridge-output",
+    "bridge-error",
+    "owner-execute-during-native-read",
+    "symlink-during-native-read",
+    "same-size-body-change-after-native-join",
+    "new-leaf-after-native-join",
+    "max-eight-jobs",
+    "max-bundle-bytes",
+    "max-retained-manifest",
+    "first-file-changed-after-second-native-group",
+    "max-64-bundle-roster"
+  ],
+  "timings": [
+    {
+      "order": [
+        "serial",
+        "batch"
+      ],
+      "serial": 57.428583,
+      "batch": 22.227374999999938
+    },
+    {
+      "order": [
+        "batch",
+        "serial"
+      ],
+      "batch": 21.964083999999957,
+      "serial": 57.557292000000075
+    },
+    {
+      "order": [
+        "serial",
+        "batch"
+      ],
+      "serial": 56.41433399999994,
+      "batch": 22.151916999999912
+    },
+    {
+      "order": [
+        "batch",
+        "serial"
+      ],
+      "batch": 21.821209000000067,
+      "serial": 56.05420800000002
+    },
+    {
+      "order": [
+        "serial",
+        "batch"
+      ],
+      "serial": 56.21266700000001,
+      "batch": 23.447208000000046
+    },
+    {
+      "order": [
+        "batch",
+        "serial"
+      ],
+      "batch": 21.767749999999978,
+      "serial": 56.03241700000012
+    }
+  ],
+  "medians": {
+    "serial": 56.313500499999975,
+    "batch": 22.058000499999935
+  },
+  "decision": {
+    "ratio": 0.39170004180436174,
+    "requiredRatio": 0.6,
+    "allPairsFaster": true,
+    "maxBatchMs": 23.447208000000046,
+    "maxAllowedBatchMs": 50,
+    "passed": true
+  },
+  "resourceChecks": [
+    {
+      "stage": "before-addon-and-fixture",
+      "availableMemory": 38186041344,
+      "constrainedMemory": 0,
+      "freeMemory": 18647105536,
+      "totalMemory": 68719476736,
+      "rss": 56279040,
+      "heapTotal": 11075584,
+      "heapUsed": 6222504,
+      "external": 3205211,
+      "arrayBuffers": 667946,
+      "diskFreeBytes": 438521044992,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-compiled-addon-admission",
+      "availableMemory": 38183976960,
+      "constrainedMemory": 0,
+      "freeMemory": 18645041152,
+      "totalMemory": 68719476736,
+      "rss": 57163776,
+      "heapTotal": 11075584,
+      "heapUsed": 6645664,
+      "external": 4386947,
+      "arrayBuffers": 1847594,
+      "diskFreeBytes": 438521036800,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-0",
+      "availableMemory": 38157107200,
+      "constrainedMemory": 0,
+      "freeMemory": 18618171392,
+      "totalMemory": 68719476736,
+      "rss": 101629952,
+      "heapTotal": 15122432,
+      "heapUsed": 11297240,
+      "external": 14038203,
+      "arrayBuffers": 4813903,
+      "diskFreeBytes": 438521036800,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-1",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 120881152,
+      "heapTotal": 15122432,
+      "heapUsed": 11664424,
+      "external": 30526335,
+      "arrayBuffers": 21302035,
+      "diskFreeBytes": 438503948288,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-2",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 137773056,
+      "heapTotal": 15122432,
+      "heapUsed": 12026528,
+      "external": 47014467,
+      "arrayBuffers": 37790167,
+      "diskFreeBytes": 438486859776,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-3",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 155058176,
+      "heapTotal": 15646720,
+      "heapUsed": 10224448,
+      "external": 25987214,
+      "arrayBuffers": 16762878,
+      "diskFreeBytes": 438469771264,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-4",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 155172864,
+      "heapTotal": 15646720,
+      "heapUsed": 10665360,
+      "external": 42475310,
+      "arrayBuffers": 33251010,
+      "diskFreeBytes": 438452678656,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-5",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 155238400,
+      "heapTotal": 15646720,
+      "heapUsed": 10207248,
+      "external": 58963442,
+      "arrayBuffers": 16762878,
+      "diskFreeBytes": 438435590144,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-6",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 155238400,
+      "heapTotal": 15646720,
+      "heapUsed": 10556720,
+      "external": 42475310,
+      "arrayBuffers": 33251010,
+      "diskFreeBytes": 438418497536,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-fixture-7",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 155238400,
+      "heapTotal": 15646720,
+      "heapUsed": 10894568,
+      "external": 58963442,
+      "arrayBuffers": 49739142,
+      "diskFreeBytes": 438401413120,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-round-0",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 245514240,
+      "heapTotal": 30064640,
+      "heapUsed": 12148896,
+      "external": 126555991,
+      "arrayBuffers": 34694418,
+      "diskFreeBytes": 438384242688,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-round-1",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 245366784,
+      "heapTotal": 29802496,
+      "heapUsed": 16181856,
+      "external": 44300558,
+      "arrayBuffers": 35076258,
+      "diskFreeBytes": 438384242688,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-round-2",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 246022144,
+      "heapTotal": 30326784,
+      "heapUsed": 13322776,
+      "external": 44562702,
+      "arrayBuffers": 35338402,
+      "diskFreeBytes": 438384242688,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-round-3",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 246300672,
+      "heapTotal": 30326784,
+      "heapUsed": 16953656,
+      "external": 44491278,
+      "arrayBuffers": 35266978,
+      "diskFreeBytes": 438384242688,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-round-4",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 246530048,
+      "heapTotal": 31375360,
+      "heapUsed": 13665056,
+      "external": 44753422,
+      "arrayBuffers": 35529122,
+      "diskFreeBytes": 438384242688,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-round-5",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 247889920,
+      "heapTotal": 48152576,
+      "heapUsed": 17114248,
+      "external": 44681998,
+      "arrayBuffers": 35457698,
+      "diskFreeBytes": 438384242688,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-verified-removal",
+      "availableMemory": 38140198912,
+      "constrainedMemory": 0,
+      "freeMemory": 18601263104,
+      "totalMemory": 68719476736,
+      "rss": 254033920,
+      "heapTotal": 48152576,
+      "heapUsed": 13885176,
+      "external": 47160990,
+      "arrayBuffers": 35266778,
+      "diskFreeBytes": 438384242688,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "cleanup": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "e15d49481669c75115e8e6ca4a0d463fb4ff4aa667471cf15196e11aefaefa87",
+    "files": 1032,
+    "directories": 27,
+    "bytes": 132168496,
+    "symlinks": 0
+  }
+}

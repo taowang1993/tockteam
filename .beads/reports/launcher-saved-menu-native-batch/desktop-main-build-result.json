@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "head": "9c38d0639ac0783494433061fd7fb2b5fe2d9416",
+  "version": "0.1.14",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-main-build-e880ddd6-c68f-463e-b4a3-d60862e4a6ab.noindex",
+    "dev": 16777234,
+    "ino": 525913144,
+    "uid": 501,
+    "mode": 16832
+  },
+  "artifacts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-main-build-e880ddd6-c68f-463e-b4a3-d60862e4a6ab.noindex/main.js",
+      "bytes": 4467869,
+      "sha256": "e0ec2a99c49b57186d3e1ff0e1ffe19f481cd7820f793c4f759049f8aae85724",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525913145",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4467869",
+        "mtimeNs": "1794063138007536015",
+        "ctimeNs": "1794063138007536015"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-main-build-e880ddd6-c68f-463e-b4a3-d60862e4a6ab.noindex/main.js.map",
+      "bytes": 9264743,
+      "sha256": "e2bae11d0417098de27e8e74c2eb69ddff2ae916b534c0fa42f43bff0656e360",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525913146",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9264743",
+        "mtimeNs": "1794063138007849604",
+        "ctimeNs": "1794063138007849604"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-main-build-e880ddd6-c68f-463e-b4a3-d60862e4a6ab.noindex/main-build-metafile.json",
+      "bytes": 1586462,
+      "sha256": "83dfed2bc46605bedc99d3438936d0306838414b4fa2739165a8ae44155144f8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525913147",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1586462",
+        "mtimeNs": "1794063138008258819",
+        "ctimeNs": "1794063138008258819"
+      }
+    }
+  ],
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "args": [
+      "src/main.ts",
+      "--bundle",
+      "--define:__TOCKTEAM_BUILD_VERSION__=\"0.1.14\"",
+      "--log-level=info",
+      "--sourcemap",
+      "--target=node24",
+      "--platform=node",
+      "--format=esm",
+      "--external:electron",
+      "--outfile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-main-build-e880ddd6-c68f-463e-b4a3-d60862e4a6ab.noindex/main.js",
+      "--metafile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-main-build-e880ddd6-c68f-463e-b4a3-d60862e4a6ab.noindex/main-build-metafile.json"
+    ],
+    "groupRetired": true,
+    "code": 0,
+    "signal": null,
+    "evidence": "The previous driver reached artifact inspection after the retained compiler exit and group retirement assertions. Its success logs were held in memory and were not emitted.",
+    "terminal": {
+      "name": "saved-menu-product-main-build-01-terminal.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-product-main-build-01-terminal.json",
+      "bytes": 1731,
+      "sha256": "e12bdbccce5f7cade8c30b12c314937e5a7860ae027bd3a43fb1f4907ad4b30f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525913219",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1731",
+        "mtimeNs": "1794063197519289901",
+        "ctimeNs": "1794063197519289901"
+      }
+    }
+  },
+  "inputs": 1083,
+  "scope": "Exact Desktop Main build flags and current source in a private output; package, signature and app run remain pending"
+}

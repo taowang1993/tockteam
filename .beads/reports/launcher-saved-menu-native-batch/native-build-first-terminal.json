@@ -1,0 +1,97 @@
+{
+  "build": {
+    "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "args": [
+      "-arch",
+      "arm64",
+      "-arch",
+      "x86_64",
+      "-mmacosx-version-min=12.0",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-std=c++17",
+      "-O2",
+      "-fobjc-arc",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-bundle",
+      "-undefined",
+      "dynamic_lookup",
+      "-I",
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "AppKit",
+      "-framework",
+      "CoreGraphics",
+      "-framework",
+      "CoreText",
+      "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+      "-o",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/menu-native.node"
+    ],
+    "code": 0,
+    "signal": null,
+    "processGroupRetired": true,
+    "stdout": "",
+    "stderr": ""
+  },
+  "artifact": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/menu-native.node",
+    "sha256": "98f9bf88bcbe8eb98819f00299e1bead7ae8ef5bb6a66dd0addf15f39ffc6d9e",
+    "bytes": 1248064,
+    "identity": {
+      "dev": "16777234",
+      "ino": "525901770",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1248064",
+      "mtimeNs": "1794062511944326662",
+      "ctimeNs": "1794062511944326662"
+    },
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex",
+      "dev": 16777234,
+      "ino": 525901752,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "scratch": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/user-raycast-menu-native-a11692",
+      "dev": 16777234,
+      "ino": 525901754,
+      "uid": 501,
+      "mode": 16872
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/user-raycast-menu-native-bc7c47",
+      "dev": 16777234,
+      "ino": 525901756,
+      "uid": 501,
+      "mode": 16872
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/user-raycast-menu-native-f3b4df",
+      "dev": 16777234,
+      "ino": 525901753,
+      "uid": 501,
+      "mode": 16872
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/user-raycast-menu-native-f4b898",
+      "dev": 16777234,
+      "ino": 525901755,
+      "uid": 501,
+      "mode": 16872
+    }
+  ],
+  "failedFixtureRemoved": true,
+  "testTempRemoved": true,
+  "initialOutput": "{\"fixtureRoot\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-70127e11-8d41-411d-bb0d-6eb05ff2f66f.noindex\",\"rootPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-70127e11-8d41-411d-bb0d-6eb05ff2f66f.noindex\",\"dev\":16777234,\"ino\":525901751,\"uid\":501,\"mode\":16832}}\n",
+  "terminalOutput": "{\"build\":{\"compiler\":\"/Library/Developer/CommandLineTools/usr/bin/clang++\",\"args\":[\"-arch\",\"arm64\",\"-arch\",\"x86_64\",\"-mmacosx-version-min=12.0\",\"-isysroot\",\"/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk\",\"-std=c++17\",\"-O2\",\"-fobjc-arc\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-bundle\",\"-undefined\",\"dynamic_lookup\",\"-I\",\"/Users/taowang/projects/tockteam/.stage/node-runtime/include/node\",\"-framework\",\"Foundation\",\"-framework\",\"AppKit\",\"-framework\",\"CoreGraphics\",\"-framework\",\"CoreText\",\"/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm\",\"-o\",\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-batch-addon-e9ec2ce2-ceed-43a8-ad54-363f7a7fa0bd.noindex/menu-native.node\"],\"code\":0,\"signal\":null,\"processGroupRetired\":true,\"stdout\":\"\",\"stderr\":\"\"}}\nOwned fixture retained for inspection if it remains at /Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-70127e11-8d41-411d-bb0d-6eb05ff2f66f.noindex\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'menu-native.node',\n+   'user-raycast-menu-native-a11692',\n+   'user-raycast-menu-native-bc7c47',\n+   'user-raycast-menu-native-f3b4df',\n+   'user-raycast-menu-native-f4b898'\n  ]\n\n    at file:///Users/taowang/projects/tockteam/[eval1]:166:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [\n    'menu-native.node',\n    'user-raycast-menu-native-a11692',\n    'user-raycast-menu-native-bc7c47',\n    'user-raycast-menu-native-f3b4df',\n    'user-raycast-menu-native-f4b898'\n  ],\n  expected: [ 'menu-native.node' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "exitCode": 1
+}
