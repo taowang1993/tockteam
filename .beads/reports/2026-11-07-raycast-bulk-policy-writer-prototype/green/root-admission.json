@@ -1,0 +1,43 @@
+{
+  "decision": "ACCEPT_FIRST_VERTICAL_GREEN",
+  "actualTerminal": {
+    "name": "descriptor-cache-setup-prototype-green-terminal-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-terminal-01.json",
+    "bytes": 1763,
+    "sha256": "e7c3b3e77f01a293f163b124d2cd2803ad59efa9aa5b86fab9cfa33aba7f9aba",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525630026",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1763",
+      "mtimeNs": "1794015638137349093",
+      "ctimeNs": "1794015638137349093"
+    }
+  },
+  "result": {
+    "name": "descriptor-cache-setup-prototype-green-result-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-result-01.json",
+    "bytes": 3193,
+    "sha256": "ebb6605133199974ad39fd84a840cc82c8b7d4b643b9b438fd3f8bff123108eb",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629992",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3193",
+      "mtimeNs": "1794015623515733547",
+      "ctimeNs": "1794015623515733547"
+    }
+  },
+  "sameTestSourceSha256": "6125f6eb38940da5a9c0709709bfc9f551e01ddbba6f3caaf3469f80b89af9a6",
+  "prototypeSha256": "dacd89a49f0803994dcf38cc2e5424311191a8fb8becfcdd4d4504aee5804eef",
+  "onlyBehaviorProved": "Pure callback before bulk Buffer PATH payload transfer",
+  "healthyWriteReceiptSealRestoreRemoval": true,
+  "resourceRows": 2,
+  "next": "First read-path test source, no execution until scoped review",
+  "nativeAllowed": false,
+  "fullIntegrationAllowed": false,
+  "fullExperimentAllowed": false,
+  "wholeGoalComplete": false
+}

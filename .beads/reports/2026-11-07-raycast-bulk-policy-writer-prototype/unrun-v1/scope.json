@@ -1,0 +1,244 @@
+{
+  "schema": "bulk-policy-focused-test-scope/v1",
+  "head": "a8d19a50df46c6779ff37f8dc355ce3451bf24d0",
+  "target": "original",
+  "intent": "Behavioral RED for missing before-write policy; no implementation",
+  "inputs": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype.test.mjs",
+      "bytes": 7274,
+      "sha256": "8e9c2ec0085236997c1629e6f09f532dfae3a085de07a5fc659381d316b4efc2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525628515",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7274",
+        "mtimeNs": "1794014472119374499",
+        "ctimeNs": "1794014472119374499"
+      },
+      "imports": [
+        "import assert from 'node:assert/strict'",
+        "import fs, * as fsNamespace from 'node:fs'",
+        "import promises from 'node:fs/promises'",
+        "import { createHash, randomUUID } from 'node:crypto'",
+        "import { syncBuiltinESMExports } from 'node:module'",
+        "import { dirname, join } from 'node:path'",
+        "import { fileURLToPath, pathToFileURL } from 'node:url'",
+        "import { freemem, totalmem } from 'node:os'",
+        "import { test } from 'node:test'",
+        "import { captureRosterFixture, removeRosterFixture } from '/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42312,
+      "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521550182",
+        "uid": "501",
+        "mode": "33152",
+        "size": "42312",
+        "mtimeNs": "1793535186689864593",
+        "ctimeNs": "1793535186689864593"
+      },
+      "imports": [
+        "import assert from 'node:assert/strict'",
+        "import fs from 'node:fs'",
+        "import { createHash } from 'node:crypto'",
+        "import { dirname, isAbsolute, join, relative, resolve } from 'node:path'",
+        "import { types } from 'node:util'",
+        "import { normalizeReadonlyFilePath } from './saved-menu-readonly-file-url.mjs'",
+        "import { installFixtureFsHooks } from './saved-menu-fixture-fs-hooks.mjs'",
+        "import { installFixtureFileHandleHooks } from './saved-menu-fixture-file-handle-hooks.mjs'",
+        "import { createSnapshotPromiseObserver } from './saved-menu-snapshot-port-promises.mjs'",
+        "import { captureRosterFixture, removeRosterFixture } from '/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-readonly-file-url.mjs",
+      "bytes": 839,
+      "sha256": "dd780a195871f072a9798b6785b2c6f0a161b8c737e03bced288e895a8f6d30b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521599572",
+        "uid": "501",
+        "mode": "33152",
+        "size": "839",
+        "mtimeNs": "1793535186685505379",
+        "ctimeNs": "1793535186685505379"
+      },
+      "imports": [
+        "import assert from 'node:assert/strict'",
+        "import { types } from 'node:util'",
+        "import { URL, fileURLToPath, pathToFileURL } from 'node:url'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521542372",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6072",
+        "mtimeNs": "1793501286875207911",
+        "ctimeNs": "1793501286875207911"
+      },
+      "imports": [
+        "import fs, * as fsExports from 'node:fs'",
+        "import promises, * as promiseExports from 'node:fs/promises'",
+        "import { syncBuiltinESMExports } from 'node:module'",
+        "import { types } from 'node:util'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521546003",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6168",
+        "mtimeNs": "1793502105102853049",
+        "ctimeNs": "1793502105102853049"
+      },
+      "imports": [
+        "import { types } from 'node:util'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      },
+      "imports": [
+        "import { types } from 'node:util'"
+      ]
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      },
+      "imports": [
+        "import assert from 'node:assert/strict'",
+        "import { createHash } from 'node:crypto'",
+        "import { closeSync, constants, existsSync, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, rmdirSync, unlinkSync } from 'node:fs'",
+        "import { basename, dirname, isAbsolute, join, resolve } from 'node:path'"
+      ]
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "work": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "dev": 16777234,
+    "ino": 520230562,
+    "uid": 501,
+    "mode": 16877
+  },
+  "argv": [
+    "--test",
+    "--test-isolation=none",
+    "--test-concurrency=4",
+    "--test-reporter=tap",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype.test.mjs"
+  ],
+  "env": {
+    "HOME": "/Users/taowang",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52",
+    "TOCKTEAM_BULK_WITNESS_TARGET": "original"
+  },
+  "processes": {
+    "launcher": 1,
+    "testRunner": 1,
+    "testIsolation": "none",
+    "noWorkers": true,
+    "childTimeoutMs": 60000,
+    "killSignal": "SIGTERM",
+    "noCompiler": true,
+    "noNativeAddon": true,
+    "noExternalServices": true
+  },
+  "fixture": {
+    "maxRoots": 1,
+    "maxFiles": 1,
+    "payloadBytes": 1048576,
+    "rootPattern": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-UUID.noindex",
+    "rootMode": "0700",
+    "fileMode": "0600",
+    "creatorReceiptRequired": true,
+    "preserveOnUncertainty": true
+  },
+  "policy": "Pure recording callback only; original witness ignores it",
+  "resources": {
+    "totalBytes": 8589934592,
+    "freeBytes": 536870912,
+    "availableBytes": 4294967296,
+    "constraintKnownMinimum": 4294967296,
+    "rssMaximum": 2147483648,
+    "diskMinimum": 12884901888,
+    "samples": [
+      "before-fixture",
+      "after-cleanup"
+    ]
+  },
+  "acceptance": {
+    "expectedChildStatus": 1,
+    "expectedSignal": null,
+    "expectedFailure": "The bulk writer must receive policy while its own payload is still empty",
+    "requiresSingleTest": true,
+    "requiresCleanupRemoved": true,
+    "requiresNoCleanupErrors": true,
+    "requiresResourcePass": true,
+    "setupOrIntegrityOrResourceFailureIsNotRed": true,
+    "automaticRetry": false
+  },
+  "notAuthorized": [
+    "Actual cache-policy calls",
+    "Native compilation or loading",
+    "Full-owner integration",
+    "Large setup/comparison",
+    "Old actor queries",
+    "Purge/GC or floor changes"
+  ],
+  "wholeGoalComplete": false
+}

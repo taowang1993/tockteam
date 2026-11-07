@@ -1,0 +1,114 @@
+{
+  "schema": "bulk-policy-test-run/v2",
+  "target": "prototype",
+  "scope": {
+    "name": "descriptor-cache-setup-prototype-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-scope-01.json",
+    "bytes": 9610,
+    "sha256": "a98fac68ca44fc9dd28764b8a1765ac5784fec7eb530f008648098f2f6a7681c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629576",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9610",
+      "mtimeNs": "1794015302888193745",
+      "ctimeNs": "1794015302888193745"
+    }
+  },
+  "child": {
+    "status": 0,
+    "signal": null,
+    "pid": 16063,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-prototype-green-01.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-01.stdout.log",
+    "bytes": 1176,
+    "sha256": "17e6105a0748207f42c0e88b892f5cffde2ea090b6434be21b29267e5c3f7901",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629990",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1176",
+      "mtimeNs": "1794015623361662960",
+      "ctimeNs": "1794015623361662960"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-prototype-green-01.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-01.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629991",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794015623366748729",
+      "ctimeNs": "1794015623366784855"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralGreenAccepted": true,
+    "problems": []
+  },
+  "cleanup": {
+    "event": "bulk-policy-test-cleanup",
+    "mode": "prototype",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-2407e7ce-64ba-49b8-9a21-b98111eb86aa.noindex",
+    "removed": true,
+    "drained": true,
+    "restored": true,
+    "lifecycle": {
+      "writeReturned": true,
+      "receiptVerified": true,
+      "sealVerified": true,
+      "ordinaryReadVerified": true,
+      "hooksRestored": true
+    },
+    "writeReturnWasUndefined": true,
+    "primaryError": null,
+    "policyCalls": [
+      {
+        "fd": 14,
+        "flags": "wx",
+        "size": "0",
+        "dev": "16777234",
+        "ino": "525629989"
+      }
+    ],
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "bulk-policy-test-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 18109267968,
+        "available": 38254575616,
+        "constraint": 0,
+        "rss": 56016896,
+        "disk": 437163671552,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 18104303616,
+        "available": 38249578496,
+        "constraint": 0,
+        "rss": 61816832,
+        "disk": 437163646976,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

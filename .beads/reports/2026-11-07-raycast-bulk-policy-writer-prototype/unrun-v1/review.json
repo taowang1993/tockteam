@@ -1,0 +1,56 @@
+{
+  "schema": "descriptor-cache-setup-prototype-red-review/v1",
+  "decision": "NO_GO",
+  "materialFindingCount": 1,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "head": "a8d19a50df46c6779ff37f8dc355ce3451bf24d0",
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype.test.mjs",
+      "bytes": 7274,
+      "sha256": "8e9c2ec0085236997c1629e6f09f532dfae3a085de07a5fc659381d316b4efc2"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-scope-01.json",
+      "bytes": 8562,
+      "sha256": "5cfa6ca96a36350938b894c93749a40298cb898301e6978965d094bc5545f2dd"
+    },
+    "launcher": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-driver-01.mjs",
+      "bytes": 8023,
+      "sha256": "2493b91f52d4a9ee56fc7f938a0cd4a34ecbca3a3908011e18874e9b908340ee"
+    },
+    "originalWitness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42312,
+      "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"
+    },
+    "fixtureReceiptHelper": {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    }
+  },
+  "findings": [
+    {
+      "id": "RED-1",
+      "priority": "P2",
+      "location": "descriptor-cache-setup-prototype-red-driver-01.mjs:84-88; test.mjs:76-84",
+      "title": "The launcher accepts unrelated exit-1 failures as the intended RED",
+      "evidence": "The driver records stdout/stderr and postError but does not inspect the TAP failure or the test's cleanup/resource diagnostics. It sets its own exit code to 1 for any postError, any child status 1, and any non-integer child status. The test's intended missing-policy assertion is the final assertion after successful write, receipt, seal/restore and cleanup, while setup/resource failures can also make the test exit 1; the initial resource sample is evaluated before the test's try/finally. The scope explicitly says setup, integrity, resource or cleanup failure is not an accepted RED.",
+      "requiredChange": "Have the launcher require a normal child exit with exactly the single expected test failure/message, no timeout or spawn error, clean post-input checks, and a structured test diagnostic proving the write/receipt/seal/restore/removal lifecycle completed, cleanup errors are empty, and all required resource samples passed. Treat any missing or mismatched condition as an invalid RED, not acceptance."
+    }
+  ],
+  "reviewLimits": [
+    "This is a read-only source/launch review. I did not execute the test or driver, create the fixture, sample resources, compile or load native code, or query processes.",
+    "The test source places its expected missing-policy assertion after the successful write/receipt/restore/cleanup sequence, but that source ordering alone does not prove the observed child failure came from that assertion.",
+    "The proposed original-only baseline scope remains bounded and contains no native addon or compilation; a valid RED still does not authorize implementation or later native/full-owner work."
+  ],
+  "rootDecisionPending": true,
+  "wholeGoalComplete": false
+}

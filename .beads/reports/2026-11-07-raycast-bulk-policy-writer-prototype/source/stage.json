@@ -1,0 +1,52 @@
+{
+  "stage": "First vertical slice: before bulk Buffer path write only",
+  "witness": {
+    "name": "saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46289,
+    "sha256": "dacd89a49f0803994dcf38cc2e5424311191a8fb8becfcdd4d4504aee5804eef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46289",
+      "mtimeNs": "1794015282678394452",
+      "ctimeNs": "1794015282678394452"
+    }
+  },
+  "baselineRedAdmissionSha256": "b7637f5ac2a8d70df7e177b7041ccc24c9e1f9390d67d5fb7412ae5297f42a92",
+  "originalSha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2",
+  "changes": [
+    {
+      "before": "export function installFixtureMutationWitness({ root, rootIdentity, ensureCurrent }) {",
+      "after": "export function installFixtureMutationWitness({ root, rootIdentity, ensureCurrent, applyBulkNoCache }) {"
+    },
+    {
+      "before": "  const guardPromise = createSnapshotPromiseObserver(), operationPromises = createSnapshotPromiseObserver()",
+      "after": "  const guardPromise = createSnapshotPromiseObserver(), operationPromises = createSnapshotPromiseObserver()\n  const bulkThresholdBytes = 1024 ** 2\n  if (applyBulkNoCache !== undefined) {\n    assert.ok(typeof applyBulkNoCache === 'function' && !types.isProxy(applyBulkNoCache) &&\n      Object.getPrototypeOf(applyBulkNoCache) === Function.prototype && !types.isAsyncFunction(applyBulkNoCache) &&\n      !types.isGeneratorFunction(applyBulkNoCache), 'Require an ordinary synchronous bulk policy setter')\n  }\n  let policyAttempts = 0, policyReturns = 0, policyErrors = 0, policyUnknownOutcomes = 0\n  let policyEventSha256 = hash('fixture-bulk-policy-observations-v1')\n  const policyPromise = createSnapshotPromiseObserver()\n  function policyErrorState(error) {\n    const state = { policyAttempted: 'unknown', policyCallAccepted: 'unknown' }\n    if (error !== null && (typeof error === 'object' || typeof error === 'function') && !types.isProxy(error)) {\n      for (const key of Object.keys(state)) {\n        const d = Object.getOwnPropertyDescriptor(error, key)\n        if (d && Object.hasOwn(d, 'value') && typeof d.value === 'boolean') state[key] = d.value\n      }\n    }\n    return state\n  }\n  function policyEvent(fd, record, selected, outcome, state = null) {\n    policyEventSha256 = hash(JSON.stringify([policyEventSha256, policyAttempts, fd,\n      relative(root, record.path), selected, outcome, state]))\n  }\n  function applyBulkPolicy(fd, record, creator, selected) {\n    if (applyBulkNoCache === undefined || record.bulkPolicyApplied === true) return\n    assert.strictEqual(descriptors.get(fd), record, 'Require the retained descriptor lifetime')\n    assert.ok(creator, 'Bulk policy requires witnessed creator lineage')\n    const stat = native.fstatSync(fd, { bigint: true }), current = identity(stat)\n    assert.deepEqual(current, selected, 'Bulk descriptor metadata changed before policy')\n    assert.ok(stat.isFile(), 'Bulk policy requires a regular file')\n    assert.equal(stat.uid, BigInt(process.getuid()), 'Bulk policy file owner changed')\n    assert.equal(Number(stat.mode) & 0o7777, 0o600, 'Bulk policy requires exact0600 permissions')\n    assert.equal(stat.nlink, 1n, 'Bulk policy requires a single-link file')\n    for (const key of ['dev', 'ino', 'uid']) assert.equal(current[key], creator[key], 'Bulk policy creator changed')\n    assert.ok(policyAttempts < maxEvents, 'Bulk policy observation bound exceeded')\n    policyAttempts++\n    try {\n      const value = applyBulkNoCache(fd, stat.dev, stat.ino)\n      if (value !== undefined) {\n        policyPromise.observe(value)\n        throw new TypeError('Bulk policy setter must return undefined synchronously')\n      }\n      record.bulkPolicyApplied = true\n      policyReturns++\n      policyEvent(fd, record, selected, 'returned-undefined')\n    } catch (error) {\n      policyErrors++\n      const state = policyErrorState(error)\n      if (state.policyAttempted === 'unknown' || state.policyCallAccepted === 'unknown') policyUnknownOutcomes++\n      policyEvent(fd, record, selected, 'threw', state)\n      throw error\n    }\n  }\n  function applyBeforeOpenReturns(fd, record, creator, selected) {\n    try { applyBulkPolicy(fd, record, creator, selected) } catch (primary) {\n      try { closeKnown(fd, fs, [fd]) } catch (closeError) {\n        throw new AggregateError([primary, closeError], 'Bulk policy and unreturned descriptor close failed', { cause: primary })\n      }\n      throw primary\n    }\n  }\n"
+    },
+    {
+      "before": "      const expectedHash = hash(data), frame = { path, mode: selected.mode, opened: false }",
+      "after": "      if (applyBulkNoCache !== undefined && bytes >= bulkThresholdBytes) assert.ok(Buffer.isBuffer(data), 'Bulk path strings are unsupported before native I/O')\n      const expectedHash = hash(data), frame = { path, mode: selected.mode, plannedBytes: bytes, opened: false }"
+    },
+    {
+      "before": "        assert.ok(sameStable(entry.identity, stat)); add(path, entry)\n        if (frame) frame.opened = true\n        return fd",
+      "after": "        assert.ok(sameStable(entry.identity, stat)); const node = add(path, entry)\n        if (frame) frame.opened = true\n        if (frame && frame.plannedBytes >= bulkThresholdBytes) applyBeforeOpenReturns(fd, record, node.identity, entry.identity)\n        return fd"
+    },
+    {
+      "before": "    snapshot,\n    drain,",
+      "after": "    snapshot,\n    policySnapshot: () => Object.freeze({ enabled: applyBulkNoCache !== undefined, thresholdBytes: bulkThresholdBytes,\n      attempts: policyAttempts, returnedUndefined: policyReturns, errors: policyErrors, unknownOutcomes: policyUnknownOutcomes, eventSha256: policyEventSha256 }),\n    drain,"
+    }
+  ],
+  "notImplementedYet": [
+    "Numeric-FD bulk write policy",
+    "Internal contents bulk-read policy",
+    "Readonly bulk-open policy",
+    "Promise bulk guards",
+    "Complete focused failure/ownership/read/rename tests"
+  ],
+  "noNative": true,
+  "noFullOwnerIntegration": true,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: Bulk Path Writes Receive Policy Before Payload Transfer
+not ok 1 - Bulk Path Writes Receive Policy Before Payload Transfer
+  ---
+  duration_ms: 10.007
+  type: 'test'
+  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype-v2.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: 'The bulk writer must receive policy while its own payload is still empty'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype-v2.test.mjs:85:9)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# {"event":"bulk-policy-test-cleanup","mode":"original","root":"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-d746600f-c06f-4cfa-95cd-4307c67e8aea.noindex","removed":true,"drained":true,"restored":true,"lifecycle":{"writeReturned":true,"receiptVerified":true,"sealVerified":true,"ordinaryReadVerified":true,"hooksRestored":true},"writeReturnWasUndefined":true,"primaryError":null,"policyCalls":[],"cleanupErrors":[]}
+# {"event":"bulk-policy-test-resources","samples":[{"phase":"before-fixture","total":68719476736,"free":17342234624,"available":38343049216,"constraint":0,"rss":56033280,"disk":437165907968,"pass":true},{"phase":"after-cleanup","total":68719476736,"free":17335074816,"available":38335856640,"constraint":0,"rss":61784064,"disk":437165899776,"pass":true}]}
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17.480583

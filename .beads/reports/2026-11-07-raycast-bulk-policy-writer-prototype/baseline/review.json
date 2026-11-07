@@ -1,0 +1,58 @@
+{
+  "schema": "descriptor-cache-setup-prototype-red-review/v2",
+  "decision": "GO_FOR_BASELINE_RED_ONLY",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "head": "a8d19a50df46c6779ff37f8dc355ce3451bf24d0",
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype-v2.test.mjs",
+      "bytes": 7687,
+      "sha256": "6125f6eb38940da5a9c0709709bfc9f551e01ddbba6f3caaf3469f80b89af9a6"
+    },
+    "scope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-scope-02.json",
+      "bytes": 9002,
+      "sha256": "aab89ae376de96f9ffebf45c101af953467bd664bd9782a441607717a8443434"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-driver-02.mjs",
+      "bytes": 10133,
+      "sha256": "cfdd087b9a40535e6334926a6edb882d9bdb105cfd57a5df60c55baae3c8fafc"
+    },
+    "originalWitness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42312,
+      "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"
+    },
+    "fixtureReceiptHelper": {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    }
+  },
+  "review": {
+    "expectedRed": "The test has one final assertion for the missing before-write callback after the write returns, the full receipt verifies payload bytes and mode, sealAndRestore succeeds, an ordinary read succeeds after hooks are restored, and the root is removed. The driver requires exactly one TAP not-ok for that test, the expected message, ERR_ASSERTION/AssertionError, one-test failure totals, child status 1 without signal/error, empty stderr, and null postcheck error.",
+    "setupAndCleanupGate": "The driver requires exactly the two lifecycle/resource diagnostics; all lifecycle flags, drain/restore, undefined write result, null primary error, empty cleanup errors, removed root, and both passing resource samples must match. Any mismatch is classified behavioralRedAccepted=false and produces driver status 2; only a fully verified expected RED produces status 1.",
+    "ownership": "The test creates one unique 0700 root, captures an empty creator receipt before installing hooks, and removes only through the receipt helper after drain, descriptor checks, hook restoration, and root identity verification. It preserves the root on uncertainty.",
+    "simplicity": "The added lifecycle fields are narrow evidence for distinguishing the intended final assertion from an earlier failure; the existing witness/test cleanup path is reused.",
+    "security": "The source and runtime inputs are pinned and rechecked, execution targets only the original witness with a pure recorder, and cleanup is creator-receipt gated. No native policy command is loaded or called.",
+    "performance": "One 1 MiB fixture and two bounded resource samples are used only for this baseline test; no performance or cache-effect claim is made.",
+    "resolvedPreviousFinding": "The v1 ambiguity is addressed: status 1 alone is no longer sufficient, and postcheck failures cannot be accepted as the expected RED."
+  },
+  "verificationLimits": [
+    "Read-only review only; I did not run the test or driver, create a fixture, sample resources, compile/load/call native code, or query processes.",
+    "This review approves only the single baseline RED attempt on the original witness. A valid observed RED and its actual tool terminal are still required before implementation work proceeds.",
+    "No prototype implementation, actual cache-policy call, full-owner integration, large setup/comparison, performance effect, or whole-goal completion is approved or established."
+  ],
+  "baselineRedLaunchReview": true,
+  "implementationGo": false,
+  "nativeGo": false,
+  "wholeGoalComplete": false,
+  "rootDecisionStillRequired": true
+}

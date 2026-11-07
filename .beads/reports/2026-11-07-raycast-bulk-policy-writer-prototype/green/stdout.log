@@ -1,0 +1,18 @@
+TAP version 13
+# Subtest: Bulk Path Writes Receive Policy Before Payload Transfer
+ok 1 - Bulk Path Writes Receive Policy Before Payload Transfer
+  ---
+  duration_ms: 8.674375
+  type: 'test'
+  ...
+# {"event":"bulk-policy-test-cleanup","mode":"prototype","root":"/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-2407e7ce-64ba-49b8-9a21-b98111eb86aa.noindex","removed":true,"drained":true,"restored":true,"lifecycle":{"writeReturned":true,"receiptVerified":true,"sealVerified":true,"ordinaryReadVerified":true,"hooksRestored":true},"writeReturnWasUndefined":true,"primaryError":null,"policyCalls":[{"fd":14,"flags":"wx","size":"0","dev":"16777234","ino":"525629989"}],"cleanupErrors":[]}
+# {"event":"bulk-policy-test-resources","samples":[{"phase":"before-fixture","total":68719476736,"free":18109267968,"available":38254575616,"constraint":0,"rss":56016896,"disk":437163671552,"pass":true},{"phase":"after-cleanup","total":68719476736,"free":18104303616,"available":38249578496,"constraint":0,"rss":61816832,"disk":437163646976,"pass":true}]}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16.280208

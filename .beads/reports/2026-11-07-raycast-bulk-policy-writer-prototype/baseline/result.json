@@ -1,0 +1,106 @@
+{
+  "schema": "bulk-policy-test-run/v2",
+  "target": "original",
+  "scope": {
+    "name": "descriptor-cache-setup-prototype-red-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-scope-02.json",
+    "bytes": 9002,
+    "sha256": "aab89ae376de96f9ffebf45c101af953467bd664bd9782a441607717a8443434",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629182",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9002",
+      "mtimeNs": "1794015055350717095",
+      "ctimeNs": "1794015055350717095"
+    }
+  },
+  "child": {
+    "status": 1,
+    "signal": null,
+    "pid": 15669,
+    "error": null
+  },
+  "stdout": {
+    "name": "descriptor-cache-setup-prototype-red-02.stdout.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-02.stdout.log",
+    "bytes": 1746,
+    "sha256": "a0b62f93b9c6643a998a95c0f0f94416317b7ff87e61985221ee34d2eefcb405",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629538",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1746",
+      "mtimeNs": "1794015217966081526",
+      "ctimeNs": "1794015217966081526"
+    }
+  },
+  "stderr": {
+    "name": "descriptor-cache-setup-prototype-red-02.stderr.log",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-02.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629539",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794015217971446260",
+      "ctimeNs": "1794015217971483678"
+    }
+  },
+  "postError": null,
+  "classification": {
+    "behavioralRedAccepted": true,
+    "problems": []
+  },
+  "cleanup": {
+    "event": "bulk-policy-test-cleanup",
+    "mode": "original",
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-d746600f-c06f-4cfa-95cd-4307c67e8aea.noindex",
+    "removed": true,
+    "drained": true,
+    "restored": true,
+    "lifecycle": {
+      "writeReturned": true,
+      "receiptVerified": true,
+      "sealVerified": true,
+      "ordinaryReadVerified": true,
+      "hooksRestored": true
+    },
+    "writeReturnWasUndefined": true,
+    "primaryError": null,
+    "policyCalls": [],
+    "cleanupErrors": []
+  },
+  "resources": {
+    "event": "bulk-policy-test-resources",
+    "samples": [
+      {
+        "phase": "before-fixture",
+        "total": 68719476736,
+        "free": 17342234624,
+        "available": 38343049216,
+        "constraint": 0,
+        "rss": 56033280,
+        "disk": 437165907968,
+        "pass": true
+      },
+      {
+        "phase": "after-cleanup",
+        "total": 68719476736,
+        "free": 17335074816,
+        "available": 38335856640,
+        "constraint": 0,
+        "rss": 61784064,
+        "disk": 437165899776,
+        "pass": true
+      }
+    ]
+  },
+  "notActualToolTerminal": true,
+  "wholeGoalComplete": false
+}

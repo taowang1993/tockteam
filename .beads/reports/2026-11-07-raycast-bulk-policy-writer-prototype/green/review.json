@@ -1,0 +1,67 @@
+{
+  "schema": "descriptor-cache-setup-prototype-stage-review/v1",
+  "decision": "GO_FOR_ONE_BOUNDED_PURE_RECORDER_GREEN_ONLY",
+  "materialFindingCount": 0,
+  "allThreeReferencesApplied": true,
+  "references": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "pins": {
+    "head": "a8d19a50df46c6779ff37f8dc355ce3451bf24d0",
+    "stage": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-01.json",
+      "bytes": 6292,
+      "sha256": "9463996e2b8a692a2e61e70d722c6b2f5151ab0456b3da24a72ea4e7e16f268f"
+    },
+    "prototypeWitness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+      "bytes": 46289,
+      "sha256": "dacd89a49f0803994dcf38cc2e5424311191a8fb8becfcdd4d4504aee5804eef"
+    },
+    "greenTest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype-v2.test.mjs",
+      "bytes": 7687,
+      "sha256": "6125f6eb38940da5a9c0709709bfc9f551e01ddbba6f3caaf3469f80b89af9a6"
+    },
+    "greenScope": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-scope-01.json",
+      "bytes": 9610,
+      "sha256": "a98fac68ca44fc9dd28764b8a1765ac5784fec7eb530f008648098f2f6a7681c"
+    },
+    "greenDriver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-driver-01.mjs",
+      "bytes": 10081,
+      "sha256": "d410d962534e0eb318685e0c908669886bea74e118308c2f4f7e362349f93ea8"
+    },
+    "originalWitness": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42312,
+      "sha256": "0c32e76a61e4e78c7bba04100d76387e8ce82397a769a32eff694289478e25a2"
+    },
+    "baselineRedAdmission": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-admission-02.json",
+      "sha256": "b7637f5ac2a8d70df7e177b7041ccc24c9e1f9390d67d5fb7412ae5297f42a92"
+    }
+  },
+  "review": {
+    "simplicity": "The prototype adds only the requested before-bulk-Buffer-path-write seam. It reuses the existing write frame, open registration, creator node, closeKnown, and snapshot lifecycle. The ledger is separate from the mutation snapshot; later read, numeric-FD, and promise seams remain explicitly out of scope.",
+    "security": "The write path refuses large strings before native I/O, and the open hook applies only when the active write frame matches the exclusive path. Before the callback, the descriptor is retained and compared against the empty-file content record, creator device/inode/UID, regular type, current UID, exact0600 permissions, and nlink1. A policy failure closes only the unreturned descriptor; uncertain close leaves the descriptor tracked and the fixture failed/preserved. The test's recorder independently verifies it receives the matching live FD at size zero.",
+    "greenAcceptance": "The test verifies the payload receipt/hash/mode, successful seal and restoration, an ordinary read with no additional policy callback, empty descriptor/handle/pending counts, restored globals, successful creator-receipt removal, both resource samples, and exactly one wx callback while the file is empty. The driver accepts only one passing TAP test, status0/no signal/error, two diagnostics with required lifecycle/resource conditions, one expected wx/size-zero callback, and clean source/repository postchecks; mismatches produce status2.",
+    "performance": "The test uses one bounded 1 MiB Buffer and one callback. It makes no cache-effect or performance claim. The implementation adds no payload retention; its fixed-size threshold and event bound match the scoped prototype."
+  },
+  "implementationConditionsAndLimits": [
+    "The approved test uses a pure synchronous recording callback only; no native addon is compiled, loaded, or called.",
+    "The callback contract is trusted synchronous undefined-return. Non-undefined return is rejected and marks the witness failed; do not treat the policyPromise observer as a drain barrier for a callback that violates that contract.",
+    "This stage does not validate policySnapshot counters or later read/write/promise seams; no full-owner call-graph or setup/cache experiment is approved.",
+    "I reviewed source and launch controls only. I did not run tests, driver, resource sampling, fixture I/O, native code, or process queries."
+  ],
+  "materialFindings": [],
+  "greenRunApproval": true,
+  "nativeRunApproval": false,
+  "fullOwnerIntegrationApproval": false,
+  "fullExperimentApproval": false,
+  "wholeGoalComplete": false,
+  "rootDecisionStillRequired": true
+}

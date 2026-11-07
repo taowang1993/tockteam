@@ -1,0 +1,123 @@
+{
+  "schema": "bulk-policy-stage-one-green-root-go/v1",
+  "head": "a8d19a50df46c6779ff37f8dc355ce3451bf24d0",
+  "decision": "GO_SINGLE_STAGE_ONE_GREEN",
+  "baselineRedAdmission": {
+    "name": "descriptor-cache-setup-prototype-red-admission-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-admission-02.json",
+    "bytes": 1501,
+    "sha256": "b7637f5ac2a8d70df7e177b7041ccc24c9e1f9390d67d5fb7412ae5297f42a92",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629548",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1501",
+      "mtimeNs": "1794015234380879038",
+      "ctimeNs": "1794015234380879038"
+    }
+  },
+  "test": {
+    "name": "saved-menu-fixture-bulk-policy-prototype-v2.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype-v2.test.mjs",
+    "bytes": 7687,
+    "sha256": "6125f6eb38940da5a9c0709709bfc9f551e01ddbba6f3caaf3469f80b89af9a6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629181",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7687",
+      "mtimeNs": "1794015055321338228",
+      "ctimeNs": "1794015055321338228"
+    }
+  },
+  "witness": {
+    "name": "saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-mutation-witness-bulk-policy.mjs",
+    "bytes": 46289,
+    "sha256": "dacd89a49f0803994dcf38cc2e5424311191a8fb8becfcdd4d4504aee5804eef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629568",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46289",
+      "mtimeNs": "1794015282678394452",
+      "ctimeNs": "1794015282678394452"
+    }
+  },
+  "stage": {
+    "name": "descriptor-cache-setup-prototype-stage-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-01.json",
+    "bytes": 6292,
+    "sha256": "9463996e2b8a692a2e61e70d722c6b2f5151ab0456b3da24a72ea4e7e16f268f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629569",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6292",
+      "mtimeNs": "1794015282704380058",
+      "ctimeNs": "1794015282704380058"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-prototype-green-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-scope-01.json",
+    "bytes": 9610,
+    "sha256": "a98fac68ca44fc9dd28764b8a1765ac5784fec7eb530f008648098f2f6a7681c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629576",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9610",
+      "mtimeNs": "1794015302888193745",
+      "ctimeNs": "1794015302888193745"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-prototype-green-driver-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-green-driver-01.mjs",
+    "bytes": 10081,
+    "sha256": "d410d962534e0eb318685e0c908669886bea74e118308c2f4f7e362349f93ea8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629589",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10081",
+      "mtimeNs": "1794015320715414668",
+      "ctimeNs": "1794015320715414668"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "conditions": [
+    "Same test source as admitted RED, target prototype only",
+    "First before-bulk-Buffer-path-write slice only; all other seams unfinished",
+    "Pure recording setter, no native code",
+    "Require actual terminal0 and all passing lifecycle/cleanup/resource/source conditions",
+    "No automatic retry or full-owner/large experiment"
+  ],
+  "wholeGoalComplete": false,
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-stage-01-review.json",
+    "bytes": 4789,
+    "sha256": "9cdb5e0455d185cbb02698f04a4b0c273cbb076831305ea271c5f747d446b9ce",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629926",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4789",
+      "mtimeNs": "1794015584337535445",
+      "ctimeNs": "1794015584337535445"
+    }
+  }
+}

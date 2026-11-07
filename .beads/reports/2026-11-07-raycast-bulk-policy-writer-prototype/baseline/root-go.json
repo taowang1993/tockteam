@@ -1,0 +1,77 @@
+{
+  "schema": "bulk-policy-baseline-red-root-go/v1",
+  "head": "a8d19a50df46c6779ff37f8dc355ce3451bf24d0",
+  "decision": "GO_SINGLE_BASELINE_RED_ONLY",
+  "test": {
+    "name": "saved-menu-fixture-bulk-policy-prototype-v2.test.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-bulk-policy-prototype-v2.test.mjs",
+    "bytes": 7687,
+    "sha256": "6125f6eb38940da5a9c0709709bfc9f551e01ddbba6f3caaf3469f80b89af9a6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629181",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7687",
+      "mtimeNs": "1794015055321338228",
+      "ctimeNs": "1794015055321338228"
+    }
+  },
+  "scope": {
+    "name": "descriptor-cache-setup-prototype-red-scope-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-scope-02.json",
+    "bytes": 9002,
+    "sha256": "aab89ae376de96f9ffebf45c101af953467bd664bd9782a441607717a8443434",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629182",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9002",
+      "mtimeNs": "1794015055350717095",
+      "ctimeNs": "1794015055350717095"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-prototype-red-driver-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-driver-02.mjs",
+    "bytes": 10133,
+    "sha256": "cfdd087b9a40535e6334926a6edb882d9bdb105cfd57a5df60c55baae3c8fafc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629200",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10133",
+      "mtimeNs": "1794015092996073452",
+      "ctimeNs": "1794015092996073452"
+    }
+  },
+  "independent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-prototype-red-review-02.json",
+    "bytes": 4213,
+    "sha256": "ea43aace773ad0cc32c3753b8d05bcafb28614d181433b2f9444a574c0ef9121",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525629475",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4213",
+      "mtimeNs": "1794015181986557857",
+      "ctimeNs": "1794015181986557857"
+    }
+  },
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "conditions": [
+    "Exact original target, v2 source and closed environment only",
+    "Classify only the final missing-policy assertion after all lifecycle/removal/resource conditions",
+    "Record actual tool terminal separately; no automatic retry",
+    "No actual native calls, full-owner integration or large setup"
+  ],
+  "wholeGoalComplete": false
+}
