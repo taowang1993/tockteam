@@ -1,0 +1,21 @@
+{
+  "schema": "bulk-policy-comparison-profile-owner/v1",
+  "phase": "bulk-policy-comparison",
+  "parentPid": 31669,
+  "scopeSha256": "d1b726c20692952327adc2a64b01c9dd3ecfbffe122ec0aa65afb5f777092db6",
+  "channelId": "ec30c09c682ed9cc315cb342d1f21039c7def11d77cf07d8b300dc21798c3b09",
+  "directoryIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex",
+    "dev": 16777234,
+    "ino": 525656367,
+    "uid": 501,
+    "mode": 16832
+  },
+  "temporaryIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/child-tmp.noindex",
+    "dev": 16777234,
+    "ino": 525656368,
+    "uid": 501,
+    "mode": 16832
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "descriptor-cache-setup-comparison-profile-launch-review/v1",
+  "currentHead": "151988fbab123f49f50147bea6f6e573bf1fd8e3",
+  "target": "single-full-saved-menu-setup-bulk-policy-profile-03",
+  "decision": "GO_ONE_FULL_PROFILE_ONLY",
+  "priorFindingResolved": true,
+  "preImportInputsVerified": true,
+  "allThreeReferencesApplied": true,
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindingCount": 0,
+  "findings": [],
+  "scopePin": {
+    "name": "descriptor-cache-setup-comparison-profile-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-scope-03.json",
+    "bytes": 11757,
+    "sha256": "d1b726c20692952327adc2a64b01c9dd3ecfbffe122ec0aa65afb5f777092db6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656141",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11757",
+      "mtimeNs": "1794033050735823227",
+      "ctimeNs": "1794033050735823227"
+    }
+  },
+  "wrapperPin": {
+    "name": "descriptor-cache-setup-comparison-profile-driver-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-driver-03.mjs",
+    "bytes": 11140,
+    "sha256": "71073e0b01b719259951924b302906b496db681576255fa4f4f04f0b494f5f36",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656147",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11140",
+      "mtimeNs": "1794033065623913482",
+      "ctimeNs": "1794033065623913482"
+    }
+  },
+  "stablePin": {
+    "name": "descriptor-cache-setup-comparison-profile-stable-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stable-inputs-01.json",
+    "bytes": 59687,
+    "sha256": "ed6d45e1abb7635852a78a88f10c94efa3a87cc9ba30c182b90978a275a936d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59687",
+      "mtimeNs": "1794032222750175980",
+      "ctimeNs": "1794032222750175980"
+    }
+  },
+  "overlayPin": {
+    "name": "descriptor-cache-setup-comparison-profile-driver-inputs-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-driver-inputs-02.json",
+    "bytes": 53063,
+    "sha256": "6ce928a7a4f0917834696c41441369d3df238b823260f56dd8209ead82919c31",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655886",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53063",
+      "mtimeNs": "1794032733336760967",
+      "ctimeNs": "1794032733336760967"
+    }
+  },
+  "sourcePins": {
+    "parent": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-parent.mjs",
+      "bytes": 27588,
+      "sha256": "cd75775c874f18ba877645fd438cbd45fe4ea2bbf530c67e59d694ee4b25e2a3"
+    },
+    "child": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-child.mjs",
+      "bytes": 16826,
+      "sha256": "c42f9288b17376e3915ee3b37879db71e54fa22778b29515768c26a9f0b68f21"
+    },
+    "workModule": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+      "bytes": 4108,
+      "sha256": "0708f3ec22553d94508be5920cc47d16b18c53e02ef5a5a4b02a542863226f05"
+    },
+    "resultSaveChange": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-result-save-change-01.json",
+      "bytes": 3634,
+      "sha256": "b17c6aeb52d9f943e31849bf02ce683251ab9ab2bb8ad549ee0b6944fc83dfa6"
+    },
+    "priorSourceReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-source-review-01.json",
+      "bytes": 7401,
+      "sha256": "e614fd8e906cd4c1917e54c29345d1e0b980d378465d8c2f7a0c255071cf7766"
+    }
+  },
+  "scopeInputVerification": {
+    "complete": true,
+    "calls": [
+      "before parent import",
+      "before parent effects",
+      "after owned child terminal"
+    ]
+  },
+  "limits": [
+    "This is an internal review disposition for one full profile run only; Root's separate GO record is still required.",
+    "No tests, target imports, profile run, native calls, compilation, app launch, or actor queries were performed by the reviewer.",
+    "The profile result cannot establish completion of the broader cache investigation or full goal."
+  ]
+}

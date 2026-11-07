@@ -1,0 +1,97 @@
+{
+  "schema": "bulk-policy-comparison-profile-result-save-revision/v1",
+  "head": "151988fbab123f49f50147bea6f6e573bf1fd8e3",
+  "reviewPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-source-review-01.json",
+    "bytes": 7401,
+    "sha256": "e614fd8e906cd4c1917e54c29345d1e0b980d378465d8c2f7a0c255071cf7766",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655814",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7401",
+      "mtimeNs": "1794032622559221523",
+      "ctimeNs": "1794032622559221523"
+    }
+  },
+  "prior": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-parent.mjs",
+    "bytes": 26327,
+    "sha256": "17b4e53b3ce11ad91f0797cf8d9d02818bc224b9152974addbe75e6a488fe815",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26327",
+      "mtimeNs": "1794031940058591346",
+      "ctimeNs": "1794031940058591346"
+    }
+  },
+  "backup": {
+    "name": "saved-menu-bulk-policy-comparison-profile-parent.before-result-save.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-parent.before-result-save.mjs",
+    "bytes": 26327,
+    "sha256": "17b4e53b3ce11ad91f0797cf8d9d02818bc224b9152974addbe75e6a488fe815",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655858",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26327",
+      "mtimeNs": "1794032698971462334",
+      "ctimeNs": "1794032698971462334"
+    }
+  },
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-parent.mjs",
+    "bytes": 27588,
+    "sha256": "cd75775c874f18ba877645fd438cbd45fe4ea2bbf530c67e59d694ee4b25e2a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27588",
+      "mtimeNs": "1794032698976524104",
+      "ctimeNs": "1794032698976524104"
+    }
+  },
+  "retiredUnrun": {
+    "scope": {
+      "name": "descriptor-cache-setup-comparison-profile-scope-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-scope-01.json",
+      "bytes": 9318,
+      "sha256": "9b5b0ceff12484f9814da0b93bbd26767ca41578f8905f5c10b0c1bb075475c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525655732",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9318",
+        "mtimeNs": "1794032374233451976",
+        "ctimeNs": "1794032374233451976"
+      }
+    },
+    "driver": {
+      "name": "descriptor-cache-setup-comparison-profile-driver-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-driver-01.mjs",
+      "bytes": 10922,
+      "sha256": "cd1dc8a03b37b5215302ae49fbbb2bbfda7a53d75fa0852fc6e15aa9fe358e6e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525655752",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10922",
+        "mtimeNs": "1794032433534114951",
+        "ctimeNs": "1794032433534114951"
+      }
+    },
+    "rootGoNeverIssued": true
+  },
+  "resolution": "Validate checkpoint rows with resultSaved false; exclusively write, sync, read back and authenticate raw comparison-result.json. Use its authenticated rows with resultSaved true in original pure assessor. Save and read back a separate assessment before returning an evaluated decision.",
+  "launchAuthorized": false,
+  "wholeGoalComplete": false
+}

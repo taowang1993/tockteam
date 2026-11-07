@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sequence": 16,
+  "stage": "worker-before-case",
+  "ownerSha256": "ce7ce2089e66843a6be0e909601052b783d230ce08aa93018a9f98a3b643290f",
+  "metadata": {
+    "comparator": "batched-node",
+    "round": 2,
+    "workerRequestSequence": 16,
+    "workerRequestSha256": "d73be4f3b446a50720c5faf7558cf23e06bce899dcee040737a07dc5782df325",
+    "workerChannelId": "ec30c09c682ed9cc315cb342d1f21039c7def11d77cf07d8b300dc21798c3b09",
+    "workerChildPid": 31688
+  }
+}

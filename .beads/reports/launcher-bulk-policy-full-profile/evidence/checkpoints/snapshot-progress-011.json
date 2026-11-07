@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "sequence": 11,
+  "stage": "worker-after-case",
+  "ownerSha256": "ce7ce2089e66843a6be0e909601052b783d230ce08aa93018a9f98a3b643290f",
+  "metadata": {
+    "comparator": "current-node",
+    "round": 1,
+    "rowJson": "{\"round\":1,\"comparator\":\"current-node\",\"wallMs\":1367.2586669999873,\"maxEventLoopGapMs\":645.8470419999794,\"restoredButtons\":64,\"closedControllers\":64,\"runtimeCalls\":0,\"nativeCallMs\":[]}",
+    "workerRequestSequence": 11,
+    "workerRequestSha256": "c6f1d11b45a162d239953cd0aadaa2a58b30a4965ec932215fe8d7a955c36ed9",
+    "workerChannelId": "ec30c09c682ed9cc315cb342d1f21039c7def11d77cf07d8b300dc21798c3b09",
+    "workerChildPid": 31688
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "schema": "bulk-policy-comparison-profile-parent/v1",
+  "scopePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-scope-03.json",
+  "scopeSha256": "d1b726c20692952327adc2a64b01c9dd3ecfbffe122ec0aa65afb5f777092db6",
+  "directoryIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex",
+    "dev": 16777234,
+    "ino": 525656367,
+    "uid": 501,
+    "mode": 16832
+  },
+  "ownerPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/owner.json",
+    "bytes": 735,
+    "sha256": "ce7ce2089e66843a6be0e909601052b783d230ce08aa93018a9f98a3b643290f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656369",
+      "uid": "501",
+      "mode": "33152",
+      "size": "735",
+      "mtimeNs": "1794033294566066886",
+      "ctimeNs": "1794033294566066886"
+    },
+    "truncated": false
+  },
+  "identity": {
+    "phase": "bulk-policy-comparison",
+    "childPid": 31688,
+    "parentPid": 31669,
+    "ownerSha256": "ce7ce2089e66843a6be0e909601052b783d230ce08aa93018a9f98a3b643290f",
+    "channelId": "ec30c09c682ed9cc315cb342d1f21039c7def11d77cf07d8b300dc21798c3b09",
+    "rootDev": "16777234",
+    "rootIno": "525656367",
+    "rootUid": "501"
+  },
+  "actor": {
+    "pid": 31688,
+    "parentPid": 31669,
+    "uid": 501,
+    "startedAt": "Sat Nov 7 14:34:54 2026",
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-child.mjs /Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-scope-03.json d1b726c20692952327adc2a64b01c9dd3ecfbffe122ec0aa65afb5f777092db6 /Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex ce7ce2089e66843a6be0e909601052b783d230ce08aa93018a9f98a3b643290f ec30c09c682ed9cc315cb342d1f21039c7def11d77cf07d8b300dc21798c3b09",
+    "rawSha256": "d4dc692f2846949cf0f791da82d38ce2e31d0428edaac911bd9ab1c9db545938"
+  },
+  "listeningSeen": true,
+  "released": true,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "signals": [],
+  "parentResourceRecords": [
+    {
+      "stage": "profile-before-spawn",
+      "availableMemory": 37381455872,
+      "constrainedMemory": 0,
+      "freeMemory": 16013557760,
+      "totalMemory": 68719476736,
+      "rss": 74956800,
+      "heapTotal": 12124160,
+      "heapUsed": 7941056,
+      "external": 3007559,
+      "arrayBuffers": 471370,
+      "diskFreeBytes": 436856979456,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "profile-after-close",
+      "availableMemory": 37371150336,
+      "constrainedMemory": 0,
+      "freeMemory": 15691104256,
+      "totalMemory": 68719476736,
+      "rss": 76939264,
+      "heapTotal": 10813440,
+      "heapUsed": 8118480,
+      "external": 3929455,
+      "arrayBuffers": 471345,
+      "diskFreeBytes": 436828794880,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "postflightPassed": true,
+  "listenersRemoved": true,
+  "temporaryRemoved": true,
+  "release": {
+    "state": "fulfilled",
+    "callbackSeen": true
+  },
+  "stop": null,
+  "parentDrain": {
+    "state": "fulfilled",
+    "value": {
+      "acknowledgementsSent": 19,
+      "lastCheckpointSequence": 18
+    }
+  },
+  "outcome": {
+    "type": "complete",
+    "phase": "bulk-policy-comparison",
+    "childPid": 31688,
+    "parentPid": 31669,
+    "ownerSha256": "ce7ce2089e66843a6be0e909601052b783d230ce08aa93018a9f98a3b643290f",
+    "channelId": "ec30c09c682ed9cc315cb342d1f21039c7def11d77cf07d8b300dc21798c3b09",
+    "rootDev": "16777234",
+    "rootIno": "525656367",
+    "rootUid": "501",
+    "drainSettled": true,
+    "fixtureRemoved": true,
+    "requestsAcknowledged": 19
+  },
+  "ackSends": 19,
+  "ackCallbacks": 19,
+  "deliveries": [
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled"
+  ],
+  "stdoutPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/child-stdout.ndjson",
+    "bytes": 257554,
+    "sha256": "a4b21b9450d2b00a7393e122897f564267f914ceb09646a52a7f2889de46d8a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656370",
+      "uid": "501",
+      "mode": "33152",
+      "size": "257554",
+      "mtimeNs": "1794033760423276097",
+      "ctimeNs": "1794033760423276097"
+    },
+    "truncated": false
+  },
+  "stderrPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/child-stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656371",
+      "uid": "501",
+      "mode": "33152",
+      "size": "0",
+      "mtimeNs": "1794033294570261566",
+      "ctimeNs": "1794033294570284440"
+    },
+    "truncated": false
+  },
+  "stdoutParsingFailed": false,
+  "unfinishedStdoutBytes": 0,
+  "framesSeen": [
+    "fixture-root-selected",
+    "fixture-root-created",
+    "seed-progress",
+    "seed-progress",
+    "seed-progress",
+    "setup-heartbeat",
+    "seed-progress",
+    "seed-progress",
+    "seed-progress",
+    "seed-progress",
+    "setup-heartbeat",
+    "seed-progress",
+    "setup-heartbeat",
+    "setup-ready",
+    "work-settled",
+    "fixture-disposal",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "resource-chunk",
+    "child-result"
+  ],
+  "observedCreator": {
+    "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-8c556743-586b-4228-a4c4-63dfaac18d2c.noindex",
+    "dev": 16777234,
+    "ino": 525656372,
+    "uid": 501,
+    "mode": 16832
+  },
+  "reads": [
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-000.json",
+        "sequence": 0,
+        "bytes": 477,
+        "sha256": "a84cb6621b1b3c3179b9ddfa3fd111ed8532fee216129686c19870a0fb297674"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715803",
+        "uid": "501",
+        "mode": "33152",
+        "size": "477",
+        "mtimeNs": "1794033745171896156",
+        "ctimeNs": "1794033745171896156"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-001.json",
+        "sequence": 1,
+        "bytes": 697,
+        "sha256": "2d54cfa7485efbd21d54415ee68e7ebd8bb76726a264473e50c09c8933974b52"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715806",
+        "uid": "501",
+        "mode": "33152",
+        "size": "697",
+        "mtimeNs": "1794033746540951756",
+        "ctimeNs": "1794033746540951756"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-002.json",
+        "sequence": 2,
+        "bytes": 477,
+        "sha256": "ec1b7550fbd32031b86807d78f8fb01a74c25edea1acf5f682ac83e7b98c71f0"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715807",
+        "uid": "501",
+        "mode": "33152",
+        "size": "477",
+        "mtimeNs": "1794033746546332875",
+        "ctimeNs": "1794033746546332875"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-003.json",
+        "sequence": 3,
+        "bytes": 697,
+        "sha256": "c4eeb2c85bf11c258774af6b452fd73a4c899740051a9a105cc734bfdeb80b30"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715808",
+        "uid": "501",
+        "mode": "33152",
+        "size": "697",
+        "mtimeNs": "1794033747896112672",
+        "ctimeNs": "1794033747896112672"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-004.json",
+        "sequence": 4,
+        "bytes": 484,
+        "sha256": "a87f5dbc4cdec4f1ca83074502fec3fef680a4afde797d17c7960314064f50e6"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715809",
+        "uid": "501",
+        "mode": "33152",
+        "size": "484",
+        "mtimeNs": "1794033747900947216",
+        "ctimeNs": "1794033747900947216"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-005.json",
+        "sequence": 5,
+        "bytes": 861,
+        "sha256": "b58d8d1c2c4df70b87da77bfceb7231a84ac5cd04c95ca960ce0bf604d5c78be"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715810",
+        "uid": "501",
+        "mode": "33152",
+        "size": "861",
+        "mtimeNs": "1794033749021140263",
+        "ctimeNs": "1794033749021140263"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-006.json",
+        "sequence": 6,
+        "bytes": 477,
+        "sha256": "b2db7c9e87fa73737303661994dc7d038dada134bf15748d0e8fb643b650e660"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715811",
+        "uid": "501",
+        "mode": "33152",
+        "size": "477",
+        "mtimeNs": "1794033749025877101",
+        "ctimeNs": "1794033749025877101"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-007.json",
+        "sequence": 7,
+        "bytes": 697,
+        "sha256": "2959b29ee38d1848f60a7a63b8365ca4499e637eb458371c2faed268838582f6"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715812",
+        "uid": "501",
+        "mode": "33152",
+        "size": "697",
+        "mtimeNs": "1794033750485731935",
+        "ctimeNs": "1794033750485731935"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-008.json",
+        "sequence": 8,
+        "bytes": 484,
+        "sha256": "ff8f34a81cf1dc02bd9d3e3f8efd106d40d70aa43b402b9a48bb7cb59d3b0547"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715813",
+        "uid": "501",
+        "mode": "33152",
+        "size": "484",
+        "mtimeNs": "1794033750490994222",
+        "ctimeNs": "1794033750490994222"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-009.json",
+        "sequence": 9,
+        "bytes": 862,
+        "sha256": "25dc39037902b944cd42f9409b362468f407944573188082c5762bbe7ac3ddb2"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715814",
+        "uid": "501",
+        "mode": "33152",
+        "size": "862",
+        "mtimeNs": "1794033751625783775",
+        "ctimeNs": "1794033751625783775"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-010.json",
+        "sequence": 10,
+        "bytes": 479,
+        "sha256": "fd34efbdf4d6c4eb99206dd6fb1a507b260e742be7a6b35b2442d799cd6b61af"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715815",
+        "uid": "501",
+        "mode": "33152",
+        "size": "479",
+        "mtimeNs": "1794033751630432656",
+        "ctimeNs": "1794033751630432656"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-011.json",
+        "sequence": 11,
+        "bytes": 699,
+        "sha256": "fda6257a1a754e1f6984f3be18cb02b6d6ecd13dfee002e270076a6d3ec587fe"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715816",
+        "uid": "501",
+        "mode": "33152",
+        "size": "699",
+        "mtimeNs": "1794033753002643912",
+        "ctimeNs": "1794033753002643912"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-012.json",
+        "sequence": 12,
+        "bytes": 486,
+        "sha256": "1cf1b35239c5a8d716670fd7e975597b373d7153071d679405dd0397e3291080"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715817",
+        "uid": "501",
+        "mode": "33152",
+        "size": "486",
+        "mtimeNs": "1794033753007373125",
+        "ctimeNs": "1794033753007373125"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-013.json",
+        "sequence": 13,
+        "bytes": 862,
+        "sha256": "ceba00dbd3ff66ee6ae7d1ff389075d7a872347279b15d6ddf8dfd4f26a17704"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715818",
+        "uid": "501",
+        "mode": "33152",
+        "size": "862",
+        "mtimeNs": "1794033754121487439",
+        "ctimeNs": "1794033754121487439"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-014.json",
+        "sequence": 14,
+        "bytes": 479,
+        "sha256": "10f2efe9a7e036998f29327791b66a0ac8b7c9fccab84f3d0a822034be854428"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715819",
+        "uid": "501",
+        "mode": "33152",
+        "size": "479",
+        "mtimeNs": "1794033754125844492",
+        "ctimeNs": "1794033754125844492"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-015.json",
+        "sequence": 15,
+        "bytes": 699,
+        "sha256": "899b47a03f55bc6870348cac3c50de9195ca758844966ccf2ddc1352a7a56a6d"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715823",
+        "uid": "501",
+        "mode": "33152",
+        "size": "699",
+        "mtimeNs": "1794033755489979632",
+        "ctimeNs": "1794033755489979632"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-016.json",
+        "sequence": 16,
+        "bytes": 479,
+        "sha256": "7d3eb2a29225d39e0284ec51629cb2dc33e59eba3e573e5f84cf9bf5552c64d2"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715824",
+        "uid": "501",
+        "mode": "33152",
+        "size": "479",
+        "mtimeNs": "1794033755495691412",
+        "ctimeNs": "1794033755495691412"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-017.json",
+        "sequence": 17,
+        "bytes": 699,
+        "sha256": "7e4e8e731ba751539d6b51fd9461754fa881b8f013beca6d09406d2d7d6f7c67"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715828",
+        "uid": "501",
+        "mode": "33152",
+        "size": "699",
+        "mtimeNs": "1794033756843088832",
+        "ctimeNs": "1794033756843088832"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/snapshot-progress-018.json",
+        "sequence": 18,
+        "bytes": 451,
+        "sha256": "4de99ea20f027536391da3aa6e01ceb0de2cbd91facbbeaa993febb46f7da2e6"
+      },
+      "identity": {
+        "dev": "16777234",
+        "ino": "525715829",
+        "uid": "501",
+        "mode": "33152",
+        "size": "451",
+        "mtimeNs": "1794033756847579173",
+        "ctimeNs": "1794033756847579173"
+      }
+    }
+  ],
+  "failure": null,
+  "cleanupFailures": [],
+  "preAssessmentControlsPassed": true,
+  "resultSaved": false,
+  "noAutomaticRetry": true,
+  "wholeGoalComplete": false
+}

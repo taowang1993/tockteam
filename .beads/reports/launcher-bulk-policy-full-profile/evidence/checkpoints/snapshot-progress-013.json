@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "sequence": 13,
+  "stage": "worker-after-case",
+  "ownerSha256": "ce7ce2089e66843a6be0e909601052b783d230ce08aa93018a9f98a3b643290f",
+  "metadata": {
+    "comparator": "batched-native-four",
+    "round": 2,
+    "rowJson": "{\"round\":2,\"comparator\":\"batched-native-four\",\"wallMs\":1108.096583000035,\"maxEventLoopGapMs\":411.8326670000097,\"restoredButtons\":64,\"closedControllers\":64,\"runtimeCalls\":0,\"nativeCallMs\":[10.985333000018727,10.840499999991152,11.113333000044804,10.855374999984633,10.872208999993745,10.84399999998277,10.922957999981008,10.837416999973357]}",
+    "workerRequestSequence": 13,
+    "workerRequestSha256": "9662bb930e26bbf09c73e2b613947c663220c900a8da84cb09335a789f78e4f6",
+    "workerChannelId": "ec30c09c682ed9cc315cb342d1f21039c7def11d77cf07d8b300dc21798c3b09",
+    "workerChildPid": 31688
+  }
+}

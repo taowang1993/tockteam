@@ -1,0 +1,335 @@
+{
+  "schema": "bulk-policy-comparison-profile-scope/v1",
+  "target": "single-full-saved-menu-setup-bulk-policy-profile-03",
+  "head": "151988fbab123f49f50147bea6f6e573bf1fd8e3",
+  "directory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex",
+  "workDirectory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "dev": 16777234,
+    "ino": 520230562,
+    "uid": 501,
+    "mode": 16877
+  },
+  "cacheDirectory": {
+    "path": "/Users/taowang/projects/tockteam/.cache",
+    "dev": 16777234,
+    "ino": 2089500,
+    "uid": 501,
+    "mode": 16877
+  },
+  "stable": {
+    "name": "descriptor-cache-setup-comparison-profile-stable-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stable-inputs-01.json",
+    "bytes": 59687,
+    "sha256": "ed6d45e1abb7635852a78a88f10c94efa3a87cc9ba30c182b90978a275a936d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59687",
+      "mtimeNs": "1794032222750175980",
+      "ctimeNs": "1794032222750175980"
+    }
+  },
+  "driverInputs": {
+    "name": "descriptor-cache-setup-comparison-profile-driver-inputs-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-driver-inputs-02.json",
+    "bytes": 53063,
+    "sha256": "6ce928a7a4f0917834696c41441369d3df238b823260f56dd8209ead82919c31",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655886",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53063",
+      "mtimeNs": "1794032733336760967",
+      "ctimeNs": "1794032733336760967"
+    }
+  },
+  "sourceChange": {
+    "name": "descriptor-cache-setup-comparison-profile-result-save-change-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-result-save-change-01.json",
+    "bytes": 3634,
+    "sha256": "b17c6aeb52d9f943e31849bf02ce683251ab9ab2bb8ad549ee0b6944fc83dfa6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655859",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3634",
+      "mtimeNs": "1794032698980253766",
+      "ctimeNs": "1794032698980253766"
+    }
+  },
+  "priorSourceReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-source-review-01.json",
+    "bytes": 7401,
+    "sha256": "e614fd8e906cd4c1917e54c29345d1e0b980d378465d8c2f7a0c255071cf7766",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655814",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7401",
+      "mtimeNs": "1794032622559221523",
+      "ctimeNs": "1794032622559221523"
+    }
+  },
+  "priorLaunchCandidate": {
+    "scope": {
+      "name": "descriptor-cache-setup-comparison-profile-scope-02.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-scope-02.json",
+      "bytes": 10439,
+      "sha256": "db0f068282e88b57876eecebc6e856873b91273034a3c044c58668f48d7710c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525655890",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10439",
+        "mtimeNs": "1794032751373351069",
+        "ctimeNs": "1794032751373351069"
+      }
+    },
+    "driver": {
+      "name": "descriptor-cache-setup-comparison-profile-driver-02.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-driver-02.mjs",
+      "bytes": 11073,
+      "sha256": "9343259a9c0b49b8b4aaf87958374b536469a4f23dd0fae4828c9a0d8b79362a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525655920",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11073",
+        "mtimeNs": "1794032769255650239",
+        "ctimeNs": "1794032769255650239"
+      }
+    },
+    "launched": false
+  },
+  "parent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-parent.mjs",
+    "bytes": 27588,
+    "sha256": "cd75775c874f18ba877645fd438cbd45fe4ea2bbf530c67e59d694ee4b25e2a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27588",
+      "mtimeNs": "1794032698976524104",
+      "ctimeNs": "1794032698976524104"
+    }
+  },
+  "child": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-child.mjs",
+    "bytes": 16826,
+    "sha256": "c42f9288b17376e3915ee3b37879db71e54fa22778b29515768c26a9f0b68f21",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654806",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16826",
+      "mtimeNs": "1794031940048991020",
+      "ctimeNs": "1794031940048991020"
+    }
+  },
+  "workSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-work.mjs",
+    "bytes": 4108,
+    "sha256": "0708f3ec22553d94508be5920cc47d16b18c53e02ef5a5a4b02a542863226f05",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654290",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4108",
+      "mtimeNs": "1794031127057899301",
+      "ctimeNs": "1794031127057899301"
+    }
+  },
+  "binaries": {
+    "cache": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+      "bytes": 51536,
+      "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622002",
+        "uid": "501",
+        "mode": "33216",
+        "size": "51536",
+        "mtimeNs": "1794004686857427807",
+        "ctimeNs": "1794004686857427807"
+      },
+      "parent": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01",
+        "dev": 16777234,
+        "ino": 525621997,
+        "uid": 501,
+        "mode": 16832
+      }
+    },
+    "hash": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1/parallel-hash.node",
+      "bytes": 80784,
+      "sha256": "394f999d3b7c0c3873712cfd60fa0288d326d517e5e7f0fc61f49f402635b599",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521202311",
+        "uid": "501",
+        "mode": "33261",
+        "size": "80784",
+        "mtimeNs": "1793468458983302829",
+        "ctimeNs": "1793468458983302829"
+      },
+      "parent": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1",
+        "dev": 16777234,
+        "ino": 521202281,
+        "uid": 501,
+        "mode": 16832
+      }
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "launch": {
+    "shell": "/bin/sh",
+    "cwd": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+    "nodeArgs": [
+      "--input-type=module"
+    ],
+    "driverInput": "reviewed file bytes through stdin, no driver path argument",
+    "parentEnv": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+    },
+    "childCwd": "/Users/taowang/projects/tockteam",
+    "childExecArgv": [],
+    "childEnvironmentAppend": {
+      "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/child-tmp.noindex",
+      "TMP": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/child-tmp.noindex",
+      "TEMP": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/child-tmp.noindex"
+    },
+    "childArgs": [
+      "scope.child.path",
+      "absolute scope path",
+      "scope SHA-256",
+      "exact run directory",
+      "fresh owner SHA-256",
+      "fresh channel ID"
+    ],
+    "stdio": [
+      "ignore",
+      "pipe",
+      "pipe",
+      "ipc"
+    ],
+    "shellFalse": true,
+    "detachedFalse": true,
+    "nodeParents": 1,
+    "nodeWorkChildren": 1,
+    "shortProcessQueries": "Git source pre/postflight and up to three /bin/ps observations of only the new captured child. No other work process.",
+    "completeInputVerification": [
+      "before-importing-parent",
+      "before-effects",
+      "after-owned-child-terminal"
+    ],
+    "noAutomaticRetry": true,
+    "compile": false,
+    "gui": false,
+    "network": false
+  },
+  "gates": {
+    "setupMs": 2700000,
+    "overallMs": 3600000,
+    "totalMemoryMin": 8589934592,
+    "freeMemoryMin": 536870912,
+    "availableMemoryMin": 4294967296,
+    "knownConstraintMin": 4294967296,
+    "unknownConstraintZeroAllowed": true,
+    "rssMax": 2147483648,
+    "diskFreeMin": 12884901888,
+    "fixtureMaxBytes": 5368709120,
+    "fixtureMaxEntries": 100000,
+    "fixtureMaxDepth": 24,
+    "fixtureMaxFileBytes": 16777216,
+    "checkpointRequests": 19,
+    "guardSetupSampleEvery": 128,
+    "resourceRecordsMax": 2048,
+    "parentStopSignals": [
+      "SIGTERM",
+      "SIGKILL"
+    ]
+  },
+  "treatment": ">=1 MiB creator-bound owned fixture descriptor calls during setup only. Exact native cache setter once loaded after before-owner/before-fixture resource checks, hash addon once loaded after sealed ready, all FS hooks restored, and before parity. Normal comparator I/O thereafter.",
+  "rows": {
+    "parity": 3,
+    "timed": 9,
+    "buttonsPerRestore": 64,
+    "simulatedControllersClosed": 768,
+    "nativeDigestCalls": 32,
+    "threadsStartedAndJoinedPerCall": 4,
+    "maxJobsPerCall": 8,
+    "maxSpansPerJob": 512,
+    "maxBytesPerJob": 17825792,
+    "maxBytesPerCall": 142606336,
+    "currentControl": "current-node",
+    "ordered": [
+      "current-node",
+      "batched-node",
+      "batched-native-four"
+    ],
+    "releaseGroups": 8,
+    "minimumMaterialGain": "median event-loop gap <=0.8 current, median wall <=0.9 current, all three matched native pairs improve both, timed native call <=50 ms, all custody/control/cleanup gates pass"
+  },
+  "custody": {
+    "owner": "Fresh exclusive run directory and owner record. Only the new child creates and removes its fixture, bound to creator identity and an issued complete prior receipt. Parent observes and verifies, never removes fixture.",
+    "writes": [
+      "owner.json",
+      "child-stdout.ndjson",
+      "child-stderr.txt",
+      "up to 19 exact case checkpoint files",
+      "parent-lifecycle.json",
+      "comparison-result.json",
+      "comparison-assessment.json",
+      "one empty temporary directory if admitted",
+      "one fresh receipt-bound full fixture if admitted"
+    ],
+    "transport": "One case-only checkpoint IPC channel, request 0..18, parent fsync and readback before ACK. Setup stdout telemetry grants no cleanup authority. Child disposal before child drain; callback retirement, exit and close verified separately.",
+    "evidenceLimits": {
+      "stdoutBytes": 2097152,
+      "stderrBytes": 8192,
+      "frameBytes": 65536,
+      "frames": 80,
+      "lifecycleBytes": 262144
+    },
+    "rawResultBeforeAssessment": true,
+    "refuseOnMissingOrIncomplete": true
+  },
+  "exactSourceReviewRequired": true,
+  "exactLaunchReviewRequired": true,
+  "rootGoRequired": true,
+  "launchAuthorizedByThisRecord": false,
+  "wholeGoalComplete": false
+}

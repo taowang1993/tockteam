@@ -1,0 +1,50 @@
+{
+  "schema": "bulk-policy-comparison-profile-assessment/v1",
+  "rawReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/comparison-result.json",
+    "bytes": 9073,
+    "sha256": "8ac09900053caf650e173834e7248ed7af2510a378e09ab9ba2556351d28ea76",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525715841",
+      "uid": "501",
+      "mode": "33152",
+      "size": "9073",
+      "mtimeNs": "1794033760610621094",
+      "ctimeNs": "1794033760610621094"
+    },
+    "truncated": false
+  },
+  "parentReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/parent-lifecycle.json",
+    "bytes": 16941,
+    "sha256": "35bd6e7e44a7aaea8bc52932353c976c984023502def368588fe2e9cde7e4348",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525715840",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16941",
+      "mtimeNs": "1794033760601820700",
+      "ctimeNs": "1794033760601820700"
+    },
+    "truncated": false
+  },
+  "controls": {
+    "matrixFinished": true,
+    "sourceIntegrity": true,
+    "fixtureIntegrity": true,
+    "resourcesPassed": true,
+    "actorsStopped": true,
+    "fixtureRemoved": true,
+    "resultSaved": true
+  },
+  "successful": true,
+  "assessment": {
+    "evaluated": true,
+    "materialGain": true
+  },
+  "assessmentFailure": null,
+  "noAutomaticRetry": true,
+  "wholeGoalComplete": false
+}

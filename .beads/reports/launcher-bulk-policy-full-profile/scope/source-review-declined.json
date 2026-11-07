@@ -1,0 +1,160 @@
+{
+  "schema": "descriptor-cache-setup-comparison-profile-source-review/v1",
+  "currentHead": "151988fbab123f49f50147bea6f6e573bf1fd8e3",
+  "decision": "NO_GO",
+  "materialFindingCount": 1,
+  "allThreeReferencesApplied": true,
+  "reviewReferences": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "sourcePins": [
+    {
+      "path": "saved-menu-bulk-policy-comparison-profile-parent.mjs",
+      "bytes": 26327,
+      "sha256": "17b4e53b3ce11ad91f0797cf8d9d02818bc224b9152974addbe75e6a488fe815"
+    },
+    {
+      "path": "saved-menu-bulk-policy-comparison-profile-child.mjs",
+      "bytes": 16826,
+      "sha256": "c42f9288b17376e3915ee3b37879db71e54fa22778b29515768c26a9f0b68f21"
+    },
+    {
+      "path": "saved-menu-bulk-policy-profile-evidence.mjs",
+      "bytes": 12450,
+      "sha256": "71bb823315c072875da50f298ad8830065e5a3059fd45dfa61fb17b0f8cc42cd"
+    },
+    {
+      "path": "saved-menu-bulk-policy-profile-addon-gate.mjs",
+      "bytes": 3609,
+      "sha256": "71178f854340259159522146bf6b5828afaec81a2148a475eb34409b94b97ac9"
+    },
+    {
+      "path": "saved-menu-bulk-policy-comparison-work.mjs",
+      "bytes": 4108,
+      "sha256": "0708f3ec22553d94508be5920cc47d16b18c53e02ef5a5a4b02a542863226f05"
+    }
+  ],
+  "supportingSourcePins": [
+    {
+      "path": "saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74"
+    },
+    {
+      "path": "saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+    },
+    {
+      "path": "saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1"
+    },
+    {
+      "path": "saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f"
+    },
+    {
+      "path": "saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5"
+    },
+    {
+      "path": "saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "saved-menu-comparison-guarded-harness.mjs",
+      "bytes": 9265,
+      "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df"
+    },
+    {
+      "path": "saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f"
+    },
+    {
+      "path": "saved-menu-comparison-full-fixture-owner-bulk-policy.mjs",
+      "bytes": 17025,
+      "sha256": "f42a43e40902202e3fd7595ac837ba788dbc14a66efb4ce53de0d15b35877782"
+    },
+    {
+      "path": "saved-menu-comparison-full-harness-bulk-policy.mjs",
+      "bytes": 621,
+      "sha256": "480d8aca1149f55a140ea7a709bd162d68873b06af3b14ba14f895909ad01e76"
+    },
+    {
+      "path": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+    },
+    {
+      "path": "saved-menu-full-setup-failure.mjs",
+      "bytes": 2013,
+      "sha256": "491fd9f27e73c3afee367ab1d60196a1897381892af0cb144b1276a8ac8dc1f2"
+    }
+  ],
+  "contractContextPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-checkpoint-contract-review.md",
+      "bytes": 8566,
+      "sha256": "502fba51d6be9d6df132687783264b62bdbb9ddc673bc71a2b853a567e3f5845"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-integration-inventory.md",
+      "bytes": 12739,
+      "sha256": "d827bd1f5cb43477546ac2f0eb389287d58bae859c7d662b4b4cff81d14bbd91"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P2-1",
+      "severity": "P2",
+      "title": "resultSaved is asserted before its saved-result boundary",
+      "location": {
+        "file": "saved-menu-bulk-policy-comparison-profile-parent.mjs",
+        "lines": "432-450"
+      },
+      "evidence": [
+        "The parent sets every control, including resultSaved, from complete at line 434.",
+        "It passes those controls to collectComparisonWorkerCheckpoints, which may set assessment.evaluated=true, at lines 437-443.",
+        "The final comparison-result.json is exclusively written only afterward at lines 446-450.",
+        "The earlier parent-lifecycle.json is durable, but it is not the final comparison result; its completedControls value can therefore remain true if the later result write fails.",
+        "The existing checkpoint contract treats resultSaved as a parent-supplied control, not a worker claim."
+      ],
+      "recommendation": "Separate saved raw comparison evidence from the derived assessment. Keep resultSaved false while validating the checkpoint transcript; exclusively write and read back the raw rows/result evidence, then set resultSaved true for assessment and save the assessment as a separate bounded artifact. Do not return an evaluated result until that artifact is saved and verified."
+    }
+  ],
+  "positiveReviewNotes": [
+    "Parent and child identities bind phase, both PIDs, owner digest, channel ID, and fixture-root dev/ino/uid; child frames are identity-checked.",
+    "The worker emits 18 before/after-case requests plus one finished request. Client and server start requestSequence at 0, the parent writer starts checkpoint sequence at 0, and the parent requires 19 sends, callbacks, reads, and acknowledgements ending at sequence 18.",
+    "Assessment happens after child close/exit, stdout and stderr retirement, input postflight, fixture removal evidence, saved parent lifecycle receipt, and checkpoint readback.",
+    "The addon gate permits one exact cache addon and one exact hash addon load, checks each binary before/after load, and refuses other process.dlopen calls.",
+    "Raw child output is bounded per frame and in aggregate; resource snapshots, checkpoints, resource rows, fixture totals, and result serialization are bounded.",
+    "Failure paths retain bounded evidence and do not authorize parent-side fixture deletion; the child owns cleanup while the parent only verifies it."
+  ],
+  "limits": [
+    "This was a read-only source/interface review. No test, driver, target module import, child actor, native addon, compiler, or profile run was executed by the reviewer.",
+    "The separate concrete launch scope/wrapper and actual prebuilt binary pins were not part of this source-review request; their authenticity remains an external verifyInputs/scope obligation.",
+    "This finding is limited to the profile resultSaved control boundary and does not establish runtime behavior or any product performance gain."
+  ],
+  "launchApproval": false,
+  "testsRunByReviewer": false,
+  "targetCodeImportedByReviewer": false,
+  "nativeAddonLoadedByReviewer": false,
+  "compilationRunByReviewer": false
+}

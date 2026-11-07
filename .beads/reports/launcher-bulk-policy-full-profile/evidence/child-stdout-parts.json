@@ -1,0 +1,112 @@
+{
+  "schema": "bulk-policy-comparison-profile-stdout-parts/v1",
+  "original": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/child-stdout.ndjson",
+    "bytes": 257554,
+    "sha256": "a4b21b9450d2b00a7393e122897f564267f914ceb09646a52a7f2889de46d8a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656370",
+      "uid": "501",
+      "mode": "33152",
+      "size": "257554",
+      "mtimeNs": "1794033760423276097",
+      "ctimeNs": "1794033760423276097"
+    },
+    "truncated": false
+  },
+  "orderedParts": [
+    {
+      "offset": 0,
+      "part": {
+        "name": "descriptor-cache-setup-comparison-profile-stdout-03-part-01.ndjson",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stdout-03-part-01.ndjson",
+        "bytes": 54491,
+        "sha256": "ab6f3740a6752c80a013dcf626111d1dc43e994feb25fce94c8d4c316900dc20",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525715879",
+          "uid": "501",
+          "mode": "33152",
+          "size": "54491",
+          "mtimeNs": "1794033859482001096",
+          "ctimeNs": "1794033859482001096"
+        }
+      }
+    },
+    {
+      "offset": 54491,
+      "part": {
+        "name": "descriptor-cache-setup-comparison-profile-stdout-03-part-02.ndjson",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stdout-03-part-02.ndjson",
+        "bytes": 47903,
+        "sha256": "65053e4701de56517990acf15bc1590d79163e2f0a457b589673060d9b41f1a7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525715880",
+          "uid": "501",
+          "mode": "33152",
+          "size": "47903",
+          "mtimeNs": "1794033859486762350",
+          "ctimeNs": "1794033859486762350"
+        }
+      }
+    },
+    {
+      "offset": 102394,
+      "part": {
+        "name": "descriptor-cache-setup-comparison-profile-stdout-03-part-03.ndjson",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stdout-03-part-03.ndjson",
+        "bytes": 49431,
+        "sha256": "c1b1896fe2223bbf92b92c14eae663bb6b6dd0fc5c67ae5dbc17c2bf3b60d365",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525715881",
+          "uid": "501",
+          "mode": "33152",
+          "size": "49431",
+          "mtimeNs": "1794033859490667744",
+          "ctimeNs": "1794033859490667744"
+        }
+      }
+    },
+    {
+      "offset": 151825,
+      "part": {
+        "name": "descriptor-cache-setup-comparison-profile-stdout-03-part-04.ndjson",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stdout-03-part-04.ndjson",
+        "bytes": 49486,
+        "sha256": "0cd70e2bfecccea785105e2aec11df93e1d6c388a67940deec198c51d9539800",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525715882",
+          "uid": "501",
+          "mode": "33152",
+          "size": "49486",
+          "mtimeNs": "1794033859494425847",
+          "ctimeNs": "1794033859494425847"
+        }
+      }
+    },
+    {
+      "offset": 201311,
+      "part": {
+        "name": "descriptor-cache-setup-comparison-profile-stdout-03-part-05.ndjson",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stdout-03-part-05.ndjson",
+        "bytes": 56243,
+        "sha256": "c908c7f51c2b859a02790a10056d20c3522696e3cf1d0542671f9b981e9a44c0",
+        "identity": {
+          "dev": "16777234",
+          "ino": "525715883",
+          "uid": "501",
+          "mode": "33152",
+          "size": "56243",
+          "mtimeNs": "1794033859498609652",
+          "ctimeNs": "1794033859498609652"
+        }
+      }
+    }
+  ],
+  "reconstruct": "Concatenate the part bytes in numeric order to recover the original, unchanged log.",
+  "wholeGoalComplete": false
+}

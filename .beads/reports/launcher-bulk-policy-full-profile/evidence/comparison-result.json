@@ -1,0 +1,323 @@
+{
+  "schema": "bulk-policy-comparison-profile-raw-result/v1",
+  "parentReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/bulk-policy-comparison-profile-03.noindex/parent-lifecycle.json",
+    "bytes": 16941,
+    "sha256": "35bd6e7e44a7aaea8bc52932353c976c984023502def368588fe2e9cde7e4348",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525715840",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16941",
+      "mtimeNs": "1794033760601820700",
+      "ctimeNs": "1794033760601820700"
+    },
+    "truncated": false
+  },
+  "controlsBeforeSave": {
+    "matrixFinished": true,
+    "sourceIntegrity": true,
+    "fixtureIntegrity": true,
+    "resourcesPassed": true,
+    "actorsStopped": true,
+    "fixtureRemoved": true,
+    "resultSaved": false
+  },
+  "validation": {
+    "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-8c556743-586b-4228-a4c4-63dfaac18d2c.noindex",
+    "rows": [
+      {
+        "round": 0,
+        "comparator": "current-node",
+        "wallMs": 1360.2045000000508,
+        "maxEventLoopGapMs": 641.9412920000032,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 0,
+        "comparator": "batched-node",
+        "wallMs": 1343.6788330000127,
+        "maxEventLoopGapMs": 639.8860829999903,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 0,
+        "comparator": "batched-native-four",
+        "wallMs": 1114.0982089999598,
+        "maxEventLoopGapMs": 411.702042000019,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": [
+          11.082415999961086,
+          10.895707999996375,
+          11.175875000015367,
+          10.916208999988157,
+          10.996500000008382,
+          10.986166000016965,
+          11.067666999995708,
+          10.860583999950904
+        ]
+      },
+      {
+        "round": 1,
+        "comparator": "batched-node",
+        "wallMs": 1453.2102089999826,
+        "maxEventLoopGapMs": 708.4204589999863,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 1,
+        "comparator": "batched-native-four",
+        "wallMs": 1129.1435420000344,
+        "maxEventLoopGapMs": 411.46570799994515,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": [
+          11.001541999983601,
+          10.874165999994148,
+          11.158041000016965,
+          10.877250000019558,
+          11.00299999996787,
+          10.847666000016034,
+          11.003917000023648,
+          10.863332999986596
+        ]
+      },
+      {
+        "round": 1,
+        "comparator": "current-node",
+        "wallMs": 1367.2586669999873,
+        "maxEventLoopGapMs": 645.8470419999794,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 2,
+        "comparator": "batched-native-four",
+        "wallMs": 1108.096583000035,
+        "maxEventLoopGapMs": 411.8326670000097,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": [
+          10.985333000018727,
+          10.840499999991152,
+          11.113333000044804,
+          10.855374999984633,
+          10.872208999993745,
+          10.84399999998277,
+          10.922957999981008,
+          10.837416999973357
+        ]
+      },
+      {
+        "round": 2,
+        "comparator": "current-node",
+        "wallMs": 1359.2267500000307,
+        "maxEventLoopGapMs": 641.3600000000442,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 2,
+        "comparator": "batched-node",
+        "wallMs": 1342.5421670000069,
+        "maxEventLoopGapMs": 643.8424579999992,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      }
+    ],
+    "resourceEvidence": {
+      "rows": 610,
+      "sha256": "628f50540ddab9f8fc679bf0c57c9e0c2e03628e35ac5c5b5226202ac92fbf6e",
+      "passed": 610,
+      "firstFailed": null
+    },
+    "receiptSummary": {
+      "sha256": "1e5948ec35d7e7c43c9ca66b8ec7d9bfe29969d0a0e221bf1dff497f008c1410",
+      "totals": {
+        "files": 25418,
+        "directories": 330,
+        "bytes": 3292141523,
+        "symlinks": 0
+      }
+    },
+    "setupPolicy": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 22203,
+      "returnedUndefined": 22203,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "0475d3048d843b0255847b4be2065506f66da926ed8975d53f1914f12e8264a3"
+    },
+    "contract": {
+      "parityCases": 3,
+      "timedCases": 9,
+      "restores": 12,
+      "restoredButtonsPerCase": 64,
+      "simulatedControllersClosed": 768,
+      "nativeDigestCalls": 32,
+      "measureCalls": 9,
+      "controlCalls": {
+        "sample": 384,
+        "now": 192,
+        "ensureCurrent": 28388
+      },
+      "harnessDisposed": true,
+      "fixtureRemoved": true,
+      "witnessRestored": true,
+      "originalRecipePreserved": true
+    },
+    "creator": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-8c556743-586b-4228-a4c4-63dfaac18d2c.noindex",
+      "dev": 16777234,
+      "ino": 525656372,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "collectionFailure": null,
+  "comparison": {
+    "rows": [
+      {
+        "round": 0,
+        "comparator": "current-node",
+        "wallMs": 1360.2045000000508,
+        "maxEventLoopGapMs": 641.9412920000032,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 0,
+        "comparator": "batched-node",
+        "wallMs": 1343.6788330000127,
+        "maxEventLoopGapMs": 639.8860829999903,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 0,
+        "comparator": "batched-native-four",
+        "wallMs": 1114.0982089999598,
+        "maxEventLoopGapMs": 411.702042000019,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": [
+          11.082415999961086,
+          10.895707999996375,
+          11.175875000015367,
+          10.916208999988157,
+          10.996500000008382,
+          10.986166000016965,
+          11.067666999995708,
+          10.860583999950904
+        ]
+      },
+      {
+        "round": 1,
+        "comparator": "batched-node",
+        "wallMs": 1453.2102089999826,
+        "maxEventLoopGapMs": 708.4204589999863,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 1,
+        "comparator": "batched-native-four",
+        "wallMs": 1129.1435420000344,
+        "maxEventLoopGapMs": 411.46570799994515,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": [
+          11.001541999983601,
+          10.874165999994148,
+          11.158041000016965,
+          10.877250000019558,
+          11.00299999996787,
+          10.847666000016034,
+          11.003917000023648,
+          10.863332999986596
+        ]
+      },
+      {
+        "round": 1,
+        "comparator": "current-node",
+        "wallMs": 1367.2586669999873,
+        "maxEventLoopGapMs": 645.8470419999794,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 2,
+        "comparator": "batched-native-four",
+        "wallMs": 1108.096583000035,
+        "maxEventLoopGapMs": 411.8326670000097,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": [
+          10.985333000018727,
+          10.840499999991152,
+          11.113333000044804,
+          10.855374999984633,
+          10.872208999993745,
+          10.84399999998277,
+          10.922957999981008,
+          10.837416999973357
+        ]
+      },
+      {
+        "round": 2,
+        "comparator": "current-node",
+        "wallMs": 1359.2267500000307,
+        "maxEventLoopGapMs": 641.3600000000442,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      },
+      {
+        "round": 2,
+        "comparator": "batched-node",
+        "wallMs": 1342.5421670000069,
+        "maxEventLoopGapMs": 643.8424579999992,
+        "restoredButtons": 64,
+        "closedControllers": 64,
+        "runtimeCalls": 0,
+        "nativeCallMs": []
+      }
+    ],
+    "completedCases": 9,
+    "workerFinished": true
+  },
+  "wholeGoalComplete": false
+}

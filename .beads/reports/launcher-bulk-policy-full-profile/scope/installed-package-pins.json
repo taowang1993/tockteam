@@ -1,0 +1,1088 @@
+{
+  "schema": "bulk-policy-comparison-profile-package-pins/v1",
+  "ast": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-full-owner-ast-imports-01.json",
+    "bytes": 64104,
+    "sha256": "a9f3a3f6a6c58e11abd2851d87ae1360ff17382958d096d011d6d7b6752f86fa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525650397",
+      "uid": "501",
+      "mode": "33152",
+      "size": "64104",
+      "mtimeNs": "1794025971769296699",
+      "ctimeNs": "1794025971769296699"
+    }
+  },
+  "parser": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/typescript.js",
+    "bytes": 9144216,
+    "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482726333",
+      "uid": "501",
+      "mode": "33188",
+      "size": "9144216",
+      "mtimeNs": "1788208893143425409",
+      "ctimeNs": "1792706567966753741"
+    }
+  },
+  "pins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/package.json",
+      "bytes": 896,
+      "sha256": "d53949e5e17ef2fb51ba0a6221c5e71c9feae36854d6c81e8a35863f7407fd02",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725441",
+        "uid": "501",
+        "mode": "33188",
+        "size": "896",
+        "mtimeNs": "1788208891356407674",
+        "ctimeNs": "1792706567906756400"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/package.json",
+      "bytes": 2399,
+      "sha256": "780db54d3f5d0719c17c97fb1f2f4e14770179b38421ef3eeb4446bc140e21dc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725602",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2399",
+        "mtimeNs": "1788208891409231818",
+        "ctimeNs": "1792706567917398886"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/index.js",
+      "bytes": 11169,
+      "sha256": "66136ee262eab430f14245a6af2cc5295299d850d834c2c270dc95d27fd904d9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725432",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11169",
+        "mtimeNs": "1788208891355835217",
+        "ctimeNs": "1792706567906428223"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/package.json",
+      "bytes": 732,
+      "sha256": "30fb162f7493291dd29ced85001979f2e99fd68fbcf59ad55300a657d8352bd0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740495",
+        "uid": "501",
+        "mode": "33188",
+        "size": "732",
+        "mtimeNs": "1788208892386350084",
+        "ctimeNs": "1792706568946535093"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/package.json",
+      "bytes": 827,
+      "sha256": "9471d21744ca3137410448da6b3bd7b30ee91d42edce3b82ebcbf84faef74fb4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740478",
+        "uid": "501",
+        "mode": "33188",
+        "size": "827",
+        "mtimeNs": "1788131114274338213",
+        "ctimeNs": "1792706568937303816"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js",
+      "bytes": 259,
+      "sha256": "587bee5d27b6dbc99d24f472ea93028659610c3496be7d667e72483483c3f3ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725489",
+        "uid": "501",
+        "mode": "33188",
+        "size": "259",
+        "mtimeNs": "1788208891403031742",
+        "ctimeNs": "1792706567909437189"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/index.js",
+      "bytes": 5716,
+      "sha256": "58dd397b88604aaf8e0ebb8e3c1565615089fcdadb8c34930e0229fbe210eacd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740491",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5716",
+        "mtimeNs": "1788208892385807293",
+        "ctimeNs": "1792706568945085007"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/package.json",
+      "bytes": 607,
+      "sha256": "4a557ea373907e4643badb89ff21b3f4b969d20631086d78eab2e03d05c2efa4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753042",
+        "uid": "501",
+        "mode": "33188",
+        "size": "607",
+        "mtimeNs": "1788131114305334491",
+        "ctimeNs": "1792706569914397794"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/package.json",
+      "bytes": 726,
+      "sha256": "87babf04f1bf696590824ef618468bada3631b38dacd032c82fdcf0cd72b6203",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753060",
+        "uid": "501",
+        "mode": "33188",
+        "size": "726",
+        "mtimeNs": "1788208892966984958",
+        "ctimeNs": "1792706569915995967"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/index.js",
+      "bytes": 1708,
+      "sha256": "adb610f9a2fbba92548161871075262496b563dcd0e5e8f5c20f562160a74b34",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740471",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1708",
+        "mtimeNs": "1788131114274739464",
+        "ctimeNs": "1792706568936713298"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/validator.js",
+      "bytes": 14483,
+      "sha256": "5e1616dcda3c68bbcf7002f6c4298d85ec1ecd98ffa68fb3da132da2e78ecf3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725559",
+        "uid": "501",
+        "mode": "33188",
+        "size": "14483",
+        "mtimeNs": "1788208891407895153",
+        "ctimeNs": "1792706567914486173"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js",
+      "bytes": 2662,
+      "sha256": "fd50203b87c8f27ad31abbe4a7541d4a16707bf5a9a9369dcf5bd2ffcafcb1ee",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725574",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2662",
+        "mtimeNs": "1788208891408555527",
+        "ctimeNs": "1792706567915235237"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js",
+      "bytes": 228,
+      "sha256": "bcc5325758b3b940384c7bf2a7132874421989c2561a59dc49c4ef0b88c352dc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725514",
+        "uid": "501",
+        "mode": "33188",
+        "size": "228",
+        "mtimeNs": "1788208891404869407",
+        "ctimeNs": "1792706567911597628"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/package.json",
+      "bytes": 2035,
+      "sha256": "b57ae9951d95bf88b89874196d0fbafed74aacfc022a80917f2340c09b0388b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740870",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2035",
+        "mtimeNs": "1788208892438269895",
+        "ctimeNs": "1792706569009750656"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/index.js",
+      "bytes": 4617,
+      "sha256": "97dabd7ebb70c33c19ccfa6956377fc722d9769924903f42a3bede30d83a8592",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753035",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4617",
+        "mtimeNs": "1788131114305492783",
+        "ctimeNs": "1792706569914026116"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/index.js",
+      "bytes": 571,
+      "sha256": "0bdb7c43033fa0515741a869a336f5270c87b15be406d92f180854f76f655566",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753053",
+        "uid": "501",
+        "mode": "33188",
+        "size": "571",
+        "mtimeNs": "1788208892966726292",
+        "ctimeNs": "1792706569915571121"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/package.json",
+      "bytes": 1051,
+      "sha256": "65c3c2e30da5d14342a79f1c19323ad336ab2d66f126990973c514aac7193dc2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482761938",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1051",
+        "mtimeNs": "1788208893061125218",
+        "ctimeNs": "1792706570521505090"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/conversions.js",
+      "bytes": 17040,
+      "sha256": "7225058075157fc78115b8be998a2effdfc1e5b3316b004a130ee5f19303574b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740469",
+        "uid": "501",
+        "mode": "33188",
+        "size": "17040",
+        "mtimeNs": "1788131114274638839",
+        "ctimeNs": "1792706568936539293"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/route.js",
+      "bytes": 2257,
+      "sha256": "5f1420af4a106eaa68ed7b4bb5e46f47e0f251169e38841ec8262447e4691b5d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740476",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2257",
+        "mtimeNs": "1788131114275071174",
+        "ctimeNs": "1792706568937143228"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js",
+      "bytes": 1644,
+      "sha256": "870ccd88a5d51e35ef8cbc59e7f2a35d31defc87aded9c06023ae57838851901",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725556",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1644",
+        "mtimeNs": "1788208891407567237",
+        "ctimeNs": "1792706567914251833"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js",
+      "bytes": 5402,
+      "sha256": "d943ad232c4b64df25690afb3fe87006d805135a3a26560ffd910b112bf17dac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725525",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5402",
+        "mtimeNs": "1788208891405777572",
+        "ctimeNs": "1792706567912516572"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/package.json",
+      "bytes": 1225,
+      "sha256": "3975d688f6b606b72aba3ef2f5b4498bbef6890b270d4f25b6a206bbcf7b3b53",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740838",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1225",
+        "mtimeNs": "1788208892414404091",
+        "ctimeNs": "1792706569005948792"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js",
+      "bytes": 29145,
+      "sha256": "99bd553fda2561615a2a6d57a2a34d22da9c753216a91b6869e1ac590a9e0a4c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725526",
+        "uid": "501",
+        "mode": "33188",
+        "size": "29145",
+        "mtimeNs": "1788208891405852406",
+        "ctimeNs": "1792706567912735037"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/package.json",
+      "bytes": 636,
+      "sha256": "6b249cd5ead4140ff700b0e3ba5c52d009d225a44300ca607e866c83e2abf936",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740879",
+        "uid": "501",
+        "mode": "33188",
+        "size": "636",
+        "mtimeNs": "1788208892429732447",
+        "ctimeNs": "1792706569013361014"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/package.json",
+      "bytes": 1840,
+      "sha256": "dbbb1f8cc3c95652f23c516e6d22f9bb9d3f7106ad7f3cb872806002e91c2a4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740869",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1840",
+        "mtimeNs": "1788208892401840106",
+        "ctimeNs": "1792706569009741864"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node2json.js",
+      "bytes": 5523,
+      "sha256": "33f4ab0bedaf78feabeb6a47d038c8da74cc69aa571ea3550111e486730165dc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725518",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5523",
+        "mtimeNs": "1788208891405334531",
+        "ctimeNs": "1792706567911922971"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js",
+      "bytes": 1304,
+      "sha256": "bd675346437237807b4973fd47897e57fa1d556b0d33d987d5c12764c2e7d8e4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725566",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1304",
+        "mtimeNs": "1788208891408151278",
+        "ctimeNs": "1792706567914781016"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/fxb.js",
+      "bytes": 22632,
+      "sha256": "5ace55637bbb68feec478e6d78382ebb15b7992b4293a0186eee7c919151845e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740850",
+        "uid": "501",
+        "mode": "33188",
+        "size": "22632",
+        "mtimeNs": "1788208892437299105",
+        "ctimeNs": "1792706569007736429"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming/package.json",
+      "bytes": 1114,
+      "sha256": "b69775b228da8fb7f25c98f309bab65a3a27444a2fd6b96f6793ece74be1acdc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753169",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1114",
+        "mtimeNs": "1788208892935463288",
+        "ctimeNs": "1792706569922876465"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/index.js",
+      "bytes": 318,
+      "sha256": "9a0cb163890b6d87dd9d50ca48e0f11136248eb241c423340d6c0cb2da897cf5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482761932",
+        "uid": "501",
+        "mode": "33188",
+        "size": "318",
+        "mtimeNs": "1788208893060935677",
+        "ctimeNs": "1792706570521144538"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/index.js",
+      "bytes": 466,
+      "sha256": "74782baff73d4aa2fcd38e1197a04e4d75e2ffe9907d1d2c1d51377faea4fc50",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740835",
+        "uid": "501",
+        "mode": "33188",
+        "size": "466",
+        "mtimeNs": "1788208892414182550",
+        "ctimeNs": "1792706569005535571"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js",
+      "bytes": 14446,
+      "sha256": "510b7164f32bb36613ad67c151ba86a61fc883d8778fc88ba2fc6586d0f95972",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725478",
+        "uid": "501",
+        "mode": "33188",
+        "size": "14446",
+        "mtimeNs": "1788208891402067285",
+        "ctimeNs": "1792706567908771585"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/strnum.js",
+      "bytes": 6345,
+      "sha256": "43df7bc95ced2557e36402a8d5d4a69e48cc507148500cd5f502bd91ac40070c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740873",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6345",
+        "mtimeNs": "1788208892429475614",
+        "ctimeNs": "1792706569012715411"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/ignoreAttributes.js",
+      "bytes": 586,
+      "sha256": "40bdf3ab37f544b9f8ea7e474114f489a77ed3247e0be597b9e83e01688e8c80",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482725502",
+        "uid": "501",
+        "mode": "33188",
+        "size": "586",
+        "mtimeNs": "1788208891403877908",
+        "ctimeNs": "1792706567910460303"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js",
+      "bytes": 849,
+      "sha256": "606eddd6b95c245f5cf90239483a747032800e2913198554c078d40dcd4210de",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740858",
+        "uid": "501",
+        "mode": "33188",
+        "size": "849",
+        "mtimeNs": "1788208892400739941",
+        "ctimeNs": "1792706569008510369"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/orderedJs2Xml.js",
+      "bytes": 13437,
+      "sha256": "bc0e8008c69e41bd7c5638ba2d4e0f8b86c1e8256bc2b467d72891e3a2a5a5a6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740855",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13437",
+        "mtimeNs": "1788208892437934187",
+        "ctimeNs": "1792706569008303779"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/ignoreAttributes.js",
+      "bytes": 586,
+      "sha256": "40bdf3ab37f544b9f8ea7e474114f489a77ed3247e0be597b9e83e01688e8c80",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740853",
+        "uid": "501",
+        "mode": "33188",
+        "size": "586",
+        "mtimeNs": "1788208891403877908",
+        "ctimeNs": "1792706569008106148"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/util.js",
+      "bytes": 504,
+      "sha256": "6bbbae10862a8ff1571a3deabc66d4548b89b46c48a8786fb99715e19b0947ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740859",
+        "uid": "501",
+        "mode": "33188",
+        "size": "504",
+        "mtimeNs": "1788208892438105812",
+        "ctimeNs": "1792706569008688457"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming/src/index.js",
+      "bytes": 9657,
+      "sha256": "ebdaa8d1ac41dbb15c842b0dcb091adb9c13e4a76f33b1537fcddfafb674cf11",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482753158",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9657",
+        "mtimeNs": "1788208892935155914",
+        "ctimeNs": "1792706569922307698"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityDecoder.js",
+      "bytes": 21357,
+      "sha256": "cf01acfb0194fc32fe6112d13f65885aa3cb755f36ec6de2d1d3cafc5533ea4d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740832",
+        "uid": "501",
+        "mode": "33188",
+        "size": "21357",
+        "mtimeNs": "1788208892413219093",
+        "ctimeNs": "1792706569005068890"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entities.js",
+      "bytes": 19128,
+      "sha256": "da0695ca178fc6167d576b0d06f45b7ce32f60a4b2839a0026cd1424a5e0f679",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740831",
+        "uid": "501",
+        "mode": "33188",
+        "size": "19128",
+        "mtimeNs": "1788208892412915301",
+        "ctimeNs": "1792706569004943595"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityEncoder.js",
+      "bytes": 6324,
+      "sha256": "9493e54bb1ea661532bf397378c272e59b12800cd69f4663070009f0087fab0d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740833",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6324",
+        "mtimeNs": "1788208892413564926",
+        "ctimeNs": "1792706569005223895"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Expression.js",
+      "bytes": 6795,
+      "sha256": "c24531320e7f2a69708fa8127b660bfb0efaa3a26636e6f56209f8cf4e984b9a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740854",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6795",
+        "mtimeNs": "1788208892399932609",
+        "ctimeNs": "1792706569008150191"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Matcher.js",
+      "bytes": 14448,
+      "sha256": "906d520a7206a23a7582b0f7672e8c0cb183fd05d8176d9b06a514799347ca57",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740860",
+        "uid": "501",
+        "mode": "33188",
+        "size": "14448",
+        "mtimeNs": "1788208892401149857",
+        "ctimeNs": "1792706569008687332"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/ExpressionSet.js",
+      "bytes": 6580,
+      "sha256": "89d2335b67052ed006be2be220123a6f5bcbf43fc91404f450463c0e3d71555d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740856",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6580",
+        "mtimeNs": "1788208892400330858",
+        "ctimeNs": "1792706569008332321"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entityTries.js",
+      "bytes": 1801,
+      "sha256": "40e90f52cce6863898f889f94ae6049dc6b11eabc5247970b8c7b671d243d32e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482740834",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1801",
+        "mtimeNs": "1788208892413945800",
+        "ctimeNs": "1792706569005340065"
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "from": "/Users/taowang/projects/tockteam/src/user-raycast-image-color.ts",
+      "name": "color",
+      "path": "/Users/taowang/projects/tockteam/node_modules/color",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482780795",
+        "uid": "501",
+        "mode": "41453",
+        "size": "36",
+        "mtimeNs": "1792706572036497080",
+        "ctimeNs": "1792706572036528331"
+      },
+      "link": ".pnpm/color@4.2.3/node_modules/color",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/src/node_modules/color"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+      "name": "fast-xml-parser",
+      "path": "/Users/taowang/projects/tockteam/node_modules/fast-xml-parser",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482780796",
+        "uid": "501",
+        "mode": "41453",
+        "size": "56",
+        "mtimeNs": "1792706572036511872",
+        "ctimeNs": "1792706572036541206"
+      },
+      "link": ".pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/src/node_modules/fast-xml-parser"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/index.js",
+      "name": "color-string",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color-string",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666370",
+        "uid": "501",
+        "mode": "41453",
+        "size": "50",
+        "mtimeNs": "1792706542491031246",
+        "ctimeNs": "1792706542491055747"
+      },
+      "link": "../../color-string@1.9.1/node_modules/color-string",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/node_modules/color-string"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/index.js",
+      "name": "color-convert",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color-convert",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666369",
+        "uid": "501",
+        "mode": "41453",
+        "size": "52",
+        "mtimeNs": "1792706542490708654",
+        "ctimeNs": "1792706542490755363"
+      },
+      "link": "../../color-convert@2.0.1/node_modules/color-convert",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/node_modules/color-convert"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/index.js",
+      "name": "color-name",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-name",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482667162",
+        "uid": "501",
+        "mode": "41453",
+        "size": "46",
+        "mtimeNs": "1792706542528771337",
+        "ctimeNs": "1792706542528786671"
+      },
+      "link": "../../color-name@1.1.4/node_modules/color-name",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/node_modules/color-name"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/index.js",
+      "name": "simple-swizzle",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/simple-swizzle",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482667163",
+        "uid": "501",
+        "mode": "41453",
+        "size": "54",
+        "mtimeNs": "1792706542528819047",
+        "ctimeNs": "1792706542528830922"
+      },
+      "link": "../../simple-swizzle@0.2.4/node_modules/simple-swizzle",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/node_modules/simple-swizzle"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js",
+      "name": "fast-xml-builder",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-builder",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666381",
+        "uid": "501",
+        "mode": "41453",
+        "size": "58",
+        "mtimeNs": "1792706542492361078",
+        "ctimeNs": "1792706542492380162"
+      },
+      "link": "../../fast-xml-builder@1.2.0/node_modules/fast-xml-builder",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlbuilder/node_modules/fast-xml-builder",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/node_modules/fast-xml-builder",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/node_modules/fast-xml-builder"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/index.js",
+      "name": "is-arrayish",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/is-arrayish",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482668181",
+        "uid": "501",
+        "mode": "41453",
+        "size": "48",
+        "mtimeNs": "1792706542566121124",
+        "ctimeNs": "1792706542566128916"
+      },
+      "link": "../../is-arrayish@0.3.4/node_modules/is-arrayish",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/node_modules/is-arrayish"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/conversions.js",
+      "name": "color-name",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-name",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482667161",
+        "uid": "501",
+        "mode": "41453",
+        "size": "46",
+        "mtimeNs": "1792706542528726503",
+        "ctimeNs": "1792706542528741336"
+      },
+      "link": "../../color-name@1.1.4/node_modules/color-name",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/node_modules/color-name"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js",
+      "name": "@nodable/entities",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/@nodable/entities",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666380",
+        "uid": "501",
+        "mode": "41453",
+        "size": "63",
+        "mtimeNs": "1792706542492250700",
+        "ctimeNs": "1792706542492272200"
+      },
+      "link": "../../../@nodable+entities@2.1.1/node_modules/@nodable/entities",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node_modules/@nodable/entities",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/node_modules/@nodable/entities",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/node_modules/@nodable/entities"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js",
+      "name": "strnum",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/strnum",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666383",
+        "uid": "501",
+        "mode": "41453",
+        "size": "38",
+        "mtimeNs": "1792706542492483248",
+        "ctimeNs": "1792706542492499291"
+      },
+      "link": "../../strnum@2.2.3/node_modules/strnum",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node_modules/strnum",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/node_modules/strnum",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/node_modules/strnum"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js",
+      "name": "path-expression-matcher",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/path-expression-matcher",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666382",
+        "uid": "501",
+        "mode": "41453",
+        "size": "72",
+        "mtimeNs": "1792706542492427788",
+        "ctimeNs": "1792706542492445247"
+      },
+      "link": "../../path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node_modules/path-expression-matcher",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/node_modules/path-expression-matcher",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/node_modules/path-expression-matcher"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js",
+      "name": "@nodable/entities",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/@nodable/entities",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666380",
+        "uid": "501",
+        "mode": "41453",
+        "size": "63",
+        "mtimeNs": "1792706542492250700",
+        "ctimeNs": "1792706542492272200"
+      },
+      "link": "../../../@nodable+entities@2.1.1/node_modules/@nodable/entities",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node_modules/@nodable/entities",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/node_modules/@nodable/entities",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/node_modules/@nodable/entities"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node2json.js",
+      "name": "path-expression-matcher",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/path-expression-matcher",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482666382",
+        "uid": "501",
+        "mode": "41453",
+        "size": "72",
+        "mtimeNs": "1792706542492427788",
+        "ctimeNs": "1792706542492445247"
+      },
+      "link": "../../path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node_modules/path-expression-matcher",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/node_modules/path-expression-matcher",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/node_modules/path-expression-matcher"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/fxb.js",
+      "name": "path-expression-matcher",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/path-expression-matcher",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482667170",
+        "uid": "501",
+        "mode": "41453",
+        "size": "72",
+        "mtimeNs": "1792706542529107264",
+        "ctimeNs": "1792706542529123764"
+      },
+      "link": "../../path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/node_modules/path-expression-matcher",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/node_modules/path-expression-matcher"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/fxb.js",
+      "name": "xml-naming",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/xml-naming",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482667171",
+        "uid": "501",
+        "mode": "41453",
+        "size": "46",
+        "mtimeNs": "1792706542529150432",
+        "ctimeNs": "1792706542529161307"
+      },
+      "link": "../../xml-naming@0.1.0/node_modules/xml-naming",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/node_modules/xml-naming",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/node_modules/xml-naming"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/orderedJs2Xml.js",
+      "name": "path-expression-matcher",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/path-expression-matcher",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482667170",
+        "uid": "501",
+        "mode": "41453",
+        "size": "72",
+        "mtimeNs": "1792706542529107264",
+        "ctimeNs": "1792706542529123764"
+      },
+      "link": "../../path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/node_modules/path-expression-matcher",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/node_modules/path-expression-matcher"
+      ]
+    },
+    {
+      "from": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/orderedJs2Xml.js",
+      "name": "xml-naming",
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/xml-naming",
+      "targetRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming",
+      "identity": {
+        "dev": "16777234",
+        "ino": "482667171",
+        "uid": "501",
+        "mode": "41453",
+        "size": "46",
+        "mtimeNs": "1792706542529150432",
+        "ctimeNs": "1792706542529161307"
+      },
+      "link": "../../xml-naming@0.1.0/node_modules/xml-naming",
+      "missingEarlier": [
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/node_modules/xml-naming",
+        "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/node_modules/xml-naming"
+      ]
+    }
+  ],
+  "packageVersions": {
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/package.json": [
+      "color",
+      "4.2.3"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/package.json": [
+      "fast-xml-parser",
+      "5.7.0"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/package.json": [
+      "color-string",
+      "1.9.1"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/package.json": [
+      "color-convert",
+      "2.0.1"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/package.json": [
+      "color-name",
+      "1.1.4"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/package.json": [
+      "simple-swizzle",
+      "0.2.4"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/package.json": [
+      "fast-xml-builder",
+      "1.2.0"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/package.json": [
+      "is-arrayish",
+      "0.3.4"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/package.json": [
+      "@nodable/entities",
+      "2.1.1"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/package.json": [
+      "strnum",
+      "2.2.3"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/package.json": [
+      "path-expression-matcher",
+      "1.5.0"
+    ],
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming/package.json": [
+      "xml-naming",
+      "0.1.0"
+    ]
+  },
+  "limits": "Literal source closure and Node resolver file/alias custody only. No package code imported or run. No nonliteral module-load sites observed by this AST scan."
+}

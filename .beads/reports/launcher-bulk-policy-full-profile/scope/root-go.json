@@ -1,0 +1,222 @@
+{
+  "schema": "bulk-policy-comparison-profile-root-go/v1",
+  "head": "151988fbab123f49f50147bea6f6e573bf1fd8e3",
+  "target": "single-full-saved-menu-setup-bulk-policy-profile-03",
+  "decision": "GO_ONE_FULL_SAVED_MENU_PROFILE_ONLY",
+  "scope": {
+    "name": "descriptor-cache-setup-comparison-profile-scope-03.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-scope-03.json",
+    "bytes": 11757,
+    "sha256": "d1b726c20692952327adc2a64b01c9dd3ecfbffe122ec0aa65afb5f777092db6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656141",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11757",
+      "mtimeNs": "1794033050735823227",
+      "ctimeNs": "1794033050735823227"
+    }
+  },
+  "driver": {
+    "name": "descriptor-cache-setup-comparison-profile-driver-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-driver-03.mjs",
+    "bytes": 11140,
+    "sha256": "71073e0b01b719259951924b302906b496db681576255fa4f4f04f0b494f5f36",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656147",
+      "uid": "501",
+      "mode": "33152",
+      "size": "11140",
+      "mtimeNs": "1794033065623913482",
+      "ctimeNs": "1794033065623913482"
+    }
+  },
+  "launchReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-launch-review-03.json",
+    "bytes": 4560,
+    "sha256": "18eea82f19a17a8dc6341def3cf220f9ef4be65162f28bf79dde24f2f83ccdf0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656340",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4560",
+      "mtimeNs": "1794033243923242820",
+      "ctimeNs": "1794033243923242820"
+    }
+  },
+  "priorLaunchNoGo": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-launch-review-02.json",
+    "bytes": 5143,
+    "sha256": "fd441c69d026335036bbc7053ac689da88bd177fb914ccc6a7811820c296e3b5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525656158",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5143",
+      "mtimeNs": "1794033114492483522",
+      "ctimeNs": "1794033114492483522"
+    }
+  },
+  "stableMetadataAudit": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stable-pin-check-01.json",
+    "bytes": 4602,
+    "sha256": "74e418f7bf74b9d5de4a706abb998ed928805331acc14f0dadaed88897186843",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655931",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4602",
+      "mtimeNs": "1794032808535258062",
+      "ctimeNs": "1794032808535258062"
+    }
+  },
+  "sourceRevision": {
+    "name": "descriptor-cache-setup-comparison-profile-result-save-change-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-result-save-change-01.json",
+    "bytes": 3634,
+    "sha256": "b17c6aeb52d9f943e31849bf02ce683251ab9ab2bb8ad549ee0b6944fc83dfa6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655859",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3634",
+      "mtimeNs": "1794032698980253766",
+      "ctimeNs": "1794032698980253766"
+    }
+  },
+  "parent": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-parent.mjs",
+    "bytes": 27588,
+    "sha256": "cd75775c874f18ba877645fd438cbd45fe4ea2bbf530c67e59d694ee4b25e2a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655093",
+      "uid": "501",
+      "mode": "33152",
+      "size": "27588",
+      "mtimeNs": "1794032698976524104",
+      "ctimeNs": "1794032698976524104"
+    }
+  },
+  "child": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-bulk-policy-comparison-profile-child.mjs",
+    "bytes": 16826,
+    "sha256": "c42f9288b17376e3915ee3b37879db71e54fa22778b29515768c26a9f0b68f21",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525654806",
+      "uid": "501",
+      "mode": "33152",
+      "size": "16826",
+      "mtimeNs": "1794031940048991020",
+      "ctimeNs": "1794031940048991020"
+    }
+  },
+  "stable": {
+    "name": "descriptor-cache-setup-comparison-profile-stable-inputs-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-stable-inputs-01.json",
+    "bytes": 59687,
+    "sha256": "ed6d45e1abb7635852a78a88f10c94efa3a87cc9ba30c182b90978a275a936d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655651",
+      "uid": "501",
+      "mode": "33152",
+      "size": "59687",
+      "mtimeNs": "1794032222750175980",
+      "ctimeNs": "1794032222750175980"
+    }
+  },
+  "overlay": {
+    "name": "descriptor-cache-setup-comparison-profile-driver-inputs-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-setup-comparison-profile-driver-inputs-02.json",
+    "bytes": 53063,
+    "sha256": "6ce928a7a4f0917834696c41441369d3df238b823260f56dd8209ead82919c31",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525655886",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53063",
+      "mtimeNs": "1794032733336760967",
+      "ctimeNs": "1794032733336760967"
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "binaries": {
+    "cache": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01/adapter.node",
+      "bytes": 51536,
+      "sha256": "ed4457ed0e82d10a511e2a751c1f8bb9aa3d25e3056de62d2c688405b0d56cc4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525622002",
+        "uid": "501",
+        "mode": "33216",
+        "size": "51536",
+        "mtimeNs": "1794004686857427807",
+        "ctimeNs": "1794004686857427807"
+      },
+      "parent": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/descriptor-cache-adapter-runtime-01",
+        "dev": 16777234,
+        "ino": 525621997,
+        "uid": 501,
+        "mode": 16832
+      }
+    },
+    "hash": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1/parallel-hash.node",
+      "bytes": 80784,
+      "sha256": "394f999d3b7c0c3873712cfd60fa0288d326d517e5e7f0fc61f49f402635b599",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521202311",
+        "uid": "501",
+        "mode": "33261",
+        "size": "80784",
+        "mtimeNs": "1793468458983302829",
+        "ctimeNs": "1793468458983302829"
+      },
+      "parent": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1",
+        "dev": 16777234,
+        "ino": 521202281,
+        "uid": 501,
+        "mode": 16832
+      }
+    }
+  },
+  "authorizedFullProfileRuns": 1,
+  "noAutomaticRetry": true,
+  "wholeGoalComplete": false,
+  "rootPerspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "evidenceConstraints": [
+    "No result beyond authenticated raw rows, separate assessment, child exit/close, tool terminal and removal custody.",
+    "Reuse only fixed prebuilt cache and hash binaries, no build or app.",
+    "Actual real resource guard can stop the run; read-only earlier snapshot grants no work admission."
+  ]
+}
