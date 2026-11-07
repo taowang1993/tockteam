@@ -1,0 +1,29 @@
+{
+  "head": "256f364dc1103c79feeba7aad7de86f3d83a81bc",
+  "pairedSigned": true,
+  "sameMain": "f807540ef85069e7fb2c440bc39b4205f7f1248553d3853d0d8f75db42fbb941",
+  "all64WiresMatched": true,
+  "focus0": true,
+  "tests": {
+    "commands": [
+      "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' TMPDIR=\"$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)\" LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-desktop-menus.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-install.test.ts tests/user-raycast-install-selection.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-launch-input.test.ts tests/user-raycast-launch-context.test.ts tests/user-raycast-launch.test.ts tests/trusted-raycast-artifact-admission.test.ts",
+      "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' node_modules/typescript/bin/tsc --noEmit"
+    ],
+    "passed": 160,
+    "skipped": 8,
+    "typecheckExit": 0
+  },
+  "resourceFloorsPreserved": true,
+  "protectedFiles": 15381,
+  "review": {
+    "references": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "finding": "Obtain representative signed restore timings for the eight-lane path.",
+    "resolution": "Single signed pair completed on an 18-core arm64 Mac; other host timings remain unmeasured."
+  },
+  "qualification": "One signed pair with an inert 64-menu roster. No full release or pause-removal claim.",
+  "wholeGoalComplete": false
+}

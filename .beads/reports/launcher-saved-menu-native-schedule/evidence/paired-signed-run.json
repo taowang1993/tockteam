@@ -1,0 +1,486 @@
+{
+  "schema": "tockteam-saved-menu-schedule-signed-pair/v1",
+  "head": "256f364dc1103c79feeba7aad7de86f3d83a81bc",
+  "plan": {
+    "name": "saved-menu-schedule-electron-module-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-module-01.json",
+    "bytes": 4759,
+    "sha256": "234fe942281b80f243378caa38d7691d16f9d615d95cc421c3b0e504fa3a463b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529343884",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4759",
+      "mtimeNs": "1794087791414403979",
+      "ctimeNs": "1794087791414403979"
+    }
+  },
+  "setup": {
+    "name": "saved-menu-schedule-electron-roster-setup-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-roster-setup-01.json",
+    "bytes": 2580,
+    "sha256": "d06384e7d29ab4e00b63b51512cee6566d03aa6118ec1db7eedf372893bdf8fe",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529405898",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2580",
+      "mtimeNs": "1794088227875991790",
+      "ctimeNs": "1794088227875991790"
+    }
+  },
+  "roster": {
+    "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-9b299c5b-8468-4578-bee7-a9e73fb33f92.noindex",
+    "identity": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-9b299c5b-8468-4578-bee7-a9e73fb33f92.noindex",
+      "dev": 16777234,
+      "ino": 529342696,
+      "uid": 501,
+      "mode": 16832
+    },
+    "inventory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-roster-inventory-01.json",
+      "bytes": 7026831,
+      "sha256": "fc05056af664b76a07fb87fd10867f43fda22daca07d5ad5f3ed61ab44c838ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "529405897",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7026831",
+        "mtimeNs": "1794088227866072206",
+        "ctimeNs": "1794088227866072206"
+      }
+    }
+  },
+  "module": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-5044918a-1cb9-4ae9-bb05-2ea7363991d5.noindex",
+    "identity": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-5044918a-1cb9-4ae9-bb05-2ea7363991d5.noindex",
+      "dev": 16777234,
+      "ino": 529342695,
+      "uid": 501,
+      "mode": 16832
+    },
+    "inventory": {
+      "name": "saved-menu-schedule-electron-module-tree-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-module-tree-01.json",
+      "bytes": 3159,
+      "sha256": "e519c1f29a6009bb66ec23ff4c67e31df6e830d7cfaef6b09e16cda12ec57efc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "529343885",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3159",
+        "mtimeNs": "1794087791420195571",
+        "ctimeNs": "1794087791420195571"
+      }
+    }
+  },
+  "roles": [
+    {
+      "receipt": {
+        "name": "saved-menu-schedule-electron-baseline-terminal-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-baseline-terminal-01.json",
+        "bytes": 14332,
+        "sha256": "9524b086f4aebad0497b1bb9dd1f5f6a620283ba45ef7c5caee514cbb0562261",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529408580",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14332",
+          "mtimeNs": "1794088392243368879",
+          "ctimeNs": "1794088392243368879"
+        }
+      },
+      "role": "baseline",
+      "product": "808372d41dd54cd227932095728e6bf25c09529c",
+      "scopePin": {
+        "name": "saved-menu-schedule-electron-baseline-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-baseline-scope-01.json",
+        "bytes": 23961,
+        "sha256": "a3f7215b16e27f7c1789789e43dc734d9817f469c1b3207213e14491be8ec195",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529405908",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23961",
+          "mtimeNs": "1794088250590352460",
+          "ctimeNs": "1794088250590352460"
+        }
+      },
+      "claim": {
+        "name": "saved-menu-schedule-electron-baseline-claim-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-baseline-claim-01.json",
+        "bytes": 1154,
+        "sha256": "9641633d392268ac6966594385b5b9e07f5a30bd190defa7a8ae19980da36f77",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529405909",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1154",
+          "mtimeNs": "1794088250619494159",
+          "ctimeNs": "1794088250619494159"
+        }
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-schedule-supervision.noindex-tJ8dNY/supervisor-result.json",
+        "bytes": 13936,
+        "sha256": "9f2f741f7e0216353b5627850247dea33e4e88d8f210ec9302f01013a44ed3a3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529408579",
+          "uid": "501",
+          "mode": "33152",
+          "size": "13936",
+          "mtimeNs": "1794088392232315609",
+          "ctimeNs": "1794088392232315609"
+        }
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-Zf8zRh/result.json",
+        "bytes": 47351,
+        "sha256": "802d01bca9ae3a02c16d0e47f9873fa9a644a793d9452f864420fb50742f1de8",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529408578",
+          "uid": "501",
+          "mode": "33152",
+          "size": "47351",
+          "mtimeNs": "1794088391993072123",
+          "ctimeNs": "1794088391993072123"
+        }
+      },
+      "appRoot": "/private/tmp/raycast-packaged-desktop.noindex-Zf8zRh",
+      "appOwner": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-Zf8zRh",
+        "dev": 16777234,
+        "ino": 529405936,
+        "uid": 501,
+        "mode": 16832
+      },
+      "supervisorRoot": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-schedule-supervision.noindex-tJ8dNY",
+      "supervisorOwner": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-schedule-supervision.noindex-tJ8dNY",
+        "dev": 16777234,
+        "ino": 529405906,
+        "uid": 501,
+        "mode": 16832
+      },
+      "timings": {
+        "restoreMs": 1633.5059170000004,
+        "finalMs": 372.55812499999956,
+        "eventLoopGapMs": 400.15391700000055,
+        "checkedBeforePublicationMs": 256.34670800000004,
+        "closeMs": 5.641375000000153,
+        "nativeConstructorMs": 2.3755400000027294,
+        "nativeUpdateMs": 111.0112470000031,
+        "nativeBatchMs": 146.72291700000187,
+        "publicationMs": 116.21141699999953,
+        "nativeBatches": [
+          {
+            "jobs": 8,
+            "ms": 20.09533300000021
+          },
+          {
+            "jobs": 8,
+            "ms": 17.991250000000036
+          },
+          {
+            "jobs": 8,
+            "ms": 18.177959000000556
+          },
+          {
+            "jobs": 8,
+            "ms": 18.227499999999964
+          },
+          {
+            "jobs": 8,
+            "ms": 18.007042000000183
+          },
+          {
+            "jobs": 8,
+            "ms": 18.00354200000038
+          },
+          {
+            "jobs": 8,
+            "ms": 18.04070800000045
+          },
+          {
+            "jobs": 8,
+            "ms": 18.179583000000093
+          }
+        ]
+      },
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "appExit": {
+        "code": 0,
+        "signal": null
+      },
+      "workerExit": {
+        "code": 0,
+        "signal": null
+      },
+      "handledDesktopIpcRejectionObserved": true
+    },
+    {
+      "receipt": {
+        "name": "saved-menu-schedule-electron-candidate-terminal-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-candidate-terminal-01.json",
+        "bytes": 14337,
+        "sha256": "01a6c475116e3a0fd4d7d9df660137692d189fb94da6794372db9be3dd158d8a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529411282",
+          "uid": "501",
+          "mode": "33152",
+          "size": "14337",
+          "mtimeNs": "1794088555601505736",
+          "ctimeNs": "1794088555601505736"
+        }
+      },
+      "role": "candidate",
+      "product": "256f364dc1103c79feeba7aad7de86f3d83a81bc",
+      "scopePin": {
+        "name": "saved-menu-schedule-electron-candidate-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-candidate-scope-01.json",
+        "bytes": 23962,
+        "sha256": "69c4475210e29cdd3b0e129d0703caaff25aac6c361f04ed352da3c35b03de5e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529408585",
+          "uid": "501",
+          "mode": "33152",
+          "size": "23962",
+          "mtimeNs": "1794088395978795685",
+          "ctimeNs": "1794088395978795685"
+        }
+      },
+      "claim": {
+        "name": "saved-menu-schedule-electron-candidate-claim-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-schedule-electron-candidate-claim-01.json",
+        "bytes": 1159,
+        "sha256": "6b292e736a326e5e568a9adc5352177cbf62a902da21e7f2d2da7fc89f64cc4d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529408586",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1159",
+          "mtimeNs": "1794088396010364300",
+          "ctimeNs": "1794088396010364300"
+        }
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-schedule-supervision.noindex-EyEJ78/supervisor-result.json",
+        "bytes": 15693,
+        "sha256": "e10fa07052754bdff618ff0248f1eedfe3f1cd49d6c6ca54c069426332c35621",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529411281",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15693",
+          "mtimeNs": "1794088555596702655",
+          "ctimeNs": "1794088555596702655"
+        }
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-4tTWB5/result.json",
+        "bytes": 47028,
+        "sha256": "faac53c242188cd2a0777a8e48326b02fffcff44bcc7946fff2951a8fb3dea74",
+        "identity": {
+          "dev": "16777234",
+          "ino": "529411280",
+          "uid": "501",
+          "mode": "33152",
+          "size": "47028",
+          "mtimeNs": "1794088555390703604",
+          "ctimeNs": "1794088555390703604"
+        }
+      },
+      "appRoot": "/private/tmp/raycast-packaged-desktop.noindex-4tTWB5",
+      "appOwner": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-4tTWB5",
+        "dev": 16777234,
+        "ino": 529408607,
+        "uid": 501,
+        "mode": 16832
+      },
+      "supervisorRoot": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-schedule-supervision.noindex-EyEJ78",
+      "supervisorOwner": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-schedule-supervision.noindex-EyEJ78",
+        "dev": 16777234,
+        "ino": 529408583,
+        "uid": 501,
+        "mode": 16832
+      },
+      "timings": {
+        "restoreMs": 1644.7309590000004,
+        "finalMs": 347.94937500000015,
+        "eventLoopGapMs": 400.6677500000005,
+        "checkedBeforePublicationMs": 225.62245900000016,
+        "closeMs": 6.233083999999508,
+        "nativeConstructorMs": 2.7386710000000676,
+        "nativeUpdateMs": 116.35290999999597,
+        "nativeBatchMs": 113.35646000000088,
+        "publicationMs": 122.32691599999998,
+        "nativeBatches": [
+          {
+            "jobs": 8,
+            "ms": 16.51179200000024
+          },
+          {
+            "jobs": 8,
+            "ms": 13.969000000000051
+          },
+          {
+            "jobs": 8,
+            "ms": 13.97149999999965
+          },
+          {
+            "jobs": 8,
+            "ms": 13.81366700000035
+          },
+          {
+            "jobs": 8,
+            "ms": 13.727791999999681
+          },
+          {
+            "jobs": 8,
+            "ms": 13.791000000000167
+          },
+          {
+            "jobs": 8,
+            "ms": 13.738709000000199
+          },
+          {
+            "jobs": 8,
+            "ms": 13.833000000000538
+          }
+        ]
+      },
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "appExit": {
+        "code": 0,
+        "signal": null
+      },
+      "workerExit": {
+        "code": 0,
+        "signal": null
+      },
+      "handledDesktopIpcRejectionObserved": true
+    }
+  ],
+  "fixtureSizes": {
+    "menuBundles": 64,
+    "smallestBundleBytes": 16773120,
+    "largestBundleBytes": 16773120
+  },
+  "identical64PlaceholderWires": true,
+  "resources": [
+    {
+      "stage": "before-paired-fixture-admission",
+      "availableMemory": 36097622016,
+      "constrainedMemory": 0,
+      "freeMemory": 9268330496,
+      "totalMemory": 68719476736,
+      "rss": 103923712,
+      "heapTotal": 32784384,
+      "heapUsed": 16737896,
+      "external": 9182091,
+      "arrayBuffers": 6697222,
+      "diskFreeBytes": 406224433152,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-baseline-launch",
+      "availableMemory": 36011753472,
+      "constrainedMemory": 0,
+      "freeMemory": 9173254144,
+      "totalMemory": 68719476736,
+      "rss": 246267904,
+      "heapTotal": 73383936,
+      "heapUsed": 47465840,
+      "external": 21011890,
+      "arrayBuffers": 18528044,
+      "diskFreeBytes": 406224412672,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-baseline-fixture-recheck",
+      "availableMemory": 35465854976,
+      "constrainedMemory": 0,
+      "freeMemory": 13256507392,
+      "totalMemory": 68719476736,
+      "rss": 297861120,
+      "heapTotal": 130498560,
+      "heapUsed": 88362976,
+      "external": 58156256,
+      "arrayBuffers": 28120949,
+      "diskFreeBytes": 406183084032,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-candidate-launch",
+      "availableMemory": 35359817728,
+      "constrainedMemory": 0,
+      "freeMemory": 10206838784,
+      "totalMemory": 68719476736,
+      "rss": 419381248,
+      "heapTotal": 204488704,
+      "heapUsed": 72814264,
+      "external": 32025714,
+      "arrayBuffers": 1995152,
+      "diskFreeBytes": 406183108608,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "before-candidate-fixture-recheck",
+      "availableMemory": 35139452928,
+      "constrainedMemory": 0,
+      "freeMemory": 10068656128,
+      "totalMemory": 68719476736,
+      "rss": 342802432,
+      "heapTotal": 196509696,
+      "heapUsed": 98937168,
+      "external": 61573415,
+      "arrayBuffers": 31542853,
+      "diskFreeBytes": 405926100992,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "passed": true,
+  "wholeGoalComplete": false
+}

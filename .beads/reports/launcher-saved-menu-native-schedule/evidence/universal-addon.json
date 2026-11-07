@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "head": "256f364dc1103c79feeba7aad7de86f3d83a81bc",
+  "compiler": {
+    "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+    "bytes": 124676976,
+    "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152531087",
+      "uid": "0",
+      "mode": "33261",
+      "size": "124676976",
+      "mtimeNs": "1787717326000000000",
+      "ctimeNs": "1789082126700554003"
+    }
+  },
+  "compilerArgs": [
+    "-arch",
+    "arm64",
+    "-arch",
+    "x86_64",
+    "-mmacosx-version-min=12.0",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-std=c++17",
+    "-O2",
+    "-fobjc-arc",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-bundle",
+    "-undefined",
+    "dynamic_lookup",
+    "-I",
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+    "-framework",
+    "Foundation",
+    "-framework",
+    "AppKit",
+    "-framework",
+    "CoreGraphics",
+    "-framework",
+    "CoreText",
+    "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+    "-o",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-schedule-addon.noindex-Os9WAQ/menu-native.node"
+  ],
+  "sdk": {
+    "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152534517",
+      "uid": "0",
+      "mode": "16877",
+      "size": "224",
+      "mtimeNs": "1788112159000000000",
+      "ctimeNs": "1789082128645734609"
+    }
+  },
+  "inputs": [
+    {
+      "name": "src/user-raycast-menu-native.mm",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm",
+      "bytes": 33922,
+      "sha256": "f331e8d6a0951ad8233a707ec2b34c9f0f5c47fd66df05524f0310be81ba6787",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964512",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33922",
+        "mtimeNs": "1794062213108220498",
+        "ctimeNs": "1794062213108220498"
+      }
+    },
+    {
+      "name": "src/user-raycast-menu-raster.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h",
+      "bytes": 13150,
+      "sha256": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477830559",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13150",
+        "mtimeNs": "1792444643910395370",
+        "ctimeNs": "1792444643910395370"
+      }
+    },
+    {
+      "name": "src/user-raycast-menu-artwork.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-artwork.h",
+      "bytes": 2330,
+      "sha256": "5cbfe65f590553ea0d8066a61ef8c5a676725d53dac3763c4df427e5919c2bc7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479664478",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2330",
+        "mtimeNs": "1792446118863991881",
+        "ctimeNs": "1792446118863991881"
+      }
+    },
+    {
+      "name": "src/user-raycast-menu-svg-draw.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-draw.h",
+      "bytes": 37691,
+      "sha256": "8d2531082af925de2f613ed031114bf8cdbc50bcea6a1907f8ec2d8ed53ebc41",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479703338",
+        "uid": "501",
+        "mode": "33188",
+        "size": "37691",
+        "mtimeNs": "1792541710264351015",
+        "ctimeNs": "1792541710264351015"
+      }
+    },
+    {
+      "name": "src/user-raycast-menu-reconcile.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-reconcile.h",
+      "bytes": 715,
+      "sha256": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329",
+      "identity": {
+        "dev": "16777234",
+        "ino": "477878198",
+        "uid": "501",
+        "mode": "33188",
+        "size": "715",
+        "mtimeNs": "1792426348698291071",
+        "ctimeNs": "1792426348698291071"
+      }
+    },
+    {
+      "name": "src/user-raycast-menu-bundle-native.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-bundle-native.h",
+      "bytes": 11072,
+      "sha256": "7488d5d1ae536cbab2ebdba7149c8500c7536f0820c9959570ae0107945252a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525893502",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11072",
+        "mtimeNs": "1794087218679858344",
+        "ctimeNs": "1794087218679858344"
+      }
+    },
+    {
+      "name": "src/launcher-symbol-native.h",
+      "path": "/Users/taowang/projects/tockteam/src/launcher-symbol-native.h",
+      "bytes": 13959,
+      "sha256": "52b6ed6fd6006fd0a76a36bd36c8968d746626466bda412d5a24aa82ecf6fca6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519070283",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13959",
+        "mtimeNs": "1793365254290150719",
+        "ctimeNs": "1793365254290150719"
+      }
+    }
+  ],
+  "headers": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api.h",
+      "bytes": 10370,
+      "sha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485784",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10370",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336701626125"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api_types.h",
+      "bytes": 1930,
+      "sha256": "a25356630d3058f0a0c8937d9f297e9471e037fda58c2696d8a505c2bd99cb00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485753",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1930",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336667748673"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api.h",
+      "bytes": 33158,
+      "sha256": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485803",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33158",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336720307372"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api_types.h",
+      "bytes": 7871,
+      "sha256": "4f19cb90d240765cc0961d92a1ee20f65fdc50db7de1ab0a5cb6bc227224e1a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485775",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7871",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336691761127"
+      }
+    }
+  ],
+  "artifact": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-schedule-addon.noindex-Os9WAQ/menu-native.node",
+    "bytes": 1265680,
+    "sha256": "ce60f56f6695e5f70f94a5cea1169e8f3dba165635fd2c1ac17acc0e5668d9d8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "529049110",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1265680",
+      "mtimeNs": "1794087512221153095",
+      "ctimeNs": "1794087512280263168"
+    }
+  },
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-schedule-addon.noindex-Os9WAQ",
+    "dev": 16777234,
+    "ino": 529049098,
+    "uid": 501,
+    "mode": 16832
+  },
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "abi": 6,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "stdout": "",
+  "stderr": "",
+  "ownedGroupRetired": true,
+  "resourceChecks": [
+    {
+      "stage": "before-universal-addon",
+      "availableMemory": 35835019264,
+      "constrainedMemory": 0,
+      "freeMemory": 13506084864,
+      "totalMemory": 68719476736,
+      "rss": 57442304,
+      "heapTotal": 11075584,
+      "heapUsed": 6353968,
+      "external": 3100550,
+      "arrayBuffers": 602410,
+      "diskFreeBytes": 413524004864,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-universal-addon",
+      "availableMemory": 35816095744,
+      "constrainedMemory": 0,
+      "freeMemory": 13400555520,
+      "totalMemory": 68719476736,
+      "rss": 76447744,
+      "heapTotal": 12386304,
+      "heapUsed": 8813616,
+      "external": 5021659,
+      "arrayBuffers": 2523478,
+      "diskFreeBytes": 413522440192,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ]
+}
