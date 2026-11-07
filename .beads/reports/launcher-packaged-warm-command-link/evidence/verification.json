@@ -1,0 +1,51 @@
+{
+  "sourceRevision": "22b812d9383216822c1f2e0fbcf653a264eec6fd",
+  "stagedNode": "24.20.0",
+  "commands": [
+    "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 tests/launcher-installed-first-use.test.ts tests/launcher-hidden-proof-admission.test.ts tests/launcher-hidden-proof-admission-input.test.ts tests/user-raycast-deep-link-ingress.test.ts tests/user-raycast-deep-link-main.test.ts tests/user-raycast-deep-link-queue.test.ts tests/user-raycast-deep-link-target.test.ts tests/user-raycast-deep-link.test.ts tests/raycast-packaged-desktop-proof.test.ts",
+    "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' node_modules/typescript/bin/tsc --noEmit",
+    "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --check scripts/raycast-packaged-desktop-proof.mjs && /usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --check scripts/raycast-cold-command-link-proof-scene.mjs && git diff --check"
+  ],
+  "redCommand": "/usr/bin/env -i HOME='/Users/taowang' PATH='/usr/bin:/bin' LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 __CF_USER_TEXT_ENCODING='0x1F5:0x0:0x52' '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node' --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern 'warm (proof|command)' tests/launcher-installed-first-use.test.ts tests/user-raycast-deep-link-ingress.test.ts tests/raycast-packaged-desktop-proof.test.ts",
+  "redCount": 3,
+  "passed": 147,
+  "failed": 0,
+  "skipped": 0,
+  "typecheckExit": 0,
+  "independentSourceReview": {
+    "references": [
+      "architecture",
+      "self-evolving",
+      "tocklauncher"
+    ],
+    "actionableFindings": 0
+  },
+  "firstPreflight": {
+    "actorSpawned": false,
+    "reason": "Indented proof source inventory exceeded 64 KiB; compact serialization passed the same bound."
+  },
+  "run": {
+    "receiverPid": 20746,
+    "senderIdentity": "21933:Sun Nov  8 04:34:22 2026",
+    "childIdentity": "21949:Sun Nov  8 04:34:23 2026",
+    "supervisorCorroboratedChild": true,
+    "consumerProcessObservations": 58,
+    "supervisorProcessObservations": 53,
+    "protectedFiles": 15339
+  },
+  "scope": {
+    "name": "warm-command-link-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/warm-command-link-launch-scope-01.json",
+    "bytes": 20913,
+    "sha256": "ab3d86b83ecd83ec7ea527dd542aaf0cfb74e27552024668511b1ea0149d0e13",
+    "identity": {
+      "dev": "16777234",
+      "ino": "528279079",
+      "uid": "501",
+      "mode": "33152",
+      "size": "20913",
+      "mtimeNs": "1794083543761580448",
+      "ctimeNs": "1794083543761580448"
+    }
+  }
+}

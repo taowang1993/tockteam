@@ -1,0 +1,134 @@
+{
+  "schema": "tockteam-warm-command-link-main/v1",
+  "head": "22b812d9383216822c1f2e0fbcf653a264eec6fd",
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "bytes": 9934834,
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482745675",
+      "uid": "501",
+      "mode": "33261",
+      "size": "9934834",
+      "mtimeNs": "1788208892964740628",
+      "ctimeNs": "1792706569408967215"
+    },
+    "args": [
+      "src/main.ts",
+      "--bundle",
+      "--define:__TOCKTEAM_BUILD_VERSION__=\"0.1.14\"",
+      "--log-level=info",
+      "--sourcemap",
+      "--target=node24",
+      "--platform=node",
+      "--format=esm",
+      "--external:electron",
+      "--outfile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-warm-link-main.noindex-UXU6V0/main.js",
+      "--metafile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-warm-link-main.noindex-UXU6V0/main-build-metafile.json"
+    ],
+    "code": 0,
+    "signal": null,
+    "ownedGroupRetired": true,
+    "stdout": "",
+    "stderr": "\n  ...6-10-31/read/work/launcher-cold-link-main.noindex-RED4ZG/main.js  4.3mb ⚠️\n  ...-31/read/work/launcher-cold-link-main.noindex-RED4ZG/main.js.map  8.8mb\n\n⚡ Done in 157ms\n"
+  },
+  "artifacts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-warm-link-main.noindex-UXU6V0/main.js",
+      "bytes": 4471683,
+      "sha256": "f807540ef85069e7fb2c440bc39b4205f7f1248553d3853d0d8f75db42fbb941",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527985439",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4471683",
+        "mtimeNs": "1794083185456863536",
+        "ctimeNs": "1794083185456863536"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-warm-link-main.noindex-UXU6V0/main.js.map",
+      "bytes": 9271052,
+      "sha256": "a64ff3e8b584da8467809a4453511dbd03e2987de08d9c0cf2e761387cf9af57",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527985438",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9271052",
+        "mtimeNs": "1794083185457479175",
+        "ctimeNs": "1794083185457479175"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-warm-link-main.noindex-UXU6V0/main-build-metafile.json",
+      "bytes": 1586556,
+      "sha256": "79580ff1078bae964e90228307c167905ca2fac874c4074a5f3099ca2033e719",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527985440",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1586556",
+        "mtimeNs": "1794083185462002778",
+        "ctimeNs": "1794083185462002778"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "src/launcher-proof-mode.ts",
+      "path": "/Users/taowang/projects/tockteam/src/launcher-proof-mode.ts",
+      "bytes": 5142,
+      "sha256": "ebee082c3fcd9f8b9313331de6d1e86871363b8980e5e4bce75c36a2e5000aff",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496105",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5142",
+        "mtimeNs": "1794082724522700115",
+        "ctimeNs": "1794082724522700115"
+      }
+    },
+    {
+      "name": "src/main.ts",
+      "path": "/Users/taowang/projects/tockteam/src/main.ts",
+      "bytes": 321907,
+      "sha256": "062685ff1f27673448c51497fd0e6dd27a4ac9fd222a151faab5f4bf6246e13d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488532",
+        "uid": "501",
+        "mode": "33188",
+        "size": "321907",
+        "mtimeNs": "1794082724523828982",
+        "ctimeNs": "1794082724523828982"
+      }
+    },
+    {
+      "name": "src/user-raycast-install.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 61136,
+      "sha256": "57b7aecd91757aff36d25bced9a4df3a38fac4dc99edc8d4d844aab5cdd1a4fc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "61136",
+        "mtimeNs": "1794081751137359091",
+        "ctimeNs": "1794081751137359091"
+      }
+    }
+  ],
+  "compilation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-warm-link-main.noindex-UXU6V0",
+    "dev": 16777234,
+    "ino": 527985437,
+    "uid": 501,
+    "mode": 16832
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "head": "22b812d9383216822c1f2e0fbcf653a264eec6fd",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 527985797,
+    "uid": 501,
+    "mode": 16877
+  },
+  "info": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist",
+    "bytes": 5282,
+    "sha256": "b489e49e7d1c7ab574e71b2cc78e5bf38a3e59bdf10e3097a46bd2a9f2d25db8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527985799",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5282",
+      "mtimeNs": "1794083235000696505",
+      "ctimeNs": "1794083235000696505"
+    }
+  },
+  "schemes": [
+    "tockteam",
+    "tocktutor"
+  ],
+  "asar": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37191492,
+    "sha256": "829d3d638a8dce483adc21a08d9f63459a898c8ad19138970efc423a0dd12921",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527986328",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37191492",
+      "mtimeNs": "1794083230025696876",
+      "ctimeNs": "1794083230025696876"
+    }
+  },
+  "asarHeaderSha256": "f5967c8f9b401be0dbc7847dcfdf2046d7fcad1152b9e4368b6b89d410672970",
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1248064,
+    "sha256": "98f9bf88bcbe8eb98819f00299e1bead7ae8ef5bb6a66dd0addf15f39ffc6d9e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527986407",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1248064",
+      "mtimeNs": "1794083230026266097",
+      "ctimeNs": "1794083230026266097"
+    }
+  },
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "527992862",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1794083235959648463",
+      "ctimeNs": "1794083235962965494"
+    }
+  },
+  "extras": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/bin/tockteam",
+      "bytes": 859,
+      "sha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527986414",
+        "uid": "501",
+        "mode": "33261",
+        "size": "859",
+        "mtimeNs": "1794083235003965993",
+        "ctimeNs": "1794083235004048328"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/bin/tockteam.cmd",
+      "bytes": 563,
+      "sha256": "c6422edba878b8fe0bea4d55d92ea65b62549a0da7246c67004434ebab4fc961",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527986413",
+        "uid": "501",
+        "mode": "33188",
+        "size": "563",
+        "mtimeNs": "1794083235003964202",
+        "ctimeNs": "1794083235004031578"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/lib/tockteam/cli.js",
+      "bytes": 39590,
+      "sha256": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527986415",
+        "uid": "501",
+        "mode": "33188",
+        "size": "39590",
+        "mtimeNs": "1794083235004240041",
+        "ctimeNs": "1794083235004544923"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/lib/tockteam/package.json",
+      "bytes": 11121,
+      "sha256": "7e17fd012ccfcbbdcd1f5a6cf69f9db83679bdc52b18a7cd1a21a3d8512f4fac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527986416",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11121",
+        "mtimeNs": "1794083235004093704",
+        "ctimeNs": "1794083235004532506"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/tockteam-desktop.png",
+      "bytes": 23740,
+      "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "527986412",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23740",
+        "mtimeNs": "1794083235003794698",
+        "ctimeNs": "1794083235003995702"
+      }
+    }
+  ],
+  "counts": {
+    "files": 3895,
+    "links": 0,
+    "directories": 384,
+    "firstParty": 152,
+    "dependencies": 3743
+  },
+  "topology": {
+    "files": 233148,
+    "directories": 41003,
+    "symlinks": 18845,
+    "bytes": 2968258179
+  },
+  "changed": [
+    "dist/main.js"
+  ],
+  "build": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-BULf5w/build-result.json",
+    "bytes": 2839,
+    "sha256": "a57eb1c8c0e69581277554214687d87bc715d4abd2d3fa50b2349ec38b62ba8f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "528278919",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2839",
+      "mtimeNs": "1794083269122765518",
+      "ctimeNs": "1794083269122765518"
+    }
+  }
+}
