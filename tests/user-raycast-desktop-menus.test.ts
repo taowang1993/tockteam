@@ -105,6 +105,51 @@ test('readSavedMenuBatch joins two restore snapshots before same-turn publicatio
   assert.deepEqual(view.natives.map(record => record.closes), [1, 1])
 })
 
+test('readSavedMenuBatch parses each authenticated final restore manifest once per installation', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const bundles = [first, second]
+  const manifestOwners = new Map<string, string>()
+  const parseCounts = new Map<string, number>(bundles.map(bundle => [bundle.id, 0]))
+  for (const bundle of bundles) {
+    const runtime = bundle.install.runtimeDir()
+    assert.ok(runtime)
+    manifestOwners.set(readFileSync(join(runtime, 'package.json'), 'utf8'), bundle.id)
+  }
+
+  let finalSnapshotPhase = false
+  const originalParse = JSON.parse
+  const parseSpy = t.mock.method(JSON, 'parse', ((...args: Parameters<typeof JSON.parse>) => {
+    const text = args[0]
+    if (finalSnapshotPhase && typeof text === 'string') {
+      const owner = manifestOwners.get(text)
+      if (owner !== undefined) parseCounts.set(owner, parseCounts.get(owner)! + 1)
+    }
+    return Reflect.apply(originalParse, JSON, args)
+  }) as typeof JSON.parse)
+
+  let view!: ReturnType<typeof roster>
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    assert.equal(jobs.length, 2)
+    const outputs = jobs.map(job => batchOutput(job, bundles))
+    finalSnapshotPhase = true
+    return outputs
+  } }
+  view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  try {
+    assert.equal(await view.menus.restore(), true)
+    const published = view.natives.map(record => record.snapshots.at(-1))
+    assert.deepEqual(published.map(snapshot => snapshot?.title).sort(), ['Saved Batch One', 'Saved Batch Two'])
+    assert.deepEqual(published.map(snapshot => snapshot?.placeholder), [true, true])
+    assert.deepEqual([...parseCounts.values()], [1, 1], 'The final authenticated snapshot parses each installation manifest once')
+  } finally {
+    finalSnapshotPhase = false
+    parseSpy.mock.restore()
+  }
+})
+
 test('readSavedMenuBatch rejects the whole restore when one entry fails', async t => {
   const first = await installed(t, { buttonTitle: 'Saved Batch One' })
   const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')

@@ -40,15 +40,16 @@ export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandid
 export type UserRaycastSavedMenuSnapshot = UserRaycastInstallIdentity & Readonly<{
   enabled: boolean; records: readonly UserRaycastSavedMenu[]; icon?: Buffer; error?: Error
 }>
-type InstallSnapshot<Files extends UserRaycastCandidateFiles = UserRaycastFiles> = { candidate: UserRaycastCandidate; files: Files }
 type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown; icon?: unknown }
+type CandidateManifest = Record<string, unknown> & Readonly<{ name: string; title: string; commands: readonly ManifestCommand[] }>
+type InstallSnapshot<Files extends UserRaycastCandidateFiles = UserRaycastFiles> = { candidate: UserRaycastCandidate; files: Files; manifest: CandidateManifest }
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
   extensionId: string; supportPath: string; root: string; ownershipReceipt: string
   ancestors: ReturnType<typeof canonicalSupportRoot>['ancestors']
 }>
 
-function describeCandidate(files: UserRaycastCandidateFiles, selectedCommand: string | undefined, readDigest: () => string): UserRaycastCandidate {
+function readCandidateManifest(files: UserRaycastCandidateFiles): CandidateManifest {
   const raw = files.get('package.json')
   if (!raw || raw.length > 128 * 1024) throw new Error('Extension manifest is missing or oversized')
   const manifest: unknown = JSON.parse(raw.toString('utf8'))
@@ -58,14 +59,20 @@ function describeCandidate(files: UserRaycastCandidateFiles, selectedCommand: st
   const commands = record.commands as unknown[]
   const names = commands.map(value => value !== null && typeof value === 'object' ? (value as Record<string, unknown>).name : undefined)
   if (names.some(name => typeof name !== 'string' || !COMMAND.test(name)) || new Set(names).size !== names.length) throw new Error('Invalid or duplicate extension commands')
-  const built = commands.filter(value => value !== null && typeof value === 'object' && files.has(`${String((value as Record<string, unknown>).name)}.js`) && ['view', 'no-view', 'menu-bar'].includes((value as Record<string, unknown>).mode as string))
-  const chosen = selectedCommand === undefined
-    ? built.length === 1 ? built[0] : built.find(value => (value as Record<string, unknown>).mode === 'view')
-    : commands.find(value => value !== null && typeof value === 'object' && (value as Record<string, unknown>).name === selectedCommand)
-  if (!chosen || typeof chosen !== 'object' || !['view', 'no-view', 'menu-bar'].includes((chosen as Record<string, unknown>).mode as string) || typeof (chosen as Record<string, unknown>).name !== 'string' || !COMMAND.test((chosen as Record<string, unknown>).name as string)) throw new Error('Selected command is unavailable')
-  const command = (chosen as { name: string }).name
+  return record as CandidateManifest
+}
+
+function describeCandidate(files: UserRaycastCandidateFiles, selectedCommand: string | undefined, readDigest: () => string, record = readCandidateManifest(files)): UserRaycastCandidate {
+  const { commands } = record
+  let chosen: ManifestCommand | undefined
+  if (selectedCommand === undefined) {
+    const built = commands.filter(({ name, mode }) => files.has(`${name}.js`) && ['view', 'no-view', 'menu-bar'].includes(mode as string))
+    chosen = built.length === 1 ? built[0] : built.find(command => command.mode === 'view')
+  } else chosen = commands.find(command => command.name === selectedCommand)
+  if (!chosen || chosen.mode !== 'view' && chosen.mode !== 'no-view' && chosen.mode !== 'menu-bar') throw new Error('Selected command is unavailable')
+  const { name: command, mode } = chosen
   if (!files.has(`${command}.js`)) throw new Error('Selected command has no built JavaScript')
-  if ((chosen as Record<string, unknown>).mode === 'menu-bar' && !validMenuIcon(files.get('icon.png'))) throw new Error('Selected menu icon is missing or unsupported')
+  if (mode === 'menu-bar' && !validMenuIcon(files.get('icon.png'))) throw new Error('Selected menu icon is missing or unsupported')
   if (files.has('selection.json')) throw new Error('Extension bundle contains a reserved file')
   const sourceValue = typeof record.repository === 'string' ? record.repository : record.repository && typeof record.repository === 'object' ? (record.repository as Record<string, unknown>).url : undefined
   let source: string | undefined
@@ -76,7 +83,7 @@ function describeCandidate(files: UserRaycastCandidateFiles, selectedCommand: st
     }
   } catch { /* Unverifiable repository metadata remains unspecified. */ }
   return Object.freeze({ extensionId: record.name, title: record.title, command, digest: readDigest(),
-    ...((chosen as Record<string, unknown>).mode === 'view' ? {} : { mode: (chosen as Record<string, unknown>).mode as 'no-view' | 'menu-bar' }),
+    ...(mode === 'view' ? {} : { mode }),
     ...(typeof record.version === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$/.test(record.version) ? { version: record.version } : {}),
     ...(typeof record.license === 'string' && /^[\w+(). -]{1,128}$/.test(record.license) ? { license: record.license } : {}),
     ...(source ? { source } : {}),
@@ -91,12 +98,13 @@ function verifySelectedCandidate<Files extends UserRaycastCandidateFiles>(files:
   if (!selection || selection.length > 4096) return
   const declared = JSON.parse(selection.toString('utf8')) as UserRaycastCandidate | null
   if (!declared || typeof declared !== 'object' || Array.isArray(declared)) return
-  const actual = describeCandidate(files, declared.command, readDigest)
-  return JSON.stringify(actual) === JSON.stringify(declared) ? { candidate: actual, files } : undefined
+  const manifest = readCandidateManifest(files)
+  const actual = describeCandidate(files, declared.command, readDigest, manifest)
+  return JSON.stringify(actual) === JSON.stringify(declared) ? { candidate: actual, files, manifest } : undefined
 }
 
 function installationIdentity(snapshot: InstallSnapshot<UserRaycastCandidateFiles>): UserRaycastInstallIdentity {
-  const ownerOrAuthorName = userRaycastOwnerOrAuthorName(JSON.parse(snapshot.files.get('package.json')!.toString('utf8')))
+  const ownerOrAuthorName = userRaycastOwnerOrAuthorName(snapshot.manifest)
   return Object.freeze({ candidate: snapshot.candidate, ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }) })
 }
 
@@ -365,11 +373,11 @@ export class UserRaycastInstall {
     return this.snapshotMenuRecords(snapshot)
   }
   private snapshotMenuRecords(snapshot: InstallSnapshot<UserRaycastCandidateFiles>): readonly UserRaycastSavedMenu[] {
-    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    const { manifest } = snapshot
     const readDigest = () => snapshot.candidate.digest
     return Object.freeze((this.menuState(snapshot.candidate.extensionId)?.read() ?? []).filter(entry => entry.digest === snapshot.candidate.digest).map(entry => {
       const command = manifest.commands.find(item => item.name === entry.command)
-      if (!command || describeCandidate(snapshot.files, entry.command, readDigest).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
+      if (!command || describeCandidate(snapshot.files, entry.command, readDigest, manifest).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
       return entry
     }))
   }
