@@ -33,3 +33,18 @@ The private **dbc9f6dd** package passed strict signature verification. Only comp
 | Restore Wall Time | 1676.69 ms | 1628.31 ms |
 
 This is one measurement per package. The candidate includes both the immediate saved-state change and the grouped native file checks. The longest gap fell by 49.32 ms. Final validation still accounts for 194.64 ms and publication for 95.05 ms. The performance issue and whole-product acceptance stay open. [Timing Data](evidence/timings.json) · [Retirement](evidence/retirement.json)
+
+## Remaining Time in the Current Build
+
+Five compact pairs used the current signed addon and matching 64-menu inputs. The instrumented final pass measured 126.51 ms versus 123.98 ms without span hooks. Both arms opened the same catalog and member receipts, made 18,354 JavaScript pathname metadata reads in the warm-up, produced the same wires, and removed the fixture. [Profile Driver](source/post-native-profile.mjs) · [Raw Profile](evidence/post-native-profile.json)
+
+| Work After the Last Native Read | Compact Median |
+| --- | ---: |
+| Installation Snapshots | 17.75 ms |
+| Saved-State Read Within Installation Snapshots | 14.37 ms |
+| Opening and Closing State Ancestry Checks Within Saved-State Read | 6.32 ms + 6.01 ms |
+| Catalog Namespace Rechecks | 12.85 ms |
+| Grouped Native File Checks | 3.95 ms |
+| Selection and Directory Checks | 1.13 ms |
+
+The compact profile assigned all but 0.09 ms of the instrumented post-read interval. The largest current costs are saved-state and catalog ancestry checks. The signed run measured 51.72 ms between proof-only teardown and the next observer tick. Its only GC event overlapping the longest gap ended during validation. The observer calls `app.isReady()` and waits for `setImmediate` after the last close returns. The residual remains unassigned. A bounded follow-up can observe the first tick after publication before closing the proof handles. [Profile Summary](evidence/post-native-summary.json)

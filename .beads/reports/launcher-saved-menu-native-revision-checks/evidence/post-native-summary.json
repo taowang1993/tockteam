@@ -1,0 +1,160 @@
+{
+  "profile": "saved-menu-current-post-native-profile/v1",
+  "sourceSha256": "6cdbe1227314f593f5523f9285237b97d0062e8dfa32f42caf4bb5daf71e33ed",
+  "resultSha256": "ea12dd68914b16674a0d203d9be5ca1262832cda2787d9a158fd68fe0ddb145c",
+  "summary": {
+    "bytes": 18993,
+    "sha256": "ea12dd68914b16674a0d203d9be5ca1262832cda2787d9a158fd68fe0ddb145c",
+    "schema": "saved-menu-current-post-native-profile/v1",
+    "medians": {
+      "control": {
+        "finalMs": 123.98362499999894,
+        "throughFirstNativeMs": 15.725040999999692,
+        "nativeMs": 53.27541700000074,
+        "postNativeMs": 35.07512499999939,
+        "maxGapMs": 124.57533299999886,
+        "observedWallMs": 347.81083299999955
+      },
+      "profile": {
+        "finalMs": 126.5102079999997,
+        "throughFirstNativeMs": 15.761415999999372,
+        "nativeMs": 53.35095700000238,
+        "postNativeMs": 35.862583000000086,
+        "maxGapMs": 127.04733400000077,
+        "observedWallMs": 349.12816700000076
+      }
+    },
+    "spans": {
+      "catalog-base-ancestry": {
+        "calls": 130,
+        "inclusiveMs": 8.489209000008486,
+        "selfMs": 8.489209000008486
+      },
+      "catalog-base-receipt": {
+        "calls": 130,
+        "inclusiveMs": 1.6026570000012725,
+        "selfMs": 1.6026570000012725
+      },
+      "catalog-member-ancestry": {
+        "calls": 128,
+        "inclusiveMs": 10.282876999999644,
+        "selfMs": 10.282876999999644
+      },
+      "catalog-member-receipt": {
+        "calls": 128,
+        "inclusiveMs": 2.128251000000091,
+        "selfMs": 2.128251000000091
+      },
+      "catalog-admission": {
+        "calls": 64,
+        "inclusiveMs": 12.932750999993004,
+        "selfMs": 1.621501999996326
+      },
+      "bundle-plan": {
+        "calls": 64,
+        "inclusiveMs": 23.48366100000203,
+        "selfMs": 23.48366100000203
+      },
+      "native-job": {
+        "calls": 64,
+        "inclusiveMs": 0.25987200000054145,
+        "selfMs": 0.25987200000054145
+      },
+      "native-revision-groups": {
+        "calls": 8,
+        "inclusiveMs": 3.9545839999973396,
+        "selfMs": 3.9545839999973396
+      },
+      "bundle-selection-and-directories": {
+        "calls": 64,
+        "inclusiveMs": 1.1287539999939327,
+        "selfMs": 1.1287539999939327
+      },
+      "installation-manifest": {
+        "calls": 64,
+        "inclusiveMs": 1.480372999996689,
+        "selfMs": 1.480372999996689
+      },
+      "installation-trust": {
+        "calls": 64,
+        "inclusiveMs": 1.2552959999975428,
+        "selfMs": 1.2552959999975428
+      },
+      "state-creation-ancestry": {
+        "calls": 64,
+        "inclusiveMs": 6.320793000006233,
+        "selfMs": 6.320793000006233
+      },
+      "state-file": {
+        "calls": 64,
+        "inclusiveMs": 0.932916000010664,
+        "selfMs": 0.932916000010664
+      },
+      "state-post-read-ancestry": {
+        "calls": 64,
+        "inclusiveMs": 6.013747999990301,
+        "selfMs": 6.013747999990301
+      },
+      "state-store": {
+        "calls": 64,
+        "inclusiveMs": 14.365876999992906,
+        "selfMs": 1.0984199999857083
+      },
+      "installation-records": {
+        "calls": 64,
+        "inclusiveMs": 14.92721100000017,
+        "selfMs": 0.561334000007264
+      },
+      "installation-snapshot": {
+        "calls": 64,
+        "inclusiveMs": 17.74891499999285,
+        "selfMs": 0.08020400001259986
+      },
+      "catalog-namespace": {
+        "calls": 64,
+        "inclusiveMs": 12.846879000007903,
+        "selfMs": 1.623470999975325
+      },
+      "catalog-visitor": {
+        "calls": 64,
+        "inclusiveMs": 0.094254000003275,
+        "selfMs": 0.094254000003275
+      }
+    },
+    "postRootSpanMs": 35.777595999996265,
+    "unclassifiedPostMs": 0.09325599999647238,
+    "unclassifiedFinalMs": 0.25146900000981987,
+    "warmStats": [
+      {
+        "total": 18354,
+        "catalogRoot": 1422
+      },
+      {
+        "total": 18354,
+        "catalogRoot": 1422
+      }
+    ],
+    "fixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "60e12133204dcb0e40b69f6bfa0407695a822cdc6f775b9d1d290bd1b4feaf40",
+      "files": 8643,
+      "directories": 197,
+      "bytes": 907877,
+      "symlinks": 0
+    },
+    "wire": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+  },
+  "signedTail": {
+    "appSha256": "0c7aec6455adf337e3e76166005e429a6a4f8b8f12bf14cf44ad1fa75dd22185",
+    "teardownMs": 5.911000000000058,
+    "startMs": 7345.15,
+    "endMs": 7396.868792,
+    "durationMs": 51.718792000000576,
+    "overlappingGcMs": 0,
+    "probeCurrentness": "Electron app.isReady",
+    "tick": "setImmediate",
+    "assignedProductWork": false
+  }
+}
