@@ -335,7 +335,7 @@ function batchOutput(job: SavedMenuBatchJob, bundles: readonly Awaited<ReturnTyp
   return [bundle.candidate.digest, readFileSync(manifest[0]), readFileSync(icon[0])] as const
 }
 
-function verifiedBatchOutputs(jobs: readonly SavedMenuBatchJob[], bundles: readonly Awaited<ReturnType<typeof addInstalled>>[], verifyRevisions: () => readonly boolean[]): SavedMenuBatchResult {
+function verifiedBatchOutputs(jobs: readonly SavedMenuBatchJob[], bundles: readonly Awaited<ReturnType<typeof addInstalled>>[], verifyRevisions: () => readonly boolean[]): NonNullable<SavedMenuBatchResult> {
   return Object.assign(jobs.map(job => batchOutput(job, bundles)), { verifyRevisions })
 }
 
@@ -378,6 +378,69 @@ test('readSavedMenuBatch verifies every group after all reads and before restore
   assert.deepEqual(view.errors, [])
   view.menus.close()
   assert.deepEqual(view.natives.map(record => record.closes), Array(10).fill(1))
+})
+
+for (const changed of [false, true]) test(`a pending native batch joins before restore publication${changed ? ' and rejects a late edit' : ''}`, async t => {
+  const { first, bundles } = await tenInstalledMenus(t)
+  const secondId = bundles.map(bundle => bundle.id).sort()[8]!
+  const secondDirectory = join(first.root, 'catalog', secondId, 'current')
+  const events: string[] = []
+  let active = false, sawSecondPlan = false, group = 0
+  let earlierFile: string | undefined, publishedInMicrotask: number | undefined
+  const lstatSync = fs.lstatSync
+  const inspect = t.mock.method(fs, 'lstatSync', ((path: fs.PathLike, ...args: unknown[]) => {
+    if (active && path === secondDirectory && !sawSecondPlan) {
+      sawSecondPlan = true
+      events.push('Plan Second Group')
+    }
+    return (lstatSync as (...args: unknown[]) => unknown)(path, ...args)
+  }) as typeof fs.lstatSync)
+  syncBuiltinESMExports()
+
+  const readSavedMenuBatch = (jobs: readonly SavedMenuBatchJob[]) => {
+    assert.equal(active, false)
+    const index = ++group
+    events.push(`Start ${index}`)
+    if (index === 1) {
+      earlierFile = jobs[0]![1].find(([path]) => path.endsWith('/run.js'))?.[0]
+      assert.ok(earlierFile)
+      queueMicrotask(() => { publishedInMicrotask = view.natives.length })
+    }
+    const result = verifiedBatchOutputs(jobs, bundles, () => {
+      events.push(`Check ${index}`)
+      assert.equal(view.natives.length, 0)
+      return jobs.map(([, files]) => files.every(([path, , dev, ino, mode, size, mtime, ctime]) => {
+        const actual = lstatSync(path, { bigint: true })
+        return actual.dev === dev && actual.ino === ino && actual.mode === mode && actual.size === size
+          && actual.mtimeNs === mtime && actual.ctimeNs === ctime
+      }))
+    })
+    active = true
+    return () => {
+      assert.equal(active, true)
+      active = false
+      events.push(`Join ${index}`)
+      if (index === 2 && changed) {
+        const bytes = readFileSync(earlierFile!)
+        bytes[0] = bytes[0]! ^ 1
+        writeFileSync(earlierFile!, bytes, { flag: 'r+' })
+      }
+      return result
+    }
+  }
+  const view = roster(first.catalog, { readSavedMenuBatch })
+  t.after(() => view.menus.close())
+  try {
+    assert.equal(await view.menus.restore(), !changed)
+  } finally {
+    inspect.mock.restore()
+    syncBuiltinESMExports()
+  }
+  assert.deepEqual(events, ['Start 1', 'Plan Second Group', 'Join 1', 'Start 2', 'Join 2', 'Check 1', 'Check 2'])
+  assert.equal(active, false)
+  assert.equal(publishedInMicrotask, changed ? 0 : 10)
+  assert.equal(view.natives.length, changed ? 0 : 10)
+  assert.deepEqual([view.opens, view.sends, view.errors], [[], [], []])
 })
 
 test('readSavedMenuBatch refuses a sparse revision vector with an inherited verdict', async t => {

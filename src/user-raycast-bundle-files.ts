@@ -94,8 +94,10 @@ type NativeFilePlan = readonly [path: string, frame: string, dev: bigint, ino: b
 type NativeJob = readonly [executable: boolean, files: readonly NativeFilePlan[]]
 type NativeResult = readonly [digest: string, manifest: Buffer, icon: Buffer]
 type NativeBatchResult = readonly (NativeResult | undefined)[] & Readonly<{ verifyRevisions?: () => readonly boolean[] }>
+type FinishNativeBatch = () => NativeBatchResult
+type NativeBatch = NativeBatchResult | FinishNativeBatch | undefined
 /** An absent bridge returns undefined. An individual undefined slot is a failed read. */
-export type UserRaycastSavedMenuBatchReader = (jobs: readonly NativeJob[]) => NativeBatchResult | undefined
+export type UserRaycastSavedMenuBatchReader = (jobs: readonly NativeJob[]) => NativeBatch
 type FilePlan = Readonly<{ path: string; stat: BigIntStats }>
 const ownsExecute = (stat: BigIntStats): boolean => (stat.mode & 0o100n) !== 0n
 
@@ -199,7 +201,7 @@ function bindRevisionCheck(verify: () => readonly boolean[], count: number): (in
 }
 
 type ReadBundle = Readonly<{ plan: BundlePlan; bytes: BundleBytes; verifyFiles?: () => boolean }>
-function readBundleGroup(directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): (ReadBundle | undefined)[] {
+function planBundleGroup(directories: readonly (string | undefined)[]) {
   const jobs: NativeJob[] = []
   const entries = directories.map(directory => {
     if (directory === undefined) return
@@ -209,19 +211,22 @@ function readBundleGroup(directories: readonly (string | undefined)[], readBatch
       return { plan, index }
     } catch { return }
   })
-  let results: ReturnType<UserRaycastSavedMenuBatchReader>
+  return { jobs, entries }
+}
+type BundleGroup = ReturnType<typeof planBundleGroup>
+function finishBundleGroup({ jobs, entries }: BundleGroup, batch: NativeBatch): (ReadBundle | undefined)[] {
+  let results: NativeBatchResult | undefined
   let verifyRevision: ReturnType<typeof bindRevisionCheck> | undefined
-  if (jobs.length > 1) {
+  if (batch !== undefined) {
     try {
-      results = readBatch(jobs)
-      if (results !== undefined) {
-        if (!Array.isArray(results) || results.length !== jobs.length) throw new Error('Invalid saved menu batch result')
-        const revision = Object.getOwnPropertyDescriptor(results, 'verifyRevisions')
-        if (revision) {
-          if (typeof revision.value !== 'function') throw new Error('Invalid saved menu revision check')
-          verifyRevision = bindRevisionCheck(revision.value, jobs.length)
-        }
+      const completed = typeof batch === 'function' ? batch() : batch
+      if (!Array.isArray(completed) || completed.length !== jobs.length) throw new Error('Invalid saved menu batch result')
+      const revision = Object.getOwnPropertyDescriptor(completed, 'verifyRevisions')
+      if (revision) {
+        if (typeof revision.value !== 'function') throw new Error('Invalid saved menu revision check')
+        verifyRevision = bindRevisionCheck(revision.value, jobs.length)
       }
+      results = completed
     } catch {
       results = jobs.map(() => undefined)
     }
@@ -242,8 +247,27 @@ function readBundleGroup(directories: readonly (string | undefined)[], readBatch
 export function readSavedMenuBundles(directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): readonly (UserRaycastSavedMenuBundle | undefined)[] {
   if (directories.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu bundle reads')
   const read: (ReadBundle | undefined)[] = []
-  for (let offset = 0; offset < directories.length; offset += nativeBatchLimit) {
-    read.push(...readBundleGroup(directories.slice(offset, offset + nativeBatchLimit), readBatch))
+  let pending: { group: BundleGroup; finish: FinishNativeBatch } | undefined
+  const joinPending = () => {
+    const ready = pending
+    pending = undefined
+    if (ready) read.push(...finishBundleGroup(ready.group, ready.finish))
+  }
+  try {
+    for (let offset = 0; offset < directories.length; offset += nativeBatchLimit) {
+      // Plan one batch while the prior group reads. Join it before starting another.
+      const group = planBundleGroup(directories.slice(offset, offset + nativeBatchLimit))
+      joinPending()
+      let batch: NativeBatch
+      try { if (group.jobs.length > 1) batch = readBatch(group.jobs) }
+      catch { batch = group.jobs.map(() => undefined) }
+      if (typeof batch === 'function') pending = { group, finish: batch }
+      else read.push(...finishBundleGroup(group, batch))
+    }
+    joinPending()
+  } finally {
+    // Join an outstanding group even if planning throws.
+    if (pending) try { pending.finish() } catch { /* Preserve the planning error. */ }
   }
   return read.map(entry => {
     if (!entry) return

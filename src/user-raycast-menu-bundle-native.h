@@ -151,6 +151,7 @@ void readJob(Job& job, std::vector<unsigned char>& scratch) {
 }
 
 int keepRevisionPlans;
+int startWork;
 using RevisionPlans = std::vector<std::vector<File>>;
 
 napi_value verifyFileRevisions(napi_env env, napi_callback_info info) {
@@ -214,6 +215,115 @@ napi_value bindRevisionCheck(napi_env env, std::vector<Job>& jobs) {
   return verify;
 }
 
+struct BatchWork {
+  std::vector<Job> jobs;
+  std::array<uint32_t, maximumJobs> order{};
+  std::atomic<uint32_t> next{0};
+  std::array<std::thread, maximumLanes> threads;
+  std::array<bool, maximumLanes> complete{};
+  const uint32_t lanes;
+
+  BatchWork(std::vector<Job>&& input, bool allLarge)
+    : jobs(std::move(input)), lanes(laneCount(jobs.size(), allLarge)) {
+    for (uint32_t i = 0; i < jobs.size(); ++i) order[i] = i;
+    std::sort(order.begin(), order.begin() + jobs.size(), [&](uint32_t a, uint32_t b) { return jobs[a].bytes > jobs[b].bytes; });
+  }
+  ~BatchWork() { join(); }
+
+  static uint32_t laneCount(size_t count, bool allLarge) {
+    static const bool wideHost = std::thread::hardware_concurrency() >= 16;
+    return std::min<uint32_t>(count, allLarge && wideHost ? maximumLanes : standardLanes);
+  }
+  void readLane(uint32_t lane) noexcept {
+    try {
+      std::vector<unsigned char> scratch(chunkBytes);
+      for (;;) {
+        const uint32_t index = next.fetch_add(1, std::memory_order_relaxed);
+        if (index >= jobs.size()) break;
+        auto& job = jobs[order[index]];
+        try { readJob(job, scratch); job.accepted = true; }
+        catch (...) { /* Return an empty slot for this changed or unreadable bundle. */ }
+      }
+      complete[lane] = true;
+    } catch (...) { /* A lane failed to allocate its scratch buffer. */ }
+  }
+  void start(uint32_t firstLane) {
+    for (uint32_t lane = firstLane; lane < lanes; ++lane) {
+      threads[lane] = std::thread([this, lane] { readLane(lane); });
+    }
+  }
+  void join() {
+    for (auto& thread : threads) if (thread.joinable()) thread.join();
+  }
+  void requireCompleted() const {
+    require(std::all_of(complete.begin(), complete.begin() + lanes, [](bool ok) { return ok; }), "Saved menu batch could not finish");
+  }
+};
+
+napi_value batchResult(napi_env env, std::vector<Job>& jobs, bool recheck) {
+  napi_value result, unavailable;
+  check(napi_create_array_with_length(env, jobs.size(), &result));
+  check(napi_get_undefined(env, &unavailable));
+  for (uint32_t index = 0; index < jobs.size(); ++index) {
+    const auto& job = jobs[index];
+    if (!job.accepted) {
+      check(napi_set_element(env, result, index, unavailable));
+      continue;
+    }
+    napi_value row, digest;
+    check(napi_create_array_with_length(env, 3, &row));
+    char hex[CC_SHA256_DIGEST_LENGTH * 2];
+    constexpr char digits[] = "0123456789abcdef";
+    for (size_t i = 0; i < job.digest.size(); ++i) {
+      hex[i * 2] = digits[job.digest[i] >> 4];
+      hex[i * 2 + 1] = digits[job.digest[i] & 15];
+    }
+    check(napi_create_string_utf8(env, hex, sizeof(hex), &digest));
+    check(napi_set_element(env, row, 0, digest));
+    for (uint32_t i = 0; i < job.kept.size(); ++i) {
+      napi_value buffer;
+      const auto& bytes = job.kept[i];
+      check(napi_create_buffer_copy(env, bytes.size(), bytes.data(), nullptr, &buffer));
+      check(napi_set_element(env, row, i + 1, buffer));
+    }
+    check(napi_set_element(env, result, index, row));
+  }
+  if (recheck) check(napi_set_named_property(env, result, "verifyRevisions", bindRevisionCheck(env, jobs)));
+  return result;
+}
+
+using PendingBatch = std::unique_ptr<BatchWork>;
+napi_value finishBatch(napi_env env, napi_callback_info info) {
+  try {
+    size_t argc = 0;
+    void* data = nullptr;
+    check(napi_get_cb_info(env, info, &argc, nullptr, nullptr, &data));
+    require(data, "Missing saved menu batch");
+    auto work = std::move(*static_cast<PendingBatch*>(data));
+    require(static_cast<bool>(work), "Saved menu batch already finished");
+    work->join();
+    work->requireCompleted();
+    return batchResult(env, work->jobs, true);
+  } catch (const std::exception& error) {
+    bool pending = false;
+    napi_is_exception_pending(env, &pending);
+    if (!pending) napi_throw_error(env, nullptr, error.what());
+    return nullptr;
+  }
+}
+
+napi_value startBatch(napi_env env, std::vector<Job>&& jobs, bool allLarge) {
+  auto work = std::make_unique<PendingBatch>(std::make_unique<BatchWork>(std::move(jobs), allLarge));
+  napi_value finish;
+  check(napi_create_function(env, "finishSavedMenuBatch", NAPI_AUTO_LENGTH, finishBatch, work.get(), &finish));
+  (*work)->start(0);
+  check(napi_add_finalizer(env, finish, work.get(), [](napi_env, void* data, void*) {
+    delete static_cast<PendingBatch*>(data);
+  }, nullptr, nullptr));
+  work.release();
+  return finish;
+}
+
 napi_value run(napi_env env, napi_callback_info info) {
   try {
     napi_value argv[2];
@@ -251,65 +361,14 @@ napi_value run(napi_env env, napi_callback_info info) {
       job.bytes = total;
       allLarge = allLarge && total >= largeJobBytes;
     }
-    // More lanes help full batches dominated by hashing. Small files benefit from less I/O contention.
-    static const bool wideHost = std::thread::hardware_concurrency() >= 16;
-    const uint32_t lanes = std::min(count, allLarge && wideHost ? maximumLanes : standardLanes);
-    std::array<uint32_t, maximumJobs> order{};
-    for (uint32_t i = 0; i < count; ++i) order[i] = i;
-    std::sort(order.begin(), order.begin() + count, [&](uint32_t a, uint32_t b) { return jobs[a].bytes > jobs[b].bytes; });
-    std::atomic<uint32_t> next{0};
-    // Workers use only owned native memory. The caller also processes a lane.
-    std::array<std::thread, maximumLanes - 1> threads;
-    std::array<bool, maximumLanes> joinedWork{};
-    const auto readLane = [&](uint32_t lane) noexcept {
-      try {
-        std::vector<unsigned char> scratch(chunkBytes);
-        for (;;) {
-          const uint32_t index = next.fetch_add(1, std::memory_order_relaxed);
-          if (index >= count) break;
-          auto& job = jobs[order[index]];
-          try { readJob(job, scratch); job.accepted = true; }
-          catch (...) { /* Return an empty slot for this changed or unreadable bundle. */ }
-        }
-        joinedWork[lane] = true;
-      } catch (...) { /* The lane failed to allocate its scratch buffer. */ }
-    };
-    try {
-      for (uint32_t lane = 1; lane < lanes; ++lane) threads[lane - 1] = std::thread(readLane, lane);
-      readLane(0);
-    } catch (...) { /* Join any successfully started lanes before returning a refusal. */ }
-    for (auto& thread : threads) if (thread.joinable()) thread.join();
-    require(std::all_of(joinedWork.begin(), joinedWork.begin() + lanes, [](bool complete) { return complete; }), "Saved menu batch could not finish");
-
-    napi_value result, unavailable;
-    check(napi_create_array_with_length(env, count, &result));
-    check(napi_get_undefined(env, &unavailable));
-    for (uint32_t index = 0; index < count; ++index) {
-      const auto& job = jobs[index];
-      if (!job.accepted) {
-        check(napi_set_element(env, result, index, unavailable));
-        continue;
-      }
-      napi_value row, digest;
-      check(napi_create_array_with_length(env, 3, &row));
-      char hex[CC_SHA256_DIGEST_LENGTH * 2];
-      constexpr char digits[] = "0123456789abcdef";
-      for (size_t i = 0; i < job.digest.size(); ++i) {
-        hex[i * 2] = digits[job.digest[i] >> 4];
-        hex[i * 2 + 1] = digits[job.digest[i] & 15];
-      }
-      check(napi_create_string_utf8(env, hex, sizeof(hex), &digest));
-      check(napi_set_element(env, row, 0, digest));
-      for (uint32_t i = 0; i < job.kept.size(); ++i) {
-        napi_value buffer;
-        const auto& bytes = job.kept[i];
-        check(napi_create_buffer_copy(env, bytes.size(), bytes.data(), nullptr, &buffer));
-        check(napi_set_element(env, row, i + 1, buffer));
-      }
-      check(napi_set_element(env, result, index, row));
-    }
-    if (recheck) check(napi_set_named_property(env, result, "verifyRevisions", bindRevisionCheck(env, jobs)));
-    return result;
+    if (data == &startWork) return startBatch(env, std::move(jobs), allLarge);
+    // Workers use only native memory. The synchronous caller processes one lane.
+    BatchWork work(std::move(jobs), allLarge);
+    work.start(1);
+    work.readLane(0);
+    work.join();
+    work.requireCompleted();
+    return batchResult(env, work.jobs, recheck);
   } catch (const std::exception& error) {
     bool pending = false;
     napi_is_exception_pending(env, &pending);
@@ -320,10 +379,12 @@ napi_value run(napi_env env, napi_callback_info info) {
 }  // namespace
 
 inline bool install(napi_env env, napi_value exports) {
-  napi_value plain, withRevision;
+  napi_value plain, withRevision, withStart;
   return napi_create_function(env, "readSavedMenuBatch", NAPI_AUTO_LENGTH, run, nullptr, &plain) == napi_ok
     && napi_set_named_property(env, exports, "readSavedMenuBatch", plain) == napi_ok
     && napi_create_function(env, "readSavedMenuBatchWithRevisionCheck", NAPI_AUTO_LENGTH, run, &keepRevisionPlans, &withRevision) == napi_ok
-    && napi_set_named_property(env, exports, "readSavedMenuBatchWithRevisionCheck", withRevision) == napi_ok;
+    && napi_set_named_property(env, exports, "readSavedMenuBatchWithRevisionCheck", withRevision) == napi_ok
+    && napi_create_function(env, "startSavedMenuBatch", NAPI_AUTO_LENGTH, run, &startWork, &withStart) == napi_ok
+    && napi_set_named_property(env, exports, "startSavedMenuBatch", withStart) == napi_ok;
 }
 }  // namespace TockTeamSavedMenuBundle

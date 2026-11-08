@@ -31,9 +31,12 @@ export function createUserRaycastMacMenu(path: string, click: UserRaycastMacMenu
 export function readUserRaycastMacMenuBatch(path: string, jobs: Parameters<UserRaycastSavedMenuBatchReader>[0]): ReturnType<UserRaycastSavedMenuBatchReader> {
   assertMacMenuPath(path)
   const bridge = loadMacMenu(path)
-  const reader = Object.getOwnPropertyDescriptor(bridge, 'readSavedMenuBatchWithRevisionCheck')
+  const starter = Object.getOwnPropertyDescriptor(bridge, 'startSavedMenuBatch')
+  const reader = starter ?? Object.getOwnPropertyDescriptor(bridge, 'readSavedMenuBatchWithRevisionCheck')
     ?? Object.getOwnPropertyDescriptor(bridge, 'readSavedMenuBatch')
   if (!reader) return
   if (typeof reader.value !== 'function') throw new Error('The packaged saved menu reader is unavailable')
-  return (reader.value as UserRaycastSavedMenuBatchReader)(jobs)
+  const batch = (reader.value as UserRaycastSavedMenuBatchReader)(jobs)
+  if ((typeof batch === 'function') !== !!starter) throw new Error('The packaged saved menu reader returned an invalid batch')
+  return batch
 }
