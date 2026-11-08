@@ -26,6 +26,7 @@ exports.default = function Command() {
   const [selectedItemId, setSelectedItemId] = React.useState('row-063')
   const { push } = api.useNavigation()
   const onSelectionChange = async (id) => {
+    if (id === 'row-064' || id === 'row-065') await new Promise(resolve => setTimeout(resolve, 400))
     if (id === 'row-080') throw new Error('Proof Selection Rejected')
     if (id === 'row-081') await new Promise(resolve => setTimeout(resolve, 700))
     if (id === 'row-082') throw new Error('Later Selection Rejected')
@@ -57,7 +58,7 @@ exports.default = function Command() {
 }
 `
 
-const digest = 'f69b4ff8a8b1431f64fab2e8474f6d3099d5a3f39947009b0afc08eaca2bcd8f'
+const digest = '8fc0a10ae37b797f6a14f4f04fb948353a938cfaecd6ea6feec6004e423825ac'
 
 export function prepareCollectionViewportProof(fixture, userData) {
   const write = (name, bytes) => writeFileSync(join(fixture, name), bytes, { mode: 0o600, flag: 'wx' })
@@ -77,15 +78,18 @@ export function prepareCollectionViewportProof(fixture, userData) {
 
 const resultPages = ['Items 1–64 of 96', 'Items 65–96 of 96']
 
-function readCollectionViewport() {
-  const viewport = document.querySelector('input[aria-label="Search Extension"]')?.parentElement
+function readCollectionViewport(expectedPlaceholder) {
+  const input = document.querySelector('input[aria-label="Search Extension"]')
+  if (!input || (expectedPlaceholder !== undefined && input.placeholder !== expectedPlaceholder)) return null
+  const { parentElement: viewport, placeholder } = input
   const rows = viewport?.querySelectorAll('[data-item-id][aria-selected="true"]')
-  if (rows?.length !== 1) return null
+  if (rows?.length !== 1) return { placeholder, selected: null }
   const [row] = rows
   const { top, bottom } = row.getBoundingClientRect()
   const { top: viewportTop, bottom: viewportBottom } = viewport.getBoundingClientRect()
   const neighbor = row.nextElementSibling ?? row.previousElementSibling
   return {
+    placeholder,
     selected: row.dataset.itemId,
     page: viewport.querySelector('nav[aria-label="Result Pages"] [role="status"]')?.textContent,
     rows: viewport.querySelectorAll('[data-item-id]').length,
@@ -105,9 +109,10 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   const waitForSelectionProjection = id => page.getByPlaceholder(`Search Collection Rows (Row ${id.slice(4)})`, { exact: true }).waitFor()
   const row = id => page.locator(`[data-item-id="${id}"][aria-selected="true"]`)
   const alert = page.getByRole('alert')
-  const collectionState = async (id, index) => {
-    const state = await waitFor(() => page.evaluate(readCollectionViewport), state => state?.selected === id && state.page === resultPages[index]
-      && state.top >= state.viewportTop - 1 && state.bottom <= state.viewportBottom + 1, 15000)
+  const checkCollectionState = (state, id, index) => {
+    assert.equal(state?.selected, id)
+    assert.equal(state.page, resultPages[index])
+    assert.ok(state.top >= state.viewportTop - 1 && state.bottom <= state.viewportBottom + 1)
     assert.equal(state.rows, index === 0 ? 64 : 32)
     assert.ok(state.bottom > state.top && state.clientHeight > 0 && state.scrollHeight > state.clientHeight)
     assert.ok(state.neighborFill, 'The selected row must have a neighboring row for the appearance check')
@@ -115,6 +120,8 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
     assert.notEqual(state.selectedFill, state.neighborFill, 'The selected fill must differ from the neighboring row')
     return state
   }
+  const collectionState = async (id, index) => checkCollectionState(await waitFor(() => page.evaluate(readCollectionViewport), state =>
+    state?.selected === id && state.page === resultPages[index] && state.top >= state.viewportTop - 1 && state.bottom <= state.viewportBottom + 1, 15000), id, index)
   const selectAction = (id, title) => row(id).getByRole('button', { name: title, exact: true }).click()
 
   phase('collection-viewport-open')
@@ -132,10 +139,20 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   const initialSeed = await collectionState('row-063', 0)
   assert.ok(initialSeed.scrollTop > 0)
   await shot('packaged-collection-viewport.png')
+  phase('collection-viewport-rapid-keys')
+  const rapidKeysStartedAt = performance.now()
   await collectionSearch.press('ArrowDown')
-  await waitForSelectionProjection('row-064')
   const samePage = await collectionState('row-064', 0)
   await collectionSearch.press('ArrowDown')
+  const rapidKeyElapsedMs = performance.now() - rapidKeysStartedAt
+  assert.ok(rapidKeyElapsedMs < 400, 'Send both selection keys while the first callback is held')
+  const earlierPlaceholder = 'Search Collection Rows (Row 064)'
+  // Wait only for the earlier callback marker. The selected row in that snapshot must already be on page two.
+  const projection = await page.waitForFunction(readCollectionViewport, earlierPlaceholder, { polling: 16, timeout: 5000 })
+  let olderProjection
+  try { olderProjection = await projection.jsonValue() } finally { await projection.dispose() }
+  assert.equal(olderProjection.placeholder, earlierPlaceholder)
+  checkCollectionState(olderProjection, 'row-065', 1)
   await waitForSelectionProjection('row-065')
   const nextPage = await collectionState('row-065', 1)
   assert.equal(await page.locator('[data-item-id="row-064"]').count(), 0)
@@ -181,5 +198,5 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   await search.waitFor()
   await waitFor(activeChildren, children => children.length === 0, 15000)
   assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
-  return { children: [child], initialSeed, samePage, nextPage, changedSeed, mountedBack, failed, pending, recovered, laterFailure }
+  return { children: [child], initialSeed, samePage, rapidKeys: { elapsedMs: rapidKeyElapsedMs, maximumMs: 400 }, olderProjection, nextPage, changedSeed, mountedBack, failed, pending, recovered, laterFailure }
 }
