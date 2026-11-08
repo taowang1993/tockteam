@@ -1,0 +1,291 @@
+{
+  "startedAt": "2026-11-08T12:33:52.711Z",
+  "endedAt": "2026-11-08T12:36:24.239Z",
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-viewport-scope-01.json",
+    "bytes": 19602,
+    "sha256": "a787e5c29c1c129c58ca6a2754194f190b334c8e044f8a43858519d03928f5ba",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536644014",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19602",
+      "mtimeNs": "1794141232219080400",
+      "ctimeNs": "1794141232219080400"
+    }
+  },
+  "workerPid": 84808,
+  "closeResult": {
+    "code": 1,
+    "signal": null
+  },
+  "stopped": true,
+  "observedProcesses": [
+    {
+      "pid": 84808,
+      "parent": 84758,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:33:52 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-worker-03.mjs /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-viewport-scope-01.json a787e5c29c1c129c58ca6a2754194f190b334c8e044f8a43858519d03928f5ba"
+    },
+    {
+      "pid": 84920,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:34:29 2026",
+      "command": "/usr/bin/codesign --verify --deep --strict /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Onhexi/output/mac-arm64/TockTeam Desktop.app"
+    },
+    {
+      "pid": 85116,
+      "parent": 84808,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:24 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 85118,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:35:24 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 85127,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:25 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 85128,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:25 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 85131,
+      "parent": 85116,
+      "group": 85131,
+      "birth": "Sun Nov  8 20:35:25 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Onhexi/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-22Zwd5/user-data/tmp/tockteam-trusted-raycast-gL2obl/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-22Zwd5/user-data/tmp/tockteam-trusted-raycast-gL2obl/child.mjs"
+    },
+    {
+      "pid": 85133,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:25 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Onhexi/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-22Zwd5/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Onhexi/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=52474 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780660469454 --launch-time-ticks=4360665160814 --shared-files --field-trial-handle=1718379636,r,17866581502031656998,4879099195729825289,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11577226918147012309,16461625904203801641,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=77"
+    },
+    {
+      "pid": 85138,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:25 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 85184,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 85446,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85447,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85448,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85449,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85450,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85451,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85452,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85453,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 85458,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:29 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 85799,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:30 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 85800,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:30 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 85801,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:30 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 85802,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:30 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 85900,
+      "parent": 85116,
+      "group": 85116,
+      "birth": "Sun Nov  8 20:35:30 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 86166,
+      "parent": 85116,
+      "group": 86166,
+      "birth": "Sun Nov  8 20:35:30 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 86192,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:35:34 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 86208,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:35:35 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 86215,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:35:36 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 86222,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:35:37 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 86230,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:35:38 2026",
+      "command": "/bin/ps -axo pid=,ppid=,pgid=,lstart=,command="
+    },
+    {
+      "pid": 86292,
+      "parent": 84808,
+      "group": 84808,
+      "birth": "Sun Nov  8 20:35:46 2026",
+      "command": "(ps)"
+    }
+  ],
+  "lastPhase": {
+    "phase": "terminal",
+    "result": "/private/tmp/raycast-packaged-desktop.noindex-22Zwd5/result.json",
+    "checksPassed": false,
+    "cleanupPassed": true,
+    "failure": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: 'Select Row 79', exact: true })\n\n    at selectAction (/Users/taowang/projects/tockteam/scripts/raycast-collection-viewport-proof-scene.mjs:113:130)\n    at Object.runCollectionViewportProof (/Users/taowang/projects/tockteam/scripts/raycast-collection-viewport-proof-scene.mjs:138:3)\n    at capture (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:558:26)\n    at superviseMainDisplayCapture (/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:518:7)"
+  },
+  "logs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-viewport-supervision.noindex-Yk17bG/worker-stdout.log",
+      "bytes": 1181,
+      "sha256": "8ce7ee4cd346def63034f85e3ec097f8c32c02892e2c6cfbe86748d90546e8f5",
+      "observedBytes": 1181
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-viewport-supervision.noindex-Yk17bG/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observedBytes": 0
+    }
+  ],
+  "failure": {
+    "message": "AssertionError [ERR_ASSERTION]: Packaged-command worker failed; inspect preserved logs\n+ actual - expected\n\n  {\n+   code: 1,\n-   code: 0,\n    signal: null\n  }\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Packaged-command worker failed; inspect preserved logs\n+ actual - expected\n\n  {\n+   code: 1,\n-   code: 0,\n    signal: null\n  }\n\n    at capture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:47:12)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:34:3)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-viewport-launch-01.mjs:137:43",
+    "interruption": null
+  },
+  "verificationProcessComplete": false,
+  "consumerRoot": "/private/tmp/raycast-packaged-desktop.noindex-22Zwd5",
+  "consumerPhase": {
+    "root": "/private/tmp/raycast-packaged-desktop.noindex-22Zwd5",
+    "lastOutput": {
+      "phase": "terminal",
+      "result": "/private/tmp/raycast-packaged-desktop.noindex-22Zwd5/result.json",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "failure": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: 'Select Row 79', exact: true })\n\n    at selectAction (/Users/taowang/projects/tockteam/scripts/raycast-collection-viewport-proof-scene.mjs:113:130)\n    at Object.runCollectionViewportProof (/Users/taowang/projects/tockteam/scripts/raycast-collection-viewport-proof-scene.mjs:138:3)\n    at capture (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:558:26)\n    at superviseMainDisplayCapture (/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:518:7)"
+    },
+    "phaseReceipt": {
+      "phase": "cleanup-protected-files",
+      "sequence": 13,
+      "recordedAt": "2026-11-08T12:36:20.835Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-22Zwd5/proof-phase-0013.json"
+    }
+  },
+  "appLaunchScope": "own inactive Electron only",
+  "systemInstallation": false,
+  "disposableInstallationRequested": false,
+  "wholeGoalComplete": false
+}
