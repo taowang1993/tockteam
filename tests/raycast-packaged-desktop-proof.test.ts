@@ -93,18 +93,27 @@ test('packaged collection viewport requires an exclusive direct signed proof sce
   assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
 })
 
-test('packaged collection grid requires an exclusive direct signed proof scene', () => {
+test('packaged collection grid accepts an exclusive signed app or one disposable installation', () => {
   assert.equal(packagedProofScene({ collectionGridOnly: true }), 'collection-grid')
   for (const other of ['collectionViewportOnly', 'ownedWindowCloseOnly']) {
     assert.throws(() => packagedProofScene({ collectionGridOnly: true, [other]: true }), /exclusive proof scene/u)
   }
   if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--collection-grid-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /requires the direct private signed app/u)
-  assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+  const run = (scene: string, ...flags: string[]) => spawnSync(process.execPath,
+    [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), '--main-display-authorized', scene,
+      '--package-proof=/absent/result.json', ...flags], { encoding: 'utf8', timeout: 5000 })
+  const grid = '--collection-grid-only', disposable = '--disposable-installed', single = '--single-install'
+  for (const result of [run(grid), run(grid, disposable, single)]) {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Require a private package proof/u)
+  }
+  const multiple = run(grid, disposable)
+  assert.equal(multiple.status, 1)
+  assert.match(multiple.stderr, /requires --single-install/u)
+  assert.doesNotMatch(multiple.stderr, /Require a private package proof/u)
+  const other = run('--collection-viewport-only', disposable, single)
+  assert.equal(other.status, 1)
+  assert.match(other.stderr, /requires the direct private signed app/u)
 })
 
 test('packaged search fallbacks select one exclusive signed private scene', () => {

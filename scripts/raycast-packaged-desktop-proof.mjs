@@ -262,7 +262,7 @@ async function main(){
   assert.ok(Object.hasOwn(dateProofAppearances, dateAppearance), 'Unknown date proof appearance')
   const datePreferences = scene === 'date-controls' ? dateProofAppearances[dateAppearance] : undefined
   const signedScenes={
-    'collection-grid': {label:'Collection Grid',reportKey:'collectionGrid',checkpoint:'afterCollectionGrid',
+    'collection-grid': {label:'Collection Grid',reportKey:'collectionGrid',checkpoint:'afterCollectionGrid',singleDisposableInstall:true,
       load:()=>import('./raycast-collection-grid-proof-scene.mjs').then(({prepareCollectionGridProof:prepare,runCollectionGridProof:run})=>({prepare,run}))},
     'collection-viewport': {label:'Collection viewport',reportKey:'collectionViewport',checkpoint:'afterCollectionViewport',
       load:()=>import('./raycast-collection-viewport-proof-scene.mjs').then(({prepareCollectionViewportProof:prepare,runCollectionViewportProof:run})=>({prepare,run}))},
@@ -290,7 +290,10 @@ async function main(){
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
   if(reviewedInstalledNotionDefaultOnly)assert.equal(values['package-proof-sha256'],reviewedNotionPackage.proofSha256,'Require the exact signed Notion default package')
   assert.ok(!savedMenuRestoreOnly||values['disposable-installed']!==true,'Saved menu restore requires the direct private signed app')
-  if(signedProof)assert.ok(values['disposable-installed']!==true,signedProof.label+' requires the direct private signed app')
+  if(signedProof&&values['disposable-installed']){
+    assert.ok(signedProof.singleDisposableInstall,signedProof.label+' requires the direct private signed app')
+    assert.ok(singleInstall,signedProof.label+' disposable installation requires --single-install')
+  }
   assert.ok(savedMenuRestoreOnly||(values['saved-menu-restore-module']===undefined&&values['saved-menu-restore-module-sha256']===undefined),'Saved menu restore module options require --saved-menu-restore-only')
   const savedMenuRestoreModule=savedMenuRestoreOnly?readPrivateSavedMenuRestoreModule(values['saved-menu-restore-module'],values['saved-menu-restore-module-sha256']):undefined
   assert.ok(nativeOwnerOnly||nativeQuitOnly||(values['native-owner-module']===undefined&&values['native-owner-module-sha256']===undefined),'Native owner module options require --native-owner-only or --native-quit-only')
@@ -535,6 +538,7 @@ async function main(){
       report.checksPassed=true
       return
     }
+    if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(fileHash(nativePath),nativeSha256)}
     if(signedProof){
       const proof=await signedProof.load()
       const fixtures=await proof.prepare(fixture,userData)
@@ -572,7 +576,6 @@ async function main(){
       report.checksPassed=true
       return
     }
-    if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(fileHash(nativePath),nativeSha256)}
     if(reviewedScene){
       phase('reviewed-installed-catalog')
       reviewedFixtures=await reviewedScene.prepareReviewedInstalledProof(fixture,userData,runtimeApp,{
