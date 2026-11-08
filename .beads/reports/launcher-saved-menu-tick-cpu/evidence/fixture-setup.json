@@ -1,0 +1,105 @@
+{
+  "schema": "saved-menu-electron-roster-setup/v1",
+  "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-aecd33d1-414a-4293-95b0-d73d7293b300.noindex",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-aecd33d1-414a-4293-95b0-d73d7293b300.noindex",
+    "dev": 16777234,
+    "ino": 536140200,
+    "uid": 501,
+    "mode": 16832
+  },
+  "inventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tick-cpu-roster-inventory-01.json",
+    "bytes": 7026831,
+    "sha256": "b18b6a08ba7045acf188f72e34738c6a6198c811597d65926ba91431cd131be0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536199857",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7026831",
+      "mtimeNs": "1794128178921632338",
+      "ctimeNs": "1794128178921632338"
+    }
+  },
+  "modulePins": [
+    {
+      "name": "saved-menu-tick-cpu-inert-module-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tick-cpu-inert-module-01.json",
+      "bytes": 5493,
+      "sha256": "88f537c22e092416a8a73d45cfa5628f47c4560452427901f18d435e6f42c679",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536140210",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5493",
+        "mtimeNs": "1794127736436973393",
+        "ctimeNs": "1794127736436973393"
+      }
+    },
+    {
+      "name": "saved-menu-tick-cpu-native-module-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tick-cpu-native-module-01.json",
+      "bytes": 5496,
+      "sha256": "5b53f94c72a791e36901dc38b57ba71330434e899d33be2fdc2053ec32ec6354",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536140221",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5496",
+        "mtimeNs": "1794127736584249346",
+        "ctimeNs": "1794127736584249346"
+      }
+    }
+  ],
+  "totals": {
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "inventoryEntrySha256": "c07db2c4639eced01fddd55c049f94f691bec6f83b9303147b36f8cf46adfbdc",
+  "resources": {
+    "checks": 205,
+    "availableMin": 33843740672,
+    "freeMin": 6547144704,
+    "diskFreeMin": 386055675904,
+    "rssMax": 474611712
+  },
+  "privateMetadata": {
+    "subtitleRecords": 8125,
+    "subtitleBytesPerRecord": 510,
+    "preferenceNamespaces": 65,
+    "savedMenuRecords": 64,
+    "valuesVerified": true
+  },
+  "witness": {
+    "installed": false,
+    "restored": true,
+    "failed": false,
+    "trackedEntries": 25744,
+    "liveFiles": 25415,
+    "liveDirectories": 329,
+    "liveBytes": 3292041188,
+    "createdFiles": 58691,
+    "createdDirectories": 520,
+    "removedFiles": 33276,
+    "removedDirectories": 192,
+    "mutationEvents": 189943,
+    "eventSha256": "8312514dd49bc12cdaf341c3bf732154e3db0779aea4e1eba742b066ba011a79",
+    "openDescriptors": 0,
+    "openFileHandles": 0,
+    "pendingOperations": 0
+  },
+  "ordinaryBindings": true,
+  "setupElapsedMs": 391734,
+  "allowedSequentialArms": [
+    "inert",
+    "native"
+  ],
+  "exactInventoryBetweenArms": true,
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

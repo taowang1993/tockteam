@@ -1,0 +1,49 @@
+{
+  "schema": "saved-menu-tick-cpu-inert-controls/v1",
+  "node": "v24.20.0",
+  "measureModule": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-b57a6990-9a21-40fd-a847-3b22af78cec3.noindex/bundle-inputs/measure.mjs",
+    "sha256": "590b594bd19a455595951490ca4bd54f4779c14bf4b8255474e6c54749f76345"
+  },
+  "timingProbe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-b57a6990-9a21-40fd-a847-3b22af78cec3.noindex/bundle-inputs/product-restore-timing.mjs",
+    "sha256": "1c8797ea372b43ada1e3c737d4f348038304dc4f1a4b5e07f6e7337c6b5cbd00"
+  },
+  "success": {
+    "updatedHandles": 64,
+    "firstObserverTickLiveItems": 64,
+    "closeAttemptsPerHandle": [
+      1
+    ],
+    "firstLiveTickAt": 18.10325,
+    "firstAfterCloseTickAt": 18.31475,
+    "cpuDelta": {
+      "thread": {
+        "userUs": 362,
+        "systemUs": 71,
+        "totalUs": 433
+      },
+      "process": {
+        "userUs": 516,
+        "systemUs": 101,
+        "totalUs": 617
+      }
+    },
+    "elapsedClockMs": 0.4284579999999991,
+    "threadCpuWithinElapsedClockWith10MsSamplingMargin": true
+  },
+  "rejection": {
+    "rejected": true,
+    "updatedHandles": 64,
+    "closeAttemptsPerHandle": [
+      1
+    ]
+  },
+  "currentnessFailure": {
+    "rejected": true,
+    "updatedHandles": 64,
+    "closeAttemptsPerHandle": [
+      1
+    ]
+  }
+}

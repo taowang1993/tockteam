@@ -1,0 +1,76 @@
+{
+  "schema": "saved-menu-first-tick-module-parity/v1",
+  "head": "f96b962b504e9f87a1f911e60e2b4d8df2ccb0e5",
+  "arms": {
+    "inert": {
+      "record": {
+        "name": "saved-menu-tick-cpu-inert-module-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tick-cpu-inert-module-01.json",
+        "bytes": 5493,
+        "sha256": "88f537c22e092416a8a73d45cfa5628f47c4560452427901f18d435e6f42c679",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536140210",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5493",
+          "mtimeNs": "1794127736436973393",
+          "ctimeNs": "1794127736436973393"
+        }
+      },
+      "module": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-b57a6990-9a21-40fd-a847-3b22af78cec3.noindex/restore.mjs",
+        "bytes": 572608,
+        "sha256": "78d4268fbb5d29a8d688090af7c37e23d55b175cf3fec4798788efd24407676e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536140207",
+          "uid": "501",
+          "mode": "33152",
+          "size": "572608",
+          "mtimeNs": "1794127736319603128",
+          "ctimeNs": "1794127736356427022"
+        }
+      }
+    },
+    "native": {
+      "record": {
+        "name": "saved-menu-tick-cpu-native-module-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tick-cpu-native-module-01.json",
+        "bytes": 5496,
+        "sha256": "5b53f94c72a791e36901dc38b57ba71330434e899d33be2fdc2053ec32ec6354",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536140221",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5496",
+          "mtimeNs": "1794127736584249346",
+          "ctimeNs": "1794127736584249346"
+        }
+      },
+      "module": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-3ea7e7f4-84c2-4408-82d2-8d48f65ddf79.noindex/restore.mjs",
+        "bytes": 572609,
+        "sha256": "fd3a7a2801764e6cc3eb8290caa20fac7e4ebcf6fb5b182b193629d2d2063cd6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536140218",
+          "uid": "501",
+          "mode": "33152",
+          "size": "572609",
+          "mtimeNs": "1794127736469996201",
+          "ctimeNs": "1794127736503257012"
+        }
+      }
+    }
+  },
+  "roster": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-aecd33d1-414a-4293-95b0-d73d7293b300.noindex",
+  "commonInputs": 123,
+  "normalizedOnly": [
+    "moduleRoot",
+    "arm"
+  ],
+  "normalizedEntrySha256": "196f79b628be8d317f324477e90e5834ce418c9c28afd600a4124c468a7e3086",
+  "normalizedCompiledSha256": "32e9984e7c396037f80d7573bd90158cb89d1361cd14198c930d76c325a58f2a"
+}

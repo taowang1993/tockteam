@@ -1,0 +1,348 @@
+{
+  "head": "f96b962b504e9f87a1f911e60e2b4d8df2ccb0e5",
+  "signedProduct": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "order": [
+    "inert",
+    "native"
+  ],
+  "samplesPerArm": 1,
+  "sameExactFixture": true,
+  "inventorySha256": "c07db2c4639eced01fddd55c049f94f691bec6f83b9303147b36f8cf46adfbdc",
+  "matchedWires": 64,
+  "data": {
+    "inert": {
+      "app": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-fcpXLz/result.json",
+        "bytes": 51885,
+        "sha256": "e0b170b0450cfe2e193b739064251e52a83bef35ead6623c5f178af330673fd6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536202610",
+          "uid": "501",
+          "mode": "33152",
+          "size": "51885",
+          "mtimeNs": "1794128504395842491",
+          "ctimeNs": "1794128504395842491"
+        }
+      },
+      "scope": {
+        "name": "launcher-saved-menu-tick-cpu-inert-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-tick-cpu-inert-scope-01.json",
+        "bytes": 27689,
+        "sha256": "05db65e6275d208b57ea95371b1880e7167abb7cf484e612c5217715197542c3",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536199945",
+          "uid": "501",
+          "mode": "33152",
+          "size": "27689",
+          "mtimeNs": "1794128362032428832",
+          "ctimeNs": "1794128362032428832"
+        }
+      },
+      "protectedFiles": 15672,
+      "longestGapMs": 194.85512500000004,
+      "validationMs": 193.26749999999993,
+      "publicationMs": 1.3457500000004075,
+      "nativeBatchReadMs": 112.31974999999875,
+      "postPublicationMs": 0.16820799999914016,
+      "mainCpuMs": 0.158,
+      "processCpuMs": 0.377,
+      "closeMs": 0.07254199999988487,
+      "postCloseMs": 0.19220799999857263,
+      "postPublicationGcMs": 0,
+      "ticks": {
+        "liveItems": 64,
+        "restoreResolved": 9485.025417,
+        "firstLiveTick": 9485.129958,
+        "firstAfterCloseTick": 9485.476958,
+        "publicationToLiveTickMs": 0.16820799999914016,
+        "publicationToLiveTickCpu": {
+          "thread": {
+            "userUs": 123,
+            "systemUs": 35,
+            "totalUs": 158
+          },
+          "process": {
+            "userUs": 309,
+            "systemUs": 68,
+            "totalUs": 377
+          }
+        },
+        "restoreResolutionToLiveTickMs": 0.10454099999878963,
+        "teardownToNextTickMs": 0.19220799999857263,
+        "publicationToLiveTickGcMs": 0,
+        "teardownToNextTickGcMs": 0
+      },
+      "timing": {
+        "finalMs": 194.61325000000033,
+        "checkedBeforePublicationMs": 193.26749999999993,
+        "publicationMs": 1.3457500000004075,
+        "nativeBatchMs": 112.31974999999875,
+        "nativeBatches": [
+          {
+            "jobs": 8,
+            "ms": 16.113624999999956,
+            "startMs": 9307.18275,
+            "endMs": 9323.296375
+          },
+          {
+            "jobs": 8,
+            "ms": 13.826457999999548,
+            "startMs": 9326.577542,
+            "endMs": 9340.404
+          },
+          {
+            "jobs": 8,
+            "ms": 13.682708999998795,
+            "startMs": 9343.615083,
+            "endMs": 9357.297792
+          },
+          {
+            "jobs": 8,
+            "ms": 13.729042000000845,
+            "startMs": 9360.450625,
+            "endMs": 9374.179667
+          },
+          {
+            "jobs": 8,
+            "ms": 13.876040999999532,
+            "startMs": 9377.339542,
+            "endMs": 9391.215583
+          },
+          {
+            "jobs": 8,
+            "ms": 13.689374999999927,
+            "startMs": 9394.384458,
+            "endMs": 9408.073833
+          },
+          {
+            "jobs": 8,
+            "ms": 13.611417000000074,
+            "startMs": 9411.3005,
+            "endMs": 9424.911917
+          },
+          {
+            "jobs": 8,
+            "ms": 13.791083000000071,
+            "startMs": 9428.024125,
+            "endMs": 9441.815208
+          }
+        ],
+        "timeline": {
+          "restoreStarted": 8060.945042,
+          "validationStarted": 9290.3485,
+          "publicationStarted": 9483.616,
+          "finalEnded": 9484.96175,
+          "teardownStarted": 9485.212208,
+          "teardownEnded": 9485.28475,
+          "maximumGap": {
+            "startMs": 9290.319333,
+            "endMs": 9485.174458,
+            "durationMs": 194.85512500000004,
+            "slices": {
+              "before-restore": 0,
+              "discovery": 0.02916700000059791,
+              "final-validation": 193.26749999999993,
+              "native-publication": 1.3457500000004075,
+              "restore-continuation": 0.21270799999911105,
+              "teardown": 0,
+              "after-teardown": 0
+            }
+          },
+          "maxDiscoveryStepMs": 23.250417000000198,
+          "discoverySteps": 66,
+          "nativeGuard": {
+            "startMs": 9483.953792,
+            "endMs": 9484.061625,
+            "ms": 0.10783300000002782
+          },
+          "gc": {
+            "observed": 4,
+            "overlappingMaximum": [
+              {
+                "startMs": 9453.18475,
+                "endMs": 9454.286875167847,
+                "kind": 1
+              }
+            ],
+            "truncated": false
+          }
+        }
+      }
+    },
+    "native": {
+      "app": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-Ijtpz2/result.json",
+        "bytes": 50783,
+        "sha256": "7c4c556c332c276199f4be25308288d3301299709e0f98c209e51d208ab687f9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536205288",
+          "uid": "501",
+          "mode": "33152",
+          "size": "50783",
+          "mtimeNs": "1794128708173735519",
+          "ctimeNs": "1794128708173735519"
+        }
+      },
+      "scope": {
+        "name": "launcher-saved-menu-tick-cpu-native-scope-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-tick-cpu-native-scope-01.json",
+        "bytes": 29111,
+        "sha256": "436766a90f4b54a86d15e6424aed01dfa7d847d2f19fab9437ac6e809b0a2817",
+        "identity": {
+          "dev": "16777234",
+          "ino": "536202639",
+          "uid": "501",
+          "mode": "33152",
+          "size": "29111",
+          "mtimeNs": "1794128566225795243",
+          "ctimeNs": "1794128566225795243"
+        }
+      },
+      "protectedFiles": 15672,
+      "longestGapMs": 445.0588749999997,
+      "validationMs": 195.63854100000026,
+      "publicationMs": 94.44129199999952,
+      "nativeBatchReadMs": 112.64199999999892,
+      "postPublicationMs": 154.8306250000005,
+      "mainCpuMs": 135.25,
+      "processCpuMs": 162.115,
+      "closeMs": 16.490582999999788,
+      "postCloseMs": 8.483833000000232,
+      "postPublicationGcMs": 0,
+      "ticks": {
+        "liveItems": 64,
+        "restoreResolved": 7315.560125,
+        "firstLiveTick": 7470.312917,
+        "firstAfterCloseTick": 7495.450875,
+        "publicationToLiveTickMs": 154.8306250000005,
+        "publicationToLiveTickCpu": {
+          "thread": {
+            "userUs": 125146,
+            "systemUs": 10104,
+            "totalUs": 135250
+          },
+          "process": {
+            "userUs": 144596,
+            "systemUs": 17519,
+            "totalUs": 162115
+          }
+        },
+        "restoreResolutionToLiveTickMs": 154.75279200000023,
+        "teardownToNextTickMs": 8.483833000000232,
+        "publicationToLiveTickGcMs": 0,
+        "teardownToNextTickGcMs": 0
+      },
+      "timing": {
+        "finalMs": 290.0798329999998,
+        "checkedBeforePublicationMs": 195.63854100000026,
+        "publicationMs": 94.44129199999952,
+        "nativeBatchMs": 112.64199999999892,
+        "nativeBatches": [
+          {
+            "jobs": 8,
+            "ms": 16.504292000000532,
+            "startMs": 7042.721,
+            "endMs": 7059.225292
+          },
+          {
+            "jobs": 8,
+            "ms": 13.768708000000515,
+            "startMs": 7062.682459,
+            "endMs": 7076.451167
+          },
+          {
+            "jobs": 8,
+            "ms": 13.67699999999968,
+            "startMs": 7079.789584,
+            "endMs": 7093.466584
+          },
+          {
+            "jobs": 8,
+            "ms": 13.844707999999628,
+            "startMs": 7096.663709,
+            "endMs": 7110.508417
+          },
+          {
+            "jobs": 8,
+            "ms": 13.714583999999377,
+            "startMs": 7113.71525,
+            "endMs": 7127.429834
+          },
+          {
+            "jobs": 8,
+            "ms": 13.695999999999913,
+            "startMs": 7130.710834,
+            "endMs": 7144.406834
+          },
+          {
+            "jobs": 8,
+            "ms": 13.611332999999831,
+            "startMs": 7147.523334,
+            "endMs": 7161.134667
+          },
+          {
+            "jobs": 8,
+            "ms": 13.82537499999944,
+            "startMs": 7164.337709,
+            "endMs": 7178.163084
+          }
+        ],
+        "timeline": {
+          "restoreStarted": 5755.869959,
+          "validationStarted": 7025.402459,
+          "publicationStarted": 7221.041,
+          "finalEnded": 7315.482292,
+          "teardownStarted": 7470.476459,
+          "teardownEnded": 7486.967042,
+          "maximumGap": {
+            "startMs": 7025.370834,
+            "endMs": 7470.429709,
+            "durationMs": 445.0588749999997,
+            "slices": {
+              "before-restore": 0,
+              "discovery": 0.03162499999962165,
+              "final-validation": 195.63854100000026,
+              "native-publication": 94.44129199999952,
+              "restore-continuation": 154.9474170000003,
+              "teardown": 0,
+              "after-teardown": 0
+            }
+          },
+          "maxDiscoveryStepMs": 24.690292000000227,
+          "discoverySteps": 66,
+          "nativeGuard": {
+            "startMs": 7221.430875,
+            "endMs": 7221.544709,
+            "ms": 0.11383399999976973
+          },
+          "gc": {
+            "observed": 4,
+            "overlappingMaximum": [
+              {
+                "startMs": 7189.594292,
+                "endMs": 7190.544625595276,
+                "kind": 1
+              }
+            ],
+            "truncated": false
+          }
+        }
+      }
+    }
+  },
+  "delta": {
+    "publicationMs": 93.09554199999911,
+    "postPublicationMs": 154.66241700000137,
+    "mainCpuMs": 135.092,
+    "mainCpuShare": 0.873535193699564
+  },
+  "review": {
+    "originalFinding": "Compare the first actual package digest before native launch",
+    "resolved": true,
+    "independentRemainingMaterialFindings": 0
+  },
+  "wholeGoalComplete": false
+}

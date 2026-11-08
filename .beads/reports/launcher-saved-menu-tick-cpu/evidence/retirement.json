@@ -1,0 +1,68 @@
+{
+  "removed": {
+    "roster": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "c07db2c4639eced01fddd55c049f94f691bec6f83b9303147b36f8cf46adfbdc",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "inert": {
+      "module": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "ca7f3d1463cdc216248911b94471094ee145e406f85404b9cd822dffdb99fbb4",
+        "files": 6,
+        "directories": 2,
+        "bytes": 688669,
+        "symlinks": 0
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-fcpXLz",
+        "removed": true
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-tick-cpu-inert-supervision.noindex-zgTrFn",
+        "removed": true
+      }
+    },
+    "native": {
+      "module": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "dbcf8ec39d9f6aeae6f3837faf2422ce63d8c5152d55736d813e8e7142592ccb",
+        "files": 6,
+        "directories": 2,
+        "bytes": 688671,
+        "symlinks": 0
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-Ijtpz2",
+        "removed": true
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-tick-cpu-native-supervision.noindex-yGkPMT",
+        "removed": true
+      }
+    }
+  },
+  "removedRoots": 7,
+  "protectedFiles": {
+    "inert": {
+      "count": 15672,
+      "sha256": "1eb0e3d3b6a02f1d6d35cd2320516d2322d50e0fae7943bbb9709765d1d32f2c"
+    },
+    "native": {
+      "count": 15672,
+      "sha256": "1eb0e3d3b6a02f1d6d35cd2320516d2322d50e0fae7943bbb9709765d1d32f2c"
+    }
+  },
+  "verifiedBothAppsAndSupervisorsRetired": true,
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app",
+  "wholeGoalComplete": false
+}
