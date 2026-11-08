@@ -1,0 +1,87 @@
+{
+  "signedProduct": "d0acc24c",
+  "runner": "9213728320686cd886d4b31f6d56569cecfc122b",
+  "observedCodeOverflow": "visible",
+  "expectedCodeOverflow": "auto",
+  "protectedCount": 15922,
+  "ownedActorsAbsent": 27,
+  "entries": [
+    {
+      "file": "app.json",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-lXC5oB/result.json",
+      "bytes": 16960,
+      "sha256": "7cd4734c270e83996c7111f70e398bbf438d530932ab14e500fe4d3e60b6f034",
+      "identity": {
+        "dev": "16777234",
+        "ino": "538152982",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16960",
+        "mtimeNs": "1794155579662912129",
+        "ctimeNs": "1794155579662912129"
+      }
+    },
+    {
+      "file": "supervisor.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-detail-packaged-supervision.noindex-d9siOl/supervisor-result.json",
+      "bytes": 17466,
+      "sha256": "7f9ba88bdd4b6455a7c2603e87f324172a44f42b7d0d2de46ea5a8de5ea3b3bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "538152983",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17466",
+        "mtimeNs": "1794155579935056457",
+        "ctimeNs": "1794155579935056457"
+      }
+    },
+    {
+      "file": "scope.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-detail-packaged-scope-01.json",
+      "bytes": 19519,
+      "sha256": "57f3271a5c95fe15411a516b98b8f39b78203218189ce0d4c73b51d8cf0387fb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "538149344",
+        "uid": "501",
+        "mode": "33152",
+        "size": "19519",
+        "mtimeNs": "1794155444963566871",
+        "ctimeNs": "1794155444963566871"
+      }
+    },
+    {
+      "file": "closure.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-detail-packaged-closure-01.json",
+      "bytes": 52884,
+      "sha256": "aa3ac8c05d681ed13b5c33bc986d81ca60360d79414774fbbc1a00b5d4250869",
+      "identity": {
+        "dev": "16777234",
+        "ino": "538149343",
+        "uid": "501",
+        "mode": "33152",
+        "size": "52884",
+        "mtimeNs": "1794155444963087377",
+        "ctimeNs": "1794155444963087377"
+      }
+    }
+  ],
+  "roots": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-lXC5oB",
+      "dev": 16777234,
+      "ino": 538149460,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-detail-packaged-supervision.noindex-d9siOl",
+      "dev": 16777234,
+      "ino": 538149341,
+      "uid": 501,
+      "mode": 16832
+    }
+  ],
+  "wholeGoalComplete": false
+}
