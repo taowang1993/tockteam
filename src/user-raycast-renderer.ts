@@ -341,6 +341,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let navigationEventId: string | undefined, navigationKey = 0, navigationDepth = 0, searchRequest = 0
   let selectedItem: string | null = null, selectionSeed: string | undefined, reportedSelection: string | null | undefined
   let selectionEventId: string | undefined, acknowledgedSearch = false
+  let selectionInFlight: { sessionId: string; screen: number; value: string | null } | undefined
   let selectionItems = new Set<string>(), collectionFailure: string | undefined
   const screenPositions: Array<{ scroll: number; page: number; item: string | null; seed?: string; accessory?: { id: string; query: string; seeded: boolean } }> = []
   let searchAccessory: Field | undefined
@@ -867,9 +868,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (disposed || active?.sessionId !== sessionId || navigationKey !== screen) return
       const eventId = kind === 'searchChanged' ? 'search' : selectionEventId
       if (!eventId || kind === 'selectionChanged' && value !== null && !selectionItems.has(value)) return
-      await bridge.userRaycastEvent({ ...input, sessionId, revision: active.revision, eventId, requestId: `collection-request-${++fieldSequence}` })
-      if (!disposed && active?.sessionId === sessionId && navigationKey === screen && collectionFailure && feedback.textContent === collectionFailure) {
-        setFeedback('', 'status'); collectionFailure = undefined
+      const selection = kind === 'selectionChanged' ? { sessionId, screen, value } : undefined
+      if (selection) selectionInFlight = selection
+      try {
+        await bridge.userRaycastEvent({ ...input, sessionId, revision: active.revision, eventId, requestId: `collection-request-${++fieldSequence}` })
+        if (!disposed && active?.sessionId === sessionId && navigationKey === screen && collectionFailure && feedback.textContent === collectionFailure) {
+          setFeedback('', 'status'); collectionFailure = undefined
+        }
+      } finally {
+        if (selectionInFlight === selection) selectionInFlight = undefined
       }
     }).catch(error => {
       if (disposed || active?.sessionId !== sessionId || navigationKey !== screen) return
@@ -1263,6 +1270,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     closeDatePicker?.()
     actionRoot = undefined; actionsMenu?.update([], '')
     for (const field of fields.values()) retireField(field)
+    selectionInFlight = undefined
     forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren()
     close.textContent = 'Back to Search'; close.disabled = false; delete close.dataset.userRaycastAction
   }
@@ -1443,7 +1451,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const previousItems = selectionItems
     selectionItems = new Set(itemIds.values())
     const seed = typeof collection?.props.selectedItemId === 'string' ? collection.props.selectedItemId : undefined
-    if (seed !== selectionSeed || !changedScreen && seed && !previousItems.has(seed) && selectionItems.has(seed)) { selectionSeed = seed; if (seed && selectionItems.has(seed)) selectedItem = seed }
+    if (seed !== selectionSeed || !changedScreen && seed && !previousItems.has(seed) && selectionItems.has(seed)) {
+      selectionSeed = seed
+      // An in-flight callback can echo its older value after a newer selection was reported.
+      const olderEcho = !changedScreen && selectionInFlight?.sessionId === message.sessionId && selectionInFlight.screen === navigationKey
+        && selectionInFlight.value === seed && reportedSelection !== undefined && reportedSelection !== seed
+      if (seed && selectionItems.has(seed) && !olderEcho) selectedItem = seed
+    }
     if (clearedSearch) collectionPage = 0
     const oldSearch = rendered.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')
     const searchFocused = document.activeElement === oldSearch

@@ -289,6 +289,38 @@ test('a selected item arriving after an empty frame applies its original ID seed
   } finally { f.close() }
 })
 
+test('List and Grid keep the latest keyboard selection when an older callback echoes its item', async () => {
+  for (const grid of [false, true]) {
+    let releaseSecond!: () => void
+    const held = new Promise<void>(resolve => { releaseSecond = resolve })
+    const rows = ['first', 'second', 'third', 'fourth'].map(id => item(id, { id }, grid))
+    const root = (selectedItemId: string, selectionEventId: string) => ({
+      ...frame(rows, { selectedItemId, columns: 1 }, grid),
+      props: { searchable: true, selectionEventId },
+    })
+    let afterEcho: string | undefined, afterIndependent: string | undefined
+    const f = await setup(root('first', 'selection-0'), async event => {
+      if (event.kind !== 'selectionChanged' || event.value !== 'second' || afterEcho !== undefined) return
+      await held
+      f.emit(root('second', 'selection-1'))
+      afterEcho = selected()
+      f.emit(root('fourth', 'selection-2'))
+      afterIndependent = selected()
+    })
+    const selected = () => f.document.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId
+    const down = () => f.input().dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    try {
+      f.input().focus(); down(); await flush()
+      assert.equal(f.events.at(-1)?.value, 'second')
+      down(); assert.equal(selected(), 'third')
+      releaseSecond(); await flush()
+      assert.equal(afterEcho, 'third', 'The older callback must leave the newest keyboard selection visible')
+      assert.equal(afterIndependent, 'fourth', 'An independent programmatic selection still applies during the callback')
+      assert.deepEqual(f.events.map(event => event.value), ['first', 'second', 'third', 'fourth'])
+    } finally { releaseSecond(); f.close() }
+  }
+})
+
 test('page boundaries stay disabled after owned patches and action pending recovery', async () => {
   const rows = Array.from({ length: 80 }, (_, index) => item(`Row ${index}`, { id: `row-${index}` }))
   rows[0]!.children.push({ type: 'raycast-action', props: { title: 'Update', actionEventId: 'update' }, children: [] })
