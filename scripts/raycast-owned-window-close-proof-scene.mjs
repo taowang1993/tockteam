@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { LAUNCHER_OWNED_WINDOW_CLOSE_FIXTURE, LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
@@ -167,6 +168,9 @@ export async function runOwnedWindowCloseProof(page, { fixtures, phase, shot, ac
     const action = page.getByRole('dialog', { name: 'Extension Actions', exact: true })
       .getByRole('option', { name: actionTitle, exact: true })
     await action.waitFor()
+    // Give the independent 500 ms supervisor census two opportunities to witness this live child.
+    await delay(1_250)
+    assert.deepEqual(activeChildren(), [child])
     return { item, action, child, title }
   }
 
