@@ -1,0 +1,44 @@
+{
+  "sourceRevision": "aabf4ec7780aaf7d2a5a8d53a433598f361c9445",
+  "signedProduct": "151a39e32139e97ea4c98c9a6509500cb04d10a7",
+  "stageNode": "v24.20.0",
+  "tests": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/raycast-packaged-desktop-proof.test.ts tests/raycast-reviewed-installed-guards.test.ts tests/raycast-reviewed-installed-proof.test.ts",
+    "passed": 70,
+    "failed": 0
+  },
+  "types": {
+    "command": "./.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "preflight": {
+    "extensionDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+    "installedRows": 2,
+    "fixtureColor": "#3B82F6",
+    "kind": "saved-color-copy-refused",
+    "controls": 0,
+    "retired": true,
+    "appLaunched": false
+  },
+  "breakpointPreflight": {
+    "exactSourceBound": true,
+    "earlyBranchIntercepted": true,
+    "nativeSentinelNeverReached": true,
+    "oneAction": true,
+    "standInClosed": true,
+    "realElectronLaunched": false
+  },
+  "firstAttempt": {
+    "sourceRevision": "eaf56e84aa462661561db782930860fefc633e71",
+    "rawAppSha256": "5f9205e2d8916c22fdabff4c4ef00b1ddbafb08ef738785f728b498e3be0b05b",
+    "cleanupPassed": true,
+    "extensionChildren": 0
+  },
+  "rawApp": {
+    "sha256": "c750be5f05ecc9236db8bdddaaeb15ea6722d27a3fdb58cf4fbbe6f10923f5e6",
+    "bytes": 36202,
+    "privateEndpointsRedacted": true
+  },
+  "protectedFiles": 15521,
+  "wholeGoalComplete": false
+}
