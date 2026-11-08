@@ -1,0 +1,281 @@
+{
+  "schema": "saved-menu-native-tail-content-probe-build/v1",
+  "head": "6c2c7853227bc2f661859e68d245c8fc8940b180",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf",
+    "dev": 16777234,
+    "ino": 536639512,
+    "uid": 501,
+    "mode": 16832
+  },
+  "baseSource": {
+    "bytes": 34434,
+    "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c"
+  },
+  "sourcePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/menu-native-content.mm",
+    "bytes": 36897,
+    "sha256": "9d5f33c733b29e8e89af3ad86af6d958ceeadc8bbe2660b2011b7aaebeab9073",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536639514",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36897",
+      "mtimeNs": "1794139940207752062",
+      "ctimeNs": "1794139940207752062"
+    }
+  },
+  "sourceDiffPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/native-source.diff",
+    "bytes": 5254,
+    "sha256": "7f5845edf1585239454920d069348d134a95dc7db9f1c3048f83b1a896861ef8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536639515",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5254",
+      "mtimeNs": "1794139940209714615",
+      "ctimeNs": "1794139940209714615"
+    }
+  },
+  "sourceChanges": [
+    "diagnostic readback accessor with nil image encoded as JSON null",
+    "compile-time blank title/image override only in button:widthAlreadySet: when widthAlreadySet is true",
+    "no button-before-menu branch; production menu-before-button order retained"
+  ],
+  "variants": {
+    "control": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/control/menu-native.node",
+      "bytes": 611616,
+      "sha256": "e864cfd52cb86b39c26c16fbec00d92c35821b6dff6394b931cf0525209a8288",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536639520",
+        "uid": "501",
+        "mode": "33261",
+        "size": "611616",
+        "mtimeNs": "1794139942836321816",
+        "ctimeNs": "1794139942836374606"
+      },
+      "className": "TockTeamNativeTailContentControl",
+      "mode": 0
+    },
+    "blank": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/blank/menu-native.node",
+      "bytes": 611520,
+      "sha256": "a20fbdc8fd2fd73b65e18811d38501edd93c3ea734d5ad2158fb39814dad91cb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536639529",
+        "uid": "501",
+        "mode": "33261",
+        "size": "611520",
+        "mtimeNs": "1794139945942867039",
+        "ctimeNs": "1794139945942919080"
+      },
+      "className": "TockTeamNativeTailContentBlank",
+      "mode": 1
+    }
+  },
+  "operations": [
+    {
+      "label": "compile-control",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailContentControl",
+        "-DTT_PROBE_BLANK_CONTENT=0",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/control/menu-native.node"
+      ],
+      "pid": 81770,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-control",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/control/menu-native.node"
+      ],
+      "pid": 81781,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/control/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-control",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/control/menu-native.node"
+      ],
+      "pid": 81786,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-control",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/control/menu-native.node"
+      ],
+      "pid": 81791,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    },
+    {
+      "label": "compile-blank",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailContentBlank",
+        "-DTT_PROBE_BLANK_CONTENT=1",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/blank/menu-native.node"
+      ],
+      "pid": 81796,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-blank",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/blank/menu-native.node"
+      ],
+      "pid": 81803,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/blank/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-blank",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/blank/menu-native.node"
+      ],
+      "pid": 81809,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-blank",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf/blank/menu-native.node"
+      ],
+      "pid": 81814,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    }
+  ],
+  "menuOrder": "attach menu then configure button in both variants",
+  "nativeLoaded": false,
+  "productWritten": false
+}

@@ -1,0 +1,91 @@
+{
+  "removedRoots": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-4ef9b113-5b68-44d4-85dd-3ce03c325c79.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-02.noindex-FSwxaf",
+    "/private/tmp/raycast-packaged-desktop.noindex-9tNmzi",
+    "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-button-content-supervision.noindex-vaOmPR",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-9c9eef06-41e8-453e-9051-5f79e7da3e46.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-probe-addons-01.noindex-NFZOPn"
+  ],
+  "removedModule": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "22a1a004b0678a50367d27c10e308cc4345a412a32736401dc5f032bb01559c1",
+    "files": 3,
+    "directories": 1,
+    "bytes": 401089,
+    "symlinks": 0
+  },
+  "removedUnusedModule": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "197b2f08bfe5af8953e2c0befd758940264087e22c9aa5fffa8615686811cb73",
+    "files": 3,
+    "directories": 1,
+    "bytes": 401089,
+    "symlinks": 0
+  },
+  "protectedFiles": 15793,
+  "protectedSha256": "fd65577e46b2c3526f5c9750cf46ce80d95af4ce4d50b10617dfa152a5898345",
+  "archived": [
+    {
+      "name": "app.json",
+      "bytes": 39305,
+      "sha256": "dcb76ddd4310461530c33f5e1d012e0a2de97a2ec8d82702691502e7e715c349"
+    },
+    {
+      "name": "supervisor.json",
+      "bytes": 13532,
+      "sha256": "0167ed45c916e224c86e330cabd926c840540e8338bb1e3457a923228601f05b"
+    },
+    {
+      "name": "scope.json",
+      "bytes": 23730,
+      "sha256": "8a747ef0c62dc75bbb1b8e12d8a32696023ecfd0347830dfedec1a1b8717d1a3"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 11975,
+      "sha256": "65ab3caf66b714a06c3ee73c35cd900673ba688574a1ab21713c7ff8099d527f"
+    },
+    {
+      "name": "entry.mjs",
+      "bytes": 15974,
+      "sha256": "5c47bb0a4cdb1d6d0524204bff612627545334ad4f7bece1a2d675ae967e5230"
+    },
+    {
+      "name": "module.json",
+      "bytes": 52725,
+      "sha256": "d165904f47d68c91a16b30461159aa8c31405f55d70c3c0463214568a7b5531d"
+    },
+    {
+      "name": "module-inventory.json",
+      "bytes": 1962,
+      "sha256": "450fceef7189fc696499e1ae342adfc0b89c4d2e2f567d57f9e431c56008fb41"
+    },
+    {
+      "name": "probe-build.json",
+      "bytes": 8838,
+      "sha256": "77ac193ed6f14a770aeff4bf278f741ee38fb3fec7ad00d15b54c6adcc42d0be"
+    },
+    {
+      "name": "native-source.diff",
+      "bytes": 5254,
+      "sha256": "7f5845edf1585239454920d069348d134a95dc7db9f1c3048f83b1a896861ef8"
+    },
+    {
+      "name": "initial-probe-build.json",
+      "bytes": 8838,
+      "sha256": "30b49d31a3a47e88eadb5f62239c3ffdf30a599ba22d80987f36ef60c233de0c"
+    },
+    {
+      "name": "initial-native-source.diff",
+      "bytes": 4823,
+      "sha256": "53b01a3ff0d80f3fb5cfc2e8068e32170e302b7adb57cfde61600f71373a6d22"
+    }
+  ],
+  "initialProbeRejectedBeforeLaunch": true,
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/result.json"
+}

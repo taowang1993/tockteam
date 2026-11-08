@@ -1,0 +1,79 @@
+--- src/user-raycast-menu-native.mm
++++ generated/menu-native-content.mm
+@@ -374,9 +374,19 @@
+ }
+ - (void)button:(NSDictionary *)snapshot widthAlreadySet:(BOOL)widthAlreadySet {
+   NSString *title = statusButtonTitle(snapshot);
+-  self.status.button.title = title; self.status.button.toolTip = snapshot[@"tooltip"];
++#if TT_PROBE_BLANK_CONTENT
++  self.status.button.title = widthAlreadySet ? @"" : title;
++#else
++  self.status.button.title = title;
++#endif
++  self.status.button.toolTip = snapshot[@"tooltip"];
+   NSImage *fallback = [snapshot[@"symbol"] length] ? symbol(snapshot[@"symbol"]) : self.image;
+-  self.status.button.image = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
++  NSImage *preparedImage = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
++#if TT_PROBE_BLANK_CONTENT
++  self.status.button.image = widthAlreadySet ? nil : preparedImage;
++#else
++  self.status.button.image = preparedImage;
++#endif
+   self.status.button.imagePosition = NSImageLeft;
+   self.status.button.cell.lineBreakMode = NSLineBreakByTruncatingTail;
+   if (!widthAlreadySet) self.status.length = statusButtonLength(title);
+@@ -446,6 +456,42 @@
+     [state->owner close]; napi_value result; napi_get_undefined(env, &result); return result;
+   } @catch (NSException *) { return error(env, "Native menu cleanup failed"); } }
+ }
++static napi_value inspectColdStatusItem(napi_env env, napi_callback_info info) {
++  @autoreleasepool { @try {
++    size_t count = 1;
++    napi_value args[1], self, result;
++    State *state = nullptr;
++    if (napi_get_cb_info(env, info, &count, args, &self, nullptr) != napi_ok || count != 0
++      || napi_unwrap(env, self, (void **)&state) != napi_ok || !state || !NSThread.isMainThread || !NSApp)
++      return error(env, "Native status readback requires the owned Main");
++    TockTeamExtensionMenu *owner = state->owner;
++    NSDictionary *fields;
++    if (owner.closed) {
++      fields = @{@"closed": @YES, @"released": @(!owner.status && !owner.snapshot && !owner.deferred
++        && !owner.dispatch && !owner.trackingDispatch)};
++    } else {
++      NSStatusItem *status = owner.status;
++      NSStatusBarButton *button = status.button;
++      NSMenu *menu = status.menu;
++      NSImage *image = button.image;
++      if (!status || !button || !menu || menu.itemArray.count > 1)
++        return error(env, "Require an owned cold menu button");
++      NSMutableArray *rows = [NSMutableArray arrayWithCapacity:menu.itemArray.count];
++      for (NSMenuItem *item in menu.itemArray) {
++        [rows addObject:@[item.title, @(item.enabled), @(item.alternate), item.keyEquivalent, @(item.hasSubmenu)]];
++      }
++      fields = @{@"closed": @NO, @"length": @(status.length),
++        @"title": button.title, @"tooltip": button.toolTip ?: @"", @"enabled": @(button.enabled),
++        @"image": image ? @[@(image.size.width), @(image.size.height), @(image.isTemplate)] : [NSNull null],
++        @"imagePosition": @(button.imagePosition), @"lineBreak": @(button.cell.lineBreakMode), @"rows": rows};
++    }
++    NSData *bytes = [NSJSONSerialization dataWithJSONObject:fields options:0 error:nil];
++    if (!bytes || bytes.length > 4096 || napi_create_string_utf8(env, (const char *)bytes.bytes, bytes.length, &result) != napi_ok)
++      return error(env, "Cold status readback failed");
++    return result;
++  } @catch (NSException *) { return error(env, "Cold status readback failed"); } }
++}
++
+ static napi_value create(napi_env env, napi_callback_info info) {
+   @autoreleasepool { @try {
+     // Loading this module never creates NSApplication, an icon, a window or an input observer.
+@@ -461,8 +507,9 @@
+     napi_threadsafe_function trackingDispatch;
+     if (napi_create_threadsafe_function(env, args[1], nullptr, name, 1, 1, nullptr, nullptr, nullptr, deliverTracking, &trackingDispatch) != napi_ok) { [state->owner close]; return error(env, "Native menu tracking is unavailable"); }
+     state->owner.trackingDispatch = trackingDispatch; napi_unref_threadsafe_function(env, trackingDispatch);
+-    napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr}};
+-    if (napi_define_properties(env, object, 2, methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }
++    napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr},
++      {"inspectColdStatusItem", nullptr, inspectColdStatusItem, nullptr, nullptr, nullptr, napi_default, nullptr}};
++    if (napi_define_properties(env, object, sizeof(methods) / sizeof(methods[0]), methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }
+     State *owned = state.release();
+     if (napi_add_env_cleanup_hook(env, cleanup, owned) != napi_ok) { [owned->owner close]; return error(env, "Native menu is unavailable"); }
+     owned->hook = true; return object;
