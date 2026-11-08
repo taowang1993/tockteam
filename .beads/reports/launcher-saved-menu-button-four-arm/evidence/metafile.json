@@ -1,0 +1,1385 @@
+{
+  "inputs": {
+    "../saved-menu-fixed-live-window-01.mjs": {
+      "bytes": 4808,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-files.ts": {
+      "bytes": 2646,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-file-icon-contract.ts": {
+      "bytes": 483,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-files.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-files.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts": {
+      "bytes": 17691,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-file-icon-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-file-icon-contract.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-item-icon.ts": {
+      "bytes": 3940,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-grid-content.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-menu.ts": {
+      "bytes": 7506,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-item-icon.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-item-icon.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-grid-content.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-shortcut.ts": {
+      "bytes": 2688,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-source-url.ts": {
+      "bytes": 542,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-source-limits.ts": {
+      "bytes": 214,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-toast-contract.ts": {
+      "bytes": 3072,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-shortcut.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-shortcut.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-hud-contract.ts": {
+      "bytes": 3394,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-window-contract.ts": {
+      "bytes": 1407,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-date.ts": {
+      "bytes": 1797,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-system-icon-contract.ts": {
+      "bytes": 1016,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/launcher-command-aliases.ts": {
+      "bytes": 2556,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-command-alias-contract.ts": {
+      "bytes": 3587,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/launcher-command-aliases.ts",
+          "kind": "import-statement",
+          "original": "./launcher-command-aliases.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/launcher-command-shortcuts.ts": {
+      "bytes": 6054,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-command-shortcut-contract.ts": {
+      "bytes": 5417,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/launcher-command-shortcuts.ts",
+          "kind": "import-statement",
+          "original": "./launcher-command-shortcuts.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-command-visibility-contract.ts": {
+      "bytes": 3623,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/launcher-command-fallbacks.ts": {
+      "bytes": 2049,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-saved-text-actions-contract.ts": {
+      "bytes": 4030,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/launcher-command-fallbacks.ts",
+          "kind": "import-statement",
+          "original": "./launcher-command-fallbacks.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/launcher-extension-appearances.ts": {
+      "bytes": 3973,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-contract.ts": {
+      "bytes": 47430,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-source-url.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-source-url.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-source-limits.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-source-limits.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-files.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-files.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-toast-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-toast-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-hud-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-hud-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-window-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-window-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-date.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-date.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-file-icon-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-file-icon-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-system-icon-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-system-icon-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-command-alias-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-command-alias-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-command-shortcut-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-command-shortcut-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-command-visibility-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-command-visibility-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-saved-text-actions-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-saved-text-actions-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/launcher-extension-appearances.ts",
+          "kind": "import-statement",
+          "original": "./launcher-extension-appearances.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-files.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-files.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-environment.ts": {
+      "bytes": 991,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-launch.ts": {
+      "bytes": 10806,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-environment.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-environment.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-menu-action-keys.ts": {
+      "bytes": 2310,
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-shortcut.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-shortcut.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-image-constants.ts": {
+      "bytes": 15182,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-menu-symbol.ts": {
+      "bytes": 1466,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-image-constants.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-image-constants.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/plugins/skins/src/skin-ids.ts": {
+      "bytes": 335,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/plugins/skins/src/skins.ts": {
+      "bytes": 14867,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/plugins/skins/src/skin-ids.ts",
+          "kind": "import-statement",
+          "original": "./skin-ids.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/launcher-theme.ts": {
+      "bytes": 4771,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/plugins/skins/src/skins.ts",
+          "kind": "import-statement",
+          "original": "../plugins/skins/src/skins.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/index.js": {
+      "bytes": 4617,
+      "imports": [],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/index.js": {
+      "bytes": 318,
+      "imports": [],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/index.js": {
+      "bytes": 571,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/index.js",
+          "kind": "require-call",
+          "original": "is-arrayish"
+        }
+      ],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/index.js": {
+      "bytes": 5716,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/index.js",
+          "kind": "require-call",
+          "original": "color-name"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/index.js",
+          "kind": "require-call",
+          "original": "simple-swizzle"
+        }
+      ],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/conversions.js": {
+      "bytes": 17040,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/index.js",
+          "kind": "require-call",
+          "original": "color-name"
+        }
+      ],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/route.js": {
+      "bytes": 2257,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/conversions.js",
+          "kind": "require-call",
+          "original": "./conversions"
+        }
+      ],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/index.js": {
+      "bytes": 1708,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/conversions.js",
+          "kind": "require-call",
+          "original": "./conversions"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/route.js",
+          "kind": "require-call",
+          "original": "./route"
+        }
+      ],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/index.js": {
+      "bytes": 11169,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/index.js",
+          "kind": "require-call",
+          "original": "color-string"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/index.js",
+          "kind": "require-call",
+          "original": "color-convert"
+        }
+      ],
+      "format": "cjs"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-css-color.ts": {
+      "bytes": 5997,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-declarations.ts": {
+      "bytes": 1082,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-palette.ts": {
+      "bytes": 2938,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-declarations.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-declarations.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-image-color.ts": {
+      "bytes": 7776,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/index.js",
+          "kind": "import-statement",
+          "original": "color"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-css-color.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-css-color.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-palette.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-palette.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-image-tint.ts": {
+      "bytes": 1655,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/plugins/skins/src/skins.ts",
+          "kind": "import-statement",
+          "original": "../plugins/skins/src/skins.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/launcher-theme.ts",
+          "kind": "import-statement",
+          "original": "./launcher-theme.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-image-color.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-image-color.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-file-icon.ts": {
+      "bytes": 2990,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-grid-content.ts"
+        },
+        {
+          "path": "node:zlib",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-file-icon-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-file-icon-contract.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-file-icon-contract.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-file-icon-contract.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-menu-raster.ts": {
+      "bytes": 12060,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-menu-image-data.ts": {
+      "bytes": 3014,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-file-icon.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-file-icon.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-grid-content.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu-raster.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu-raster.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-geometry.ts": {
+      "bytes": 4890,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-path.ts": {
+      "bytes": 6754,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-values.ts": {
+      "bytes": 3088,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-css-color.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-css-color.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-image-color.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-image-color.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-font-values.ts": {
+      "bytes": 4798,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-css-color.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-css-color.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-values.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-values.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-style.ts": {
+      "bytes": 7345,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-css-color.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-css-color.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-declarations.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-declarations.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-font-values.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-font-values.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-values.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-values.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js": {
+      "bytes": 1644,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/validator.js": {
+      "bytes": 14483,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entities.js": {
+      "bytes": 19128,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityDecoder.js": {
+      "bytes": 21357,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entities.js",
+          "kind": "import-statement",
+          "original": "./entities.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entityTries.js": {
+      "bytes": 1801,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entities.js",
+          "kind": "import-statement",
+          "original": "./entities.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityEncoder.js": {
+      "bytes": 6324,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entityTries.js",
+          "kind": "import-statement",
+          "original": "./entityTries.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/index.js": {
+      "bytes": 466,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityDecoder.js",
+          "kind": "import-statement",
+          "original": "./EntityDecoder.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entities.js",
+          "kind": "import-statement",
+          "original": "./entities.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityEncoder.js",
+          "kind": "import-statement",
+          "original": "./EntityEncoder.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js": {
+      "bytes": 5402,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js",
+          "kind": "import-statement",
+          "original": "../util.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/index.js",
+          "kind": "import-statement",
+          "original": "@nodable/entities"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js": {
+      "bytes": 1304,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js": {
+      "bytes": 14446,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js",
+          "kind": "import-statement",
+          "original": "../util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/strnum.js": {
+      "bytes": 6345,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/ignoreAttributes.js": {
+      "bytes": 586,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Expression.js": {
+      "bytes": 6795,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/ExpressionSet.js": {
+      "bytes": 6580,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Matcher.js": {
+      "bytes": 14448,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/ExpressionSet.js",
+          "kind": "import-statement",
+          "original": "./ExpressionSet.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js": {
+      "bytes": 849,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Expression.js",
+          "kind": "import-statement",
+          "original": "./Expression.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Matcher.js",
+          "kind": "import-statement",
+          "original": "./Matcher.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/ExpressionSet.js",
+          "kind": "import-statement",
+          "original": "./ExpressionSet.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js": {
+      "bytes": 29145,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js",
+          "kind": "import-statement",
+          "original": "../util.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js",
+          "kind": "import-statement",
+          "original": "./xmlNode.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js",
+          "kind": "import-statement",
+          "original": "./DocTypeReader.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/strnum.js",
+          "kind": "import-statement",
+          "original": "strnum"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/ignoreAttributes.js",
+          "kind": "import-statement",
+          "original": "../ignoreAttributes.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js",
+          "kind": "import-statement",
+          "original": "path-expression-matcher"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js",
+          "kind": "import-statement",
+          "original": "path-expression-matcher"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/index.js",
+          "kind": "import-statement",
+          "original": "@nodable/entities"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node2json.js": {
+      "bytes": 5523,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js",
+          "kind": "import-statement",
+          "original": "./xmlNode.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js",
+          "kind": "import-statement",
+          "original": "path-expression-matcher"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js": {
+      "bytes": 2662,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js",
+          "kind": "import-statement",
+          "original": "./OptionsBuilder.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js",
+          "kind": "import-statement",
+          "original": "./OrderedObjParser.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node2json.js",
+          "kind": "import-statement",
+          "original": "./node2json.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/validator.js",
+          "kind": "import-statement",
+          "original": "../validator.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js",
+          "kind": "import-statement",
+          "original": "./xmlNode.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/util.js": {
+      "bytes": 504,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming/src/index.js": {
+      "bytes": 9657,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/orderedJs2Xml.js": {
+      "bytes": 13437,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js",
+          "kind": "import-statement",
+          "original": "path-expression-matcher"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming/src/index.js",
+          "kind": "import-statement",
+          "original": "xml-naming"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/ignoreAttributes.js": {
+      "bytes": 586,
+      "imports": [],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/fxb.js": {
+      "bytes": 22632,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/orderedJs2Xml.js",
+          "kind": "import-statement",
+          "original": "./orderedJs2Xml.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/ignoreAttributes.js",
+          "kind": "import-statement",
+          "original": "./ignoreAttributes.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js",
+          "kind": "import-statement",
+          "original": "path-expression-matcher"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming/src/index.js",
+          "kind": "import-statement",
+          "original": "xml-naming"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js": {
+      "bytes": 228,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/fxb.js",
+          "kind": "import-statement",
+          "original": "fast-xml-builder"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/fxb.js",
+          "kind": "import-statement",
+          "original": "fast-xml-builder"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js": {
+      "bytes": 259,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/validator.js",
+          "kind": "import-statement",
+          "original": "./validator.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js",
+          "kind": "import-statement",
+          "original": "./xmlparser/XMLParser.js"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js",
+          "kind": "import-statement",
+          "original": "./xmlbuilder/json2xml.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-content.ts": {
+      "bytes": 5598,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-grid-content.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-declarations.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-declarations.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg.ts": {
+      "bytes": 5107,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js",
+          "kind": "import-statement",
+          "original": "fast-xml-parser"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-grid-content.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-content.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-content.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-palette.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-palette.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-svg-model.ts": {
+      "bytes": 13111,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-geometry.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-geometry.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-path.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-path.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-values.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-values.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-style.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-style.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu-image-data.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu-image-data.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-menu-artwork.ts": {
+      "bytes": 3962,
+      "imports": [
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-item-icon.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-item-icon.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-image-tint.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-image-tint.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu-image-data.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu-image-data.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-svg-model.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-svg-model.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../../../../../projects/tockteam/src/user-raycast-desktop-menu.ts": {
+      "bytes": 16259,
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-shortcut.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-shortcut.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-launch.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-launch.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu-action-keys.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu-action-keys.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu-symbol.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu-symbol.ts"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-menu-artwork.ts",
+          "kind": "import-statement",
+          "original": "./user-raycast-menu-artwork.ts"
+        }
+      ],
+      "format": "esm"
+    },
+    "entry.mjs": {
+      "bytes": 17251,
+      "imports": [
+        {
+          "path": "node:assert/strict",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:module",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:timers/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../saved-menu-fixed-live-window-01.mjs",
+          "kind": "import-statement",
+          "original": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-live-window-01.mjs"
+        },
+        {
+          "path": "../../../../../../projects/tockteam/src/user-raycast-desktop-menu.ts",
+          "kind": "import-statement",
+          "original": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menu.ts"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "restore.mjs": {
+      "imports": [
+        {
+          "path": "node:assert/strict",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:module",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:timers/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:zlib",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "exports": [
+        "runSavedMenuRestore"
+      ],
+      "entryPoint": "entry.mjs",
+      "inputs": {
+        "../../../../../../projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/index.js": {
+          "bytesInOutput": 5392
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/index.js": {
+          "bytesInOutput": 513
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/index.js": {
+          "bytesInOutput": 796
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/index.js": {
+          "bytesInOutput": 6544
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/conversions.js": {
+          "bytesInOutput": 19276
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/route.js": {
+          "bytesInOutput": 2209
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/index.js": {
+          "bytesInOutput": 1922
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/index.js": {
+          "bytesInOutput": 12681
+        },
+        "entry.mjs": {
+          "bytesInOutput": 17807
+        },
+        "../saved-menu-fixed-live-window-01.mjs": {
+          "bytesInOutput": 4450
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-desktop-menu.ts": {
+          "bytesInOutput": 12928
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-files.ts": {
+          "bytesInOutput": 136
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-grid-content.ts": {
+          "bytesInOutput": 9285
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-item-icon.ts": {
+          "bytesInOutput": 2147
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-menu.ts": {
+          "bytesInOutput": 4349
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-shortcut.ts": {
+          "bytesInOutput": 2469
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-source-limits.ts": {
+          "bytesInOutput": 121
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-toast-contract.ts": {
+          "bytesInOutput": 42
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-hud-contract.ts": {
+          "bytesInOutput": 107
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-contract.ts": {
+          "bytesInOutput": 516
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-launch.ts": {
+          "bytesInOutput": 735
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-menu-action-keys.ts": {
+          "bytesInOutput": 1780
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-image-constants.ts": {
+          "bytesInOutput": 14555
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-menu-symbol.ts": {
+          "bytesInOutput": 1246
+        },
+        "../../../../../../projects/tockteam/plugins/skins/src/skin-ids.ts": {
+          "bytesInOutput": 179
+        },
+        "../../../../../../projects/tockteam/plugins/skins/src/skins.ts": {
+          "bytesInOutput": 13046
+        },
+        "../../../../../../projects/tockteam/src/launcher-theme.ts": {
+          "bytesInOutput": 2431
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-image-color.ts": {
+          "bytesInOutput": 6341
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-css-color.ts": {
+          "bytesInOutput": 5251
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-declarations.ts": {
+          "bytesInOutput": 943
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-palette.ts": {
+          "bytesInOutput": 2273
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-image-tint.ts": {
+          "bytesInOutput": 819
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-file-icon.ts": {
+          "bytesInOutput": 1376
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-menu-raster.ts": {
+          "bytesInOutput": 11261
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-menu-image-data.ts": {
+          "bytesInOutput": 2376
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-geometry.ts": {
+          "bytesInOutput": 4302
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-path.ts": {
+          "bytesInOutput": 6025
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-values.ts": {
+          "bytesInOutput": 2027
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-font-values.ts": {
+          "bytesInOutput": 3519
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-style.ts": {
+          "bytesInOutput": 4492
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js": {
+          "bytesInOutput": 1290
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/validator.js": {
+          "bytesInOutput": 11118
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entities.js": {
+          "bytesInOutput": 20410
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityDecoder.js": {
+          "bytesInOutput": 14946
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/index.js": {
+          "bytesInOutput": 0
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js": {
+          "bytesInOutput": 4338
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js": {
+          "bytesInOutput": 941
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js": {
+          "bytesInOutput": 9749
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/strnum.js": {
+          "bytesInOutput": 4399
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/ignoreAttributes.js": {
+          "bytesInOutput": 491
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Expression.js": {
+          "bytesInOutput": 4850
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/ExpressionSet.js": {
+          "bytesInOutput": 4806
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Matcher.js": {
+          "bytesInOutput": 12208
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js": {
+          "bytesInOutput": 22289
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node2json.js": {
+          "bytesInOutput": 3973
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js": {
+          "bytesInOutput": 2196
+        },
+        "../../../../../../projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js": {
+          "bytesInOutput": 35
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-content.ts": {
+          "bytesInOutput": 3580
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg.ts": {
+          "bytesInOutput": 3456
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-svg-model.ts": {
+          "bytesInOutput": 9413
+        },
+        "../../../../../../projects/tockteam/src/user-raycast-menu-artwork.ts": {
+          "bytesInOutput": 2653
+        }
+      },
+      "bytes": 332947
+    }
+  }
+}

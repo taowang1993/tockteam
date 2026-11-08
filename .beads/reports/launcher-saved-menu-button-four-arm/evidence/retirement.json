@@ -1,0 +1,21 @@
+{
+  "rootsRemoved": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-f601b738-ba9a-4a47-aee4-97f457beaeef.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5",
+    "/private/tmp/raycast-packaged-desktop.noindex-96COiW",
+    "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-button-four-arm-supervision.noindex-qsXlwu"
+  ],
+  "moduleRetirement": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "d6d31fc8f3ffaacadfb849157ab363ae5773505f7554165be0e0dc37289463d8",
+    "files": 3,
+    "directories": 1,
+    "bytes": 403736,
+    "symlinks": 0
+  },
+  "verificationSha256": "0c4090c29e2d43a0c4dd904d75810dc43e08a02dafcc24ee9a0ee49eafec59fc",
+  "fullAppAndSupervisorTreeRetired": true,
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/result.json"
+}

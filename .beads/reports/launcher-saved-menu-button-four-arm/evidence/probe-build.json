@@ -1,0 +1,516 @@
+{
+  "schema": "saved-menu-native-tail-content-four-arm-probe-build/v1",
+  "head": "5c5d55e09ee5a436019829b0093f63cb93e24345",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5",
+    "dev": 16777234,
+    "ino": 536643007,
+    "uid": 501,
+    "mode": 16832
+  },
+  "baseSource": {
+    "bytes": 34434,
+    "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c"
+  },
+  "sourcePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/menu-native-content.mm",
+    "bytes": 36891,
+    "sha256": "282e3cb385eb0e2947df4caed3e1a687fdeda71d46751781a00eedd7ce644aac",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536643009",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36891",
+      "mtimeNs": "1794140873414396833",
+      "ctimeNs": "1794140873414396833"
+    }
+  },
+  "sourceDiffPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/native-source.diff",
+    "bytes": 5248,
+    "sha256": "bec17ea06463731d1d9c78bc0160b0d9dc47136583e864ac6b513f602170d7bf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536643010",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5248",
+      "mtimeNs": "1794140873417018469",
+      "ctimeNs": "1794140873417018469"
+    }
+  },
+  "sourceChanges": [
+    "diagnostic readback accessor with nil image encoded as JSON null",
+    "independent compile-time title and image omission switches apply only in button:widthAlreadySet: when widthAlreadySet is true",
+    "artwork is prepared in every arm before image assignment",
+    "no button-before-menu branch; production menu-before-button order retained"
+  ],
+  "variants": {
+    "control": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/control/menu-native.node",
+      "bytes": 611616,
+      "sha256": "374c4e19fa41fe0f218f9e557d5c710a03797afd92ed7867ae1a9c9301576c5f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536643018",
+        "uid": "501",
+        "mode": "33261",
+        "size": "611616",
+        "mtimeNs": "1794140876568186059",
+        "ctimeNs": "1794140876568237516"
+      },
+      "className": "TockTeamNativeTailFourArmControl",
+      "omitTitle": 0,
+      "omitImage": 0
+    },
+    "title-only": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/title-only/menu-native.node",
+      "bytes": 611728,
+      "sha256": "a58fea426f6f98d3af897e7ef61d1d54016ce32e9bf137cf4de0bff23c60625a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536643028",
+        "uid": "501",
+        "mode": "33261",
+        "size": "611728",
+        "mtimeNs": "1794140879578332014",
+        "ctimeNs": "1794140879578386138"
+      },
+      "className": "TockTeamNativeTailFourArmTitleOnly",
+      "omitTitle": 0,
+      "omitImage": 1
+    },
+    "image-only": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/image-only/menu-native.node",
+      "bytes": 611728,
+      "sha256": "889d99bc5b4cd3a7f68acddcb4418782868a964d9dbeedc7a37386c5c7719a0a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536643036",
+        "uid": "501",
+        "mode": "33261",
+        "size": "611728",
+        "mtimeNs": "1794140882643580186",
+        "ctimeNs": "1794140882643636852"
+      },
+      "className": "TockTeamNativeTailFourArmImageOnly",
+      "omitTitle": 1,
+      "omitImage": 0
+    },
+    "blank": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/blank/menu-native.node",
+      "bytes": 611520,
+      "sha256": "72ff005a5ecd01f3b3aaf2fef9464f24e1e1ec956d7eb17ebce9afa86fcc98e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536643043",
+        "uid": "501",
+        "mode": "33261",
+        "size": "611520",
+        "mtimeNs": "1794140885541392791",
+        "ctimeNs": "1794140885541447457"
+      },
+      "className": "TockTeamNativeTailFourArmBlank",
+      "omitTitle": 1,
+      "omitImage": 1
+    }
+  },
+  "operations": [
+    {
+      "label": "compile-control",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailFourArmControl",
+        "-DTT_PROBE_OMIT_TITLE=0",
+        "-DTT_PROBE_OMIT_IMAGE=0",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/control/menu-native.node"
+      ],
+      "pid": 84223,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-control",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/control/menu-native.node"
+      ],
+      "pid": 84231,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/control/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-control",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/control/menu-native.node"
+      ],
+      "pid": 84236,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-control",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/control/menu-native.node"
+      ],
+      "pid": 84241,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    },
+    {
+      "label": "compile-title-only",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailFourArmTitleOnly",
+        "-DTT_PROBE_OMIT_TITLE=0",
+        "-DTT_PROBE_OMIT_IMAGE=1",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/title-only/menu-native.node"
+      ],
+      "pid": 84246,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-title-only",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/title-only/menu-native.node"
+      ],
+      "pid": 84265,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/title-only/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-title-only",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/title-only/menu-native.node"
+      ],
+      "pid": 84270,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-title-only",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/title-only/menu-native.node"
+      ],
+      "pid": 84275,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    },
+    {
+      "label": "compile-image-only",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailFourArmImageOnly",
+        "-DTT_PROBE_OMIT_TITLE=1",
+        "-DTT_PROBE_OMIT_IMAGE=0",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/image-only/menu-native.node"
+      ],
+      "pid": 84280,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-image-only",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/image-only/menu-native.node"
+      ],
+      "pid": 84287,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/image-only/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-image-only",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/image-only/menu-native.node"
+      ],
+      "pid": 84292,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-image-only",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/image-only/menu-native.node"
+      ],
+      "pid": 84297,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    },
+    {
+      "label": "compile-blank",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailFourArmBlank",
+        "-DTT_PROBE_OMIT_TITLE=1",
+        "-DTT_PROBE_OMIT_IMAGE=1",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/blank/menu-native.node"
+      ],
+      "pid": 84302,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-blank",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/blank/menu-native.node"
+      ],
+      "pid": 84309,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/blank/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-blank",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/blank/menu-native.node"
+      ],
+      "pid": 84314,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-blank",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/blank/menu-native.node"
+      ],
+      "pid": 84319,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    }
+  ],
+  "menuOrder": "attach menu then configure button in all four variants",
+  "nativeLoaded": false,
+  "productWritten": false
+}

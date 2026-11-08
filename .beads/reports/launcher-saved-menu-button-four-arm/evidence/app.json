@@ -1,0 +1,1442 @@
+{
+  "startedAt": "2026-11-08T12:44:01.106Z",
+  "sourceRevision": "13775f99be94f80df9f2259670b68d75679b2899",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-96COiW",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/result.json",
+    "sha256": "582fd6a7fcb11d8d7c38904fdf1406ca4f718940fedc743b2d5a6c566d208dc5",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "e3a004aa5f2718267932e3e37d17bfac7ede0e4d02c5a49d76ebc312563f5b90",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "73626d9d5b3c8a4bb29b93a09d49e3733e8964ab78d4b380e36c330fb31c427b",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102074952
+    }
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 88646,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=53180",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-96COiW/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-08T12:44:31.619Z",
+        "focusReadyAfterMs": 757,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Saved-menu restore scene"
+      },
+      "afterSavedMenuRestore": {
+        "checkpoint": "after-saved-menu-restore",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "cleanQuit": true,
+      "output": "\nDebugger listening on ws://127.0.0.1:53181/23dc5f9a-f3da-4889-9b92-af171bd8a6b7\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:53181/23dc5f9a-f3da-4889-9b92-af171bd8a6b7\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:53180/devtools/browser/dfaaecc0-0a51-487e-96f5-f79100d8634c\nDebugger attached.\nDebugger ending on ws://127.0.0.1:53181/23dc5f9a-f3da-4889-9b92-af171bd8a6b7\nFor help, see: https://nodejs.org/en/docs/inspector\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111345:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:111449:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+      "placement": {
+        "armedBeforeWindows": true,
+        "windows": [
+          {
+            "id": 1,
+            "visibleBeforePlacement": false,
+            "focusable": false,
+            "primaryDisplayId": 1,
+            "displayId": 1,
+            "bounds": {
+              "x": 0,
+              "y": 33,
+              "width": 1280,
+              "height": 840
+            },
+            "readyToShow": true,
+            "showAttempt": {
+              "method": "showInactive",
+              "requestedMethod": "showInactive",
+              "visibleAfterReturn": true,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "firstShow": {
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              }
+            },
+            "closed": true
+          }
+        ]
+      },
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-08T12:44:01.145Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-08T12:44:01.174Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-08T12:44:31.590Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-08T12:44:39.287Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0004.json"
+    },
+    {
+      "phase": "saved-menu-restore",
+      "sequence": 5,
+      "recordedAt": "2026-11-08T12:44:39.315Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0005.json"
+    },
+    {
+      "phase": "launch-1-quitting",
+      "sequence": 6,
+      "recordedAt": "2026-11-08T12:44:56.071Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0006.json"
+    },
+    {
+      "phase": "launch-1-stopped",
+      "sequence": 7,
+      "recordedAt": "2026-11-08T12:44:56.308Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 8,
+      "recordedAt": "2026-11-08T12:44:56.367Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 9,
+      "recordedAt": "2026-11-08T12:44:56.423Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 10,
+      "recordedAt": "2026-11-08T12:44:56.495Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0010.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 11,
+      "recordedAt": "2026-11-08T12:44:56.508Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0011.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 12,
+      "recordedAt": "2026-11-08T12:45:29.965Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/proof-phase-0012.json"
+    }
+  ],
+  "savedMenuRestore": {
+    "succeeded": true,
+    "pid": 88646,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "sha256": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+    "moduleSha256": "a22a1b29dc6c8a7df9283882d3aafb4a3016756ee8681ea31ac671c12a5f101c",
+    "arch": "arm64",
+    "platform": "darwin",
+    "type": "browser",
+    "versions": {
+      "node": "24.15.0",
+      "acorn": "8.16.0",
+      "ada": "3.4.4",
+      "amaro": "1.1.8",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.3.1",
+      "merve": "1.2.2",
+      "modules": "146",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.0",
+      "openssl": "0.0.0",
+      "simdjson": "4.5.0",
+      "simdutf": "7.7.0",
+      "sqlite": "3.51.3",
+      "tz": "2025c",
+      "undici": "7.24.4",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "14.8.178.22-electron.0",
+      "zlib": "1.3.2.1-motley",
+      "zstd": "1.6.0",
+      "electron": "42.3.0",
+      "chrome": "148.0.7778.180"
+    },
+    "abiVersion": 6,
+    "appProfileHadNoInstallationMarkers": true,
+    "result": {
+      "restored": true,
+      "mode": "cold-native-button-content-four-arm",
+      "metrics": [
+        {
+          "pass": 1,
+          "mode": "control",
+          "publicationMs": 113.71750000000065,
+          "throughFirstTickMs": 216.6072920000006,
+          "longestGapThroughWindowMs": 216.6072920000006,
+          "throughWindowCpuMs": 391.306,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 102.88979199999994,
+            "firstTickCpuMs": 92.32,
+            "windowElapsedMs": 500.5482499999998,
+            "windowCpuMs": 290.937,
+            "callbackCount": 32,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 102.88979199999994,
+              "durationMs": 102.88979199999994
+            },
+            "maxLaterGap": {
+              "startMs": 102.88979199999994,
+              "endMs": 166.26837499999965,
+              "durationMs": 63.37858299999971
+            }
+          },
+          "closeMs": 24.988624999999956,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 2,
+          "mode": "title-only",
+          "publicationMs": 119.59637500000099,
+          "throughFirstTickMs": 252.04812500000116,
+          "longestGapThroughWindowMs": 252.04812500000116,
+          "throughWindowCpuMs": 342.664,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 132.45175000000017,
+            "firstTickCpuMs": 111.604,
+            "windowElapsedMs": 500.4578339999989,
+            "windowCpuMs": 255.508,
+            "callbackCount": 36,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 132.45175000000017,
+              "durationMs": 132.45175000000017
+            },
+            "maxLaterGap": {
+              "startMs": 346.5412919999999,
+              "endMs": 367.354374999999,
+              "durationMs": 20.813082999999097
+            }
+          },
+          "closeMs": 22.74920799999927,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 3,
+          "mode": "blank",
+          "publicationMs": 87.89149999999972,
+          "throughFirstTickMs": 175.41916700000002,
+          "longestGapThroughWindowMs": 175.41916700000002,
+          "throughWindowCpuMs": 315.623,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 87.52766700000029,
+            "firstTickCpuMs": 76.015,
+            "windowElapsedMs": 500.3774590000012,
+            "windowCpuMs": 236.207,
+            "callbackCount": 41,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 87.52766700000029,
+              "durationMs": 87.52766700000029
+            },
+            "maxLaterGap": {
+              "startMs": 87.52766700000029,
+              "endMs": 104.18775000000096,
+              "durationMs": 16.660083000000668
+            }
+          },
+          "closeMs": 22.797709000000395,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 4,
+          "mode": "image-only",
+          "publicationMs": 89.79891599999974,
+          "throughFirstTickMs": 202.2796249999992,
+          "longestGapThroughWindowMs": 202.2796249999992,
+          "throughWindowCpuMs": 351.73,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 112.48070899999948,
+            "firstTickCpuMs": 97.183,
+            "windowElapsedMs": 500.92162500000086,
+            "windowCpuMs": 270.425,
+            "callbackCount": 31,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 112.48070899999948,
+              "durationMs": 112.48070899999948
+            },
+            "maxLaterGap": {
+              "startMs": 375.3870420000003,
+              "endMs": 417.3730420000011,
+              "durationMs": 41.986000000000786
+            }
+          },
+          "closeMs": 24.304333000000042,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 5,
+          "mode": "title-only",
+          "publicationMs": 93.96904199999881,
+          "throughFirstTickMs": 186.9248749999988,
+          "longestGapThroughWindowMs": 186.9248749999988,
+          "throughWindowCpuMs": 347.971,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 92.95583299999998,
+            "firstTickCpuMs": 82.846,
+            "windowElapsedMs": 501.33266600000024,
+            "windowCpuMs": 263.36,
+            "callbackCount": 36,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 92.95583299999998,
+              "durationMs": 92.95583299999998
+            },
+            "maxLaterGap": {
+              "startMs": 92.95583299999998,
+              "endMs": 117.93608300000051,
+              "durationMs": 24.980250000000524
+            }
+          },
+          "closeMs": 22.853917000000365,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 6,
+          "mode": "image-only",
+          "publicationMs": 92.92720800000097,
+          "throughFirstTickMs": 202.9833749999998,
+          "longestGapThroughWindowMs": 202.9833749999998,
+          "throughWindowCpuMs": 361.114,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 110.05616699999882,
+            "firstTickCpuMs": 96.342,
+            "windowElapsedMs": 501.08066699999836,
+            "windowCpuMs": 276.881,
+            "callbackCount": 31,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 110.05616699999882,
+              "durationMs": 110.05616699999882
+            },
+            "maxLaterGap": {
+              "startMs": 375.7680419999997,
+              "endMs": 422.2791669999988,
+              "durationMs": 46.51112499999908
+            }
+          },
+          "closeMs": 24.043707999999242,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 7,
+          "mode": "control",
+          "publicationMs": 97.02737499999967,
+          "throughFirstTickMs": 192.20983399999932,
+          "longestGapThroughWindowMs": 192.20983399999932,
+          "throughWindowCpuMs": 262.237,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 95.18245899999965,
+            "firstTickCpuMs": 84.367,
+            "windowElapsedMs": 500.8903339999997,
+            "windowCpuMs": 173.735,
+            "callbackCount": 35,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 95.18245899999965,
+              "durationMs": 95.18245899999965
+            },
+            "maxLaterGap": {
+              "startMs": 95.18245899999965,
+              "endMs": 183.8784169999999,
+              "durationMs": 88.69595800000025
+            }
+          },
+          "closeMs": 16.869000000000597,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 8,
+          "mode": "blank",
+          "publicationMs": 95.16020800000115,
+          "throughFirstTickMs": 109.12320800000089,
+          "longestGapThroughWindowMs": 109.12320800000089,
+          "throughWindowCpuMs": 322.955,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 13.962999999999738,
+            "firstTickCpuMs": 12.391,
+            "windowElapsedMs": 500.7534999999989,
+            "windowCpuMs": 245.882,
+            "callbackCount": 35,
+            "maxPostPublicationGap": {
+              "startMs": 180.99112500000047,
+              "endMs": 218.61833399999887,
+              "durationMs": 37.6272089999984
+            },
+            "maxLaterGap": {
+              "startMs": 180.99112500000047,
+              "endMs": 218.61833399999887,
+              "durationMs": 37.6272089999984
+            }
+          },
+          "closeMs": 22.955292000002373,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 9,
+          "mode": "image-only",
+          "publicationMs": 85.79612499999712,
+          "throughFirstTickMs": 115.2679169999974,
+          "longestGapThroughWindowMs": 115.2679169999974,
+          "throughWindowCpuMs": 343.393,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 29.471792000000278,
+            "firstTickCpuMs": 13.015,
+            "windowElapsedMs": 500.0871670000015,
+            "windowCpuMs": 270.939,
+            "callbackCount": 31,
+            "maxPostPublicationGap": {
+              "startMs": 224.59808300000077,
+              "endMs": 308.21162500000355,
+              "durationMs": 83.61354200000278
+            },
+            "maxLaterGap": {
+              "startMs": 224.59808300000077,
+              "endMs": 308.21162500000355,
+              "durationMs": 83.61354200000278
+            }
+          },
+          "closeMs": 24.113334000001487,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 10,
+          "mode": "blank",
+          "publicationMs": 121.24729200000002,
+          "throughFirstTickMs": 207.50125000000116,
+          "longestGapThroughWindowMs": 207.50125000000116,
+          "throughWindowCpuMs": 370.3,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 86.25395800000115,
+            "firstTickCpuMs": 74.286,
+            "windowElapsedMs": 501.8297500000008,
+            "windowCpuMs": 285.559,
+            "callbackCount": 32,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 86.25395800000115,
+              "durationMs": 86.25395800000115
+            },
+            "maxLaterGap": {
+              "startMs": 86.25395800000115,
+              "endMs": 111.18129200000112,
+              "durationMs": 24.927333999999973
+            }
+          },
+          "closeMs": 22.12566700000025,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 11,
+          "mode": "title-only",
+          "publicationMs": 124.39979200000016,
+          "throughFirstTickMs": 297.8457500000004,
+          "longestGapThroughWindowMs": 297.8457500000004,
+          "throughWindowCpuMs": 395.808,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 173.44595800000025,
+            "firstTickCpuMs": 151.867,
+            "windowElapsedMs": 501.03129199999967,
+            "windowCpuMs": 306.154,
+            "callbackCount": 27,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 173.44595800000025,
+              "durationMs": 173.44595800000025
+            },
+            "maxLaterGap": {
+              "startMs": 407.41858299999876,
+              "endMs": 436.20874999999796,
+              "durationMs": 28.7901669999992
+            }
+          },
+          "closeMs": 24.953583999998955,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 12,
+          "mode": "control",
+          "publicationMs": 96.53195799999958,
+          "throughFirstTickMs": 326.97620800000004,
+          "longestGapThroughWindowMs": 326.97620800000004,
+          "throughWindowCpuMs": 424.084,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 230.44425000000047,
+            "firstTickCpuMs": 205.673,
+            "windowElapsedMs": 505.44454199999745,
+            "windowCpuMs": 336.884,
+            "callbackCount": 23,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 230.44425000000047,
+              "durationMs": 230.44425000000047
+            },
+            "maxLaterGap": {
+              "startMs": 426.2204579999998,
+              "endMs": 449.877457999999,
+              "durationMs": 23.656999999999243
+            }
+          },
+          "closeMs": 24.924833000000945,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 13,
+          "mode": "blank",
+          "publicationMs": 87.67791600000055,
+          "throughFirstTickMs": 244.60945800000263,
+          "longestGapThroughWindowMs": 244.60945800000263,
+          "throughWindowCpuMs": 347.066,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 156.93154200000208,
+            "firstTickCpuMs": 118.666,
+            "windowElapsedMs": 500.60112500000105,
+            "windowCpuMs": 267.701,
+            "callbackCount": 28,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 156.93154200000208,
+              "durationMs": 156.93154200000208
+            },
+            "maxLaterGap": {
+              "startMs": 401.81537500000195,
+              "endMs": 422.92995900000096,
+              "durationMs": 21.114583999999013
+            }
+          },
+          "closeMs": 25.750040999999328,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 14,
+          "mode": "control",
+          "publicationMs": 92.82104199999958,
+          "throughFirstTickMs": 107.07133299999987,
+          "longestGapThroughWindowMs": 293.03587499999776,
+          "throughWindowCpuMs": 402.792,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 14.250291000000288,
+            "firstTickCpuMs": 13.694,
+            "windowElapsedMs": 501.68991599999936,
+            "windowCpuMs": 320.192,
+            "callbackCount": 19,
+            "maxPostPublicationGap": {
+              "startMs": 164.00766600000134,
+              "endMs": 457.0435409999991,
+              "durationMs": 293.03587499999776
+            },
+            "maxLaterGap": {
+              "startMs": 164.00766600000134,
+              "endMs": 457.0435409999991,
+              "durationMs": 293.03587499999776
+            }
+          },
+          "closeMs": 22.5704590000023,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 15,
+          "mode": "image-only",
+          "publicationMs": 126.68595800000185,
+          "throughFirstTickMs": 179.55487500000163,
+          "longestGapThroughWindowMs": 179.55487500000163,
+          "throughWindowCpuMs": 156.151,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 52.86891699999978,
+            "firstTickCpuMs": 44.612,
+            "windowElapsedMs": 501.2688339999986,
+            "windowCpuMs": 66.584,
+            "callbackCount": 48,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 52.86891699999978,
+              "durationMs": 52.86891699999978
+            },
+            "maxLaterGap": {
+              "startMs": 63.20012499999939,
+              "endMs": 76.09691699999894,
+              "durationMs": 12.89679199999955
+            }
+          },
+          "closeMs": 16.523291999998037,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        },
+        {
+          "pass": 16,
+          "mode": "title-only",
+          "publicationMs": 104.5400840000002,
+          "throughFirstTickMs": 260.6915000000008,
+          "longestGapThroughWindowMs": 260.6915000000008,
+          "throughWindowCpuMs": 388.851,
+          "observation": {
+            "durationMs": 500,
+            "stepMs": 8,
+            "firstTickMs": 156.1514160000006,
+            "firstTickCpuMs": 119.613,
+            "windowElapsedMs": 501.6412500000006,
+            "windowCpuMs": 296.38,
+            "callbackCount": 28,
+            "maxPostPublicationGap": {
+              "startMs": 0,
+              "endMs": 156.1514160000006,
+              "durationMs": 156.1514160000006
+            },
+            "maxLaterGap": {
+              "startMs": 156.1514160000006,
+              "endMs": 187.5160410000026,
+              "durationMs": 31.36462500000198
+            }
+          },
+          "closeMs": 23.44916699999885,
+          "count": 64,
+          "matchingWires": 64,
+          "closed": 64,
+          "callbacks": {
+            "click": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          }
+        }
+      ],
+      "readbacks": {
+        "count": 1024,
+        "matchStructure": true,
+        "fieldsMatchTreatment": true,
+        "controlMatchPrior": true,
+        "sha256": "e3c61d97eed6a7b365ac7c98d4070ba895bbf9bcf385cf9d03c9eed63ea09e34"
+      },
+      "wires": [
+        [
+          "Saved benchmark-005",
+          "5d1cc911241a897051c4c90b01786d2e663ab507e02141636925af17cfb196d3"
+        ],
+        [
+          "Saved benchmark-062",
+          "18c4072a93862bfe98fc88f09b19aa78c0b3f19c44d37e0d6951519bf98852db"
+        ],
+        [
+          "Saved benchmark-027",
+          "285ec3c0ff1e89be6ca3adb37268461f05efc6bda075dd7e5124293d946fba6b"
+        ],
+        [
+          "Saved benchmark-006",
+          "677cb01797c3468014c40a00526375a3eb8b0f9e82ba17d7721047248b2ab844"
+        ],
+        [
+          "Saved benchmark-016",
+          "cd73f2cc6254a46866d8339bc81c3d8bb6bbd037721c008c13a076189855804e"
+        ],
+        [
+          "Saved benchmark-034",
+          "0bf17546c293685f9978cf8d8b05e0307222cfea36f56525eebbed2ce8004f80"
+        ],
+        [
+          "Saved benchmark-059",
+          "631007a773faa33c6c3cc48f17400f1be9b8fb08587923efac533ee87ddf67bd"
+        ],
+        [
+          "Saved benchmark-057",
+          "552fc7bf458b71520828b94ac01e35357deb237d76718fc8e9db5ab5e2c856e5"
+        ],
+        [
+          "Saved benchmark-047",
+          "3e74bb31284b99c1eae457d3f7dfc12a98b2ebee96afb5c769b323f74e8312ad"
+        ],
+        [
+          "Saved benchmark-051",
+          "98e7c422265ba4e2331d8d1f1d738d7db54643476849fbea6856304c1cb4e20c"
+        ],
+        [
+          "Saved benchmark-003",
+          "9fb06a2abff3fa5f84772e479a6ee040bedee1cc320fa00ac6a8dafdbd1c58ac"
+        ],
+        [
+          "Saved benchmark-040",
+          "8f0381e11282738724594cfc69abfa7a7b4ef0ed8580e01e25b6cc464ae8e3d7"
+        ],
+        [
+          "Saved benchmark-028",
+          "79cb42ed0534eb2e6ec7b504e438ecd1ab3b1bd4de7d0e00bb8f8a178bef6941"
+        ],
+        [
+          "Saved benchmark-036",
+          "36096fcda4bf28d99d3566c095e13baeef172b1994ad4877c7e7a9cc2837996c"
+        ],
+        [
+          "Saved benchmark-007",
+          "47145b4b88c9bd8659a3c2f5957773142bb939e96bed734c50592469740f27b1"
+        ],
+        [
+          "Saved benchmark-063",
+          "984519847a58d2fa16a5db7b6e82d7c0eb7ed3d0166fe1525048173017ae0ac2"
+        ],
+        [
+          "Saved benchmark-046",
+          "55d54a81694a184c6bc10bba251469d7d929376b113938ba64505fe2bc93e818"
+        ],
+        [
+          "Saved benchmark-043",
+          "bfaffd123a4bcb490a25178ed6727e1ad1d0594e828b663309307d293a10e0f2"
+        ],
+        [
+          "Saved benchmark-018",
+          "73170c167b6a367402d47f903fde397c851632864851b35eb7e2f9517b1cee83"
+        ],
+        [
+          "Saved benchmark-041",
+          "6fc2f0909cdb3840445a8651c44cf379abcfd66543f637ee24180579da49d4b9"
+        ],
+        [
+          "Saved benchmark-030",
+          "a9e3402c56be5393b2721e3f13d300d0c2fce79dbf5f59e1e2cfe995fa9dee58"
+        ],
+        [
+          "Saved benchmark-035",
+          "281fb696b6e685ba95d4e41f2ed02912b0ad7628ed3268f1989a4bc00322d50d"
+        ],
+        [
+          "Saved benchmark-009",
+          "87050778a5768633f3214b6deee077174f41a713fe73282f2d8bc62b55483df4"
+        ],
+        [
+          "Saved benchmark-021",
+          "b6c4ce697856318f05c87e583280f12803cf629c8ea013131eb6416d1106e409"
+        ],
+        [
+          "Saved benchmark-012",
+          "31abea8c0e2fa5dea751fb874e701f6e1bf2bd3a338577656e1dd0942288b934"
+        ],
+        [
+          "Saved benchmark-017",
+          "d2e67afc2aeb80eee8047671063073130b269ad45f228199f61cb40686c21e7e"
+        ],
+        [
+          "Saved benchmark-058",
+          "6a5f8af98e927f372ed3e3ab6882f61d69a08e76c32429a900fbf43fce90033f"
+        ],
+        [
+          "Saved benchmark-037",
+          "b5ba3009ed7a19b2b9ef2d051125626eed1adde36332842d215f7b84fbe26d4b"
+        ],
+        [
+          "Saved benchmark-026",
+          "aa7cffefda31fd29423ee390b2efaa222cd181230f247c10968d750e2a0b78f8"
+        ],
+        [
+          "Saved benchmark-008",
+          "d368be80c2a2d3fe0fae8c818cc430af3f0dd75c801d09272d6143a7661e01c4"
+        ],
+        [
+          "Saved benchmark-000",
+          "84d745b13ccaa6672034821b607759217c8c5f3d48c318dac124eb27c9fae6a8"
+        ],
+        [
+          "Saved benchmark-049",
+          "ffa14e7f5196de1d4d6d704385fea0b751a7962a3fc872789f4eaa2082175b7f"
+        ],
+        [
+          "Saved benchmark-045",
+          "0a732be828122e6317bb84c5f2c976488a7efa587b7d7b18c823cf6e94ad8d74"
+        ],
+        [
+          "Saved benchmark-056",
+          "38c42b425b9cd6bf1135e91d8cfaf7e0fbdcdd156cece9817aba5bdc6d99550e"
+        ],
+        [
+          "Saved benchmark-038",
+          "32feb91f4e25acf2f240bd55f3f7498fc681689e83ee40f9dee17da024320f2e"
+        ],
+        [
+          "Saved benchmark-004",
+          "0b317610b79c420326f9dda95353f48bdfba98737d12a45036fc4b6f97122333"
+        ],
+        [
+          "Saved benchmark-032",
+          "a39c099df03ac658bef01db1367d48201a563bb912d9444fd9dcd2b320084fa5"
+        ],
+        [
+          "Saved benchmark-033",
+          "c35fd9a4aaff59c4f45f4b8846f8731774973443797cd2c268616d4129d2c52e"
+        ],
+        [
+          "Saved benchmark-019",
+          "90a517cae659518c7350bb565aeab33698b84d61a2cda355b3a9f6f5e5a7e8d7"
+        ],
+        [
+          "Saved benchmark-023",
+          "11cd6127a1f85234698ee1f0724dcf83ce839db1020b0040fc60a54091fbc549"
+        ],
+        [
+          "Saved benchmark-029",
+          "d6b0c2b0f846b7f0080a8a1f36cdd4343707ea5450de063069dc4966a0c6160c"
+        ],
+        [
+          "Saved benchmark-048",
+          "c91f19d3e84fc2212c8b037c6f478422fe619b2888e315f971147119155570e2"
+        ],
+        [
+          "Saved benchmark-050",
+          "443b3ea209656107699176dd72f5e1ced3c0e87a122104502d8db9303a366e88"
+        ],
+        [
+          "Saved benchmark-001",
+          "37383d504b80e0ed51258039f1a212d3ac4e7c10329e1152c92315eb20dd4fad"
+        ],
+        [
+          "Saved benchmark-025",
+          "701dcdd4f41fd6af9b9665bb7b12ba75d77cb124cd6b660d3d8af729fec39eaa"
+        ],
+        [
+          "Saved benchmark-011",
+          "2f68b989be501b7f8f41b1fb62486420f051fd345c0c68b50c1d69dc3b17c4b2"
+        ],
+        [
+          "Saved benchmark-054",
+          "8b3340fe0d60e5c5ea2dc88fd6da4c5e151f8e4c8fa064802b6238a377bd1666"
+        ],
+        [
+          "Saved benchmark-060",
+          "d8862dc758baa0c37e940e6c30f8c6d716c637bda52080fcd1a9875bb9592150"
+        ],
+        [
+          "Saved benchmark-061",
+          "b57ce424fe0c8954fb92a0ad193c7b2466e5b9d4b8be3f0da34475724bf174a0"
+        ],
+        [
+          "Saved benchmark-022",
+          "b78f8157d83892a1e0a9f68f3df1484f5420ac606e625acd5d33f8cdfdc95589"
+        ],
+        [
+          "Saved benchmark-042",
+          "31583d98f49b96a4d88d548d0014aa0309ee9568cce1e434ca1ae1a8bfff303f"
+        ],
+        [
+          "Saved benchmark-055",
+          "9e8d56572b245327843879fb797feb20eaacd64edabea0c256964db534e22107"
+        ],
+        [
+          "Saved benchmark-010",
+          "b513722049464bdc99c15afbed10c533196b0690b513a78bc2d3cc1e48af44e7"
+        ],
+        [
+          "Saved benchmark-020",
+          "91d4e96f66e253e842d4f90b5559734e45ce4f7e352834511fe0de8b2908dc81"
+        ],
+        [
+          "Saved benchmark-015",
+          "8b68d880afed81b56a51079a8ad8508c500f194d1c48ad624b7693ec78e2467d"
+        ],
+        [
+          "Saved benchmark-044",
+          "8fa6c9f597c026c17b89bc7dcfb75707b97f52346a54922176fe8e33db771397"
+        ],
+        [
+          "Saved benchmark-053",
+          "d4633114c02f10ae2f9fd0cbf6d860d17d532dc6fa648b166dae7813d1c15a9f"
+        ],
+        [
+          "Saved benchmark-024",
+          "768368eebe7a1f875043a01b06d279e86bbfa6f3942a6f30498084e4a2e1aaca"
+        ],
+        [
+          "Saved benchmark-013",
+          "c8b8971b0363afbc104934c78b19e74d3bf3403ca80029b00bdb931ecfd830a3"
+        ],
+        [
+          "Saved benchmark-052",
+          "a8ab85802604411dc7cb6e63bcd8182404db34a7d5b13c1ae1c07130400f9e62"
+        ],
+        [
+          "Saved benchmark-039",
+          "1a38250f907fbf9cf2304beb4299753fe1db597a2c9aab14318619195236dc71"
+        ],
+        [
+          "Saved benchmark-014",
+          "c4e7abed28f062cd04cafb1e18cad5a91cc4a896479ff4083aab9c031e85a6cf"
+        ],
+        [
+          "Saved benchmark-002",
+          "184641b1f7af961007f7ab02e0618c0ac06ec0dba63b579a9316d18b68f7e020"
+        ],
+        [
+          "Saved benchmark-031",
+          "b044ff424ed6b35751fec80d25e182ae26548a96b2c72fdb4045fb78b9580478"
+        ]
+      ],
+      "noFullRosterAuthentication": true
+    }
+  },
+  "processTree": [
+    {
+      "pid": 88646,
+      "parent": 88335,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:31 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 88656,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:32 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 88657,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:32 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 88660,
+      "parent": 88646,
+      "group": 88660,
+      "birth": "Sun Nov  8 20:44:32 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-96COiW/user-data/tmp/tockteam-trusted-raycast-pNJ1KN/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-96COiW/user-data/tmp/tockteam-trusted-raycast-pNJ1KN/child.mjs"
+    },
+    {
+      "pid": 88662,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:32 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-96COiW/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=53180 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780660463074 --launch-time-ticks=4361212198249 --shared-files --field-trial-handle=1718379636,r,15612711700962805030,12840775029029069245,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14453024801310053685,11348841431578460686,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=77"
+    },
+    {
+      "pid": 88666,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:32 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 88671,
+      "parent": 88646,
+      "group": 88671,
+      "birth": "Sun Nov  8 20:44:32 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 88683,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:33 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 88722,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:37 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-96COiW/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=53180 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780660463074 --launch-time-ticks=4361217443072 --shared-files --field-trial-handle=1718379636,r,15612711700962805030,12840775029029069245,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14453024801310053685,11348841431578460686,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=79"
+    },
+    {
+      "pid": 88809,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 88810,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 88811,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 88812,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 88813,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 88814,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 88966,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88967,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88968,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88969,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88970,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88971,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88972,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88973,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 88996,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-96COiW/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=53180 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780660463074 --launch-time-ticks=4361217882140 --shared-files --field-trial-handle=1718379636,r,15612711700962805030,12840775029029069245,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14453024801310053685,11348841431578460686,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=88"
+    },
+    {
+      "pid": 89105,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 89106,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 89108,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 89109,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 89241,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89242,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89243,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89244,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89245,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89246,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89247,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89248,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 89323,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89325,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89326,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89327,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89328,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89329,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89330,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89331,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:38 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 89406,
+      "parent": 88646,
+      "group": 88646,
+      "birth": "Sun Nov  8 20:44:39 2026",
+      "command": "(sips)"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-08T12:45:33.011Z"
+}

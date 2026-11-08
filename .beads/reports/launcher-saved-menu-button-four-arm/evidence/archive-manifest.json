@@ -1,0 +1,155 @@
+{
+  "schema": "saved-menu-button-four-arm-archive/v1",
+  "targetPath": "/Users/taowang/projects/tockteam/.beads/reports/launcher-saved-menu-button-four-arm",
+  "sourceRevision": "13775f99be94f80df9f2259670b68d75679b2899",
+  "signedProduct": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "verificationInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-button-four-arm-verification-01.json",
+    "bytes": 33967,
+    "sha256": "0c4090c29e2d43a0c4dd904d75810dc43e08a02dafcc24ee9a0ee49eafec59fc"
+  },
+  "verified": {
+    "scopeCodePins": 31,
+    "appSessions": 1,
+    "focusedWindowsAfterRestore": 0,
+    "moduleInventoryFiles": 3,
+    "moduleInventoryBytes": 403736,
+    "buildOperationsRetired": 16,
+    "addonVariants": {
+      "control": {
+        "bytes": 611616,
+        "sha256": "374c4e19fa41fe0f218f9e557d5c710a03797afd92ed7867ae1a9c9301576c5f",
+        "copied": false
+      },
+      "title-only": {
+        "bytes": 611728,
+        "sha256": "a58fea426f6f98d3af897e7ef61d1d54016ce32e9bf137cf4de0bff23c60625a",
+        "copied": false
+      },
+      "image-only": {
+        "bytes": 611728,
+        "sha256": "889d99bc5b4cd3a7f68acddcb4418782868a964d9dbeedc7a37386c5c7719a0a",
+        "copied": false
+      },
+      "blank": {
+        "bytes": 611520,
+        "sha256": "72ff005a5ecd01f3b3aaf2fef9464f24e1e1ec956d7eb17ebce9afa86fcc98e5",
+        "copied": false
+      }
+    },
+    "readbacks": 1024,
+    "passes": 16,
+    "protectedFiles": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/protected-files.json",
+      "bytes": 3689270,
+      "sha256": "14034f641cfa1890779cfc56deb3d981675691a8846028bcb1c0f91672c36592",
+      "fileCount": 15807,
+      "archivedList": false
+    }
+  },
+  "observation": {
+    "durationMs": 500,
+    "stepMs": 8,
+    "elapsedMinMs": 500.0871670000015,
+    "elapsedMaxMs": 505.44454199999745,
+    "cpuIncludesPrePublication": true
+  },
+  "rootDisposition": "pending parent archive review and cleanup",
+  "archivedFiles": [
+    {
+      "name": "app.json",
+      "sourcePath": "/private/tmp/raycast-packaged-desktop.noindex-96COiW/result.json",
+      "bytes": 48966,
+      "sha256": "bb4f63cdff4852ca696778eab1fe8448226333eed16a9d7043431b73f26a2496",
+      "parity": true
+    },
+    {
+      "name": "supervisor.json",
+      "sourcePath": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-button-four-arm-supervision.noindex-qsXlwu/supervisor-result.json",
+      "bytes": 14784,
+      "sha256": "66d8e02553a51ebd6c3a9aaeb0cade553c7a07542bab8b3a8294cef2b185d346",
+      "parity": true
+    },
+    {
+      "name": "scope.json",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-button-four-arm-scope-01.json",
+      "bytes": 25090,
+      "sha256": "accc153e202b5fd6b51abab20710012cb33fd5f9d1388b69026b1715b0e7fbf7",
+      "parity": true
+    },
+    {
+      "name": "verification.json",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-button-four-arm-verification-01.json",
+      "bytes": 33967,
+      "sha256": "0c4090c29e2d43a0c4dd904d75810dc43e08a02dafcc24ee9a0ee49eafec59fc",
+      "parity": true
+    },
+    {
+      "name": "module.json",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-button-four-arm-module-01.json",
+      "bytes": 54475,
+      "sha256": "1af5957ced7f06eba2821307e9b3870934e95bbc1ac11e176a3bdfddcbaad705",
+      "parity": true
+    },
+    {
+      "name": "module-inventory.json",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-button-four-arm-module-tree-01.json",
+      "bytes": 1962,
+      "sha256": "5bf0b0ac585b8413274ac61877c842a5522de9ca477bad506b5567e819d7f042",
+      "parity": true
+    },
+    {
+      "name": "entry.mjs",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-f601b738-ba9a-4a47-aee4-97f457beaeef.noindex/entry.mjs",
+      "bytes": 17251,
+      "sha256": "5ad78a3dd594f180a74d0a9c771424c883eb31a83314ecb6474f6bf75ea41f6d",
+      "parity": true
+    },
+    {
+      "name": "restore.mjs",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-f601b738-ba9a-4a47-aee4-97f457beaeef.noindex/restore.mjs",
+      "bytes": 332947,
+      "sha256": "a22a1b29dc6c8a7df9283882d3aafb4a3016756ee8681ea31ac671c12a5f101c",
+      "parity": true
+    },
+    {
+      "name": "metafile.json",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-f601b738-ba9a-4a47-aee4-97f457beaeef.noindex/metafile.json",
+      "bytes": 53538,
+      "sha256": "668f295851fc82e731d7c38ff43ac0a61fc59c7587dcf45d681b8b7d026fdbf2",
+      "parity": true
+    },
+    {
+      "name": "probe-build.json",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/result.json",
+      "bytes": 16487,
+      "sha256": "d72e73d83b40ed6e7d739491755abafa38b2723f869e009562474c81d39a4526",
+      "parity": true
+    },
+    {
+      "name": "native-source.diff",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/native-source.diff",
+      "bytes": 5248,
+      "sha256": "bec17ea06463731d1d9c78bc0160b0d9dc47136583e864ac6b513f602170d7bf",
+      "parity": true
+    },
+    {
+      "name": "native-source.mm",
+      "sourcePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-content-four-arm-probe-addons-01.noindex-unMjm5/menu-native-content.mm",
+      "bytes": 36891,
+      "sha256": "282e3cb385eb0e2947df4caed3e1a687fdeda71d46751781a00eedd7ce644aac",
+      "parity": true
+    },
+    {
+      "name": "native-source-base.mm",
+      "sourcePath": "git:5c5d55e09ee5a436019829b0093f63cb93e24345:src/user-raycast-menu-native.mm",
+      "bytes": 34434,
+      "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+      "parity": true
+    }
+  ],
+  "omitted": [
+    "Four native addon binaries, verified by hash and excluded from archive",
+    "Protected-files list, 3689270 bytes, represented by protected-files-pin.json"
+  ]
+}
