@@ -1,0 +1,105 @@
+{
+  "product": "5f4d5be5",
+  "head": "206197b2ac31bc8ee55a3b52fa0ecef60935760c",
+  "verified": true,
+  "closedAppSessions": 2,
+  "bundledChildren": 8,
+  "independentChildSamples": 6,
+  "retiredIdentities": 217,
+  "packageSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "archiveSha256": "9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6",
+  "nativeSha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+  "privateProfileEntries": 1383,
+  "profileSha256": "93e4f2639f8fddb9fd43f96d94f6934ba2a593aa3c38f77db0e061a6c039c2e9",
+  "protectedCount": 16127,
+  "protectedInventory": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AFQqHU/transition.noindex/protected-files.json",
+    "bytes": 3758017,
+    "sha256": "e7450334e55596863f13d4a1824a63082b82cba18ab068753a9717177a7a571e"
+  },
+  "captures": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AFQqHU/transition.noindex/unpublished/packaged-bundled-google-translate.png",
+      "bytes": 458856,
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+      "file": "packaged-bundled-google-translate.png",
+      "matchedHistorical": true,
+      "archived": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/packaged-bundled-google-translate.png"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AFQqHU/transition.noindex/unpublished/packaged-bundled-kaomoji.png",
+      "bytes": 460298,
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a",
+      "file": "packaged-bundled-kaomoji.png",
+      "matchedHistorical": false,
+      "archived": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/packaged-bundled-kaomoji.png"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AFQqHU/transition.noindex/unpublished/packaged-bundled-can-i-use.png",
+      "bytes": 706690,
+      "sha256": "f52df0af7bde591c9115ce3bec482395658ad38e42e08d8f4b517f37fbf613a8",
+      "file": "packaged-bundled-can-i-use.png",
+      "matchedHistorical": true,
+      "archived": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/packaged-bundled-can-i-use.png"
+    }
+  ],
+  "sourceBundleMatches": true,
+  "allAppsStopped": true,
+  "wholeGoalComplete": false,
+  "rawArchives": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/app.json",
+      "bytes": 87818,
+      "sha256": "87a096d6136bc6f84de79cdd4be424d3c28e77b574643b81463e00524fb1b83c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/supervisor.json",
+      "bytes": 45305,
+      "sha256": "39e3bfdd4913902b65c53b0be0fbf6d2086506be66911e09d2f9e4523c600364"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/scope.json",
+      "bytes": 20148,
+      "sha256": "ad6f4ac8c32817f24389ce8379d79b7cea850ef43e05bf952c6c3f4123bb3ea5"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/verification.json",
+      "bytes": 4417,
+      "sha256": "9f9f75e5ee94cd72cfe8e5e9d075e4df13e136901eb56951ffb6e51b7a017986"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/protected-files.json",
+      "bytes": 3758017,
+      "sha256": "e7450334e55596863f13d4a1824a63082b82cba18ab068753a9717177a7a571e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/worker-stdout.log",
+      "bytes": 506,
+      "sha256": "f4aa40753321eb463717378a57d2ee8bb02305ddb9795f4bf95e91815e62e466"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/packaged-bundled-google-translate.png",
+      "bytes": 458856,
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/packaged-bundled-kaomoji.png",
+      "bytes": 460298,
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/packaged-bundled-can-i-use.png",
+      "bytes": 706690,
+      "sha256": "f52df0af7bde591c9115ce3bec482395658ad38e42e08d8f4b517f37fbf613a8"
+    }
+  ],
+  "rootsRemoved": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AFQqHU",
+    "/Users/taowang/projects/tockteam/.cache/raycast-current-bundled-installed-supervision.noindex-FpEgWr"
+  ]
+}

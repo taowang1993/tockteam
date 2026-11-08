@@ -1,0 +1,158 @@
+{
+  "checkpoint": "206197b2ac31bc8ee55a3b52fa0ecef60935760c",
+  "product": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+  "archived": [
+    {
+      "name": "installed-result.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/result.json",
+      "bytes": 5598,
+      "sha256": "a112da212f749643c894db5917bd9ee919fa7710de824b989e1c3e04a00c4ea6"
+    },
+    {
+      "name": "postflight.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/verification.json",
+      "bytes": 4417,
+      "sha256": "9f9f75e5ee94cd72cfe8e5e9d075e4df13e136901eb56951ffb6e51b7a017986"
+    },
+    {
+      "name": "effect-guards.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/bundled-guard-comparison.json",
+      "bytes": 4675,
+      "sha256": "f26a67318465ec822f8b2dec41fbef471cc6cb36d42ba8fb8364ebc10d131b1d"
+    },
+    {
+      "name": "notice-retention.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/candidate-notice-audit.json",
+      "bytes": 11464,
+      "sha256": "0d038f6f721d8fec219eeb6dde9b83a5fe718d0bd68d992b6fe931a31c4b4572"
+    },
+    {
+      "name": "fixture-refusal.json",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/fixture-retry-result.json",
+      "bytes": 4478,
+      "sha256": "06da35d5b1b198552b63c488f19f97a084c5407c15670a605eac227790dedf50"
+    },
+    {
+      "name": "packaged-bundled-kaomoji.png",
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/installed-accepted/packaged-bundled-kaomoji.png",
+      "bytes": 460298,
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a"
+    }
+  ],
+  "localSourcePins": [
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/prepare-fixture.mjs",
+      "bytes": 10589,
+      "sha256": "ae545020fd539e050f6161443ed8165877cbca323a1156bd9bc712cd3d223030"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/proof-observation.mjs",
+      "bytes": 1611,
+      "sha256": "5e424fc71a7d02be564b3203afcfd784a4b033914a76341b67e1ac741c1d02bc"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/restore-admission.test.mjs",
+      "bytes": 2318,
+      "sha256": "47cda7e8e92732755fd11b271a03bb14fd8369e714992ec9f3b203055a8f16f0"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/restore-entry.mjs",
+      "bytes": 10892,
+      "sha256": "095fd2103a5872306ae5f2975fa2b3703d00a542dcb915f5fd94f2bd563a9af1"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/build-restore-modules.mjs",
+      "bytes": 8557,
+      "sha256": "2155db8c2d0113a58985604ee80e6d25eedd293c9356ea0fb3179cb2c400a3fb"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/run-pair.mjs",
+      "bytes": 21489,
+      "sha256": "d992a4c76252d65e767447eeac1bbc3fa291a0b326606cfdd6125d11ba311c7c"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/compare-installed-guards.mjs",
+      "bytes": 3407,
+      "sha256": "d773ed9b97391f84a4dc3d3f32973506ca75dbdcb3ae61d089aadf91b8583e2c"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/launch-bundled-candidate.mjs",
+      "bytes": 20740,
+      "sha256": "b908a66344658612eb8b5dd2447660cf3c60943d90e6481327afb6baf1d84de5"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/postflight-installed-candidate.mjs",
+      "bytes": 13334,
+      "sha256": "9efe38f132c1592e2a56745b2f442eae17a8205511191c8fbfcbece6a07fafbf"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/archive-installed-candidate.mjs",
+      "bytes": 9151,
+      "sha256": "741a9fca1412e45d672dc18c7d79b1c9067d456f141012c79bb9acbc4bf46b1e"
+    }
+  ],
+  "installedProof": {
+    "appAndSupervisorExit": 0,
+    "outerWrapperExit": 1,
+    "readOnlyPostflightExit": 0,
+    "exactAppReceiptsArchived": true,
+    "screenshotReview": {
+      "viewed": 3,
+      "originalDimensions": [
+        3024,
+        1898
+      ],
+      "matchedEarlier": 2
+    }
+  },
+  "tests": {
+    "node": ".stage/node-runtime/bin/node",
+    "testArgs": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=45000"
+    ],
+    "bundledArchiveNewDigestRed": {
+      "pass": 0,
+      "fail": 1
+    },
+    "firstBatch": {
+      "pass": 83,
+      "files": [
+        "tests/raycast-packaged-desktop-proof.test.ts",
+        "tests/trusted-raycast-installed-readiness.test.ts",
+        "tests/trusted-raycast-can-i-use-command.test.ts"
+      ]
+    },
+    "firstUse": {
+      "pass": 18,
+      "files": [
+        "tests/launcher-installed-first-use.test.ts"
+      ]
+    },
+    "typecheck": {
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exitCode": 0
+    },
+    "fixtureAdmissionBehaviorRed": {
+      "pass": 0,
+      "fail": 4
+    },
+    "fixtureAdmissionGreen": {
+      "pass": 7,
+      "fail": 0
+    }
+  },
+  "terminalExecSessions": {
+    "fixture": 79526,
+    "focused": 17469,
+    "typecheck": 17345,
+    "installed": 99093
+  },
+  "wholeGoalComplete": false
+}

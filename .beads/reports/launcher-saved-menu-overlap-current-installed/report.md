@@ -1,0 +1,19 @@
+# Bundled Commands in the Signed Menu-Overlap App
+
+The exact signed **5f4d5be5** macOS app passed all three bundled-command checks from one disposable **Applications** copy over two launches. The proof runner at **206197b2** admits that archive after matching the four compiled effect-guard sections, the three bundled artifacts and preload to the reviewed package. The new archive check first failed at admission and then passed. All 101 focused checks and TypeScript passed. [Effect Guards](effect-guards.json) · [Verification](verification.json)
+
+| Command | Boot and Render | Action and Effect | Restart |
+| --- | --- | --- | --- |
+| **Translate** | Opened directly and on warm reopen. The translation input stayed empty. | Saved the **Auto-Detect → French** language set using Launcher. | The saved language set was still available. |
+| **Search Kaomoji** | Opened directly, reopened warm and found **Upside Down Lenny**. | **Copy to Clipboard** reached the guard and left command state intact. | The disabled command offered setup. |
+| **Can I Use** | Rendered all 14 **Node.textContent** browser rows and reopened warm. | Saved `chrome 100`, reached the **Open in Browser** guard and kept the query after **Back**. | The command opened directly and retained its preference. |
+
+The app and supervisor recorded normal exits. The outer wrapper returned exit 1 because the second launch's app census displayed a short process name. The independent supervisor retained the full executable and first argument for the same PID, birth time, parent and process group. The read-only postflight verified both launch identities and the original receipts without another app run. The app recorded all eight expected command children, and the supervisor sampled six. All 217 observed identities were absent, 16,127 protected files matched, and the private copy and backups were removed with all 1,383 profile entries preserved through removal. Both run roots retired after receipt archival. [Postflight](postflight.json) · [Installed Result](installed-result.json)
+
+All three original 3024 × 1898 captures were checked visually. Translate and Can I Use match the earlier captures byte for byte. [Translate](../launcher-current-bundled-installed/evidence/packaged-bundled-google-translate.png) · [Search Kaomoji](packaged-bundled-kaomoji.png) · [Can I Use](../launcher-current-bundled-installed/evidence/packaged-bundled-can-i-use.png)
+
+The signed archive retains the two root notices, all 47 dependency and supplemental notice files, the notice inventory and artwork provenance. The shipped CommonMark description still needs to reflect the bounded Markdown image support. [Notice Retention](notice-retention.json) · [Prior Installed Detail Proof](../launcher-packaged-detail-media-installed/report.md)
+
+The separate 64-menu fixture attempt refused during setup at **375,881,728 bytes free** (about **358 MiB**). Its **512 MiB** floor stayed in effect. Cleanup verified and removed the partial 25,158-file fixture. The attempt started zero apps and produced zero timing samples. Seven checks passed for the proof helper, including the new bounded in-Electron admission wait. The next full setup can reuse the retained descriptor cache policy in its isolated seed process, with ordinary I/O for both timing arms and the same resource limits. The earlier private Node profile verified the policy's custody and hook restoration. Its effect on memory remains unisolated. [Fixture Refusal](fixture-refusal.json) · [Descriptor Policy Evidence](../launcher-bulk-policy-full-profile/report.md)
+
+The current installed evidence covers the three bundled commands and the two guarded actions. The reviewed third-party command matrix remains tied to the earlier signed build. Coordinated source and installed acceptance, native and system behavior, live providers, accessibility, human checks, the notice correction and all four full AppKit timing observations remain open.

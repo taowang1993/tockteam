@@ -1,0 +1,135 @@
+{
+  "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl",
+  "startFree": 5454561280,
+  "startAvailable": 32837484544,
+  "terminalExit": 1,
+  "events": [
+    {
+      "phase": "fixture-started",
+      "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-af9467ff-064d-486f-9446-f5d6ae28bb70.noindex",
+      "owner": {
+        "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-af9467ff-064d-486f-9446-f5d6ae28bb70.noindex",
+        "dev": 16777234,
+        "ino": 541473299,
+        "uid": 501,
+        "mode": 16832
+      },
+      "pid": 86922
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 8
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 16
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 24
+    },
+    {
+      "phase": "fixture-seeding",
+      "elapsedMs": 45296,
+      "guardCalls": 7552,
+      "liveFiles": 11067
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 32
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 40
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 48
+    },
+    {
+      "phase": "fixture-seeding",
+      "elapsedMs": 90343,
+      "guardCalls": 14720,
+      "liveFiles": 21502
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 56
+    },
+    {
+      "event": "seed-progress",
+      "keyedInstallations": 64
+    },
+    {
+      "phase": "failed-fixture-retired",
+      "removal": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "6f4c993c67c6ea8f82cc77971fe41e6e6caf824a8ddf19395ecb9bd28ba0e387",
+        "files": 25158,
+        "directories": 265,
+        "bytes": 3287649816,
+        "symlinks": 0
+      }
+    },
+    {
+      "phase": "fixture-refused",
+      "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-af9467ff-064d-486f-9446-f5d6ae28bb70.noindex",
+      "failure": "Error: Snapshot resource boundary refused\n    at Object.check (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-resources.mjs:58:23)\n    at advance (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/prepare-fixture.mjs:121:15)\n    at ensureCurrent (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs:66:19)\n    at seedSavedRosterState (file:///Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs:127:7)\n    at async createFullSavedMenuFixture (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs:212:25)\n    at async file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-retry.noindex-M1CFnl/prepare-fixture.mjs:134:19",
+      "resource": {
+        "stage": "setup-work",
+        "availableMemory": 31134171136,
+        "constrainedMemory": 0,
+        "freeMemory": 375881728,
+        "totalMemory": 68719476736,
+        "rss": 434814976,
+        "heapTotal": 178323456,
+        "heapUsed": 42167120,
+        "external": 61886236,
+        "arrayBuffers": 51712704,
+        "diskFreeBytes": 355986702336,
+        "constrainedMemoryState": "unknown-zero",
+        "promiseObservation": "not-a-promise",
+        "passed": false,
+        "issues": "Free memory below 512 MiB"
+      }
+    }
+  ],
+  "admissionChecks": {
+    "before": 4,
+    "passedBefore": 0,
+    "after": 7,
+    "passedAfter": 7,
+    "appEvaluated": false
+  },
+  "lastSample": {
+    "stage": "setup-work",
+    "availableMemory": 31134171136,
+    "constrainedMemory": 0,
+    "freeMemory": 375881728,
+    "totalMemory": 68719476736,
+    "rss": 434814976,
+    "heapTotal": 178323456,
+    "heapUsed": 42167120,
+    "external": 61886236,
+    "arrayBuffers": 51712704,
+    "diskFreeBytes": 355986702336,
+    "constrainedMemoryState": "unknown-zero",
+    "promiseObservation": "not-a-promise",
+    "passed": false,
+    "issues": "Free memory below 512 MiB"
+  },
+  "partialRetirement": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "6f4c993c67c6ea8f82cc77971fe41e6e6caf824a8ddf19395ecb9bd28ba0e387",
+    "files": 25158,
+    "directories": 265,
+    "bytes": 3287649816,
+    "symlinks": 0
+  },
+  "appStarted": false,
+  "timingSamples": 0
+}
