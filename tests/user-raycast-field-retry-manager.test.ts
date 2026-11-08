@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import childProcess from 'node:child_process'
 import { EventEmitter } from 'node:events'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -34,11 +34,26 @@ async function fixture(t: TestContext, initialRoot: unknown = form()) {
   const outbound: Record<string, unknown>[] = [], messages: Record<string, unknown>[] = [], errors: Error[] = []
   const stdout = new PassThrough(), stderr = new PassThrough()
   const stdin = new Writable({ write(chunk, _encoding, callback) { outbound.push(JSON.parse(String(chunk))); callback() } })
-  const pipe = Object.assign(new EventEmitter(), { stdin, stdout, stderr, pid: undefined, exitCode: 0, signalCode: null })
-  let sessionId = '', manager: UserRaycastManager | undefined, archiveCalls = 0
+  const pipe = Object.assign(new EventEmitter(), {
+    stdin, stdout, stderr, pid: 424242, exitCode: null as number | null, signalCode: null as NodeJS.Signals | null,
+    kill(signal: NodeJS.Signals) {
+      assert.equal(signal, 'SIGTERM')
+      assert.equal(pipe.signalCode, null)
+      pipe.signalCode = signal
+      queueMicrotask(() => { pipe.emit('exit', null, signal); pipe.emit('close', null, signal) })
+      return true
+    },
+  })
+  let sessionId = '', manager: UserRaycastManager | undefined, archiveCalls = 0, childWorkspace: string | undefined
   const owner = { webContentsId: 41 }
   t.after(async () => {
-    try { await manager?.close(); assert.equal(archiveCalls, 1) }
+    try {
+      await manager?.close()
+      assert.equal(archiveCalls, 1)
+      assert.equal(pipe.signalCode, 'SIGTERM')
+      assert.ok(childWorkspace)
+      assert.equal(existsSync(childWorkspace), false)
+    }
     finally {
       Object.assign(childProcess, { spawn: original.spawn, execFileSync: original.execFileSync })
       for (const [key, value] of saved) Object.assign(childProcess, { [key]: value })
@@ -50,8 +65,17 @@ async function fixture(t: TestContext, initialRoot: unknown = form()) {
     assert.equal(executable, '/usr/bin/tar'); assert.deepEqual(args.slice(0, 3), ['xf', '-', '-C'])
     assert.ok(args[3]?.startsWith(join(tmpdir(), 'tockteam-user-raycast-'))); archiveCalls++; return Buffer.alloc(0)
   }) as typeof childProcess.execFileSync
-  childProcess.spawn = ((executable: string, args: string[], options: { env: Record<string, string> }) => {
+  childProcess.execFile = ((executable: string, args: string[], _options: unknown, done: (error: null, stdout: string, stderr: string) => void) => {
+    assert.equal(executable, '/bin/ps')
+    assert.deepEqual(args, ['-A', '-o', `pid=,ppid=,pgid=,uid=,lstart=,${process.platform === 'darwin' ? 'sess' : 'sid'}=`])
+    const query = new EventEmitter()
+    const row = `${pipe.pid} ${process.pid} ${pipe.pid} ${process.getuid?.() ?? 0} Sun Nov 8 10:00:00 2026 0000001\n`
+    queueMicrotask(() => { done(null, pipe.signalCode === null ? row : '', ''); query.emit('close', 0, null) })
+    return query
+  }) as unknown as typeof childProcess.execFile
+  childProcess.spawn = ((executable: string, args: string[], options: { detached: boolean; env: Record<string, string> }) => {
     assert.equal(executable, process.execPath); assert.equal(args[0], join(dirname(args[0]!), 'child.mjs'))
+    assert.equal(options.detached, true); childWorkspace = dirname(args[0]!)
     assert.equal(options.env.TOCKTEAM_USER_RAYCAST_ID, extensionId); sessionId = options.env.TOCKTEAM_USER_RAYCAST_SESSION!
     queueMicrotask(() => stdout.write(`${JSON.stringify({ type: 'ready', extensionId, sessionId, revision: 0, root: initialRoot })}\n`))
     return pipe
