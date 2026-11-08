@@ -58,7 +58,7 @@ export function userRaycastPreferenceDefinitions(manifest: unknown, command: str
   return result
 }
 
-/** App pickers remain unset until an application is selected; a nonempty value needs Host application resolution. */
+/** Empty app pickers stay unset. Desktop resolves nonempty defaults and saved paths before launch. */
 export function userRaycastPreferenceValues(definitions: readonly UserRaycastPreferenceDefinition[], overrides: Readonly<Record<string, UserRaycastPreferenceValue>> = {}): Readonly<Record<string, UserRaycastPreferenceValue>> {
   if (!record(overrides) || Reflect.ownKeys(overrides).length > 256) return invalid()
   const entries = definitions.flatMap(definition => {

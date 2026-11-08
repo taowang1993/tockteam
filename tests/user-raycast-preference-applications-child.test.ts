@@ -14,7 +14,7 @@ const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const selected = Object.freeze({ name: 'Fixture Editor', path: '/Applications/Fixture Editor.app', bundleId: 'test.fixture.editor' })
 type FixtureOptions = { mode?: 'no-view' | 'menu-bar'; code?: string; applicationLookupForSession?: (owner: { webContentsId: number }, mode: 'view' | 'no-view' | 'menu-bar') => (owner: { webContentsId: number }, request: unknown, isCurrent: () => boolean, signal: AbortSignal) => unknown }
 
-async function fixture(t: import('node:test').TestContext, provider: (owner: { webContentsId: number }, path: string, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>, saved = true, defaultPath = false, options: FixtureOptions = {}) {
+async function fixture(t: import('node:test').TestContext, provider: (owner: { webContentsId: number }, path: string, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>, saved = true, defaultApplication: boolean | string = false, options: FixtureOptions = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-preference-application-child-'))
   const source = join(root, 'source'), runtime = join(root, 'runtime'), imported = join(root, 'imported')
   const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = [], errors: Error[] = [], pids = new Set<number>()
@@ -27,7 +27,7 @@ async function fixture(t: import('node:test').TestContext, provider: (owner: { w
   })
   mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'application-preference-fixture', title: 'Application Preference Fixture',
-    preferences: [{ name: 'editor', type: 'appPicker', ...(defaultPath ? { default: selected.path } : {}) }, { name: 'label', type: 'textfield', default: 'ordinary' }], commands: [{ name: 'run', mode: options.mode ?? 'no-view' }],
+    preferences: [{ name: 'editor', type: 'appPicker', ...(defaultApplication ? { default: defaultApplication === true ? selected.path : defaultApplication } : {}) }, { name: 'label', type: 'textfield', default: 'ordinary' }], commands: [{ name: 'run', mode: options.mode ?? 'no-view' }],
   }))
   writeFileSync(join(source, 'run.js'), options.code ?? `require('node:fs').writeFileSync(${JSON.stringify(imported)}, 'imported'); const {getPreferenceValues,showHUD}=require('@raycast/api'); global.fetch=()=>{throw Error('Network prohibited')}; exports.default=async()=>showHUD(JSON.stringify(getPreferenceValues()));`)
   if (options.mode === 'menu-bar') writeFileSync(join(source, 'icon.png'), readFileSync(resolve('assets/icon.png')))
@@ -230,4 +230,26 @@ test('an appPicker default path is resolved before the child receives preference
   await opening
   assert.deepEqual(await observeResult(f), { editor: selected, label: 'ordinary' })
   assert.equal(calls, 1)
+})
+
+test('a named appPicker default uses the owned catalog before the child imports', async t => {
+  let reads = 0
+  const f = await fixture(t, async () => assert.fail('The named default must use the application catalog'), false, selected.name, {
+    applicationLookupForSession: (owner, mode) => {
+      assert.equal(owner.webContentsId, 424)
+      assert.equal(mode, 'no-view')
+      return (actual, request, current, signal) => {
+        assert.equal(actual, owner)
+        assert.deepEqual(request, { kind: 'all' })
+        assert.ok(current() && !signal.aborted)
+        reads++
+        return [selected]
+      }
+    },
+  })
+  const opening = f.manager.start({ webContentsId: 424 })
+  assert.equal(f.manager.childPid, undefined)
+  await opening
+  assert.deepEqual(await observeResult(f), { editor: selected, label: 'ordinary' })
+  assert.equal(reads, 1)
 })

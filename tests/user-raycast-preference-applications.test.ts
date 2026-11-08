@@ -27,6 +27,48 @@ test('resolves a duplicate application path once and returns validated metadata 
   assert.deepEqual(JSON.parse(json), { first: app, second: app })
 })
 
+test('manifest defaults resolve names and bundle IDs from one bounded application read', async () => {
+  const definitions = [{ ...definition('named'), defaultValue: 'Fixture' }, { ...definition('bundled'), defaultValue: app.bundleId },
+    { ...definition('missing'), defaultValue: 'Unavailable App' }]
+  let reads = 0
+  const result = await resolveUserRaycastPreferenceApplications(definitions,
+    { named: 'Fixture', bundled: app.bundleId, missing: 'Unavailable App' }, {
+      application: async () => { throw Error('A named default is not a stored path') },
+      applications: async (current, signal) => { assert.ok(current() && !signal.aborted); reads++; return [app] },
+      isCurrent: () => true, signal: new AbortController().signal,
+    })
+  assert.equal(reads, 1)
+  assert.deepEqual(JSON.parse(result), { named: app, bundled: app })
+})
+
+test('ambiguous defaults stay unset and required defaults need a unique application', async () => {
+  const target = { ...definition('target'), defaultValue: 'Fixture' }
+  const options = {
+    application: async () => { throw Error('A named default is not a stored path') },
+    applications: async () => [app, { ...app, path: '/Applications/Other Fixture.app' }],
+    isCurrent: () => true, signal: new AbortController().signal,
+  }
+  assert.deepEqual(JSON.parse(await resolveUserRaycastPreferenceApplications([target], { target: 'Fixture' }, options)), {})
+  await assert.rejects(resolveUserRaycastPreferenceApplications([{ ...target, required: true }], { target: 'Fixture' }, options),
+    /required extension preferences/u)
+  await assert.rejects(resolveUserRaycastPreferenceApplications([target], { target: app.bundleId }, options), /valid application/u)
+})
+
+test('named default reads keep owner cancellation and reject invalid catalog metadata', async () => {
+  const target = { ...definition('target'), defaultValue: 'Fixture' }
+  let current = true
+  const options = {
+    application: async () => { throw Error('A named default is not a stored path') },
+    applications: async () => { current = false; return [app] },
+    isCurrent: () => current, signal: new AbortController().signal,
+  }
+  await assert.rejects(resolveUserRaycastPreferenceApplications([target], { target: 'Fixture' }, options), /no longer current/u)
+  current = true
+  await assert.rejects(resolveUserRaycastPreferenceApplications([target], { target: 'Fixture' }, {
+    ...options, applications: async () => [app, { name: 'Untrusted', path: '/Applications/../Other.app' }],
+  }), /invalid application catalog/u)
+})
+
 test('rejects invalid, noncanonical and control paths before calling the provider', async () => {
   let calls = 0
   for (const invalid of ['/Applications/../Fixture.app', '/Applications/Fixture.app/', '/Applications/Bad\nName.app', '/Applications/NoApp.txt']) {

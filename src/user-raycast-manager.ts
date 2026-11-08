@@ -254,7 +254,11 @@ export class UserRaycastManager {
         const current = (): boolean => this.preparing === preparing && !controller.signal.aborted
         const timer = setTimeout(() => controller.abort(), 5000); timer.unref()
         try {
-          preferences = await resolveUserRaycastPreferenceApplications(definitions, values, { application: (path, live, signal) => application(owner, path, live, signal), isCurrent: current, signal: controller.signal })
+          preferences = await resolveUserRaycastPreferenceApplications(definitions, values, {
+            application: (path, live, signal) => application(owner, path, live, signal),
+            ...(applicationLookup ? { applications: (live, signal) => applicationLookup(owner, { kind: 'all' }, live, signal) } : {}),
+            isCurrent: current, signal: controller.signal,
+          })
           if (!current() || !this.options.install.runtimeDir() || this.options.install.preferences(chosen.command, chosen.digest).revision !== preferenceRevision) throw Error('Extension preferences changed before the command opened')
         } finally { clearTimeout(timer) }
       }
