@@ -129,6 +129,7 @@ function readCollectionState(actionTitle) {
   const paging = viewport.querySelector('nav[aria-label="Result Pages"]')
   return {
     selected: selected.map(item => item.dataset.itemId), placeholder: input.placeholder,
+    focusedItem: document.activeElement?.closest('[data-item-id]')?.dataset.itemId ?? null,
     rows: viewport.querySelectorAll('[data-item-id]').length,
     page: paging?.querySelector('[role="status"]')?.textContent ?? null,
     paging: paging ? [...paging.querySelectorAll('button')].map(button => button.disabled) : null,
@@ -273,11 +274,11 @@ export async function runCollectionGridProof(page, { fixtures, phase, shot, acti
   phase('collection-grid-paging-and-filter')
   await button('Next Results').click()
   const lastPage = await stateOnPage('tile-065', 1)
-  assert.deepEqual([lastPage.rows, lastPage.paging], [16, [false, true]])
+  assert.deepEqual([lastPage.rows, lastPage.paging, lastPage.focusedItem, lastPage.scrollTop], [16, [false, true], 'tile-065', 0])
   await shot('packaged-grid-collection-page-two.png')
   await button('Previous Results').click()
   const firstPage = await stateOnPage('tile-001', 0)
-  assert.deepEqual([firstPage.rows, firstPage.paging], [64, [true, false]])
+  assert.deepEqual([firstPage.rows, firstPage.paging, firstPage.focusedItem, firstPage.scrollTop], [64, [true, false], 'tile-001', 0])
 
   await collectionSearch.fill('absent-grid-proof-item')
   await page.getByText('No Matching Items', { exact: true }).waitFor()

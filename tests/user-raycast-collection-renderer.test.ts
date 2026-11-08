@@ -214,6 +214,42 @@ test('bounded result pages reach later items without lifting projection limits a
   } finally { f.close() }
 })
 
+test('paging focuses the first selected item when the next paging control is outside the viewport', async () => {
+  for (const grid of [false, true]) {
+    const items = Array.from({ length: 80 }, (_, index) => item(`Row ${index}`, { id: `row-${index}` }, grid))
+    const root = (id: string) => ({
+      ...frame(items, { selectedItemId: id }, grid),
+      props: { searchable: true, selectionEventId: 'selection-0' },
+    })
+    const f = await setup(root('row-0'))
+    try {
+      const viewport = f.input().parentElement!
+      const { DOMRect, HTMLElement } = f.dom.window
+      const originalRect = HTMLElement.prototype.getBoundingClientRect
+      viewport.getBoundingClientRect = () => new DOMRect(0, 100, 900, 797)
+      HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
+        return this.closest('nav[aria-label="Result Pages"]')
+          ? new DOMRect(0, 1970 - viewport.scrollTop, 100, 32)
+          : originalRect.call(this)
+      }
+      const selected = () => f.document.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')!
+      for (const [name, id] of [['Next Results', 'row-64'], ['Previous Results', 'row-0']] as const) {
+        const control = f.button(name)
+        control.focus()
+        viewport.scrollTop = 1130
+        control.click()
+        await flush()
+        assert.equal(selected().dataset.itemId, id)
+        assert.ok(f.document.activeElement === selected(), 'Focus must move to the selected item instead of a clipped paging button')
+        assert.equal(viewport.scrollTop, 0)
+        f.emit(root(id))
+        assert.ok(f.document.activeElement === selected(), 'An acknowledged selection patch must retain the new row focus')
+        assert.equal(viewport.scrollTop, 0)
+      }
+    } finally { f.close() }
+  }
+})
+
 test('returning to a mounted collection restores its page while a new screen or new query starts at the beginning', async () => {
   const root = frame(Array.from({ length: 80 }, (_, index) => item(`Row ${index}`))), f = await setup(root)
   try {

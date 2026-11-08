@@ -1690,7 +1690,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             if (disposed || !results.isConnected || control.disabled || actionPending || queuedFields >= maxQueuedFields) return
             const focused = document.activeElement === control
             const previous = selectedItem; collectionPage += delta; selectedItem = itemIds.get(matchedItems[collectionPage * 64]!)!; paintResults(previous); rendered.scrollTop = 0
-            if (focused) (results.querySelector<HTMLButtonElement>(`[aria-label="${label} Results"]:not([disabled])`) ?? results.querySelector<HTMLButtonElement>('[aria-label="Result Pages"] button:not([disabled])'))?.focus()
+            if (!focused) return
+            const destination = results.querySelector<HTMLButtonElement>(`[aria-label="${label} Results"]:not([disabled])`)
+              ?? results.querySelector<HTMLButtonElement>('[aria-label="Result Pages"] button:not([disabled])')
+            const bounds = destination?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
+            // Focusing a clipped pager would scroll the new selection out of view.
+            if (destination && bounds && bounds.top >= viewport.top && bounds.bottom <= viewport.bottom) destination.focus()
+            else focusSelection()
           }); paging.append(control)
         }
         const count = document.createElement('span'); count.setAttribute('role', 'status'); count.textContent = `Items ${collectionPage * 64 + 1}–${Math.min(total, (collectionPage + 1) * 64)} of ${total}`; paging.append(count); results.append(paging)
