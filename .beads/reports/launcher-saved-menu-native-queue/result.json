@@ -1,0 +1,1607 @@
+{
+  "baseline": "7ca503d8381233bf7937b8fd600dabb7fa886afd",
+  "node": "v24.20.0",
+  "productInputs": [
+    {
+      "path": "src/user-raycast-menu-bundle-native.h",
+      "sha256": "bd73063c95f3b4045619ae7c56e38c188950c9772e35a3596cca9748e1c975be"
+    },
+    {
+      "path": "src/user-raycast-bundle-files.ts",
+      "sha256": "e596df2d68c60e582f7b0ea3700c74529cf76082997972e4e7c0ac813907f674"
+    },
+    {
+      "path": "src/user-raycast-file-modes.ts",
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
+    },
+    {
+      "path": "scripts/user-raycast-roster-saved-state.mjs",
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    }
+  ],
+  "compiledSha": "849bb0ad27f88006dc89d0e1ed0d2b5f6a8232f3da7b4f5f88c897e32019718c",
+  "signedSha": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+  "nodeApiSha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+  "changes": [
+    [
+      "constexpr size_t maximumJobs = 8;",
+      "constexpr size_t maximumJobs = 64;"
+    ],
+    [
+      "bool allLarge = count == maximumJobs;",
+      "bool allLarge = count >= maximumLanes;"
+    ]
+  ],
+  "gate": {
+    "fullMedianSavedMs": 12,
+    "fullImprovedPairs": 6,
+    "maxOtherMedianRegressionMs": 4,
+    "maxCpuRatio": 1.15
+  },
+  "gateResult": {
+    "totals": {
+      "full": {
+        "medianSavedMs": 7.564749999999549,
+        "faster": 7,
+        "medianCpuRatio": 0.9347445230531851
+      },
+      "mixed": {
+        "medianSavedMs": -15.08166699999947,
+        "faster": 0,
+        "medianCpuRatio": 0.7415675297410778
+      },
+      "compact": {
+        "medianSavedMs": 0.9989169999989826,
+        "faster": 7,
+        "medianCpuRatio": 0.9878724629336403
+      }
+    },
+    "passed": false
+  },
+  "rows": [
+    {
+      "name": "full",
+      "round": 1,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 97.73904200000015,
+          "revisionMs": 3.8983330000000933,
+          "durationMs": 101.63737500000025,
+          "cpuMs": 761.823
+        },
+        {
+          "width": 64,
+          "readMs": 90.29208299999937,
+          "revisionMs": 3.5383340000007593,
+          "durationMs": 93.83041700000012,
+          "cpuMs": 700.871
+        }
+      ],
+      "savedMs": 7.806958000000122,
+      "cpuRatio": 0.9199919141322853
+    },
+    {
+      "name": "full",
+      "round": 2,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 92.28795799999989,
+          "revisionMs": 3.570708999999624,
+          "durationMs": 95.85866699999951,
+          "cpuMs": 716.113
+        },
+        {
+          "width": 8,
+          "readMs": 97.04029099999934,
+          "revisionMs": 6.248000000000502,
+          "durationMs": 103.28829099999984,
+          "cpuMs": 763.658
+        }
+      ],
+      "savedMs": 7.429624000000331,
+      "cpuRatio": 0.9377404544966464
+    },
+    {
+      "name": "full",
+      "round": 3,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 98.63287499999933,
+          "revisionMs": 3.9621250000000146,
+          "durationMs": 102.59499999999935,
+          "cpuMs": 760.871
+        },
+        {
+          "width": 64,
+          "readMs": 91.41970899999978,
+          "revisionMs": 3.610541000000012,
+          "durationMs": 95.0302499999998,
+          "cpuMs": 711.22
+        }
+      ],
+      "savedMs": 7.564749999999549,
+      "cpuRatio": 0.9347445230531851
+    },
+    {
+      "name": "full",
+      "round": 4,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 88.94562500000029,
+          "revisionMs": 3.6447079999998095,
+          "durationMs": 92.5903330000001,
+          "cpuMs": 682.961
+        },
+        {
+          "width": 8,
+          "readMs": 98.7866669999994,
+          "revisionMs": 3.902375000000575,
+          "durationMs": 102.68904199999997,
+          "cpuMs": 766.502
+        }
+      ],
+      "savedMs": 10.098708999999872,
+      "cpuRatio": 0.8910100691191934
+    },
+    {
+      "name": "full",
+      "round": 5,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 98.8715830000001,
+          "revisionMs": 4.288542000000234,
+          "durationMs": 103.16012500000033,
+          "cpuMs": 769.622
+        },
+        {
+          "width": 64,
+          "readMs": 95.15604200000053,
+          "revisionMs": 3.573874999999134,
+          "durationMs": 98.72991699999966,
+          "cpuMs": 751.181
+        }
+      ],
+      "savedMs": 4.430208000000675,
+      "cpuRatio": 0.976038886622264
+    },
+    {
+      "name": "full",
+      "round": 6,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 90.5214160000005,
+          "revisionMs": 3.668166999999812,
+          "durationMs": 94.18958300000031,
+          "cpuMs": 702.287
+        },
+        {
+          "width": 8,
+          "readMs": 99.4291659999999,
+          "revisionMs": 3.9132500000005166,
+          "durationMs": 103.34241600000041,
+          "cpuMs": 772.333
+        }
+      ],
+      "savedMs": 9.1528330000001,
+      "cpuRatio": 0.9093059599939405
+    },
+    {
+      "name": "full",
+      "round": 7,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 98.79912500000046,
+          "revisionMs": 3.903291999999965,
+          "durationMs": 102.70241700000042,
+          "cpuMs": 767.045
+        },
+        {
+          "width": 64,
+          "readMs": 92.30383400000028,
+          "revisionMs": 3.6724999999996726,
+          "durationMs": 95.97633399999995,
+          "cpuMs": 718.221
+        }
+      ],
+      "savedMs": 6.726083000000472,
+      "cpuRatio": 0.9363479326506268
+    },
+    {
+      "name": "mixed",
+      "round": 1,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 70.43908399999964,
+          "revisionMs": 3.725333000000319,
+          "durationMs": 74.16441699999996,
+          "cpuMs": 471.718
+        },
+        {
+          "width": 64,
+          "readMs": 85.98070800000005,
+          "revisionMs": 3.228791999999885,
+          "durationMs": 89.20949999999993,
+          "cpuMs": 349.485
+        }
+      ],
+      "savedMs": -15.045082999999977,
+      "cpuRatio": 0.7408769646271713
+    },
+    {
+      "name": "mixed",
+      "round": 2,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 85.82320900000013,
+          "revisionMs": 3.2465000000001965,
+          "durationMs": 89.06970900000033,
+          "cpuMs": 348.308
+        },
+        {
+          "width": 8,
+          "readMs": 70.4877919999999,
+          "revisionMs": 3.585417000000234,
+          "durationMs": 74.07320900000013,
+          "cpuMs": 471.338
+        }
+      ],
+      "savedMs": -14.996500000000196,
+      "cpuRatio": 0.7389771246960779
+    },
+    {
+      "name": "mixed",
+      "round": 3,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 70.54045900000074,
+          "revisionMs": 3.614832999999635,
+          "durationMs": 74.15529200000037,
+          "cpuMs": 471.57
+        },
+        {
+          "width": 64,
+          "readMs": 85.98958399999992,
+          "revisionMs": 3.24737499999992,
+          "durationMs": 89.23695899999984,
+          "cpuMs": 349.701
+        }
+      ],
+      "savedMs": -15.08166699999947,
+      "cpuRatio": 0.7415675297410778
+    },
+    {
+      "name": "mixed",
+      "round": 4,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 85.86524999999983,
+          "revisionMs": 3.252375000000029,
+          "durationMs": 89.11762499999986,
+          "cpuMs": 348.939
+        },
+        {
+          "width": 8,
+          "readMs": 70.10291700000016,
+          "revisionMs": 3.594583000000057,
+          "durationMs": 73.69750000000022,
+          "cpuMs": 468.708
+        }
+      ],
+      "savedMs": -15.420124999999643,
+      "cpuRatio": 0.7444699045034435
+    },
+    {
+      "name": "mixed",
+      "round": 5,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 70.29858400000012,
+          "revisionMs": 3.8201660000004267,
+          "durationMs": 74.11875000000055,
+          "cpuMs": 470.814
+        },
+        {
+          "width": 64,
+          "readMs": 86.15420899999936,
+          "revisionMs": 3.326625000000604,
+          "durationMs": 89.48083399999996,
+          "cpuMs": 350.225
+        }
+      ],
+      "savedMs": -15.362083999999413,
+      "cpuRatio": 0.7438712527664852
+    },
+    {
+      "name": "mixed",
+      "round": 6,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 86.02162500000031,
+          "revisionMs": 3.2328749999996944,
+          "durationMs": 89.25450000000001,
+          "cpuMs": 349.456
+        },
+        {
+          "width": 8,
+          "readMs": 70.23833399999967,
+          "revisionMs": 3.5884580000001733,
+          "durationMs": 73.82679199999984,
+          "cpuMs": 469.957
+        }
+      ],
+      "savedMs": -15.427708000000166,
+      "cpuRatio": 0.7435914349610709
+    },
+    {
+      "name": "mixed",
+      "round": 7,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 70.66666700000042,
+          "revisionMs": 3.6289159999996627,
+          "durationMs": 74.29558300000008,
+          "cpuMs": 471.059
+        },
+        {
+          "width": 64,
+          "readMs": 85.7963749999999,
+          "revisionMs": 3.2362920000005033,
+          "durationMs": 89.0326670000004,
+          "cpuMs": 348.523
+        }
+      ],
+      "savedMs": -14.737084000000323,
+      "cpuRatio": 0.7398712263219682
+    },
+    {
+      "name": "compact",
+      "round": 1,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 41.53150000000005,
+          "revisionMs": 3.3751669999992373,
+          "durationMs": 44.90666699999929,
+          "cpuMs": 171.742
+        },
+        {
+          "width": 64,
+          "readMs": 40.530125000000226,
+          "revisionMs": 2.970083999999588,
+          "durationMs": 43.50020899999981,
+          "cpuMs": 166.684
+        }
+      ],
+      "savedMs": 1.4064579999994749,
+      "cpuRatio": 0.9705488465256024
+    },
+    {
+      "name": "compact",
+      "round": 2,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 40.20874999999978,
+          "revisionMs": 2.984124999999949,
+          "durationMs": 43.19287499999973,
+          "cpuMs": 164.706
+        },
+        {
+          "width": 8,
+          "readMs": 40.74241700000039,
+          "revisionMs": 3.357082999999875,
+          "durationMs": 44.09950000000026,
+          "cpuMs": 166.728
+        }
+      ],
+      "savedMs": 0.9066250000005311,
+      "cpuRatio": 0.9878724629336403
+    },
+    {
+      "name": "compact",
+      "round": 3,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 40.66766699999971,
+          "revisionMs": 3.3795000000009168,
+          "durationMs": 44.04716700000063,
+          "cpuMs": 166.323
+        },
+        {
+          "width": 64,
+          "readMs": 40.581334000000425,
+          "revisionMs": 2.9945410000000265,
+          "durationMs": 43.57587500000045,
+          "cpuMs": 166.389
+        }
+      ],
+      "savedMs": 0.4712920000001759,
+      "cpuRatio": 1.0003968182392093
+    },
+    {
+      "name": "compact",
+      "round": 4,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 40.147000000000844,
+          "revisionMs": 3.0370829999992566,
+          "durationMs": 43.1840830000001,
+          "cpuMs": 164.61
+        },
+        {
+          "width": 8,
+          "readMs": 40.855750000000626,
+          "revisionMs": 3.3278750000008586,
+          "durationMs": 44.183625000001484,
+          "cpuMs": 166.958
+        }
+      ],
+      "savedMs": 0.9995420000013837,
+      "cpuRatio": 0.9859365828531728
+    },
+    {
+      "name": "compact",
+      "round": 5,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 40.70099999999911,
+          "revisionMs": 3.5690410000006523,
+          "durationMs": 44.270040999999765,
+          "cpuMs": 167.232
+        },
+        {
+          "width": 64,
+          "readMs": 40.49399999999878,
+          "revisionMs": 2.957958000000872,
+          "durationMs": 43.45195799999965,
+          "cpuMs": 165.805
+        }
+      ],
+      "savedMs": 0.8180830000001151,
+      "cpuRatio": 0.9914669441255263
+    },
+    {
+      "name": "compact",
+      "round": 6,
+      "arms": [
+        {
+          "width": 64,
+          "readMs": 40.13195799999994,
+          "revisionMs": 3.0276670000002923,
+          "durationMs": 43.15962500000023,
+          "cpuMs": 164.552
+        },
+        {
+          "width": 8,
+          "readMs": 40.91374999999971,
+          "revisionMs": 3.3942910000005213,
+          "durationMs": 44.30804100000023,
+          "cpuMs": 167.424
+        }
+      ],
+      "savedMs": 1.1484159999999974,
+      "cpuRatio": 0.9828459480122324
+    },
+    {
+      "name": "compact",
+      "round": 7,
+      "arms": [
+        {
+          "width": 8,
+          "readMs": 41.084624999999505,
+          "revisionMs": 3.3372500000004948,
+          "durationMs": 44.421875,
+          "cpuMs": 167.886
+        },
+        {
+          "width": 64,
+          "readMs": 40.38016600000083,
+          "revisionMs": 3.0427920000001905,
+          "durationMs": 43.42295800000102,
+          "cpuMs": 166.23
+        }
+      ],
+      "savedMs": 0.9989169999989826,
+      "cpuRatio": 0.990136163825453
+    }
+  ],
+  "shapeSizes": {
+    "full": 1057301312,
+    "mixed": 528831456,
+    "compact": 361600
+  },
+  "parity": {
+    "full": "3e7a649a98d816305c53ac5ffdd92a7cd8f80565be9560d72184690107f52da3",
+    "mixed": "b3ee3150b1a8ab027aff0db83decacca717b4e9d79e609e925cc5ede0c020040",
+    "compact": "c614f25d23b94ae2087bea107b703497b3b759952dee984cddf194e562cc5bba"
+  },
+  "resources": [
+    {
+      "phase": "before-fixture",
+      "available": 33510735872,
+      "free": 7419232256,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 98549760,
+      "diskFree": 364755222528
+    },
+    {
+      "phase": "seed-0",
+      "available": 33498251264,
+      "free": 7404617728,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 115277824,
+      "diskFree": 364755214336
+    },
+    {
+      "phase": "seed-8",
+      "available": 33498251264,
+      "free": 7404617728,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 128811008,
+      "diskFree": 364613787648
+    },
+    {
+      "phase": "seed-16",
+      "available": 33498251264,
+      "free": 7404617728,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 130269184,
+      "diskFree": 364472344576
+    },
+    {
+      "phase": "seed-24",
+      "available": 33498251264,
+      "free": 7404617728,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 133775360,
+      "diskFree": 364330889216
+    },
+    {
+      "phase": "seed-32",
+      "available": 33498251264,
+      "free": 7404617728,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 141623296,
+      "diskFree": 364189421568
+    },
+    {
+      "phase": "seed-40",
+      "available": 33479163904,
+      "free": 7390068736,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 142917632,
+      "diskFree": 364047966208
+    },
+    {
+      "phase": "seed-48",
+      "available": 33479147520,
+      "free": 7390068736,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 144162816,
+      "diskFree": 363906494464
+    },
+    {
+      "phase": "seed-56",
+      "available": 33479147520,
+      "free": 7390068736,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 146817024,
+      "diskFree": 363765055488
+    },
+    {
+      "phase": "after-seal",
+      "available": 33362919424,
+      "free": 5950259200,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 254459904,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-8-warm-start",
+      "available": 33350713344,
+      "free": 5938053120,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 262193152,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-8-warm-end",
+      "available": 33351630848,
+      "free": 5938970624,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 263766016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-warm-start",
+      "available": 33351630848,
+      "free": 5938970624,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 263766016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-warm-end",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264241152,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-8-1-start",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264241152,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-8-1-end",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264241152,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-1-start",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264241152,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-1-end",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264323072,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-2-start",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264323072,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-2-end",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264339456,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-8-2-start",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264339456,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-8-2-end",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264355840,
+      "diskFree": 363623481344
+    },
+    {
+      "phase": "full-8-3-start",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264355840,
+      "diskFree": 363623481344
+    },
+    {
+      "phase": "full-8-3-end",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264404992,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-3-start",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264404992,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-3-end",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264437760,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-4-start",
+      "available": 33352171520,
+      "free": 5939511296,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264454144,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-4-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264601600,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-4-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264601600,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-4-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264617984,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-5-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264617984,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-5-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264617984,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-5-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264617984,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-5-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264667136,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-6-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264667136,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-64-6-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264683520,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-6-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264683520,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-6-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264683520,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-7-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264683520,
+      "diskFree": 363623489536
+    },
+    {
+      "phase": "full-8-7-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264732672,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-7-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264732672,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "full-64-7-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 264749056,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-warm-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 278626304,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-warm-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280100864,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-warm-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280100864,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-warm-end",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280117248,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-1-start",
+      "available": 33349861376,
+      "free": 5937233920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280117248,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-1-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280117248,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-1-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280117248,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-1-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280150016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-2-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280150016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-2-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280150016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-2-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280150016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-2-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280150016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-3-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280150016,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-3-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-3-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-3-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-4-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-4-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-4-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-4-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-5-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-5-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-5-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-5-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-6-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-6-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-6-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-6-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-7-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-8-7-end",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-7-start",
+      "available": 33331920896,
+      "free": 5919309824,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "mixed-64-7-end",
+      "available": 33331216384,
+      "free": 5918654464,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 280166400,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-warm-start",
+      "available": 33322303488,
+      "free": 5909741568,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 292110336,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-warm-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-warm-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-warm-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-1-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-1-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-1-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-1-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-2-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-2-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-2-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-2-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-3-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-3-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-3-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-3-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-4-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-4-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-4-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-4-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-5-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-5-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-5-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-5-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-6-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-6-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-6-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-6-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-7-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-8-7-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-7-start",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    },
+    {
+      "phase": "compact-64-7-end",
+      "available": 33317584896,
+      "free": 5905022976,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 295321600,
+      "diskFree": 363623485440
+    }
+  ],
+  "tools": [
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "/private/tmp/tockteam-native-read-queue.noindex.amRdCe/proof.cc",
+        "-o",
+        "/private/tmp/tockteam-native-read-queue.noindex.amRdCe/queue-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/private/tmp/tockteam-native-read-queue.noindex.amRdCe/queue-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/private/tmp/tockteam-native-read-queue.noindex.amRdCe/queue-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "fixture": {
+    "root": "/private/tmp/tockteam-native-read-queue.noindex.amRdCe/tockteam-user-raycast-roster-1d0bf42d-0bc4-403b-87dc-4d7b4e04d009.noindex",
+    "sha256": "ccb5467f20d7769d843d9556c6e8e6241503e7506de06ba03bf77f1238d85bd5",
+    "totals": {
+      "files": 16384,
+      "directories": 129,
+      "bytes": 1057675456,
+      "symlinks": 0
+    }
+  },
+  "removal": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "ccb5467f20d7769d843d9556c6e8e6241503e7506de06ba03bf77f1238d85bd5",
+    "files": 16384,
+    "directories": 129,
+    "bytes": 1057675456,
+    "symlinks": 0
+  },
+  "partialWriteControl": {
+    "recoveredBytes": 5,
+    "removed": true
+  }
+}
