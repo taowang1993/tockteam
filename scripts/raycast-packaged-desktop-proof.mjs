@@ -264,7 +264,7 @@ async function main(){
   assert.ok(Object.hasOwn(dateProofAppearances, dateAppearance), 'Unknown date proof appearance')
   const datePreferences = scene === 'date-controls' ? dateProofAppearances[dateAppearance] : undefined
   const signedScenes={
-    'detail-media': {label:'Detail Media',reportKey:'detailMedia',checkpoint:'afterDetailMedia',
+    'detail-media': {label:'Detail Media',reportKey:'detailMedia',checkpoint:'afterDetailMedia',singleDisposableInstall:true,
       load:()=>import('./raycast-detail-media-proof-scene.mjs').then(({prepareDetailMediaProof:prepare,runDetailMediaProof:run})=>({prepare,run}))},
     'detail': {label:'Detail',reportKey:'detail',checkpoint:'afterDetail',
       load:()=>import('./raycast-detail-proof-scene.mjs').then(({prepareDetailProof:prepare,runDetailProof:run})=>({prepare,run}))},

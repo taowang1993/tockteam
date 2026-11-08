@@ -143,18 +143,22 @@ test('packaged Detail requires an exclusive direct signed proof scene', () => {
   assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
 })
 
-test('packaged Detail Media requires an exclusive direct signed proof scene', () => {
+test('packaged Detail Media accepts a direct signed app or one disposable installation', () => {
   assert.equal(packagedProofScene({ detailMediaOnly: true }), 'detail-media')
   for (const other of ['detailOnly', 'imageOnly', 'collectionGridOnly', 'reviewedInstalledOnly']) {
     assert.throws(() => packagedProofScene({ detailMediaOnly: true, [other]: true }), /exclusive proof scene/u)
   }
   if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--detail-media-only', '--disposable-installed', '--single-install',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /Detail Media requires the direct private signed app/u)
-  assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+  const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--detail-media-only', '--package-proof=/absent/result.json', ...flags], { encoding: 'utf8', timeout: 5000 })
+  for (const result of [run(), run('--disposable-installed', '--single-install')]) {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Require a private package proof/u)
+  }
+  const multiple = run('--disposable-installed')
+  assert.equal(multiple.status, 1)
+  assert.match(multiple.stderr, /Detail Media disposable installation requires --single-install/u)
+  assert.doesNotMatch(multiple.stderr, /Require a private package proof/u)
 })
 
 test('packaged no-view lifecycle selects one exclusive signed private scene', () => {
