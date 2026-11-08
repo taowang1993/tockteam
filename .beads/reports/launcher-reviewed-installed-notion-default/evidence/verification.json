@@ -17,6 +17,14 @@
     "message": "Child launch failure did not close",
     "productionProcessHelperUnchanged": true
   },
+  "managerFixtureFollowUp": {
+    "sourceRevision": "137cc030baf5d8eae40989983b83f3bdb1588277",
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-application-lookup-manager.test.ts",
+    "fixtureSha256": "bba8765d50515c867237f7097e3dbc62332a5a11985f06342c8745be0a7e7a59",
+    "passed": 135,
+    "failed": 0,
+    "typecheckExitCode": 0
+  },
   "preflight": {
     "extensionDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
     "cases": [
