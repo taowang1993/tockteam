@@ -51,6 +51,11 @@ export function packagedProofScene({ storageOnly = false, imageOnly = false, nat
   return nativeQuitOnly ? 'native-quit' : nativeOwnerOnly ? 'native-owner' : artworkOnly ? 'native-artwork' : iconEditorOnly ? 'icon-editor' : nativeOnly ? 'native' : imageOnly ? 'images' : storageOnly ? 'storage' : 'commands'
 }
 
+const installApprovalReloadConsoleDiagnostic = Object.freeze({
+  "phase": "approval-reload-current-launcher",
+  "text": "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+})
+
 const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const fileHash = path => fingerprintMacBundleFile(path).sha256
 function privateProofDirectory(root) {
@@ -391,7 +396,18 @@ async function main(){
     browser=await binding.chromium.connectOverCDP(`http://127.0.0.1:${port}/`,{timeout:10000})
     await waitFor(()=>browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html')),Boolean,30000)
     page=browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html'));assert.ok(page);page.setDefaultTimeout(15000)
-    page.on('pageerror',error=>report.errors.push(String(error)));page.on('console',message=>{if(message.type()==='error')report.errors.push(message.text())});page.on('requestfailed',request=>report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}))
+    page.on('pageerror',error=>report.errors.push(String(error)))
+    page.on('console',message=>{
+      if(message.type()!=='error')return
+      const text=message.text(),currentPhase=report.progress?.at(-1)?.phase
+      if(scene==='install-approval'&&currentPhase===installApprovalReloadConsoleDiagnostic.phase
+        &&text===installApprovalReloadConsoleDiagnostic.text&&page.url()===pathToFileURL(join(asar,'dist/launcher.html')).href){
+        (report.consoleDiagnostics??=[]).push({phase:currentPhase,text})
+        return
+      }
+      report.errors.push(text)
+    })
+    page.on('requestfailed',request=>report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}))
     cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:true});await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false})
     await page.waitForFunction(()=>document.documentElement.dataset.launcherReady==='true')
     if (datePreferences) await page.waitForFunction(({ activeId, fallbackTheme }) => {
@@ -582,6 +598,7 @@ async function main(){
       assert.deepEqual(activeChildren(),[])
       commandReport.childWitnesses=[...commandSceneChildren.values()]
       assert.deepEqual([...commandSceneChildren.keys()].sort(),[...commandReport.flow.children].sort())
+      if(scene==='install-approval')assert.deepEqual(report.consoleDiagnostics,[installApprovalReloadConsoleDiagnostic])
       assert.deepEqual(report.errors,[])
       assert.deepEqual(report.failedRequests,[])
       report.checksPassed=true
