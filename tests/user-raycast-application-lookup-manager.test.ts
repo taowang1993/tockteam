@@ -23,7 +23,7 @@ type SelectionLookup = (owner: UserRaycastOwner, request: UserRaycastSelectionRe
 const flush = async (): Promise<void> => { await new Promise<void>(resolve => setImmediate(resolve)) }
 
 // Only OS process boundaries are replaced. The real Manager and install admission run;
-// no fixture has a PID, and neither these bytes nor an extension module are executed.
+// the census and signals are in-memory, and neither these bytes nor an extension module are executed.
 async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead?: ClipboardLookup; clipboardStartup?: boolean; pasteClipboardForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => PasteLookup | undefined; launchInput?: { launchType?: UserRaycastLaunchType }; selectionReadForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => SelectionLookup | undefined; selectionStartup?: boolean; startup?: boolean; mode?: 'view' | 'no-view'; starts?: 0 | 1 | 2; factory?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => Lookup | undefined } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-lookup-manager-unit-')), runtime = join(root, 'runtime'), source = join(root, 'source')
   const original = { spawn: childProcess.spawn, execFileSync: childProcess.execFileSync, kill: process.kill }
@@ -33,20 +33,39 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead
   for (const key of otherProcesses) Object.assign(childProcess, { [key]: forbidden })
   process.kill = forbidden
   const replies: Array<Record<string, unknown>> = [], messages: UserRaycastMessage[] = [], errors: Error[] = [], copies: string[] = []
-  const stdout = new PassThrough(), stderr = new PassThrough()
-  const stdin = new Writable({ write(chunk, _encoding, callback) { replies.push(JSON.parse(String(chunk))); callback() } })
-  const pipe = Object.assign(new EventEmitter(), { stdin, stdout, stderr, pid: undefined, exitCode: 0, signalCode: null })
   let sessionId = '', spawnCalls = 0, archiveCalls = 0
+  function fakeChild(pid: number) {
+    const stdout = new PassThrough(), stderr = new PassThrough()
+    const stdin = new Writable({ write(chunk, _encoding, callback) { replies.push(JSON.parse(String(chunk))); callback() } })
+    const child = Object.assign(new EventEmitter(), {
+      stdin, stdout, stderr, pid, exitCode: null, signalCode: null as NodeJS.Signals | null,
+      kill(signal: NodeJS.Signals) {
+        assert.equal(child.signalCode, null)
+        assert.equal(signal, 'SIGTERM')
+        child.signalCode = signal
+        queueMicrotask(() => child.emit('close', null, signal))
+        return true
+      },
+    })
+    return child
+  }
+  const children: ReturnType<typeof fakeChild>[] = []
   const extensionId = 'application-manager-fixture', owner = { webContentsId: 31 }
   let manager: UserRaycastManager | undefined
   const pasteProviders: Array<{ owner: UserRaycastOwner; mode: string; launchType: UserRaycastLaunchType }> = []
   t.after(async () => {
-    try { await manager?.close(); assert.equal(spawnCalls, options.starts ?? 1); assert.equal(archiveCalls, spawnCalls) }
+    try {
+      await manager?.close()
+      assert.equal(spawnCalls, options.starts ?? 1)
+      assert.equal(archiveCalls, spawnCalls)
+      assert.ok(children.every(child => child.signalCode === 'SIGTERM'))
+    }
     finally {
       Object.assign(childProcess, { spawn: original.spawn, execFileSync: original.execFileSync })
       for (const [key, value] of saved) Object.assign(childProcess, { [key]: value })
       process.kill = original.kill; syncBuiltinESMExports()
-      stdin.destroy(); stdout.destroy(); stderr.destroy(); rmSync(root, { recursive: true, force: true })
+      for (const { stdin, stdout, stderr } of children) { stdin.destroy(); stdout.destroy(); stderr.destroy() }
+      rmSync(root, { recursive: true, force: true })
     }
   })
   childProcess.execFileSync = ((executable: string, args: string[]) => {
@@ -54,10 +73,24 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead
     assert.ok(args[3]?.startsWith(join(tmpdir(), 'tockteam-user-raycast-'))); archiveCalls++
     return Buffer.alloc(0)
   }) as typeof childProcess.execFileSync
+  childProcess.execFile = ((executable: string, args: string[], _options: unknown, callback: (error: null, stdout: string) => void) => {
+    assert.equal(executable, '/bin/ps')
+    assert.deepEqual(args, ['-A', '-o', `pid=,ppid=,pgid=,uid=,lstart=,${process.platform === 'darwin' ? 'sess' : 'sid'}=`])
+    const census = new EventEmitter()
+    const rows = children.filter(child => child.signalCode === null).map(({ pid }) =>
+      `${pid} ${process.pid} ${pid} ${process.getuid!()} Sun Nov 8 00:00:00 2026 0`)
+    queueMicrotask(() => {
+      callback(null, rows.join('\n'))
+      census.emit('close', 0, null)
+    })
+    return census
+  }) as unknown as typeof childProcess.execFile
   childProcess.spawn = ((executable: string, args: string[], spawnOptions: { env: Record<string, string> }) => {
     assert.equal(executable, process.execPath); assert.equal(args.length, 1); assert.equal(args[0], join(dirname(args[0]!), 'child.mjs'))
     assert.equal(spawnOptions.env.TOCKTEAM_USER_RAYCAST_ID, extensionId); spawnCalls++
     sessionId = spawnOptions.env.TOCKTEAM_USER_RAYCAST_SESSION!
+    const pipe = fakeChild(1_000_000 + spawnCalls), { stdout } = pipe
+    children.push(pipe)
     queueMicrotask(() => {
       if (options.startup) stdout.write(`${JSON.stringify({ type: 'application-lookup', extensionId, sessionId, revision: 0, requestId: 'application-1', request: { kind: 'all' } })}\n`)
       if (options.clipboardStartup) stdout.write(`${JSON.stringify({ type: 'clipboard-read', extensionId, sessionId, revision: 0, requestId: 'clipboard-1', request: { kind: 'content' } })}\n`)
@@ -85,12 +118,12 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead
     ...(options.selectionReadForSession ? { selectionReadForSession: options.selectionReadForSession } : {}),
   })
   await manager.start(owner, options.launchInput)
-  const send = (frame: object): void => { stdout.write(`${JSON.stringify({ extensionId, sessionId, revision: 0, ...frame })}\n`) }
+  const send = (frame: object): void => { children.at(-1)!.stdout.write(`${JSON.stringify({ extensionId, sessionId, revision: 0, ...frame })}\n`) }
   const read = (sequence: number, request: UserRaycastApplicationLookup = { kind: 'all' }): void => send({ type: 'application-lookup', requestId: `application-${sequence}`, request })
   const readClipboard = (sequence: number, kind: 'content' | 'text' = 'content'): void => send({ type: 'clipboard-read', requestId: `clipboard-${sequence}`, request: { kind } })
   const readSelection = (sequence: number, request: UserRaycastSelectionRequest = { kind: 'text' }): void => send({ type: 'selection-read', requestId: `selection-${sequence}`, request })
   const acceptAction = (eventId = 'action-0'): void => { manager!.send(owner, { sessionId, revision: 0, eventId, kind: 'action' }) }
-  return { manager, install, source, owner, replies, messages, errors, copies, pasteProviders, acceptAction, read, readClipboard, readSelection, send, stdin, get identity() { return { extensionId, sessionId } } }
+  return { manager, install, source, owner, replies, messages, errors, copies, pasteProviders, acceptAction, read, readClipboard, readSelection, send, get stdin() { return children.at(-1)!.stdin }, get identity() { return { extensionId, sessionId } } }
 }
 
 test('the Manager returns clipboard data privately without borrowing native-action authority', async t => {
