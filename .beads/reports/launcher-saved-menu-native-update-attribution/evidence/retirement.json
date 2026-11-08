@@ -1,0 +1,64 @@
+{
+  "head": "3ea005752f488626a6695e9ce636a9cf60e6559f",
+  "roots": {
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-update-supervision.noindex-zUpnly",
+      "dev": 16777234,
+      "ino": 534521466,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-r7WBhj",
+      "dev": 16777234,
+      "ino": 534521496,
+      "uid": 501,
+      "mode": 16832
+    },
+    "roster": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-dd4d532b-36c7-42bd-b97d-bb980eb3ef52.noindex",
+      "dev": 16777234,
+      "ino": 534461644,
+      "uid": 501,
+      "mode": 16832
+    },
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-3200587e-b991-413f-bbd4-466316a3cc19.noindex",
+      "dev": 16777234,
+      "ino": 534461643,
+      "uid": 501,
+      "mode": 16832
+    },
+    "native": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-update-profile.noindex-WrBsT2",
+      "dev": 16777234,
+      "ino": 534461440,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "rosterRetired": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "f70c80e2fabadc9ff6874d9d96ba0eb58aa1c66ab4a0d48c058fcd10257dc22c",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "moduleRetired": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "ecc003e54a123fa8f8dd9a1c255eefcfce73d379f48fb8ac62af3550d0da95f9",
+    "files": 6,
+    "directories": 2,
+    "bytes": 687286,
+    "symlinks": 0
+  },
+  "allFiveRootsRemoved": true,
+  "ownedAppAndSupervisorStopped": true,
+  "sourceBundleSha256": "0d696595f1b60a7967c1214e12945889e56a415cba154929c5095848dbd827d1",
+  "wholeGoalComplete": false
+}
