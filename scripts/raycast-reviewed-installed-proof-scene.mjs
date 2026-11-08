@@ -191,7 +191,7 @@ export async function runReviewedInstalledProof(page, { fixtures, record, phase,
     const locator = result(row)
     await locator.waitFor()
     assert.equal(await locator.getAttribute('role'), 'option')
-    assert.ok(await locator.getByText(row.title, { exact: true }).isVisible())
+    assert.equal(await locator.getAttribute('title'), row.title)
     record.search.push({ folder: row.folder, command: row.command, resultId: await locator.getAttribute('data-result-id') })
   }
   assertIdle()
@@ -214,14 +214,19 @@ export async function runReviewedInstalledProof(page, { fixtures, record, phase,
     assert.equal(child.command, `${plan.node} --require ${target.preload} ${join(receipt.workspace, 'child.mjs')}`)
     const view = { row, child, receipt, projection: false }
     record.views.push(view)
-    if (target.folder === 'google-translate') {
-      await page.getByRole('button', { name: 'Language Set', exact: true }).waitFor()
-      await page.getByRole('searchbox', { name: 'Search Extension', exact: true }).fill('hello')
+    try {
+      if (target.folder === 'google-translate') {
+        await page.getByRole('button', { name: 'Language Set', exact: true }).waitFor()
+        await page.getByRole('searchbox', { name: 'Search Extension', exact: true }).fill('hello')
+      }
+      await page.getByText(text, { exact: true }).first().waitFor()
+      await shot('reviewed-' + target.folder + '.png')
+      view.projection = text
+    } catch (error) {
+      view.projectionFailure = String(error)
+      view.visibleText = await page.locator('body').innerText({ timeout: 1000 }).catch(() => null)
     }
-    await page.getByText(text, { exact: true }).first().waitFor()
-    await shot('reviewed-' + target.folder + '.png')
-    view.projection = text
-    await back.click()
+    if (await back.isVisible()) await back.click()
     await search.waitFor()
     await waitFor(observeChildren, children => children.length === 0, 10000)
     const journal = readFileSync(join(fixture, `controls-${child.pid}.jsonl`), 'utf8')

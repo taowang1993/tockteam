@@ -549,6 +549,8 @@ async function main(){
       assert.deepEqual(observeChildren(),[])
       report.reviewedInstalled.childWitnesses=[...commandSceneChildren.values()]
       assert.deepEqual([...commandSceneChildren.keys()].sort(),report.reviewedInstalled.views.map(view=>identity(view.child)).sort())
+      const projectionFailures=report.reviewedInstalled.views.filter(view=>!view.projection).map(view=>view.row.folder)
+      assert.deepEqual(projectionFailures,[],'Every reviewed view must show its pinned fixture')
       assert.deepEqual(report.errors,[])
       assert.deepEqual(report.failedRequests,[])
       report.checksPassed=true
