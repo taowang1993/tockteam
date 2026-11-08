@@ -1,0 +1,51 @@
+{
+  "head": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "baseline": "3a164ec466f934e784530667f729ed4bf7d4486c",
+  "tests": {
+    "beforeFeature": {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "reason": "The old bridge ignored the grouped verifier, including a sparse vector."
+    },
+    "beforeHardening": {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "reason": "Inherited verifier and vector verdict bypassed the checks."
+    },
+    "final": {
+      "tests": 167,
+      "pass": 167,
+      "fail": 0,
+      "skipped": 0,
+      "concurrency": 4,
+      "timeoutMs": 45000,
+      "node": "v24.20.0"
+    },
+    "typescript": {
+      "code": 0,
+      "diagnostics": ""
+    }
+  },
+  "review": {
+    "perspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "sourceMaterialFindings": 0,
+    "scopeMaterialFindings": 0,
+    "priorFinding": "Inherited optional capabilities and vector verdicts",
+    "resolution": "Require own data descriptors and indexed Boolean verdicts."
+  },
+  "compactGate": {
+    "medianPairedPostNativeSavedMs": 8.792292000000089,
+    "medianPairedFinalSavedMs": 9.664624999999432,
+    "finalFasterPairs": 7,
+    "passed": true
+  },
+  "privateAppInstalled": false,
+  "performanceBeadClosed": false,
+  "wholeGoalComplete": false
+}

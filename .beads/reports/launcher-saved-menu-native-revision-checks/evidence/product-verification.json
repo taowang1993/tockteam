@@ -1,0 +1,82 @@
+{
+  "head": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "signedProduct": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "role": "product",
+  "scope": {
+    "name": "launcher-saved-menu-revision-product-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-revision-product-scope-01.json",
+    "bytes": 26893,
+    "sha256": "4219669ab2fd6d4f30c06196fb4c5d8e5f269a0708dcb237c0dc7276c98fadc2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536009472",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26893",
+      "mtimeNs": "1794124865833663315",
+      "ctimeNs": "1794124865833663315"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-production-revision-product-supervision.noindex-RanmrL/supervisor-result.json",
+    "bytes": 10440,
+    "sha256": "b9a8dc9b24069c4ceab7c4442140589afdc544edd5c2e746b230c298f171dd56",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536012179",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10440",
+      "mtimeNs": "1794125023697336280",
+      "ctimeNs": "1794125023697336280"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-Sgxrqu/result.json",
+    "bytes": 47030,
+    "sha256": "0c7aec6455adf337e3e76166005e429a6a4f8b8f12bf14cf44ad1fa75dd22185",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536012178",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47030",
+      "mtimeNs": "1794125023493011682",
+      "ctimeNs": "1794125023493011682"
+    }
+  },
+  "roots": {
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-production-revision-product-supervision.noindex-RanmrL",
+      "dev": 16777234,
+      "ino": 536009470,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-Sgxrqu",
+      "dev": 16777234,
+      "ino": 536009506,
+      "uid": 501,
+      "mode": 16832
+    },
+    "roster": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-74c27e7b-ff1a-41de-b544-40c300818e4e.noindex",
+      "dev": 16777234,
+      "ino": 535655058,
+      "uid": 501,
+      "mode": 16832
+    },
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-d9681b26-e418-4820-93ce-52c3492938a9.noindex",
+      "dev": 16777234,
+      "ino": 535655057,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "protectedFileCount": 15614,
+  "identicalWires": 64,
+  "appAndSupervisorStopped": true,
+  "wholeGoalComplete": false
+}

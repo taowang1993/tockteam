@@ -1,0 +1,128 @@
+{
+  "head": "3a164ec466f934e784530667f729ed4bf7d4486c",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k",
+    "dev": 16777234,
+    "ino": 535465107,
+    "uid": 501,
+    "mode": 16832
+  },
+  "original": {
+    "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-bundle-native.h",
+    "bytes": 11072,
+    "sha256": "7488d5d1ae536cbab2ebdba7149c8500c7536f0820c9959570ae0107945252a3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "525893502",
+      "uid": "501",
+      "mode": "33188",
+      "size": "11072",
+      "mtimeNs": "1794087218679858344",
+      "ctimeNs": "1794087218679858344"
+    }
+  },
+  "header": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k/bundle-proof.h",
+    "bytes": 14161,
+    "sha256": "bd73063c95f3b4045619ae7c56e38c188950c9772e35a3596cca9748e1c975be",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535465109",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14161",
+      "mtimeNs": "1794120575990334883",
+      "ctimeNs": "1794120575990334883"
+    }
+  },
+  "bridge": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k/proof.cc",
+    "bytes": 251,
+    "sha256": "bc5b9ecefd4ec8b5378f8506721d86a2a9968805b68b4f624adb8e2faaa7d4f1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535465110",
+      "uid": "501",
+      "mode": "33152",
+      "size": "251",
+      "mtimeNs": "1794120575990404259",
+      "ctimeNs": "1794120575990404259"
+    }
+  },
+  "binary": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k/revision-proof.node",
+    "bytes": 95024,
+    "sha256": "d493c9f1b44cdbead80022ce44c0c1c70dd7eb3643dda69cb6a11c8c26d9ea07",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535465114",
+      "uid": "501",
+      "mode": "33261",
+      "size": "95024",
+      "mtimeNs": "1794120576410291842",
+      "ctimeNs": "1794120576410348468"
+    }
+  },
+  "toolRecords": [
+    {
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k/proof.cc",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k/revision-proof.node"
+      ],
+      "pid": 35529,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k/revision-proof.node"
+      ],
+      "pid": 35536,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-revision-group-trial.noindex-SbLy4k/revision-proof.node"
+      ],
+      "pid": 35541,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    }
+  ]
+}

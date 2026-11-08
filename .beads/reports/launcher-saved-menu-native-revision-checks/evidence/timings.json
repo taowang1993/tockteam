@@ -1,0 +1,63 @@
+{
+  "before": {
+    "head": "b5b13a45380f78abbaa9f20ac842ef678a540d5a",
+    "maximumGapMs": 396.66712499999994,
+    "finalMs": 351.053249999999,
+    "validationMs": 254.8797909999994,
+    "publicationMs": 96.17345899999964,
+    "nativeReadMs": 120.31187499999578,
+    "afterNativeMs": 79.1806660000002,
+    "afterTeardownMs": 39.536958999999115,
+    "restoreWallMs": 1676.6936660000001,
+    "revisionGroups": null
+  },
+  "after": {
+    "head": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+    "maximumGapMs": 347.3498330000002,
+    "finalMs": 289.6866250000003,
+    "validationMs": 194.6376250000003,
+    "publicationMs": 95.04899999999998,
+    "nativeReadMs": 113.59924799999953,
+    "afterNativeMs": 41.40808399999969,
+    "afterTeardownMs": 51.718792000000576,
+    "restoreWallMs": 1628.3147499999995,
+    "revisionGroups": 8
+  },
+  "control": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-saved-menu-production-width/evidence/product-app.json",
+    "bytes": 49182,
+    "sha256": "067791197e6e676a10db8e344168ab7b8ec53961c74507690d336e86b8b3442d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535363578",
+      "uid": "501",
+      "mode": "33152",
+      "size": "49182",
+      "mtimeNs": "1794118400402186949",
+      "ctimeNs": "1794118400402186949"
+    }
+  },
+  "product": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-Sgxrqu/result.json",
+    "bytes": 47030,
+    "sha256": "0c7aec6455adf337e3e76166005e429a6a4f8b8f12bf14cf44ad1fa75dd22185",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536012178",
+      "uid": "501",
+      "mode": "33152",
+      "size": "47030",
+      "mtimeNs": "1794125023493011682",
+      "ctimeNs": "1794125023493011682"
+    }
+  },
+  "matchingWires": 64,
+  "protectedFileCount": 15614,
+  "samplesPerPackage": 1,
+  "compactGate": {
+    "medianPairedPostNativeSavedMs": 8.792292000000089,
+    "medianPairedFinalSavedMs": 9.664624999999432,
+    "finalFasterPairs": 7,
+    "passed": true
+  }
+}

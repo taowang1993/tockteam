@@ -1,0 +1,51 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "scopePin": {
+    "name": "saved-menu-revision-product-private-package-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-product-private-package-scope-01.json",
+    "bytes": 40177,
+    "sha256": "fc63667dde7f8d57ef0da923456f35a63fe349af07150b37afcaa6c24fb43b4d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535655338",
+      "uid": "501",
+      "mode": "33152",
+      "size": "40177",
+      "mtimeNs": "1794122203315022122",
+      "ctimeNs": "1794122203315022122"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-native-addon-package/receipts/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524942022",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793956563121000284",
+      "ctimeNs": "1793956563121000284"
+    }
+  },
+  "head": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "materialFindings": 0,
+  "packageBuildGo": true,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "wholeGoalComplete": false,
+  "checks": [
+    "Same successful worker, payload seals, cleanup, and offline controller environment.",
+    "Fresh clone input delta is compiled Main, its map, and the universal menu addon.",
+    "Pinned successful base scope and clone. Removed references to an earlier failed assembly.",
+    "Source review caught and resolved inherited optional native capabilities."
+  ],
+  "independentScopeReview": "notion_package_workflow",
+  "independentSourceReview": "restore_directory_review"
+}

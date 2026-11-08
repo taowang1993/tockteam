@@ -1,0 +1,115 @@
+{
+  "schema": "saved-menu-production-native-build/v1",
+  "head": "3a164ec466f934e784530667f729ed4bf7d4486c",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-production-native.noindex-yJezsA",
+  "binary": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-production-native.noindex-yJezsA/dist/menu-native.node",
+  "bytes": 1331456,
+  "sha256": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+  "unsignedSha256": "2f0e60ce2c7c4693a80b41757be95bca2d5d0a82678c750ae85741caacd1ecc7",
+  "arch": [
+    "arm64",
+    "x86_64"
+  ],
+  "pins": {
+    "source": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+    "header": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329",
+    "bundle": "bd73063c95f3b4045619ae7c56e38c188950c9772e35a3596cca9748e1c975be",
+    "builder": "2635f89cd57f955f35e59642009eede8beb419612d985a9976aaa0a567c894d6"
+  },
+  "processes": [
+    {
+      "label": "source-head",
+      "file": "/usr/bin/git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "pid": 36393,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    },
+    {
+      "label": "normal-universal-native-build",
+      "file": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "const {buildUserRaycastMacMenu} = await import(\"/Users/taowang/projects/tockteam/scripts/user-raycast-menu-build.mjs\"); await buildUserRaycastMacMenu(process.argv[1]);",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-production-native.noindex-yJezsA/dist"
+      ],
+      "pid": 36402,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    },
+    {
+      "label": "ad-hoc-native-signing",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-production-native.noindex-yJezsA/dist/menu-native.node"
+      ],
+      "pid": 36433,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    },
+    {
+      "label": "strict-native-signature-verification",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "--all-architectures",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-production-native.noindex-yJezsA/dist/menu-native.node"
+      ],
+      "pid": 36440,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    },
+    {
+      "label": "universal-architectures",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-production-native.noindex-yJezsA/dist/menu-native.node"
+      ],
+      "pid": 36447,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    },
+    {
+      "label": "native-export-check",
+      "file": "/usr/bin/nm",
+      "args": [
+        "-arch",
+        "arm64",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-revision-production-native.noindex-yJezsA/dist/menu-native.node"
+      ],
+      "pid": 36452,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true
+    }
+  ],
+  "packageAppLaunched": false,
+  "adHoc": true
+}

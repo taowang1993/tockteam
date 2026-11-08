@@ -1,0 +1,187 @@
+{
+  "schema": "launcher-private-main-build/v1",
+  "head": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "productBaseline": "b5b13a45380f78abbaa9f20ac842ef678a540d5a",
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "bytes": 9934834,
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482745675",
+      "uid": "501",
+      "mode": "33261",
+      "size": "9934834",
+      "mtimeNs": "1788208892964740628",
+      "ctimeNs": "1792706569408967215"
+    },
+    "args": [
+      "src/main.ts",
+      "--bundle",
+      "--define:__TOCKTEAM_BUILD_VERSION__=\"0.1.14\"",
+      "--log-level=info",
+      "--sourcemap",
+      "--target=node24",
+      "--platform=node",
+      "--format=esm",
+      "--external:electron",
+      "--outfile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-revision-main.noindex-Qtq1nw/main.js",
+      "--metafile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-revision-main.noindex-Qtq1nw/main-build-metafile.json"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "\n  ...ad/work/launcher-saved-menu-revision-main.noindex-Qtq1nw/main.js  4.3mb ⚠️\n  ...ork/launcher-saved-menu-revision-main.noindex-Qtq1nw/main.js.map  8.9mb\n\n⚡ Done in 200ms\n",
+    "pid": 38166,
+    "ownedGroupRetired": true
+  },
+  "artifacts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-revision-main.noindex-Qtq1nw/main.js",
+      "bytes": 4476292,
+      "sha256": "c04a9fd3126008af6e95a7c2cb44376f360523a247a2e9fc09274c2ebe93fb2b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "535655070",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4476292",
+        "mtimeNs": "1794122183512187791",
+        "ctimeNs": "1794122183512187791"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-revision-main.noindex-Qtq1nw/main.js.map",
+      "bytes": 9280163,
+      "sha256": "7e5f371cc38ecd690da64768be723278e1261c784e34ad43ceac9c41ebe22d3e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "535655071",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9280163",
+        "mtimeNs": "1794122183512955388",
+        "ctimeNs": "1794122183512955388"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-revision-main.noindex-Qtq1nw/main-build-metafile.json",
+      "bytes": 1586577,
+      "sha256": "737ced8edcafed9fb7730a859e170cec2e6de31e718f0a10f6fdd8a9c37c9379",
+      "identity": {
+        "dev": "16777234",
+        "ino": "535655072",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1586577",
+        "mtimeNs": "1794122183513265685",
+        "ctimeNs": "1794122183513265685"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts",
+      "bytes": 13853,
+      "sha256": "e596df2d68c60e582f7b0ea3700c74529cf76082997972e4e7c0ac813907f674",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525872047",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13853",
+        "mtimeNs": "1794121980417761188",
+        "ctimeNs": "1794121980417761188"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-state.ts",
+      "bytes": 5385,
+      "sha256": "761cbaf288c6fe9f0898b94dd4ef67113ec9fe22f510d5f41466a440b6ee7002",
+      "identity": {
+        "dev": "16777234",
+        "ino": "476191007",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5385",
+        "mtimeNs": "1794119589299339547",
+        "ctimeNs": "1794119589299339547"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 61461,
+      "sha256": "483e910788adf8edcf896329fff177c824c7e32b4e5a861d423b970a8e8879cd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078741",
+        "uid": "501",
+        "mode": "33188",
+        "size": "61461",
+        "mtimeNs": "1794119589300118098",
+        "ctimeNs": "1794119589300118098"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-mac-menu.ts",
+      "bytes": 2313,
+      "sha256": "7e2253c097fde09bd2080de11dcc888b2cf16b216a8f9f1b8851060a90cfbd73",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964922",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2313",
+        "mtimeNs": "1794121980418106110",
+        "ctimeNs": "1794121980418106110"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-bundle-native.h",
+      "bytes": 14161,
+      "sha256": "bd73063c95f3b4045619ae7c56e38c188950c9772e35a3596cca9748e1c975be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525893502",
+        "uid": "501",
+        "mode": "33188",
+        "size": "14161",
+        "mtimeNs": "1794121303973447330",
+        "ctimeNs": "1794121303973447330"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-state.ts",
+      "bytes": 4500,
+      "sha256": "7832bcb9e4512c8c93ace118b4eb335b4a4005e7ec15f1fa85614580552f5c5d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "400078742",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4500",
+        "mtimeNs": "1794119589299834386",
+        "ctimeNs": "1794119589299834386"
+      }
+    }
+  ],
+  "compilation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-revision-main.noindex-Qtq1nw",
+    "dev": "16777234",
+    "mode": "16832",
+    "uid": "501",
+    "ino": "535655066"
+  },
+  "sameSourceMapPaths": 1072,
+  "onlyMappedSourceChanges": [
+    "src/user-raycast-bundle-files.ts",
+    "src/user-raycast-command-state.ts",
+    "src/user-raycast-install.ts",
+    "src/user-raycast-mac-menu.ts",
+    "src/user-raycast-menu-state.ts"
+  ],
+  "checkpoint": {
+    "line": 12649,
+    "text": "if (typeof revision2.value !== \"function\") throw new Error(\"Invalid saved menu revision check\");"
+  }
+}
