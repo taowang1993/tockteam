@@ -1,0 +1,336 @@
+{
+  "schema": "launcher-current-semantic-reference-overlay/v1",
+  "head": "012d8f815afdb17c86a90b704b5d843068babea5",
+  "sourceIndexHead": "bb6f387a086d0a15387a2f7fb32e8352286c1936",
+  "sourceBaseline": "788efa2f12dee44e4fa8f43b9183c47d3fa8104b",
+  "impactIndex": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reference-impact-after-matrix-01.json",
+    "sha256": "caeb06ee1c089bf40599ac2e5326db0d6d2ecf11132fa3457a663c311a29972d"
+  },
+  "baseMemberEvidence": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-current-member-reference-refresh-707b8722/baseline-member-evidence.json",
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd"
+  },
+  "priorAudit": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-host-reference-audit/evidence.json",
+    "sha256": "77fefc0d2a37acf1409014a906dd1b639d9c5f316c4650d7e8fcda10234689f5"
+  },
+  "wholeGoalComplete": false,
+  "rows": [
+    {
+      "id": "e42",
+      "kind": "test",
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "line": 47,
+      "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+      "currentGitEntry": {
+        "mode": "100644",
+        "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+      },
+      "testName": "List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden",
+      "previousPath": "tests/user-raycast-collection-renderer.test.ts",
+      "previousLine": 88,
+      "previousSha256": "e4e6246ea2d53566fee7cd0d24215ee6aa273d30c8def14a4b4c1ce03e04417b",
+      "mappedAnchor": {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 89
+      },
+      "freshness": "current-semantic-reference-replacement",
+      "meaning": "The old test checks Grid sizing and the List container. The replacement tests literal accessory labels, tags and artwork beside selected Detail, and includes a separate ordinary List assertion.",
+      "related": [
+        {
+          "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+          "line": 58,
+          "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+          },
+          "excerpt": "assert.equal(cells.length, 3, 'Supplied accessories must reach the visible row')"
+        },
+        {
+          "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+          "line": 196,
+          "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+          },
+          "excerpt": "test('accessory content preserves the selected row action and keyboard navigation', async () => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1639,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (item.props.subtitle && !detailPane) { const subtitle = document.createElement('span'); if (labels === row) subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; if (labels !== row) subtitle.classList.add('block'); subtitle.textContent = String(item.props.subtitle); labels.append(subtitle) }"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1649,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "group.append(createUserRaycastListAccessory(document, entry.props, () => !disposed && active?.sessionId === sessionId, fail))"
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "kind": "source",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1719,
+      "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+      "currentGitEntry": {
+        "mode": "100644",
+        "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+      },
+      "sourceExcerpt": "if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 2,
+      "previousSha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 2
+      },
+      "freshness": "current-semantic-reference-replacement",
+      "meaning": "The old import creates the Action Panel. The replacement queues the current visible item ID or null, then fences delivery by session, screen and valid selection.",
+      "related": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 862,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const queueCollectionEvent = (input: Readonly<{ kind: 'searchChanged'; value: string }> | Readonly<{ kind: 'selectionChanged'; value: string | null }>): void => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 870,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (!eventId || kind === 'selectionChanged' && value !== null && !selectionItems.has(value)) return"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1537,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (!matchedItems.some(item => itemIds.get(item) === selectedItem)) selectedItem = matchedItems[0] ? itemIds.get(matchedItems[0])! : null"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 284,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus', async () => {"
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "kind": "source",
+      "path": "src/user-raycast-renderer.ts",
+      "line": 1477,
+      "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+      "currentGitEntry": {
+        "mode": "100644",
+        "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+      },
+      "sourceExcerpt": "loading.textContent = 'Loading…'; loading.hidden = collection?.props.isLoading !== true",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 1454,
+      "previousSha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1468
+      },
+      "freshness": "current-semantic-reference-replacement",
+      "meaning": "The old line allocates a loading element. The replacement binds its accessible status and visibility to the projected loading flag.",
+      "related": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1476,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "loading.dataset.slot = 'collection-loading'; loading.setAttribute('role', 'status'); loading.className = 'm-0 text-sm text-muted-foreground'"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1669,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (!total && collection?.props.isLoading !== true) {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 884,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "collectionFailure = String(error).slice(0, 512); setFeedback(collectionFailure, 'alert')"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 181,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('custom filtering retains extension results while explicit native filtering and empty states are truthful', async () => {"
+        }
+      ]
+    },
+    {
+      "id": "e153",
+      "kind": "source",
+      "path": "src/user-raycast-action-panel.ts",
+      "line": 90,
+      "sha256": "5e774e1db8409936056ba628354642f8ee916d1242abae0f6b0e861f546281d3",
+      "currentGitEntry": {
+        "mode": "100644",
+        "blob": "25819572956485ecac55006cff9856afc89693b5"
+      },
+      "sourceExcerpt": "const match = wanted ? fuzzysort.single(wanted, String(entry.action.props.title ?? 'Run Action')) : undefined",
+      "previousPath": "src/user-raycast-renderer.ts",
+      "previousLine": 382,
+      "previousSha256": "58867e0a5634ef5dfebd2a25e3f5e371053f49cc19d711df0594656178c607c3",
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 383
+      },
+      "freshness": "current-semantic-reference-replacement",
+      "meaning": "The old line sets the icon failure placeholder. The replacement shows Action Panel fuzzy ranking and its empty state, with the renderer's real ImageLike creation as companion evidence.",
+      "related": [
+        {
+          "path": "src/user-raycast-action-panel.ts",
+          "line": 93,
+          "sha256": "5e774e1db8409936056ba628354642f8ee916d1242abae0f6b0e861f546281d3",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "25819572956485ecac55006cff9856afc89693b5"
+          },
+          "excerpt": "if (wanted) matches.sort((left, right) => right.score-left.score)"
+        },
+        {
+          "path": "src/user-raycast-action-panel.ts",
+          "line": 112,
+          "sha256": "5e774e1db8409936056ba628354642f8ee916d1242abae0f6b0e861f546281d3",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "25819572956485ecac55006cff9856afc89693b5"
+          },
+          "excerpt": "empty.hidden = controls.length > 0; results.hidden = controls.length === 0"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 387,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span'))"
+        }
+      ]
+    },
+    {
+      "id": "e338",
+      "kind": "source",
+      "path": "src/user-raycast-menu-native.mm",
+      "line": 335,
+      "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+      "currentGitEntry": {
+        "mode": "100644",
+        "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+      },
+      "sourceExcerpt": "- (void)invoke:(NSMenuItem *)item {",
+      "previousPath": "src/user-raycast-menu-native.mm",
+      "previousLine": 290,
+      "previousSha256": "1f774ceb43596ca54ed33263e390b2b7f5fdfeef8026643ae653a796f081c62c",
+      "mappedAnchor": {
+        "path": "src/user-raycast-menu-native.mm",
+        "line": 303
+      },
+      "freshness": "current-semantic-reference-replacement",
+      "meaning": "The old line reconciles visual row properties. The replacement checks the exact native action generation, maps left and right clicks, and enqueues that action. Companion lines show async delivery and inert empty rows.",
+      "related": [
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 338,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "if (![identity isKindOfClass:NSDictionary.class] || ![identity[@\"generation\"] isEqual:self.snapshot[@\"generation\"]] || ![identity[@\"eventId\"] length]) return;"
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 341,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "auto click = std::make_unique<Click>(Click{[identity[@\"generation\"] UTF8String], [identity[@\"eventId\"] UTF8String], right ? \"right-click\" : \"left-click\"});"
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 372,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "if (!rows.count) { NSMenuItem *empty = [[NSMenuItem alloc] initWithTitle:[snapshot[@\"loading\"] boolValue] ? @\"Loading…\" : @\"No Actions\" action:nil keyEquivalent:@\"\"]; empty.enabled = NO; empty.representedObject = @{@\"rowIdentity\": @\"empty\"}; [menu addItem:empty]; }"
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "line": 94,
+          "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "5c6dfe040c36483f6558196b5fe634c853907b7b"
+          },
+          "excerpt": "const result = options.send(captured.owner, { ...action, kind: 'menuAction', clickType })"
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "line": 152,
+          "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "5c6dfe040c36483f6558196b5fe634c853907b7b"
+          },
+          "excerpt": "if (cleanupPending || reopenHint || pending.length + (prepared?.waiting.length ?? 0) >= USER_RAYCAST_MENU_ACTION_LIMIT || clickType !== 'left-click' && clickType !== 'right-click') return"
+        }
+      ]
+    }
+  ]
+}

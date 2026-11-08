@@ -1,0 +1,2797 @@
+{
+  "schema": "launcher-current-remaining-reference-audit/v1",
+  "head": "012d8f815afdb17c86a90b704b5d843068babea5",
+  "sourceIndexHead": "bb6f387a086d0a15387a2f7fb32e8352286c1936",
+  "sourceBaseline": "788efa2f12dee44e4fa8f43b9183c47d3fa8104b",
+  "impactIndex": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reference-impact-after-matrix-01.json",
+    "sha256": "caeb06ee1c089bf40599ac2e5326db0d6d2ecf11132fa3457a663c311a29972d"
+  },
+  "baseMemberEvidence": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/outputs/launcher-current-member-reference-refresh-707b8722/baseline-member-evidence.json",
+    "sha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd"
+  },
+  "priorAudit": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-current-host-reference-audit/evidence.json",
+    "sha256": "77fefc0d2a37acf1409014a906dd1b639d9c5f316c4650d7e8fcda10234689f5"
+  },
+  "wholeGoalComplete": false,
+  "summary": {
+    "rows": 35,
+    "exact": 12,
+    "partial": 18,
+    "outdated": 5,
+    "clauses": 34,
+    "groups": 16,
+    "reviewedInFixedImpactSet": 94,
+    "remainingInFixedImpactSet": 0
+  },
+  "reviewers": [
+    {
+      "label": "renderer",
+      "count": 18,
+      "sha256": "592eda02ea812c659c14f7ff095faab179437c3ca02ec9687c06b5feba9b5479"
+    },
+    {
+      "label": "collection-preferences",
+      "count": 9,
+      "sha256": "84e128a0604aa52d30b0d321c1623772b43c05ae8474766639c43b09adaf0a60"
+    },
+    {
+      "label": "menu-catalog",
+      "count": 8,
+      "sha256": "273cb92f2e01ca7358b64c33863d3a35d2af38c0dda4b339fb498cdeab8a2685"
+    }
+  ],
+  "before": [
+    "e96",
+    "e102",
+    "e187",
+    "e193",
+    "e275",
+    "e280",
+    "e310",
+    "e330",
+    "e428",
+    "e434",
+    "e442",
+    "e461",
+    "e245",
+    "e258",
+    "e267",
+    "e282",
+    "e284",
+    "e290",
+    "e359",
+    "e390",
+    "e406",
+    "e447",
+    "e448",
+    "e113",
+    "e170",
+    "e199",
+    "e219",
+    "e232",
+    "e239",
+    "e251",
+    "e278",
+    "e293",
+    "e320",
+    "e337",
+    "e391",
+    "e414",
+    "e473",
+    "e480",
+    "e176",
+    "e178",
+    "e205",
+    "e231",
+    "e238",
+    "e314",
+    "e321",
+    "e341",
+    "e345",
+    "e364",
+    "e405",
+    "e444",
+    "e450",
+    "e453",
+    "e462",
+    "e313",
+    "e342",
+    "e347",
+    "e353",
+    "e358",
+    "e378"
+  ],
+  "rows": [
+    {
+      "id": "e2",
+      "kind": "test",
+      "support": "partial-support",
+      "currentBehavior": "List and Grid render literal search hints, preserve the typed draft on a patch, and clear the hint when omitted. Section rendering has separate coverage.",
+      "clauses": [
+        {
+          "index": 0,
+          "group": "collections-core",
+          "clause": "List/Grid items and sections"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 36,
+        "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+        },
+        "excerpt": "test('List and Grid show the declared search hint without losing drafts or treating it as HTML', async () => {",
+        "testName": "List and Grid show the declared search hint without losing drafts or treating it as HTML"
+      },
+      "previousLine": 35,
+      "reviewerReconciliation": {
+        "anchorLine": 36,
+        "support": "exact-support",
+        "verifiedMappedLine": 36
+      },
+      "evidence": [
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 36,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('List and Grid show the declared search hint without losing drafts or treating it as HTML', async () => {"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 193,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('matching sections disappear when empty, rank by matching items, and can preserve their declared order', async () => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1547,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (group.section && group.section.props.title) {"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "kind": "test",
+      "support": "exact-support",
+      "currentBehavior": "The DOM test asserts matching title, subtitle and keywords in both collection types, with the same input, focus and caret.",
+      "clauses": [
+        {
+          "index": 1,
+          "group": "collections-core",
+          "clause": "default/custom filtering, title/subtitle/keywords"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 167,
+        "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+        },
+        "excerpt": "test('native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret', async () => {",
+        "testName": "native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret"
+      },
+      "previousLine": 166,
+      "evidence": [
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 169,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "const f = await setup(frame([item('Windows', { subtitle: 'Desktop' }, grid), item('Linux', { keywords: '[\"GNU\",\"Unix\"]' }, grid)], {}, grid))"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 173,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "assert.deepEqual(f.names(), ['Windows']); assert.equal(f.input(), input); assert.equal(f.document.activeElement, input); assert.equal(input.selectionStart, 1)"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 175,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "f.search('Desktop'); assert.deepEqual(f.names(), ['Windows'])"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1517,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const text = [item.props.title, item.props.subtitle, ...(Array.isArray(keywords) ? keywords.filter(word => typeof word === 'string').slice(0, 128) : [])].join(' ')"
+        }
+      ]
+    },
+    {
+      "id": "e9",
+      "kind": "test",
+      "support": "exact-support",
+      "currentBehavior": "The DOM test asserts the controlled selected ID, pointer selection, selection changes after filtering, null when empty, and retention of search focus.",
+      "clauses": [
+        {
+          "index": 2,
+          "group": "collections-core",
+          "clause": "visible IDs and selection/null callbacks"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 284,
+        "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+        },
+        "excerpt": "test('selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus', async () => {",
+        "testName": "selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus"
+      },
+      "previousLine": 247,
+      "evidence": [
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 290,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "assert.equal(selected(), 'second'); assert.equal(f.events.at(-1)?.kind, 'selectionChanged'); assert.equal(f.events.at(-1)?.value, 'second')"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 293,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "f.search('Missing'); await flush(); assert.equal(selected(), null); assert.equal(f.events.at(-1)?.value, null)"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 296,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "assert.equal(selected(), 'replacement'); assert.equal(f.events.at(-1)?.value, 'replacement', 'Replacing row zero must report its new string ID')"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1719,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }"
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "kind": "test",
+      "support": "partial-support",
+      "currentBehavior": "This test asserts custom and native filtering, loading, and empty results. A separate test holds and retries a failed collection callback.",
+      "clauses": [
+        {
+          "index": 3,
+          "group": "collections-core",
+          "clause": "loading/empty/error states"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 181,
+        "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+        },
+        "excerpt": "test('custom filtering retains extension results while explicit native filtering and empty states are truthful', async () => {",
+        "testName": "custom filtering retains extension results while explicit native filtering and empty states are truthful"
+      },
+      "previousLine": 180,
+      "evidence": [
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 185,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "f.search('Unrelated'); assert.deepEqual(f.names(), ['Server Result'])"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 188,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "f.emit(frame([], { isLoading: true })); assert.equal(f.document.querySelector('[data-slot=\"collection-loading\"]')?.textContent, 'Loading…'); assert.equal(f.document.querySelector<HTMLElement>('[data-slot=\"collection-loading\"]')?.hidden, false)"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 451,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('a successful collection retry clears only its acknowledged error, not the pending or later failure', async () => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 881,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "}).catch(error => {"
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "kind": "test",
+      "support": "exact-support",
+      "currentBehavior": "The keyboard geometry test crosses from item 63 to item 64 and back, restores item 67 and page two on Back, and moves across differently sized Grid sections.",
+      "clauses": [
+        {
+          "index": 4,
+          "group": "collections-core",
+          "clause": "finite paging and geometry"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 133,
+        "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+        },
+        "excerpt": "test('Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back', async () => {",
+        "testName": "Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back"
+      },
+      "previousLine": 132,
+      "reviewerReconciliation": {
+        "anchorLine": 133,
+        "support": "partial-support",
+        "verifiedMappedLine": 133
+      },
+      "evidence": [
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 140,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "await key('ArrowDown'); assert.equal(selected(), 'tile-64'); assert.equal(f.names()[0], 'Tile 64')"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 143,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "f.emit(root); await flush(); assert.equal(selected(), 'tile-67'); assert.equal(f.names()[0], 'Tile 64')"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 144,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "await key('ArrowUp'); assert.equal(selected(), 'tile-64'); await key('ArrowUp'); assert.equal(selected(), 'tile-63'); assert.equal(f.names()[0], 'Tile 0')"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 149,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "await key('ArrowDown'); assert.equal(selected(), 'tile-6'); await key('ArrowDown'); assert.equal(selected(), 'tile-8')"
+        }
+      ]
+    },
+    {
+      "id": "e42",
+      "kind": "test",
+      "support": "stale-anchor",
+      "currentBehavior": "The old test checks Grid sizing and the List container. The replacement tests literal accessory labels, tags and artwork beside selected Detail, and includes a separate ordinary List assertion.",
+      "clauses": [
+        {
+          "index": 11,
+          "group": "collection-accessories",
+          "clause": "List.Item accessories in ordinary/detail mode"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 89,
+        "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+        },
+        "excerpt": "test('Grid defaults, legacy item sizes and invalid geometry remain bounded while List layout stays unchanged', async () => {",
+        "testName": "Grid defaults, legacy item sizes and invalid geometry remain bounded while List layout stays unchanged"
+      },
+      "previousLine": 88,
+      "reviewerReconciliation": {
+        "anchorLine": 89,
+        "support": "partial-support",
+        "verifiedMappedLine": 89
+      },
+      "evidence": [
+        {
+          "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+          "line": 58,
+          "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+          },
+          "excerpt": "assert.equal(cells.length, 3, 'Supplied accessories must reach the visible row')"
+        },
+        {
+          "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+          "line": 196,
+          "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+          },
+          "excerpt": "test('accessory content preserves the selected row action and keyboard navigation', async () => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1639,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (item.props.subtitle && !detailPane) { const subtitle = document.createElement('span'); if (labels === row) subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; if (labels !== row) subtitle.classList.add('block'); subtitle.textContent = String(item.props.subtitle); labels.append(subtitle) }"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1649,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "group.append(createUserRaycastListAccessory(document, entry.props, () => !disposed && active?.sessionId === sessionId, fail))"
+        }
+      ],
+      "replacement": {
+        "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+        "line": 47,
+        "sha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "353b8e03852e93fd8e256810641ca38eb8501078"
+        },
+        "excerpt": "test('List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden', async () => {",
+        "testName": "List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden"
+      }
+    },
+    {
+      "id": "e5",
+      "kind": "source",
+      "support": "exact-support",
+      "currentBehavior": "An explicit native-filtering projection activates fuzzy matching over title, subtitle and bounded keywords. A custom or older projection retains the extension's own results.",
+      "clauses": [
+        {
+          "index": 1,
+          "group": "collections-core",
+          "clause": "default/custom filtering, title/subtitle/keywords"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1512,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const query = collection?.props.filtering === true ? searchText.trim() : ''"
+      },
+      "previousLine": 1498,
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1517,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const text = [item.props.title, item.props.subtitle, ...(Array.isArray(keywords) ? keywords.filter(word => typeof word === 'string').slice(0, 128) : [])].join(' ')"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1518,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const match = fuzzysort.single(query, text)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1523,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (collection?.props.keepSectionOrder !== true) matches.sort((a, b) => b.items[0]!.score - a.items[0]!.score)"
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "kind": "source",
+      "support": "stale-anchor",
+      "currentBehavior": "The old import creates the Action Panel. The replacement queues the current visible item ID or null, then fences delivery by session, screen and valid selection.",
+      "clauses": [
+        {
+          "index": 2,
+          "group": "collections-core",
+          "clause": "visible IDs and selection/null callbacks"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 2,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "import { createUserRaycastActionPanel } from './user-raycast-action-panel.ts'"
+      },
+      "previousLine": 2,
+      "reviewerReconciliation": {
+        "anchorLine": 2,
+        "support": "exact-support",
+        "verifiedMappedLine": 2
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 862,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const queueCollectionEvent = (input: Readonly<{ kind: 'searchChanged'; value: string }> | Readonly<{ kind: 'selectionChanged'; value: string | null }>): void => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 870,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (!eventId || kind === 'selectionChanged' && value !== null && !selectionItems.has(value)) return"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1537,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (!matchedItems.some(item => itemIds.get(item) === selectedItem)) selectedItem = matchedItems[0] ? itemIds.get(matchedItems[0])! : null"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 284,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus', async () => {"
+        }
+      ],
+      "replacement": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1719,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }"
+      }
+    },
+    {
+      "id": "e11",
+      "kind": "source",
+      "support": "stale-anchor",
+      "currentBehavior": "The old line allocates a loading element. The replacement binds its accessible status and visibility to the projected loading flag.",
+      "clauses": [
+        {
+          "index": 3,
+          "group": "collections-core",
+          "clause": "loading/empty/error states"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1468,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const results = document.createElement('div'), loading = document.createElement('p')"
+      },
+      "previousLine": 1454,
+      "reviewerReconciliation": {
+        "anchorLine": 1468,
+        "support": "exact-support",
+        "verifiedMappedLine": 1468
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1476,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "loading.dataset.slot = 'collection-loading'; loading.setAttribute('role', 'status'); loading.className = 'm-0 text-sm text-muted-foreground'"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1669,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (!total && collection?.props.isLoading !== true) {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 884,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "collectionFailure = String(error).slice(0, 512); setFeedback(collectionFailure, 'alert')"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 181,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('custom filtering retains extension results while explicit native filtering and empty states are truthful', async () => {"
+        }
+      ],
+      "replacement": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1477,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "loading.textContent = 'Loading…'; loading.hidden = collection?.props.isLoading !== true"
+      }
+    },
+    {
+      "id": "e12",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "Empty views appear only with no results and a clear loading flag. The renderer has separate scoped feedback for artwork and collection callback errors.",
+      "clauses": [
+        {
+          "index": 3,
+          "group": "collections-core",
+          "clause": "loading/empty/error states"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1669,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "if (!total && collection?.props.isLoading !== true) {"
+      },
+      "previousLine": 1655,
+      "reviewerReconciliation": {
+        "anchorLine": 1669,
+        "support": "exact-support",
+        "verifiedMappedLine": 1669
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1674,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "fallbackTitle: query ? 'No Matching Items' : 'No items yet.', actions,"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1680,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "failed: () => { setFeedback('Some empty view artwork could not be displayed.', 'alert'); emptyImageFeedbackRevision = feedbackRevision },"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 884,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "collectionFailure = String(error).slice(0, 512); setFeedback(collectionFailure, 'alert')"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "line": 451,
+          "sha256": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9fa86f10b2a8091a45a3716c1a7641910b129474"
+          },
+          "excerpt": "test('a successful collection retry clears only its acknowledged error, not the pending or later failure', async () => {"
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "kind": "source",
+      "support": "exact-support",
+      "currentBehavior": "Grid layout resolves section overrides, bounds column count, and uses supported aspect ratios and insets. The paint loop applies the resolved section columns.",
+      "clauses": [
+        {
+          "index": 4,
+          "group": "collections-core",
+          "clause": "finite paging and geometry"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1433,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const gridLayout = (section?: Node) => {"
+      },
+      "previousLine": 1425,
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1437,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "columns: Number.isSafeInteger(rawColumns) ? Math.max(1, Math.min(8, Number(rawColumns))) : collection?.props.itemSize === 'small' ? 8 : collection?.props.itemSize === 'large' ? 3 : 5,"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1438,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "aspectRatio: ['1', '3/2', '2/3', '4/3', '3/4', '16/9', '9/16'].includes(String(rawRatio)) ? String(rawRatio) : '1',"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1533,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const { columns } = gridLayout(group.section)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1553,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (isGrid) list.style.gridTemplateColumns = `repeat(${layout.columns}, minmax(0, 1fr))`"
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "kind": "source",
+      "support": "exact-support",
+      "currentBehavior": "The paint loop slices each result section into the 64-item active page. A separate branch bounds paging and moves the selected row and focus.",
+      "clauses": [
+        {
+          "index": 4,
+          "group": "collections-core",
+          "clause": "finite paging and geometry"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1545,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const selected = group.items.filter(() => { const position = index++; return position >= collectionPage * 64 && position < (collectionPage + 1) * 64 })"
+      },
+      "previousLine": 1531,
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1526,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const total = matchedItems.length, pages = Math.max(1, Math.ceil(total / 64))"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1539,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (selectedIndex >= 0) collectionPage = Math.floor(selectedIndex / 64)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1688,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "control.disabled = actionPending || queuedFields >= maxQueuedFields || control.dataset.boundary === 'true'"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1692,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const previous = selectedItem; collectionPage += delta; selectedItem = itemIds.get(matchedItems[collectionPage * 64]!)!; paintResults(previous); rendered.scrollTop = 0"
+        }
+      ]
+    },
+    {
+      "id": "e34",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "Each field owns its query and choice filtering. Separate logic debounces, queues or acknowledges a callback and preserves tag order. Keyboard and IME need their picker paths.",
+      "clauses": [
+        {
+          "index": 9,
+          "group": "collection-dropdown",
+          "clause": "independent search, keyboard/pointer/IME, pending acknowledgement"
+        },
+        {
+          "index": 26,
+          "group": "forms-choices",
+          "clause": "search/default/custom filtering, ordered tags"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 586,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const query = field.searchText?.trim() ?? '', filtering = select.multiple || field.node.props.filtering !== false"
+      },
+      "previousLine": 585,
+      "reviewerReconciliation": {
+        "anchorLine": 586,
+        "support": "exact-support",
+        "verifiedMappedLine": 586
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 604,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const match = query && filtering ? fuzzysort.single(query, [option.textContent, ...(select.multiple ? [] : keywords)].join(' ')) : undefined"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 626,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const queryField = (field: Field): void => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 725,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "field.selection = [...previous.filter(value => selected.includes(value)), ...selected.filter(value => !previous.includes(value))]"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "line": 525,
+          "sha256": "038102c65b2c631f729a395d8eb633d69c754a68ca5ad606175c72f1ae516ac8",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9a57e6115156460d54e5e81e643e0d9ca7a0a348"
+          },
+          "excerpt": "test('keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership', async () => {"
+        }
+      ]
+    },
+    {
+      "id": "e37",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The screen stack saves page, scroll, selection and the accessory query. Current-session/revision checks and retired screen-event guards supply distinct navigation ownership evidence.",
+      "clauses": [
+        {
+          "index": 10,
+          "group": "collection-dropdown",
+          "clause": "Back and retired-owner rejection"
+        },
+        {
+          "index": 57,
+          "group": "navigation",
+          "clause": "query/page/scroll/selection/focus retention"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1394,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "screenPositions[navigationDepth] = { scroll, page: collectionPage, item: selectedItem, ...(selectionSeed === undefined ? {} : { seed: selectionSeed }), ...(searchAccessory ? { accessory: { id: String(searchAccessory.node.props.fieldEventId), query: searchAccessory.search?.value ?? '', seeded: searchAccessory.seeded === true } } : {}) }"
+      },
+      "previousLine": 1386,
+      "reviewerReconciliation": {
+        "anchorLine": 1394,
+        "support": "exact-support",
+        "verifiedMappedLine": 1394
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1379,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "else if (!active || active.extensionId !== message.extensionId || active.sessionId !== message.sessionId || message.revision <= active.revision) return"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1394,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "screenPositions[navigationDepth] = { scroll, page: collectionPage, item: selectedItem, ...(selectionSeed === undefined ? {} : { seed: selectionSeed }), ...(searchAccessory ? { accessory: { id: String(searchAccessory.node.props.fieldEventId), query: searchAccessory.search?.value ?? '', seeded: searchAccessory.seeded === true } } : {}) }"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1399,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if ((message.type === 'ready' || changedScreen || clearedSearch) && typeof root.props.searchText === 'string') searchText = root.props.searchText"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 868,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (disposed || active?.sessionId !== sessionId || navigationKey !== screen) return"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1777,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (navigationEventId && active) { if (!busy && !actionPending) void runAction(navigationEventId, active.sessionId) }"
+        }
+      ]
+    },
+    {
+      "id": "e47",
+      "kind": "source",
+      "support": "exact-support",
+      "currentBehavior": "A Grid row admits one closed accessory and renders the optional image with its admitted tooltip and accessible name.",
+      "clauses": [
+        {
+          "index": 13,
+          "group": "collection-accessories",
+          "clause": "Grid.Item optional icon/tooltip accessory"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1612,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const gridAccessories = isGrid ? item.children.filter((child): child is Node => typeof child !== 'string' && child.type === 'raycast-grid-accessory') : []"
+      },
+      "previousLine": 1598,
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1628,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (gridAccessories.length !== 1 || entry.children.length !== 0 || !isUserRaycastGridAccessoryProjection(entry.props)) throw Error('Invalid Grid accessory')"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1629,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const tooltip = String(entry.props.tooltip ?? '')"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1633,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(entry.props), contentTooltip: '', title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span')"
+        }
+      ]
+    },
+    {
+      "id": "e75",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The extractor emits checkbox booleans, string fields, ordered tags and validated date values, and keeps private file selection out of this value path. Reset, focus, blur and queued submission use separate code.",
+      "clauses": [
+        {
+          "index": 22,
+          "group": "forms-basic",
+          "clause": "TextField, PasswordField, TextArea, Checkbox"
+        },
+        {
+          "index": 24,
+          "group": "forms-basic",
+          "clause": "reset/focus refs, blur, validation, draft/caret/backpressure"
+        },
+        {
+          "index": 29,
+          "group": "forms-date",
+          "clause": "bounds/reset/focus/typed callbacks/submission"
+        },
+        {
+          "index": 33,
+          "group": "forms-files",
+          "clause": "refs/change/focus/blur/typed submit and private paths"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 720,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const fieldValue = (field: Field): UserRaycastFieldValue => {"
+      },
+      "previousLine": 719,
+      "reviewerReconciliation": {
+        "anchorLine": 720,
+        "support": "exact-support",
+        "verifiedMappedLine": 720
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 721,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (field.node.props.fieldKind === 'file') return null"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 725,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "field.selection = [...previous.filter(value => selected.includes(value)), ...selected.filter(value => !previous.includes(value))]"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 729,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "return field.node.props.fieldKind === 'checkbox' ? (field.input as HTMLInputElement).checked : field.input.value"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 686,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const applyFocusRequests = (): void => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 917,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "do { pending = fieldQueue; await pending } while (pending !== fieldQueue)"
+        }
+      ]
+    },
+    {
+      "id": "e82",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The renderer enumerates only the active form's attached, enabled and visible fields in DOM order. Separate focus and input handlers govern auto-focus and keyboard dispatch.",
+      "clauses": [
+        {
+          "index": 24,
+          "group": "forms-basic",
+          "clause": "reset/focus refs, blur, validation, draft/caret/backpressure"
+        },
+        {
+          "index": 36,
+          "group": "forms-presentation",
+          "clause": "labels, help/error/loading"
+        },
+        {
+          "index": 37,
+          "group": "forms-presentation",
+          "clause": "focus order, Tab wrap, Enter/Cmd+Enter, checkbox/picker keys"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 675,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const orderedFormFields = (formId: string, sessionId: string): Field[] => {"
+      },
+      "previousLine": 674,
+      "reviewerReconciliation": {
+        "anchorLine": 675,
+        "support": "exact-support",
+        "verifiedMappedLine": 675
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 681,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (field.formId === formId && field.sessionId === sessionId && control.isConnected && !control.disabled"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 684,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "return Array.from(form.group.children).map(row => eligible.get(row as HTMLElement)).filter((field): field is Field => field !== undefined)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 686,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const applyFocusRequests = (): void => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1803,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const shortcutKeydown = (event: KeyboardEvent): void => {"
+        }
+      ]
+    },
+    {
+      "id": "e88",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The fuzzy choice matcher uses title plus applicable keywords, with separate custom filtering and ordering. The anchor does not project selection order.",
+      "clauses": [
+        {
+          "index": 26,
+          "group": "forms-choices",
+          "clause": "search/default/custom filtering, ordered tags"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 604,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const match = query && filtering ? fuzzysort.single(query, [option.textContent, ...(select.multiple ? [] : keywords)].join(' ')) : undefined"
+      },
+      "previousLine": 603,
+      "reviewerReconciliation": {
+        "anchorLine": 604,
+        "support": "exact-support",
+        "verifiedMappedLine": 604
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 586,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const query = field.searchText?.trim() ?? '', filtering = select.multiple || field.node.props.filtering !== false"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 611,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (ranked && (field.node.props.keepSectionOrder !== true || desired.every(node => node.tagName !== 'OPTGROUP'))) desired.sort((left, right) => (ranks.get(right) ?? 0) - (ranks.get(left) ?? 0))"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 619,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "reorder(select, desired); selectValue(field, value)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 725,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "field.selection = [...previous.filter(value => selected.includes(value)), ...selected.filter(value => !previous.includes(value))]"
+        }
+      ]
+    },
+    {
+      "id": "e91",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "This condition admits matching options. Adjacent code assigns scores and ranks candidates, while separate picker code presents icons and keyboard navigation.",
+      "clauses": [
+        {
+          "index": 27,
+          "group": "forms-choices",
+          "clause": "live icons/ranking and rich keyboard popup"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 605,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const matched = !filtering || !query || Boolean(match)"
+      },
+      "previousLine": 604,
+      "reviewerReconciliation": {
+        "anchorLine": 605,
+        "support": "exact-support",
+        "verifiedMappedLine": 605
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 606,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "ranks.set(option, match?.score ?? 0)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 611,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (ranked && (field.node.props.keepSectionOrder !== true || desired.every(node => node.tagName !== 'OPTGROUP'))) desired.sort((left, right) => (ranks.get(right) ?? 0) - (ranks.get(left) ?? 0))"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1419,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(field, 'fieldChanged'), () => {"
+        },
+        {
+          "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "line": 68,
+          "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "4349156d248d2fa76ef92c96e5c214f42a56bc74"
+          },
+          "excerpt": "test('List and Grid filter choices render optional icons beside unchanged labels', async () => {"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "line": 775,
+          "sha256": "038102c65b2c631f729a395d8eb633d69c754a68ca5ad606175c72f1ae516ac8",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9a57e6115156460d54e5e81e643e0d9ca7a0a348"
+          },
+          "excerpt": "test('form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal', async () => {"
+        }
+      ]
+    },
+    {
+      "id": "e118",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "This line displays the options-loading and zero-match messages. Field error, label and help behavior have other owners.",
+      "clauses": [
+        {
+          "index": 36,
+          "group": "forms-presentation",
+          "clause": "labels, help/error/loading"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 621,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "if (field.results) { field.results.textContent = field.node.props.isLoading === true ? 'Loading Options…' : query && matches === 0 ? 'No Matching Options' : ''; field.results.hidden = !field.results.textContent }"
+      },
+      "previousLine": 620,
+      "reviewerReconciliation": {
+        "anchorLine": 621,
+        "support": "exact-support",
+        "verifiedMappedLine": 621
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 622,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "field.search?.setAttribute('aria-busy', String(field.node.props.isLoading === true))"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 731,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const dateError = (field: Field): string | undefined => {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 919,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "field.dateError = dateError(field); paintFieldError(field)"
+        }
+      ]
+    },
+    {
+      "id": "e121",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The shortcut handler opens Actions, preserves exact native editor and zoom gestures, and dispatches only an attached visible action. Form traversal, Escape and shortcut data admission are distinct responsibilities.",
+      "clauses": [
+        {
+          "index": 37,
+          "group": "forms-presentation",
+          "clause": "focus order, Tab wrap, Enter/Cmd+Enter, checkbox/picker keys"
+        },
+        {
+          "index": 48,
+          "group": "actions-panel",
+          "clause": "primary Enter and Cmd+K action UI"
+        },
+        {
+          "index": 50,
+          "group": "actions-panel",
+          "clause": "shortcut dispatch and destructive presentation"
+        },
+        {
+          "index": 52,
+          "group": "common-shortcuts",
+          "clause": "deeply immutable serializable tuples for selected commands"
+        },
+        {
+          "index": 53,
+          "group": "common-shortcuts",
+          "clause": "exact original six mutable bundled values preserved"
+        },
+        {
+          "index": 54,
+          "group": "common-shortcuts",
+          "clause": "command dispatch from focused search/Form without stealing native editing, caret or zoom"
+        },
+        {
+          "index": 56,
+          "group": "navigation",
+          "clause": "root/clearSearchBar/Escape/Backspace"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1803,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const shortcutKeydown = (event: KeyboardEvent): void => {"
+      },
+      "previousLine": 1783,
+      "reviewerReconciliation": {
+        "anchorLine": 1803,
+        "support": "exact-support",
+        "verifiedMappedLine": 1803
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1808,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (primary && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k' && actionsMenu?.toggle()) { event.preventDefault(); event.stopPropagation(); return }"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1816,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const editsText = modifiers === primaryModifier && (windows ? ['a', 'c', 'v', 'x', 'y', 'z'] : ['a', 'c', 'v', 'x', 'z']).includes(key)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1823,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (editable && (!(modifiers & 7) || navigatesControl || editsText)) return"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1827,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical) && control.isConnected && !control.disabled && !control.closest('[hidden], [inert], [aria-hidden=\"true\"]') && (!row || row.dataset.itemId === selectedItem)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1794,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (event.key !== 'Escape' && !(event.key === 'Backspace' && !editingField)) return"
+        }
+      ]
+    },
+    {
+      "id": "e150",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The action path drains field work and rejects a retired session or invisible Detail action before sending to the current revision. Enter, Cmd+K and destructive styling have separate anchors.",
+      "clauses": [
+        {
+          "index": 48,
+          "group": "actions-panel",
+          "clause": "primary Enter and Cmd+K action UI"
+        },
+        {
+          "index": 50,
+          "group": "actions-panel",
+          "clause": "shortcut dispatch and destructive presentation"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 910,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {"
+      },
+      "previousLine": 903,
+      "reviewerReconciliation": {
+        "anchorLine": 910,
+        "support": "exact-support",
+        "verifiedMappedLine": 910
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 917,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "do { pending = fieldQueue; await pending } while (pending !== fieldQueue)"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 924,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 929,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "try { await bridge.userRaycastEvent(date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1787,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (event.key === 'Enter' && !busy && !actionPending && active && !formMode && !preferences.opened && !actionsMenu?.opened && !target?.closest('input, textarea, select, button, [contenteditable]:not([contenteditable=\"false\"])')) {"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1808,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (primary && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k' && actionsMenu?.toggle()) { event.preventDefault(); event.stopPropagation(); return }"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 391,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (props.style === 'destructive') {"
+        }
+      ]
+    },
+    {
+      "id": "e153",
+      "kind": "source",
+      "support": "stale-anchor",
+      "currentBehavior": "The old line sets the icon failure placeholder. The replacement shows Action Panel fuzzy ranking and its empty state, with the renderer's real ImageLike creation as companion evidence.",
+      "clauses": [
+        {
+          "index": 49,
+          "group": "actions-panel",
+          "clause": "fuzzy search/no-results and full ImageLike icons"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 383,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "icon.dataset.actionIconError = 'true'; icon.textContent = '?'"
+      },
+      "previousLine": 382,
+      "reviewerReconciliation": {
+        "anchorLine": 383,
+        "support": "exact-support",
+        "verifiedMappedLine": 383
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-action-panel.ts",
+          "line": 93,
+          "sha256": "5e774e1db8409936056ba628354642f8ee916d1242abae0f6b0e861f546281d3",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "25819572956485ecac55006cff9856afc89693b5"
+          },
+          "excerpt": "if (wanted) matches.sort((left, right) => right.score-left.score)"
+        },
+        {
+          "path": "src/user-raycast-action-panel.ts",
+          "line": 112,
+          "sha256": "5e774e1db8409936056ba628354642f8ee916d1242abae0f6b0e861f546281d3",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "25819572956485ecac55006cff9856afc89693b5"
+          },
+          "excerpt": "empty.hidden = controls.length > 0; results.hidden = controls.length === 0"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 387,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span'))"
+        }
+      ],
+      "replacement": {
+        "path": "src/user-raycast-action-panel.ts",
+        "line": 90,
+        "sha256": "5e774e1db8409936056ba628354642f8ee916d1242abae0f6b0e861f546281d3",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "25819572956485ecac55006cff9856afc89693b5"
+        },
+        "excerpt": "const match = wanted ? fuzzysort.single(wanted, String(entry.action.props.title ?? 'Run Action')) : undefined"
+      }
+    },
+    {
+      "id": "e168",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "This assignment restores scroll and page. Other lines reapply the saved item and projected query and restore accessory and visible action focus.",
+      "clauses": [
+        {
+          "index": 57,
+          "group": "navigation",
+          "clause": "query/page/scroll/selection/focus retention"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1396,
+        "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+        },
+        "excerpt": "scroll = screenPositions[nextDepth]?.scroll ?? 0; collectionPage = screenPositions[nextDepth]?.page ?? 0"
+      },
+      "previousLine": 1388,
+      "reviewerReconciliation": {
+        "anchorLine": 1396,
+        "support": "exact-support",
+        "verifiedMappedLine": 1396
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1397,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "selectedItem = screenPositions[nextDepth]?.item ?? null; selectionSeed = screenPositions[nextDepth]?.seed; reportedSelection = undefined; screenPositions.length = nextDepth + 1"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1399,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if ((message.type === 'ready' || changedScreen || clearedSearch) && typeof root.props.searchText === 'string') searchText = root.props.searchText"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1423,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (stored?.id === dropdown.props.fieldEventId) { field.searchText = field.search!.value = stored.query; field.seeded = stored.seeded }"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1709,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (focused) focusSelection()"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1723,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "if (accessoryFocus && document.activeElement === document.body && searchAccessory.row.contains(accessoryFocus)) accessoryFocus.focus()"
+        }
+      ]
+    },
+    {
+      "id": "e194",
+      "kind": "source",
+      "support": "exact-support",
+      "currentBehavior": "The parser combines extension and selected-command preferences, with command definitions winning on shared names and each normalized definition and default frozen.",
+      "clauses": [
+        {
+          "index": 65,
+          "group": "preferences",
+          "clause": "declared extension and command defaults"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-preferences.ts",
+        "line": 25,
+        "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+        },
+        "excerpt": "export function userRaycastPreferenceDefinitions(manifest: unknown, command: string): readonly UserRaycastPreferenceDefinition[] {"
+      },
+      "previousLine": 25,
+      "evidence": [
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 27,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "const selected = manifest.commands.find(value => record(value) && value.name === command)"
+        },
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 30,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "for (const source of [manifest.preferences, selected.preferences]) {"
+        },
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 52,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "definitions.set(entry.name, Object.freeze({ name: entry.name, kind, required: entry.required === true, ...labels, options: Object.freeze(options), ...(initial === undefined ? {} : { defaultValue: initial }) }))"
+        }
+      ]
+    },
+    {
+      "id": "e195",
+      "kind": "source",
+      "support": "exact-support",
+      "currentBehavior": "Runtime values resolve against the admitted definitions and their declared defaults. An unset app picker is omitted for the Host's application resolution.",
+      "clauses": [
+        {
+          "index": 65,
+          "group": "preferences",
+          "clause": "declared extension and command defaults"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-preferences.ts",
+        "line": 62,
+        "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+        },
+        "excerpt": "export function userRaycastPreferenceValues(definitions: readonly UserRaycastPreferenceDefinition[], overrides: Readonly<Record<string, UserRaycastPreferenceValue>> = {}): Readonly<Record<string, UserRaycastPreferenceValue>> {"
+      },
+      "previousLine": 62,
+      "reviewerReconciliation": {
+        "anchorLine": 62,
+        "support": "partial-support",
+        "verifiedMappedLine": 62
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 65,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "const stored = Object.hasOwn(overrides, definition.name) ? overrides[definition.name] : undefined"
+        },
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 67,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "? stored : definition.defaultValue ?? (definition.kind === 'checkbox' ? false : '')"
+        },
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 69,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "return definition.kind === 'appPicker' && value === '' ? [] : [[definition.name, value] as const]"
+        },
+        {
+          "path": "src/user-raycast-install.ts",
+          "line": 536,
+          "sha256": "483e910788adf8edcf896329fff177c824c7e32b4e5a861d423b970a8e8879cd",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "513cfeb60689102cf1c3b3a150ba113cf54fc3dd"
+          },
+          "excerpt": "const values = userRaycastPreferenceValues(definitions, saved.values)"
+        }
+      ]
+    },
+    {
+      "id": "e198",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The helper identifies saved values with invalid type, choice or path. The installer computes missing required values and applies revision-scoped edits. The preference editor displays, changes and submits them.",
+      "clauses": [
+        {
+          "index": 66,
+          "group": "preferences",
+          "clause": "required/type validation and editable UI"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-preferences.ts",
+        "line": 76,
+        "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+        },
+        "excerpt": "export function userRaycastInvalidPreferences(definitions: readonly UserRaycastPreferenceDefinition[], overrides: Readonly<Record<string, UserRaycastPreferenceValue>>): readonly string[] {"
+      },
+      "previousLine": 76,
+      "evidence": [
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 77,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "return Object.freeze(definitions.filter(definition => Object.hasOwn(overrides, definition.name) && !allowedValue(definition, overrides[definition.name]!)).map(definition => definition.name))"
+        },
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 80,
+          "sha256": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "9903c5bb4642cb5a1d8e2ba65ac07229547d43a1"
+          },
+          "excerpt": "function allowedValue(definition: UserRaycastPreferenceDefinition, value: UserRaycastPreferenceValue): boolean {"
+        },
+        {
+          "path": "src/user-raycast-install.ts",
+          "line": 538,
+          "sha256": "483e910788adf8edcf896329fff177c824c7e32b4e5a861d423b970a8e8879cd",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "513cfeb60689102cf1c3b3a150ba113cf54fc3dd"
+          },
+          "excerpt": "missingRequired: Object.freeze(definitions.filter(definition => definition.required && (!Object.hasOwn(values, definition.name) || values[definition.name] === '')).map(definition => definition.name)) })"
+        },
+        {
+          "path": "src/user-raycast-install.ts",
+          "line": 547,
+          "sha256": "483e910788adf8edcf896329fff177c824c7e32b4e5a861d423b970a8e8879cd",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "513cfeb60689102cf1c3b3a150ba113cf54fc3dd"
+          },
+          "excerpt": "updatePreferences(command: string, expectedDigest: string, revision: string | null, patch: unknown): ReturnType<UserRaycastInstall['preferences']> {"
+        },
+        {
+          "path": "src/launcher-user-raycast-preferences.ts",
+          "line": 93,
+          "sha256": "5b5d4112b2fb64526172222ef157a41e8f6c17d089292e48d97679a3aad3d3a0",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "af34704b85d67d4350691385ea90fab8cc9c9ea4"
+          },
+          "excerpt": "field.addEventListener(definition.kind === 'checkbox' || definition.kind === 'dropdown' ? 'change' : 'input', change)"
+        },
+        {
+          "path": "src/launcher-user-raycast-preferences.ts",
+          "line": 141,
+          "sha256": "5b5d4112b2fb64526172222ef157a41e8f6c17d089292e48d97679a3aad3d3a0",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "af34704b85d67d4350691385ea90fab8cc9c9ea4"
+          },
+          "excerpt": "save = button('Save Preferences', () => {}); save.type = 'submit'; save.dataset.userRaycastPreferenceAction = 'save'"
+        }
+      ]
+    },
+    {
+      "id": "e338",
+      "kind": "source",
+      "support": "stale-anchor",
+      "currentBehavior": "The old line reconciles visual row properties. The replacement checks the exact native action generation, maps left and right clicks, and enqueues that action. Companion lines show async delivery and inert empty rows.",
+      "clauses": [
+        {
+          "index": 96,
+          "group": "menu-api",
+          "clause": "left/right clicks, async actions and disabled empty rows"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-menu-native.mm",
+        "line": 303,
+        "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+        },
+        "excerpt": "item.title = desired.title; item.attributedTitle = desired.attributedTitle; item.toolTip = desired.toolTip; item.image = desired.image;"
+      },
+      "previousLine": 290,
+      "reviewerReconciliation": {
+        "anchorLine": 303,
+        "support": "partial-support",
+        "verifiedMappedLine": 303
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 338,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "if (![identity isKindOfClass:NSDictionary.class] || ![identity[@\"generation\"] isEqual:self.snapshot[@\"generation\"]] || ![identity[@\"eventId\"] length]) return;"
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 341,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "auto click = std::make_unique<Click>(Click{[identity[@\"generation\"] UTF8String], [identity[@\"eventId\"] UTF8String], right ? \"right-click\" : \"left-click\"});"
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 372,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "if (!rows.count) { NSMenuItem *empty = [[NSMenuItem alloc] initWithTitle:[snapshot[@\"loading\"] boolValue] ? @\"Loading…\" : @\"No Actions\" action:nil keyEquivalent:@\"\"]; empty.enabled = NO; empty.representedObject = @{@\"rowIdentity\": @\"empty\"}; [menu addItem:empty]; }"
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "line": 94,
+          "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "5c6dfe040c36483f6558196b5fe634c853907b7b"
+          },
+          "excerpt": "const result = options.send(captured.owner, { ...action, kind: 'menuAction', clickType })"
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "line": 152,
+          "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "5c6dfe040c36483f6558196b5fe634c853907b7b"
+          },
+          "excerpt": "if (cleanupPending || reopenHint || pending.length + (prepared?.waiting.length ?? 0) >= USER_RAYCAST_MENU_ACTION_LIMIT || clickType !== 'left-click' && clickType !== 'right-click') return"
+        }
+      ],
+      "replacement": {
+        "path": "src/user-raycast-menu-native.mm",
+        "line": 335,
+        "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+        },
+        "excerpt": "- (void)invoke:(NSMenuItem *)item {"
+      }
+    },
+    {
+      "id": "e433",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "Native artwork decoding, drawing and appearance selection support the AppKit menu surface. List, action, metadata and picker presentation have separate renderer paths.",
+      "clauses": [
+        {
+          "index": 111,
+          "group": "images-enums",
+          "clause": "tint/mask/theme changes across list/actions/metadata/pickers"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-menu-native.mm",
+        "line": 174,
+        "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+        },
+        "excerpt": "static NSImage *artworkImage(id raw, NSImage *fallback) {"
+      },
+      "previousLine": 173,
+      "evidence": [
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 179,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "for (NSString *key in @[@\"light\", @\"dark\", @\"fallbackLight\", @\"fallbackDark\"]) {"
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 205,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "NSString *appearance = [NSAppearance.currentDrawingAppearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua, NSAppearanceNameDarkAqua]];"
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "line": 215,
+          "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "90959a5d6b1586c29581020d79a053348f7ce59e"
+          },
+          "excerpt": "NSString *tint = value[dark ? @\"tintDark\" : @\"tintLight\"];"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 387,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span'))"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1633,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(entry.props), contentTooltip: '', title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span')"
+        },
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 1419,
+          "sha256": "1d51b0142d3ff2791f2497807c919a46df640cd948abf33d808f548fdd336107",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "44bf5817f03d2ce378809cb69b32198c19cb602d"
+          },
+          "excerpt": "field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(field, 'fieldChanged'), () => {"
+        }
+      ]
+    },
+    {
+      "id": "e346",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "Cold restore gathers enabled data without loading command code and checks the current roster before creating any button. An opened cold placeholder gets a new scoped session, whose handlers are admitted later.",
+      "clauses": [
+        {
+          "index": 98,
+          "group": "menu-lifecycle",
+          "clause": "saved snapshot without live child; fresh handlers on open"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-desktop-menus.ts",
+        "line": 42,
+        "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+        },
+        "excerpt": "restore: async (isCurrent: () => boolean = () => true): Promise<boolean> => {"
+      },
+      "previousLine": 41,
+      "evidence": [
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 45,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "// Keep the entire authenticated batch private until discovery has finished."
+        },
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 76,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "const valid = options.catalog.visitFinalSavedMenuSnapshots([...byInstallation.keys()], (id, snapshot) => {"
+        },
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 89,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "for (const item of verified) {"
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "line": 120,
+          "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "5c6dfe040c36483f6558196b5fe634c853907b7b"
+          },
+          "excerpt": "const captured = cold, opening = { controller: new AbortController(), committed: false }; captured.starting = true; captured.opening = opening"
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "line": 195,
+          "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "5c6dfe040c36483f6558196b5fe634c853907b7b"
+          },
+          "excerpt": "cold = { model, starting: false, ...(options.open ? { open: options.open } : {}) }; ensureNative(); publish()"
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "line": 216,
+          "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "5c6dfe040c36483f6558196b5fe634c853907b7b"
+          },
+          "excerpt": "current = { owner: Object.freeze({ ...owner }), sessionId: message.sessionId, extensionId: message.extensionId, revision: message.revision, keys: userRaycastMenuActionKeys(message.root), ...(model ? { model } : {}) }"
+        }
+      ]
+    },
+    {
+      "id": "e352",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "Suspension requires an exact install, command, digest and launch match before permitting a fresh open. The scheduler separately owns the serial flight, deadline and missed-interval coalescing.",
+      "clauses": [
+        {
+          "index": 99,
+          "group": "menu-lifecycle",
+          "clause": "serialization/deadlines/coalescing/context isolation"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-desktop-menus.ts",
+        "line": 107,
+        "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+        },
+        "excerpt": "const target = entry.target, saved = target.install.menuRecords().find(saved => saved.command === target.command && saved.digest === target.digest && JSON.stringify(saved.launch) === JSON.stringify(target.launch))"
+      },
+      "previousLine": 103,
+      "reviewerReconciliation": {
+        "anchorLine": 76,
+        "support": "partial-support",
+        "verifiedMappedLine": 107
+      },
+      "evidence": [
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 107,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "const target = entry.target, saved = target.install.menuRecords().find(saved => saved.command === target.command && saved.digest === target.digest && JSON.stringify(saved.launch) === JSON.stringify(target.launch))"
+        },
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 111,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "if (opening.signal.aborted || !entries.has(entry) || entry.reopening !== identity) throw new Error('Saved menu opening was cancelled')"
+        },
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 114,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "return options.open(target, saved, opening)"
+        },
+        {
+          "path": "src/user-raycast-menu-refresh-scheduler.ts",
+          "line": 216,
+          "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "3049ccd7188e082dfd6e3a00b9a1a5ec574872dd"
+          },
+          "excerpt": "/** A one-shot bypasses the due time, never the shared flight, deadline or exact saved-input admission. */"
+        },
+        {
+          "path": "src/user-raycast-menu-refresh-scheduler.ts",
+          "line": 274,
+          "sha256": "cf5c3702a636172b1f80b0a4a000096c19c6dc6a7518ca6f4a93e6bbb0fe87e2",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "3049ccd7188e082dfd6e3a00b9a1a5ec574872dd"
+          },
+          "excerpt": "// Sleep/wake and a delayed event loop coalesce missed periods into one phased run per command."
+        }
+      ]
+    },
+    {
+      "id": "e357",
+      "kind": "source",
+      "support": "exact-support",
+      "currentBehavior": "Close invalidates outstanding restoration, revokes reopen identity and attempts every owned handle. Failed close retains the entry for retry. Main and the selector own teardown triggers.",
+      "clauses": [
+        {
+          "index": 100,
+          "group": "menu-lifecycle",
+          "clause": "disable/update/uninstall/quit teardown"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-desktop-menus.ts",
+        "line": 117,
+        "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+        },
+        "excerpt": "close: (sessionId?: string): void => {"
+      },
+      "previousLine": 113,
+      "evidence": [
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 118,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "restoration++"
+        },
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 122,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "delete entry.reopening"
+        },
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 123,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "try { entry.menu.close(); entries.delete(entry) } catch (error) { failure ??= error }"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 2711,
+          "sha256": "147afc0f235d59cc989186746da9972f8c77e27f693dcf4dc5604ae441ecf35d",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "14c906deec55f68401610b616943050f621c6afe"
+          },
+          "excerpt": "close: async reason => { if (reason === 'preferences') syncCommandShortcuts(); else clearCommandShortcutAvailability(); await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,"
+        },
+        {
+          "path": "src/main.ts",
+          "line": 5156,
+          "sha256": "147afc0f235d59cc989186746da9972f8c77e27f693dcf4dc5604ae441ecf35d",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "14c906deec55f68401610b616943050f621c6afe"
+          },
+          "excerpt": "userRaycastDesktopMenu?.close(sessionId)"
+        }
+      ]
+    },
+    {
+      "id": "e356",
+      "kind": "test",
+      "support": "exact-support",
+      "currentBehavior": "The test demonstrates that identical command and digest values across installs cannot borrow a restored native handle or dispatch its events.",
+      "clauses": [
+        {
+          "index": 99,
+          "group": "menu-lifecycle",
+          "clause": "serialization/deadlines/coalescing/context isolation"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 947,
+        "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+        },
+        "excerpt": "test('a same-command and digest target from another install cannot borrow a restored menu', async t => {",
+        "testName": "a same-command and digest target from another install cannot borrow a restored menu"
+      },
+      "previousLine": 308,
+      "evidence": [
+        {
+          "path": "tests/user-raycast-desktop-menus.test.ts",
+          "line": 951,
+          "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+          },
+          "excerpt": "const view = roster(f.catalog); await view.menus.restore()"
+        },
+        {
+          "path": "tests/user-raycast-desktop-menus.test.ts",
+          "line": 954,
+          "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+          },
+          "excerpt": "assert.equal(view.natives.length, 2)"
+        },
+        {
+          "path": "tests/user-raycast-desktop-menus.test.ts",
+          "line": 957,
+          "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+          },
+          "excerpt": "assert.deepEqual(view.sends, [])"
+        },
+        {
+          "path": "src/user-raycast-desktop-menus.ts",
+          "line": 26,
+          "sha256": "fe20ad0099eedc41fe94d99b88f1eb9d83211323d5d7d689c4f65b6658cefd4e",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "1efe75bd695f4412485f3da2980e7c8b2deb87c7"
+          },
+          "excerpt": "const matches = (entry: Entry, target: UserRaycastMenuCommand) => entry.target.install.sameInstallation(target.install)"
+        }
+      ]
+    },
+    {
+      "id": "e362",
+      "kind": "test",
+      "support": "exact-support",
+      "currentBehavior": "The test verifies that a close revokes the saved callback immediately, attempts each handle, and retries only the handle whose first close failed.",
+      "clauses": [
+        {
+          "index": 100,
+          "group": "menu-lifecycle",
+          "clause": "disable/update/uninstall/quit teardown"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 960,
+        "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+        },
+        "excerpt": "test('close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable', async t => {",
+        "testName": "close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable"
+      },
+      "previousLine": 321,
+      "evidence": [
+        {
+          "path": "tests/user-raycast-desktop-menus.test.ts",
+          "line": 968,
+          "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+          },
+          "excerpt": "view.natives[0]!.failClose = true"
+        },
+        {
+          "path": "tests/user-raycast-desktop-menus.test.ts",
+          "line": 970,
+          "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+          },
+          "excerpt": "assert.equal(view.natives[0]!.closes, 1); assert.equal(view.natives[1]!.closes, 1)"
+        },
+        {
+          "path": "tests/user-raycast-desktop-menus.test.ts",
+          "line": 971,
+          "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+          },
+          "excerpt": "coldTracking(true); await Promise.resolve(); assert.equal(view.opens.length, openedBeforeClose)"
+        },
+        {
+          "path": "tests/user-raycast-desktop-menus.test.ts",
+          "line": 973,
+          "sha256": "b35d040ca74586259e84573290ae8248f33f797029a660a9cc148aad273a1ebe",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "8d8e727cdee06be77c37a555babfa9c34df2e57d"
+          },
+          "excerpt": "assert.equal(view.natives[0]!.closes, 2); assert.equal(view.natives[1]!.closes, 1)"
+        }
+      ]
+    },
+    {
+      "id": "e454",
+      "kind": "source",
+      "support": "partial-support",
+      "currentBehavior": "The catalog declares separate installed-data custody and guards its keyed roots. The operations and selection layer implement approval, recovery, separate enablement and removal. Launch arguments and preferences are validated against an exact installation snapshot.",
+      "clauses": [
+        {
+          "index": 115,
+          "group": "install-recovery",
+          "clause": "apply/enable/disable/remove/previous recovery"
+        },
+        {
+          "index": 116,
+          "group": "install-recovery",
+          "clause": "multiple selected commands, arguments/preferences and data roots"
+        }
+      ],
+      "mappedAnchor": {
+        "path": "src/user-raycast-catalog.ts",
+        "line": 51,
+        "sha256": "fe2e787b52e893eaa472a441907bbd8ff35fe1c26d843e1e2a6d59791c23aec0",
+        "gitEntry": {
+          "mode": "100644",
+          "blob": "dc96d5af2cb84fc2c51c28d7b497a5654d547bdd"
+        },
+        "excerpt": "export class UserRaycastInstallCatalog {"
+      },
+      "previousLine": 50,
+      "evidence": [
+        {
+          "path": "src/user-raycast-catalog.ts",
+          "line": 50,
+          "sha256": "fe2e787b52e893eaa472a441907bbd8ff35fe1c26d843e1e2a6d59791c23aec0",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "dc96d5af2cb84fc2c51c28d7b497a5654d547bdd"
+          },
+          "excerpt": "/** One Desktop writer; only installed data custody, never command execution or enablement. */"
+        },
+        {
+          "path": "src/user-raycast-catalog.ts",
+          "line": 67,
+          "sha256": "fe2e787b52e893eaa472a441907bbd8ff35fe1c26d843e1e2a6d59791c23aec0",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "dc96d5af2cb84fc2c51c28d7b497a5654d547bdd"
+          },
+          "excerpt": "private mutate<T>(operation: () => Promise<T>): Promise<T> {"
+        },
+        {
+          "path": "src/user-raycast-catalog.ts",
+          "line": 300,
+          "sha256": "fe2e787b52e893eaa472a441907bbd8ff35fe1c26d843e1e2a6d59791c23aec0",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "dc96d5af2cb84fc2c51c28d7b497a5654d547bdd"
+          },
+          "excerpt": "approve(expectedDigest: string): Promise<Store> {"
+        },
+        {
+          "path": "src/user-raycast-catalog.ts",
+          "line": 320,
+          "sha256": "fe2e787b52e893eaa472a441907bbd8ff35fe1c26d843e1e2a6d59791c23aec0",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "dc96d5af2cb84fc2c51c28d7b497a5654d547bdd"
+          },
+          "excerpt": "remove(id: string): Promise<void> {"
+        },
+        {
+          "path": "src/user-raycast-catalog.ts",
+          "line": 357,
+          "sha256": "fe2e787b52e893eaa472a441907bbd8ff35fe1c26d843e1e2a6d59791c23aec0",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "dc96d5af2cb84fc2c51c28d7b497a5654d547bdd"
+          },
+          "excerpt": "recover(id: string, expectedDigest: string): Promise<Store> {"
+        },
+        {
+          "path": "src/user-raycast-install-selection.ts",
+          "line": 509,
+          "sha256": "b94b3a5b27d3b4cacfcf14dd32e06188bdde155d5b6d40c7a0278c8382d7d20a",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "604cf2844ce37ec10d8eefe8086575eea66ef6f8"
+          },
+          "excerpt": "if (action === 'enable') install.enable()"
+        },
+        {
+          "path": "src/user-raycast-install.ts",
+          "line": 543,
+          "sha256": "483e910788adf8edcf896329fff177c824c7e32b4e5a861d423b970a8e8879cd",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "513cfeb60689102cf1c3b3a150ba113cf54fc3dd"
+          },
+          "excerpt": "preferences(command: string, expectedDigest: string) {"
+        },
+        {
+          "path": "src/user-raycast-install.ts",
+          "line": 565,
+          "sha256": "483e910788adf8edcf896329fff177c824c7e32b4e5a861d423b970a8e8879cd",
+          "gitEntry": {
+            "mode": "100644",
+            "blob": "513cfeb60689102cf1c3b3a150ba113cf54fc3dd"
+          },
+          "excerpt": "launch = prepareUserRaycastLaunch(manifest.commands.find(item => item.name === target.command), input)"
+        }
+      ]
+    }
+  ],
+  "findingScope": "Outdated evidence pointers. Exact and partial support refer to the finite role of each pointer, with its corroborating lines.",
+  "confirmedProductRegressions": 0,
+  "requirementAuditComplete": false,
+  "fullAcceptance": false
+}
