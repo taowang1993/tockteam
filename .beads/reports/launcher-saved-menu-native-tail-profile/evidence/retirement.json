@@ -1,0 +1,54 @@
+{
+  "removed": {
+    "roster": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "5920e3f4b1db8ed59956b0ea514520e37726bf1de22a7e859e58de14880425c5",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "module": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "0c562a939f7cc2e5db1de7cac2290f91390c8c5034fac91915f5509129e60cd4",
+      "files": 7,
+      "directories": 2,
+      "bytes": 713240,
+      "symlinks": 0
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-GHahK6",
+      "removed": true
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-tail-trace-product-supervision.noindex-gi8Cma",
+      "removed": true
+    },
+    "trace": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY",
+      "removed": true,
+      "files": 252,
+      "directories": 75,
+      "bytes": 22431513
+    },
+    "control": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz",
+      "removed": true,
+      "files": 213,
+      "directories": 83,
+      "bytes": 9367061
+    }
+  },
+  "removedRoots": 6,
+  "protectedFiles": {
+    "count": 15693,
+    "sha256": "02a6c1d8cd124dc19e77575f3083affdd2ac39dcb881cba53bce678cb039830e"
+  },
+  "verifiedAppAndSupervisorRetirement": true,
+  "packageRetained": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app",
+  "fullGoalComplete": false
+}

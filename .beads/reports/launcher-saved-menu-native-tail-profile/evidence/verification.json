@@ -1,0 +1,103 @@
+{
+  "head": "efaf6f72f1f7e61e3056cd57af69e8330e357bf0",
+  "signedProduct": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "role": "product",
+  "scope": {
+    "name": "launcher-saved-menu-native-tail-trace-product-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-native-tail-trace-product-scope-01.json",
+    "bytes": 30714,
+    "sha256": "ba71cdf9b69482f1f5e709bad3ceea65af28bb86b57fb7049da55d7b8c410819",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536267800",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30714",
+      "mtimeNs": "1794130479713877822",
+      "ctimeNs": "1794130479713877822"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-tail-trace-product-supervision.noindex-gi8Cma/supervisor-result.json",
+    "bytes": 18000,
+    "sha256": "aeabfeebeb59d61d1144db809d4a2e40a939e2af6c716e2ed6939fe9e9435310",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536271333",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18000",
+      "mtimeNs": "1794130638663286040",
+      "ctimeNs": "1794130638663286040"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-GHahK6/result.json",
+    "bytes": 52917,
+    "sha256": "4a564c12341a437a45600246280734cb9c4f3be86f050d0f20143d9680342260",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536271332",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52917",
+      "mtimeNs": "1794130638451568393",
+      "ctimeNs": "1794130638451568393"
+    }
+  },
+  "roots": {
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-tail-trace-product-supervision.noindex-gi8Cma",
+      "dev": 16777234,
+      "ino": 536267798,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-GHahK6",
+      "dev": 16777234,
+      "ino": 536267831,
+      "uid": 501,
+      "mode": 16832
+    },
+    "roster": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-f9744630-7eaf-467f-b786-901cb748ecb1.noindex",
+      "dev": 16777234,
+      "ino": 536208032,
+      "uid": 501,
+      "mode": 16832
+    },
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-d43c464e-d429-4d7f-8f5d-e17bf8c4a7f6.noindex",
+      "dev": 16777234,
+      "ino": 536208033,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "protectedFileCount": 15693,
+  "identicalWires": 64,
+  "observedBeforeTeardown": true,
+  "appAndSupervisorStopped": true,
+  "fixtureMatchedBeforeAndAfter": true,
+  "profile": {
+    "pid": 53575,
+    "targetPid": 52780,
+    "trace": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-tail.trace",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "retired": true,
+    "out": "Starting recording with the Time Profiler template and Points of Interest Instrument. Attaching to: TockTeam Desktop (52780). Time limit: 6.0 s\nCtrl-C to stop the recording\nReached specified time limit, ending recording...\nRecording completed. Saving output file...\nOutput file saved as: native-tail.trace\n",
+    "err": "",
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-tail.trace",
+      "dev": 16777234,
+      "ino": 536270458,
+      "uid": 501,
+      "mode": 16877
+    }
+  },
+  "wholeGoalComplete": false
+}

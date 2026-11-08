@@ -1,0 +1,84 @@
+{
+  "schema": "saved-menu-electron-roster-setup/v1",
+  "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-f9744630-7eaf-467f-b786-901cb748ecb1.noindex",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-f9744630-7eaf-467f-b786-901cb748ecb1.noindex",
+    "dev": 16777234,
+    "ino": 536208032,
+    "uid": 501,
+    "mode": 16832
+  },
+  "inventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace-roster-inventory-01.json",
+    "bytes": 7026831,
+    "sha256": "151208145373ddfaff172bc3549cfb64ce22dc4ae86317f4386ccfeafa2de539",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536267563",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7026831",
+      "mtimeNs": "1794130290192750907",
+      "ctimeNs": "1794130290192750907"
+    }
+  },
+  "modulePin": {
+    "name": "saved-menu-native-tail-trace-native-module-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace-native-module-01.json",
+    "bytes": 6554,
+    "sha256": "bd26ea49a5570197906702488d20f7c8a97bbd1eed7f0842c9fcc2e1d36b81c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536208043",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6554",
+      "mtimeNs": "1794129866907161061",
+      "ctimeNs": "1794129866907161061"
+    }
+  },
+  "totals": {
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "inventoryEntrySha256": "5920e3f4b1db8ed59956b0ea514520e37726bf1de22a7e859e58de14880425c5",
+  "resources": {
+    "checks": 205,
+    "availableMin": 32609370112,
+    "freeMin": 6186319872,
+    "diskFreeMin": 385965944832,
+    "rssMax": 475185152
+  },
+  "privateMetadata": {
+    "subtitleRecords": 8125,
+    "subtitleBytesPerRecord": 510,
+    "preferenceNamespaces": 65,
+    "savedMenuRecords": 64,
+    "valuesVerified": true
+  },
+  "witness": {
+    "installed": false,
+    "restored": true,
+    "failed": false,
+    "trackedEntries": 25744,
+    "liveFiles": 25415,
+    "liveDirectories": 329,
+    "liveBytes": 3292041188,
+    "createdFiles": 58691,
+    "createdDirectories": 520,
+    "removedFiles": 33276,
+    "removedDirectories": 192,
+    "mutationEvents": 189943,
+    "eventSha256": "067b7c998ddb0c7c20c73c00efc9b25a0dfb05233745383843d7ace8009c475c",
+    "openDescriptors": 0,
+    "openFileHandles": 0,
+    "pendingOperations": 0
+  },
+  "ordinaryBindings": true,
+  "setupElapsedMs": 394661,
+  "retainedForOneElectronRun": true,
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

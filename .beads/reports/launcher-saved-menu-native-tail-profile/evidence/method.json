@@ -1,0 +1,147 @@
+{
+  "launchGuard": {
+    "reviewedTemplate": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-native-tail-trace-launch-template-01.mjs",
+      "bytes": 20541,
+      "sha256": "e523e27b407f70fb3d0644f015ab02c3dd7682a178842c62026d4b6bdae3a376",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536263295",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20541",
+        "mtimeNs": "1794130144841234889",
+        "ctimeNs": "1794130144841234889"
+      }
+    },
+    "result": "GO for one owned inactive app. PID, signpost timing, private capture, fixture inventory and retirement guards passed read-only review.",
+    "appTraceDecodedAfterShutdown": true
+  },
+  "controlExports": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz/control-toc.xml",
+      "bytes": 11020,
+      "sha256": "1a1c84800550933fb33a361e0c9aae874c43c855c42fa8dda194a187e9ee304d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536207115",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11020",
+        "mtimeNs": "1794129709909192680",
+        "ctimeNs": "1794129709909192680"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz/control-signposts.xml",
+      "bytes": 4133,
+      "sha256": "ebc1babd3fc7860cdc8fd471541b556743d0abd0c4400c12aaef1792d872d6e9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536207398",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4133",
+        "mtimeNs": "1794129747764574652",
+        "ctimeNs": "1794129747764574652"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz/control-samples.xml",
+      "bytes": 73972,
+      "sha256": "a60d9bf94f66dcc7d3e006a9d2f90e5c43d7b2f5fadaa2c5752d5d552793d8ec",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536207658",
+        "uid": "501",
+        "mode": "33152",
+        "size": "73972",
+        "mtimeNs": "1794129749374977735",
+        "ctimeNs": "1794129749374977735"
+      }
+    }
+  ],
+  "stages": {
+    "controlAttachAndDecode": "accepted",
+    "fixtureSeeding": "accepted",
+    "signedAppTrace": "accepted",
+    "offlineDecode": "accepted"
+  },
+  "custody": {
+    "appLaunchClosed": true,
+    "fixtureSetupClosed": true,
+    "exportAndDecoderClosed": true,
+    "rawTracePrivate": true
+  },
+  "archive": {
+    "app.json": {
+      "bytes": 52917,
+      "sha256": "4a564c12341a437a45600246280734cb9c4f3be86f050d0f20143d9680342260"
+    },
+    "supervisor.json": {
+      "bytes": 18000,
+      "sha256": "aeabfeebeb59d61d1144db809d4a2e40a939e2af6c716e2ed6939fe9e9435310"
+    },
+    "scope.json": {
+      "bytes": 30714,
+      "sha256": "ba71cdf9b69482f1f5e709bad3ceea65af28bb86b57fb7049da55d7b8c410819"
+    },
+    "verification.json": {
+      "bytes": 3553,
+      "sha256": "bb333aa8d095cd3737979e1aa52590d6bf3ea2dca4bf4e267cd27f571c5f2c19"
+    },
+    "fixture-setup.json": {
+      "bytes": 2592,
+      "sha256": "fd789d6dfcd221bf7bae95031401f26a296f1a37b078ccff403baaa844da610f"
+    },
+    "module.json": {
+      "bytes": 6554,
+      "sha256": "bd26ea49a5570197906702488d20f7c8a97bbd1eed7f0842c9fcc2e1d36b81c6"
+    },
+    "native-export.json": {
+      "bytes": 3403,
+      "sha256": "579ac161dd083d5e69a354f892ba0537c5933e188d78f59a2c4276bcb2204730"
+    },
+    "native-decoded.json": {
+      "bytes": 19930,
+      "sha256": "637f68761f2d5fbb31ae93d531df9b33ec98909524e7fcaf9f5d0684058bb62b"
+    },
+    "native-branches.json": {
+      "bytes": 2095,
+      "sha256": "8f75f84bb4973a349aeee64f75b23b75cd8d9c88d350a1964eb99930db5a59cb"
+    },
+    "control-run.json": {
+      "bytes": 1098,
+      "sha256": "464bbaacce998d3e0cfda49521fc8137fc08cea4324fb94161c32de1b82b6dc0"
+    },
+    "control-decoded.json": {
+      "bytes": 13047,
+      "sha256": "c68d0442dcba4f7a9cbfb07a886c8520aba7ad303f76151d250a5e8092e5bbaa"
+    },
+    "control-branches.json": {
+      "bytes": 2052,
+      "sha256": "31b0c1eebe2246aef4adaaca8f05b4bf5d23ac11c07bed1b9d001ce0901c4c69"
+    },
+    "marker-build.json": {
+      "bytes": 1614,
+      "sha256": "4be95076b8fa94e368bc4e4ea5ee6108b5187661334c4335dfb5e273394a9b25"
+    },
+    "phase-marker.cc": {
+      "bytes": 1000,
+      "sha256": "4a6a728ba13239475736b828ae194b2591112c56487a09a421008921e8b989d4"
+    },
+    "profile-tail.mjs": {
+      "bytes": 4057,
+      "sha256": "261fa5ea32d664eb19ff4e401586fd4b6d1dd487d82925cf24b50b64c4a1cc5c"
+    },
+    "decode.mjs": {
+      "bytes": 13554,
+      "sha256": "5295280d1a368636f10b9b9e409c7f6edf5443c789fcc3bbe77def51c5162a3f"
+    },
+    "branch-count.mjs": {
+      "bytes": 3872,
+      "sha256": "eafa9364a3d296b559dd3b6054bd96b9ff410bc396e737ec5b464a877c7bc18e",
+      "originalSha256": "2148dd1cfe3b8ab2cb87680d18762d39a51dd0d844d05c64120ad48091928c88"
+    }
+  }
+}

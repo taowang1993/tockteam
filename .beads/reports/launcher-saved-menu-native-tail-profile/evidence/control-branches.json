@@ -1,0 +1,88 @@
+{
+  "schema": "saved-menu-native-tail-branches/v1",
+  "validation": {
+    "expectedPid": 51133,
+    "beginPid": 51133,
+    "endPid": 51133,
+    "mainThreadName": "Main Thread (0x6a0e65e) (node, pid: 51133)",
+    "mainTid": 111208030,
+    "signpostName": "TockSavedMenuTail",
+    "signpostSubsystem": "ai.deepseek.tockteam.proof",
+    "rawMatchingRows": 4,
+    "uniqueMatchingRows": 2,
+    "exactDuplicateRowsRemoved": 2,
+    "beginNs": 956370916,
+    "endNs": 1112301833,
+    "windowMs": 155.930917,
+    "measuredJsWallMs": 155.134833,
+    "absoluteDifferenceMs": 0.796084,
+    "withinFiveMs": true
+  },
+  "selected": {
+    "processPid": 51133,
+    "mainTid": 111208030,
+    "state": "Running",
+    "window": "inclusive monotonic interval [beginNs, endNs]",
+    "counts": {
+      "allRows": 163,
+      "sameProcessAndMainTid": 157,
+      "inWindow": 156,
+      "runningInWindow": 156,
+      "nonRunningInWindow": 0
+    },
+    "selectedSampleCount": 156,
+    "selectedWeightNs": 156000000,
+    "selectedWeightMs": 156
+  },
+  "rule": "Named frames only, counted once per group per sample. Groups overlap.",
+  "groups": {
+    "appKitStatusItem": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "connectStatusItemScene": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "drawStatusItemReplica": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "drawStatusButton": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "coreAnimationCommit": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "appKitConstraintLayout": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "frontBoardSceneSettings": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "coreUIImageEffects": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "coreUITextAndSymbols": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "statusItemOrCommit": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "statusItemAndCommit": {
+      "samples": 0,
+      "weightMs": 0
+    },
+    "neitherStatusItemNorCommit": {
+      "samples": 156,
+      "weightMs": 156
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "saved-menu-native-tail-branches/v1",
+  "validation": {
+    "expectedPid": 52780,
+    "beginPid": 52780,
+    "endPid": 52780,
+    "mainThreadName": "Main Thread (0x6a13cd6) (TockTeam Desktop, pid: 52780)",
+    "mainTid": 111230166,
+    "signpostName": "TockSavedMenuTail",
+    "signpostSubsystem": "ai.deepseek.tockteam.proof",
+    "rawMatchingRows": 4,
+    "uniqueMatchingRows": 2,
+    "exactDuplicateRowsRemoved": 2,
+    "beginNs": 2657449375,
+    "endNs": 2807696208,
+    "windowMs": 150.246833,
+    "measuredJsWallMs": 150.27100000000064,
+    "absoluteDifferenceMs": 0.024167,
+    "withinFiveMs": true
+  },
+  "selected": {
+    "processPid": 52780,
+    "mainTid": 111230166,
+    "state": "Running",
+    "window": "inclusive monotonic interval [beginNs, endNs]",
+    "counts": {
+      "allRows": 2230,
+      "sameProcessAndMainTid": 1299,
+      "inWindow": 129,
+      "runningInWindow": 129,
+      "nonRunningInWindow": 0
+    },
+    "selectedSampleCount": 129,
+    "selectedWeightNs": 129000000,
+    "selectedWeightMs": 129
+  },
+  "rule": "Named frames only, counted once per group per sample. Groups overlap.",
+  "groups": {
+    "appKitStatusItem": {
+      "samples": 69,
+      "weightMs": 69
+    },
+    "connectStatusItemScene": {
+      "samples": 39,
+      "weightMs": 39
+    },
+    "drawStatusItemReplica": {
+      "samples": 25,
+      "weightMs": 25
+    },
+    "drawStatusButton": {
+      "samples": 36,
+      "weightMs": 36
+    },
+    "coreAnimationCommit": {
+      "samples": 52,
+      "weightMs": 52
+    },
+    "appKitConstraintLayout": {
+      "samples": 15,
+      "weightMs": 15
+    },
+    "frontBoardSceneSettings": {
+      "samples": 23,
+      "weightMs": 23
+    },
+    "coreUIImageEffects": {
+      "samples": 5,
+      "weightMs": 5
+    },
+    "coreUITextAndSymbols": {
+      "samples": 12,
+      "weightMs": 12
+    },
+    "statusItemOrCommit": {
+      "samples": 100,
+      "weightMs": 100
+    },
+    "statusItemAndCommit": {
+      "samples": 21,
+      "weightMs": 21
+    },
+    "neitherStatusItemNorCommit": {
+      "samples": 29,
+      "weightMs": 29
+    }
+  }
+}

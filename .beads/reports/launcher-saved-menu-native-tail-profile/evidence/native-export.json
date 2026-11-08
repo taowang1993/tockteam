@@ -1,0 +1,102 @@
+{
+  "target": {
+    "pid": 52780,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "launchMode": "attached",
+    "instrument": "Time Profiler",
+    "version": "27.2 (27B52)",
+    "limitSeconds": 6,
+    "noPrompt": true
+  },
+  "trace": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-tail.trace",
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-tail.trace",
+      "dev": 16777234,
+      "ino": 536270458,
+      "uid": 501,
+      "mode": 16877
+    }
+  },
+  "exports": {
+    "toc": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-toc.xml",
+      "bytes": 13367,
+      "sha256": "061b45a3393c9cc39f7789fe210c435ca22b787bd0bdbbd92b2d939ede01a58f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536271349",
+        "uid": "501",
+        "mode": "33152",
+        "size": "13367",
+        "mtimeNs": "1794130671632484642",
+        "ctimeNs": "1794130671632484642"
+      }
+    },
+    "signposts": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-signposts.xml",
+      "bytes": 4158,
+      "sha256": "9a594e51cfeea3e1dcce47f0e6d75569969820a520905268530d0cd81205a0a9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536271655",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4158",
+        "mtimeNs": "1794130673333683754",
+        "ctimeNs": "1794130673333683754"
+      }
+    },
+    "samples": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-samples.xml",
+      "bytes": 1749308,
+      "sha256": "d29abd47fa900482d520f13dc44c6df922a3ffd3357482f8452af7ea2637cfcc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536271960",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1749308",
+        "mtimeNs": "1794130675188137066",
+        "ctimeNs": "1794130675188137066"
+      }
+    }
+  },
+  "decoder": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-trace-decode-01.mjs",
+    "bytes": 13554,
+    "sha256": "5295280d1a368636f10b9b9e409c7f6edf5443c789fcc3bbe77def51c5162a3f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536263755",
+      "uid": "501",
+      "mode": "33188",
+      "size": "13554",
+      "mtimeNs": "1794130251888804784",
+      "ctimeNs": "1794130251888804784"
+    }
+  },
+  "decoded": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-trace.noindex-MvbHrY/native-decoded.json",
+    "bytes": 19930,
+    "sha256": "637f68761f2d5fbb31ae93d531df9b33ec98909524e7fcaf9f5d0684058bb62b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536272268",
+      "uid": "501",
+      "mode": "33152",
+      "size": "19930",
+      "mtimeNs": "1794130675318167620",
+      "ctimeNs": "1794130675318167620"
+    }
+  },
+  "selectedSamples": 129,
+  "weightMs": 129,
+  "wallMs": 150.27100000000064,
+  "signpostMs": 150.246833,
+  "mainCpuMs": 130.033,
+  "observedGcMs": 0,
+  "protectedFiles": 15693,
+  "normalClose": true,
+  "wholeGoalComplete": false
+}

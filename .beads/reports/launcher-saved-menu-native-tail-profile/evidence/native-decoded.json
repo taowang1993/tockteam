@@ -1,0 +1,299 @@
+{
+  "schema": "saved-menu-tail-trace-decode/v1",
+  "parser": {
+    "package": "sax@1.6.1",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/sax@1.6.1/node_modules/sax/lib/sax.js",
+    "sha256": "1cdc1270d987cb0f6ee66dd8efb01c50511aa14d17b6163bbbffb21df8cf1c06"
+  },
+  "inputs": {
+    "signpostsBytes": 4158,
+    "samplesBytes": 1749308
+  },
+  "controlValidation": {
+    "expectedPid": 52780,
+    "beginPid": 52780,
+    "endPid": 52780,
+    "mainThreadName": "Main Thread (0x6a13cd6) (TockTeam Desktop, pid: 52780)",
+    "mainTid": 111230166,
+    "signpostName": "TockSavedMenuTail",
+    "signpostSubsystem": "ai.deepseek.tockteam.proof",
+    "rawMatchingRows": 4,
+    "uniqueMatchingRows": 2,
+    "exactDuplicateRowsRemoved": 2,
+    "beginNs": 2657449375,
+    "endNs": 2807696208,
+    "windowMs": 150.246833,
+    "measuredJsWallMs": 150.27100000000064,
+    "absoluteDifferenceMs": 0.024167,
+    "withinFiveMs": true
+  },
+  "sampleFilter": {
+    "processPid": 52780,
+    "mainTid": 111230166,
+    "state": "Running",
+    "window": "inclusive monotonic interval [beginNs, endNs]",
+    "counts": {
+      "allRows": 2230,
+      "sameProcessAndMainTid": 1299,
+      "inWindow": 129,
+      "runningInWindow": 129,
+      "nonRunningInWindow": 0
+    },
+    "selectedSampleCount": 129,
+    "selectedWeightNs": 129000000,
+    "selectedWeightMs": 129
+  },
+  "profile": {
+    "topLeafFrames": [
+      {
+        "frame": "objc_msgSend",
+        "binary": "libobjc.A.dylib",
+        "binaryPath": "/usr/lib/libobjc.A.dylib",
+        "samples": 12,
+        "weightMs": 12
+      },
+      {
+        "frame": "cppgc::internal::WeakPersistentPolicy::GetPersistentRegion(void const*)",
+        "binary": "Electron Framework",
+        "binaryPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "samples": 4,
+        "weightMs": 4
+      },
+      {
+        "frame": "___CFBasicHashFindBucket_Linear",
+        "binary": "CoreFoundation",
+        "binaryPath": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "samples": 3,
+        "weightMs": 3
+      },
+      {
+        "frame": "_platform_memmove",
+        "binary": "libsystem_platform.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_platform.dylib",
+        "samples": 3,
+        "weightMs": 3
+      },
+      {
+        "frame": "logging$internal$cxxbridge1$194$RustFmtArguments$operator$alignof",
+        "binary": "Electron Framework",
+        "binaryPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "samples": 3,
+        "weightMs": 3
+      },
+      {
+        "frame": "mach_msg2_trap",
+        "binary": "libsystem_kernel.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_kernel.dylib",
+        "samples": 3,
+        "weightMs": 3
+      },
+      {
+        "frame": "__mmap",
+        "binary": "libsystem_kernel.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_kernel.dylib",
+        "samples": 2,
+        "weightMs": 2
+      },
+      {
+        "frame": "_platform_memset",
+        "binary": "libsystem_platform.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_platform.dylib",
+        "samples": 2,
+        "weightMs": 2
+      },
+      {
+        "frame": "kevent_qos",
+        "binary": "libsystem_kernel.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_kernel.dylib",
+        "samples": 2,
+        "weightMs": 2
+      },
+      {
+        "frame": "objc_release",
+        "binary": "libobjc.A.dylib",
+        "binaryPath": "/usr/lib/libobjc.A.dylib",
+        "samples": 2,
+        "weightMs": 2
+      }
+    ],
+    "inclusiveBranchesUniquePerSample": [
+      {
+        "frame": "__CFRunLoopRun",
+        "binary": "CoreFoundation",
+        "binaryPath": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "_BlockUntilNextEventMatchingListInMode",
+        "binary": "HIToolbox",
+        "binaryPath": "/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "_CFRunLoopRunSpecificWithOptions",
+        "binary": "CoreFoundation",
+        "binaryPath": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "_DPSBlockUntilNextEventMatchingListInMode",
+        "binary": "AppKit",
+        "binaryPath": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "_DPSNextEvent",
+        "binary": "AppKit",
+        "binaryPath": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "-[NSApplication run]",
+        "binary": "AppKit",
+        "binaryPath": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]",
+        "binary": "AppKit",
+        "binaryPath": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]",
+        "binary": "AppKit",
+        "binaryPath": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "cxxbridge1$box$rust_png$ResultOfReader$drop",
+        "binary": "Electron Framework",
+        "binaryPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "ElectronMain",
+        "binary": "Electron Framework",
+        "binaryPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "node::PrincipalRealm::crypto_key_object_private_constructor() const",
+        "binary": "Electron Framework",
+        "binaryPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "frame": "node::PrincipalRealm::http2session_on_ping_function() const",
+        "binary": "Electron Framework",
+        "binaryPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "samples": 129,
+        "weightMs": 129
+      }
+    ],
+    "inclusiveModulesUniquePerSample": [
+      {
+        "binary": "AppKit",
+        "binaryPath": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "binary": "CoreFoundation",
+        "binaryPath": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "binary": "dyld",
+        "binaryPath": "/usr/lib/dyld",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "binary": "Electron Framework",
+        "binaryPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "binary": "HIToolbox",
+        "binaryPath": "/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox",
+        "samples": 129,
+        "weightMs": 129
+      },
+      {
+        "binary": "FrontBoardServices",
+        "binaryPath": "/System/Library/PrivateFrameworks/FrontBoardServices.framework/Versions/A/FrontBoardServices",
+        "samples": 80,
+        "weightMs": 80
+      },
+      {
+        "binary": "QuartzCore",
+        "binaryPath": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+        "samples": 74,
+        "weightMs": 74
+      },
+      {
+        "binary": "BoardServices",
+        "binaryPath": "/System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices",
+        "samples": 67,
+        "weightMs": 67
+      },
+      {
+        "binary": "libdispatch.dylib",
+        "binaryPath": "/usr/lib/system/libdispatch.dylib",
+        "samples": 67,
+        "weightMs": 67
+      },
+      {
+        "binary": "UpdateCycle",
+        "binaryPath": "/System/Library/PrivateFrameworks/UpdateCycle.framework/Versions/A/UpdateCycle",
+        "samples": 52,
+        "weightMs": 52
+      }
+    ],
+    "commonFullStackPaths": [
+      {
+        "samples": 2,
+        "weightMs": 2,
+        "depth": 59,
+        "pathLeafToRoot": "mach_msg2_trap [libsystem_kernel.dylib] ← mach_msg2_internal [libsystem_kernel.dylib] ← mach_msg_overwrite [libsystem_kernel.dylib] ← mach_msg [libsystem_kernel.dylib] ← _CASCreateFencePort [QuartzCore] ← +[CAFenceHandle _newFenceFromServer:] [QuartzCore] ← +[CAFenceHandle newFenceFromDefaultServer] [QuartzCore] ← +[NSSceneFenceAction fenceActionForWindow:] [AppKit] ← 0x1899fbe38 [AppKit] ← 0x1899fcc88 [AppKit] ← 0x1899fbf18 [AppKit] ← -[FBSScene _updateClientSettings:] [FrontBoardServices] ← 0x1899fbcb8 [AppKit] ← 0x1899fbf88 [AppKit] ← 0x189bc1830 [AppKit] ← __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ [CoreFoundation] ← ___CFXRegistrationPost_block_invoke [CoreFoundation] ← _CFXRegistrationPost [CoreFoundation] ← _CFXNotificationPost [CoreFoundation] ← -[NSNotificationCenter postNotificationName:object:userInfo:] [Foundation] ← -[NSWindow _setFrameCommon:display:fromServer:] [AppKit] ← -[NSWindow(NSConstraintBasedLayoutInternal) _changeWindowFrameFromConstraintsIfNecessary] [AppKit] ← -[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout] ← -[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded] [AppKit] ← __NSWindowGetDisplayCycleObserverForLayout_block_invoke [AppKit] ← NSDisplayCycleObserverInvoke [AppKit] ← NSDisplayCycleFlush [AppKit] ← CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore] ← CA::Transaction::commit() [QuartzCore] ← CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore] ← stepTransactionFlush [AppKit] ← UC::DriverCore::continueProcessing() [UpdateCycle] ← __CFMachPortPerform [CoreFoundation] ← __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation] ← __CFRunLoopDoSource1 [CoreFoundation] ← __CFRunLoopRun [CoreFoundation] ← _CFRunLoopRunSpecificWithOptions [CoreFoundation] ← RunCurrentEventLoopInMode [HIToolbox] ← ReceiveNextEventCommon [HIToolbox] ← _BlockUntilNextEventMatchingListInMode [HIToolbox] ← _DPSBlockUntilNextEventMatchingListInMode [AppKit] ← _DPSNextEvent [AppKit] ← -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit] ← -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit] ← -[NSApplication run] [AppKit] ← v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework] ← v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework] ← node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework] ← v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework] ← v8::TryCatch::set_can_continue(bool) [Electron Framework] ← v8::TryCatch::set_can_continue(bool) [Electron Framework] ← node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework] ← node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework] ← rust_png$cxxbridge1$194$new_writer [Electron Framework] ← v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework] ← cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework] ← cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework] ← ElectronMain [Electron Framework] ← start [dyld]",
+        "omittedFrames": 0
+      },
+      {
+        "samples": 2,
+        "weightMs": 2,
+        "depth": 75,
+        "pathLeafToRoot": "objc_release [libobjc.A.dylib] ← AutoreleasePoolPage::releaseUntil(objc_object**) [libobjc.A.dylib] ← objc_autoreleasePoolPop [libobjc.A.dylib] ← -[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit] ← -[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit] ← -[NSViewBackingLayer drawInContext:] [AppKit] ← 0x189ac3fb0 [AppKit] ← 0x189ac4a80 [AppKit] ← 0x189b5fe14 [AppKit] ← 0x189b603d8 [AppKit] ← -[NSViewBackingLayer display] [AppKit] ← -[CALayer renderInContext:] [QuartzCore] ← -[CALayer _renderSublayersInContext:] [QuartzCore] ← -[CALayer renderInContext:] [QuartzCore] ← -[NSView _renderLayerInContext:] [AppKit] ← -[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit] ← __47-[NSView displayRectIgnoringOpacity:inContext:]_block_invoke [AppKit] ← NSPerformVisuallyAtomicChange [AppKit] ← -[NSView displayRectIgnoringOpacity:inContext:] [AppKit] ← __77-[NSView(CacheDisplay) _cacheDisplayInRect:toBitmapImageRep:includeSubviews:]_block_invoke [AppKit] ← -[NSBitmapImageRep _captureDrawing:] [AppKit] ← -[NSView(CacheDisplay) _cacheDisplayInRect:toBitmapImageRep:includeSubviews:] [AppKit] ← -[NSStatusItem _redrawReplicantSnapshot:sourceView:] [AppKit] ← -[NSStatusItem _updateReplicant:] [AppKit] ← -[NSSceneStatusItem _updateForDiff:] [AppKit] ← -[NSSceneStatusItem _setupScene:] [AppKit] ← -[NSSceneStatusItem _setupReplicantScene:] [AppKit] ← -[NSSceneStatusItem _connectScene:] [AppKit] ← -[NSStatusBar(NSInternal) _connectScene:] [AppKit] ← -[NSStatusItemScene initWithSession:connectionOptions:] [AppKit] ← 0x189b07b9c [AppKit] ← 0x189b08444 [AppKit] ← 0x189b076bc [AppKit] ← 0x189a995a4 [AppKit] ← 0x189a986c4 [AppKit] ← __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2 [FrontBoardServices] ← __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke [FrontBoardServices] ← -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] [FrontBoardServices] ← -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:] [FrontBoardServices] ← __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403 [FrontBoardServices] ← -[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices] ← -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:] [FrontBoardServices] ← __92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323 [FrontBoardServices] ← -[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices] ← _dispatch_client_callout [libdispatch.dylib] ← _dispatch_block_invoke_direct [libdispatch.dylib] ← __BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices] ← BSServiceMainRunLoopSourceHandler [BoardServices] ← __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation] ← __CFRunLoopDoSource0 [CoreFoundation] ← __CFRunLoopDoSources0 [CoreFoundation] ← __CFRunLoopRun [CoreFoundation] ← _CFRunLoopRunSpecificWithOptions [CoreFoundation] ← RunCurrentEventLoopInMode [HIToolbox] ← ReceiveNextEventCommon [HIToolbox] ← _BlockUntilNextEventMatchingListInMode [HIToolbox] ← _DPSBlockUntilNextEventMatchingListInMode [AppKit] ← _DPSNextEvent [AppKit] ← -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit] ← -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit] ← -[NSApplication run] [AppKit] ← v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework] ← v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework] ← node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+        "omittedFrames": 11
+      },
+      {
+        "samples": 1,
+        "weightMs": 1,
+        "depth": 44,
+        "pathLeafToRoot": "___CFBasicHashFindBucket_Linear [CoreFoundation] ← CFBasicHashGetCountOfKey [CoreFoundation] ← CFSetContainsValue [CoreFoundation] ← -[NSResponder isAccessibilitySelectorAllowed:] [AppKit] ← __NSAccessibilityEntryPointIsAccessibilityElement_block_invoke [AppKit] ← NSAccessibilityPerformEntryPointBOOL [AppKit] ← NSAccessibilityEntryPointIsAccessibilityElement [AppKit] ← NSAccessibilityUnignoredChildrenForOnlyChild [AppKit] ← 0x1899fce10 [AppKit] ← 0x1899fc9a0 [AppKit] ← 0x1899fbe38 [AppKit] ← 0x1899fcc88 [AppKit] ← 0x1899fbf18 [AppKit] ← -[FBSScene _updateClientSettings:] [FrontBoardServices] ← 0x1899fbcb8 [AppKit] ← 0x1899fca0c [AppKit] ← 0x1899fcbb0 [AppKit] ← 0x189994238 [AppKit] ← __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ [CoreFoundation] ← __CFRunLoopDoBlocks [CoreFoundation] ← __CFRunLoopRun [CoreFoundation] ← _CFRunLoopRunSpecificWithOptions [CoreFoundation] ← RunCurrentEventLoopInMode [HIToolbox] ← ReceiveNextEventCommon [HIToolbox] ← _BlockUntilNextEventMatchingListInMode [HIToolbox] ← _DPSBlockUntilNextEventMatchingListInMode [AppKit] ← _DPSNextEvent [AppKit] ← -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit] ← -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit] ← -[NSApplication run] [AppKit] ← v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework] ← v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework] ← node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework] ← v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework] ← v8::TryCatch::set_can_continue(bool) [Electron Framework] ← v8::TryCatch::set_can_continue(bool) [Electron Framework] ← node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework] ← node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework] ← rust_png$cxxbridge1$194$new_writer [Electron Framework] ← v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework] ← cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework] ← cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework] ← ElectronMain [Electron Framework] ← start [dyld]",
+        "omittedFrames": 0
+      }
+    ]
+  },
+  "outputLimits": {
+    "topLeafFrames": 10,
+    "inclusiveBranches": 12,
+    "inclusiveModules": 10,
+    "fullStackPaths": 3,
+    "maxFramesPerPath": 64,
+    "maxFrameNameChars": 160
+  }
+}

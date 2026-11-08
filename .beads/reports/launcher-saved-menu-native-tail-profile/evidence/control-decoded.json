@@ -1,0 +1,269 @@
+{
+  "schema": "saved-menu-tail-trace-decode/v1",
+  "parser": {
+    "package": "sax@1.6.1",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/sax@1.6.1/node_modules/sax/lib/sax.js",
+    "sha256": "1cdc1270d987cb0f6ee66dd8efb01c50511aa14d17b6163bbbffb21df8cf1c06"
+  },
+  "inputs": {
+    "signpostsBytes": 4133,
+    "samplesBytes": 73972
+  },
+  "controlValidation": {
+    "expectedPid": 51133,
+    "beginPid": 51133,
+    "endPid": 51133,
+    "mainThreadName": "Main Thread (0x6a0e65e) (node, pid: 51133)",
+    "mainTid": 111208030,
+    "signpostName": "TockSavedMenuTail",
+    "signpostSubsystem": "ai.deepseek.tockteam.proof",
+    "rawMatchingRows": 4,
+    "uniqueMatchingRows": 2,
+    "exactDuplicateRowsRemoved": 2,
+    "beginNs": 956370916,
+    "endNs": 1112301833,
+    "windowMs": 155.930917,
+    "measuredJsWallMs": 155.134833,
+    "absoluteDifferenceMs": 0.796084,
+    "withinFiveMs": true
+  },
+  "sampleFilter": {
+    "processPid": 51133,
+    "mainTid": 111208030,
+    "state": "Running",
+    "window": "inclusive monotonic interval [beginNs, endNs]",
+    "counts": {
+      "allRows": 163,
+      "sameProcessAndMainTid": 157,
+      "inWindow": 156,
+      "runningInWindow": 156,
+      "nonRunningInWindow": 0
+    },
+    "selectedSampleCount": 156,
+    "selectedWeightNs": 156000000,
+    "selectedWeightMs": 156
+  },
+  "profile": {
+    "topLeafFrames": [
+      {
+        "frame": "mach_continuous_time",
+        "binary": "libsystem_kernel.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_kernel.dylib",
+        "samples": 106,
+        "weightMs": 106
+      },
+      {
+        "frame": "Builtins_LoadGlobalIC",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 17,
+        "weightMs": 17
+      },
+      {
+        "frame": "Builtins_ObjectPrototypeHasOwnProperty",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 4,
+        "weightMs": 4
+      },
+      {
+        "frame": "uv_once",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 4,
+        "weightMs": 4
+      },
+      {
+        "frame": "0x126b8185d",
+        "binary": "[unknown binary]",
+        "binaryPath": null,
+        "samples": 3,
+        "weightMs": 3
+      },
+      {
+        "frame": "0x126b81c21",
+        "binary": "[unknown binary]",
+        "binaryPath": null,
+        "samples": 3,
+        "weightMs": 3
+      },
+      {
+        "frame": "0x126b81c1d",
+        "binary": "[unknown binary]",
+        "binaryPath": null,
+        "samples": 2,
+        "weightMs": 2
+      },
+      {
+        "frame": "0x126b81c75",
+        "binary": "[unknown binary]",
+        "binaryPath": null,
+        "samples": 2,
+        "weightMs": 2
+      },
+      {
+        "frame": "0x126b81cc9",
+        "binary": "[unknown binary]",
+        "binaryPath": null,
+        "samples": 2,
+        "weightMs": 2
+      },
+      {
+        "frame": "pthread_once",
+        "binary": "libsystem_pthread.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_pthread.dylib",
+        "samples": 2,
+        "weightMs": 2
+      }
+    ],
+    "inclusiveBranchesUniquePerSample": [
+      {
+        "frame": "Builtins_InterpreterEntryTrampoline",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "Builtins_JSEntry",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "Builtins_JSEntryTrampoline",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::AsyncWrap::MakeCallback(v8::Local<v8::Function>, int, v8::Local<v8::Value>*)",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::EmitToJSStreamListener::OnStreamRead(long, uv_buf_t const&)",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::InternalMakeCallback(node::Environment*, v8::Local<v8::Object>, v8::Local<v8::Object>, v8::Local<v8::Function>, int, v8::Local<v8::Value>*, node::async_c…",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::LibuvStreamWrap::OnUvRead(long, uv_buf_t const*)",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::LibuvStreamWrap::ReadStart()::$_1::__invoke(uv_stream_s*, long, uv_buf_t const*)",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::NodeMainInstance::Run()",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::SpinEventLoopInternal(node::Environment*)",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::Start(int, char**)",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "frame": "node::StreamBase::CallJSOnreadMethod(long, v8::Local<v8::ArrayBuffer>, unsigned long, node::StreamBase::StreamBaseJSChecks)",
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      }
+    ],
+    "inclusiveModulesUniquePerSample": [
+      {
+        "binary": "[unknown binary]",
+        "binaryPath": null,
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "binary": "dyld",
+        "binaryPath": "/usr/lib/dyld",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "binary": "node",
+        "binaryPath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "samples": 156,
+        "weightMs": 156
+      },
+      {
+        "binary": "libsystem_kernel.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_kernel.dylib",
+        "samples": 106,
+        "weightMs": 106
+      },
+      {
+        "binary": "libsystem_pthread.dylib",
+        "binaryPath": "/usr/lib/system/libsystem_pthread.dylib",
+        "samples": 2,
+        "weightMs": 2
+      }
+    ],
+    "commonFullStackPaths": [
+      {
+        "samples": 106,
+        "weightMs": 106,
+        "depth": 27,
+        "pathLeafToRoot": "mach_continuous_time [libsystem_kernel.dylib] ← uv__hrtime [node] ← node::performance::FastPerformanceNow(v8::Local<v8::Value>) [node] ← 0x126b81cfb [[unknown binary]] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_JSEntryTrampoline [node] ← Builtins_JSEntry [node] ← v8::internal::(anonymous namespace)::Invoke(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&) [node] ← v8::internal::Execution::Call(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::DirectHandle<v8::internal::Object>, v8::b… [node] ← v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) [node] ← node::InternalMakeCallback(node::Environment*, v8::Local<v8::Object>, v8::Local<v8::Object>, v8::Local<v8::Function>, int, v8::Local<v8::Value>*, node::async_c… [node] ← node::AsyncWrap::MakeCallback(v8::Local<v8::Function>, int, v8::Local<v8::Value>*) [node] ← node::StreamBase::CallJSOnreadMethod(long, v8::Local<v8::ArrayBuffer>, unsigned long, node::StreamBase::StreamBaseJSChecks) [node] ← node::EmitToJSStreamListener::OnStreamRead(long, uv_buf_t const&) [node] ← node::LibuvStreamWrap::OnUvRead(long, uv_buf_t const*) [node] ← node::LibuvStreamWrap::ReadStart()::$_1::__invoke(uv_stream_s*, long, uv_buf_t const*) [node] ← uv__stream_io [node] ← uv__io_poll [node] ← uv_run [node] ← node::SpinEventLoopInternal(node::Environment*) [node] ← node::NodeMainInstance::Run() [node] ← node::Start(int, char**) [node] ← start [dyld]",
+        "omittedFrames": 0
+      },
+      {
+        "samples": 13,
+        "weightMs": 13,
+        "depth": 26,
+        "pathLeafToRoot": "Builtins_LoadGlobalIC [node] ← 0x126b81c2f [[unknown binary]] ← 0x126b81c2f [[unknown binary]] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_JSEntryTrampoline [node] ← Builtins_JSEntry [node] ← v8::internal::(anonymous namespace)::Invoke(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&) [node] ← v8::internal::Execution::Call(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::DirectHandle<v8::internal::Object>, v8::b… [node] ← v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) [node] ← node::InternalMakeCallback(node::Environment*, v8::Local<v8::Object>, v8::Local<v8::Object>, v8::Local<v8::Function>, int, v8::Local<v8::Value>*, node::async_c… [node] ← node::AsyncWrap::MakeCallback(v8::Local<v8::Function>, int, v8::Local<v8::Value>*) [node] ← node::StreamBase::CallJSOnreadMethod(long, v8::Local<v8::ArrayBuffer>, unsigned long, node::StreamBase::StreamBaseJSChecks) [node] ← node::EmitToJSStreamListener::OnStreamRead(long, uv_buf_t const&) [node] ← node::LibuvStreamWrap::OnUvRead(long, uv_buf_t const*) [node] ← node::LibuvStreamWrap::ReadStart()::$_1::__invoke(uv_stream_s*, long, uv_buf_t const*) [node] ← uv__stream_io [node] ← uv__io_poll [node] ← uv_run [node] ← node::SpinEventLoopInternal(node::Environment*) [node] ← node::NodeMainInstance::Run() [node] ← node::Start(int, char**) [node] ← start [dyld]",
+        "omittedFrames": 0
+      },
+      {
+        "samples": 4,
+        "weightMs": 4,
+        "depth": 25,
+        "pathLeafToRoot": "Builtins_ObjectPrototypeHasOwnProperty [node] ← 0x126b81cb3 [[unknown binary]] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_InterpreterEntryTrampoline [node] ← Builtins_JSEntryTrampoline [node] ← Builtins_JSEntry [node] ← v8::internal::(anonymous namespace)::Invoke(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&) [node] ← v8::internal::Execution::Call(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::DirectHandle<v8::internal::Object>, v8::b… [node] ← v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) [node] ← node::InternalMakeCallback(node::Environment*, v8::Local<v8::Object>, v8::Local<v8::Object>, v8::Local<v8::Function>, int, v8::Local<v8::Value>*, node::async_c… [node] ← node::AsyncWrap::MakeCallback(v8::Local<v8::Function>, int, v8::Local<v8::Value>*) [node] ← node::StreamBase::CallJSOnreadMethod(long, v8::Local<v8::ArrayBuffer>, unsigned long, node::StreamBase::StreamBaseJSChecks) [node] ← node::EmitToJSStreamListener::OnStreamRead(long, uv_buf_t const&) [node] ← node::LibuvStreamWrap::OnUvRead(long, uv_buf_t const*) [node] ← node::LibuvStreamWrap::ReadStart()::$_1::__invoke(uv_stream_s*, long, uv_buf_t const*) [node] ← uv__stream_io [node] ← uv__io_poll [node] ← uv_run [node] ← node::SpinEventLoopInternal(node::Environment*) [node] ← node::NodeMainInstance::Run() [node] ← node::Start(int, char**) [node] ← start [dyld]",
+        "omittedFrames": 0
+      }
+    ]
+  },
+  "outputLimits": {
+    "topLeafFrames": 10,
+    "inclusiveBranches": 12,
+    "inclusiveModules": 10,
+    "fullStackPaths": 3,
+    "maxFramesPerPath": 64,
+    "maxFrameNameChars": 160
+  }
+}

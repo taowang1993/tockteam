@@ -1,0 +1,46 @@
+{
+  "schema": "saved-menu-tail-phase-marker/v1",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz",
+    "dev": 16777234,
+    "ino": 536205878,
+    "uid": 501,
+    "mode": 16832
+  },
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz/phase-marker.cc",
+    "bytes": 1000,
+    "sha256": "4a6a728ba13239475736b828ae194b2591112c56487a09a421008921e8b989d4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536205880",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1000",
+      "mtimeNs": "1794129240569706921",
+      "ctimeNs": "1794129240569706921"
+    }
+  },
+  "marker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz/phase-marker.node",
+    "bytes": 68528,
+    "sha256": "6c99db44f2fcb6911599fe2a39fd296a9e2fcefbefb0a6d004d60ac9cf779662",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536205910",
+      "uid": "501",
+      "mode": "33261",
+      "size": "68528",
+      "mtimeNs": "1794129299938149037",
+      "ctimeNs": "1794129299938199162"
+    }
+  },
+  "arch": "arm64",
+  "strictAdHocVerified": true,
+  "priorBuildCommandsClosedAndRetired": true,
+  "initialDiagnostics": [
+    "Canonical SDK alias required resolution before compilation.",
+    "Compile, sign and verification completed before the small-file receipt limit refused the binary."
+  ]
+}

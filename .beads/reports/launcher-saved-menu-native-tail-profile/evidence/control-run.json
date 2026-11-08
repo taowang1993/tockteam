@@ -1,0 +1,33 @@
+{
+  "schema": "saved-menu-time-profiler-control/v1",
+  "accepted": true,
+  "trace": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-tail-profiler-control.noindex-vgZrgz/owned-node-control-03.trace",
+  "timing": {
+    "wallMs": 155.13483300000007,
+    "counter": 7937953
+  },
+  "processes": [
+    {
+      "label": "Xcode Time Profiler",
+      "pid": 51137,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "Starting recording with the Time Profiler template and Points of Interest Instrument. Attaching to: node (51133). Time limit: 4.0 s\nCtrl-C to stop the recording\nReached specified time limit, ending recording...\nRecording completed. Saving output file...\nOutput file saved as: owned-node-control-03.trace\n",
+      "err": ""
+    },
+    {
+      "label": "staged-Node target",
+      "pid": 51133,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "started\nready:51133\nslice:{\"wallMs\":155.13483300000007,\"counter\":7937953}\n",
+      "err": ""
+    }
+  ]
+}
