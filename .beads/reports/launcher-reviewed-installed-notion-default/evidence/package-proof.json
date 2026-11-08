@@ -1,0 +1,83 @@
+{
+  "built": true,
+  "launched": false,
+  "installed": false,
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw/output/mac-arm64/TockTeam Desktop.app",
+  "inspection": {
+    "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "archive": {
+      "bytes": 37200889,
+      "sha256": "74828c83f9389ceeead9d68f9cea55693739d0a7f66a1515d9d61077e815b328"
+    },
+    "native": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "bytes": 1265680,
+      "sha256": "ce60f56f6695e5f70f94a5cea1169e8f3dba165635fd2c1ac17acc0e5668d9d8"
+    },
+    "main": {
+      "path": "dist/main.js",
+      "bytes": 4474010,
+      "sha256": "6036bd7129d8ff85e0cf3d2c3b60cb73a638c3b69f55b88580f9733c19e72704",
+      "unpacked": false
+    }
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "0d696595f1b60a7967c1214e12945889e56a415cba154929c5095848dbd827d1",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102006894
+  },
+  "homePreserved": true,
+  "adHoc": true,
+  "notarized": false,
+  "sourceBuildResult": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw/build-result.json",
+    "bytes": 2843,
+    "sha256": "ec979f745233e5ade38abf1d491235ae906bb413b692d06a89171e72509f1b0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534120216",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2843",
+      "mtimeNs": "1794109895081683188",
+      "ctimeNs": "1794109895081683188"
+    }
+  },
+  "sourceStaticInspection": {
+    "name": "app-picker-default-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/app-picker-default-package-static-01.json",
+    "bytes": 4575,
+    "sha256": "9784c27edb26860e3232dcb3d821918d00fc726e9460a2103f619f4376b20394",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534120350",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4575",
+      "mtimeNs": "1794110188368537539",
+      "ctimeNs": "1794110188368537539"
+    }
+  },
+  "signing": {
+    "name": "app-picker-default-package-signing-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/app-picker-default-package-signing-01.json",
+    "bytes": 2819,
+    "sha256": "511360854b47f74eba95e4723411cb650c2169eefc78fd5a1dee27b279c6e3b7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534120432",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2819",
+      "mtimeNs": "1794110333843692504",
+      "ctimeNs": "1794110333843692504"
+    }
+  },
+  "signatureVerified": true,
+  "wholeGoalComplete": false
+}

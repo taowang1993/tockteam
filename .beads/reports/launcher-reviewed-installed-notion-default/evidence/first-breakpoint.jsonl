@@ -1,0 +1,2 @@
+{"type":"main-script","sha256":"ac93f5bf7430ded05946e40c1c569a848165277c772f031b5d283e63697fa780","lineNumber":27}
+{"type":"fault","message":"Error: Owned Notion default could not be verified. ReferenceError: trustedRaycastDenyEffectsProofEnabled is not defined"}

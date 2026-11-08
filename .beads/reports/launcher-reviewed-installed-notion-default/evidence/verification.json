@@ -1,0 +1,88 @@
+{
+  "sourceRevision": "d90b66564f02a62ca76deb396c9f9e4ba67758a2",
+  "signedProduct": "5d3eb10061ba782dac735444f6c73b99dbf36b78",
+  "stageNode": "v24.20.0",
+  "tests": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/raycast-packaged-desktop-proof.test.ts tests/raycast-reviewed-installed-guards.test.ts tests/user-raycast-preferences.test.ts",
+    "passed": 81,
+    "failed": 0
+  },
+  "types": {
+    "command": "./.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "managerFixture": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern=\"the Manager privately returns an application read without native-action authority\" tests/user-raycast-application-lookup-manager.test.ts",
+    "exitCode": 1,
+    "message": "Child launch failure did not close",
+    "productionProcessHelperUnchanged": true
+  },
+  "preflight": {
+    "extensionDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+    "cases": [
+      {
+        "name": "app-found",
+        "manifestDefault": "Notion",
+        "lookupCount": 1,
+        "appResolved": true,
+        "kind": "oauth-credentials-refused",
+        "retired": true
+      },
+      {
+        "name": "app-absent",
+        "manifestDefault": "Notion",
+        "lookupCount": 1,
+        "appResolved": false,
+        "kind": "oauth-credentials-refused",
+        "retired": true
+      }
+    ],
+    "realAppsRead": false,
+    "signedMainLaunched": false
+  },
+  "breakpointPreflight": {
+    "compiledResolverBound": true,
+    "passed": true,
+    "cases": [
+      {
+        "type": "catalog",
+        "case": "matching",
+        "ownerId": 12,
+        "defaultValue": "Notion",
+        "rows": 1
+      },
+      {
+        "type": "catalog",
+        "case": "missing",
+        "ownerId": 12,
+        "defaultValue": "Notion",
+        "rows": 0
+      }
+    ],
+    "originalLookupReached": false
+  },
+  "catalogPreflight": {
+    "oneApprovedRow": {
+      "folder": "notion",
+      "id": "18952c0cae6e9209534bc1d9eb406528a96c7059113323f3eb35c8aefc3dd474",
+      "extensionId": "notion",
+      "command": "search-page",
+      "title": "Search Notion",
+      "mode": "view",
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4"
+    },
+    "preferenceOverrides": [],
+    "catalogSizes": [
+      1,
+      0
+    ],
+    "preEntryParses": true
+  },
+  "rawApp": {
+    "sha256": "27af853b2242336d7cb4f82449591af8f5e779406337a7eac245357e58dfce01",
+    "bytes": 37880,
+    "privateEndpointsRedacted": true
+  },
+  "protectedFiles": 15531,
+  "wholeGoalComplete": false
+}

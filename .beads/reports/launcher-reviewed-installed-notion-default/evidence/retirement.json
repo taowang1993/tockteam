@@ -1,0 +1,32 @@
+{
+  "sourceRevision": "d90b66564f02a62ca76deb396c9f9e4ba67758a2",
+  "removed": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reviewed-installed-supervision.noindex-On3A9G",
+      "dev": "16777234",
+      "ino": "534124605",
+      "uid": "501",
+      "mode": "16832"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uxxwzX",
+      "dev": "16777234",
+      "ino": "534124914",
+      "uid": "501",
+      "mode": "16832"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/reviewed-notion-breakpoint-fixture.noindex-R46GQh",
+      "dev": "16777234",
+      "ino": "534121616",
+      "uid": "501",
+      "mode": "16832"
+    }
+  ],
+  "observedActorsRetired": true,
+  "preservedProfileDuringCopyRemoval": {
+    "entries": 1426,
+    "sha256": "78dcd25412170d32758862a8d4bdcf256213309fad8a3ad1810e7fa9a09f8104"
+  },
+  "sourceBundle": "0d696595f1b60a7967c1214e12945889e56a415cba154929c5095848dbd827d1"
+}

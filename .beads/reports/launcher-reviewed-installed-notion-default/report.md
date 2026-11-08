@@ -1,0 +1,9 @@
+# Search Notion With Its Original Application Default
+
+Signed Desktop **5d3eb100** launched the exact reviewed **Search Notion** command twice from Launcher search. The private profile kept the manifest’s optional **Notion** default. The signed Main used a test catalog at the existing preference lookup and passed the result through the production resolver. With one matching app, the child received its application metadata. With an empty catalog, the child received no `open_in` preference. [App Receipt](evidence/app.json) · [Launch Scope](evidence/launch-scope.json)
+
+In both cases Main refused a stored OAuth credential read before **Ready**. Both children retired without a process or network request. The signed archive changed only compiled Main across 3,895 files. The five runtime resource trees matched the previous signed build. [Package Proof](evidence/package-proof.json) · [Archive Comparison](evidence/package-static.json) · [Runtime Match](evidence/runtime-match.json)
+
+The app and supervisor exited normally. All 15,531 protected files matched, and the disposable copy and proof roots were removed. All 81 focused checks and TypeScript passed. A separate older manager test fixture still failed at child-launch cleanup. Its mock returned a child handle without the close evidence the process helper now requires. [Verification](evidence/verification.json) · [Placement](evidence/placement.json) · [Supervisor](evidence/supervisor.json) · [Retirement](evidence/retirement.json)
+
+The first local breakpoint preflight stopped at an unavailable debugger binding. The corrected verifier checked the authenticated launch flags and exercised the exact compiled resolver with both catalogs before launch. Live OAuth sessions and the macOS application catalog remain open acceptance checks. [First Preflight](evidence/first-breakpoint.jsonl) · [Reviewed Installed Matrix](../launcher-reviewed-installed-color-menu/report.md)
