@@ -110,20 +110,38 @@ function observeLauncherWindow(userData, flag, stage) {
   if (stage === 'arm') {
     assert.equal(app[key], undefined)
     assert.equal(window.isVisible(), true)
-    const witness = { window, contents: window.webContents, hideAt: null, onHide: () => { witness.hideAt = Date.now() } }
+    const hide = window.hide
+    const ownHide = Object.getOwnPropertyDescriptor(window, 'hide')
+    const witness = { window, contents: window.webContents, ownHide, hideCalls: 0, visibleBeforeHide: null, hiddenAt: null, hideEventAt: null }
+    // AppKit can deliver the hide event after hide() has already made the window invisible.
+    witness.observeHide = function (...args) {
+      if (this !== window) return Reflect.apply(hide, this, args)
+      const visible = window.isVisible()
+      const result = Reflect.apply(hide, window, args)
+      witness.hideCalls++
+      witness.visibleBeforeHide = visible
+      if (!window.isVisible()) witness.hiddenAt = Date.now()
+      return result
+    }
+    witness.onHide = () => { witness.hideEventAt = Date.now() }
     Object.defineProperty(app, key, { value: witness, configurable: true })
+    Object.defineProperty(window, 'hide', { value: witness.observeHide, configurable: true })
     window.once('hide', witness.onHide)
   }
   const witness = app[key]
   assert.equal(witness?.window, window)
   assert.equal(witness.contents, window.webContents)
   if (stage === 'finish') {
+    assert.equal(window.hide, witness.observeHide)
+    if (witness.ownHide) Object.defineProperty(window, 'hide', witness.ownHide)
+    else delete window.hide
     window.removeListener('hide', witness.onHide)
     delete app[key]
   }
   return {
     succeeded: true, pid: process.pid, executable: process.execPath,
-    windowId: window.id, webContentsId: window.webContents.id, url, visible: window.isVisible(), hideAt: witness.hideAt,
+    windowId: window.id, webContentsId: window.webContents.id, url, visible: window.isVisible(),
+    hideCalls: witness.hideCalls, visibleBeforeHide: witness.visibleBeforeHide, hiddenAt: witness.hiddenAt, hideEventAt: witness.hideEventAt,
   }
 }
 
@@ -176,9 +194,10 @@ export async function runOwnedWindowCloseProof(page, { fixtures, phase, shot, ac
   const subtitle = await waitFor(() => install.launchInfo(identity.command)?.subtitle, value => value?.startsWith(prefix), 15000)
   const continuationAt = Number(subtitle.slice(prefix.length))
   const afterClose = await observe('finish', 'owned-window-close-hidden-state')
-  assert.ok(Number.isSafeInteger(afterClose.hideAt) && Number.isSafeInteger(continuationAt))
-  assert.ok(continuationAt >= afterClose.hideAt, 'The child must continue after the owned Launcher hide event')
-  assert.deepEqual(afterClose, { ...initial, visible: false, hideAt: afterClose.hideAt })
+  const { hiddenAt, hideEventAt } = afterClose
+  assert.ok(Number.isSafeInteger(hiddenAt) && Number.isSafeInteger(continuationAt))
+  assert.ok(continuationAt >= hiddenAt, `The child continued at ${continuationAt} before the owned Launcher became hidden at ${hiddenAt}`)
+  assert.deepEqual(afterClose, { ...initial, visible: false, hideCalls: 1, visibleBeforeHide: true, hiddenAt, hideEventAt })
   assert.equal(await search.inputValue(), '')
   assert.equal(await permitted.item.isVisible(), false)
   await waitFor(activeChildren, children => children.length === 0, 15000)
