@@ -1,0 +1,57 @@
+{
+  "removed": {
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-Eht7B3",
+      "removed": true
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-background-refresh-strict-supervision.noindex-L5cYPj",
+      "removed": true
+    }
+  },
+  "removedRoots": 2,
+  "emptyPrelaunchRootRemovedSeparately": true,
+  "retired": true,
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-wbhx0j/output/mac-arm64/TockTeam Desktop.app",
+  "protectedFileCount": 15734,
+  "protectedFileSha256": "a8d64410aefa91849ffc3b1539bd367296f4a09a952d7763f24f96a973449c38",
+  "archived": {
+    "evidence/app.json": {
+      "bytes": 46960,
+      "sha256": "a397de4146e741c92964a918b26ea7e8529ff0ba8e5c762783cf7d03d2c517c8"
+    },
+    "evidence/supervisor.json": {
+      "bytes": 19658,
+      "sha256": "03763fdedf51030de54423d4ad33bc0627d3345d9b26894d0fac48b38efa8d16"
+    },
+    "evidence/verification.json": {
+      "bytes": 3574,
+      "sha256": "fd6edf46466ac1a517c9086bd1208d144e422a77c0360b7a41f92e5d4ca5bf24"
+    },
+    "evidence/scope.json": {
+      "bytes": 18334,
+      "sha256": "4666357ffb024aef601484d29a6e4916e4765a134cb25d01ca16e6f240974542"
+    },
+    "evidence/launch-closure.json": {
+      "bytes": 51532,
+      "sha256": "747eb3d69a5229e09c9f44c3a66a1e04bbe2aefdf717255523a9da9ca34347c1"
+    },
+    "captures/packaged-background-refresh-actions.png": {
+      "bytes": 501221,
+      "sha256": "77b6baed67ff19288ca4459f72f7a88603a22b9fa23b41bd25d2f69852a7eb0b"
+    },
+    "captures/packaged-background-refresh-warning.png": {
+      "bytes": 463761,
+      "sha256": "53f24e280a72d934bace3033795dd035d027965fdb2b9f4510a6b563377752a4"
+    },
+    "captures/packaged-background-refresh-settings.png": {
+      "bytes": 666717,
+      "sha256": "d9cf64189f830f7b4c542db43cb5879144e405c2be46fb1a2c5513713e1ec353"
+    }
+  },
+  "visualCheck": "Actions, warning and Settings history checked on all three scoped captures.",
+  "limits": {
+    "privateSignedApp": true,
+    "wholeGoalComplete": false
+  }
+}
