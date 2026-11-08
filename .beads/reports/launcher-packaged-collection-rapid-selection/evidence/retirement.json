@@ -1,0 +1,11 @@
+{
+  "rootsRemoved": [
+    "/private/tmp/raycast-packaged-desktop.noindex-bSOuVS",
+    "/Users/taowang/projects/tockteam/.cache/raycast-collection-rapid-selection-supervision.noindex-iB1sGJ"
+  ],
+  "ownedProcessIdentities": 46,
+  "protectedCount": 15858,
+  "protectedListSha256": "7ae882317d72feada55fca8f746a0f76a4cd3d0662be46fcbe4260e13f06f10d",
+  "fullRunTreeRetired": true,
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/result.json"
+}
