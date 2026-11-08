@@ -1,0 +1,63 @@
+{
+  "removedRoots": 4,
+  "module": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "1e537e205fefb7b1c430607c2b5bc79c5f83fb6950b63cd915cf8034d9aeadf5",
+    "files": 3,
+    "directories": 1,
+    "bytes": 399848,
+    "symlinks": 0
+  },
+  "addons": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-live-window-order-addons-01.noindex-OXWW2V",
+  "consumer": "/private/tmp/raycast-packaged-desktop.noindex-Znxibd",
+  "supervisor": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-order-fixed-window-supervision.noindex-FTxpBp",
+  "protectedFiles": 15766,
+  "protectedSha256": "0fbe645af2f55cd33c9e33737e3be1fa12994f6b7d512db949a57719cf68a071",
+  "archived": [
+    {
+      "name": "app.json",
+      "bytes": 39551,
+      "sha256": "32d2d88f10456b107264c311c05bf4ddb255744d966213ef430ee77db8cdd2bd"
+    },
+    {
+      "name": "supervisor.json",
+      "bytes": 13881,
+      "sha256": "cf0c687bd840ebd0a2959c33afcbdadb09ced4eeb436b87684d83a39a95a7205"
+    },
+    {
+      "name": "scope.json",
+      "bytes": 22778,
+      "sha256": "1477aaf15f03cea9ce01c9767185b63366bb94f5fed14229561c42c610fa9561"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 11732,
+      "sha256": "ff0c8f4b9bc22300b87e1492625355b0003b8f9da2529c6dcabcf63ae773f292"
+    },
+    {
+      "name": "entry.mjs",
+      "bytes": 15361,
+      "sha256": "2ee0fdca499a8fcdd02698f5c4b27a8baf568ccee2faac72c5b1992e0a1a833f"
+    },
+    {
+      "name": "module.json",
+      "bytes": 52717,
+      "sha256": "77031b92a56af6683b37f63a1843f3526842b0a87318d053e5e3ba78088ee1d6"
+    },
+    {
+      "name": "probe-build.json",
+      "bytes": 27088,
+      "sha256": "89d7f4d7d833b9a34ad26a391e4dd97dec9beb9737253cd690987ea7158950a4"
+    },
+    {
+      "name": "module-inventory.json",
+      "bytes": 1962,
+      "sha256": "efc2811ee60bb0f4a5a292767e342da62c443ab1086f62efa4dc320904a52d08"
+    }
+  ],
+  "retainedSignedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/result.json",
+  "samplerTestsPassed": 7,
+  "independentReview": "No material finding in scope, provenance or measurement."
+}

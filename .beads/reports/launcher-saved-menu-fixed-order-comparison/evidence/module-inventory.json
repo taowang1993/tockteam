@@ -1,0 +1,63 @@
+{
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-06289f45-43e1-493e-83ee-4c2f196847ea.noindex",
+  "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-06289f45-43e1-493e-83ee-4c2f196847ea.noindex",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-06289f45-43e1-493e-83ee-4c2f196847ea.noindex",
+    "canonical": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-06289f45-43e1-493e-83ee-4c2f196847ea.noindex",
+    "dev": "16777234",
+    "ino": "536629299",
+    "uid": "501",
+    "mode": 16832
+  },
+  "entries": [
+    {
+      "path": "",
+      "dev": "16777234",
+      "ino": "536629299",
+      "uid": "501",
+      "mode": 16832,
+      "ctimeNs": "1794137115875053256",
+      "kind": "directory"
+    },
+    {
+      "path": "entry.mjs",
+      "dev": "16777234",
+      "ino": "536629300",
+      "uid": "501",
+      "mode": 33152,
+      "ctimeNs": "1794137115830495947",
+      "kind": "file",
+      "bytes": 15361,
+      "sha256": "2ee0fdca499a8fcdd02698f5c4b27a8baf568ccee2faac72c5b1992e0a1a833f"
+    },
+    {
+      "path": "metafile.json",
+      "dev": "16777234",
+      "ino": "536629302",
+      "uid": "501",
+      "mode": 33188,
+      "ctimeNs": "1794137115875100963",
+      "kind": "file",
+      "bytes": 53538,
+      "sha256": "2524cb6c8a82b80e34c962b336b0175175c4e524246a894227c37fe4df9b9e84"
+    },
+    {
+      "path": "restore.mjs",
+      "dev": "16777234",
+      "ino": "536629301",
+      "uid": "501",
+      "mode": 33152,
+      "ctimeNs": "1794137115880114846",
+      "kind": "file",
+      "bytes": 330949,
+      "sha256": "39e3d066d3d2c6cc2f65b5635985707bb3c7380bd34d9b1e9dce92f293afd10e"
+    }
+  ],
+  "totals": {
+    "files": 3,
+    "directories": 1,
+    "bytes": 399848,
+    "symlinks": 0
+  },
+  "sha256": "1e537e205fefb7b1c430607c2b5bc79c5f83fb6950b63cd915cf8034d9aeadf5"
+}
