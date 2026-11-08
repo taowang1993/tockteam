@@ -1,0 +1,50 @@
+--- a/src/user-raycast-bundle-files.ts
++++ b/src/user-raycast-bundle-files.ts
+@@ -202 +202 @@
+-function readBundleGroup(directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): (ReadBundle | undefined)[] {
++function planBundleGroup(directories: readonly (string | undefined)[]) {
+@@ -211,0 +212,6 @@
++  return { jobs, entries }
++}
++type BundleGroup = ReturnType<typeof planBundleGroup>
++type FinishBatch = () => NativeBatchResult | undefined
++type StartBatch = (jobs: readonly NativeJob[]) => FinishBatch | undefined
++function readBundleGroup({ jobs, entries }: BundleGroup, readBatch: UserRaycastSavedMenuBatchReader): (ReadBundle | undefined)[] {
+@@ -242 +248,5 @@
+-export function readSavedMenuBundles(directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): readonly (UserRaycastSavedMenuBundle | undefined)[] {
++export function readSavedMenuBundles(
++  directories: readonly (string | undefined)[],
++  readBatch: UserRaycastSavedMenuBatchReader,
++  startBatch?: StartBatch,
++): readonly (UserRaycastSavedMenuBundle | undefined)[] {
+@@ -245,2 +255,5 @@
+-  for (let offset = 0; offset < directories.length; offset += nativeBatchLimit) {
+-    read.push(...readBundleGroup(directories.slice(offset, offset + nativeBatchLimit), readBatch))
++  let pending: { group: BundleGroup; finish?: FinishBatch } | undefined
++  const collect = () => {
++    const ready = pending
++    pending = undefined
++    if (ready) read.push(...readBundleGroup(ready.group, ready.finish ?? readBatch))
+@@ -247,0 +261,22 @@
++  try {
++    for (let offset = 0; offset < directories.length; offset += nativeBatchLimit) {
++      // Plan at most one batch ahead while the prior group reads. Join it
++      // before starting the next group and keep all final checks synchronous.
++      const group = planBundleGroup(directories.slice(offset, offset + nativeBatchLimit))
++      if (!startBatch) {
++        read.push(...readBundleGroup(group, readBatch))
++        continue
++      }
++      collect()
++      let finish: FinishBatch | undefined
++      if (group.jobs.length > 1) {
++        try { finish = startBatch(group.jobs) }
++        catch (error) { finish = () => { throw error } }
++      }
++      pending = { group, finish }
++    }
++    collect()
++  } finally {
++    // An unexpected planning error must still join an already started batch.
++    if (pending?.finish) try { pending.finish() } catch { /* The batch is refused. */ }
++  }

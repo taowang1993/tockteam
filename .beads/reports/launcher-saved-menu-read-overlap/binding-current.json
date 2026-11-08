@@ -1,0 +1,89 @@
+{
+  "main": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/main.js",
+  "addon": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-native.noindex-x1o0a7/dist/menu-native.node",
+  "role": "current",
+  "pins": [
+    [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/main.js",
+      "6376b30f608e82f6263c0cbc2460a8df999abccbfde864ca870a6518f81ea1e6"
+    ],
+    [
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f"
+    ],
+    [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-native.noindex-x1o0a7/dist/menu-native.node",
+      "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d"
+    ],
+    [
+      "/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts",
+      "0f139b3b8b169b44bced687e210ae3ed0f7e8afc7d8b424a8bc79c9d8c2caf93"
+    ]
+  ],
+  "fixture": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/tockteam-user-raycast-roster-dad538b9-4388-4d77-8101-8f5f2a82ba47.noindex",
+  "rows": [
+    {
+      "kind": "current-start",
+      "groups": [
+        8,
+        2
+      ],
+      "joins": [
+        1,
+        2
+      ],
+      "revisions": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verifiedBundleCount": 10,
+      "addonLoads": 2
+    },
+    {
+      "kind": "current-late-edit",
+      "groups": [
+        8,
+        2
+      ],
+      "joins": [
+        1,
+        2
+      ],
+      "revisions": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "verifiedBundleCount": 9,
+      "addonLoads": 2
+    }
+  ],
+  "removed": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "737e6d5ffb455a4d9787364825ff296f7ede3d4abc58568b44e75f5a2f134d95",
+    "files": 40,
+    "directories": 11,
+    "bytes": 2160,
+    "symlinks": 0
+  },
+  "rendererRefused": true,
+  "accessorRefused": true,
+  "appStarted": false
+}

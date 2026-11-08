@@ -1,0 +1,1783 @@
+{
+  "baseline": "d27277d17d3f025287ffbc3127f6e73c5cd13bdc",
+  "node": "v24.20.0",
+  "productInputs": [
+    {
+      "path": "src/user-raycast-menu-bundle-native.h",
+      "sha256": "bd73063c95f3b4045619ae7c56e38c188950c9772e35a3596cca9748e1c975be"
+    },
+    {
+      "path": "src/user-raycast-bundle-files.ts",
+      "sha256": "e596df2d68c60e582f7b0ea3700c74529cf76082997972e4e7c0ac813907f674"
+    },
+    {
+      "path": "src/user-raycast-file-modes.ts",
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
+    },
+    {
+      "path": "scripts/user-raycast-roster-saved-state.mjs",
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    }
+  ],
+  "compiledSha": "c8693440c1519f1f0b9d6af5a3e1167de36cc317a0e32552a3783309656c5bce",
+  "signedSha": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+  "nodeApiSha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+  "draftPins": {
+    "header": "c770bc035d4d227af7e16da35095927a63a034231603112b3ea5567d5706b61a",
+    "source": "6abef05211a6d04ffe52ed140c719dd6fb17d6f79dda64d9caa3a3fd1b220b5f",
+    "bridge": "bc5b9ecefd4ec8b5378f8506721d86a2a9968805b68b4f624adb8e2faaa7d4f1"
+  },
+  "controls": {
+    "oneShot": true,
+    "interruptedPlan": {
+      "active": 0,
+      "synchronous": 0,
+      "started": 1,
+      "joined": 1
+    },
+    "activeDuringPlanning": {
+      "baseline": 0,
+      "candidate": 1
+    }
+  },
+  "gate": {
+    "fullMedianSavedMs": 12,
+    "fullImprovedPairs": 6,
+    "maxOtherMedianRegressionMs": 4,
+    "maxCpuRatio": 1.15
+  },
+  "gateResult": {
+    "totals": {
+      "full": {
+        "medianSavedMs": 18.225000000000364,
+        "faster": 7,
+        "medianCpuRatio": 1.0158003063730054
+      },
+      "mixed": {
+        "medianSavedMs": 16.53179100000034,
+        "faster": 7,
+        "medianCpuRatio": 1.0177023128680411
+      },
+      "compact": {
+        "medianSavedMs": 13.854749999999513,
+        "faster": 7,
+        "medianCpuRatio": 1.042498493244937
+      }
+    },
+    "passed": true
+  },
+  "rows": [
+    {
+      "name": "full",
+      "round": 1,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 127.76716699999997,
+          "cpuMs": 809.934
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 108.93575000000055,
+          "cpuMs": 835.696
+        }
+      ],
+      "savedMs": 18.83141699999942,
+      "cpuRatio": 1.0318075299962715
+    },
+    {
+      "name": "full",
+      "round": 2,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 108.93783299999996,
+          "cpuMs": 818.282
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 127.16283300000032,
+          "cpuMs": 805.554
+        }
+      ],
+      "savedMs": 18.225000000000364,
+      "cpuRatio": 1.0158003063730054
+    },
+    {
+      "name": "full",
+      "round": 3,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 124.71766699999989,
+          "cpuMs": 795.998
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 108.30312500000036,
+          "cpuMs": 814.368
+        }
+      ],
+      "savedMs": 16.41454199999953,
+      "cpuRatio": 1.0230779474320286
+    },
+    {
+      "name": "full",
+      "round": 4,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 108.35783300000003,
+          "cpuMs": 810.653
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 124.58320800000001,
+          "cpuMs": 799.02
+        }
+      ],
+      "savedMs": 16.225374999999985,
+      "cpuRatio": 1.0145590848789767
+    },
+    {
+      "name": "full",
+      "round": 5,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 128.83120800000052,
+          "cpuMs": 811.159
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 107.70666600000004,
+          "cpuMs": 806.288
+        }
+      ],
+      "savedMs": 21.124542000000474,
+      "cpuRatio": 0.9939950120753145
+    },
+    {
+      "name": "full",
+      "round": 6,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 108.17933300000004,
+          "cpuMs": 826.822
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 124.03900000000067,
+          "cpuMs": 797.632
+        }
+      ],
+      "savedMs": 15.859667000000627,
+      "cpuRatio": 1.0365958236379684
+    },
+    {
+      "name": "full",
+      "round": 7,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 126.61929099999998,
+          "cpuMs": 807.544
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 108.2420830000001,
+          "cpuMs": 811.937
+        }
+      ],
+      "savedMs": 18.377207999999882,
+      "cpuRatio": 1.0054399512596217
+    },
+    {
+      "name": "mixed",
+      "round": 1,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 96.50433299999986,
+          "cpuMs": 514.732
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 79.36212499999965,
+          "cpuMs": 508.688
+        }
+      ],
+      "savedMs": 17.14220800000021,
+      "cpuRatio": 0.9882579672528617
+    },
+    {
+      "name": "mixed",
+      "round": 2,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 79.6498330000004,
+          "cpuMs": 517.783
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 94.3531669999993,
+          "cpuMs": 491.37
+        }
+      ],
+      "savedMs": 14.703333999998904,
+      "cpuRatio": 1.0537537904226957
+    },
+    {
+      "name": "mixed",
+      "round": 3,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 97.87124999999924,
+          "cpuMs": 509.251
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 79.27229199999965,
+          "cpuMs": 508.475
+        }
+      ],
+      "savedMs": 18.598957999999584,
+      "cpuRatio": 0.9984761934684468
+    },
+    {
+      "name": "mixed",
+      "round": 4,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 78.59991699999955,
+          "cpuMs": 504.128
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 95.13170799999989,
+          "cpuMs": 495.359
+        }
+      ],
+      "savedMs": 16.53179100000034,
+      "cpuRatio": 1.0177023128680411
+    },
+    {
+      "name": "mixed",
+      "round": 5,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 94.38883299999998,
+          "cpuMs": 493.544
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 79.15795799999978,
+          "cpuMs": 506.487
+        }
+      ],
+      "savedMs": 15.230875000000196,
+      "cpuRatio": 1.0262246121926313
+    },
+    {
+      "name": "mixed",
+      "round": 6,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 78.80408299999999,
+          "cpuMs": 506.383
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 94.76766700000007,
+          "cpuMs": 495.07
+        }
+      ],
+      "savedMs": 15.963584000000083,
+      "cpuRatio": 1.0228513139556021
+    },
+    {
+      "name": "mixed",
+      "round": 7,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 96.80045799999971,
+          "cpuMs": 517.909
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 79.45466599999963,
+          "cpuMs": 509.154
+        }
+      ],
+      "savedMs": 17.345792000000074,
+      "cpuRatio": 0.9830954858865167
+    },
+    {
+      "name": "compact",
+      "round": 1,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 62.70375000000058,
+          "cpuMs": 186.443
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 50.12670800000069,
+          "cpuMs": 212.275
+        }
+      ],
+      "savedMs": 12.577041999999892,
+      "cpuRatio": 1.1385517289466485
+    },
+    {
+      "name": "compact",
+      "round": 2,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 48.82141700000011,
+          "cpuMs": 194.119
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 62.67616699999962,
+          "cpuMs": 186.53
+        }
+      ],
+      "savedMs": 13.854749999999513,
+      "cpuRatio": 1.0406851444807805
+    },
+    {
+      "name": "compact",
+      "round": 3,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 63.85600000000068,
+          "cpuMs": 187.798
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 48.430333000000246,
+          "cpuMs": 192.867
+        }
+      ],
+      "savedMs": 15.42566700000043,
+      "cpuRatio": 1.0269917677504552
+    },
+    {
+      "name": "compact",
+      "round": 4,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 49.26966699999866,
+          "cpuMs": 195.457
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 62.85070799999994,
+          "cpuMs": 187.489
+        }
+      ],
+      "savedMs": 13.581041000001278,
+      "cpuRatio": 1.042498493244937
+    },
+    {
+      "name": "compact",
+      "round": 5,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 63.513708999998926,
+          "cpuMs": 186.867
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 49.53620899999987,
+          "cpuMs": 218.628
+        }
+      ],
+      "savedMs": 13.977499999999054,
+      "cpuRatio": 1.1699658045561816
+    },
+    {
+      "name": "compact",
+      "round": 6,
+      "arms": [
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 50.1025410000002,
+          "cpuMs": 198.897
+        },
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 65.74054099999921,
+          "cpuMs": 198.362
+        }
+      ],
+      "savedMs": 15.63799999999901,
+      "cpuRatio": 1.0026970891602223
+    },
+    {
+      "name": "compact",
+      "round": 7,
+      "arms": [
+        {
+          "kind": "baseline",
+          "calls": {
+            "active": 0,
+            "synchronous": 8,
+            "started": 0,
+            "joined": 0
+          },
+          "durationMs": 62.70991700000013,
+          "cpuMs": 186.214
+        },
+        {
+          "kind": "candidate",
+          "calls": {
+            "active": 0,
+            "synchronous": 0,
+            "started": 8,
+            "joined": 8
+          },
+          "durationMs": 50.4950000000008,
+          "cpuMs": 210.964
+        }
+      ],
+      "savedMs": 12.214916999999332,
+      "cpuRatio": 1.132911596335399
+    }
+  ],
+  "shapeSizes": {
+    "full": 1057301312,
+    "mixed": 528831456,
+    "compact": 361600
+  },
+  "parity": {
+    "full": "3e7a649a98d816305c53ac5ffdd92a7cd8f80565be9560d72184690107f52da3",
+    "mixed": "b3ee3150b1a8ab027aff0db83decacca717b4e9d79e609e925cc5ede0c020040",
+    "compact": "c614f25d23b94ae2087bea107b703497b3b759952dee984cddf194e562cc5bba"
+  },
+  "resources": [
+    {
+      "phase": "before-fixture",
+      "available": 34870984704,
+      "free": 9002352640,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 98910208,
+      "diskFree": 364747567104
+    },
+    {
+      "phase": "seed-0",
+      "available": 34855321600,
+      "free": 8986689536,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 115736576,
+      "diskFree": 364747563008
+    },
+    {
+      "phase": "seed-8",
+      "available": 34855321600,
+      "free": 8986689536,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 129236992,
+      "diskFree": 364606087168
+    },
+    {
+      "phase": "seed-16",
+      "available": 34855321600,
+      "free": 8986689536,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 130695168,
+      "diskFree": 364464676864
+    },
+    {
+      "phase": "seed-24",
+      "available": 34855321600,
+      "free": 8986689536,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 134381568,
+      "diskFree": 364323258368
+    },
+    {
+      "phase": "seed-32",
+      "available": 34855321600,
+      "free": 8986689536,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 142000128,
+      "diskFree": 364181839872
+    },
+    {
+      "phase": "seed-40",
+      "available": 34827911168,
+      "free": 8959475712,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 143278080,
+      "diskFree": 364040359936
+    },
+    {
+      "phase": "seed-48",
+      "available": 34823340032,
+      "free": 8954773504,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 144474112,
+      "diskFree": 363898949632
+    },
+    {
+      "phase": "seed-56",
+      "available": 34823340032,
+      "free": 8954773504,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 147144704,
+      "diskFree": 363757477888
+    },
+    {
+      "phase": "after-seal",
+      "available": 34774712320,
+      "free": 7600832512,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 254722048,
+      "diskFree": 363615907840
+    },
+    {
+      "phase": "full-baseline-warm-start",
+      "available": 34759491584,
+      "free": 7585611776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 269811712,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-baseline-warm-end",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 287293440,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-candidate-warm-start",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 287293440,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-candidate-warm-end",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 299630592,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-baseline-1-start",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 299630592,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-baseline-1-end",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 314130432,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-candidate-1-start",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 314130432,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-candidate-1-end",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 314851328,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-candidate-2-start",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 314851328,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-candidate-2-end",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 327122944,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-baseline-2-start",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 327122944,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-baseline-2-end",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 346456064,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-baseline-3-start",
+      "available": 34739044352,
+      "free": 7565164544,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 346456064,
+      "diskFree": 363615870976
+    },
+    {
+      "phase": "full-baseline-3-end",
+      "available": 34662924288,
+      "free": 7489011712,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 353320960,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-candidate-3-start",
+      "available": 34662924288,
+      "free": 7489011712,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 353320960,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-candidate-3-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 375439360,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-candidate-4-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 375439360,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-candidate-4-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 375996416,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-baseline-4-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 375996416,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-baseline-4-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 376012800,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-baseline-5-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 376012800,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-baseline-5-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 376029184,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-candidate-5-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 376029184,
+      "diskFree": 363615858688
+    },
+    {
+      "phase": "full-candidate-5-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 376045568,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-candidate-6-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 376045568,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-candidate-6-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 396935168,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-baseline-6-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 396935168,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-baseline-6-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 396984320,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-baseline-7-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 396984320,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-baseline-7-end",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 412680192,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-candidate-7-start",
+      "available": 34644836352,
+      "free": 7470923776,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 412680192,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "full-candidate-7-end",
+      "available": 34599305216,
+      "free": 7425392640,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 412794880,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-warm-start",
+      "available": 34580430848,
+      "free": 7406518272,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 431882240,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-warm-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 431947776,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-candidate-warm-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 431947776,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-candidate-warm-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443908096,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-1-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443908096,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-1-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-candidate-1-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-candidate-1-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-candidate-2-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-candidate-2-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-2-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-2-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-3-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 443940864,
+      "diskFree": 363615850496
+    },
+    {
+      "phase": "mixed-baseline-3-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-3-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-3-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-4-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-4-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-4-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-4-end",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-5-start",
+      "available": 34582528000,
+      "free": 7408615424,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-5-end",
+      "available": 34574188544,
+      "free": 7400275968,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-5-start",
+      "available": 34574188544,
+      "free": 7400275968,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-5-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-6-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-candidate-6-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-6-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444252160,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-6-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444268544,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-7-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444268544,
+      "diskFree": 363615846400
+    },
+    {
+      "phase": "mixed-baseline-7-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444284928,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "mixed-candidate-7-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444284928,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "mixed-candidate-7-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444301312,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-baseline-warm-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444301312,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-baseline-warm-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444301312,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-candidate-warm-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444301312,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-candidate-warm-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-baseline-1-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-baseline-1-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-candidate-1-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615838208
+    },
+    {
+      "phase": "compact-candidate-1-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-2-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-2-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-2-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-2-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-3-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444317696,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-3-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444334080,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-3-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444334080,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-3-end",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444350464,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-4-start",
+      "available": 34572353536,
+      "free": 7398440960,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444350464,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-4-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444366848,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-4-start",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444366848,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-4-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444383232,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-5-start",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 444383232,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-baseline-5-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 448806912,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-5-start",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 448806912,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-5-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-6-start",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615834112
+    },
+    {
+      "phase": "compact-candidate-6-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615825920
+    },
+    {
+      "phase": "compact-baseline-6-start",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615825920
+    },
+    {
+      "phase": "compact-baseline-6-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615825920
+    },
+    {
+      "phase": "compact-baseline-7-start",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615825920
+    },
+    {
+      "phase": "compact-baseline-7-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615825920
+    },
+    {
+      "phase": "compact-candidate-7-start",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449150976,
+      "diskFree": 363615825920
+    },
+    {
+      "phase": "compact-candidate-7-end",
+      "available": 34574811136,
+      "free": 7400898560,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 449380352,
+      "diskFree": 363615825920
+    }
+  ],
+  "tools": [
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "/private/tmp/tockteam-native-read-overlap.noindex.hYk0pE/proof.cc",
+        "-o",
+        "/private/tmp/tockteam-native-read-overlap.noindex.hYk0pE/overlap-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/private/tmp/tockteam-native-read-overlap.noindex.hYk0pE/overlap-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/private/tmp/tockteam-native-read-overlap.noindex.hYk0pE/overlap-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "fixture": {
+    "root": "/private/tmp/tockteam-native-read-overlap.noindex.hYk0pE/tockteam-user-raycast-roster-47033d00-1d7a-4000-a1f8-a1279aa12afb.noindex",
+    "sha256": "6b8558d3624b2079c6114c2bf7b18369776234f4099ec7c8cd416d675d34082c",
+    "totals": {
+      "files": 16384,
+      "directories": 129,
+      "bytes": 1057675456,
+      "symlinks": 0
+    }
+  },
+  "removal": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "6b8558d3624b2079c6114c2bf7b18369776234f4099ec7c8cd416d675d34082c",
+    "files": 16384,
+    "directories": 129,
+    "bytes": 1057675456,
+    "symlinks": 0
+  },
+  "partialWriteControl": {
+    "recoveredBytes": 5,
+    "removed": true
+  }
+}

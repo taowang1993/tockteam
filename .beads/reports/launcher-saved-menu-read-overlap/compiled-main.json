@@ -1,0 +1,189 @@
+{
+  "head": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO",
+  "previous": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-install-approval-main.noindex-U73Xzu/result.json",
+    "bytes": 12186,
+    "sha256": "ec4d2757cd95c2e07689b1ba2df8c9317fefc8f29f6064b854a4f90571c5cd87",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540408890",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12186",
+      "mtimeNs": "1794171032968645856",
+      "ctimeNs": "1794171032968645856"
+    }
+  },
+  "baseline": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-install-approval-main.noindex-U73Xzu/main.js",
+      "bytes": 4478575,
+      "sha256": "945e541c45a39f1bdf0df25dd97b6281b7078b9865a025afed9b62cce22961c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540408887",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4478575",
+        "mtimeNs": "1794171032293314033",
+        "ctimeNs": "1794171032293314033"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-install-approval-main.noindex-U73Xzu/main.js.map",
+      "bytes": 9283844,
+      "sha256": "89857f6d0e2128f78fa904a11ffc6dd32e0410073d1d2072b2588a7e7a96f984",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540408888",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9283844",
+        "mtimeNs": "1794171032299807057",
+        "ctimeNs": "1794171032299807057"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/main.js",
+      "bytes": 4479511,
+      "sha256": "6376b30f608e82f6263c0cbc2460a8df999abccbfde864ca870a6518f81ea1e6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540754875",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4479511",
+        "mtimeNs": "1794174382163942223",
+        "ctimeNs": "1794174382163942223"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/main.js.map",
+      "bytes": 9285802,
+      "sha256": "c4707331f9bc2c601d855601dc60cf6672cf9e9b08fcdd618f6084dc7bca4792",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540754874",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9285802",
+        "mtimeNs": "1794174382167331589",
+        "ctimeNs": "1794174382167331589"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/main-build-metafile.json",
+      "bytes": 1586575,
+      "sha256": "bbfab1c684b1d68a70d35e336f2fe929deeeb1f90e35090c02f9bac38a663450",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540754876",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1586575",
+        "mtimeNs": "1794174382167679009",
+        "ctimeNs": "1794174382167679009"
+      }
+    }
+  ],
+  "native": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-native.noindex-x1o0a7/dist/menu-native.node",
+    "bytes": 1333936,
+    "sha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540751745",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1333936",
+      "mtimeNs": "1794174237421133029",
+      "ctimeNs": "1794174237421270822"
+    }
+  },
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "args": [
+      "src/main.ts",
+      "--bundle",
+      "--define:__TOCKTEAM_BUILD_VERSION__=\"0.1.14\"",
+      "--log-level=info",
+      "--sourcemap",
+      "--target=node24",
+      "--platform=node",
+      "--format=esm",
+      "--external:electron",
+      "--outfile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/main.js",
+      "--metafile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-main.noindex-QdqtOO/main-build-metafile.json"
+    ],
+    "exitCode": 0
+  },
+  "initialComparison": {
+    "wrapperExit": 1,
+    "chunk": "9b6ea8",
+    "reason": "The first comparison skipped the first occurrence of each marker. The bundle-files marker occurs twice."
+  },
+  "comparedSections": 1126,
+  "differences": [
+    {
+      "name": "src/user-raycast-bundle-files.ts",
+      "before": {
+        "name": "src/user-raycast-bundle-files.ts",
+        "sha256": "e7751f0b26b4f107292da200e32efc184ecb8cf77920b8a2dd249cf22c26acf7",
+        "line": 12469
+      },
+      "after": {
+        "name": "src/user-raycast-bundle-files.ts",
+        "sha256": "4e9bb54ee9176c68857255d001b531c452bde619714af5e6035c6510c76f01ff",
+        "line": 12469
+      }
+    },
+    {
+      "name": "src/user-raycast-mac-menu.ts",
+      "before": {
+        "name": "src/user-raycast-mac-menu.ts",
+        "sha256": "b63b8434befae1263935f52b1b935b9fd1e0724c84dbe688234d87dd2d2eadc0",
+        "line": 39152
+      },
+      "after": {
+        "name": "src/user-raycast-mac-menu.ts",
+        "sha256": "25b199c06bf24ef78b65593e03902d466df8204efb300f066082c18cdb155d0d",
+        "line": 39177
+      }
+    }
+  ],
+  "changedMapSources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts",
+      "bytes": 14890,
+      "sha256": "0f139b3b8b169b44bced687e210ae3ed0f7e8afc7d8b424a8bc79c9d8c2caf93",
+      "identity": {
+        "dev": "16777234",
+        "ino": "525872047",
+        "uid": "501",
+        "mode": "33188",
+        "size": "14890",
+        "mtimeNs": "1794174119436570477",
+        "ctimeNs": "1794174119436570477"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-mac-menu.ts",
+      "bytes": 2554,
+      "sha256": "12a627885c0dac5d84e3337e5f2fd17154ab71bfe765c9f629649b85987ab0e8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388964922",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2554",
+        "mtimeNs": "1794174119442001113",
+        "ctimeNs": "1794174119442001113"
+      }
+    }
+  ],
+  "launchedApp": false
+}
