@@ -1,0 +1,184 @@
+{
+  "head": "26d0aa81d1ab8188d672ee6cc8438ddfdc0406db",
+  "signedProduct": "5d3eb10061ba782dac735444f6c73b99dbf36b78",
+  "scope": {
+    "name": "launcher-native-width-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-scope-01.json",
+    "bytes": 30653,
+    "sha256": "774fbc746a66235c5d9916370eb1d19872973eabe4d3f50c8287df752d583756",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534584591",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30653",
+      "mtimeNs": "1794114990581319225",
+      "ctimeNs": "1794114990581319225"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-width-supervision.noindex-rhOfdo/supervisor-result.json",
+    "bytes": 12087,
+    "sha256": "cbb9744ea058e00298f3b4835d220c527982ff9b4606e8cd35fef9795a843ac5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534587289",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12087",
+      "mtimeNs": "1794115136859635128",
+      "ctimeNs": "1794115136859635128"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-LqaoBM/result.json",
+    "bytes": 233925,
+    "sha256": "c3764227a0c6bdf7131c91daf46865a2f9131fc3b0bebfe4aa99c44abbb550f1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534587288",
+      "uid": "501",
+      "mode": "33152",
+      "size": "233925",
+      "mtimeNs": "1794115136659355909",
+      "ctimeNs": "1794115136659355909"
+    }
+  },
+  "roots": {
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-width-supervision.noindex-rhOfdo",
+      "dev": 16777234,
+      "ino": 534584589,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-LqaoBM",
+      "dev": 16777234,
+      "ino": 534584623,
+      "uid": 501,
+      "mode": 16832
+    },
+    "roster": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-b97275fd-515b-43cf-80bb-7c4a3f625d50.noindex",
+      "dev": 16777234,
+      "ino": 534524636,
+      "uid": 501,
+      "mode": 16832
+    },
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-5b7e9b1d-5945-4d76-b443-05de9224f6fa.noindex",
+      "dev": 16777234,
+      "ino": 534579598,
+      "uid": 501,
+      "mode": 16832
+    },
+    "setupModule": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-1b42c09a-f0aa-4c57-800c-dab18c13961a.noindex",
+      "dev": 16777234,
+      "ino": 534524635,
+      "uid": 501,
+      "mode": 16832
+    },
+    "variable": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-variable-verified.noindex-GHhI7I",
+      "dev": 16777234,
+      "ino": 534577633,
+      "uid": 501,
+      "mode": 16832
+    },
+    "fixed": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-fixed-verified.noindex-g6nmiQ",
+      "dev": 16777234,
+      "ino": 534577634,
+      "uid": 501,
+      "mode": 16832
+    },
+    "firstVariable": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-variable.noindex-eyTY3s",
+      "dev": 16777234,
+      "ino": 534524578,
+      "uid": 501,
+      "mode": 16832
+    },
+    "firstFixed": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-fixed.noindex-EEG4yb",
+      "dev": 16777234,
+      "ino": 534524579,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "protectedFileCount": 15565,
+  "identicalWiresPerRestore": 64,
+  "appAndSupervisorStopped": true,
+  "metrics": [
+    {
+      "role": "variable",
+      "widthWrites": 64,
+      "stateSha256": "f82bf2b35a6e918c1c992a7e3463eaa2ed9f552eaa9e0a3cc3468413a7962e18",
+      "nativeMs": 108.89537300000666,
+      "allocationMs": 64.007495,
+      "layoutMs": 21.619998,
+      "nativeReadsMs": 113.4209609999998,
+      "finalMs": 326.674332999999,
+      "publicationMs": 113.35616699999991,
+      "readbackMs": 0.5484529999939696,
+      "gapThroughReadbackAndTeardownMs": 362.32137499999953
+    },
+    {
+      "role": "fixed",
+      "widthWrites": 0,
+      "stateSha256": "f82bf2b35a6e918c1c992a7e3463eaa2ed9f552eaa9e0a3cc3468413a7962e18",
+      "nativeMs": 86.45150099999591,
+      "allocationMs": 65.015831,
+      "layoutMs": 4.922666,
+      "nativeReadsMs": 110.78750300000138,
+      "finalMs": 298.9562079999996,
+      "publicationMs": 90.11662499999875,
+      "readbackMs": 0.4933770000079676,
+      "gapThroughReadbackAndTeardownMs": 360.49975000000086
+    },
+    {
+      "role": "fixed",
+      "widthWrites": 0,
+      "stateSha256": "f82bf2b35a6e918c1c992a7e3463eaa2ed9f552eaa9e0a3cc3468413a7962e18",
+      "nativeMs": 88.55937600000289,
+      "allocationMs": 66.760998,
+      "layoutMs": 5.075373,
+      "nativeReadsMs": 110.48395900000105,
+      "finalMs": 296.16412499999933,
+      "publicationMs": 92.27979099999902,
+      "readbackMs": 0.478793999991467,
+      "gapThroughReadbackAndTeardownMs": 383.359375
+    },
+    {
+      "role": "variable",
+      "widthWrites": 64,
+      "stateSha256": "f82bf2b35a6e918c1c992a7e3463eaa2ed9f552eaa9e0a3cc3468413a7962e18",
+      "nativeMs": 111.4926230000001,
+      "allocationMs": 65.719959,
+      "layoutMs": 22.267585,
+      "nativeReadsMs": 110.54966700000296,
+      "finalMs": 321.2457089999989,
+      "publicationMs": 115.61170899999888,
+      "readbackMs": 0.4741239999912068,
+      "gapThroughReadbackAndTeardownMs": 438.8813339999997
+    }
+  ],
+  "differences": [
+    {
+      "nativeFasterByMs": 22.443872000010742,
+      "publicationFasterByMs": 23.239542000001165,
+      "finalFasterByMs": 27.718124999999418
+    },
+    {
+      "nativeFasterByMs": 22.93324699999721,
+      "publicationFasterByMs": 23.33191799999986,
+      "finalFasterByMs": 25.081583999999566
+    }
+  ],
+  "nativeStateParity": true,
+  "enoughForProductTrial": true,
+  "wholeGoalComplete": false
+}

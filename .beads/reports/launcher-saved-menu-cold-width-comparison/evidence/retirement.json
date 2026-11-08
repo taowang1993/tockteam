@@ -1,0 +1,102 @@
+{
+  "head": "26d0aa81d1ab8188d672ee6cc8438ddfdc0406db",
+  "roots": {
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-width-supervision.noindex-rhOfdo",
+      "dev": 16777234,
+      "ino": 534584589,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-LqaoBM",
+      "dev": 16777234,
+      "ino": 534584623,
+      "uid": 501,
+      "mode": 16832
+    },
+    "roster": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-b97275fd-515b-43cf-80bb-7c4a3f625d50.noindex",
+      "dev": 16777234,
+      "ino": 534524636,
+      "uid": 501,
+      "mode": 16832
+    },
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-5b7e9b1d-5945-4d76-b443-05de9224f6fa.noindex",
+      "dev": 16777234,
+      "ino": 534579598,
+      "uid": 501,
+      "mode": 16832
+    },
+    "setupModule": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-1b42c09a-f0aa-4c57-800c-dab18c13961a.noindex",
+      "dev": 16777234,
+      "ino": 534524635,
+      "uid": 501,
+      "mode": 16832
+    },
+    "variable": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-variable-verified.noindex-GHhI7I",
+      "dev": 16777234,
+      "ino": 534577633,
+      "uid": 501,
+      "mode": 16832
+    },
+    "fixed": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-fixed-verified.noindex-g6nmiQ",
+      "dev": 16777234,
+      "ino": 534577634,
+      "uid": 501,
+      "mode": 16832
+    },
+    "firstVariable": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-variable.noindex-eyTY3s",
+      "dev": 16777234,
+      "ino": 534524578,
+      "uid": 501,
+      "mode": 16832
+    },
+    "firstFixed": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-fixed.noindex-EEG4yb",
+      "dev": 16777234,
+      "ino": 534524579,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "rosterRetired": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "efadbf4ac2289c519ff4bd8c34e4b18c398ce2ecd7c78e2ff06c45d61deee6d9",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "moduleRetired": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "cc0b40b84c8117220f048fddd535943f414f866cb4dbcdb375407ed97d34779e",
+    "files": 6,
+    "directories": 2,
+    "bytes": 696086,
+    "symlinks": 0
+  },
+  "setupModuleRetired": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "66fa71de260a7a7f3ba6062898cc75dbab5c78edfcd390a2111079945439fb97",
+    "files": 6,
+    "directories": 2,
+    "bytes": 696046,
+    "symlinks": 0
+  },
+  "removedRoots": 9,
+  "appAndSupervisorStopped": true,
+  "sourceBundleSha256": "0d696595f1b60a7967c1214e12945889e56a415cba154929c5095848dbd827d1",
+  "wholeGoalComplete": false
+}

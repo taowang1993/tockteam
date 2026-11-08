@@ -1,0 +1,173 @@
+--- src/user-raycast-menu-native.mm
++++ proof/menu-native-width.mm
+@@ -13,0 +14,33 @@
++#include <array>
++#include <chrono>
++#include <cstdint>
++
++enum RestoreUpdateMark : size_t {
++  WireStart, WireDecoded, SourceImagePrepared, MenuPrepared, StatusItemReady,
++  MenuAttached, ButtonTextSet, ButtonArtworkPrepared, ButtonLayoutSet, BridgeReturned, RestoreMarkCount
++};
++using RestoreUpdateTiming = std::array<uint64_t, RestoreMarkCount>;
++static std::array<RestoreUpdateTiming, 64> restoreUpdateTimings{};
++static size_t restoreUpdateCount = 0;
++static bool restoreUpdateOverflow = false;
++static void markRestoreUpdate(RestoreUpdateTiming *timing, RestoreUpdateMark mark) {
++  if (timing) (*timing)[mark] = static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
++    std::chrono::steady_clock::now().time_since_epoch()).count());
++}
++static void recordRestoreUpdate(const RestoreUpdateTiming &timing) {
++  if (restoreUpdateCount < restoreUpdateTimings.size()) restoreUpdateTimings[restoreUpdateCount++] = timing;
++  else restoreUpdateOverflow = true;
++}
++
++static constexpr bool ProbeFixedColdWidth = TOCKTEAM_PROBE_FIXED_WIDTH == 1;
++
++static NSString *statusButtonTitle(NSDictionary *snapshot) {
++  NSString *title = snapshot[@"title"];
++  return [snapshot[@"loading"] boolValue] ? [title stringByAppendingString:@" …"] : title;
++}
++
++static CGFloat statusButtonLength(NSString *title) {
++  CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
++  return MIN(240, MAX(24, width));
++}
++
+@@ -262 +295,3 @@
+-- (void)update:(NSDictionary *)snapshot;
++@property(nonatomic) CGFloat probeInitialLength;
++@property(nonatomic) NSUInteger probeLengthWrites;
++- (void)update:(NSDictionary *)snapshot timing:(RestoreUpdateTiming *)timing;
+@@ -365,3 +400,2 @@
+-- (void)button:(NSDictionary *)snapshot {
+-  NSString *title = snapshot[@"title"];
+-  if ([snapshot[@"loading"] boolValue]) title = [title stringByAppendingString:@" …"];
++- (void)button:(NSDictionary *)snapshot timing:(RestoreUpdateTiming *)timing widthAlreadySet:(BOOL)widthAlreadySet {
++  NSString *title = statusButtonTitle(snapshot);
+@@ -368,0 +403 @@
++  markRestoreUpdate(timing, ButtonTextSet);
+@@ -370 +405,4 @@
+-  self.status.button.image = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
++  NSStatusBarButton *target = self.status.button;
++  NSImage *image = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
++  markRestoreUpdate(timing, ButtonArtworkPrepared);
++  target.image = image;
+@@ -373,2 +411,5 @@
+-  CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
+-  self.status.length = MIN(240, MAX(24, width));
++  if (!widthAlreadySet) {
++    self.probeLengthWrites++;
++    self.status.length = statusButtonLength(title);
++  }
++  markRestoreUpdate(timing, ButtonLayoutSet);
+@@ -376 +417 @@
+-- (void)update:(NSDictionary *)snapshot {
++- (void)update:(NSDictionary *)snapshot timing:(RestoreUpdateTiming *)timing {
+@@ -380,0 +422 @@
++  markRestoreUpdate(timing, SourceImagePrepared);
+@@ -381,0 +424 @@
++  markRestoreUpdate(timing, MenuPrepared);
+@@ -383 +426,6 @@
+-  if (!self.status) self.status = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
++  const BOOL setInitialWidth = ProbeFixedColdWidth && !self.status && [snapshot[@"placeholder"] boolValue];
++  if (!self.status) {
++    CGFloat length = setInitialWidth ? statusButtonLength(statusButtonTitle(snapshot)) : NSVariableStatusItemLength;
++    self.probeInitialLength = length;
++    self.status = [NSStatusBar.systemStatusBar statusItemWithLength:length];
++  }
+@@ -384,0 +433 @@
++  markRestoreUpdate(timing, StatusItemReady);
+@@ -386,0 +436 @@
++  markRestoreUpdate(timing, MenuAttached);
+@@ -389 +439 @@
+-  else { self.deferred = nil; [self button:snapshot]; }
++  else { self.deferred = nil; [self button:snapshot timing:timing widthAlreadySet:setInitialWidth]; }
+@@ -397 +447 @@
+-    NSDictionary *next = self.deferred; self.deferred = nil; [self button:next];
++    NSDictionary *next = self.deferred; self.deferred = nil; [self button:next timing:nullptr widthAlreadySet:NO];
+@@ -417,0 +468,24 @@
++static napi_value takeRestoreUpdateTimings(napi_env env, napi_callback_info info) {
++  size_t argc = 1;
++  napi_value args[1], rows;
++  if (!NSThread.isMainThread || !NSApp || napi_get_cb_info(env, info, &argc, args, nullptr, nullptr) != napi_ok || argc != 0
++    || restoreUpdateOverflow || restoreUpdateCount != restoreUpdateTimings.size())
++    return error(env, "Require the complete owned cold restore measurement");
++  if (napi_create_array_with_length(env, restoreUpdateCount, &rows) != napi_ok) return nullptr;
++  for (size_t i = 0; i < restoreUpdateCount; ++i) {
++    const auto &marks = restoreUpdateTimings[i];
++    napi_value row;
++    if (napi_create_array_with_length(env, RestoreMarkCount - 1, &row) != napi_ok) return nullptr;
++    for (size_t mark = 1; mark < RestoreMarkCount; ++mark) {
++      if (!marks[mark - 1] || marks[mark] < marks[mark - 1] || marks[mark] - marks[mark - 1] > 10'000'000'000ULL)
++        return error(env, "Cold update timing was incomplete");
++      napi_value duration;
++      if (napi_create_double(env, static_cast<double>(marks[mark] - marks[mark - 1]), &duration) != napi_ok
++        || napi_set_element(env, row, static_cast<uint32_t>(mark - 1), duration) != napi_ok) return nullptr;
++    }
++    if (napi_set_element(env, rows, static_cast<uint32_t>(i), row) != napi_ok) return nullptr;
++  }
++  restoreUpdateCount = 0;
++  return rows;
++}
++
+@@ -419,0 +494,2 @@
++    RestoreUpdateTiming timing{};
++    markRestoreUpdate(&timing, WireStart);
+@@ -427 +503,6 @@
+-    [state->owner update:snapshot]; napi_value result; napi_get_undefined(env, &result); return result;
++    markRestoreUpdate(&timing, WireDecoded);
++    [state->owner update:snapshot timing:&timing];
++    napi_value result; napi_get_undefined(env, &result);
++    markRestoreUpdate(&timing, BridgeReturned);
++    recordRestoreUpdate(timing);
++    return result;
+@@ -436,0 +518,37 @@
++static napi_value inspectColdStatusItem(napi_env env, napi_callback_info info) {
++  @autoreleasepool { @try {
++    size_t count = 1;
++    napi_value args[1], self, result;
++    State *state = nullptr;
++    if (napi_get_cb_info(env, info, &count, args, &self, nullptr) != napi_ok || count != 0
++      || napi_unwrap(env, self, (void **)&state) != napi_ok || !state || !NSThread.isMainThread || !NSApp)
++      return error(env, "Native status readback requires the owned Main");
++    TockTeamExtensionMenu *owner = state->owner;
++    NSDictionary *fields;
++    if (owner.closed) {
++      fields = @{@"closed": @YES, @"released": @(!owner.status && !owner.snapshot && !owner.deferred
++        && !owner.dispatch && !owner.trackingDispatch)};
++    } else {
++      NSStatusItem *status = owner.status;
++      NSStatusBarButton *button = status.button;
++      NSMenu *menu = status.menu;
++      NSImage *image = button.image;
++      if (!status || !button || !menu || !image || menu.itemArray.count > 1)
++        return error(env, "Require an owned cold menu button");
++      NSMutableArray *rows = [NSMutableArray arrayWithCapacity:menu.itemArray.count];
++      for (NSMenuItem *item in menu.itemArray) {
++        [rows addObject:@[item.title, @(item.enabled), @(item.alternate), item.keyEquivalent, @(item.hasSubmenu)]];
++      }
++      fields = @{@"closed": @NO, @"requestedLength": @(owner.probeInitialLength),
++        @"lengthWrites": @(owner.probeLengthWrites), @"length": @(status.length),
++        @"title": button.title, @"tooltip": button.toolTip ?: @"", @"enabled": @(button.enabled),
++        @"image": @[@(image.size.width), @(image.size.height), @(image.isTemplate)],
++        @"imagePosition": @(button.imagePosition), @"lineBreak": @(button.cell.lineBreakMode), @"rows": rows};
++    }
++    NSData *bytes = [NSJSONSerialization dataWithJSONObject:fields options:0 error:nil];
++    if (!bytes || bytes.length > 4096 || napi_create_string_utf8(env, (const char *)bytes.bytes, bytes.length, &result) != napi_ok)
++      return error(env, "Cold status readback failed");
++    return result;
++  } @catch (NSException *) { return error(env, "Cold status readback failed"); } }
++}
++
+@@ -452,2 +570,2 @@
+-    napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr}};
+-    if (napi_define_properties(env, object, 2, methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }
++    napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr}, {"inspectColdStatusItem", nullptr, inspectColdStatusItem, nullptr, nullptr, nullptr, napi_default, nullptr}};
++    if (napi_define_properties(env, object, sizeof(methods) / sizeof(methods[0]), methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }
+@@ -460 +578 @@
+-  napi_value factory, version;
++  napi_value factory, version, takeTimings;
+@@ -462,0 +581,2 @@
++    || napi_create_function(env, "takeRestoreUpdateTimings", NAPI_AUTO_LENGTH, takeRestoreUpdateTimings, nullptr, &takeTimings) != napi_ok
++    || napi_set_named_property(env, exports, "takeRestoreUpdateTimings", takeTimings) != napi_ok

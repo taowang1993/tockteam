@@ -1,0 +1,61 @@
+{
+  "firstPrivateBuilds": {
+    "variable": {
+      "name": "launcher-native-width-variable-addon-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-variable-addon-01.json",
+      "bytes": 21036,
+      "sha256": "0b08e606bba6e581a86a7659b6f17efa124aea9addd910dd4037b07f73892004",
+      "identity": {
+        "dev": "16777234",
+        "ino": "534524599",
+        "uid": "501",
+        "mode": "33152",
+        "size": "21036",
+        "mtimeNs": "1794114377185105537",
+        "ctimeNs": "1794114377185105537"
+      }
+    },
+    "fixed": {
+      "name": "launcher-native-width-fixed-addon-01.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-native-width-fixed-addon-01.json",
+      "bytes": 20999,
+      "sha256": "addfd079cf5f10e9e381292514ded41811443386749769fbf0364a51ab8347e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "534524598",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20999",
+        "mtimeNs": "1794114377184377778",
+        "ctimeNs": "1794114377184377778"
+      }
+    }
+  },
+  "firstModule": {
+    "name": "saved-menu-native-width-module-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-width-module-01.json",
+    "bytes": 6480,
+    "sha256": "7ee0934c829ab61cab85db32a21c3aef66da62df04748f191b0dd82a2c93e57f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534524645",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6480",
+      "mtimeNs": "1794114504298545703",
+      "ctimeNs": "1794114504298545703"
+    }
+  },
+  "firstArtifactLaunched": false,
+  "issue": "Three descriptors with an explicit registration count of two.",
+  "correction": "Derive the count from the descriptor array.",
+  "correctedSourceSha256": "cc6612799fd40cb2aea4b5b6250e8df84389f0f9d027adae030d5613c630c53f",
+  "sameFixtureOwner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-b97275fd-515b-43cf-80bb-7c4a3f625d50.noindex",
+    "dev": 16777234,
+    "ino": 534524636,
+    "uid": 501,
+    "mode": 16832
+  },
+  "independentReviewConfirmedRegistration": true
+}
