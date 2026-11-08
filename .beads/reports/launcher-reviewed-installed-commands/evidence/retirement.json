@@ -1,0 +1,52 @@
+{
+  "sourceRevision": "f4cdb05653a4d1535e4e5ec5cc060a188284ee74",
+  "recordedAt": "2026-11-08T01:01:48.807Z",
+  "removed": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-HPSp7j",
+      "dev": "16777234",
+      "ino": "530818928"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reviewed-installed-supervision.noindex-3TJOOQ",
+      "dev": "16777234",
+      "ino": "530818839"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pdJXQ3",
+      "dev": "16777234",
+      "ino": "531116511"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reviewed-installed-supervision.noindex-TbORTD",
+      "dev": "16777234",
+      "ino": "531116467"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rIZ2TG",
+      "dev": "16777234",
+      "ino": "531413927"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reviewed-installed-supervision.noindex-qu0MVN",
+      "dev": "16777234",
+      "ino": "531413847"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-J9lCur",
+      "dev": "16777234",
+      "ino": "531711973"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reviewed-installed-supervision.noindex-sFA7lh",
+      "dev": "16777234",
+      "ino": "531711944"
+    }
+  ],
+  "observedActorsRetired": true,
+  "preservedSourceBundle": "b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc",
+  "preservedProfileDuringCopyRemoval": {
+    "entries": 1621,
+    "sha256": "e942d70d9eb3e6926c7b377f7ec75b5636595eac5c2918af93a9d71168e96091"
+  }
+}

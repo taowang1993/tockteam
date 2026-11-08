@@ -1,0 +1,86 @@
+{
+  "sourceRevision": "f4cdb05653a4d1535e4e5ec5cc060a188284ee74",
+  "stageNode": "v24.20.0",
+  "focused": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/raycast-packaged-desktop-proof.test.ts",
+    "passed": 60,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "./.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "inertPreload": {
+    "controls": [
+      {
+        "folder": "kill-process",
+        "mode": "view",
+        "pid": 68336,
+        "entryObservedControl": true,
+        "childRetired": true
+      },
+      {
+        "folder": "google-chrome",
+        "mode": "view",
+        "pid": 68337,
+        "entryObservedControl": true,
+        "childRetired": true
+      },
+      {
+        "folder": "google-translate",
+        "mode": "view",
+        "pid": 68338,
+        "entryObservedControl": true,
+        "childRetired": true
+      },
+      {
+        "folder": "visual-studio-code-recent-projects",
+        "mode": "view",
+        "pid": 68339,
+        "entryObservedControl": true,
+        "childRetired": true
+      }
+    ],
+    "packagedAppLaunched": false,
+    "reviewedExtensionCodeLoaded": false
+  },
+  "staticSignedMainSha256": "d08b2970cbb9ff9a332971f6449524b3e964f6272912535740c035c8d88d7aba",
+  "finalPass": {
+    "searchRows": 12,
+    "viewProjections": 4,
+    "childrenRetired": 4,
+    "visuallyReviewedCaptures": [
+      "reviewed-google-chrome.png",
+      "reviewed-google-translate.png",
+      "reviewed-kill-process.png",
+      "reviewed-visual-studio-code-recent-projects.png"
+    ],
+    "protectedFiles": 15472
+  },
+  "earlierAttempts": [
+    {
+      "sourceRevision": "007e95a7819e19729b17f4a918c28ec6953be9d5",
+      "scope": "eab81db6ae83ee6cecbe421321828db5a63bba7d257e15ddc943084f48282eda",
+      "search": 0,
+      "views": 0,
+      "failure": "locator.isVisible: Error: strict mode violation: locator('[data-result-id=\"user-raycast:ed9710e2119b3562d861d0c7a52fd8db007a9de92c29dec2fa61933a0f4244bc:index\"]').getByText('Kill Process', { exact: true }) resolved to 2 elements:",
+      "cleanedUp": true
+    },
+    {
+      "sourceRevision": "d2973a8c674159c62d339525961ecf95cb7b924f",
+      "scope": "21b6d4e4a2c6716ff13f0279afe9ae8f3ea550d22124af123ac562b29bb9d18a",
+      "search": 0,
+      "views": 0,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "cleanedUp": true
+    },
+    {
+      "sourceRevision": "942cd447dcd9fdaee5213f747a4e31834c508722",
+      "scope": "a7a43ed6290e3bfc5b86f11b00bfc400a6bb989823008b357fbb2582d64ced51",
+      "search": 12,
+      "views": 1,
+      "failure": "AssertionError [ERR_ASSERTION]: Unexpected reviewed child effect",
+      "cleanedUp": true
+    }
+  ]
+}
