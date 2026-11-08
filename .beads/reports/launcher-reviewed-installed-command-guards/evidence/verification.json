@@ -1,0 +1,92 @@
+{
+  "sourceRevision": "bc564953266227dc031c13b9d0392709b8c26337",
+  "signedProduct": "151a39e32139e97ea4c98c9a6509500cb04d10a7",
+  "stageNode": "v24.20.0",
+  "focused": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/raycast-packaged-desktop-proof.test.ts tests/raycast-reviewed-installed-guards.test.ts tests/raycast-reviewed-installed-proof.test.ts",
+    "passed": 66,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "./.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "inputReceipts": {
+    "earlierScopeSha256": [
+      "ba66c589faedbcccb0dd64d587bd721fe217c309334731f8dc088b47ca3c9068",
+      "7bac6fc5de36d69fceb189ad8d1826847d2fcfae8b6632ad66ff7f626ba06b02"
+    ],
+    "finalScopeSha256": "f0033428d7a7d189b2cf9332f3548e0c9baa80b44506413d4e530af7a0161c42",
+    "raw": {
+      "earlier": [
+        {
+          "bytes": 49916,
+          "sha256": "9e7eda357849eb3b79fc7a2a37fe439df100371e36606845d844ed7f085643bc",
+          "redacted": true
+        },
+        {
+          "bytes": 47779,
+          "sha256": "4ea0a3fe2b25f4f1007acf146fc415ac68fb42b780712476efac350f0100bdec",
+          "redacted": true
+        }
+      ],
+      "finalAttempt": {
+        "bytes": 71124,
+        "sha256": "06379813e07b9e996d81a6fbf75cd74aa210d38b493827966fc4fc93b9745e56",
+        "redacted": true
+      }
+    }
+  },
+  "notionPreferencePreflight": {
+    "notionDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+    "manifestDefault": "Notion",
+    "guardedOverride": "",
+    "effectiveAppPickerPresent": false,
+    "actualLookupCalls": 0
+  },
+  "catalogPreflight": {
+    "catalogRows": 12,
+    "guardTargets": [
+      "color-picker/pick-color",
+      "google-chrome/new-window",
+      "google-translate/instant-translate-copy",
+      "spotify-player/nowPlayingMenuBar",
+      "slack/search",
+      "brew/services-menu",
+      "notion/search-page"
+    ],
+    "preferenceOverrides": [
+      {
+        "key": "notion/search-page",
+        "preferences": {
+          "open_in": ""
+        }
+      }
+    ],
+    "extensionCodeExecuted": false
+  },
+  "attempts": [
+    {
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "childrenRetired": 4,
+      "protectedFiles": 15509
+    },
+    {
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "childrenRetired": 4,
+      "protectedFiles": 15509
+    },
+    {
+      "checksPassed": true,
+      "cleanupPassed": true,
+      "childrenRetired": 7,
+      "protectedFiles": 15509
+    }
+  ],
+  "captures": 0,
+  "nativeExtensionMenuCreated": false,
+  "systemInstallation": false,
+  "wholeGoalComplete": false
+}
