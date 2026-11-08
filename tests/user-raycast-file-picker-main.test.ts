@@ -21,7 +21,14 @@ function binding(): string {
 
 test('production file selection is bound to the current launcher window and finite native dialog flags', async () => {
   const calls: unknown[] = [], window = { isDestroyed: () => false, webContents: { id: 17, isDestroyed: () => false } }
-  const context = { trustedRaycastDenyEffectsProofEnabled: false, BrowserWindow: { getAllWindows: () => [window] }, dialog: { showOpenDialog: async (actual: unknown, options: unknown) => { assert.equal(actual, window); calls.push(options); return { canceled: true, filePaths: [] } } },
+  const context = {
+    trustedRaycastDenyEffectsProofEnabled: false,
+    BrowserWindow: { getAllWindows: () => [window] },
+    showDesktopOpenDialog: async (actual: unknown, options: unknown) => {
+      assert.equal(actual, window)
+      calls.push(options)
+      return { canceled: true, filePaths: [] }
+    },
     requestUserRaycastFileSelection,
   }
   const choose = runInNewContext(binding(), context), signal = new AbortController().signal
