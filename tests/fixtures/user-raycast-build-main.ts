@@ -37,6 +37,7 @@ export function createUserRaycastBuildMainFixture(t: TestContext) {
     userRaycastCatalog: { prepare: async () => { imports++; entered.resolve(); await imported.promise } },
     userRaycastBuildAbort: undefined, userRaycastBuildDone: undefined, userRaycastBuildOwners: new Set(), userRaycastBuildWorkspaces: undefined, userRaycastBuildStorage: undefined,
     syncCommandShortcuts: () => {}, dialog: { showMessageBox: async () => ({ response: 0 }) },
+    showDesktopMessageBox: (...args: unknown[]) => context.dialog.showMessageBox(...args),
     runtimePaths: () => ({ nodeBinary: process.execPath }), userRaycastState: async () => ({ digest: '', hasPrevious: false, installed: false, enabled: false, sourceCandidate: candidate }),
     createUserRaycastBuildWorkspaceStore: (options: Parameters<typeof createUserRaycastBuildWorkspaceStore>[0]) => {
       stores++
