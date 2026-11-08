@@ -1,0 +1,73 @@
+{
+  "externalBeforeRetirement": {
+    "protectedFileList": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-0REUjz/protected-files.json",
+      "bytes": 3700474,
+      "sha256": "622dcc21d971fe91beccbea1fe23873b9b3469b9faed9ac535b2559040bbe7aa",
+      "entryCount": 15858
+    },
+    "compiledModule": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-44c37518-749e-43de-adff-b943597ed3df.noindex/restore.mjs",
+      "bytes": 331472,
+      "sha256": "7d3b613f73a0b0d25df6914a973eb4731a4ca29debb138fa7acfe5a8f83c6c9d"
+    },
+    "controlAddon": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-layout-order-probe-addons-01.noindex-ZwT8IJ/control/menu-native.node",
+      "bytes": 611824,
+      "sha256": "2964ee526492cda3427620080c2fdc31da4cdc1a492e0a3eab0bdff05a8c6d67"
+    },
+    "candidateAddon": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-layout-order-probe-addons-01.noindex-ZwT8IJ/candidate/menu-native.node",
+      "bytes": 611920,
+      "sha256": "7046d949558da8e7db0563b72538e6c073602a24a6694276da104abd4a504641"
+    }
+  },
+  "reportInputs": "74f896202277ce96e4c70f077db327cee322ee04",
+  "outputs": [
+    {
+      "file": "evidence/verification.json",
+      "bytes": 13769,
+      "sha256": "1d73792e789696a3fe4d23a78cc1a2d9096a09b2e4df53d0380a78813e1313b0"
+    },
+    {
+      "file": "evidence/app.json",
+      "bytes": 38427,
+      "sha256": "9200d3c0817339a2e862bc5f12d69aa38ce812e731e60b9c6bd2b2404490e225"
+    },
+    {
+      "file": "evidence/supervisor.json",
+      "bytes": 12354,
+      "sha256": "914c056093100aec0bfed82ade8950c1cf86e8c5f25d15785f66d91e26a44dc0"
+    },
+    {
+      "file": "evidence/scope.json",
+      "bytes": 23815,
+      "sha256": "12bb1fa383a12647261084bd8a53934194f335bc1574271239e885fedac72a31"
+    },
+    {
+      "file": "evidence/probe-build.json",
+      "bytes": 9175,
+      "sha256": "0f03dfa3edb8cc4604837fd63ea23806f2aae09b7fa4363b6024eb9048d809cd"
+    },
+    {
+      "file": "evidence/native-source.diff",
+      "bytes": 5472,
+      "sha256": "b68803603ecd7e645a5d111b7efcdd48666f5b6524bbe291c644fd41900bfae7"
+    },
+    {
+      "file": "evidence/module-plan.json",
+      "bytes": 52949,
+      "sha256": "ff7ebf463c82e7aba6387f5a845412719691148f21db99170849abc8d1d175e9"
+    },
+    {
+      "file": "evidence/entry.mjs",
+      "bytes": 15868,
+      "sha256": "973546612b1a0c60ea0e8a4e2896dafb2807562d47bb1fbe796467cae096e10e"
+    },
+    {
+      "file": "evidence/module-inventory.json",
+      "bytes": 1962,
+      "sha256": "b4e4afa9c46fce8c16271b94ba24389d5827b1d3cd3186ec2d683d5987c930a8"
+    }
+  ]
+}

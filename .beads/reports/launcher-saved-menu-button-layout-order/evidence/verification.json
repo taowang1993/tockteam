@@ -1,0 +1,500 @@
+{
+  "head": "74f896202277ce96e4c70f077db327cee322ee04",
+  "signed": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-button-layout-order-scope-01.json",
+    "bytes": 23815,
+    "sha256": "12bb1fa383a12647261084bd8a53934194f335bc1574271239e885fedac72a31",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536962016",
+      "uid": "501",
+      "mode": "33152",
+      "size": "23815",
+      "mtimeNs": "1794146399462652349",
+      "ctimeNs": "1794146399462652349"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-button-layout-order-supervision.noindex-23koPR/supervisor-result.json",
+    "bytes": 12354,
+    "sha256": "914c056093100aec0bfed82ade8950c1cf86e8c5f25d15785f66d91e26a44dc0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536964728",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12354",
+      "mtimeNs": "1794146545619253117",
+      "ctimeNs": "1794146545619253117"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-0REUjz/result.json",
+    "bytes": 38427,
+    "sha256": "9200d3c0817339a2e862bc5f12d69aa38ce812e731e60b9c6bd2b2404490e225",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536964727",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38427",
+      "mtimeNs": "1794146545418227141",
+      "ctimeNs": "1794146545418227141"
+    }
+  },
+  "metrics": [
+    {
+      "pass": 1,
+      "mode": "control",
+      "publicationMs": 112.30754199999956,
+      "throughFirstTickMs": 239.008417,
+      "longestGapThroughWindowMs": 239.008417,
+      "throughWindowCpuMs": 381.974,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 126.70087500000045,
+        "firstTickCpuMs": 112.097,
+        "windowElapsedMs": 501.3791250000004,
+        "windowCpuMs": 281.845,
+        "callbackCount": 35,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 126.70087500000045,
+          "durationMs": 126.70087500000045
+        },
+        "maxLaterGap": {
+          "startMs": 206.1976250000007,
+          "endMs": 224.57533300000068,
+          "durationMs": 18.377707999999984
+        }
+      },
+      "closeMs": 23.45550000000003,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 2,
+      "mode": "candidate",
+      "publicationMs": 90.69687500000055,
+      "throughFirstTickMs": 284.3640000000005,
+      "longestGapThroughWindowMs": 284.3640000000005,
+      "throughWindowCpuMs": 358.112,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 193.66712499999994,
+        "firstTickCpuMs": 170.443,
+        "windowElapsedMs": 501.07608400000026,
+        "windowCpuMs": 276.377,
+        "callbackCount": 28,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 193.66712499999994,
+          "durationMs": 193.66712499999994
+        },
+        "maxLaterGap": {
+          "startMs": 357.87595899999997,
+          "endMs": 378.41133399999944,
+          "durationMs": 20.535374999999476
+        }
+      },
+      "closeMs": 23.49241600000005,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 3,
+      "mode": "candidate",
+      "publicationMs": 96.22874999999931,
+      "throughFirstTickMs": 112.2465830000001,
+      "longestGapThroughWindowMs": 118.20199999999932,
+      "throughWindowCpuMs": 295.438,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 16.017833000000792,
+        "firstTickCpuMs": 15.295,
+        "windowElapsedMs": 509.1907910000009,
+        "windowCpuMs": 208.656,
+        "callbackCount": 32,
+        "maxPostPublicationGap": {
+          "startMs": 357.07587500000045,
+          "endMs": 475.27787499999977,
+          "durationMs": 118.20199999999932
+        },
+        "maxLaterGap": {
+          "startMs": 357.07587500000045,
+          "endMs": 475.27787499999977,
+          "durationMs": 118.20199999999932
+        }
+      },
+      "closeMs": 19.307833999999275,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 4,
+      "mode": "control",
+      "publicationMs": 109.14595800000097,
+      "throughFirstTickMs": 195.4967919999999,
+      "longestGapThroughWindowMs": 195.4967919999999,
+      "throughWindowCpuMs": 186.644,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 86.35083399999894,
+        "firstTickCpuMs": 81.286,
+        "windowElapsedMs": 500.57770899999923,
+        "windowCpuMs": 99.724,
+        "callbackCount": 44,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 86.35083399999894,
+          "durationMs": 86.35083399999894
+        },
+        "maxLaterGap": {
+          "startMs": 483.2408749999995,
+          "endMs": 495.4675419999985,
+          "durationMs": 12.226666999998997
+        }
+      },
+      "closeMs": 17.582541000001584,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 5,
+      "mode": "control",
+      "publicationMs": 105.21391599999879,
+      "throughFirstTickMs": 122.27670799999942,
+      "longestGapThroughWindowMs": 134.56775000000016,
+      "throughWindowCpuMs": 381.175,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 17.062792000000627,
+        "firstTickCpuMs": 16.106,
+        "windowElapsedMs": 500.2260839999999,
+        "windowCpuMs": 298.237,
+        "callbackCount": 32,
+        "maxPostPublicationGap": {
+          "startMs": 17.062792000000627,
+          "endMs": 151.6305420000008,
+          "durationMs": 134.56775000000016
+        },
+        "maxLaterGap": {
+          "startMs": 17.062792000000627,
+          "endMs": 151.6305420000008,
+          "durationMs": 134.56775000000016
+        }
+      },
+      "closeMs": 22.859458000000814,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 6,
+      "mode": "candidate",
+      "publicationMs": 91.87495800000033,
+      "throughFirstTickMs": 278.872292,
+      "longestGapThroughWindowMs": 278.872292,
+      "throughWindowCpuMs": 352.668,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 186.99733399999968,
+        "firstTickCpuMs": 168.47,
+        "windowElapsedMs": 500.0758339999993,
+        "windowCpuMs": 269.466,
+        "callbackCount": 29,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 186.99733399999968,
+          "durationMs": 186.99733399999968
+        },
+        "maxLaterGap": {
+          "startMs": 265.3507919999993,
+          "endMs": 285.1032500000001,
+          "durationMs": 19.752458000000843
+        }
+      },
+      "closeMs": 29.4599589999998,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 7,
+      "mode": "candidate",
+      "publicationMs": 84.96279099999992,
+      "throughFirstTickMs": 96.75712500000009,
+      "longestGapThroughWindowMs": 220.4208749999998,
+      "throughWindowCpuMs": 376.239,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 11.794334000000163,
+        "firstTickCpuMs": 9.478,
+        "windowElapsedMs": 501.28433399999994,
+        "windowCpuMs": 297.934,
+        "callbackCount": 23,
+        "maxPostPublicationGap": {
+          "startMs": 76.89825000000019,
+          "endMs": 297.319125,
+          "durationMs": 220.4208749999998
+        },
+        "maxLaterGap": {
+          "startMs": 76.89825000000019,
+          "endMs": 297.319125,
+          "durationMs": 220.4208749999998
+        }
+      },
+      "closeMs": 22.851916999999958,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 8,
+      "mode": "control",
+      "publicationMs": 128.89758299999994,
+      "throughFirstTickMs": 252.28525000000081,
+      "longestGapThroughWindowMs": 252.28525000000081,
+      "throughWindowCpuMs": 409.808,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 123.38766700000087,
+        "firstTickCpuMs": 108.806,
+        "windowElapsedMs": 500.8381250000002,
+        "windowCpuMs": 316.898,
+        "callbackCount": 28,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 123.38766700000087,
+          "durationMs": 123.38766700000087
+        },
+        "maxLaterGap": {
+          "startMs": 123.38766700000087,
+          "endMs": 173.57937500000116,
+          "durationMs": 50.19170800000029
+        }
+      },
+      "closeMs": 23.804167000000234,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    }
+  ],
+  "summary": {
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "control",
+          "candidate"
+        ],
+        "controlPass": 1,
+        "candidatePass": 2,
+        "gapSavedMs": -45.35558300000048,
+        "cpuSavedMs": 23.861999999999966
+      },
+      {
+        "pair": 2,
+        "order": [
+          "candidate",
+          "control"
+        ],
+        "controlPass": 4,
+        "candidatePass": 3,
+        "gapSavedMs": 77.2947920000006,
+        "cpuSavedMs": -108.79399999999998
+      },
+      {
+        "pair": 3,
+        "order": [
+          "control",
+          "candidate"
+        ],
+        "controlPass": 5,
+        "candidatePass": 6,
+        "gapSavedMs": -144.30454199999986,
+        "cpuSavedMs": 28.507000000000005
+      },
+      {
+        "pair": 4,
+        "order": [
+          "candidate",
+          "control"
+        ],
+        "controlPass": 8,
+        "candidatePass": 7,
+        "gapSavedMs": 31.86437500000102,
+        "cpuSavedMs": 33.56900000000002
+      }
+    ],
+    "minGapSavingsMs": 10,
+    "advanceToFullRoster": false,
+    "medianGapSavedMs": -6.74560399999973,
+    "medianCpuSavedMs": 26.184499999999986,
+    "treatments": {
+      "control": {
+        "gap": {
+          "median": 217.25260449999996,
+          "min": 134.56775000000016,
+          "max": 252.28525000000081
+        },
+        "cpu": {
+          "median": 381.5745,
+          "min": 186.644,
+          "max": 409.808
+        },
+        "publication": {
+          "median": 110.72675000000027,
+          "min": 105.21391599999879,
+          "max": 128.89758299999994
+        },
+        "firstTick": {
+          "median": 104.86925049999991,
+          "min": 17.062792000000627,
+          "max": 126.70087500000045
+        },
+        "laterGap": {
+          "median": 34.28470800000014,
+          "min": 12.226666999998997,
+          "max": 134.56775000000016
+        }
+      },
+      "candidate": {
+        "gap": {
+          "median": 249.6465834999999,
+          "min": 118.20199999999932,
+          "max": 284.3640000000005
+        },
+        "cpu": {
+          "median": 355.39,
+          "min": 295.438,
+          "max": 376.239
+        },
+        "publication": {
+          "median": 91.28591650000044,
+          "min": 84.96279099999992,
+          "max": 96.22874999999931
+        },
+        "firstTick": {
+          "median": 101.50758350000024,
+          "min": 11.794334000000163,
+          "max": 193.66712499999994
+        },
+        "laterGap": {
+          "median": 69.3686874999994,
+          "min": 19.752458000000843,
+          "max": 220.4208749999998
+        }
+      }
+    }
+  },
+  "roots": {
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-44c37518-749e-43de-adff-b943597ed3df.noindex",
+      "dev": 16777234,
+      "ino": 536961819,
+      "uid": 501,
+      "mode": 16832
+    },
+    "addons": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-layout-order-probe-addons-01.noindex-ZwT8IJ",
+      "dev": 16777234,
+      "ino": 536954802,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-0REUjz",
+      "dev": 16777234,
+      "ino": 536962094,
+      "uid": 501,
+      "mode": 16832
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-button-layout-order-supervision.noindex-23koPR",
+      "dev": 16777234,
+      "ino": 536962014,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "readbacks": 512,
+  "protectedPin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-0REUjz/protected-files.json",
+    "bytes": 3700474,
+    "sha256": "622dcc21d971fe91beccbea1fe23873b9b3469b9faed9ac535b2559040bbe7aa",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536962098",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3700474",
+      "mtimeNs": "1794146465876413835",
+      "ctimeNs": "1794146465876413835"
+    }
+  },
+  "retired": true,
+  "fullRosterProof": false,
+  "wholeGoalComplete": false
+}
