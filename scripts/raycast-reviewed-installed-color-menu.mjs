@@ -6,6 +6,7 @@ export function createReviewedColorMenu(electron, color, note) {
   const assert = process.getBuiltinModule('node:assert/strict')
   const { EventEmitter } = process.getBuiltinModule('node:events')
   const menus = new WeakMap()
+  const buildFromTemplate = electron.Menu.buildFromTemplate
   let admitted = false, created = false, destroyed = false, clicked = false
   let pending, current
 
@@ -47,7 +48,7 @@ export function createReviewedColorMenu(electron, color, note) {
     get(target, key, receiver) {
       if (key !== 'buildFromTemplate') return Reflect.get(target, key, receiver)
       return function buildReviewedTemplate(template) {
-        if (!admitted) return Reflect.apply(target.buildFromTemplate, target, arguments)
+        if (!admitted) return Reflect.apply(buildFromTemplate, target, arguments)
         assert.ok(created && !destroyed && Array.isArray(template) && template.length === 3)
         const [picker, favorites, recent] = template
         assert.deepEqual(picker, { label: 'Pick Color (Unsupported)', enabled: false })
@@ -89,47 +90,126 @@ export function createReviewedColorMenu(electron, color, note) {
   }
 }
 
-export function armReviewedColorMenu(config, makeMenu) {
+export function armReviewedColorMenu(config, makeMenu, electron) {
   const assert = process.getBuiltinModule('node:assert/strict')
   const fs = process.getBuiltinModule('node:fs')
   const { join } = process.getBuiltinModule('node:path')
-  const { createRequire, registerHooks } = process.getBuiltinModule('node:module')
-  const electron = createRequire(process.execPath)('electron')
-  assert.equal(process.type, 'browser')
+  const { createHash } = process.getBuiltinModule('node:crypto')
+  const { Session } = process.getBuiltinModule('node:inspector')
   const journal = join(config.fixture, 'color-menu.jsonl')
   fs.writeFileSync(journal, '', { flag: 'wx', mode: 0o600 })
   const note = entry => fs.appendFileSync(journal, JSON.stringify(entry) + '\n')
   const menu = makeMenu(electron, config.color, note)
+  const inspector = new Session()
+  inspector.connect()
+  const call = (method, params = {}) => {
+    let complete = false, error, value
+    inspector.post(method, params, (failure, result) => { complete = true; error = failure; value = result })
+    assert.ok(complete, 'Owned Main debugger did not answer ' + method)
+    if (error) throw error
+    return value
+  }
+  call('Debugger.enable')
+  const locations = new Map()
+  const remember = (id, location) => {
+    const all = locations.get(id) ?? new Map()
+    all.set(location.scriptId, location)
+    locations.set(id, all)
+  }
+  inspector.on('Debugger.breakpointResolved', ({ params }) => remember(params.breakpointId, params.location))
+  const setBreakpoint = lineNumber => {
+    const { breakpointId, locations } = call('Debugger.setBreakpointByUrl', { url: config.parentURL, lineNumber, columnNumber: 0 })
+    for (const location of locations) remember(breakpointId, location)
+    return breakpointId
+  }
+  const before = setBreakpoint(config.beforeLine), native = setBreakpoint(config.nativeLine)
   const name = 'tockteam.reviewed.color-menu.' + process.pid
   const key = Symbol.for(name)
-  let bound = false
+  const cleanup = []
+  let boundScript, ownedSession, tray
   assert.equal(globalThis[key], undefined)
+  const substitute = (object, property, value) => {
+    const descriptor = Object.getOwnPropertyDescriptor(object, property)
+    Object.defineProperty(object, property, { configurable: true, writable: true, value })
+    cleanup.push(() => {
+      if (object[property] !== value) return
+      if (descriptor) Object.defineProperty(object, property, descriptor)
+      else delete object[property]
+    })
+  }
   Object.defineProperty(globalThis, key, { configurable: true, value: {
-    electron, menu, bind() {
-      assert.ok(!bound)
-      bound = true
-      note({ type: 'main-import' })
+    use(message, mode, mainMenu, currentTray, currentSession) {
+      assert.ok(ownedSession && message.sessionId === ownedSession && message.extensionId === 'color-picker'
+        && mode === 'menu-bar' && (message.type === 'ready' || message.type === 'patch'))
+      assert.equal(mainMenu, electron.Menu)
+      if (tray) {
+        assert.equal(currentTray, tray)
+        assert.equal(currentSession, ownedSession)
+        return tray
+      }
+      assert.equal(currentTray, undefined)
+      substitute(mainMenu, 'buildFromTemplate', menu.Menu.buildFromTemplate)
+      substitute(electron.clipboard, 'readText', menu.clipboard.readText)
+      substitute(electron.clipboard, 'writeText', menu.clipboard.writeText)
+      note({ type: 'legacy-ports' })
+      tray = new menu.Tray()
+      tray.setToolTip('Color Picker')
+      return tray
     },
   } })
-  // These are the exact named imports of the sealed Main. Other importers retain Electron's own module.
-  const source = `
+  const install = `(() => {
     const state = globalThis[Symbol.for(${JSON.stringify(name)})]
-    export const { Tray, Menu, clipboard } = state.menu
-    export const { BrowserWindow, Notification, app, dialog, globalShortcut, ipcMain, nativeImage,
-      nativeTheme, net, safeStorage, screen, session, shell, systemPreferences } = state.electron
-    state.bind()
-  `
-  const url = 'data:text/javascript;base64,' + Buffer.from(source).toString('base64')
-  const hooks = registerHooks({
-    resolve(specifier, context, next) {
-      if (specifier === 'electron' && context.parentURL === config.parentURL) return { url, format: 'module', shortCircuit: true }
-      return next(specifier, context)
-    },
+    const tray = state.use(message3, command2.mode, Menu, userRaycastMenuTray, userRaycastMenuTraySession)
+    userRaycastMenuTray = tray
+    userRaycastMenuTraySession = message3.sessionId
+    return true
+  })()`
+  inspector.on('Debugger.paused', ({ params }) => {
+    const hit = params.hitBreakpoints ?? []
+    if (!hit.includes(before) && !hit.includes(native)) return
+    try {
+      assert.deepEqual(hit, [before], 'The reviewed command reached the real tray constructor')
+      const [frame] = params.callFrames
+      assert.equal(frame.location.scriptId, boundScript)
+      assert.equal(frame.location.lineNumber, config.beforeLine)
+      const value = call('Debugger.evaluateOnCallFrame', { callFrameId: frame.callFrameId, expression: install, returnByValue: true })
+      if (value.exceptionDetails) throw Error('The owned Color Picker tray could not be substituted. '
+        + (value.exceptionDetails.exception?.description ?? value.exceptionDetails.text).split('\n')[0].slice(0, 256))
+      assert.equal(value.result?.value, true)
+      call('Debugger.resume')
+    } catch (error) {
+      try { note({ type: 'fault', message: String(error) }) } finally {
+        // This is the authenticated disposable Main. Never resume into the real constructor on a proof failure.
+        process.reallyExit(74)
+      }
+    }
   })
-  return () => {
-    assert.ok(bound, 'Signed Main did not bind the inert Color Picker tray')
-    hooks.deregister()
+  electron.app.once('will-quit', () => {
+    inspector.disconnect()
+    for (const restore of cleanup.reverse()) restore()
     delete globalThis[key]
+  })
+  return sessionId => {
+    assert.match(sessionId, /^[0-9a-f-]{36}$/u)
+    const binding = id => {
+      const all = [...(locations.get(id)?.values() ?? [])]
+      assert.equal(all.length, 1, 'The signed Main tray breakpoint did not bind uniquely')
+      return all[0]
+    }
+    const preparation = binding(before), constructor = binding(native)
+    assert.equal(preparation.scriptId, constructor.scriptId)
+    assert.equal(preparation.lineNumber, config.beforeLine)
+    assert.equal(constructor.lineNumber, config.nativeLine)
+    const { scriptSource } = call('Debugger.getScriptSource', { scriptId: preparation.scriptId })
+    assert.equal(createHash('sha256').update(scriptSource).digest('hex'), config.mainSha256)
+    const lines = scriptSource.split('\n')
+    assert.equal(lines[config.beforeLine].trim(), 'if (!userRaycastMenuTray) {')
+    assert.equal(lines[config.nativeLine].trim(), 'userRaycastMenuTray = new Tray(icon);')
+    assert.equal(preparation.columnNumber, lines[config.beforeLine].indexOf('if'))
+    assert.ok(constructor.columnNumber <= lines[config.nativeLine].indexOf('new Tray'))
+    boundScript = preparation.scriptId
+    ownedSession = sessionId
+    note({ type: 'main-script', sha256: config.mainSha256, before: preparation.lineNumber, native: constructor.lineNumber })
     menu.admit()
   }
 }

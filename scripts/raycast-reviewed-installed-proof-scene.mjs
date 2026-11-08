@@ -126,7 +126,10 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
   assert.equal(targets.length, colorOnly ? 1 : (guardsOnly ? reviewedGuardModes : viewChecks).size)
   const plan = { targets, controls, node: join(app, 'Contents/Resources/node-runtime/bin/node'), temporary: join(userData, 'tmp') }
   if (guardsOnly) plan.guards = { fixture, native: join(app, 'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node') }
-  if (colorOnly) plan.guards.color = { fixture, color: reviewedFixtureColor, parentURL: pathToFileURL(join(app, 'Contents/Resources/app.asar/dist/main.js')).href }
+  if (colorOnly) plan.guards.color = {
+    fixture, color: reviewedFixtureColor, parentURL: pathToFileURL(join(app, 'Contents/Resources/app.asar/dist/main.js')).href,
+    mainSha256: 'd08b2970cbb9ff9a332971f6449524b3e964f6272912535740c035c8d88d7aba', beforeLine: 108456, nativeLine: 108459,
+  }
   return { rows, plan, fixture, inputs: { ...inputPins, preferenceOverrides, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })),
     ...(colorOnly ? { savedColor: reviewedFixtureColor } : {}) } }
 }
@@ -208,7 +211,9 @@ function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTra
   const child = process.getBuiltinModule('node:child_process'), original = child.spawn
   const fs = process.getBuiltinModule('node:fs')
   const started = new Set()
-  const admitColorMenu = plan.guards?.color ? armColorMenu(plan.guards.color, createColorMenu) : undefined
+  const admitColorMenu = plan.guards?.color
+    ? armColorMenu(plan.guards.color, createColorMenu, process.getBuiltinModule('node:module').createRequire(process.execPath)('electron'))
+    : undefined
   let brewAdmitted = false, menuCreated = false
   if (plan.guards) {
     const assert = process.getBuiltinModule('node:assert/strict'), path = process.getBuiltinModule('node:path')
@@ -234,7 +239,7 @@ function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTra
     assert.ok(target && !started.has(target.preload), 'Reviewed command was already admitted')
     if (admitColorMenu) {
       assert.equal(target.folder + '/' + target.command, 'color-picker/menu-bar')
-      admitColorMenu()
+      admitColorMenu(options.env.TOCKTEAM_USER_RAYCAST_SESSION)
     }
     started.add(target.preload)
     const actual = original.call(this, file, controlled, options)

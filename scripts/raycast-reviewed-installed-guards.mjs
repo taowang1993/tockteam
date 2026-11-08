@@ -299,7 +299,9 @@ export function finishReviewedInstalledGuards(fixtures, record, witnesses) {
     const { color } = plan.guards.color
     record.colorMenu = readLines(join(fixture, 'color-menu.jsonl'))
     const menuTypes = record.colorMenu.map(entry => entry.type)
-    assert.deepEqual(menuTypes.filter(type => type !== 'projection'), ['main-import', 'admitted', 'create', 'tooltip', 'action', 'close'])
+    assert.deepEqual(menuTypes.filter(type => type !== 'projection'), ['main-script', 'admitted', 'legacy-ports', 'create', 'tooltip', 'action', 'close'])
+    assert.deepEqual(record.colorMenu[0], { type: 'main-script', sha256: plan.guards.color.mainSha256,
+      before: plan.guards.color.beforeLine, native: plan.guards.color.nativeLine })
     assert.equal(menuTypes.at(-1), 'close')
     assert.ok(record.colorMenu.slice(0, menuTypes.indexOf('action')).some(entry => entry.type === 'projection'
       && entry.pickerEnabled === false && entry.favorites.includes(color)))
