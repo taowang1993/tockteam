@@ -1,0 +1,56 @@
+{
+  "head": "e6fc6567bd27562f91e66103bc3718bc5b261fa0",
+  "baseline": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FnRnyh/output/mac-arm64/TockTeam Desktop.app",
+  "package": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QKAMBG/output/mac-arm64/TockTeam Desktop.app",
+  "matchedRoots": [
+    {
+      "path": "dsh-runtime",
+      "schemaVersion": 1,
+      "sha256": "14fd6bef7840cf1cbdcdedd63af4b1088a175e3d8bd2e869e32788b58c501b53",
+      "files": 227563,
+      "directories": 39544,
+      "symlinks": 18827,
+      "bytes": 2410985364
+    },
+    {
+      "path": "node-runtime",
+      "schemaVersion": 1,
+      "sha256": "0d86afda783eecc28251ded23ce4dc9132d7e65cb8d1341d18330cc41b4e8daa",
+      "files": 5249,
+      "directories": 1194,
+      "symlinks": 4,
+      "bytes": 215623445
+    },
+    {
+      "path": "app.asar.unpacked",
+      "schemaVersion": 1,
+      "sha256": "3aa9ab2f368114b77312233de16b2e30904d837364d0e489f8da18666caaf27b",
+      "files": 72,
+      "directories": 7,
+      "symlinks": 0,
+      "bytes": 24426171
+    },
+    {
+      "path": "bin",
+      "schemaVersion": 1,
+      "sha256": "91ba953319976965c0e60fdd3a1452ef78db2708cdc29b8ed1f7d93adb4e9854",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1422
+    },
+    {
+      "path": "lib",
+      "schemaVersion": 1,
+      "sha256": "6d43f94e0933d5b8ae6608c3c41e48fcdf3a4472e8f6662f3e6b9d5c86edced4",
+      "files": 2,
+      "directories": 2,
+      "symlinks": 0,
+      "bytes": 50711
+    }
+  ],
+  "branding": {
+    "bytes": 23740,
+    "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+  }
+}

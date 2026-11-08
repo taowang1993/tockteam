@@ -1,0 +1,38 @@
+{
+  "scopePin": {
+    "name": "open-url-command-link-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/open-url-command-link-launch-scope-01.json",
+    "bytes": 22425,
+    "sha256": "3b6d00161b47ef86c87a8371a057f459ffdb62bbb63fd70773a3899e6e88c395",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532307496",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22425",
+      "mtimeNs": "1794100725840957948",
+      "ctimeNs": "1794100725840957948"
+    }
+  },
+  "sample": {
+    "stage": "before-open-url-command-link",
+    "availableMemory": 37764268032,
+    "constrainedMemory": 0,
+    "freeMemory": 14418116608,
+    "totalMemory": 68719476736,
+    "rss": 71270400,
+    "heapTotal": 11337728,
+    "heapUsed": 6862928,
+    "external": 3296523,
+    "arrayBuffers": 811654,
+    "diskFreeBytes": 401521848320,
+    "constrainedMemoryState": "unknown-zero",
+    "promiseObservation": "not-a-promise",
+    "passed": true,
+    "issues": ""
+  },
+  "oneStart": true,
+  "firstPartyFixture": "5ed8673f1594b6cd7a78800ed8b6e170c61b10084495be04b289b1c39221dc2e",
+  "inactive": true,
+  "systemUrlDelivery": false
+}

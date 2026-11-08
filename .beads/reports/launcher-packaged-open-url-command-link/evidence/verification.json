@@ -1,0 +1,38 @@
+{
+  "sourceRevision": "e6fc6567bd27562f91e66103bc3718bc5b261fa0",
+  "stagedNode": "v24.20.0",
+  "focused": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/launcher-installed-first-use.test.ts tests/launcher-hidden-proof-admission.test.ts tests/launcher-hidden-proof-admission-input.test.ts tests/user-raycast-deep-link-ingress.test.ts tests/user-raycast-deep-link-main.test.ts tests/user-raycast-deep-link-queue.test.ts tests/user-raycast-deep-link-target.test.ts tests/user-raycast-deep-link.test.ts tests/raycast-packaged-desktop-proof.test.ts",
+    "passed": 157,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "./.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "red": {
+    "launchAndIngress": 2,
+    "exclusiveScene": 1
+  },
+  "visualReview": {
+    "capture": "packaged-open-url-command-link.png",
+    "pixels": [
+      3024,
+      1898
+    ],
+    "passed": true
+  },
+  "protectedFiles": 15491,
+  "event": {
+    "succeeded": true,
+    "pid": 82938,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QKAMBG/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "ingress": "open-url",
+    "url": "tockteam://extensions/Fixture%20Author/command-owner-proof/target?arguments=%7B%22query%22%3A%22%20%20Target%20%E6%9D%8E%20%20%22%7D&fallbackText=Fallback%20%E6%96%87&launchType=background",
+    "prevented": 1
+  },
+  "processObservations": {
+    "consumer": 66,
+    "supervisor": 41
+  }
+}

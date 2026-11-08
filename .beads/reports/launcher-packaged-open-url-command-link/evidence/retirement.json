@@ -1,0 +1,35 @@
+{
+  "sourceRevision": "e6fc6567bd27562f91e66103bc3718bc5b261fa0",
+  "removed": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-open-url-command-link-supervision.noindex-n0rkt8",
+      "dev": 16777234,
+      "ino": 532307494,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-O3ey0K",
+      "dev": 16777234,
+      "ino": 532307530,
+      "uid": 501,
+      "mode": 16832
+    }
+  ],
+  "verifiedStopped": true,
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QKAMBG/result.json",
+    "bytes": 3164,
+    "sha256": "4e619623c9a3cc7cd4487b8d075246fceb036b76578fb9fdfe3c43a8ba28b972",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532307458",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3164",
+      "mtimeNs": "1794100662855562698",
+      "ctimeNs": "1794100662855562698"
+    }
+  },
+  "recordedAt": "2026-11-08T01:22:54.664Z"
+}

@@ -1,0 +1,133 @@
+{
+  "head": "e6fc6567bd27562f91e66103bc3718bc5b261fa0",
+  "scopePin": {
+    "name": "open-url-command-link-launch-scope-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/open-url-command-link-launch-scope-01.json",
+    "bytes": 22425,
+    "sha256": "3b6d00161b47ef86c87a8371a057f459ffdb62bbb63fd70773a3899e6e88c395",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532307496",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22425",
+      "mtimeNs": "1794100725840957948",
+      "ctimeNs": "1794100725840957948"
+    }
+  },
+  "claim": {
+    "name": "open-url-command-link-launch-claim-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/open-url-command-link-launch-claim-01.json",
+    "bytes": 1153,
+    "sha256": "4f1e387d72bb1e7b388ee54bf0e8db86bb4468d2189bf76bc3181279acaec3e9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532307499",
+      "uid": "501",
+      "mode": "33152",
+      "size": "1153",
+      "mtimeNs": "1794100725869768746",
+      "ctimeNs": "1794100725869768746"
+    }
+  },
+  "closure": {
+    "name": "open-url-command-link-launch-closure-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/open-url-command-link-launch-closure-01.json",
+    "bytes": 52498,
+    "sha256": "35f13bac97066acd24579c480c3c121fbcf69ddd1ee23f01bc95843b735f6b7e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532307493",
+      "uid": "501",
+      "mode": "33152",
+      "size": "52498",
+      "mtimeNs": "1794100725718741069",
+      "ctimeNs": "1794100725718741069"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-open-url-command-link-supervision.noindex-n0rkt8/supervisor-result.json",
+    "bytes": 17754,
+    "sha256": "abb81b4811e71040fd56e9ba50a4c162a84f7f07bfa175bb767fcb78a73e6b3d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532311135",
+      "uid": "501",
+      "mode": "33152",
+      "size": "17754",
+      "mtimeNs": "1794100912404834017",
+      "ctimeNs": "1794100912404834017"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-O3ey0K/result.json",
+    "bytes": 30844,
+    "sha256": "88a53a0962c359de028404af0aa43b859424eac21de8afb1004de9ff4a672e70",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532311134",
+      "uid": "501",
+      "mode": "33152",
+      "size": "30844",
+      "mtimeNs": "1794100912207816773",
+      "ctimeNs": "1794100912207816773"
+    }
+  },
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-open-url-command-link-supervision.noindex-n0rkt8",
+  "consumerRoot": "/private/tmp/raycast-packaged-desktop.noindex-O3ey0K",
+  "rootOwner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-open-url-command-link-supervision.noindex-n0rkt8",
+    "dev": 16777234,
+    "ino": 532307494,
+    "uid": 501,
+    "mode": 16832
+  },
+  "consumerOwner": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-O3ey0K",
+    "dev": 16777234,
+    "ino": 532307530,
+    "uid": 501,
+    "mode": 16832
+  },
+  "protectedFiles": 15491,
+  "capturePin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-O3ey0K/unpublished/packaged-open-url-command-link.png",
+    "bytes": 479470,
+    "sha256": "54b56b21ceab6da4e8b9f877389d5692a18b1b009fa3bc8fc5758e13b190d2c5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "532311065",
+      "uid": "501",
+      "mode": "33152",
+      "size": "479470",
+      "mtimeNs": "1794100872145092755",
+      "ctimeNs": "1794100872145092755"
+    }
+  },
+  "event": {
+    "succeeded": true,
+    "pid": 82938,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-QKAMBG/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "ingress": "open-url",
+    "url": "tockteam://extensions/Fixture%20Author/command-owner-proof/target?arguments=%7B%22query%22%3A%22%20%20Target%20%E6%9D%8E%20%20%22%7D&fallbackText=Fallback%20%E6%96%87&launchType=background",
+    "prevented": 1
+  },
+  "flow": {
+    "children": [
+      "84142:Sun Nov  8 09:21:10 2026"
+    ],
+    "exactlyOneCurrentChild": true,
+    "visibleDraftField": true,
+    "draftValueMatches": true,
+    "nodeGlobalsAbsent": true,
+    "savedPrimaryUnchanged": true,
+    "targetMetadataMatches": true,
+    "screenshotCaptured": true,
+    "backToSearchClicked": true,
+    "childRetired": true
+  },
+  "processObservations": {
+    "consumer": 66,
+    "supervisor": 41
+  }
+}
