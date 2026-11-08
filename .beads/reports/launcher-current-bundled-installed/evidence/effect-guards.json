@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "scope": "exact guarded bundled command fixture",
+  "packages": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/result.json",
+      "receiptSha256": "33c7e944de4090611d70abe3b4bf6f8f7c6fed7e214c02ea7a46a7ce25f64c9c",
+      "archiveSha256": "49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab",
+      "mainSha256": "d71096226a2f0b125ef7f8eb52e75e40465e84737722d1b36e141bf46d69f52c",
+      "archive": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-WoAkVR/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/result.json",
+      "receiptSha256": "1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47",
+      "archiveSha256": "70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9",
+      "mainSha256": "b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8",
+      "archive": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar"
+    }
+  ],
+  "verified": {
+    "bundled-manager-effect-callbacks": {
+      "bytes": 4845,
+      "sha256": "23fff08fc23f10f1f4a79b29f44a3f51c37860fce0b950c32454042a04986da6"
+    },
+    "main-deny-effects-assignment": {
+      "bytes": 166,
+      "sha256": "950bf60a7989a973ada4cbc790ed10f9e82d385d4d2d32bad400cefd26c388f1"
+    },
+    "external-shell-wrapper": {
+      "bytes": 118,
+      "sha256": "210212a2edc85a91ec1816bf116b89ab2b2c901ff0bbd80a97eeb9346949d959"
+    },
+    "authenticated-first-use-entry": {
+      "bytes": 334,
+      "sha256": "c686ba2eab23a20f8f0e5c471b44777bf31f451a8f6559f339efcf25e36ac2fc"
+    }
+  },
+  "files": [
+    {
+      "path": "dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/artifact.tar",
+      "bytes": 5118976,
+      "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+    },
+    {
+      "path": "dist/trusted-raycast-can-i-use/artifact.tar",
+      "bytes": 5954048,
+      "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+    },
+    {
+      "path": "dist/preload.cjs",
+      "bytes": 169003,
+      "sha256": "fb687135fcab50a72fa66e92be0c90ea23c55a7a4342546d061b673bd9221ff2"
+    }
+  ],
+  "sourceFiles": [
+    "src/trusted-raycast-manager.ts",
+    "src/trusted-raycast-compat-api.ts",
+    "src/trusted-raycast-descriptors.ts",
+    "scripts/trusted-raycast-can-i-use-installed-proof.mjs"
+  ],
+  "productComparison": [
+    "9006454e",
+    "173e6f94"
+  ],
+  "fixtureComparison": [
+    "69a55e8a",
+    "a0d2ed0d"
+  ],
+  "proofModeAddedArguments": [
+    "explicitUserDataDir",
+    "userDataDir"
+  ],
+  "fixtureUsesTwoDeniedEffects": [
+    "Kaomoji Copy to Clipboard",
+    "Can I Use Open in Browser"
+  ],
+  "translateInputRemainsEmpty": true,
+  "wholeGoalComplete": false
+}
