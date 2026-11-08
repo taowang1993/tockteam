@@ -1,0 +1,57 @@
+diff --git a/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm b/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-menu-order-addons.noindex-Rm9KrO/menu-native-order.mm
+index 90959a5d..434f8cb5 100644
+--- a/Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm
++++ b/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-menu-order-addons.noindex-Rm9KrO/menu-native-order.mm
+@@ -396,0 +397,9 @@ - (void)update:(NSDictionary *)snapshot {
++#if TT_PROBE_BUTTON_BEFORE_MENU
++  if (setInitialWidth && !self.tracking && !self.status.menu) {
++    self.snapshot = snapshot;
++    self.deferred = nil;
++    [self button:snapshot widthAlreadySet:YES];
++    self.status.menu = prepared;
++    return;
++  }
++#endif
+@@ -448,0 +458,36 @@ static napi_value close(napi_env env, napi_callback_info info) {
++static napi_value inspectColdStatusItem(napi_env env, napi_callback_info info) {
++  @autoreleasepool { @try {
++    size_t count = 1;
++    napi_value args[1], self, result;
++    State *state = nullptr;
++    if (napi_get_cb_info(env, info, &count, args, &self, nullptr) != napi_ok || count != 0
++      || napi_unwrap(env, self, (void **)&state) != napi_ok || !state || !NSThread.isMainThread || !NSApp)
++      return error(env, "Native status readback requires the owned Main");
++    TockTeamExtensionMenu *owner = state->owner;
++    NSDictionary *fields;
++    if (owner.closed) {
++      fields = @{@"closed": @YES, @"released": @(!owner.status && !owner.snapshot && !owner.deferred
++        && !owner.dispatch && !owner.trackingDispatch)};
++    } else {
++      NSStatusItem *status = owner.status;
++      NSStatusBarButton *button = status.button;
++      NSMenu *menu = status.menu;
++      NSImage *image = button.image;
++      if (!status || !button || !menu || !image || menu.itemArray.count > 1)
++        return error(env, "Require an owned cold menu button");
++      NSMutableArray *rows = [NSMutableArray arrayWithCapacity:menu.itemArray.count];
++      for (NSMenuItem *item in menu.itemArray) {
++        [rows addObject:@[item.title, @(item.enabled), @(item.alternate), item.keyEquivalent, @(item.hasSubmenu)]];
++      }
++      fields = @{@"closed": @NO, @"length": @(status.length),
++        @"title": button.title, @"tooltip": button.toolTip ?: @"", @"enabled": @(button.enabled),
++        @"image": @[@(image.size.width), @(image.size.height), @(image.isTemplate)],
++        @"imagePosition": @(button.imagePosition), @"lineBreak": @(button.cell.lineBreakMode), @"rows": rows};
++    }
++    NSData *bytes = [NSJSONSerialization dataWithJSONObject:fields options:0 error:nil];
++    if (!bytes || bytes.length > 4096 || napi_create_string_utf8(env, (const char *)bytes.bytes, bytes.length, &result) != napi_ok)
++      return error(env, "Cold status readback failed");
++    return result;
++  } @catch (NSException *) { return error(env, "Cold status readback failed"); } }
++}
++
+@@ -464,2 +509,3 @@ static napi_value create(napi_env env, napi_callback_info info) {
+-    napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr}};
+-    if (napi_define_properties(env, object, 2, methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }
++    napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr},
++      {"inspectColdStatusItem", nullptr, inspectColdStatusItem, nullptr, nullptr, nullptr, napi_default, nullptr}};
++    if (napi_define_properties(env, object, sizeof(methods) / sizeof(methods[0]), methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }

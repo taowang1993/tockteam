@@ -1,0 +1,72 @@
+{
+  "removed": {
+    "module": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "8de59a16e81b022901ac9f8dc8008575448493589b3cf3f71c312fa4401d12d2",
+      "files": 3,
+      "directories": 1,
+      "bytes": 394737,
+      "symlinks": 0
+    },
+    "addons": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-menu-order-addons.noindex-Rm9KrO",
+      "removed": true
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-YJUZzH",
+      "removed": true
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-cold-menu-order-supervision.noindex-T2byJ9",
+      "removed": true
+    }
+  },
+  "removedRoots": 4,
+  "firstUnlaunchedModuleRemovedSeparately": true,
+  "appAndSupervisorRetired": true,
+  "protectedFiles": 15713,
+  "protectedSha256": "c0ebd39634a4d93c1757e5fea6a8b1020bc2ecf5df088c3fb4f49431545a9562",
+  "archive": {
+    "app.json": {
+      "sha256": "27b47f52747051252f3a29aa69a93571ecf345073bafb0a2e21d9a96b0cc2033",
+      "bytes": 68595
+    },
+    "supervisor.json": {
+      "sha256": "c91122c61a0693d1c738760c6eac03c7c3c9ab69640555d11b12122014859501",
+      "bytes": 13254
+    },
+    "verification.json": {
+      "sha256": "6f5df7792e27fd6b9167c9347c478ef3826f0c2727a061aa1d3611649256068e",
+      "bytes": 5093
+    },
+    "scope.json": {
+      "sha256": "148ffec5849382f3ed3d6580fa59b303e3933c9b29fac7c826d55866f71f391c",
+      "bytes": 21498
+    },
+    "probe-build.json": {
+      "sha256": "8edb4c8ec4d945731b2226a480f32960dbefb905d1fb929a387a220d5c4e86a3",
+      "bytes": 26736
+    },
+    "module.json": {
+      "sha256": "a1d60c0126011aca40e48b3e4afc0a8714cdc71c4f99a04e6e759a27897bb9cf",
+      "bytes": 52082
+    },
+    "entry.mjs": {
+      "sha256": "5c7c27cdd40c0bb8e9d77f9367720df8dc62e5daa750e4dd9b8df00cef3624ea",
+      "bytes": 15216
+    },
+    "native-probe.diff": {
+      "sha256": "1b8f790c6c0443638b2824e349d4ce7106a62c335a8f3885ad51c60b4132b397",
+      "bytes": 3983
+    }
+  },
+  "keptPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app",
+  "resultRecovery": {
+    "initialAppReceiptLimitBytes": 65536,
+    "actualReceiptBytes": 68595,
+    "verificationReadLimitBytes": 262144,
+    "usedExistingCompletedReceipt": true
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "head": "8fa262a5cb316f19542c01be6dd302ffb04ccd84",
+  "signed": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-cold-menu-order-scope-01.json",
+    "bytes": 21498,
+    "sha256": "148ffec5849382f3ed3d6580fa59b303e3933c9b29fac7c826d55866f71f391c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536273966",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21498",
+      "mtimeNs": "1794131802340278991",
+      "ctimeNs": "1794131802340278991"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-cold-menu-order-supervision.noindex-T2byJ9/supervisor-result.json",
+    "bytes": 13254,
+    "sha256": "c91122c61a0693d1c738760c6eac03c7c3c9ab69640555d11b12122014859501",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536276727",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13254",
+      "mtimeNs": "1794131952372345915",
+      "ctimeNs": "1794131952372345915"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-YJUZzH/result.json",
+    "bytes": 68595,
+    "sha256": "27b47f52747051252f3a29aa69a93571ecf345073bafb0a2e21d9a96b0cc2033",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536276726",
+      "uid": "501",
+      "mode": "33152",
+      "size": "68595",
+      "mtimeNs": "1794131952173128806",
+      "ctimeNs": "1794131952173128806"
+    }
+  },
+  "metrics": [
+    {
+      "mode": "control",
+      "throughFirstTickMs": 292.4546250000003,
+      "publicationMs": 103.08087499999965,
+      "afterPublicationMs": 189.37375000000065,
+      "afterPublicationMainCpuMs": 167.771,
+      "closeMs": 17.742417000000387,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "mode": "before",
+      "throughFirstTickMs": 95.92254200000025,
+      "publicationMs": 86.78575000000001,
+      "afterPublicationMs": 9.136792000000241,
+      "afterPublicationMainCpuMs": 8.585,
+      "closeMs": 3.826125000000502,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "mode": "before",
+      "throughFirstTickMs": 271.6408339999998,
+      "publicationMs": 109.49512499999946,
+      "afterPublicationMs": 162.14570900000035,
+      "afterPublicationMainCpuMs": 148.971,
+      "closeMs": 15.125541999999768,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "mode": "control",
+      "throughFirstTickMs": 95.49191699999938,
+      "publicationMs": 83.5400839999993,
+      "afterPublicationMs": 11.951833000000079,
+      "afterPublicationMainCpuMs": 11.403,
+      "closeMs": 9.012125000000196,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "savedThroughFirstTickMs": 196.53208300000006,
+      "savedPublicationMs": 16.295124999999643,
+      "savedAfterPublicationMs": 180.2369580000004,
+      "savedAfterPublicationMainCpuMs": 159.18599999999998
+    },
+    {
+      "savedThroughFirstTickMs": -176.14891700000044,
+      "savedPublicationMs": -25.955041000000165,
+      "savedAfterPublicationMs": -150.19387600000027,
+      "savedAfterPublicationMainCpuMs": -137.568
+    }
+  ],
+  "admission": false,
+  "roots": {
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-7bbb0a7b-6d23-48ea-a488-4b216934646f.noindex",
+      "dev": 16777234,
+      "ino": 536273289,
+      "uid": 501,
+      "mode": 16832
+    },
+    "addons": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/cold-menu-order-addons.noindex-Rm9KrO",
+      "dev": 16777234,
+      "ino": 536273109,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-YJUZzH",
+      "dev": 16777234,
+      "ino": 536274065,
+      "uid": 501,
+      "mode": 16832
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-cold-menu-order-supervision.noindex-T2byJ9",
+      "dev": 16777234,
+      "ino": 536273964,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "readbacks": 256,
+  "protectedPin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-YJUZzH/protected-files.json",
+    "bytes": 3668739,
+    "sha256": "c0ebd39634a4d93c1757e5fea6a8b1020bc2ecf5df088c3fb4f49431545a9562",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536274068",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3668739",
+      "mtimeNs": "1794131875965965986",
+      "ctimeNs": "1794131875965965986"
+    }
+  },
+  "retired": true,
+  "fullRosterProof": false,
+  "wholeGoalComplete": false
+}
