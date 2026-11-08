@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "probe": {
+    "name": "launcher-saved-menu-directory-admission-probe-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-directory-admission-probe-01.mjs",
+    "bytes": 12187,
+    "sha256": "412709d43c95bbf5bb86a611cdf76231bc3218dac1bb4dc24bb427ead3391ce2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534436745",
+      "uid": "501",
+      "mode": "33152",
+      "size": "12187",
+      "mtimeNs": "1794112265660967987",
+      "ctimeNs": "1794112265660967987"
+    }
+  },
+  "baseline": "2fb19f146d64bde49a262334abd92f070a14e02a",
+  "candidate": "0a74d4b1373d7b1e64f6cf92843fb9449e4aab5b",
+  "pid": 18087,
+  "done": {
+    "code": 0,
+    "signal": null
+  },
+  "retired": true,
+  "comparison": {
+    "node": "v24.20.0",
+    "variants": [
+      {
+        "name": "baseline",
+        "commit": "2fb19f146d64bde49a262334abd92f070a14e02a",
+        "sources": [
+          {
+            "url": "file:///Users/taowang/projects/tockteam/src/user-raycast-owned-directory.ts?directory-proof=baseline",
+            "path": "src/user-raycast-owned-directory.ts",
+            "sha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7"
+          }
+        ]
+      },
+      {
+        "name": "candidate",
+        "commit": "0a74d4b1373d7b1e64f6cf92843fb9449e4aab5b",
+        "sources": [
+          {
+            "url": "file:///Users/taowang/projects/tockteam/src/user-raycast-owned-directory.ts?directory-proof=candidate",
+            "path": "src/user-raycast-owned-directory.ts",
+            "sha256": "220d622023048a80b23b4d32a85f4867296d9afdddec16df11b07ef6ef6fc176"
+          }
+        ]
+      }
+    ],
+    "native": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "sha256": "ce60f56f6695e5f70f94a5cea1169e8f3dba165635fd2c1ac17acc0e5668d9d8",
+      "identity": [
+        "16777234",
+        "533827706",
+        "1265680",
+        "1794109856482643212",
+        "1794109856482643212"
+      ]
+    },
+    "fixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "86214f3779c78a1cb407b08e4ee11e488c2e04f4e53052820ad41daba03d0891",
+      "files": 8643,
+      "directories": 197,
+      "bytes": 907877,
+      "symlinks": 0
+    },
+    "normalizedWireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0",
+    "rows": [
+      {
+        "name": "baseline",
+        "round": 0,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "finalLstats": {
+          "total": 26794,
+          "catalogRoot": 2000
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 124.76391599999988,
+        "throughFirstNativeMs": 14.979124999998021,
+        "nativeMs": 44.142917000001034,
+        "postNativeMs": 45.49254099999962,
+        "maxGapMs": 126.14329200000066,
+        "observedWallMs": 336.3804170000003
+      },
+      {
+        "name": "candidate",
+        "round": 0,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "finalLstats": {
+          "total": 24482,
+          "catalogRoot": 1550
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 129.4934579999972,
+        "throughFirstNativeMs": 15.628582999997889,
+        "nativeMs": 48.6231689999986,
+        "postNativeMs": 43.902665999998135,
+        "maxGapMs": 130.59379199999967,
+        "observedWallMs": 351.16391600000134
+      },
+      {
+        "name": "candidate",
+        "round": 1,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 121.67054199999984,
+        "throughFirstNativeMs": 13.430749999999534,
+        "nativeMs": 44.26320800001122,
+        "postNativeMs": 44.161166999998386,
+        "maxGapMs": 122.2410830000008,
+        "observedWallMs": 335.64800000000105
+      },
+      {
+        "name": "baseline",
+        "round": 1,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 124.09237500000017,
+        "throughFirstNativeMs": 14.682292000001326,
+        "nativeMs": 45.04983199999697,
+        "postNativeMs": 44.23033299999952,
+        "maxGapMs": 124.69662499999686,
+        "observedWallMs": 343.0040420000005
+      },
+      {
+        "name": "baseline",
+        "round": 2,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 125.44999999999709,
+        "throughFirstNativeMs": 15.15574999999808,
+        "nativeMs": 47.29279200000019,
+        "postNativeMs": 43.36870799999815,
+        "maxGapMs": 126.00041600000259,
+        "observedWallMs": 356.4126670000005
+      },
+      {
+        "name": "candidate",
+        "round": 2,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 122.04133400000137,
+        "throughFirstNativeMs": 12.761834000000817,
+        "nativeMs": 48.09758200000215,
+        "postNativeMs": 41.86066700000083,
+        "maxGapMs": 122.61383299999943,
+        "observedWallMs": 326.4092920000003
+      },
+      {
+        "name": "candidate",
+        "round": 3,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 119.87204100000235,
+        "throughFirstNativeMs": 12.70691600000282,
+        "nativeMs": 44.25316599999496,
+        "postNativeMs": 44.25154100000145,
+        "maxGapMs": 120.35570899999948,
+        "observedWallMs": 321.1279160000013
+      },
+      {
+        "name": "baseline",
+        "round": 3,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 122.93841600000087,
+        "throughFirstNativeMs": 13.59295800000109,
+        "nativeMs": 45.40516600000046,
+        "postNativeMs": 44.364041000000725,
+        "maxGapMs": 123.5400410000002,
+        "observedWallMs": 330.01945799999885
+      },
+      {
+        "name": "baseline",
+        "round": 4,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 126.7308329999978,
+        "throughFirstNativeMs": 14.913000000000466,
+        "nativeMs": 47.33091599999898,
+        "postNativeMs": 45.35349999999744,
+        "maxGapMs": 127.28629200000069,
+        "observedWallMs": 336.7534169999999
+      },
+      {
+        "name": "candidate",
+        "round": 4,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 129.15983399999823,
+        "throughFirstNativeMs": 14.340166999998473,
+        "nativeMs": 49.28779099999883,
+        "postNativeMs": 43.45670899999823,
+        "maxGapMs": 129.72000000000116,
+        "observedWallMs": 350.43870799999786
+      },
+      {
+        "name": "candidate",
+        "round": 5,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 126.9720410000009,
+        "throughFirstNativeMs": 14.143541000001278,
+        "nativeMs": 47.1213339999922,
+        "postNativeMs": 45.40400000000227,
+        "maxGapMs": 127.54425000000265,
+        "observedWallMs": 338.9580410000017
+      },
+      {
+        "name": "baseline",
+        "round": 5,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 121.69416699999783,
+        "throughFirstNativeMs": 13.357707999999548,
+        "nativeMs": 47.05141499999809,
+        "postNativeMs": 42.190333999998984,
+        "maxGapMs": 122.20729199999914,
+        "observedWallMs": 345.3469589999986
+      },
+      {
+        "name": "baseline",
+        "round": 6,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 125.8405419999981,
+        "throughFirstNativeMs": 13.345166999999492,
+        "nativeMs": 46.30883399999948,
+        "postNativeMs": 46.111417000000074,
+        "maxGapMs": 127.01141600000119,
+        "observedWallMs": 331.36541699999725
+      },
+      {
+        "name": "candidate",
+        "round": 6,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 125.79487500000687,
+        "throughFirstNativeMs": 13.545375000001513,
+        "nativeMs": 46.30420699999377,
+        "postNativeMs": 45.97333400000207,
+        "maxGapMs": 126.38029200000165,
+        "observedWallMs": 336.78470800000287
+      },
+      {
+        "name": "candidate",
+        "round": 7,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 130.98066599999584,
+        "throughFirstNativeMs": 13.50791599999502,
+        "nativeMs": 50.15683300000819,
+        "postNativeMs": 45.53754099999787,
+        "maxGapMs": 132.903707999998,
+        "observedWallMs": 352.58491700000013
+      },
+      {
+        "name": "baseline",
+        "round": 7,
+        "opens": {
+          "admission": {
+            "catalog": 65,
+            "member": 64
+          },
+          "namespace": {
+            "catalog": 65,
+            "member": 64
+          }
+        },
+        "nativeBatches": 8,
+        "wires": 64,
+        "finalMs": 128.20779200000106,
+        "throughFirstNativeMs": 14.019207999997889,
+        "nativeMs": 46.25670900000114,
+        "postNativeMs": 47.41662499999802,
+        "maxGapMs": 128.83329200000298,
+        "observedWallMs": 344.0772499999948
+      }
+    ],
+    "medians": {
+      "baseline": {
+        "finalMs": 125.44999999999709,
+        "throughFirstNativeMs": 14.019207999997889,
+        "nativeMs": 46.30883399999948,
+        "postNativeMs": 44.364041000000725,
+        "maxGapMs": 126.00041600000259,
+        "observedWallMs": 343.0040420000005
+      },
+      "candidate": {
+        "finalMs": 125.79487500000687,
+        "throughFirstNativeMs": 13.50791599999502,
+        "nativeMs": 47.1213339999922,
+        "postNativeMs": 44.25154100000145,
+        "maxGapMs": 126.38029200000165,
+        "observedWallMs": 336.78470800000287
+      }
+    }
+  }
+}

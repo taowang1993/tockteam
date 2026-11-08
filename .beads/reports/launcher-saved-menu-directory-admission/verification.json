@@ -1,0 +1,36 @@
+{
+  "baseline": "2fb19f146d64bde49a262334abd92f070a14e02a",
+  "candidate": "0a74d4b1373d7b1e64f6cf92843fb9449e4aab5b",
+  "node": "v24.20.0",
+  "red": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-owned-directory.test.ts",
+    "failed": 2
+  },
+  "focused": {
+    "command": "./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-owned-directory.test.ts tests/user-raycast-desktop-menus.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-storage.test.ts tests/user-raycast-preferences-install.test.ts",
+    "passed": 132,
+    "failed": 0,
+    "skip": 0
+  },
+  "firstFocused": {
+    "passed": 131,
+    "failed": 1,
+    "reason": "The /var alias fixture requires the host-provided canonical temp directory under /private/var. The first invocation set TMPDIR to /private/tmp."
+  },
+  "typecheck": {
+    "command": "./.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0
+  },
+  "review": {
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "parentMaterialFindings": 0,
+    "independentMaterialFindings": 0
+  },
+  "compactRestoreOnly": true,
+  "signedProductRestoreRepeated": false,
+  "wholeGoalComplete": false
+}

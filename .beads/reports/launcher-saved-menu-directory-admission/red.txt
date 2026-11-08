@@ -1,0 +1,49 @@
+✖ a canonical support walk observes each ordinary ancestor before and after opening it (1.7715ms)
+✖ a canonical support walk refuses an ancestor replaced after the first directory observation (1.41075ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.119625
+
+✖ failing tests:
+
+test at tests/user-raycast-owned-directory.test.ts:17:1
+✖ a canonical support walk observes each ordinary ancestor before and after opening it (1.7715ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  3 !== 2
+
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-owned-directory.test.ts:31:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-owned-directory.test.ts:38:1
+✖ a canonical support walk refuses an ancestor replaced after the first directory observation (1.41075ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-owned-directory.test.ts:53:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed during admission/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
