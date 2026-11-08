@@ -50,14 +50,14 @@ exports.default = function Command() {
   }))
   return React.createElement(api.List, {
     navigationTitle: 'Collection Viewport Proof',
-    searchBarPlaceholder: 'Search Collection Rows',
+    searchBarPlaceholder: 'Search Collection Rows (Row ' + (selectedItemId?.slice(4) ?? 'None') + ')',
     selectedItemId,
     onSelectionChange,
   }, ...items)
 }
 `
 
-const digest = 'c81b92cc82a3935e49e55b6c34ffc299d423b9e0e50c41a87775056c22090db2'
+const digest = 'f69b4ff8a8b1431f64fab2e8474f6d3099d5a3f39947009b0afc08eaca2bcd8f'
 
 export function prepareCollectionViewportProof(fixture, userData) {
   const write = (name, bytes) => writeFileSync(join(fixture, name), bytes, { mode: 0o600, flag: 'wx' })
@@ -102,6 +102,7 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   const { fixture, identity } = fixtures
   const search = page.locator('#launcher-search')
   const collectionSearch = page.getByRole('searchbox', { name: 'Search Extension', exact: true })
+  const waitForSelectionProjection = id => page.getByPlaceholder(`Search Collection Rows (Row ${id.slice(4)})`, { exact: true }).waitFor()
   const row = id => page.locator(`[data-item-id="${id}"][aria-selected="true"]`)
   const alert = page.getByRole('alert')
   const collectionState = async (id, index) => {
@@ -132,13 +133,16 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   assert.ok(initialSeed.scrollTop > 0)
   await shot('packaged-collection-viewport.png')
   await collectionSearch.press('ArrowDown')
+  await waitForSelectionProjection('row-064')
   const samePage = await collectionState('row-064', 0)
   await collectionSearch.press('ArrowDown')
+  await waitForSelectionProjection('row-065')
   const nextPage = await collectionState('row-065', 1)
   assert.equal(await page.locator('[data-item-id="row-064"]').count(), 0)
 
   phase('collection-viewport-mounted-back')
   await selectAction('row-065', 'Select Row 79')
+  await waitForSelectionProjection('row-079')
   const changedSeed = await collectionState('row-079', 1)
   assert.ok(changedSeed.scrollTop > 0)
   await selectAction('row-079', 'Open Detail')
@@ -164,6 +168,7 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   assert.ok(pending.observedWithinMs < 700, 'Read the original alert before the fixture can finish its retry')
   await firstError.waitFor({ state: 'hidden' })
   assert.equal(await alert.count(), 0)
+  await waitForSelectionProjection('row-081')
   const recovered = await collectionState('row-081', 1)
   await shot('packaged-collection-recovered.png')
   const laterError = alert.filter({ hasText: 'Later Selection Rejected' })
