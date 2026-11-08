@@ -1,0 +1,78 @@
+{
+  "removed": {
+    "module": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "7a5f825ea6485f783a5f9e7b8b6551c6c6b90d668bbd11ece1cf6f3f8f1864c1",
+      "files": 3,
+      "directories": 1,
+      "bytes": 398596,
+      "symlinks": 0
+    },
+    "addons": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-live-window-control.noindex-Z28ymM",
+      "removed": true
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-iwyLjH",
+      "removed": true
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-fixed-live-window-supervision.noindex-AHDGlB",
+      "removed": true
+    }
+  },
+  "removedRoots": 4,
+  "firstUnlaunchedModuleRemovedSeparately": true,
+  "appAndSupervisorRetired": true,
+  "protectedFiles": 15723,
+  "protectedSha256": "b3a949e1c4cd72fc50c74e8d0e1f078c8fa59c1738af8b69f740866c5c3d3c91",
+  "archive": {
+    "app.json": {
+      "sha256": "67896319500414cb8958d5630ecd90429b7d57a1329738eed96ba7f1c0509f3b",
+      "bytes": 33647
+    },
+    "supervisor.json": {
+      "sha256": "d1082dd2023a42c391589aa5d2af84c81e842250d0962c279a44cac88efb54e1",
+      "bytes": 13813
+    },
+    "verification.json": {
+      "sha256": "02b0e462d4d5c8439c874d3ff940fb25dd62edf6143827e9c1360fdc7c5a52b5",
+      "bytes": 6933
+    },
+    "scope.json": {
+      "sha256": "b23589c97a2ca72b840a8277581fbeef6e820a1542b49ed16710b7ee417fc3c4",
+      "bytes": 22042
+    },
+    "probe-build.json": {
+      "sha256": "dece83655d1c33ad04760d510d86899655188f80a179fac2450a9e5f4484eee0",
+      "bytes": 23476
+    },
+    "module.json": {
+      "sha256": "a5cb43851c20a4a1ecf4708014acacbce342c713428d71db0cf15c7ace62689e",
+      "bytes": 52075
+    },
+    "entry.mjs": {
+      "sha256": "d19293aa15571a75eb1e067b78120cc82a24e0e37b79668fe875e0241e60cb7a",
+      "bytes": 14753
+    },
+    "saved-menu-fixed-live-window-01.mjs": {
+      "sha256": "92a33fb4c2f91b5b9a49ec45eb0c69e44be6fc495a8b3d20b6cdc3607685f939",
+      "bytes": 4808
+    },
+    "saved-menu-fixed-live-window-01.test.mjs": {
+      "sha256": "af6ab1da7ca3340daadd3c95e232e9d092ae6aad05a01abcecbd6ca5f6f6ce2d",
+      "bytes": 5507
+    }
+  },
+  "keptPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app",
+  "samplerControls": {
+    "tests": 7,
+    "passed": 7,
+    "splitGapRedReproduced": true,
+    "productionCodeWritten": false
+  },
+  "independentReview": "Scope, timing and postflight reviewed with no material findings.",
+  "nativeProbeSourceMatchesPrevious": true
+}

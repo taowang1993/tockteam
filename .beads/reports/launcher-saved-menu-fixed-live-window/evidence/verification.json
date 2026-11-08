@@ -1,0 +1,242 @@
+{
+  "head": "cdb4cf542f39091dbe6b9750e86467044bf8ae1c",
+  "signed": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-fixed-live-window-scope-01.json",
+    "bytes": 22042,
+    "sha256": "b23589c97a2ca72b840a8277581fbeef6e820a1542b49ed16710b7ee417fc3c4",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536277763",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22042",
+      "mtimeNs": "1794132853792893944",
+      "ctimeNs": "1794132853792893944"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-fixed-live-window-supervision.noindex-AHDGlB/supervisor-result.json",
+    "bytes": 13813,
+    "sha256": "d1082dd2023a42c391589aa5d2af84c81e842250d0962c279a44cac88efb54e1",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536280450",
+      "uid": "501",
+      "mode": "33152",
+      "size": "13813",
+      "mtimeNs": "1794132997149036017",
+      "ctimeNs": "1794132997149036017"
+    }
+  },
+  "consumer": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-iwyLjH/result.json",
+    "bytes": 33647,
+    "sha256": "67896319500414cb8958d5630ecd90429b7d57a1329738eed96ba7f1c0509f3b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536280449",
+      "uid": "501",
+      "mode": "33152",
+      "size": "33647",
+      "mtimeNs": "1794132996939027628",
+      "ctimeNs": "1794132996939027628"
+    }
+  },
+  "metrics": [
+    {
+      "pass": 1,
+      "publicationMs": 96.23949999999968,
+      "throughFirstTickMs": 253.22087499999998,
+      "longestGapThroughWindowMs": 253.22087499999998,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 156.9813750000003,
+        "firstTickCpuMs": 133.208,
+        "windowElapsedMs": 500.8192090000002,
+        "windowCpuMs": 268.846,
+        "callbackCount": 30,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 156.9813750000003,
+          "durationMs": 156.9813750000003
+        },
+        "maxLaterGap": {
+          "startMs": 230.07225000000017,
+          "endMs": 261.90220900000077,
+          "durationMs": 31.8299590000006
+        }
+      },
+      "closeMs": 24.020166999999674,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 2,
+      "publicationMs": 124.92975000000024,
+      "throughFirstTickMs": 373.4557500000001,
+      "longestGapThroughWindowMs": 373.4557500000001,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 248.52599999999984,
+        "firstTickCpuMs": 229.569,
+        "windowElapsedMs": 500.8040000000001,
+        "windowCpuMs": 297.652,
+        "callbackCount": 27,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 248.52599999999984,
+          "durationMs": 248.52599999999984
+        },
+        "maxLaterGap": {
+          "startMs": 305.541416,
+          "endMs": 323.5232500000002,
+          "durationMs": 17.981834000000163
+        }
+      },
+      "closeMs": 28.654375000000073,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 3,
+      "publicationMs": 96.96391700000095,
+      "throughFirstTickMs": 313.05554200000006,
+      "longestGapThroughWindowMs": 313.05554200000006,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 216.0916249999991,
+        "firstTickCpuMs": 189.028,
+        "windowElapsedMs": 500.8217910000003,
+        "windowCpuMs": 287.629,
+        "callbackCount": 26,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 216.0916249999991,
+          "durationMs": 216.0916249999991
+        },
+        "maxLaterGap": {
+          "startMs": 279.4449160000004,
+          "endMs": 297.9850000000006,
+          "durationMs": 18.540084000000206
+        }
+      },
+      "closeMs": 20.278291000000536,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    },
+    {
+      "pass": 4,
+      "publicationMs": 95.81062500000007,
+      "throughFirstTickMs": 400.88225000000057,
+      "longestGapThroughWindowMs": 400.88225000000057,
+      "observation": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 305.0716250000005,
+        "firstTickCpuMs": 233.313,
+        "windowElapsedMs": 501.80762499999946,
+        "windowCpuMs": 303.854,
+        "callbackCount": 19,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 305.0716250000005,
+          "durationMs": 305.0716250000005
+        },
+        "maxLaterGap": {
+          "startMs": 419.6814169999998,
+          "endMs": 436.8290419999994,
+          "durationMs": 17.147624999999607
+        }
+      },
+      "closeMs": 25.112458999999944,
+      "count": 64,
+      "matchingWires": 64,
+      "closed": 64,
+      "callbacks": {
+        "click": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      }
+    }
+  ],
+  "summary": {
+    "fastFirstTickPasses": [],
+    "laterGapAtLeast75MsPasses": [],
+    "fastTickWithLaterGapPasses": [],
+    "maxObservedGapMs": 400.88225000000057
+  },
+  "roots": {
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-fcdd2261-de7b-4001-9a4f-a7c399940311.noindex",
+      "dev": 16777234,
+      "ino": 536277674,
+      "uid": 501,
+      "mode": 16832
+    },
+    "addons": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-live-window-control.noindex-Z28ymM",
+      "dev": 16777234,
+      "ino": 536277319,
+      "uid": 501,
+      "mode": 16832
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-iwyLjH",
+      "dev": 16777234,
+      "ino": 536277796,
+      "uid": 501,
+      "mode": 16832
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-fixed-live-window-supervision.noindex-AHDGlB",
+      "dev": 16777234,
+      "ino": 536277761,
+      "uid": 501,
+      "mode": 16832
+    }
+  },
+  "readbacks": 256,
+  "protectedPin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-iwyLjH/protected-files.json",
+    "bytes": 3670807,
+    "sha256": "b3a949e1c4cd72fc50c74e8d0e1f078c8fa59c1738af8b69f740866c5c3d3c91",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536277801",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3670807",
+      "mtimeNs": "1794132919014362457",
+      "ctimeNs": "1794132919014362457"
+    }
+  },
+  "retired": true,
+  "fullRosterProof": false,
+  "wholeGoalComplete": false
+}
