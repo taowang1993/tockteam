@@ -1,0 +1,148 @@
+{
+  "head": "84bf4f54f6143201134d9fce11a76dbcaecf7ffc",
+  "signed": {
+    "control": {
+      "beforeFirstBatchMs": 17.559916000000158,
+      "betweenBatchesMs": 21.93904300000122,
+      "afterLastBatchMs": 57.71266699999978,
+      "nativeMs": 147.57308199999898,
+      "validationMs": 244.78470800000014,
+      "afterTeardownMs": 20.18620800000008,
+      "observedGcAfterTeardown": 1,
+      "observedGcAfterTeardownMs": 0.21191692352294922,
+      "raw": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-saved-menu-production-width/evidence/control-app.json",
+        "sha256": "0dbf8d7113cdaa587355413e9aa2377f9600d0331e607d1fe29941ee1b5a3c9a"
+      }
+    },
+    "product": {
+      "beforeFirstBatchMs": 23.58599999999933,
+      "betweenBatchesMs": 31.801250000004075,
+      "afterLastBatchMs": 79.1806660000002,
+      "nativeMs": 120.31187499999578,
+      "validationMs": 254.8797909999994,
+      "afterTeardownMs": 39.536958999999115,
+      "observedGcAfterTeardown": 0,
+      "observedGcAfterTeardownMs": 0,
+      "raw": {
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-saved-menu-production-width/evidence/product-app.json",
+        "sha256": "067791197e6e676a10db8e344168ab7b8ec53961c74507690d336e86b8b3442d"
+      }
+    }
+  },
+  "compact": {
+    "runs": {
+      "control": {
+        "finalMs": 138.7758330000015,
+        "throughFirstNativeMs": 15.546875,
+        "nativeMs": 53.156872999999905,
+        "postNativeMs": 50.431250000001455,
+        "maxGapMs": 139.68237500000032,
+        "observedWallMs": 367.6270420000001
+      },
+      "profile": {
+        "finalMs": 139.53750000000036,
+        "throughFirstNativeMs": 15.556499999998778,
+        "nativeMs": 53.343455999998696,
+        "postNativeMs": 50.85033300000032,
+        "maxGapMs": 140.0854589999999,
+        "observedWallMs": 367.52737499999967
+      }
+    },
+    "phases": {
+      "catalog-base-ancestry": {
+        "calls": 130,
+        "medianInclusiveMs": 8.3775840000053,
+        "medianExclusiveMs": 8.3775840000053
+      },
+      "catalog-member-ancestry": {
+        "calls": 128,
+        "medianInclusiveMs": 10.17037600000549,
+        "medianExclusiveMs": 10.17037600000549
+      },
+      "catalog-admission": {
+        "calls": 64,
+        "medianInclusiveMs": 12.676206999996793,
+        "medianExclusiveMs": 3.385874999983571
+      },
+      "bundle-plan": {
+        "calls": 64,
+        "medianInclusiveMs": 22.56054199999744,
+        "medianExclusiveMs": 22.56054199999744
+      },
+      "native-job": {
+        "calls": 64,
+        "medianInclusiveMs": 0.08266299999377225,
+        "medianExclusiveMs": 0.08266299999377225
+      },
+      "bundle-file-revisions": {
+        "calls": 64,
+        "medianInclusiveMs": 12.762539000001198,
+        "medianExclusiveMs": 12.762539000001198
+      },
+      "bundle-selection-and-directories": {
+        "calls": 64,
+        "medianInclusiveMs": 1.183962999997675,
+        "medianExclusiveMs": 1.183962999997675
+      },
+      "installation-manifest": {
+        "calls": 64,
+        "medianInclusiveMs": 1.4645820000023377,
+        "medianExclusiveMs": 1.4645820000023377
+      },
+      "installation-trust": {
+        "calls": 64,
+        "medianInclusiveMs": 1.199997000014264,
+        "medianExclusiveMs": 1.199997000014264
+      },
+      "state-creation-ancestry": {
+        "calls": 64,
+        "medianInclusiveMs": 6.044000999998389,
+        "medianExclusiveMs": 6.044000999998389
+      },
+      "state-pre-read-ancestry": {
+        "calls": 64,
+        "medianInclusiveMs": 5.801044000003458,
+        "medianExclusiveMs": 5.801044000003458
+      },
+      "state-file": {
+        "calls": 64,
+        "medianInclusiveMs": 1.050334000001385,
+        "medianExclusiveMs": 1.050334000001385
+      },
+      "state-post-read-ancestry": {
+        "calls": 64,
+        "medianInclusiveMs": 5.869206999997914,
+        "medianExclusiveMs": 5.869206999997914
+      },
+      "state-store": {
+        "calls": 64,
+        "medianInclusiveMs": 19.991791000004014,
+        "medianExclusiveMs": 1.21354100001372
+      },
+      "installation-records": {
+        "calls": 64,
+        "medianInclusiveMs": 20.38446400000248,
+        "medianExclusiveMs": 0.3926729999984673
+      },
+      "installation-snapshot": {
+        "calls": 64,
+        "medianInclusiveMs": 23.1767949999994,
+        "medianExclusiveMs": 0.0841249999593856
+      },
+      "catalog-namespace": {
+        "calls": 64,
+        "medianInclusiveMs": 12.779952000000776,
+        "medianExclusiveMs": 3.4932499999940774
+      },
+      "catalog-visitor": {
+        "calls": 64,
+        "medianInclusiveMs": 0.0945030000020779,
+        "medianExclusiveMs": 0.0945030000020779
+      }
+    },
+    "unattributedFinalMedianMs": 0.20184600003631203,
+    "matchedWires": 64,
+    "normalizedWireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0"
+  }
+}
