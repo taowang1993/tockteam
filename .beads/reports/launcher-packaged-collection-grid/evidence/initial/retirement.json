@@ -1,0 +1,10 @@
+{
+  "diagnosisSha256": "ad614422b3760b88c6c825b49d3d66e399b23022b2ee7cbb7fb00aad15d28b86",
+  "removed": [
+    "/private/tmp/raycast-packaged-desktop.noindex-dheXOL",
+    "/Users/taowang/projects/tockteam/.cache/raycast-collection-grid-supervision.noindex-QQw5oY"
+  ],
+  "processIdentitiesAbsent": 38,
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/result.json",
+  "wholeGoalComplete": false
+}

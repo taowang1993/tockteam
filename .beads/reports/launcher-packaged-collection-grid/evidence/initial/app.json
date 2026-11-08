@@ -1,0 +1,504 @@
+{
+  "startedAt": "2026-11-08T15:20:01.201Z",
+  "sourceRevision": "c87311e9aec03afd392b8f89d12b1e40a70f8016",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/result.json",
+    "sha256": "b4a0381eb97c0face9690fdf9b6e7b06a651777672bd499e88ba6a3caaf01fc8",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "0850629a4ac73ca50c67307be17811041044891df619c4b0fceab300fd24bb1e",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "b8781f79d18205436d1aaf32ac2de94adc2704ed5f7f82e4cd329996c6d16edb",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102078863
+    }
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 5023,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--no-proxy-server",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=62935",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-dheXOL/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-08T15:20:28.427Z",
+        "focusReadyAfterMs": 823,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Collection Grid scene"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "packaged-grid-collection.png",
+      "sha256": "a15385ea1c6de26b5b7615df6322099c1a389abfa918dc17a8a0340f0de32ac1",
+      "bytes": 497289,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nGrid Collection Proof\n\nGrid Tile 001\nGrid Tile 002\nGrid Tile 003\nGrid Tile 004\nGrid Tile 005\nGrid Tile 006\nGrid Tile 007\nRun Intended\nOpen List\nGrid Tile 008\nCompact Tiles\nGrid Tile 009\nGrid Tile 010\nGrid Tile 011\nGrid Tile 012\nGrid Tile 013\nGrid Tile 014\nGrid Tile 015\nGrid Tile 016\nGrid Tile 017\nGrid Tile 018\nGrid Tile 019\nGrid Tile 020\nGrid Tile 021\nGrid Tile 022\nGrid Tile 023\nGrid Tile 024\nGrid Tile 025\nGrid Tile 026\nGrid Tile 027\nGrid Tile 028\nGrid Tile 029\nGrid Tile 030\nGrid Tile 031\nGrid Tile 032\nGrid Tile 033\nGrid Tile 034\nGrid Tile 035\nGrid Tile 036\nGrid Tile 037\nGrid Tile 038\nGrid Tile 039\nGrid Tile 040\nGrid Tile 041\nGrid Tile 042\nGrid Tile 043\nGrid Tile 044\nGrid Tile 045\nGrid Tile 046\nGrid Tile 047\nGrid Tile 048\nGrid Tile 049\nGrid Tile 050\nGrid Tile 051\nGrid Tile 052\nGrid Tile 053\nGrid Tile 054\nGrid Tile 055\nGrid Tile 056\nGrid Tile 057\nGrid Tile 058\nGrid Tile 059\nGrid Tile 060\nGrid Tile 061\nGrid Tile 062\nGrid Tile 063\nGrid Tile 064\nPrevious\nNext\nItems 1–64 of 80"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    },
+    {
+      "file": "packaged-grid-collection-list-padding.png",
+      "sha256": "b42b00d7e629b34f7883b69513cf20455f2288224fca5aba82e154a82e9313a5",
+      "bytes": 427908,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack\nGrid Collection Proof\n\nAction Complete\n\nList Padding Row"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "canonicalDark": true
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-08T15:20:01.243Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-08T15:20:01.293Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-08T15:20:28.398Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-08T15:20:33.477Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0004.json"
+    },
+    {
+      "phase": "collection-grid-open",
+      "sequence": 5,
+      "recordedAt": "2026-11-08T15:20:33.477Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0005.json"
+    },
+    {
+      "phase": "collection-grid-geometry",
+      "sequence": 6,
+      "recordedAt": "2026-11-08T15:20:33.761Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0006.json"
+    },
+    {
+      "phase": "collection-grid-keyed-action",
+      "sequence": 7,
+      "recordedAt": "2026-11-08T15:20:33.902Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0007.json"
+    },
+    {
+      "phase": "collection-grid-mounted-list",
+      "sequence": 8,
+      "recordedAt": "2026-11-08T15:20:35.911Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0008.json"
+    },
+    {
+      "phase": "collection-grid-paging-and-filter",
+      "sequence": 9,
+      "recordedAt": "2026-11-08T15:20:36.350Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 10,
+      "recordedAt": "2026-11-08T15:20:51.550Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0010.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 11,
+      "recordedAt": "2026-11-08T15:20:51.661Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0011.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 12,
+      "recordedAt": "2026-11-08T15:20:51.690Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0012.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 13,
+      "recordedAt": "2026-11-08T15:20:51.746Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0013.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 14,
+      "recordedAt": "2026-11-08T15:20:51.815Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0014.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 15,
+      "recordedAt": "2026-11-08T15:20:51.828Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0015.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 16,
+      "recordedAt": "2026-11-08T15:21:29.057Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/proof-phase-0016.json"
+    }
+  ],
+  "collectionGrid": {
+    "fixtures": {
+      "installationId": "legacy",
+      "extensionId": "grid-collection-proof",
+      "command": "show",
+      "digest": "6b934ab231964bc87e35a8685d0e0ff624a0ae6508e9f249cfc9766e665a8b64",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "0c733497d7045d9295aeb173142e8c3f868db33c0c04f32419b1d7691d0c5efd",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 2946
+      }
+    }
+  },
+  "failureVisibleText": "TockLauncher\nBack to Search\nGrid Collection Proof\n\nAction Complete\n\nCompact Tiles\nGrid Tile 065\nGrid Tile 066\nGrid Tile 067\nGrid Tile 068\nGrid Tile 069\nGrid Tile 070\nGrid Tile 071\nGrid Tile 072\nGrid Tile 073\nGrid Tile 074\nGrid Tile 075\nGrid Tile 076\nGrid Tile 077\nGrid Tile 078\nGrid Tile 079\nGrid Tile 080\nPrevious\nNext\nItems 65–80 of 80",
+  "failureOutput": "\nDebugger listening on ws://127.0.0.1:62936/f7fe60da-bc3a-4f0a-8ce6-2fe4f5656750\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:62936/f7fe60da-bc3a-4f0a-8ce6-2fe4f5656750\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:62935/devtools/browser/b81aacac-4516-47fd-9cba-2811889fba0d\n",
+  "failure": "Error: Timed out waiting for packaged TockTeam state: {\"selected\":[\"tile-065\"],\"placeholder\":\"Grid Selection Tile 065\",\"rows\":16,\"page\":\"Items 65–80 of 80\",\"paging\":[false,true],\"actionState\":null,\"actions\":[],\"searchDisabled\":false,\"top\":-913.5,\"bottom\":-620.2265625,\"viewportTop\":135,\"viewportBottom\":932,\"scrollTop\":1130.5,\"scrollHeight\":1928,\"clientHeight\":797,\"fill\":\"color(srgb 0.219294 0.219294 0.219294)\",\"padding\":[\"24.1094px\",\"24.1094px\",\"24.1094px\",\"24.1094px\"]}\n    at waitFor (file:///Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs:301:9)\n    at Object.runCollectionGridProof [as run] (file:///Users/taowang/projects/tockteam/scripts/raycast-collection-grid-proof-scene.mjs:275:20)\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:561:26)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:521:7)",
+  "processTree": [
+    {
+      "pid": 5023,
+      "parent": 4714,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:28 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5033,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:29 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5034,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:29 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5035,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:29 2026",
+      "command": "/usr/bin/tar xf - -C /private/tmp/raycast-packaged-desktop.noindex-dheXOL/user-data/tmp/tockteam-trusted-raycast-V1sXro"
+    },
+    {
+      "pid": 5038,
+      "parent": 5023,
+      "group": 5038,
+      "birth": "Sun Nov  8 23:20:29 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-jwNIuL/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-dheXOL/user-data/tmp/tockteam-trusted-raycast-V1sXro/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-dheXOL/user-data/tmp/tockteam-trusted-raycast-V1sXro/child.mjs"
+    },
+    {
+      "pid": 5039,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:29 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5045,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:29 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 5077,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:31 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 5078,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:31 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5270,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5271,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5272,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5273,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5274,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5275,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5340,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5341,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5342,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5343,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5344,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5345,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5346,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5347,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 5352,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5658,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5659,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5739,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:32 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5795,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5884,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5885,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5886,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5887,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5888,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5889,
+      "parent": 5023,
+      "group": 5023,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 6056,
+      "parent": 5023,
+      "group": 6056,
+      "birth": "Sun Nov  8 23:20:33 2026",
+      "command": "(node)"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-08T15:21:32.195Z"
+}

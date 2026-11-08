@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "head": "d0acc24c24bd83847523b8a7b6de913ec77ba5fd",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-sEd6nz/output/mac-arm64/TockTeam Desktop.app",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-sEd6nz/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 537341455,
+    "uid": 501,
+    "mode": 16877
+  },
+  "build": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-sEd6nz/build-result.json",
+    "bytes": 2791,
+    "sha256": "75cc4a5471b4929a4179d7e554c0fb1c3d266ef9b84349b11977606d262a138c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "537634644",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2791",
+      "mtimeNs": "1794151644062226623",
+      "ctimeNs": "1794151644062226623"
+    }
+  },
+  "inspection": {
+    "name": "launcher-collection-grid-paging-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-grid-paging-package-static-01.json",
+    "bytes": 5212,
+    "sha256": "db1b4da32d455c0f04ba751b1c01b56eb3eed65c2d1643ae27ef37c2d1339eea",
+    "identity": {
+      "dev": "16777234",
+      "ino": "537634693",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5212",
+      "mtimeNs": "1794151747337254273",
+      "ctimeNs": "1794151747337254273"
+    }
+  },
+  "signing": {
+    "label": "collection-grid-paging-ad-hoc-sign",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-sEd6nz/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-sEd6nz/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "ownedProcessTreeStopped": true
+  },
+  "verification": {
+    "label": "collection-grid-paging-signature-verify",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-sEd6nz/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "ownedProcessTreeStopped": true
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "c8ef0890940dfa6de4af53aa9bce6436502dc9a0d5f0a65d8a96638f6b2f91a9",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102079713
+  },
+  "payloadUnchanged": true,
+  "containedAliases": 18845,
+  "noExternalHardlinks": true,
+  "homePreserved": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,120 @@
+{
+  "source": "42d50ea2",
+  "runner": "c87311e9aec03afd392b8f89d12b1e40a70f8016",
+  "failedPage": {
+    "selected": [
+      "tile-065"
+    ],
+    "placeholder": "Grid Selection Tile 065",
+    "rows": 16,
+    "page": "Items 65–80 of 80",
+    "paging": [
+      false,
+      true
+    ],
+    "actionState": null,
+    "actions": [],
+    "searchDisabled": false,
+    "top": -913.5,
+    "bottom": -620.2265625,
+    "viewportTop": 135,
+    "viewportBottom": 932,
+    "scrollTop": 1130.5,
+    "scrollHeight": 1928,
+    "clientHeight": 797,
+    "fill": "color(srgb 0.219294 0.219294 0.219294)",
+    "padding": [
+      "24.1094px",
+      "24.1094px",
+      "24.1094px",
+      "24.1094px"
+    ]
+  },
+  "retirementPending": true,
+  "noNewSecurityAgent": true,
+  "cleanupPassed": true,
+  "protected": {
+    "count": 15884,
+    "sha256": "50acd177b7e7f8402b3929a36e9ca49150935ce697c5973959969640d38ff2a5"
+  },
+  "archived": [
+    {
+      "file": "app.json",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL/result.json",
+      "bytes": 17651,
+      "sha256": "9a609c7b31c326a6af2f7c3698e141baec7ed9689745a7a062d1fafe8338e44b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "537306191",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17651",
+        "mtimeNs": "1794151292195492713",
+        "ctimeNs": "1794151292195492713"
+      }
+    },
+    {
+      "file": "supervisor.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-grid-supervision.noindex-QQw5oY/supervisor-result.json",
+      "bytes": 20168,
+      "sha256": "198cb9e2ca395e4e61f06a6fe05eceaea614863f13d147fac7c8c386f1bc2a8b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "537306193",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20168",
+        "mtimeNs": "1794151292494078466",
+        "ctimeNs": "1794151292494078466"
+      }
+    },
+    {
+      "file": "scope.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-grid-scope-01.json",
+      "bytes": 20244,
+      "sha256": "f81785490b7d9b9177238f1b97e5939e35308614e8b003a0c8d868d62a04f195",
+      "identity": {
+        "dev": "16777234",
+        "ino": "537302416",
+        "uid": "501",
+        "mode": "33152",
+        "size": "20244",
+        "mtimeNs": "1794151137544938398",
+        "ctimeNs": "1794151137544938398"
+      }
+    },
+    {
+      "file": "closure.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-grid-closure-01.json",
+      "bytes": 53237,
+      "sha256": "43568171071b9074572ab41e294814dd936d8a22b928671c4505aba5a735db26",
+      "identity": {
+        "dev": "16777234",
+        "ino": "537302415",
+        "uid": "501",
+        "mode": "33152",
+        "size": "53237",
+        "mtimeNs": "1794151137544452814",
+        "ctimeNs": "1794151137544452814"
+      }
+    }
+  ],
+  "roots": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-dheXOL",
+      "dev": 16777234,
+      "ino": 537302591,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-collection-grid-supervision.noindex-QQw5oY",
+      "dev": 16777234,
+      "ino": 537302413,
+      "uid": 501,
+      "mode": 16832
+    }
+  ],
+  "processesAbsent": 38,
+  "wholeGoalComplete": false
+}
