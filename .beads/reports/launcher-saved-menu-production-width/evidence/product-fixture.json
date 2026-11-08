@@ -1,0 +1,84 @@
+{
+  "schema": "saved-menu-electron-roster-setup/v1",
+  "root": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-41ee141e-f8ff-4de8-be80-6fb281b6b139.noindex",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-41ee141e-f8ff-4de8-be80-6fb281b6b139.noindex",
+    "dev": 16777234,
+    "ino": 534650840,
+    "uid": 501,
+    "mode": 16832
+  },
+  "inventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-roster-inventory-01.json",
+    "bytes": 7026831,
+    "sha256": "6ccbc734933013e3783d32034f828d24f90a3e7a6a9f26d8d30f6e76db3e72af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534765316",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7026831",
+      "mtimeNs": "1794116707827210042",
+      "ctimeNs": "1794116707827210042"
+    }
+  },
+  "modulePin": {
+    "name": "saved-menu-width-product-module-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-module-01.json",
+    "bytes": 5473,
+    "sha256": "cda03e9fb9fe0e5a9e2181646ec8a149e699e4cd9ec0075a1dc4a28499d0def0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534650849",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5473",
+      "mtimeNs": "1794116239835445229",
+      "ctimeNs": "1794116239835445229"
+    }
+  },
+  "totals": {
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "inventoryEntrySha256": "b6e08ed4d237afcbd0a2db262fb844c863e0a439023838724fa5807c2d4a282e",
+  "resources": {
+    "checks": 205,
+    "availableMin": 33287553024,
+    "freeMin": 3177955328,
+    "diskFreeMin": 390740807680,
+    "rssMax": 475725824
+  },
+  "privateMetadata": {
+    "subtitleRecords": 8125,
+    "subtitleBytesPerRecord": 510,
+    "preferenceNamespaces": 65,
+    "savedMenuRecords": 64,
+    "valuesVerified": true
+  },
+  "witness": {
+    "installed": false,
+    "restored": true,
+    "failed": false,
+    "trackedEntries": 25744,
+    "liveFiles": 25415,
+    "liveDirectories": 329,
+    "liveBytes": 3292041188,
+    "createdFiles": 58691,
+    "createdDirectories": 520,
+    "removedFiles": 33276,
+    "removedDirectories": 192,
+    "mutationEvents": 189943,
+    "eventSha256": "ca188d54db14a535382af3bae24fd4951a097dc0daf90ec6120ede4401fc1500",
+    "openDescriptors": 0,
+    "openFileHandles": 0,
+    "pendingOperations": 0
+  },
+  "ordinaryBindings": true,
+  "setupElapsedMs": 417692,
+  "retainedForOneElectronRun": true,
+  "appStarted": false,
+  "wholeGoalComplete": false
+}

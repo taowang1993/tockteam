@@ -1,0 +1,142 @@
+{
+  "firstScope": {
+    "name": "saved-menu-width-product-private-package-scope-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-scope-04.json",
+    "bytes": 40595,
+    "sha256": "342fc8194ad44de4aad78987ee20db2361383924448356e5e53cfae3c947b883",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534772882",
+      "uid": "501",
+      "mode": "33152",
+      "size": "40595",
+      "mtimeNs": "1794117355894694709",
+      "ctimeNs": "1794117355894694709"
+    }
+  },
+  "failed": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn/build-failure.json",
+    "bytes": 2980,
+    "sha256": "19c64bda5c8a822a9170807ea1118f5b24bb246a7d6bf6bb7966cc69a731ebb8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535066099",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2980",
+      "mtimeNs": "1794117537316300778",
+      "ctimeNs": "1794117537316300778"
+    }
+  },
+  "error": "The builder normalized the runtime resource destination to its default. The post-build input check rejected its mutated config.",
+  "failure": {
+    "schema": "private-mac-directory-package-result/v1",
+    "scope": {
+      "name": "saved-menu-width-product-private-package-scope-04.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-scope-04.json",
+      "bytes": 40595,
+      "sha256": "342fc8194ad44de4aad78987ee20db2361383924448356e5e53cfae3c947b883",
+      "identity": {
+        "dev": "16777234",
+        "ino": "534772882",
+        "uid": "501",
+        "mode": "33152",
+        "size": "40595",
+        "mtimeNs": "1794117355894694709",
+        "ctimeNs": "1794117355894694709"
+      }
+    },
+    "code": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-native-addon-package/receipts/launcher-native-package-supervisor-02.mjs",
+      "bytes": 7842,
+      "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "524942022",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7842",
+        "mtimeNs": "1793956563121000284",
+        "ctimeNs": "1793956563121000284"
+      }
+    },
+    "review": {
+      "name": "saved-menu-width-product-private-package-review-04.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-review-04.json",
+      "bytes": 2817,
+      "sha256": "89a75d1f046fd03bdc079b257909886f3a870876bd4b3c9bc3bc474f305a703b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "534772944",
+        "uid": "501",
+        "mode": "33152",
+        "size": "2817",
+        "mtimeNs": "1794117452501716631",
+        "ctimeNs": "1794117452501716631"
+      }
+    },
+    "started": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn/build-started.json",
+      "bytes": 1397,
+      "sha256": "dcad2d36fcdfbf59ef271e4e2da91bc88a4c4eff1bde73809f2f79f38a2fd8eb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "534772949",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1397",
+        "mtimeNs": "1794117463941177151",
+        "ctimeNs": "1794117463941177151"
+      }
+    },
+    "project": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn",
+    "output": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn/output",
+    "childPid": 29866,
+    "closeResult": {
+      "code": 1,
+      "signal": null
+    },
+    "ownedProcessTreeStopped": true,
+    "stdout": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn/builder-stdout.log",
+      "bytes": 3430,
+      "sha256": "562df29ef2b7a51be2418c6df594f73f0722469f1ea60bbacc7c69aa1ef72e99",
+      "identity": {
+        "dev": "16777234",
+        "ino": "534772947",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3430",
+        "mtimeNs": "1794117536974409724",
+        "ctimeNs": "1794117536974409724"
+      },
+      "observedBytes": 3430,
+      "truncated": false
+    },
+    "stderr": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn/builder-stderr.log",
+      "bytes": 18743,
+      "sha256": "a24527a0237f2c0fca313d9e9f3318bf264e777a06419a5533e613c47667ef28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "534772948",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18743",
+        "mtimeNs": "1794117537207935322",
+        "ctimeNs": "1794117537207935322"
+      },
+      "observedBytes": 18743,
+      "truncated": false
+    },
+    "builderSucceeded": false,
+    "appLaunched": false,
+    "installed": false,
+    "wholeGoalComplete": false,
+    "error": {
+      "name": "AssertionError",
+      "message": "Actual package builder failed; inspect preserved logs\n\n1 !== 0\n"
+    }
+  },
+  "correction": "The retry passed a structured clone of the config and used a fresh output root."
+}

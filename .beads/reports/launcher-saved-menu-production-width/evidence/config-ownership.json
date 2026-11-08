@@ -1,0 +1,73 @@
+{
+  "schema": "private-worker-builder-config-ownership/v1",
+  "runs": [
+    {
+      "scope": {
+        "name": "saved-menu-width-product-private-package-scope-04.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-scope-04.json",
+        "bytes": 40595,
+        "sha256": "342fc8194ad44de4aad78987ee20db2361383924448356e5e53cfae3c947b883",
+        "identity": {
+          "dev": "16777234",
+          "ino": "534772882",
+          "uid": "501",
+          "mode": "33152",
+          "size": "40595",
+          "mtimeNs": "1794117355894694709",
+          "ctimeNs": "1794117355894694709"
+        }
+      },
+      "worker": {
+        "name": "saved-menu-width-product-private-package-worker-07.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-worker-07.mjs",
+        "bytes": 11883,
+        "sha256": "c36aadd60496dfb6e0be5dfed0714b8b34bdf438a966ae2854d9076d68e96644",
+        "identity": {
+          "dev": "16777234",
+          "ino": "534772881",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11883",
+          "mtimeNs": "1794117355888097439",
+          "ctimeNs": "1794117355888097439"
+        }
+      },
+      "stageTarget": null,
+      "realBuilderCalled": false
+    },
+    {
+      "scope": {
+        "name": "saved-menu-width-product-private-package-scope-05.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-scope-05.json",
+        "bytes": 41058,
+        "sha256": "3340045de4d0802d45636d6006c7413fec177847e267bcb692bae8efd2a1fe46",
+        "identity": {
+          "dev": "16777234",
+          "ino": "535066232",
+          "uid": "501",
+          "mode": "33152",
+          "size": "41058",
+          "mtimeNs": "1794117609483913537",
+          "ctimeNs": "1794117609483913537"
+        }
+      },
+      "worker": {
+        "name": "saved-menu-width-product-private-package-worker-08.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-worker-08.mjs",
+        "bytes": 11907,
+        "sha256": "b57d056f47f9af1efb2a1dba1d4ecd5b1268d9ec58eec9d8b95ac31526536e4b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "535066221",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11907",
+          "mtimeNs": "1794117609472164406",
+          "ctimeNs": "1794117609472164406"
+        }
+      },
+      "stageTarget": ".",
+      "realBuilderCalled": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "matchedWires": 64,
+  "control": {
+    "maxGapMs": 385.43604200000027,
+    "wallMs": 1625.9855829999997,
+    "finalMs": 359.641791,
+    "validationMs": 244.78470800000014,
+    "nativeReadMs": 147.57308199999898,
+    "publicationMs": 114.85708299999988,
+    "closeMs": 5.572750000000269
+  },
+  "candidate": {
+    "maxGapMs": 396.66712499999994,
+    "wallMs": 1676.6936660000001,
+    "finalMs": 351.053249999999,
+    "validationMs": 254.8797909999994,
+    "nativeReadMs": 120.31187499999578,
+    "publicationMs": 96.17345899999964,
+    "closeMs": 6.043541000000914
+  },
+  "controlMinusCandidateMs": {
+    "maxGapMs": -11.231082999999671,
+    "wallMs": -50.70808300000044,
+    "finalMs": 8.588541000000987,
+    "validationMs": -10.09508299999925,
+    "nativeReadMs": 27.261207000003196,
+    "publicationMs": 18.683624000000236,
+    "closeMs": -0.470791000000645
+  },
+  "samplesPerPackage": 1,
+  "source": "b5b13a45380f78abbaa9f20ac842ef678a540d5a",
+  "controlSigned": "5d3eb10061ba782dac735444f6c73b99dbf36b78",
+  "candidateSigned": "b5b13a45380f78abbaa9f20ac842ef678a540d5a",
+  "protectedFiles": {
+    "control": 15580,
+    "product": 15580
+  },
+  "oneRuntimeAtATime": true,
+  "wholeGoalComplete": false
+}

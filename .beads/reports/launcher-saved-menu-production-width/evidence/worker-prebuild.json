@@ -1,0 +1,77 @@
+{
+  "schema": "private-worker-prebuild-boundary/v1",
+  "runs": [
+    {
+      "scope": {
+        "name": "saved-menu-width-product-private-package-scope-03.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-scope-03.json",
+        "bytes": 40595,
+        "sha256": "3bcad78cd4c9378b5aa845a1218ff9ba462c6ec0c3176c4c131f104bb494464a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "534772547",
+          "uid": "501",
+          "mode": "33152",
+          "size": "40595",
+          "mtimeNs": "1794117225140021114",
+          "ctimeNs": "1794117225140021114"
+        }
+      },
+      "worker": {
+        "name": "saved-menu-width-product-private-package-worker-06.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-worker-06.mjs",
+        "bytes": 11884,
+        "sha256": "83b016185d121355f8ec69b30d2e746a88808d476a8a52554fd88e9bff09cb37",
+        "identity": {
+          "dev": "16777234",
+          "ino": "534772546",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11884",
+          "mtimeNs": "1794117225122756008",
+          "ctimeNs": "1794117225122756008"
+        }
+      },
+      "preBuilderSha256": "f0b6e4c286575da2021e21ebd08f932facbe21fdd9fcb9746eeda42c55dc9e3b",
+      "reachedBuilder": false,
+      "result": "expected-reference-error",
+      "error": "hash is not defined"
+    },
+    {
+      "scope": {
+        "name": "saved-menu-width-product-private-package-scope-04.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-scope-04.json",
+        "bytes": 40595,
+        "sha256": "342fc8194ad44de4aad78987ee20db2361383924448356e5e53cfae3c947b883",
+        "identity": {
+          "dev": "16777234",
+          "ino": "534772882",
+          "uid": "501",
+          "mode": "33152",
+          "size": "40595",
+          "mtimeNs": "1794117355894694709",
+          "ctimeNs": "1794117355894694709"
+        }
+      },
+      "worker": {
+        "name": "saved-menu-width-product-private-package-worker-07.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-worker-07.mjs",
+        "bytes": 11883,
+        "sha256": "c36aadd60496dfb6e0be5dfed0714b8b34bdf438a966ae2854d9076d68e96644",
+        "identity": {
+          "dev": "16777234",
+          "ino": "534772881",
+          "uid": "501",
+          "mode": "33152",
+          "size": "11883",
+          "mtimeNs": "1794117355888097439",
+          "ctimeNs": "1794117355888097439"
+        }
+      },
+      "preBuilderSha256": "71657a61d90ba9eb54632370fd7534cbb62cfbe5c93bbcb49c31e666c2a43592",
+      "reachedBuilder": false,
+      "result": "all-input-checks-passed",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "private-mac-directory-package-review/v1",
+  "perspectives": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "scopePin": {
+    "name": "saved-menu-width-product-private-package-scope-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-private-package-scope-05.json",
+    "bytes": 41058,
+    "sha256": "3340045de4d0802d45636d6006c7413fec177847e267bcb692bae8efd2a1fe46",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535066232",
+      "uid": "501",
+      "mode": "33152",
+      "size": "41058",
+      "mtimeNs": "1794117609483913537",
+      "ctimeNs": "1794117609483913537"
+    }
+  },
+  "codePin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-06-raycast-native-addon-package/receipts/launcher-native-package-supervisor-02.mjs",
+    "bytes": 7842,
+    "sha256": "50353a43120b28b81b5ed38c45170376e3d5bfdf83e19d7ac03ac7975df757d2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "524942022",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7842",
+      "mtimeNs": "1793956563121000284",
+      "ctimeNs": "1793956563121000284"
+    }
+  },
+  "packageBuildGo": true,
+  "materialFindings": 0,
+  "appLaunchGo": false,
+  "installedGo": false,
+  "wholeGoalComplete": false,
+  "independentReviewer": "/root/restore_directory_review",
+  "sourceHead": "b5b13a45380f78abbaa9f20ac842ef678a540d5a",
+  "priorTerminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn/build-failure.json",
+    "bytes": 2980,
+    "sha256": "19c64bda5c8a822a9170807ea1118f5b24bb246a7d6bf6bb7966cc69a731ebb8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535066099",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2980",
+      "mtimeNs": "1794117537316300778",
+      "ctimeNs": "1794117537316300778"
+    }
+  },
+  "configOwnership": {
+    "name": "saved-menu-width-product-worker-config-ownership-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-width-product-worker-config-ownership-01.json",
+    "bytes": 2592,
+    "sha256": "61aec7b50864daba62ae81744afcb85a3764892a7e6bba8ac4028e2a473b7b95",
+    "identity": {
+      "dev": "16777234",
+      "ino": "535066267",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2592",
+      "mtimeNs": "1794117673250447082",
+      "ctimeNs": "1794117673250447082"
+    }
+  },
+  "rootReview": true,
+  "correction": "Pass a structured clone of the pinned configuration to electron-builder so the post-build verification sees its original authorized inputs.",
+  "controlTerminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-width-control-verification-01.json",
+    "bytes": 2599,
+    "sha256": "3c7cc48a794dc2eb4eb272ab217d5af75c5fd8946b78abc7b2b9746fc3ca75c6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "534772476",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2599",
+      "mtimeNs": "1794117132133016276",
+      "ctimeNs": "1794117132133016276"
+    }
+  }
+}

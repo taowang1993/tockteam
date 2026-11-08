@@ -1,0 +1,71 @@
+{
+  "retired": {
+    "control": {
+      "roster": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "b564e7bc0c116c617adc2249aba67f9684872fdcb24b302bb7e0ef0cab218c20",
+        "files": 25415,
+        "directories": 329,
+        "bytes": 3292041188,
+        "symlinks": 0
+      },
+      "module": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "a3f01bc5a9c80066c523e46ffa0dfd4ca17b6b41a517fb2f52a7d3948d130b32",
+        "files": 6,
+        "directories": 2,
+        "bytes": 680744,
+        "symlinks": 0
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-IPQW5u",
+        "removed": true
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-production-width-control-supervision.noindex-phNKDL",
+        "removed": true
+      }
+    },
+    "product": {
+      "roster": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "b6e08ed4d237afcbd0a2db262fb844c863e0a439023838724fa5807c2d4a282e",
+        "files": 25415,
+        "directories": 329,
+        "bytes": 3292041188,
+        "symlinks": 0
+      },
+      "module": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "0b3c0d263536aefc2faf46be3408d7b379efe791561c4c8de88e9ca87dec48ec",
+        "files": 6,
+        "directories": 2,
+        "bytes": 680744,
+        "symlinks": 0
+      },
+      "consumer": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-BpTjGg",
+        "removed": true
+      },
+      "supervisor": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-production-width-product-supervision.noindex-tNXDSk",
+        "removed": true
+      }
+    }
+  },
+  "failedPackage": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-XRncUn",
+    "removed": true
+  },
+  "packageRetained": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-9yqRhn/output/mac-arm64/TockTeam Desktop.app",
+  "verifiedAppAndSupervisorRetirement": true,
+  "removedRoots": 9
+}
