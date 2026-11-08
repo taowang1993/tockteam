@@ -1,0 +1,564 @@
+{
+  "command": "set -eu\ntock_leaf_probe='/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-leaf-admission-comparison-01.mjs'\ntest \"$(/usr/bin/shasum -a 256 \"$tock_leaf_probe\" | /usr/bin/cut -d ' ' -f 1)\" = 68857965f67c041a29903639425c15490599ddb417fb565caf555c8c86ea3bda\nexec env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 TMPDIR=/private/tmp /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node \"$tock_leaf_probe\"",
+  "start": {
+    "phase": "leaf-admission-comparison-started",
+    "gate": {
+      "medianPairedFinalSavingsMs": 4,
+      "medianPairedGapSavingsMs": 0,
+      "minFasterFinalPairs": 5
+    },
+    "root": "/private/tmp/tockteam-user-raycast-roster-25ad9986-ea77-4a6a-9c45-943d47f55552.noindex",
+    "owner": [
+      "16777234",
+      "540367606",
+      "501",
+      "16832"
+    ],
+    "resources": {
+      "available": 35218866176,
+      "free": 8145354752,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 125992960,
+      "diskFree": 368766316544
+    }
+  },
+  "schema": "saved-menu-leaf-admission-comparison/v1",
+  "baseline": "60b985f19a43224f3e144e14d707507f4e3fc474",
+  "productFile": "src/user-raycast-owned-directory.ts",
+  "baselineSha": "64576c31dc806bfebdda42c38cb7aad0b9ba34e25d8365d63a13c2f98d0b5028",
+  "candidateSha": "8c69cb7b1722ad35c956eef4415c24ec8b5bb8d1f3c0cb0cc9d7caa10547af9c",
+  "testSha": "1d1d731f2632133d34ed85b5e4eb494f4a033c261304f798cb3c20d02beb9e7a",
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "sha256": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+    "identity": [
+      "16777234",
+      "535715769",
+      "501",
+      "33261",
+      "1331456",
+      "1794122928655889439",
+      "1794122928655889439"
+    ]
+  },
+  "fixture": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "d31135ff2f5d63a6ee48cc40e1f6d6c0fd984b51cc2b54b417814e9f7ff7a4d2",
+    "files": 8643,
+    "directories": 197,
+    "bytes": 907877,
+    "symlinks": 0
+  },
+  "resources": [
+    {
+      "available": 35218866176,
+      "free": 8145354752,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 125992960,
+      "diskFree": 368766316544
+    },
+    {
+      "available": 35220127744,
+      "free": 8146616320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 126124032,
+      "diskFree": 368765739008
+    },
+    {
+      "available": 35220127744,
+      "free": 8146616320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 140099584,
+      "diskFree": 368760422400
+    },
+    {
+      "available": 35207413760,
+      "free": 8096874496,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 140345344,
+      "diskFree": 368755527680
+    },
+    {
+      "available": 35207544832,
+      "free": 8081195008,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 140640256,
+      "diskFree": 368750592000
+    },
+    {
+      "available": 35379806208,
+      "free": 8298905600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 140771328,
+      "diskFree": 368744579072
+    },
+    {
+      "available": 35369533440,
+      "free": 8285618176,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 141148160,
+      "diskFree": 368739676160
+    },
+    {
+      "available": 35378348032,
+      "free": 8279179264,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 141524992,
+      "diskFree": 368734793728
+    },
+    {
+      "available": 35378348032,
+      "free": 8279179264,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 141705216,
+      "diskFree": 368729874432
+    },
+    {
+      "available": 35294740480,
+      "free": 8200454144,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 217350144,
+      "diskFree": 368724938752
+    },
+    {
+      "available": 35220848640,
+      "free": 8126562304,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 279937024,
+      "diskFree": 368724938752
+    },
+    {
+      "available": 35213901824,
+      "free": 8119615488,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 286359552,
+      "diskFree": 368724930560
+    },
+    {
+      "available": 35205251072,
+      "free": 8110964736,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 296288256,
+      "diskFree": 368724922368
+    },
+    {
+      "available": 35197583360,
+      "free": 8103297024,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 302710784,
+      "diskFree": 368724856832
+    },
+    {
+      "available": 35167780864,
+      "free": 8073494528,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 330317824,
+      "diskFree": 368724856832
+    },
+    {
+      "available": 35165536256,
+      "free": 8071249920,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 335855616,
+      "diskFree": 368724840448
+    }
+  ],
+  "gate": {
+    "medianPairedFinalSavingsMs": 4,
+    "medianPairedGapSavingsMs": 0,
+    "minFasterFinalPairs": 5
+  },
+  "passed": false,
+  "outcome": {
+    "finalSavedMs": 2.5623750000013388,
+    "gapSavedMs": 1.799790999999459,
+    "postNativeSavedMs": 2.083667000000787,
+    "fasterFinalPairs": 7
+  },
+  "medians": {
+    "baseline": {
+      "finalMs": 100.09720900000138,
+      "preNativeMs": 11.720833000001221,
+      "postNativeMs": 27.475374999999985,
+      "nativeMs": 42.71395900000243,
+      "maxGapMs": 101.32187499999964,
+      "wallMs": 281.2157920000009
+    },
+    "candidate": {
+      "finalMs": 97.62091599999985,
+      "preNativeMs": 10.871624999999767,
+      "postNativeMs": 25.64283400000022,
+      "nativeMs": 42.73883299999761,
+      "maxGapMs": 99.52208400000018,
+      "wallMs": 275.02399999999943
+    }
+  },
+  "pairs": [
+    {
+      "round": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "finalSavedMs": 1.8777500000005602,
+      "postNativeSavedMs": 1.8325409999997646,
+      "gapSavedMs": 1.9311659999993935
+    },
+    {
+      "round": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "finalSavedMs": 2.600625000000946,
+      "postNativeSavedMs": 3.004625000001397,
+      "gapSavedMs": 2.7451660000006086
+    },
+    {
+      "round": 3,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "finalSavedMs": 2.476293000001533,
+      "postNativeSavedMs": 1.6257090000017342,
+      "gapSavedMs": 1.799790999999459
+    },
+    {
+      "round": 4,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "finalSavedMs": 2.756542000000991,
+      "postNativeSavedMs": 2.1355419999999867,
+      "gapSavedMs": 1.6482079999987036
+    },
+    {
+      "round": 5,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "finalSavedMs": 2.9752079999998386,
+      "postNativeSavedMs": 2.1069170000009763,
+      "gapSavedMs": 1.7955000000001746
+    },
+    {
+      "round": 6,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "finalSavedMs": 2.5623750000013388,
+      "postNativeSavedMs": 2.083667000000787,
+      "gapSavedMs": 3.1837070000001404
+    },
+    {
+      "round": 7,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "finalSavedMs": 0.8161660000005213,
+      "postNativeSavedMs": 1.0172920000004524,
+      "gapSavedMs": -0.3885000000009313
+    }
+  ],
+  "rows": [
+    {
+      "name": "baseline",
+      "round": 0,
+      "counts": {
+        "directory": 2958,
+        "state": 256,
+        "catalog": 646,
+        "member": 512,
+        "lstat": 15266,
+        "receipts": [
+          {
+            "opens": 129,
+            "sha256": "9f6300303a8de97b601599909363b546b4cba1b3e19bc85e662d33eacbf7b3ae"
+          },
+          {
+            "opens": 129,
+            "sha256": "9f6300303a8de97b601599909363b546b4cba1b3e19bc85e662d33eacbf7b3ae"
+          }
+        ]
+      },
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 106.14316600000075,
+      "preNativeMs": 12.875833000000057,
+      "postNativeMs": 30.210250000000087,
+      "nativeMs": 43.728790999999546,
+      "maxGapMs": 107.44408299999941,
+      "wallMs": 293.5574999999999
+    },
+    {
+      "name": "candidate",
+      "round": 0,
+      "counts": {
+        "directory": 2572,
+        "state": 128,
+        "catalog": 516,
+        "member": 384,
+        "lstat": 14880,
+        "receipts": [
+          {
+            "opens": 129,
+            "sha256": "9f6300303a8de97b601599909363b546b4cba1b3e19bc85e662d33eacbf7b3ae"
+          },
+          {
+            "opens": 129,
+            "sha256": "9f6300303a8de97b601599909363b546b4cba1b3e19bc85e662d33eacbf7b3ae"
+          }
+        ]
+      },
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 100.95737500000087,
+      "preNativeMs": 11.447125000000597,
+      "postNativeMs": 26.916708000000654,
+      "nativeMs": 42.71716599999854,
+      "maxGapMs": 103.1534160000001,
+      "wallMs": 285.791166
+    },
+    {
+      "name": "candidate",
+      "round": 1,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 99.78337499999998,
+      "preNativeMs": 11.416540999999597,
+      "postNativeMs": 25.64283400000022,
+      "nativeMs": 42.50287500000013,
+      "maxGapMs": 100.33500000000004,
+      "wallMs": 277.2850419999995
+    },
+    {
+      "name": "baseline",
+      "round": 1,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 101.66112500000054,
+      "preNativeMs": 11.98450000000048,
+      "postNativeMs": 27.475374999999985,
+      "nativeMs": 42.71395900000243,
+      "maxGapMs": 102.26616599999943,
+      "wallMs": 286.0256250000002
+    },
+    {
+      "name": "baseline",
+      "round": 2,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 101.59975000000122,
+      "preNativeMs": 11.722499999999854,
+      "postNativeMs": 29.95862500000112,
+      "nativeMs": 42.65662599999996,
+      "maxGapMs": 102.29183300000113,
+      "wallMs": 281.2157920000009
+    },
+    {
+      "name": "candidate",
+      "round": 2,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 98.99912500000028,
+      "preNativeMs": 10.871624999999767,
+      "postNativeMs": 26.953999999999724,
+      "nativeMs": 43.21241600000212,
+      "maxGapMs": 99.54666700000053,
+      "wallMs": 276.47379100000035
+    },
+    {
+      "name": "candidate",
+      "round": 3,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 97.62091599999985,
+      "preNativeMs": 10.891207999999097,
+      "postNativeMs": 25.983249999999316,
+      "nativeMs": 42.87041699999827,
+      "maxGapMs": 99.52208400000018,
+      "wallMs": 275.02399999999943
+    },
+    {
+      "name": "baseline",
+      "round": 3,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 100.09720900000138,
+      "preNativeMs": 11.781834000001254,
+      "postNativeMs": 27.60895900000105,
+      "nativeMs": 43.06691899999714,
+      "maxGapMs": 101.32187499999964,
+      "wallMs": 283.29291600000033
+    },
+    {
+      "name": "baseline",
+      "round": 4,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 98.63212500000009,
+      "preNativeMs": 11.656791000001249,
+      "postNativeMs": 27.19037500000013,
+      "nativeMs": 42.30270799999926,
+      "maxGapMs": 99.78216699999939,
+      "wallMs": 277.54491600000074
+    },
+    {
+      "name": "candidate",
+      "round": 4,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 95.8755829999991,
+      "preNativeMs": 10.679082999999082,
+      "postNativeMs": 25.054833000000144,
+      "nativeMs": 42.48816700000316,
+      "maxGapMs": 98.13395900000069,
+      "wallMs": 270.51020900000003
+    },
+    {
+      "name": "candidate",
+      "round": 5,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 95.78587499999958,
+      "preNativeMs": 10.674791999999798,
+      "postNativeMs": 24.942665999999008,
+      "nativeMs": 42.42796100000123,
+      "maxGapMs": 97.99862500000017,
+      "wallMs": 270.110791000001
+    },
+    {
+      "name": "baseline",
+      "round": 5,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 98.76108299999942,
+      "preNativeMs": 11.662083000001076,
+      "postNativeMs": 27.049582999999984,
+      "nativeMs": 42.41974999999729,
+      "maxGapMs": 99.79412500000035,
+      "wallMs": 278.27608300000065
+    },
+    {
+      "name": "baseline",
+      "round": 6,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 99.33795900000041,
+      "preNativeMs": 11.66925000000083,
+      "postNativeMs": 27.10908399999971,
+      "nativeMs": 42.74858200000199,
+      "maxGapMs": 100.51591600000029,
+      "wallMs": 278.33666599999924
+    },
+    {
+      "name": "candidate",
+      "round": 6,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 96.77558399999907,
+      "preNativeMs": 10.911000000000058,
+      "postNativeMs": 25.025416999998924,
+      "nativeMs": 42.73883299999761,
+      "maxGapMs": 97.33220900000015,
+      "wallMs": 271.15337499999987
+    },
+    {
+      "name": "candidate",
+      "round": 7,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 99.31387499999983,
+      "preNativeMs": 10.65320900000006,
+      "postNativeMs": 26.541165999999066,
+      "nativeMs": 43.63008400000035,
+      "maxGapMs": 101.83387500000026,
+      "wallMs": 276.00866700000006
+    },
+    {
+      "name": "baseline",
+      "round": 7,
+      "counts": null,
+      "nativeBatches": 8,
+      "revisionGroups": 8,
+      "wires": 64,
+      "closes": 64,
+      "finalMs": 100.13004100000035,
+      "preNativeMs": 11.720833000001221,
+      "postNativeMs": 27.55845799999952,
+      "nativeMs": 42.900040000000445,
+      "maxGapMs": 101.44537499999933,
+      "wallMs": 284.34670899999946
+    }
+  ],
+  "normalizedWireSha256": "f680cfc9d62ed07c3558312566c9e584d9ff404eee7fd4954594ca9ec3aec2a0",
+  "loadedAddonCount": 1,
+  "electronStarted": false
+}
