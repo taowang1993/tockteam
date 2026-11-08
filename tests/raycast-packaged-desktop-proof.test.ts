@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -12,6 +12,8 @@ const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
 // @ts-expect-error First-party no-follow bundle seal.
 const { fingerprintMacBundle } = await import('../scripts/raycast-private-bundle.mjs')
+// @ts-expect-error Proof-only spawn control runs before the packaged Main entry point.
+const { reviewedInstalledSpawnArgs } = await import('../scripts/raycast-reviewed-installed-proof-scene.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
 test('packaged symbol job proof refuses plain Node before reading files', async () => {
@@ -102,6 +104,65 @@ test('packaged bundled installed scene is exclusive and requires disposable sing
     '--main-display-authorized', '--bundled-installed-only', '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires --disposable-installed and --single-install/u)
+})
+
+test('packaged reviewed installed view is an exclusive scene', () => {
+  assert.equal(packagedProofScene({ reviewedInstalledOnly: true }), 'reviewed-installed')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly', 'coldCommandLinkOnly', 'warmCommandLinkOnly', 'dateControlsOnly']) {
+    assert.throws(() => packagedProofScene({ reviewedInstalledOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+})
+
+test('packaged reviewed installed view flags are gated before package access', () => {
+  if (process.platform !== 'darwin') return
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  const assertRefusedBeforePackage = (args: string[], message: RegExp) => {
+    const result = run(...args)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, message)
+    assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+  }
+
+  for (const args of [
+    ['--reviewed-installed-only'],
+    ['--reviewed-installed-only', '--disposable-installed'],
+  ]) {
+    assertRefusedBeforePackage(args, /Reviewed command verification requires --disposable-installed and --single-install/u)
+  }
+  assertRefusedBeforePackage(['--reviewed-installed-only', '--disposable-installed', '--single-install'], /Requires separate reviewed runtime approval/u)
+  assertRefusedBeforePackage(['--reviewed-runtime-approved'], /--reviewed-runtime-approved requires --reviewed-installed-only/u)
+})
+
+test('reviewed installed spawn requires the exact owned view snapshot and preload', t => {
+  const f = privateMacFixture(t)
+  const temporary = realpathSync(f.root), workspace = join(temporary, 'tockteam-user-raycast-Abc123')
+  const source = join(workspace, 'source')
+  mkdirSync(source, { recursive: true, mode: 0o700 })
+  const entry = join(source, 'index.js'), preload = join(temporary, 'control.cjs')
+  const hash = (value: string) => createHash('sha256').update(value).digest('hex')
+  writeFileSync(entry, 'approved bytes', { mode: 0o600 })
+  writeFileSync(preload, 'control bytes', { mode: 0o600 })
+  const target = { extensionId: 'proof', command: 'index', mode: 'view', preload, sha256: hash('control bytes'),
+    files: [{ path: 'index.js', bytes: 14, sha256: hash('approved bytes'), executable: false }] }
+  const plan = { node: join(temporary, 'fixture-node'), temporary, controls: [], targets: [target] }
+  const args = [join(workspace, 'child.mjs')]
+  const env = { HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: 'proof',
+    TOCKTEAM_USER_RAYCAST_COMMAND: 'index', TOCKTEAM_USER_RAYCAST_MODE: 'view',
+    TOCKTEAM_USER_RAYCAST_LAUNCH: '{"launchType":"userInitiated","arguments":{}}' }
+  const options = { cwd: workspace, detached: true, env }
+  const unrelated = ['--normal-app-worker']
+  assert.equal(reviewedInstalledSpawnArgs(plan, '/unrelated', unrelated, {}), unrelated)
+  assert.deepEqual(reviewedInstalledSpawnArgs(plan, plan.node, args, options), ['--require', preload, ...args])
+  assert.throws(() => reviewedInstalledSpawnArgs(plan, plan.node, args, { ...options, env: {} }), /outside the authorized view matrix/u)
+  assert.throws(() => reviewedInstalledSpawnArgs(plan, plan.node, args, { ...options, env: { ...env, TOCKTEAM_USER_RAYCAST_MODE: 'menu-bar' } }), /outside the authorized view matrix/u)
+  assert.throws(() => reviewedInstalledSpawnArgs(plan, plan.node, args, { ...options, cwd: '/foreign/tockteam-user-raycast-Abc123' }))
+  assert.throws(() => reviewedInstalledSpawnArgs(plan, plan.node, args, { ...options, env: { ...env, NODE_OPTIONS: '--require /unrelated' } }))
+  writeFileSync(entry, 'modified bytes')
+  assert.throws(() => reviewedInstalledSpawnArgs(plan, plan.node, args, options), /snapshot changed/u)
+  writeFileSync(entry, 'approved bytes')
+  writeFileSync(preload, 'modified control')
+  assert.throws(() => reviewedInstalledSpawnArgs(plan, plan.node, args, options), /control changed/u)
 })
 
 test('packaged cold command links select one exclusive signed private scene', () => {

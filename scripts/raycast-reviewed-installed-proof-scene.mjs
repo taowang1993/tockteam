@@ -1,0 +1,233 @@
+// Disposable installed-app verification for the previously reviewed test-data matrix.
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
+import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
+import { digestFiles, readFiles } from '../src/user-raycast-install.ts'
+import { waitFor } from './launcher-packaged-smoke.mjs'
+import { reviewedTranslationResponses } from './user-raycast-reviewed-command-proof.mjs'
+
+const repo = resolve(import.meta.dirname, '..')
+const inputPins = {
+  builds: { path: '.beads/reports/2026-10-29-raycast-reviewed-builds.json', sha256: '2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b' },
+  chrome: { path: '.beads/reports/2026-11-08-raycast-current-release-verification/evidence/chrome-test-data.json', sha256: '116babd6fb0b0bdea614f0e750c8716a7d2914190403e5e6fd53b634320d4a63' },
+  runtime: { path: 'scripts/user-raycast-controlled-runtime.cjs', sha256: '773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3' },
+  http: { path: 'scripts/user-raycast-controlled-http.cjs', sha256: '8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f' },
+}
+const viewChecks = new Map([
+  ['google-chrome/search-tab', 'Fixture Tab'],
+  ['google-translate/translate', '你好'],
+  ['kill-process/index', 'FixtureProcess'],
+  ['visual-studio-code-recent-projects/index', 'Fixture Project'],
+])
+const vscodeProduct = '/Applications/Visual Studio Code.app/Contents/Resources/app/product.json'
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const readPinned = ({ path, sha256 }) => {
+  const bytes = readFileSync(join(repo, path))
+  assert.equal(hash(bytes), sha256, path + ' changed after review')
+  return bytes
+}
+const save = (path, bytes) => writeFileSync(path, bytes, { flag: 'wx', mode: 0o600 })
+
+export function assertReviewedInstalledPackage(pkg, asarSha256) {
+  // The reviewed Main starts each user child through the intercepted spawn and denies Host effects.
+  assert.equal(asarSha256, 'b1e3fe8534d8b621c4d94c48836bacf1b799f55cfb036792bbcdd3a55716dfb7')
+  assert.equal(pkg.bundle.sha256, 'b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc')
+}
+
+export async function prepareReviewedInstalledProof(fixture, userData, app) {
+  const { admissionReceipt } = JSON.parse(readPinned(inputPins.builds))
+  const builds = admissionReceipt.results.filter(row => row.success)
+  assert.equal(builds.length, 9)
+  assert.deepEqual(admissionReceipt.results.filter(row => !row.success).map(row => row.folder), ['linear'])
+  const { fixtures: chrome } = JSON.parse(readPinned(inputPins.chrome))
+  assert.deepEqual(chrome.map(item => item.function), ['createNewWindow', 'checkAppInstalled', 'getOpenTabs'])
+  const controls = [inputPins.runtime, inputPins.http].map(pin => {
+    const path = join(fixture, pin.path.split('/').at(-1))
+    save(path, readPinned(pin))
+    return { path, sha256: pin.sha256 }
+  })
+  const repository = await LauncherPersistenceRepository.open({ userDataPath: userData, secureStorageAvailable: false })
+  try { await repository.updateSettings({ 'keyboardAndMouse.singleClickBehavior': 'selectSearchResultItem' }) }
+  finally { await repository.close() }
+  const launcher = join(userData, 'launcher')
+  const catalog = new UserRaycastInstallCatalog({ root: join(launcher, 'user-raycast-catalog'), legacyRoot: join(launcher, 'user-raycast-install') })
+  const rows = [], targets = []
+  for (const build of builds) {
+    assert.equal(build.built, join(repo, '.cache/raycast-admitted-builds.noindex-Gv1DVy', build.folder))
+    assert.equal(realpathSync(build.built), build.built)
+    const files = readFiles(build.built)
+    assert.equal(digestFiles(files), build.digest)
+    assert.equal(files.size, build.files.length)
+    for (const file of build.files) {
+      const bytes = files.get(file.path)
+      assert.ok(bytes && bytes.length === file.bytes && hash(bytes) === file.sha256 && files.isExecutable(file.path) === file.executable, file.path)
+    }
+    const candidate = await catalog.prepare(build.built, build.selectedCommands[0].command)
+    assert.equal(candidate.digest, build.digest)
+    const { id, install } = await catalog.approve(build.digest)
+    install.enable()
+    const { candidate: installed, commands, enabled } = install.inventory()
+    assert.equal(installed.digest, build.digest)
+    assert.equal(enabled, true)
+    for (const { command, mode } of build.selectedCommands) {
+      const entry = commands.find(item => item.command === command)
+      assert.equal(entry?.mode, mode, build.folder + '/' + command)
+      assert.deepEqual(entry.launch.arguments, [])
+      const row = { folder: build.folder, id, extensionId: candidate.extensionId, command, title: entry.launch.title, mode, digest: build.digest }
+      rows.push(row)
+      if (!viewChecks.has(build.folder + '/' + command)) continue
+      assert.equal(mode, 'view')
+      const preferences = build.folder === 'google-translate' ? { autoInput: false, langFrom: 'en', lang1: 'zh-CN', lang2: 'fr', proxy: '' }
+        : build.folder === 'visual-studio-code-recent-projects' ? { showGitBranch: false, terminalApp: '' } : undefined
+      if (preferences) install.updatePreferences(command, build.digest, install.preferences(command, build.digest).revision, preferences)
+      const processes = [{ method: 'execSync', file: 'brew --prefix', args: [], stdout: join(fixture, 'fixture-brew') + '\n' }]
+      if (build.folder === 'google-chrome') processes.push(...chrome.slice(1).map(item => item.function === 'getOpenTabs'
+        ? { ...item, stdout: 'Fixture Tab~~~https://fixture.invalid/~~~~~~1~~~1\n' } : item))
+      if (build.folder === 'kill-process') processes.push({ method: 'execFile', file: 'ps', args: ['-eo', 'pid,ppid,pcpu,rss,comm'], stdout: 'PID PPID %CPU RSS COMM\n900001 1 0.0 64 FixtureProcess\n' })
+      const preload = join(fixture, build.folder + '.cjs')
+      const config = { row, fixture, runtime: controls[0].path, processes,
+        httpResponses: build.folder === 'google-translate' ? reviewedTranslationResponses() : undefined, vscodeProduct }
+      const source = `(${installReviewedChildControl.toString()})(${JSON.stringify(config)})\n`
+      save(preload, source)
+      targets.push({ ...row, files: build.files, preload, sha256: hash(source) })
+    }
+  }
+  assert.equal(new Set(rows.map(row => row.id)).size, 9)
+  assert.equal(rows.length, 12)
+  assert.equal(targets.length, viewChecks.size)
+  const plan = { targets, controls, node: join(app, 'Contents/Resources/node-runtime/bin/node'), temporary: join(userData, 'tmp') }
+  return { rows, plan, fixture, inputs: { ...inputPins, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })) } }
+}
+
+function installReviewedChildControl(config) {
+  const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path')
+  const { row, fixture, runtime, processes, httpResponses } = config
+  const workspace = process.cwd()
+  assert.equal(process.argv[1], path.join(workspace, 'child.mjs'))
+  assert.equal(process.env.HOME, workspace)
+  assert.equal(process.env.TOCKTEAM_USER_RAYCAST_ID, row.extensionId)
+  assert.equal(process.env.TOCKTEAM_USER_RAYCAST_COMMAND, row.command)
+  assert.equal(process.env.TOCKTEAM_USER_RAYCAST_MODE, row.mode)
+  require(runtime).installControlledRuntime({ journal: path.join(fixture, `controls-${process.pid}.jsonl`), processes, httpResponses })
+  if (row.folder === 'visual-studio-code-recent-projects') {
+    assert.ok(!fs.existsSync(config.vscodeProduct), 'Uncontrolled installed product metadata')
+    fs.mkdirSync(path.join(workspace, 'Fixture Project'), { mode: 0o700 })
+    const storage = path.join(workspace, 'Library/Application Support/Code/User/globalStorage')
+    fs.mkdirSync(storage, { recursive: true, mode: 0o700 })
+    const folderUri = require('node:url').pathToFileURL(path.join(workspace, 'Fixture Project')).href
+    fs.writeFileSync(path.join(storage, 'storage.json'), JSON.stringify({ backupWorkspaces: { folders: [{ folderUri }] } }), { flag: 'wx', mode: 0o600 })
+  }
+  fs.writeFileSync(path.join(fixture, `child-${process.pid}.json`), JSON.stringify({ row, workspace, pid: process.pid }), { flag: 'wx', mode: 0o600 })
+}
+
+// This function is also serialized into the authenticated, paused packaged Main.
+export function reviewedInstalledSpawnArgs(plan, file, args, options) {
+  const env = (Array.isArray(args) ? options : args ?? options)?.env
+  const childEntry = Array.isArray(args) && args.some(arg => typeof arg === 'string' && /tockteam-user-raycast-[^/]+\/child\.mjs$/u.test(arg))
+  if (!env?.TOCKTEAM_USER_RAYCAST_ID && !childEntry) return args
+  const assert = process.getBuiltinModule('node:assert/strict')
+  const fs = process.getBuiltinModule('node:fs'), path = process.getBuiltinModule('node:path')
+  const hash = bytes => process.getBuiltinModule('node:crypto').createHash('sha256').update(bytes).digest('hex')
+  const target = plan.targets.find(row => row.extensionId === env?.TOCKTEAM_USER_RAYCAST_ID
+    && row.command === env.TOCKTEAM_USER_RAYCAST_COMMAND && row.mode === env.TOCKTEAM_USER_RAYCAST_MODE)
+  assert.ok(target, 'Reviewed installed command is outside the authorized view matrix')
+  assert.equal(file, plan.node)
+  assert.ok(Array.isArray(args) && options?.detached === true && !options.shell && !env.NODE_OPTIONS && !env.NODE_PATH)
+  const workspace = options.cwd
+  assert.equal(path.dirname(workspace), plan.temporary)
+  assert.match(path.basename(workspace), /^tockteam-user-raycast-[a-z0-9]{6}$/iu)
+  assert.equal(fs.realpathSync(workspace), workspace)
+  assert.equal(env.HOME, workspace)
+  assert.equal(env.TMPDIR, path.join(workspace, 'tmp'))
+  assert.deepEqual(args, [path.join(workspace, 'child.mjs')])
+  assert.deepEqual(JSON.parse(env.TOCKTEAM_USER_RAYCAST_LAUNCH), { launchType: 'userInitiated', arguments: {} })
+  const source = path.join(workspace, 'source')
+  assert.equal(fs.realpathSync(source), source)
+  const entries = fs.readdirSync(source, { recursive: true, withFileTypes: true }).filter(entry => !entry.isDirectory())
+  const files = new Map(target.files.map(file => [file.path, file]))
+  assert.equal(entries.length, files.size)
+  for (const entry of entries) {
+    const filename = path.join(entry.parentPath, entry.name), expected = files.get(path.relative(source, filename))
+    assert.ok(expected && entry.isFile(), 'Unexpected reviewed child snapshot file')
+    const stat = fs.lstatSync(filename)
+    assert.ok(stat.isFile() && stat.size === expected.bytes && (stat.mode & 0o777) === (expected.executable ? 0o700 : 0o600))
+    assert.equal(hash(fs.readFileSync(filename)), expected.sha256, 'Reviewed child snapshot changed')
+  }
+  for (const { path: filename, sha256 } of [...plan.controls, { path: target.preload, sha256: target.sha256 }]) {
+    assert.equal(fs.realpathSync(filename), filename)
+    assert.equal(hash(fs.readFileSync(filename)), sha256, 'Reviewed child control changed')
+  }
+  return ['--require', target.preload, ...args]
+}
+
+function armReviewedInstalledSpawn(chooseArgs, plan, receipt) {
+  const child = process.getBuiltinModule('node:child_process'), original = child.spawn
+  child.spawn = function reviewedInstalledSpawn(file, args, options) {
+    const controlled = chooseArgs(plan, file, args, options)
+    return controlled === args ? Reflect.apply(original, this, arguments) : original.call(this, file, controlled, options)
+  }
+  process.getBuiltinModule('node:module').syncBuiltinESMExports()
+  process.getBuiltinModule('node:fs').writeFileSync(receipt, JSON.stringify({ pid: process.pid }), { flag: 'wx', mode: 0o600 })
+}
+
+export function reviewedInstalledBeforeEntry({ plan, fixture }) {
+  return `(${armReviewedInstalledSpawn.toString()})(${reviewedInstalledSpawnArgs.toString()},${JSON.stringify(plan)},${JSON.stringify(join(fixture, 'armed.json'))});`
+}
+
+export async function runReviewedInstalledProof(page, { fixtures, record, phase, shot, observeChildren, appPid }) {
+  const { rows, plan, fixture } = fixtures
+  assert.deepEqual(JSON.parse(readFileSync(join(fixture, 'armed.json'))), { pid: appPid })
+  const search = page.locator('#launcher-search')
+  const back = page.getByRole('button', { name: 'Back to Search', exact: true })
+  const result = row => page.locator(`[data-result-id="user-raycast:${row.id}:${row.command}"]`)
+  const assertIdle = () => assert.deepEqual(observeChildren(), [])
+  phase('reviewed-installed-search')
+  assertIdle()
+  for (const row of rows) {
+    await search.fill(row.title)
+    const locator = result(row)
+    await locator.waitFor()
+    assert.equal(await locator.getAttribute('role'), 'option')
+    assert.ok(await locator.getByText(row.title, { exact: true }).isVisible())
+    record.search.push({ folder: row.folder, command: row.command, resultId: await locator.getAttribute('data-result-id') })
+  }
+  assertIdle()
+  for (const [key, text] of viewChecks) {
+    const target = plan.targets.find(row => row.folder + '/' + row.command === key)
+    phase('reviewed-view-' + target.folder)
+    await search.fill(target.title)
+    await result(target).click()
+    await result(target).and(page.locator('[aria-selected="true"]')).waitFor()
+    await search.press('Enter')
+    const [child] = await waitFor(observeChildren, children => children.length === 1, 10000)
+    assert.equal(child.parent, appPid)
+    assert.equal(child.group, child.pid)
+    const receipt = JSON.parse(await waitFor(() => {
+      try { return readFileSync(join(fixture, `child-${child.pid}.json`), 'utf8') }
+      catch (error) { if (error.code !== 'ENOENT') throw error }
+    }, Boolean, 5000))
+    const row = rows.find(row => row.id === target.id && row.command === target.command)
+    assert.deepEqual(receipt, { row, workspace: receipt.workspace, pid: child.pid })
+    assert.equal(child.command, `${plan.node} --require ${target.preload} ${join(receipt.workspace, 'child.mjs')}`)
+    const view = { row, child, receipt, projection: false }
+    record.views.push(view)
+    if (target.folder === 'google-translate') {
+      await page.getByRole('button', { name: 'Language Set', exact: true }).waitFor()
+      await page.getByRole('searchbox', { name: 'Search Extension', exact: true }).fill('hello')
+    }
+    await page.getByText(text, { exact: true }).first().waitFor()
+    await shot('reviewed-' + target.folder + '.png')
+    view.projection = text
+    await back.click()
+    await search.waitFor()
+    await waitFor(observeChildren, children => children.length === 0, 10000)
+    const journal = readFileSync(join(fixture, `controls-${child.pid}.jsonl`), 'utf8')
+    view.controls = journal.trim().split('\n').filter(Boolean).map(line => JSON.parse(line))
+    assert.ok(view.controls.every(event => event.pid === child.pid && event.allowed === true), 'Unexpected reviewed child effect')
+    view.retired = true
+  }
+  assertIdle()
+}
