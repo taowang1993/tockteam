@@ -1,0 +1,155 @@
+[
+  {
+    "file": "packaged-collection-viewport.png",
+    "oldPackage": [
+      {
+        "label": "previous row",
+        "x": 250,
+        "y": 794,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      },
+      {
+        "label": "row-063",
+        "x": 250,
+        "y": 854,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      }
+    ],
+    "newPackage": [
+      {
+        "label": "previous row",
+        "x": 250,
+        "y": 794,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      },
+      {
+        "label": "row-063",
+        "x": 250,
+        "y": 854,
+        "rgba": [
+          56,
+          56,
+          56,
+          255
+        ]
+      }
+    ]
+  },
+  {
+    "file": "packaged-collection-mounted-back.png",
+    "oldPackage": [
+      {
+        "label": "previous row",
+        "x": 250,
+        "y": 794,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      },
+      {
+        "label": "row-079",
+        "x": 250,
+        "y": 854,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      }
+    ],
+    "newPackage": [
+      {
+        "label": "previous row",
+        "x": 250,
+        "y": 794,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      },
+      {
+        "label": "row-079",
+        "x": 250,
+        "y": 854,
+        "rgba": [
+          56,
+          56,
+          56,
+          255
+        ]
+      }
+    ]
+  },
+  {
+    "file": "packaged-collection-recovered.png",
+    "oldPackage": [
+      {
+        "label": "previous row",
+        "x": 250,
+        "y": 488,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      },
+      {
+        "label": "row-081",
+        "x": 250,
+        "y": 548,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      }
+    ],
+    "newPackage": [
+      {
+        "label": "previous row",
+        "x": 250,
+        "y": 488,
+        "rgba": [
+          27,
+          27,
+          27,
+          255
+        ]
+      },
+      {
+        "label": "row-081",
+        "x": 250,
+        "y": 548,
+        "rgba": [
+          56,
+          56,
+          56,
+          255
+        ]
+      }
+    ]
+  }
+]

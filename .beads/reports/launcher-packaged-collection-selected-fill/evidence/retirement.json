@@ -1,0 +1,12 @@
+{
+  "rootsRemoved": [
+    "/private/tmp/raycast-packaged-desktop.noindex-eX7fRk",
+    "/Users/taowang/projects/tockteam/.cache/raycast-collection-selected-fill-supervision.noindex-tmdq9T",
+    "/private/tmp/raycast-packaged-desktop.noindex-r9rsK8",
+    "/Users/taowang/projects/tockteam/.cache/raycast-collection-selected-fill-supervision.noindex-EBdPeP"
+  ],
+  "protectedEntries": 15837,
+  "protectedSha256": "c68835a92a41184248c812488c443f79c3e958e35b179f69dbd5772526ceeb5c",
+  "originalCapturesReviewed": true,
+  "retainedSignedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-j11d3F/result.json"
+}

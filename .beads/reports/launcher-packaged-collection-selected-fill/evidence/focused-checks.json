@@ -1,0 +1,21 @@
+{
+  "head": "ed740fa5a2c1a735b877645e6c75ab4d161c1d15",
+  "node": "v24.20.0",
+  "red": {
+    "testName": "the collection stylesheet preserves the selected fill in the built-in appearance",
+    "failed": 1
+  },
+  "green": {
+    "passed": 108,
+    "failed": 0
+  },
+  "concurrency": 4,
+  "timeoutMs": 45000,
+  "typecheckExitCode": 0,
+  "testFiles": [
+    "tests/user-raycast-collection-renderer.test.ts",
+    "tests/raycast-packaged-desktop-proof.test.ts",
+    "tests/user-raycast-date-controls-renderer.test.ts",
+    "tests/user-raycast-detail-proof.test.ts"
+  ]
+}

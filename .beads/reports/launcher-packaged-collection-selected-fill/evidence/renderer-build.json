@@ -1,0 +1,241 @@
+{
+  "schema": "launcher-private-renderer-build/v1",
+  "head": "ed740fa5a2c1a735b877645e6c75ab4d161c1d15",
+  "productBaseline": "5e8649a68aab99f8ee2ecc7d5d59e29822b60300",
+  "compiler": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+    "bytes": 9934834,
+    "sha256": "3e030ee2aa86ad3c33e5e95ae0e53bb03de40e0da35c9b1180a67de4a497cae5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "482745675",
+      "uid": "501",
+      "mode": "33261",
+      "size": "9934834",
+      "mtimeNs": "1788208892964740628",
+      "ctimeNs": "1792706569408967215"
+    },
+    "args": [
+      "--bundle",
+      "--platform=browser",
+      "--format=esm",
+      "--target=es2022",
+      "--sourcemap",
+      "--log-level=info",
+      "--outfile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-selected-fill-build.noindex-jHTYVn/launcher.js",
+      "--metafile=/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-selected-fill-build.noindex-jHTYVn/launcher-build-metafile.json",
+      "/Users/taowang/projects/tockteam/src/launcher.ts"
+    ],
+    "code": 0,
+    "signal": null
+  },
+  "artifacts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-selected-fill-build.noindex-jHTYVn/launcher.js",
+      "bytes": 1154035,
+      "sha256": "6e77b6c9676f1fa8b65e89c51172d55fc618e77c77262d46f102684fc7589338",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536657053",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1154035",
+        "mtimeNs": "1794142793210905624",
+        "ctimeNs": "1794142793210905624"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-selected-fill-build.noindex-jHTYVn/launcher.js.map",
+      "bytes": 2214568,
+      "sha256": "aafb24ac2c91dcea8054403eb19c4939f40119f4c0a69a34c71de6766687a9c6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536657054",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2214568",
+        "mtimeNs": "1794142793210943706",
+        "ctimeNs": "1794142793210943706"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-selected-fill-build.noindex-jHTYVn/launcher.css",
+      "bytes": 1567964,
+      "sha256": "6daa7a131793621693b1564be27f15d89a70906bb834cf2477931f72fc11ab95",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536657056",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1567964",
+        "mtimeNs": "1794142793309760755",
+        "ctimeNs": "1794142793309760755"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-collection-selected-fill-build.noindex-jHTYVn/launcher-build-metafile.json",
+      "bytes": 1403156,
+      "sha256": "7ff44d1566c7c416fbb40fa7e21839c7a64e820f8c5945ff899c468974b26063",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536657055",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1403156",
+        "mtimeNs": "1794142793211640405",
+        "ctimeNs": "1794142793211640405"
+      }
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "bytes": 146193,
+      "sha256": "7568298b7d88d106a0bcb794a76f6f9e9bc637c08486871f193989ef9337a497",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281802842",
+        "uid": "501",
+        "mode": "33188",
+        "size": "146193",
+        "mtimeNs": "1794142182207518039",
+        "ctimeNs": "1794142182207518039"
+      }
+    }
+  ],
+  "buildScript": {
+    "path": "/Users/taowang/projects/tockteam/scripts/build.mjs",
+    "bytes": 16743,
+    "sha256": "5aa351541ed35dbce2546c83afc63c30f53403560640eb117ea066f7216f74c8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "235575529",
+      "uid": "501",
+      "mode": "33188",
+      "size": "16743",
+      "mtimeNs": "1793456958078223787",
+      "ctimeNs": "1793456958078223787"
+    }
+  },
+  "tailwindScript": {
+    "path": "/Users/taowang/projects/tockteam/scripts/tailwind.mjs",
+    "bytes": 2176,
+    "sha256": "b3ff54d8346aa3952281461ff92b5686733616d2cd4d16dc9cddde0a1640d62b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "1960528",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2176",
+      "mtimeNs": "1792278750378173901",
+      "ctimeNs": "1792278750378173901"
+    }
+  },
+  "cssSources": [
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher.html"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-local-tools.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/trusted-raycast-renderer.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/trusted-raycast-trust-view.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/user-raycast-renderer.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/user-raycast-calendar-renderer.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-refresh-settings.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-command-aliases.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-command-shortcuts.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-extension-appearance.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-build-storage.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-command-visibility.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-extension-visibility.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-launcher-visibility.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-saved-text-actions.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/user-raycast-date-renderer.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/user-raycast-action-panel.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-user-raycast-fields.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-file-search-tool.ts"
+    },
+    {
+      "base": "/Users/taowang/projects/tockteam",
+      "negated": false,
+      "pattern": "src/launcher-network-extension-tool.ts"
+    }
+  ]
+}
