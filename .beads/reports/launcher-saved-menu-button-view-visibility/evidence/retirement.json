@@ -1,0 +1,77 @@
+{
+  "rootsRemoved": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-29030c58-8eaf-4e92-b9ff-e23b2e614156.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q",
+    "/private/tmp/raycast-packaged-desktop.noindex-2CiRVC",
+    "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-button-view-visibility-supervision.noindex-UquVtm",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-visibility-probe-addons-01.noindex-8H4RSH",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-5225953f-0c91-4381-a880-59e435f0bf06.noindex"
+  ],
+  "measuredRoots": 4,
+  "preflightRejectedRoots": 2,
+  "ownedProcessIdentities": 21,
+  "protectedCount": 16047,
+  "protectedListSha256": "cf7ac56d80cc2dde8f98c0d43b753366900831aaa94cb9fc13e0a48fa5642c77",
+  "fullRunTreeRetired": true,
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/result.json",
+  "sourcePins": {
+    "launch": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-button-view-visibility-launch-01.mjs",
+      "bytes": 23585,
+      "sha256": "080791d70154472b6ed86c0083f75bacca4d36aa706feeb32f7be249c69b2656",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540341205",
+        "uid": "501",
+        "mode": "33152",
+        "size": "23585",
+        "mtimeNs": "1794166541455522996",
+        "ctimeNs": "1794166541455522996"
+      }
+    },
+    "entry": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-29030c58-8eaf-4e92-b9ff-e23b2e614156.noindex/entry.mjs",
+      "bytes": 16173,
+      "sha256": "5219b003c354c7e3e86499c080860ba45c27ff3718f251d9fd955b5230cd463d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540341294",
+        "uid": "501",
+        "mode": "33152",
+        "size": "16173",
+        "mtimeNs": "1794166615260346950",
+        "ctimeNs": "1794166615260346950"
+      }
+    },
+    "compiledRestore": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-29030c58-8eaf-4e92-b9ff-e23b2e614156.noindex/restore.mjs",
+      "bytes": 331789,
+      "sha256": "e2b48016fb84790334cb3399aa1bfea2e1b95b307010271c6b3985ac8629b3df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540341295",
+        "uid": "501",
+        "mode": "33152",
+        "size": "331789",
+        "mtimeNs": "1794166615282747657",
+        "ctimeNs": "1794166615287815958"
+      }
+    },
+    "sampler": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-live-window-01.mjs",
+      "bytes": 4808,
+      "sha256": "92a33fb4c2f91b5b9a49ec45eb0c69e44be6fc495a8b3d20b6cdc3607685f939",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536277517",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4808",
+        "mtimeNs": "1794132676408086531",
+        "ctimeNs": "1794132676408086531"
+      }
+    }
+  },
+  "samplerTestsPassed": 10,
+  "independentReview": "The fixed environment, route, process and input custody, argument handling, and canonical readback comparison passed independent read-only review."
+}

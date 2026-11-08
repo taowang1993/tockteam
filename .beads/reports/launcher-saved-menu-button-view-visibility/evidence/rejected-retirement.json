@@ -1,0 +1,13 @@
+{
+  "reason": "AppKit persists status item visibility using an automatically chosen autosave name",
+  "appStarted": false,
+  "nativeAddonLoaded": false,
+  "removedRoots": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-visibility-probe-addons-01.noindex-8H4RSH",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-5225953f-0c91-4381-a880-59e435f0bf06.noindex"
+  ],
+  "copied": {
+    "rejected-addon-build.json": "1796488af5dbd161e91f1002ccef2242dfae78518f54641593a7f04d9840f415",
+    "rejected-native-source.diff": "35a699922325d9c16d206868cc88ca0d9918d8d52fbbf482fabc8af9ced8b18e"
+  }
+}

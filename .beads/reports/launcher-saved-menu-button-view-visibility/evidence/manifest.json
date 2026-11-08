@@ -1,0 +1,75 @@
+{
+  "head": "bb6f387a086d0a15387a2f7fb32e8352286c1936",
+  "signed": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "artifacts": [
+    {
+      "name": "app.json",
+      "bytes": 39758,
+      "sha256": "014f112a2e3fb0946bcc23720423934cae7bb870e158c1bc71f25c5bd13f8869"
+    },
+    {
+      "name": "supervisor.json",
+      "bytes": 12770,
+      "sha256": "6ebda988952357a35becc777bdc782ec5276f66d89b716eb6870f8d3ee8a0900"
+    },
+    {
+      "name": "scope.json",
+      "bytes": 24343,
+      "sha256": "4983fcd7cef212a621aaec6f4fc7c3498f39bcda58aaee1737eafd04f0bccb05"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 13807,
+      "sha256": "2d576b10222278d2d538cfae3b9c17fe017e513ac90c93d72da2c32cecca2409"
+    },
+    {
+      "name": "probe-build.json",
+      "bytes": 9312,
+      "sha256": "8e050b3c685dcd43fd74dab5a240e6517ddee59dfe279297e0757715c158e554"
+    },
+    {
+      "name": "native-source.diff",
+      "bytes": 5498,
+      "sha256": "9a45d95b7457cfdcdca64ec9ec83b88996aa692d3a5c3048828d7e060646a796"
+    },
+    {
+      "name": "module-plan.json",
+      "bytes": 53460,
+      "sha256": "d24d441ebef41fa9e0cc77b975cc67c92eec3a9614ce47cd38c916b14a400f84"
+    },
+    {
+      "name": "module-inventory.json",
+      "bytes": 1962,
+      "sha256": "28a33dde4495624d5873d60d5679ce25bf393bab00b97a2578b595e266022689"
+    },
+    {
+      "name": "entry.mjs",
+      "bytes": 16173,
+      "sha256": "5219b003c354c7e3e86499c080860ba45c27ff3718f251d9fd955b5230cd463d"
+    },
+    {
+      "name": "rejected-addon-build.json",
+      "bytes": 9195,
+      "sha256": "1796488af5dbd161e91f1002ccef2242dfae78518f54641593a7f04d9840f415"
+    },
+    {
+      "name": "rejected-native-source.diff",
+      "bytes": 5587,
+      "sha256": "35a699922325d9c16d206868cc88ca0d9918d8d52fbbf482fabc8af9ced8b18e"
+    },
+    {
+      "name": "rejected-retirement.json",
+      "bytes": 657,
+      "sha256": "a5ad2f6e57d77fb9a0874818eb0ad92e98a816423507c7298adb61be181bd86d"
+    },
+    {
+      "name": "retirement.json",
+      "bytes": 3315,
+      "sha256": "83a98ffa5de454d333efc3797e12537f1d654d795512f0e3a01cbc19371c476a"
+    }
+  ],
+  "report": {
+    "bytes": 2949,
+    "sha256": "2212b37bd5876636fabc86ef63c6e94f8ab60a91a62d9d9162f06cb88cd91aa8"
+  }
+}

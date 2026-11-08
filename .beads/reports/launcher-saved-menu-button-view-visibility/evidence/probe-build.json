@@ -1,0 +1,283 @@
+{
+  "schema": "saved-menu-native-tail-view-visibility-probe-build/v1",
+  "head": "bb6f387a086d0a15387a2f7fb32e8352286c1936",
+  "finalHead": "bb6f387a086d0a15387a2f7fb32e8352286c1936",
+  "sourceHead": "5c5d55e09ee5a436019829b0093f63cb93e24345",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q",
+    "dev": 16777234,
+    "ino": 540341221,
+    "uid": 501,
+    "mode": 16832
+  },
+  "baseSource": {
+    "bytes": 34434,
+    "sha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c"
+  },
+  "sourcePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/menu-native-content.mm",
+    "bytes": 36934,
+    "sha256": "8f49f00277bdc8924c46aac2b2e4b5dc1aab43d6d15d6c20da97eca8989b7f04",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540341223",
+      "uid": "501",
+      "mode": "33152",
+      "size": "36934",
+      "mtimeNs": "1794166554270429603",
+      "ctimeNs": "1794166554270429603"
+    }
+  },
+  "sourceDiffPin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/native-source.diff",
+    "bytes": 5498,
+    "sha256": "9a45d95b7457cfdcdca64ec9ec83b88996aa692d3a5c3048828d7e060646a796",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540341224",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5498",
+      "mtimeNs": "1794166554272248939",
+      "ctimeNs": "1794166554272248939"
+    }
+  },
+  "sourceChanges": [
+    "both arms verify the status item is visible and its button view is unhidden at final native readback",
+    "only the candidate hides the new fixed-width cold button view during existing menu and button configuration, then unhides it in the same synchronous update",
+    "all title, artwork, layout, tooltip and menu setters keep their production order"
+  ],
+  "variants": {
+    "control": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/control/menu-native.node",
+      "bytes": 612048,
+      "sha256": "31291259d8d167921891d3780bc9281c5f6b0d64737e5beffa110988758578bc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540341229",
+        "uid": "501",
+        "mode": "33261",
+        "size": "612048",
+        "mtimeNs": "1794166556896458205",
+        "ctimeNs": "1794166556896511247"
+      },
+      "className": "TockTeamNativeTailViewVisibilityControl",
+      "hiddenDuringSetup": 0
+    },
+    "candidate": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/candidate/menu-native.node",
+      "bytes": 612192,
+      "sha256": "f08507460a7f198fa37212b5148a93e15f9d5ea88ccbc8d61f08b88c8bd26dc9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540341235",
+        "uid": "501",
+        "mode": "33261",
+        "size": "612192",
+        "mtimeNs": "1794166559903403708",
+        "ctimeNs": "1794166559903456708"
+      },
+      "className": "TockTeamNativeTailViewVisibilityCandidate",
+      "hiddenDuringSetup": 1
+    }
+  },
+  "operations": [
+    {
+      "label": "compile-control",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailViewVisibilityControl",
+        "-DTT_PROBE_HIDE_DURING_SETUP=0",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/control/menu-native.node"
+      ],
+      "pid": 58663,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-control",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/control/menu-native.node"
+      ],
+      "pid": 58670,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/control/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-control",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/control/menu-native.node"
+      ],
+      "pid": 58675,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-control",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/control/menu-native.node"
+      ],
+      "pid": 58680,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    },
+    {
+      "label": "compile-candidate",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-fobjc-arc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "-I",
+        "/Users/taowang/projects/tockteam/src",
+        "-DTockTeamExtensionMenu=TockTeamNativeTailViewVisibilityCandidate",
+        "-DTT_PROBE_HIDE_DURING_SETUP=1",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "CoreGraphics",
+        "-framework",
+        "CoreText",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/menu-native-content.mm",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/candidate/menu-native.node"
+      ],
+      "pid": 58685,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-candidate",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/candidate/menu-native.node"
+      ],
+      "pid": 58709,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/candidate/menu-native.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-candidate",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/candidate/menu-native.node"
+      ],
+      "pid": 58714,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-candidate",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-view-visibility-probe-addons-01.noindex-6reA4q/candidate/menu-native.node"
+      ],
+      "pid": 58719,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    }
+  ],
+  "menuOrder": "attach menu then configure button in both variants",
+  "nativeLoaded": false,
+  "productWritten": false
+}
