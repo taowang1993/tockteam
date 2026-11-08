@@ -18,6 +18,7 @@ const expectedResolution = 'e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b7
 const reviewedAsarHashes = new Set([
   '49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab',
   '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
+  '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
 ])
 
 export function readBundledInstalledInputs(app, asarSha256) {
