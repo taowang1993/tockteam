@@ -24,6 +24,7 @@ async function setup(tree: unknown, onEvent?: (event: { kind: string; value?: st
   document.body.append(view.element); const media = createUserRaycastMediaQueries(document); await flush(); document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
   const input = () => document.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!
   return { dom, document, view, media, emit, events, input,
+    receive: (message: UserRaycastMessage) => listener?.(message),
     button: (name: string) => [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.getAttribute('aria-label') === name || button.textContent === name)!,
     outcome: () => { const event = events.at(-1)!; listener?.({ type: 'outcome', extensionId: 'collections', sessionId: event.sessionId, revision: event.revision, eventId: event.eventId, succeeded: true, message: '' }) },
     search: (value: string) => { input().value = value; input().dispatchEvent(new dom.window.Event('input', { bubbles: true })) },
@@ -388,6 +389,35 @@ test('a successful collection retry clears only its acknowledged error, not the 
     assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Initial Selection Rejected/, 'A pending retry must not claim success')
     release(); await flush(); await flush(); assert.equal(userRaycastUnhiddenAlert(f.document), null, 'Only a completed current-screen retry clears the old error')
     f.document.querySelector<HTMLElement>('[data-item-id="third"]')!.click(); await flush(); assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Later Selection Rejected/)
+  } finally { release(); f.close() }
+})
+
+test('a foreign outcome and a retry that finishes on another screen leave collection feedback intact', async () => {
+  let release!: () => void
+  const held = new Promise<void>(resolve => { release = resolve })
+  const root = { ...frame([item('First', { id: 'first' }), item('Second', { id: 'second' })]), props: { searchable: true, selectionEventId: 'selection-0' } }
+  const f = await setup(root, async event => {
+    if (event.kind !== 'selectionChanged') return
+    if (event.value === 'first') throw Error('Initial Selection Rejected')
+    if (event.value === 'second') await held
+  })
+  const feedback = () => userRaycastUnhiddenAlert(f.document)?.textContent ?? ''
+  try {
+    assert.match(feedback(), /Initial Selection Rejected/)
+    f.document.querySelector<HTMLElement>('[data-item-id="second"]')!.click()
+    await flush()
+    const pending = f.events.at(-1)!
+    assert.deepEqual([pending.kind, pending.value], ['selectionChanged', 'second'])
+    f.receive({ type: 'outcome', extensionId: 'collections', sessionId: 'other-session', revision: pending.revision, eventId: pending.eventId, succeeded: true })
+    assert.match(feedback(), /Initial Selection Rejected/)
+
+    const nested = frame([item('Nested', { id: 'nested' })])
+    f.emit({ ...nested, props: { ...nested.props, navigationKey: 1, navigationDepth: 1, navigationEventId: 'navigation-1' } })
+    assert.deepEqual(f.names(), ['Nested'])
+    assert.match(feedback(), /Initial Selection Rejected/)
+    release()
+    await flush()
+    assert.match(feedback(), /Initial Selection Rejected/)
   } finally { release(); f.close() }
 })
 

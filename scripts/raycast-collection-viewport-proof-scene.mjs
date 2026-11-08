@@ -108,10 +108,7 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
     assert.ok(state.bottom > state.top && state.clientHeight > 0 && state.scrollHeight > state.clientHeight)
     return state
   }
-  const selectAction = async title => {
-    await page.getByRole('button', { name: 'Actions', exact: true }).click()
-    await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: title, exact: true }).click()
-  }
+  const selectAction = (id, title) => row(id).getByRole('button', { name: title, exact: true }).click()
 
   phase('collection-viewport-open')
   assert.deepEqual(activeChildren(), [])
@@ -135,10 +132,10 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   assert.equal(await page.locator('[data-item-id="row-064"]').count(), 0)
 
   phase('collection-viewport-mounted-back')
-  await selectAction('Select Row 79')
+  await selectAction('row-065', 'Select Row 79')
   const changedSeed = await collectionState('row-079', 1)
   assert.ok(changedSeed.scrollTop > 0)
-  await selectAction('Open Detail')
+  await selectAction('row-079', 'Open Detail')
   await page.getByRole('heading', { name: 'Collection Row 079', exact: true }).waitFor()
   assert.equal(await collectionSearch.count(), 0)
   assert.deepEqual(activeChildren(), [child])
