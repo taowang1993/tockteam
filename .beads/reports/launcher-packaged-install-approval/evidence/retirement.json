@@ -1,0 +1,23 @@
+{
+  "roots": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-taYfAw",
+      "inode": 540707213,
+      "retired": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-install-approval-supervision.noindex-eSkxiH",
+      "inode": 540706737,
+      "retired": true
+    }
+  ],
+  "uniqueProcessIdentities": 77,
+  "remaining": [],
+  "protectedFiles": 16086,
+  "protectedFilesMatched": true,
+  "terminalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "packageRetained": true
+}

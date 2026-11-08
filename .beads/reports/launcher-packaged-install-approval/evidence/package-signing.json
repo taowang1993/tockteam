@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "head": "f2430c185f3b688ea7a56351eda4d8cfdb4c658b",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/output/mac-arm64/TockTeam Desktop.app",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 540409673,
+    "uid": 501,
+    "mode": 16877
+  },
+  "build": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/build-result.json",
+    "bytes": 2776,
+    "sha256": "af8e5570b6fd760462252ccd2a91429d4267b5c84d462d7393daf13f308343d5",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540702794",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2776",
+      "mtimeNs": "1794171501460619532",
+      "ctimeNs": "1794171501460619532"
+    }
+  },
+  "inspection": {
+    "name": "launcher-install-approval-package-static-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-install-approval-package-static-01.json",
+    "bytes": 5270,
+    "sha256": "24fac61726162179a22ba09a4793adb49d37cc84a326ac46d608ff4c908905da",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540702840",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5270",
+      "mtimeNs": "1794171597419420147",
+      "ctimeNs": "1794171597419420147"
+    }
+  },
+  "signing": {
+    "label": "install-approval-ad-hoc-sign",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "ownedProcessTreeStopped": true
+  },
+  "verification": {
+    "label": "install-approval-signature-verify",
+    "tool": "/usr/bin/codesign",
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "ownedProcessTreeStopped": true
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "55080cd8d2eb65c4b14743ba28ac512a15a4d263469eeea283fd105f2824691d",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102080798
+  },
+  "payloadUnchanged": true,
+  "containedAliases": 18845,
+  "noExternalHardlinks": true,
+  "homePreserved": true,
+  "appLaunched": false,
+  "installed": false,
+  "wholeGoalComplete": false
+}

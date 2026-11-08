@@ -1,0 +1,16 @@
+{
+  "root": "app.asar.unpacked",
+  "matched": true,
+  "seal": {
+    "schemaVersion": 1,
+    "sha256": "d87ccb6793f3bf685f0a9b9442851a17d67e7501e1736f87676011924a2ff105",
+    "files": 72,
+    "directories": 7,
+    "symlinks": 0,
+    "bytes": 24491947
+  },
+  "signedArchives": [
+    "70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9",
+    "9719a475fb2438d69072cc1e37d1f4f64dd2c0b61cde7e040eee16bc2181e83d"
+  ]
+}
