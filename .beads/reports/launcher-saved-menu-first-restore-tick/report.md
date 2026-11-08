@@ -20,3 +20,9 @@ Three inert controls exercised the emitted measurement with successful restore, 
 A separate compact trial compared retaining the opened leaf descriptor through path resolution with the current second open. Both arms used one packaged native addon, eight late checks and identical wires. State-directory opens fell from 256 to 128 and JavaScript metadata reads from 18,354 to 17,582. Seven pairs saved a median 2.20 ms after the native reads and 3.54 ms in final validation, below the preset 3 ms and 5 ms thresholds. The timing variant stays experimental. [Compact Comparison](evidence/retained-leaf-comparison.json)
 
 The replacement control exposed a distinct bug. The existing walk admitted a final directory identity that disagreed with the leaf in the observed ancestry when the directory was swapped during path resolution. The trial variant refused the replacement. The compact fixture was removed.
+
+## Directory Ownership Correction
+
+The compact trial and public restore test confirmed one finding.
+
+1. **P2, Replaced Saved-State Directory Admitted Before Reading.** The restore read 306 bytes from a substituted state directory before the later ancestry check rejected it. **7301a016** binds the final directory open to the first observed leaf. If macOS canonicalizes the path, the physical walk must also reach that identity. The public regression now reads zero bytes from the replacement and preserves both directory trees. It passes under the canonical temporary path and the macOS alias. All 215 focused tests and TypeScript passed. Parent and independent reviews applied code simplification, security and hardening, and performance optimization with zero remaining material findings. The signed timing above measures **dbc9f6dd**. [Directory Check](../../../src/user-raycast-owned-directory.ts) · [Verification](evidence/directory-ownership-verification.json)
