@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { waitFor } from './launcher-packaged-smoke.mjs'
+import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
+
+const commandManifest = Object.freeze({
+  name: 'collection-viewport-proof',
+  author: 'Fixture Author',
+  title: 'Collection Viewport Proof',
+  commands: Object.freeze([
+    Object.freeze({ name: 'show', title: 'Collection Viewport Proof', mode: 'view' }),
+  ]),
+})
+
+const commandSource = `const React = require('react')
+const api = require('@raycast/api')
+
+const rows = Array.from({ length: 96 }, (_, index) => {
+  const number = String(index + 1).padStart(3, '0')
+  return { id: 'row-' + number, title: 'Collection Row ' + number }
+})
+
+exports.default = function Command() {
+  const [selectedItemId, setSelectedItemId] = React.useState('row-063')
+  const { push } = api.useNavigation()
+  const onSelectionChange = async (id) => {
+    if (id === 'row-080') throw new Error('Proof Selection Rejected')
+    if (id === 'row-081') await new Promise(resolve => setTimeout(resolve, 700))
+    if (id === 'row-082') throw new Error('Later Selection Rejected')
+    setSelectedItemId(id === null ? undefined : id)
+  }
+  const items = rows.map(row => React.createElement(api.List.Item, {
+    id: row.id,
+    title: row.title,
+    actions: React.createElement(api.ActionPanel, null,
+      React.createElement(api.Action, {
+        title: 'Select Row 79',
+        onAction: () => setSelectedItemId('row-079'),
+      }),
+      React.createElement(api.Action, {
+        title: 'Open Detail',
+        onAction: () => push(React.createElement(api.Detail, {
+          navigationTitle: 'Collection Detail',
+          markdown: '## ' + row.title + '\\n\\nThis is an inert detail view.',
+        })),
+      }),
+    ),
+  }))
+  return React.createElement(api.List, {
+    navigationTitle: 'Collection Viewport Proof',
+    searchBarPlaceholder: 'Search Collection Rows',
+    selectedItemId,
+    onSelectionChange,
+  }, ...items)
+}
+`
+
+const digest = 'c81b92cc82a3935e49e55b6c34ffc299d423b9e0e50c41a87775056c22090db2'
+
+export function prepareCollectionViewportProof(fixture, userData) {
+  const write = (name, bytes) => writeFileSync(join(fixture, name), bytes, { mode: 0o600, flag: 'wx' })
+  write('package.json', JSON.stringify(commandManifest))
+  write('show.js', commandSource)
+  const install = new UserRaycastInstall(join(userData, 'launcher', 'user-raycast-install'))
+  const candidate = install.prepare(fixture, 'show')
+  assert.equal(candidate.extensionId, commandManifest.name)
+  assert.equal(candidate.command, 'show')
+  assert.equal(candidate.digest, digest)
+  install.approve(digest)
+  install.enable()
+  assert.equal(install.status().enabled, true)
+  const identity = { installationId: 'legacy', extensionId: candidate.extensionId, command: candidate.command, digest, sourceSeal: fingerprintMacBundle(fixture) }
+  return { fixture, identity, startupArgs: [] }
+}
+
+const resultPages = ['Items 1–64 of 96', 'Items 65–96 of 96']
+
+function readCollectionViewport() {
+  const viewport = document.querySelector('input[aria-label="Search Extension"]')?.parentElement
+  const rows = viewport?.querySelectorAll('[data-item-id][aria-selected="true"]')
+  if (rows?.length !== 1) return null
+  const [row] = rows
+  const { top, bottom } = row.getBoundingClientRect()
+  const { top: viewportTop, bottom: viewportBottom } = viewport.getBoundingClientRect()
+  return {
+    selected: row.dataset.itemId,
+    page: viewport.querySelector('nav[aria-label="Result Pages"] [role="status"]')?.textContent,
+    rows: viewport.querySelectorAll('[data-item-id]').length,
+    top, bottom, viewportTop, viewportBottom,
+    scrollTop: viewport.scrollTop,
+    scrollHeight: viewport.scrollHeight,
+    clientHeight: viewport.clientHeight,
+  }
+}
+
+export async function runCollectionViewportProof(page, { fixtures, phase, shot, activeChildren }) {
+  const { fixture, identity } = fixtures
+  const search = page.locator('#launcher-search')
+  const collectionSearch = page.getByRole('searchbox', { name: 'Search Extension', exact: true })
+  const row = id => page.locator(`[data-item-id="${id}"][aria-selected="true"]`)
+  const alert = page.getByRole('alert')
+  const collectionState = async (id, index) => {
+    const state = await waitFor(() => page.evaluate(readCollectionViewport), state => state?.selected === id && state.page === resultPages[index]
+      && state.top >= state.viewportTop - 1 && state.bottom <= state.viewportBottom + 1, 15000)
+    assert.equal(state.rows, index === 0 ? 64 : 32)
+    assert.ok(state.bottom > state.top && state.clientHeight > 0 && state.scrollHeight > state.clientHeight)
+    return state
+  }
+  const selectAction = async title => {
+    await page.getByRole('button', { name: 'Actions', exact: true }).click()
+    await page.getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: title, exact: true }).click()
+  }
+
+  phase('collection-viewport-open')
+  assert.deepEqual(activeChildren(), [])
+  await search.fill(commandManifest.title)
+  await page.locator(`[data-result-id="user-raycast:${identity.installationId}:${identity.command}"][aria-selected="true"]`).waitFor()
+  await search.press('Enter')
+  await collectionSearch.waitFor()
+  const [child] = await waitFor(activeChildren, children => children.length === 1, 15000)
+  const install = await page.evaluate(() => window.tockteamLauncher.userRaycastState())
+  assert.equal(install.selectedId, identity.installationId)
+  assert.equal(install.digest, identity.digest)
+  assert.equal(install.enabled, true)
+
+  const initialSeed = await collectionState('row-063', 0)
+  assert.ok(initialSeed.scrollTop > 0)
+  await shot('packaged-collection-viewport.png')
+  await collectionSearch.press('ArrowDown')
+  const samePage = await collectionState('row-064', 0)
+  await collectionSearch.press('ArrowDown')
+  const nextPage = await collectionState('row-065', 1)
+  assert.equal(await page.locator('[data-item-id="row-064"]').count(), 0)
+
+  phase('collection-viewport-mounted-back')
+  await selectAction('Select Row 79')
+  const changedSeed = await collectionState('row-079', 1)
+  assert.ok(changedSeed.scrollTop > 0)
+  await selectAction('Open Detail')
+  await page.getByRole('heading', { name: 'Collection Row 079', exact: true }).waitFor()
+  assert.equal(await collectionSearch.count(), 0)
+  assert.deepEqual(activeChildren(), [child])
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  const mountedBack = await collectionState('row-079', 1)
+  assert.ok(Math.abs(mountedBack.scrollTop - changedSeed.scrollTop) <= 1, 'Back restores the mounted scroll offset')
+  await shot('packaged-collection-mounted-back.png')
+
+  phase('collection-viewport-feedback-retry')
+  const firstError = alert.filter({ hasText: 'Proof Selection Rejected' })
+  await row('row-079').press('ArrowDown')
+  await firstError.waitFor()
+  const failed = { viewport: await collectionState('row-080', 1), feedback: await firstError.textContent() }
+  const retryStart = performance.now()
+  await row('row-080').press('ArrowDown')
+  await row('row-081').waitFor()
+  assert.equal(await firstError.isVisible(), true)
+  const pending = { feedback: await firstError.textContent(), observedWithinMs: performance.now() - retryStart }
+  assert.equal(pending.feedback, failed.feedback)
+  assert.ok(pending.observedWithinMs < 700, 'Read the original alert before the fixture can finish its retry')
+  await firstError.waitFor({ state: 'hidden' })
+  assert.equal(await alert.count(), 0)
+  const recovered = await collectionState('row-081', 1)
+  await shot('packaged-collection-recovered.png')
+  const laterError = alert.filter({ hasText: 'Later Selection Rejected' })
+  await row('row-081').press('ArrowDown')
+  await laterError.waitFor()
+  const laterFailure = { viewport: await collectionState('row-082', 1), feedback: await laterError.textContent() }
+  assert.deepEqual(activeChildren(), [child])
+
+  await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
+  await search.waitFor()
+  await waitFor(activeChildren, children => children.length === 0, 15000)
+  assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
+  return { children: [child], initialSeed, samePage, nextPage, changedSeed, mountedBack, failed, pending, recovered, laterFailure }
+}

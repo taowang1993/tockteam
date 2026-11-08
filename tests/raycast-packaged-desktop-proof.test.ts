@@ -81,6 +81,18 @@ test('packaged owned window close requires an exclusive direct signed proof scen
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
+test('packaged collection viewport requires an exclusive direct signed proof scene', () => {
+  assert.equal(packagedProofScene({ collectionViewportOnly: true }), 'collection-viewport')
+  assert.throws(() => packagedProofScene({ collectionViewportOnly: true, ownedWindowCloseOnly: true }), /exclusive proof scene/u)
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--collection-viewport-only', '--disposable-installed',
+    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /requires the direct private signed app/u)
+  assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+})
+
 test('packaged search fallbacks select one exclusive signed private scene', () => {
   assert.equal(packagedProofScene({ searchFallbacksOnly: true }), 'search-fallbacks')
   for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly']) {
