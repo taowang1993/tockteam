@@ -8,6 +8,7 @@ import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { digestFiles, readFiles } from '../src/user-raycast-install.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { reviewedTranslationResponses } from './user-raycast-reviewed-command-proof.mjs'
+import { captureReviewedGuardChild, createReviewedBrewMenu, createReviewedGuardTrace, reviewedGuardModes } from './raycast-reviewed-installed-guards.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const inputPins = {
@@ -37,7 +38,7 @@ export function assertReviewedInstalledPackage(pkg, asarSha256) {
   assert.equal(pkg.bundle.sha256, 'b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc')
 }
 
-export async function prepareReviewedInstalledProof(fixture, userData, app) {
+export async function prepareReviewedInstalledProof(fixture, userData, app, guardsOnly = false) {
   const { admissionReceipt } = JSON.parse(readPinned(inputPins.builds))
   const builds = admissionReceipt.results.filter(row => row.success)
   assert.equal(builds.length, 9)
@@ -78,18 +79,20 @@ export async function prepareReviewedInstalledProof(fixture, userData, app) {
       assert.deepEqual(entry.launch.arguments, [])
       const row = { folder: build.folder, id, extensionId: candidate.extensionId, command, title: entry.launch.title, mode, digest: build.digest }
       rows.push(row)
-      if (!viewChecks.has(build.folder + '/' + command)) continue
-      assert.equal(mode, 'view')
-      const preferences = build.folder === 'google-translate' ? { autoInput: false, langFrom: 'en', lang1: 'zh-CN', lang2: 'fr', proxy: '' }
-        : build.folder === 'visual-studio-code-recent-projects' ? { showGitBranch: false, terminalApp: '' } : undefined
+      const key = build.folder + '/' + command
+      if (!(guardsOnly ? reviewedGuardModes : viewChecks).has(key)) continue
+      assert.equal(mode, guardsOnly ? reviewedGuardModes.get(key) : 'view')
+      const preferences = !guardsOnly && (build.folder === 'google-translate' ? { autoInput: false, langFrom: 'en', lang1: 'zh-CN', lang2: 'fr', proxy: '' }
+        : build.folder === 'visual-studio-code-recent-projects' ? { showGitBranch: false, terminalApp: '' } : undefined)
       if (preferences) install.updatePreferences(command, build.digest, install.preferences(command, build.digest).revision, preferences)
-      const processes = [{ method: 'execSync', file: 'brew --prefix', args: [], stdout: join(fixture, 'fixture-brew') + '\n' }]
-      if (build.folder === 'google-chrome') processes.push(...chrome.slice(1).map(item => item.function === 'getOpenTabs'
+      const processes = guardsOnly ? [] : [{ method: 'execSync', file: 'brew --prefix', args: [], stdout: join(fixture, 'fixture-brew') + '\n' }]
+      if (!guardsOnly && build.folder === 'google-chrome') processes.push(...chrome.slice(1).map(item => item.function === 'getOpenTabs'
         ? { ...item, stdout: 'Fixture Tab~~~https://fixture.invalid/~~~~~~1~~~1\n' } : item))
       if (build.folder === 'kill-process') processes.push({ method: 'execFile', file: 'ps', args: ['-eo', 'pid,ppid,pcpu,rss,comm'], stdout: 'PID PPID %CPU RSS COMM\n900001 1 0.0 64 FixtureProcess\n' })
       const preload = join(fixture, build.folder + '.cjs')
       const config = { row, fixture, runtime: controls[0].path, processes,
-        httpResponses: build.folder === 'google-translate' ? reviewedTranslationResponses() : undefined, vscodeProduct }
+        brewService: key === 'brew/services-menu',
+        httpResponses: !guardsOnly && build.folder === 'google-translate' ? reviewedTranslationResponses() : undefined, vscodeProduct }
       const source = `(${installReviewedChildControl.toString()})(${JSON.stringify(config)})\n`
       save(preload, source)
       targets.push({ ...row, files: build.files, preload, sha256: hash(source) })
@@ -97,8 +100,9 @@ export async function prepareReviewedInstalledProof(fixture, userData, app) {
   }
   assert.equal(new Set(rows.map(row => row.id)).size, 9)
   assert.equal(rows.length, 12)
-  assert.equal(targets.length, viewChecks.size)
+  assert.equal(targets.length, (guardsOnly ? reviewedGuardModes : viewChecks).size)
   const plan = { targets, controls, node: join(app, 'Contents/Resources/node-runtime/bin/node'), temporary: join(userData, 'tmp') }
+  if (guardsOnly) plan.guards = { fixture, native: join(app, 'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node') }
   return { rows, plan, fixture, inputs: { ...inputPins, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })) } }
 }
 
@@ -111,6 +115,17 @@ function installReviewedChildControl(config) {
   assert.equal(process.env.TOCKTEAM_USER_RAYCAST_ID, row.extensionId)
   assert.equal(process.env.TOCKTEAM_USER_RAYCAST_COMMAND, row.command)
   assert.equal(process.env.TOCKTEAM_USER_RAYCAST_MODE, row.mode)
+  if (config.brewService) {
+    const prefix = path.join(workspace, 'fixture-brew'), brew = path.join(prefix, 'bin/brew')
+    processes.push(
+      { method: 'execSync', file: 'brew --prefix', args: [], stdout: prefix + '\n' },
+      { method: 'execSync', file: `"${brew}" --cache`, args: [], stdout: path.join(workspace, 'fixture-brew-cache') + '\n' },
+      { method: 'exec', file: brew + ' services list --json', args: [], stdout: JSON.stringify([
+        { name: 'fixture-service', status: 'stopped', user: null, file: path.join(workspace, 'fixture-service.plist'), exit_code: null },
+      ]) },
+      { method: 'exec', file: brew + ' services start fixture-service', args: [], stdout: '' },
+    )
+  }
   require(runtime).installControlledRuntime({ journal: path.join(fixture, `controls-${process.pid}.jsonl`), processes, httpResponses })
   if (row.folder === 'visual-studio-code-recent-projects') {
     assert.ok(!fs.existsSync(config.vscodeProduct), 'Uncontrolled installed product metadata')
@@ -133,7 +148,8 @@ export function reviewedInstalledSpawnArgs(plan, file, args, options) {
   const hash = bytes => process.getBuiltinModule('node:crypto').createHash('sha256').update(bytes).digest('hex')
   const target = plan.targets.find(row => row.extensionId === env?.TOCKTEAM_USER_RAYCAST_ID
     && row.command === env.TOCKTEAM_USER_RAYCAST_COMMAND && row.mode === env.TOCKTEAM_USER_RAYCAST_MODE)
-  assert.ok(target, 'Reviewed installed command is outside the authorized view matrix')
+  assert.ok(target, plan.guards ? 'Reviewed installed command is outside the authorized guard matrix'
+    : 'Reviewed installed command is outside the authorized view matrix')
   assert.equal(file, plan.node)
   assert.ok(Array.isArray(args) && options?.detached === true && !options.shell && !env.NODE_OPTIONS && !env.NODE_PATH)
   const workspace = options.cwd
@@ -163,18 +179,46 @@ export function reviewedInstalledSpawnArgs(plan, file, args, options) {
   return ['--require', target.preload, ...args]
 }
 
-function armReviewedInstalledSpawn(chooseArgs, plan, receipt) {
+function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTrace, createBrewMenu) {
   const child = process.getBuiltinModule('node:child_process'), original = child.spawn
+  const fs = process.getBuiltinModule('node:fs')
+  const started = new Set()
+  let brewAdmitted = false, menuCreated = false
+  if (plan.guards) {
+    const assert = process.getBuiltinModule('node:assert/strict'), path = process.getBuiltinModule('node:path')
+    const dlopen = process.dlopen
+    process.dlopen = function reviewedMenuDlopen(module, filename) {
+      if (path.basename(filename) !== 'menu-native.node') return Reflect.apply(dlopen, this, arguments)
+      assert.equal(filename, plan.guards.native)
+      module.exports = { abiVersion: 6, create(click) {
+        assert.ok(brewAdmitted && !menuCreated, 'Only the reviewed Brew child can create the inert menu')
+        menuCreated = true
+        const file = path.join(plan.guards.fixture, 'brew-menu.jsonl')
+        fs.writeFileSync(file, '', { flag: 'wx', mode: 0o600 })
+        return createBrewMenu(click, entry => fs.appendFileSync(file, JSON.stringify(entry) + '\n'))
+      } }
+    }
+  }
   child.spawn = function reviewedInstalledSpawn(file, args, options) {
     const controlled = chooseArgs(plan, file, args, options)
-    return controlled === args ? Reflect.apply(original, this, arguments) : original.call(this, file, controlled, options)
+    if (controlled === args) return Reflect.apply(original, this, arguments)
+    if (!plan.guards) return original.call(this, file, controlled, options)
+    const assert = process.getBuiltinModule('node:assert/strict')
+    const target = plan.targets.find(row => row.preload === controlled[1])
+    assert.ok(target && !started.has(target.preload), 'Reviewed command was already admitted')
+    started.add(target.preload)
+    const actual = original.call(this, file, controlled, options)
+    capture(actual, target, options, plan.guards.fixture, createTrace)
+    brewAdmitted = target.folder === 'brew' && target.command === 'services-menu'
+    return actual
   }
   process.getBuiltinModule('node:module').syncBuiltinESMExports()
-  process.getBuiltinModule('node:fs').writeFileSync(receipt, JSON.stringify({ pid: process.pid }), { flag: 'wx', mode: 0o600 })
+  fs.writeFileSync(receipt, JSON.stringify({ pid: process.pid }), { flag: 'wx', mode: 0o600 })
 }
 
 export function reviewedInstalledBeforeEntry({ plan, fixture }) {
-  return `(${armReviewedInstalledSpawn.toString()})(${reviewedInstalledSpawnArgs.toString()},${JSON.stringify(plan)},${JSON.stringify(join(fixture, 'armed.json'))});`
+  const guardHooks = plan.guards ? ',' + [captureReviewedGuardChild, createReviewedGuardTrace, createReviewedBrewMenu].map(hook => hook.toString()).join(',') : ''
+  return `(${armReviewedInstalledSpawn.toString()})(${reviewedInstalledSpawnArgs.toString()},${JSON.stringify(plan)},${JSON.stringify(join(fixture, 'armed.json'))}${guardHooks});`
 }
 
 export function reviewedUnexpectedDenials(row, pid, events) {

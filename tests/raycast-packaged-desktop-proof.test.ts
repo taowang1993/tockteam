@@ -108,7 +108,7 @@ test('packaged bundled installed scene is exclusive and requires disposable sing
 
 test('packaged reviewed installed view is an exclusive scene', () => {
   assert.equal(packagedProofScene({ reviewedInstalledOnly: true }), 'reviewed-installed')
-  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly', 'coldCommandLinkOnly', 'warmCommandLinkOnly', 'dateControlsOnly']) {
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly', 'reviewedInstalledGuardsOnly', 'coldCommandLinkOnly', 'warmCommandLinkOnly', 'dateControlsOnly']) {
     assert.throws(() => packagedProofScene({ reviewedInstalledOnly: true, [other]: true }), /one.*scene|exclusive/iu)
   }
 })
@@ -132,6 +132,36 @@ test('packaged reviewed installed view flags are gated before package access', (
   }
   assertRefusedBeforePackage(['--reviewed-installed-only', '--disposable-installed', '--single-install'], /Requires separate reviewed runtime approval/u)
   assertRefusedBeforePackage(['--reviewed-runtime-approved'], /--reviewed-runtime-approved requires --reviewed-installed-only/u)
+})
+
+test('packaged reviewed installed guard scene is exclusive', () => {
+  assert.equal(packagedProofScene({ reviewedInstalledGuardsOnly: true }), 'reviewed-installed-guards')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly', 'reviewedInstalledOnly', 'coldCommandLinkOnly', 'warmCommandLinkOnly', 'dateControlsOnly']) {
+    assert.throws(() => packagedProofScene({ reviewedInstalledGuardsOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+})
+
+test('packaged reviewed installed guard flags require disposable single-install and runtime approval', () => {
+  if (process.platform !== 'darwin') return
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  const assertRefusedBeforePackage = (args: string[], message: RegExp) => {
+    const result = run(...args)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, message)
+    assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+    return result.stderr
+  }
+
+  for (const args of [
+    ['--reviewed-installed-guards-only'],
+    ['--reviewed-installed-guards-only', '--disposable-installed'],
+  ]) {
+    assertRefusedBeforePackage(args, /Reviewed command verification requires --disposable-installed and --single-install/u)
+  }
+  assertRefusedBeforePackage(['--reviewed-installed-guards-only', '--disposable-installed', '--single-install'], /Requires separate reviewed runtime approval/u)
+  const misplacedApproval = assertRefusedBeforePackage(['--reviewed-runtime-approved'], /--reviewed-runtime-approved requires --reviewed-installed-only/u)
+  assert.match(misplacedApproval, /--reviewed-installed-guards-only/u)
 })
 
 test('reviewed installed spawn requires the exact owned view snapshot and preload', t => {
