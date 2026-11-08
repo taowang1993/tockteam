@@ -9,12 +9,12 @@ import { isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments } from '../
 import { isTockTutorProtocol, parseSingleInstanceProtocolUrls } from '../src/desktop-native-policy.ts'
 import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE } from '../src/launcher-proof-mode.ts'
 
-function ingress(coldCommandLink?: { url: string }, warmCommandLink?: { url: string; role: 'receiver' | 'sender' }) {
+function ingress(coldCommandLink?: { url: string }, warmCommandLink?: { url: string; role: 'receiver' | 'sender' }, openUrlCommandLink?: { url: string }) {
   const offered: unknown[] = [], paths: string[] = [], protocols: string[] = [], calls: string[] = []
   const context = { isTockTutorProtocol, parseSingleInstanceProtocolUrls, isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments,
     userRaycastLinks: { offer: (value: unknown) => { offered.push(value); return true }, flush: async () => { calls.push('links-flush') } },
     queuedPaths: paths, queuedProtocolUrls: protocols, launcherLifecycle: undefined, quitting: false,
-    launcherProofMode: { coldCommandLink, warmCommandLink },
+    launcherProofMode: { coldCommandLink, warmCommandLink, openUrlCommandLink },
     launcherToggleQueue: { capture: () => { calls.push('toggle') } },
     app: { isPackaged: true, isReady: () => false, on: (name: string, _listener: unknown) => { calls.push('on:' + name) } }, runtimeUrl: undefined,
     buildMenu() {}, createWindow: () => ({}), assignMainWindow() {}, showSplash: async () => {},
@@ -107,6 +107,22 @@ test('the private warm proof admits only its offline fixture from a second insta
   assert.deepEqual(f.offered, [url])
   assert.deepEqual(f.paths, [])
   assert.deepEqual(f.protocols, [])
+  assert.equal(f.calls.includes('activate'), false)
+})
+
+test('the private open-url proof admits only the exact fixture through its own app listener', async () => {
+  const fixture = LAUNCHER_COLD_COMMAND_LINK_FIXTURE, f = ingress(undefined, undefined, fixture)
+  Object.assign(f.context, { process: { argv: ['Electron', fixture.url] }, userRaycastLinksReady: false })
+  const source = '(async () => {\n' + commandLinkMainBinding('captureUserRaycastDeepLinks') + '\n' + commandLinkBootstrapSection('startup') + '\n})()'
+  await runInNewContext(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, f.context)
+  f.callback('second-instance')({}, ['Electron', fixture.url, '/foreign-vault'], '/', { tockTeamCommandUrls: [fixture.url] })
+  let prevented = 0
+  const onUrl = f.callback('open-url'), event = { preventDefault: () => { prevented++ } }
+  for (const url of [fixture.url.replace('/target?', '/show?'), 'tocktutor://open?vault=Notes', fixture.url]) onUrl(event, url)
+  f.callback('open-file')(event, '/foreign-vault')
+  assert.equal(prevented, 4)
+  assert.deepEqual(f.offered, [fixture.url])
+  assert.deepEqual(f.paths, []); assert.deepEqual(f.protocols, [])
   assert.equal(f.calls.includes('activate'), false)
 })
 

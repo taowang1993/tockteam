@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
+import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG, LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { commandOwnerCommands, commandOwnerManifest } from './user-raycast-command-owner-proof.mjs'
 import { waitFor } from './launcher-packaged-smoke.mjs'
@@ -41,6 +41,27 @@ export function prepareColdCommandLinkProof(fixture, userData) {
 
 export function prepareWarmCommandLinkProof(fixture, userData) {
   return { ...prepareColdCommandLinkProof(fixture, userData), startupArgs: [LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG] }
+}
+
+export function prepareOpenUrlCommandLinkProof(fixture, userData) {
+  return { ...prepareColdCommandLinkProof(fixture, userData), startupArgs: [LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG] }
+}
+
+// Serialized into the authenticated Main inspector. Electron's own event reaches the registered product listener.
+export function emitPackagedOpenUrlCommandLink(flag, url) {
+  const assert = process.getBuiltinModule('node:assert/strict')
+  assert.ok(process.platform === 'darwin' && process.type === 'browser' && process.versions.electron, 'Requires macOS Electron Main')
+  const { app } = process.getBuiltinModule('node:module').createRequire(process.execPath)('electron')
+  assert.ok(app.isPackaged && app.isReady() && process.argv.includes(flag), 'Requires the packaged open-url proof receiver')
+  assert.equal(app.listenerCount('open-url'), 1)
+  let prevented = 0
+  assert.equal(app.emit('open-url', { preventDefault: () => { prevented++ } }, url), true)
+  assert.equal(prevented, 1)
+  return { succeeded: true, pid: process.pid, executable: process.execPath, ingress: 'open-url', url, prevented }
+}
+
+export function runOpenUrlCommandLinkProof(page, options) {
+  return runCommandLinkProof(page, options, 'open-url-command-link')
 }
 
 export function runWarmCommandLinkProof(page, options) {

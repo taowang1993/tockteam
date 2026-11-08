@@ -122,6 +122,23 @@ test('warm command-link proof is a profile-scoped receiver or the exact fixture 
   }
 })
 
+test('app-owned open-url command-link proof is a private receiver with no launch payload', () => {
+  const flag = '--tockteam-launcher-open-url-command-link-proof'
+  const fixture = LAUNCHER_COLD_COMMAND_LINK_FIXTURE
+  const options = { ...base, argv: [...base.argv, flag], explicitUserDataDir: true }
+  const proof = resolveLauncherProofMode(options)
+  assert.deepEqual(proof.openUrlCommandLink, { ...fixture, intent: parseUserRaycastDeepLink(fixture.url) })
+  assert.equal(proof.inactive, true)
+  for (const patch of [{ argv: ['electron', flag] }, { explicitUserDataDir: false }, { ipcConnected: false },
+    { denyEffectsRequested: false }, { nonce: undefined }, { inactiveRequested: false }]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, ...patch }), /proof/u)
+  }
+  for (const extra of [fixture.url, '--toggle', '/foreign-vault', 'tocktutor://open?vault=Notes',
+    '--tockteam-launcher-cold-command-link-proof', LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, argv: [...options.argv, extra] }), /proof|select one/u)
+  }
+})
+
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {
   const main = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
   const packaged = await readFile(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url), 'utf8')

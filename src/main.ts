@@ -747,8 +747,8 @@ const userRaycastLinks = new UserRaycastDeepLinkQueue({
 
 function captureUserRaycastDeepLinks(argv: readonly string[], additionalData: unknown, ingress: 'startup' | 'second-instance' | 'open-url'): boolean {
   const urls = userRaycastDeepLinkArguments(argv, additionalData)
-  const proof = launcherProofMode.coldCommandLink ?? launcherProofMode.warmCommandLink
-  const proofIngress = launcherProofMode.warmCommandLink ? 'second-instance' : 'startup'
+  const proof = launcherProofMode.coldCommandLink ?? launcherProofMode.warmCommandLink ?? launcherProofMode.openUrlCommandLink
+  const proofIngress = launcherProofMode.openUrlCommandLink ? 'open-url' : launcherProofMode.warmCommandLink ? 'second-instance' : 'startup'
   if (!quitting) for (const url of urls) {
     if (!proof || (ingress === proofIngress && url === proof.url)) userRaycastLinks.offer(url)
   }
@@ -776,7 +776,8 @@ async function showUserRaycastDeepLinkFailure(signal: AbortSignal, background = 
 async function openUserRaycastDeepLink(intent: UserRaycastCommandLaunch, signal: AbortSignal): Promise<void> {
   const catalog = userRaycastCatalog, commandOwner = userRaycast, controller = launcherController, selection = userRaycastSelection
   if (!catalog || !commandOwner || !controller || !selection) throw new UserRaycastCommandLaunchError('unavailable')
-  const proof = trustedRaycastDenyEffectsProofEnabled ? launcherProofMode.coldCommandLink ?? launcherProofMode.warmCommandLink : undefined
+  const proof = trustedRaycastDenyEffectsProofEnabled
+    ? launcherProofMode.coldCommandLink ?? launcherProofMode.warmCommandLink ?? launcherProofMode.openUrlCommandLink : undefined
   const proofIntent = proof !== undefined && JSON.stringify(intent) === JSON.stringify(proof.intent)
   const available = () => !quitting && !signal.aborted && (!trustedRaycastDenyEffectsProofEnabled || proofIntent)
     && userRaycastCatalog === catalog && userRaycast === commandOwner && launcherController === controller && userRaycastSelection === selection
@@ -5673,6 +5674,7 @@ async function bootstrap(): Promise<void> {
     return
   }
   app.on('second-instance', (_event, argv, _workingDirectory, additionalData) => {
+    if (launcherProofMode.openUrlCommandLink) return
     const toggle = argv.includes('--toggle')
     const arguments_ = argv.slice(app.isPackaged ? 1 : 2).filter(argument => !argument.startsWith('-') && argument !== '--toggle')
     const protocolUrls = parseSingleInstanceProtocolUrls(arguments_, additionalData)
@@ -5695,11 +5697,13 @@ async function bootstrap(): Promise<void> {
   app.on('open-url', (event, url) => {
     event.preventDefault()
     if (isUserRaycastDeepLinkProtocol(url)) { captureUserRaycastDeepLinks([url], undefined, 'open-url'); return }
+    if (launcherProofMode.openUrlCommandLink) return
     if (isTockTutorProtocol(url)) queuedProtocolUrls.push(url)
     if (app.isReady() && runtimeUrl !== undefined) flushQueuedProtocols()
   })
   app.on('open-file', (event, path) => {
     event.preventDefault()
+    if (launcherProofMode.openUrlCommandLink) return
     queuedPaths.push(path)
     if (app.isReady()) flushQueuedPaths()
   })

@@ -203,6 +203,19 @@ test('packaged warm command links select one exclusive signed private scene', ()
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
+test('packaged open-url command links select one exclusive signed private scene', () => {
+  assert.equal(packagedProofScene({ openUrlCommandLinkOnly: true }), 'open-url-command-link')
+  for (const other of ['coldCommandLinkOnly', 'warmCommandLinkOnly', 'reviewedInstalledOnly', 'storageOnly']) {
+    assert.throws(() => packagedProofScene({ openUrlCommandLinkOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--open-url-command-link-only', '--disposable-installed',
+    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /Open URL command link requires the direct private signed app/u)
+})
+
 test('packaged date controls select an exclusive signed private scene', () => {
   assert.equal(packagedProofScene({ dateControlsOnly: true }), 'date-controls')
   for (const other of ['coldCommandLinkOnly', 'warmCommandLinkOnly', 'backgroundRefreshOnly', 'bundledInstalledOnly']) {

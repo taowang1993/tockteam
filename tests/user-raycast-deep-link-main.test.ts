@@ -24,7 +24,7 @@ function harness(options: {
   registered?: boolean
   initialWindowPresent?: boolean
   startError?: Error
-  coldCommandLink?: LauncherColdCommandLinkProof
+  proof?: { mode: 'coldCommandLink' | 'openUrlCommandLink'; fixture: LauncherColdCommandLinkProof }
 } = {}) {
   const calls: string[] = [], launches: unknown[][] = [], dialogs: Record<string, unknown>[] = []
   const state = { generation: 3, busy: false, preferencesOpen: false, sourceBusy: false, destroyed: false, visible: true, focused: true, reviewCount: 0, windowPresent: options.initialWindowPresent ?? true }
@@ -33,8 +33,8 @@ function harness(options: {
     isVisible: () => state.visible, isFocused: () => state.focused }
   const target = { installationId: 'legacy', install, command: 'run', digest: 'a'.repeat(64), mode: options.mode ?? 'view', input: options.input ?? { launchType: 'userInitiated' } }
   let holds = 0
-  const context = { UserRaycastCommandLaunchError, quitting: false, trustedRaycastDenyEffectsProofEnabled: options.coldCommandLink !== undefined,
-    launcherProofMode: { coldCommandLink: options.coldCommandLink },
+  const context = { UserRaycastCommandLaunchError, quitting: false, trustedRaycastDenyEffectsProofEnabled: options.proof !== undefined,
+    launcherProofMode: options.proof ? { [options.proof.mode]: options.proof.fixture } : {},
     userRaycastSelection: { get busy() { return state.busy }, get preferencesOpen() { return state.preferencesOpen } },
     get userRaycastSourceBusy() { return state.sourceBusy },
     userRaycast: { startInstalledCommand: async (...args: unknown[]) => { calls.push('start'); launches.push(args); if (options.startError) throw options.startError } },
@@ -53,11 +53,10 @@ function harness(options: {
   return { calls, launches, dialogs, context, state, install, window, target, get holds() { return holds }, open: mainOpen(context) }
 }
 
-test('private command-link dispatch admits only the pinned fixture intent and installed view', async () => {
+for (const mode of ['coldCommandLink', 'openUrlCommandLink'] as const) test(`private ${mode} dispatch admits only the pinned fixture intent and installed view`, async () => {
   const fixture = LAUNCHER_COLD_COMMAND_LINK_FIXTURE, intent = parseUserRaycastDeepLink(fixture.url)!
-  const coldCommandLink = { ...fixture, intent }
   const prepare = () => {
-    const f = harness({ coldCommandLink })
+    const f = harness({ proof: { mode, fixture: { ...fixture, intent } } })
     Object.assign(f.target, { installationId: fixture.installationId, digest: fixture.digest, command: intent.name })
     return f
   }
