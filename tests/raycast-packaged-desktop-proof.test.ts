@@ -164,6 +164,36 @@ test('packaged reviewed installed guard flags require disposable single-install 
   assert.match(misplacedApproval, /--reviewed-installed-guards-only/u)
 })
 
+test('packaged reviewed installed color menu scene is exclusive', () => {
+  assert.equal(packagedProofScene({ reviewedInstalledColorMenuOnly: true }), 'reviewed-installed-color-menu')
+  for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly', 'noViewLifecycleOnly', 'bundledInstalledOnly', 'reviewedInstalledOnly', 'reviewedInstalledGuardsOnly', 'coldCommandLinkOnly', 'warmCommandLinkOnly', 'openUrlCommandLinkOnly', 'dateControlsOnly']) {
+    assert.throws(() => packagedProofScene({ reviewedInstalledColorMenuOnly: true, [other]: true }), /one.*scene|exclusive/iu)
+  }
+})
+
+test('packaged reviewed installed color menu flags require disposable single-install and runtime approval', () => {
+  if (process.platform !== 'darwin') return
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  const assertRefusedBeforePackage = (args: string[], message: RegExp) => {
+    const result = run(...args)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, message)
+    assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+    return result.stderr
+  }
+
+  for (const args of [
+    ['--reviewed-installed-color-menu-only'],
+    ['--reviewed-installed-color-menu-only', '--disposable-installed'],
+  ]) {
+    assertRefusedBeforePackage(args, /Reviewed command verification requires --disposable-installed and --single-install/u)
+  }
+  assertRefusedBeforePackage(['--reviewed-installed-color-menu-only', '--disposable-installed', '--single-install'], /Requires separate reviewed runtime approval/u)
+  const misplacedApproval = assertRefusedBeforePackage(['--reviewed-runtime-approved'], /--reviewed-runtime-approved requires --reviewed-installed-only/u)
+  assert.match(misplacedApproval, /--reviewed-installed-color-menu-only/u)
+})
+
 test('reviewed installed spawn requires the exact owned view snapshot and preload', t => {
   const f = privateMacFixture(t)
   const temporary = realpathSync(f.root), workspace = join(temporary, 'tockteam-user-raycast-Abc123')

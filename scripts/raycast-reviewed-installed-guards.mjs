@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { waitFor } from './launcher-packaged-smoke.mjs'
+import { reviewedColorKey } from './raycast-reviewed-installed-color-menu.mjs'
 
 const brewKey = 'brew/services-menu'
 export const reviewedGuardModes = new Map([
@@ -18,7 +19,7 @@ export const reviewedGuardModes = new Map([
 export function createReviewedGuardTrace(identity, note) {
   const assert = process.getBuiltinModule('node:assert/strict')
   const pending = { main: '', child: '' }
-  let count = 0
+  let count = 0, colorAction, colorRequest
   return {
     read(direction, chunk) {
       assert.ok(Object.hasOwn(pending, direction))
@@ -29,15 +30,36 @@ export function createReviewedGuardTrace(identity, note) {
       for (const line of lines) {
         assert.ok(++count <= 128, 'Too many reviewed command frames')
         const frame = JSON.parse(line)
-        assert.ok(frame.sessionId === identity.sessionId && (frame.extensionId === identity.extensionId
-          || direction === 'main' && frame.extensionId === undefined), 'Reviewed frame identity differs from the spawned child')
-        assert.equal(typeof frame.type, 'string')
-        const { type, requestId, eventId, succeeded } = frame
+        const { type, requestId, eventId, revision, succeeded } = frame
+        assert.equal(typeof type, 'string')
+        if (direction === 'main' && type === 'native-result' && identity.fixtureColor) {
+          assert.ok(colorRequest && requestId === colorRequest.requestId && eventId === colorRequest.eventId
+            && revision === colorRequest.revision && frame.extensionId === undefined && frame.sessionId === undefined,
+          'The clipboard reply does not match the owned color request')
+          colorRequest = undefined
+        } else {
+          assert.ok(frame.sessionId === identity.sessionId && (frame.extensionId === identity.extensionId
+            || direction === 'main' && frame.extensionId === undefined), 'Reviewed frame identity differs from the spawned child')
+        }
         const entry = { direction, type }
         if (typeof requestId === 'string') entry.requestId = requestId.slice(0, 128)
         if (typeof eventId === 'string') entry.eventId = eventId.slice(0, 128)
         if (typeof succeeded === 'boolean') entry.succeeded = succeeded
-        if (type === 'event') entry.kind = frame.kind === 'menuAction' ? 'menuAction' : 'other'
+        if (type === 'event') entry.kind = frame.kind === 'menuAction' || frame.kind === 'action' ? frame.kind : 'other'
+        if (identity.fixtureColor && direction === 'main' && type === 'event' && frame.kind === 'action') {
+          assert.ok(typeof eventId === 'string' && Number.isSafeInteger(revision) && !colorAction)
+          colorAction = { eventId, revision }
+          entry.revision = revision
+        }
+        if (identity.fixtureColor && direction === 'child' && type === 'native') {
+          assert.ok(colorAction && eventId === colorAction.eventId && revision === colorAction.revision
+            && typeof requestId === 'string' && /^native-[1-9]\d*$/u.test(requestId) && !colorRequest, 'Unowned Color Picker effect request')
+          colorRequest = { requestId, eventId, revision }
+          entry.kind = frame.kind === 'copy' ? 'copy' : 'other'
+          entry.fixtureMatches = entry.kind === 'copy' && frame.text === identity.fixtureColor
+          entry.revision = revision
+        }
+        if (identity.fixtureColor && type === 'native-result') entry.revision = revision
         if (type === 'oauth-credentials') {
           const kind = frame.request?.kind
           entry.kind = kind === 'registration' || kind === 'get' ? kind : 'other'
@@ -47,7 +69,10 @@ export function createReviewedGuardTrace(identity, note) {
         note(entry)
       }
     },
-    finish() { assert.deepEqual(pending, { main: '', child: '' }, 'Reviewed protocol ended on a partial frame') },
+    finish() {
+      assert.deepEqual(pending, { main: '', child: '' }, 'Reviewed protocol ended on a partial frame')
+      assert.equal(colorRequest, undefined, 'The owned color request did not receive its reply')
+    },
   }
 }
 
@@ -87,7 +112,7 @@ export function createReviewedBrewMenu(click, note) {
   }
 }
 
-export function captureReviewedGuardChild(child, target, options, fixture, createTrace) {
+export function captureReviewedGuardChild(child, target, options, fixture, createTrace, fixtureColor) {
   const assert = process.getBuiltinModule('node:assert/strict')
   const fs = process.getBuiltinModule('node:fs')
   const { join } = process.getBuiltinModule('node:path')
@@ -98,7 +123,7 @@ export function captureReviewedGuardChild(child, target, options, fixture, creat
   fs.writeFileSync(journal, JSON.stringify({ type: 'birth', key: target.folder + '/' + target.command,
     pid: child.pid, parent: process.pid, sessionId, workspace: options.cwd }) + '\n', { flag: 'wx', mode: 0o600 })
   const note = entry => fs.appendFileSync(journal, JSON.stringify(entry) + '\n')
-  const trace = createTrace({ sessionId, extensionId: target.extensionId }, note)
+  const trace = createTrace({ sessionId, extensionId: target.extensionId, fixtureColor }, note)
   let traceFailed = false
   const observe = run => {
     if (traceFailed) return
@@ -123,7 +148,7 @@ export function captureReviewedGuardChild(child, target, options, fixture, creat
 }
 
 export function verifyReviewedGuardTrace(key, frames) {
-  const mode = reviewedGuardModes.get(key)
+  const mode = key === reviewedColorKey ? 'menu-bar' : reviewedGuardModes.get(key)
   assert.ok(mode, 'Unknown reviewed command ' + key)
   const find = (direction, type, match = () => true) => frames.find(frame => frame.direction === direction && frame.type === type && match(frame))
   const exchange = (requestType, responseType, match, denial) => {
@@ -138,6 +163,19 @@ export function verifyReviewedGuardTrace(key, frames) {
     return { request, response }
   }
   const ready = find('child', 'ready')
+  if (key === reviewedColorKey) {
+    const action = find('main', 'event', frame => frame.kind === 'action')
+    const copy = exchange('native', 'native-result', frame => frame.kind === 'copy' && frame.fixtureMatches === true
+      && frame.eventId === action?.eventId && frame.revision === action.revision, 'Copy is unavailable for this owner')
+    assert.equal(copy.response.eventId, copy.request.eventId)
+    assert.equal(copy.response.revision, copy.request.revision)
+    assert.deepEqual(frames.filter(frame => frame.direction === 'child' && frame.type === 'native'), [copy.request])
+    const outcome = find('child', 'outcome', frame => frame.eventId === action?.eventId && frame.succeeded === false)
+    assert.ok(ready && action && outcome && frames.indexOf(action) > frames.indexOf(ready)
+      && frames.indexOf(copy.request) > frames.indexOf(action) && frames.indexOf(outcome) > frames.indexOf(copy.response))
+    assert.equal(outcome.message, 'Error: Copy is unavailable for this owner')
+    return { kind: 'saved-color-copy-refused', action, copy, outcome }
+  }
   if (key === brewKey) {
     const action = find('main', 'event', frame => frame.kind === 'menuAction')
     const hud = exchange('hud-presentation', 'hud-result', frame => frame.title === 'Started fixture-service')
@@ -176,6 +214,7 @@ export function verifyReviewedGuardTrace(key, frames) {
 
 const readLines = path => readFileSync(path, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line))
 const targetKey = row => row.folder + '/' + row.command
+const guardKeys = plan => plan.guards.color ? [reviewedColorKey] : [...reviewedGuardModes.keys()]
 
 export async function runReviewedInstalledGuards(page, { fixtures, record, phase, observeChildren, appPid }) {
   const { rows, plan, fixture } = fixtures
@@ -185,7 +224,8 @@ export async function runReviewedInstalledGuards(page, { fixtures, record, phase
   const back = page.getByRole('button', { name: 'Back to Search', exact: true })
   const inputs = page.locator('[data-launcher-command-inputs]')
   const started = () => readdirSync(fixture).filter(name => /^main-\d+\.jsonl$/u.test(name)).sort()
-  for (const key of reviewedGuardModes.keys()) {
+  for (const key of guardKeys(plan)) {
+    const fixtureMenu = key === brewKey || key === reviewedColorKey
     const row = rows.find(row => targetKey(row) === key)
     assert.ok(plan.targets.some(target => targetKey(target) === key && target.digest === row.digest))
     const run = { row }
@@ -216,7 +256,7 @@ export async function runReviewedInstalledGuards(page, { fixtures, record, phase
     }
     const path = join(fixture, journal)
     const frames = await waitFor(() => readLines(path), entries => entries.some(entry => entry.type === 'trace-error'
-      || entry.type === 'close' || key === brewKey && entry.type === 'outcome'), 15000)
+      || entry.type === 'close' || fixtureMenu && entry.type === 'outcome'), 15000)
     run.frames = frames
     const [birth] = frames
     assert.equal(birth.type, 'birth')
@@ -230,8 +270,8 @@ export async function runReviewedInstalledGuards(page, { fixtures, record, phase
     assert.deepEqual(run.receipt, { row, workspace: birth.workspace, pid: birth.pid })
     run.controls = readLines(join(fixture, `controls-${birth.pid}.jsonl`))
     assert.ok(run.controls.every(entry => entry.pid === birth.pid && entry.allowed === true && entry.kind === 'process'))
-    if (key !== brewKey) {
-      assert.deepEqual(run.controls, [], key + ' must stop before process or network calls')
+    if (key !== brewKey) assert.deepEqual(run.controls, [], key + ' must stop before process or network calls')
+    if (!fixtureMenu) {
       if (await back.isVisible()) await back.click()
       await search.waitFor()
       await waitFor(observeChildren, children => children.length === 0, 10000)
@@ -240,8 +280,8 @@ export async function runReviewedInstalledGuards(page, { fixtures, record, phase
 }
 
 export function finishReviewedInstalledGuards(fixtures, record, witnesses) {
-  assert.equal(record.runs.length, reviewedGuardModes.size)
-  const { fixture } = fixtures
+  const { fixture, plan } = fixtures
+  assert.deepEqual(record.runs.map(run => targetKey(run.row)), guardKeys(plan))
   for (const run of record.runs) {
     const frames = readLines(join(fixture, `main-${run.pid}.jsonl`))
     assert.deepEqual(frames.filter(frame => frame.type === 'trace-error'), [])
@@ -255,6 +295,20 @@ export function finishReviewedInstalledGuards(fixtures, record, witnesses) {
   const receipts = readdirSync(fixture).filter(name => /^main-\d+\.jsonl$/u.test(name)).sort()
   assert.deepEqual(receipts, record.runs.map(run => `main-${run.pid}.jsonl`).sort())
   record.childWitnesses = witnesses
+  if (plan.guards.color) {
+    const { color } = plan.guards.color
+    record.colorMenu = readLines(join(fixture, 'color-menu.jsonl'))
+    const menuTypes = record.colorMenu.map(entry => entry.type)
+    assert.deepEqual(menuTypes.filter(type => type !== 'projection'), ['main-import', 'admitted', 'create', 'tooltip', 'action', 'close'])
+    assert.equal(menuTypes.at(-1), 'close')
+    assert.ok(record.colorMenu.slice(0, menuTypes.indexOf('action')).some(entry => entry.type === 'projection'
+      && entry.pickerEnabled === false && entry.favorites.includes(color)))
+    assert.deepEqual(record.colorMenu.find(entry => entry.type === 'action'), { type: 'action', color })
+    const [run] = record.runs
+    assert.deepEqual(run.controls, [])
+    run.evidence = verifyReviewedGuardTrace(reviewedColorKey, run.frames)
+    return
+  }
   record.brewMenu = readLines(join(fixture, 'brew-menu.jsonl'))
   assert.equal(record.brewMenu.filter(entry => entry.type === 'close').length, 1)
   assert.equal(record.brewMenu.at(-1).type, 'close')

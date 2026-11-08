@@ -3,12 +3,15 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { digestFiles, readFiles } from '../src/user-raycast-install.ts'
+import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { reviewedTranslationResponses } from './user-raycast-reviewed-command-proof.mjs'
 import { captureReviewedGuardChild, createReviewedBrewMenu, createReviewedGuardTrace, reviewedGuardModes } from './raycast-reviewed-installed-guards.mjs'
+import { armReviewedColorMenu, createReviewedColorMenu, reviewedColorKey, reviewedFixtureColor } from './raycast-reviewed-installed-color-menu.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const inputPins = {
@@ -38,7 +41,8 @@ export function assertReviewedInstalledPackage(pkg, asarSha256) {
   assert.equal(pkg.bundle.sha256, 'b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc')
 }
 
-export async function prepareReviewedInstalledProof(fixture, userData, app, guardsOnly = false) {
+export async function prepareReviewedInstalledProof(fixture, userData, app, guardsOnly = false, colorOnly = false) {
+  assert.ok(!colorOnly || guardsOnly)
   const { admissionReceipt } = JSON.parse(readPinned(inputPins.builds))
   const builds = admissionReceipt.results.filter(row => row.success)
   assert.equal(builds.length, 9)
@@ -56,7 +60,8 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
   const launcher = join(userData, 'launcher')
   const catalog = new UserRaycastInstallCatalog({ root: join(launcher, 'user-raycast-catalog'), legacyRoot: join(launcher, 'user-raycast-install') })
   const rows = [], targets = [], preferenceOverrides = []
-  for (const build of builds) {
+  const candidates = colorOnly ? builds.filter(build => build.folder === 'color-picker') : builds
+  for (const build of candidates) {
     assert.equal(build.built, join(repo, '.cache/raycast-admitted-builds.noindex-Gv1DVy', build.folder))
     assert.equal(realpathSync(build.built), build.built)
     const files = readFiles(build.built)
@@ -80,9 +85,10 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
       const row = { folder: build.folder, id, extensionId: candidate.extensionId, command, title: entry.launch.title, mode, digest: build.digest }
       rows.push(row)
       const key = build.folder + '/' + command
-      if (!(guardsOnly ? reviewedGuardModes : viewChecks).has(key)) continue
-      assert.equal(mode, guardsOnly ? reviewedGuardModes.get(key) : 'view')
-      const preferences = guardsOnly ? (key === 'notion/search-page' ? { open_in: '' } : undefined)
+      if (colorOnly ? key !== reviewedColorKey : !(guardsOnly ? reviewedGuardModes : viewChecks).has(key)) continue
+      assert.equal(mode, colorOnly ? 'menu-bar' : guardsOnly ? reviewedGuardModes.get(key) : 'view')
+      const preferences = colorOnly ? { colorFormat: 'hex' }
+        : guardsOnly ? (key === 'notion/search-page' ? { open_in: '' } : undefined)
         : build.folder === 'google-translate' ? { autoInput: false, langFrom: 'en', lang1: 'zh-CN', lang2: 'fr', proxy: '' }
           : build.folder === 'visual-studio-code-recent-projects' ? { showGitBranch: false, terminalApp: '' } : undefined
       if (preferences) {
@@ -95,6 +101,12 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
         assert.deepEqual(invalidSaved, [], key + ' has invalid fixture preferences')
         assert.ok(definitions.every(({ kind, name }) => kind !== 'appPicker' || !Object.hasOwn(values, name)),
           key + ' must start without resolving a Host application')
+      }
+      if (colorOnly) {
+        assert.equal(candidate.extensionId, 'color-picker')
+        const storage = createUserRaycastStorage(install.statePath(candidate.extensionId))
+        assert.equal(storage.get('history'), undefined)
+        storage.set('history', JSON.stringify([{ color: reviewedFixtureColor, isFavorite: true, title: 'Fixture Color' }]))
       }
       const processes = guardsOnly ? [] : [{ method: 'execSync', file: 'brew --prefix', args: [], stdout: join(fixture, 'fixture-brew') + '\n' }]
       if (!guardsOnly && build.folder === 'google-chrome') processes.push(...chrome.slice(1).map(item => item.function === 'getOpenTabs'
@@ -109,12 +121,14 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
       targets.push({ ...row, files: build.files, preload, sha256: hash(source) })
     }
   }
-  assert.equal(new Set(rows.map(row => row.id)).size, 9)
-  assert.equal(rows.length, 12)
-  assert.equal(targets.length, (guardsOnly ? reviewedGuardModes : viewChecks).size)
+  assert.equal(new Set(rows.map(row => row.id)).size, colorOnly ? 1 : 9)
+  assert.equal(rows.length, colorOnly ? 2 : 12)
+  assert.equal(targets.length, colorOnly ? 1 : (guardsOnly ? reviewedGuardModes : viewChecks).size)
   const plan = { targets, controls, node: join(app, 'Contents/Resources/node-runtime/bin/node'), temporary: join(userData, 'tmp') }
   if (guardsOnly) plan.guards = { fixture, native: join(app, 'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node') }
-  return { rows, plan, fixture, inputs: { ...inputPins, preferenceOverrides, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })) } }
+  if (colorOnly) plan.guards.color = { fixture, color: reviewedFixtureColor, parentURL: pathToFileURL(join(app, 'Contents/Resources/app.asar/dist/main.js')).href }
+  return { rows, plan, fixture, inputs: { ...inputPins, preferenceOverrides, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })),
+    ...(colorOnly ? { savedColor: reviewedFixtureColor } : {}) } }
 }
 
 function installReviewedChildControl(config) {
@@ -190,10 +204,11 @@ export function reviewedInstalledSpawnArgs(plan, file, args, options) {
   return ['--require', target.preload, ...args]
 }
 
-function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTrace, createBrewMenu) {
+function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTrace, createBrewMenu, armColorMenu, createColorMenu) {
   const child = process.getBuiltinModule('node:child_process'), original = child.spawn
   const fs = process.getBuiltinModule('node:fs')
   const started = new Set()
+  const admitColorMenu = plan.guards?.color ? armColorMenu(plan.guards.color, createColorMenu) : undefined
   let brewAdmitted = false, menuCreated = false
   if (plan.guards) {
     const assert = process.getBuiltinModule('node:assert/strict'), path = process.getBuiltinModule('node:path')
@@ -217,11 +232,15 @@ function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTra
     const assert = process.getBuiltinModule('node:assert/strict')
     const target = plan.targets.find(row => row.preload === controlled[1])
     assert.ok(target && !started.has(target.preload), 'Reviewed command was already admitted')
+    if (admitColorMenu) {
+      assert.equal(target.folder + '/' + target.command, 'color-picker/menu-bar')
+      admitColorMenu()
+    }
     started.add(target.preload)
     const actual = original.call(this, file, controlled, options)
     brewAdmitted = target.folder === 'brew' && target.command === 'services-menu'
     // The production manager still needs its child handle if private evidence capture fails.
-    try { capture(actual, target, options, plan.guards.fixture, createTrace) }
+    try { capture(actual, target, options, plan.guards.fixture, createTrace, plan.guards.color?.color) }
     catch (error) { console.error('Reviewed child evidence is unavailable', String(error)) }
     return actual
   }
@@ -230,7 +249,8 @@ function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTra
 }
 
 export function reviewedInstalledBeforeEntry({ plan, fixture }) {
-  const guardHooks = plan.guards ? ',' + [captureReviewedGuardChild, createReviewedGuardTrace, createReviewedBrewMenu].map(hook => hook.toString()).join(',') : ''
+  const guardHooks = plan.guards ? ',' + [captureReviewedGuardChild, createReviewedGuardTrace, createReviewedBrewMenu,
+    ...(plan.guards.color ? [armReviewedColorMenu, createReviewedColorMenu] : [])].map(hook => hook.toString()).join(',') : ''
   return `(${armReviewedInstalledSpawn.toString()})(${reviewedInstalledSpawnArgs.toString()},${JSON.stringify(plan)},${JSON.stringify(join(fixture, 'armed.json'))}${guardHooks});`
 }
 
