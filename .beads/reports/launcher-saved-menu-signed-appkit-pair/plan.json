@@ -1,0 +1,77 @@
+{
+  "head": "82e8281d8147f073c69e9172a98f14faa473e803",
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "gates": {
+    "minimumMedianPairedValidationSavingsMs": 10,
+    "requireBothValidationPairsFaster": true,
+    "eachPassLiveWindowMs": 500,
+    "discoveryYielding": true,
+    "fourDistinctOwnedColdLaunches": true,
+    "minimumHostFreeBeforeLaunchBytes": 4563402752,
+    "hostWaitSeconds": 90,
+    "inAppWaitSeconds": 15
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/fixture-setup.json",
+    "bytes": 7120,
+    "sha256": "2d1d68f48f093f44daf64e6f844cffb7ca62c92db2f0692d81c6eded71eecebf",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541885514",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7120",
+      "mtimeNs": "1794180209545381869",
+      "ctimeNs": "1794180209545381869"
+    }
+  },
+  "modules": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/restore-modules.json",
+    "bytes": 170177,
+    "sha256": "d37d6b9143c24c1b79936d2721de58b7fa95120a59de2d791cc25e18faaf18af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541885632",
+      "uid": "501",
+      "mode": "33152",
+      "size": "170177",
+      "mtimeNs": "1794180227292144565",
+      "ctimeNs": "1794180227292144565"
+    }
+  },
+  "baseline": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/result.json",
+    "bytes": 3180,
+    "sha256": "37a1743ff3ccb1ea7a782ebe5a2e6a43927c883d1c3e92ab9f3b296f89999dd6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540702972",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3180",
+      "mtimeNs": "1794171722554133481",
+      "ctimeNs": "1794171722554133481"
+    }
+  },
+  "candidate": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/result.json",
+    "bytes": 3101,
+    "sha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541466486",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3101",
+      "mtimeNs": "1794176420883272760",
+      "ctimeNs": "1794176420883272760"
+    }
+  },
+  "historicalWireDigest": "ad7c9c6b502b1470b9d1a5e46734044d217c48397a3e91a9897e232a1e870aca",
+  "authority": "User October 26 main-display approval for own inactive Electron only"
+}

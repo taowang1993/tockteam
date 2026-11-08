@@ -1,0 +1,163 @@
+{
+  "checkout": "82e8281d8147f073c69e9172a98f14faa473e803",
+  "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9",
+  "stageIdentity": [
+    "16777234",
+    "541826059",
+    "501",
+    "16832"
+  ],
+  "privateSources": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/plan.json",
+      "bytes": 2505,
+      "sha256": "243f118701d403d47c97e1cd8da12e80e8a53b45c681d51a6c9bf0cd2cf64c4b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/paired-result.json",
+      "bytes": 15070,
+      "sha256": "1524bee00061efbb9ed249bcce42c4666a42f7f0e8b2765b5d5d6a8966edf48b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/fixture-setup.json",
+      "bytes": 7120,
+      "sha256": "2d1d68f48f093f44daf64e6f844cffb7ca62c92db2f0692d81c6eded71eecebf"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/setup-resources.json",
+      "bytes": 73579,
+      "sha256": "858ebbe55d18ff0aa6d8dce63cef22b230b4d41ac8349dbcaa68c15eddfd1e7d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/restore-modules.json",
+      "bytes": 170177,
+      "sha256": "d37d6b9143c24c1b79936d2721de58b7fa95120a59de2d791cc25e18faaf18af"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/roster-inventory.json",
+      "bytes": 7026831,
+      "sha256": "b4366af96c8cadab18f9cbe166444dea68945050da300b2ab270d4ffd90c930e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/01-baseline/app.json",
+      "bytes": 46399,
+      "sha256": "a5cdb5e6457152bf51269bf001204012579157987c2ba0a3fbc2422204a8ce9b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/01-baseline/supervisor.json",
+      "bytes": 12382,
+      "sha256": "63164e345d98ed2ecf1ec30cf2c3196e824ee076ab6001e9339d7632ddcf8539"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/01-baseline/retirement.json",
+      "bytes": 428,
+      "sha256": "70f587d833f0157f7a74757185f6e6eedeb81de52c0ab93e8dd97a4391bc2c39"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/01-baseline/scope.json",
+      "bytes": 63305,
+      "sha256": "e7d33f90ea57e324f26c54e71b7164dca20d346f8a16d67712cb984dd4fcb235"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/01-baseline/worker-stdout.log",
+      "bytes": 406,
+      "sha256": "14bebba02aa7bc9f8e32d26858b817fdab39f74beaa0f8e94441311979824178"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/01-baseline/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/02-candidate/app.json",
+      "bytes": 47654,
+      "sha256": "293ef37bce6a1f1a39bdcaaa8d6da80769c29f60e1f60a9ea88bb6d01068369d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/02-candidate/supervisor.json",
+      "bytes": 12597,
+      "sha256": "342ad896d789f6b86fa6ea4abb95163cae96dc1dd7f8a7d10aabcd894b9c34c4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/02-candidate/retirement.json",
+      "bytes": 428,
+      "sha256": "7c728c1a28fa6521558afee8ebdfc4f20939a5366e28808dcb7f969346bface3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/02-candidate/scope.json",
+      "bytes": 63306,
+      "sha256": "3f5cbab77bf192e365d86aad6c4cf8c7461e4d5d44bbdc5f07d039adaf7f8445"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/02-candidate/worker-stdout.log",
+      "bytes": 406,
+      "sha256": "6a0b07950c7bd749a059e8c60cfe29ba6b990f98109a63fd0e8d4c67923b333d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/02-candidate/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/03-candidate/app.json",
+      "bytes": 28000,
+      "sha256": "a35fa9751fc7e4fce4b84ed103f8821248d5525d9bce9490c977670bee41ce5e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/03-candidate/supervisor.json",
+      "bytes": 45475,
+      "sha256": "3539d604b61dae8c3595600494a69ef39d393b000d5d357087865067a0ba67f6"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/03-candidate/retirement.json",
+      "bytes": 428,
+      "sha256": "b2d48a8b68b190fd624b18b4e35a0559a5ceef7deb8896979283c724f545b27d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/03-candidate/scope.json",
+      "bytes": 63306,
+      "sha256": "6d5cc915535ffdf468358677b33e4586c1e2c16beb73b01265adaa44b23b6d55"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/03-candidate/worker-stdout.log",
+      "bytes": 15675,
+      "sha256": "52d17d15160d05bfaa6a46b2d2172fcd2d97f5bc93826b851d6f27717bac7c48"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-bulk.noindex-10fQL9/runs/03-candidate/worker-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "driverSourcePins": [
+    {
+      "name": "prepare-fixture.mjs",
+      "sha256": "a68beb4949a5e639fe66f13a5fdcdaa1bda560aefe316483220e7ae6d271985f"
+    },
+    {
+      "name": "proof-observation.mjs",
+      "sha256": "5e424fc71a7d02be564b3203afcfd784a4b033914a76341b67e1ac741c1d02bc"
+    },
+    {
+      "name": "restore-entry.mjs",
+      "sha256": "095fd2103a5872306ae5f2975fa2b3703d00a542dcb915f5fd94f2bd563a9af1"
+    },
+    {
+      "name": "build-restore-modules.mjs",
+      "sha256": "3cf4d9d50ebda27400f7bf52d6881d3f4941676d731d4d53dbc7432f841e4027"
+    },
+    {
+      "name": "run-pair.mjs",
+      "sha256": "0e6a6402f1a05579d55ef93f2471d16a8ae2c54a275597250a5ce98de3e70060"
+    }
+  ],
+  "terminalExecSessions": {
+    "seed": 91437,
+    "modules": 93297,
+    "comparison": 96771
+  },
+  "observedIdentityCount": 163,
+  "fixtureAndModulesRetired": true,
+  "acceptedRuns": 2,
+  "wholeGoalComplete": false
+}

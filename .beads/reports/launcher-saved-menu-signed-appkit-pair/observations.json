@@ -1,0 +1,365 @@
+{
+  "planOrder": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "acceptedRuns": 2,
+  "completeABBA": false,
+  "comparisonGatePassed": false,
+  "signedProductComparison": [
+    [
+      "baseline",
+      "24cd1e1fe609f3a5f04dd860d4daffb018121a98",
+      124,
+      "98c6a485565699d62856bd46ab5387a325de08809f97b576d5fc73be49d78081"
+    ],
+    [
+      "candidate",
+      "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+      124,
+      "c75d9689a938432f88b3307dfc5b4ea617f9805ad823cd7a65f9e507cb0a387b"
+    ]
+  ],
+  "observedPair": {
+    "validationMs": 13.094040999999379,
+    "validationCpuMs": 90.503,
+    "publicationMs": 0.282999999999447,
+    "firstTickMs": 25.251624999999876,
+    "largestGapMs": 12.505291999999827,
+    "restoreWallMs": 13.053290999999263
+  },
+  "setup": {
+    "checks": 205,
+    "minimumFree": 5342117888,
+    "minimumAvailable": 32197804032,
+    "maximumRSS": 463355904,
+    "policy": {
+      "enabled": true,
+      "thresholdBytes": 1048576,
+      "attempts": 21942,
+      "returnedUndefined": 21942,
+      "errors": 0,
+      "unknownOutcomes": 0,
+      "eventSha256": "b62a02f1cceb10b509055c619aca7fee8b74bfcc9a062cd19871e357145d2588"
+    },
+    "witnessRestored": true,
+    "loadedAddons": {
+      "cacheLoads": 1,
+      "cacheOpened": true,
+      "hashLoads": 0,
+      "hashOpened": false,
+      "refused": 0
+    }
+  },
+  "runs": [
+    {
+      "name": "01-baseline",
+      "checksPassed": true,
+      "cleanupPassed": true,
+      "supervisorStopped": true,
+      "workerExit": {
+        "code": 0,
+        "signal": null
+      },
+      "retiredIdentities": 50,
+      "retirement": {
+        "root": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-fpvgiH",
+        "consumer": "/private/tmp/raycast-packaged-desktop.noindex-IDcwOl",
+        "removedRoot": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-fpvgiH",
+        "removedConsumer": "/private/tmp/raycast-packaged-desktop.noindex-IDcwOl",
+        "retiredIdentities": 50,
+        "fixtureIntact": true,
+        "ownedAppStopped": true
+      },
+      "scope": {
+        "host": {
+          "role": "baseline",
+          "index": 1,
+          "seconds": 58,
+          "freeMemory": 5311070208,
+          "availableMemory": 34076770304
+        },
+        "product": "24cd1e1fe609f3a5f04dd860d4daffb018121a98"
+      },
+      "abi": 6,
+      "electron": "42.3.0",
+      "focus": 0,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "metrics": {
+        "count": 64,
+        "reader": "synchronous",
+        "wireDigest": "ad7c9c6b502b1470b9d1a5e46734044d217c48397a3e91a9897e232a1e870aca",
+        "validationMs": 199.44725000000017,
+        "validationCpuMs": 192.737,
+        "reads": 8,
+        "joins": 0,
+        "revisions": 8,
+        "closeCounts": [
+          1
+        ],
+        "callbacks": {
+          "clicks": 0,
+          "tracking": 0,
+          "open": 0,
+          "send": 0
+        },
+        "publicationMs": 101.56504200000018,
+        "firstTickMs": 133.44700000000012,
+        "firstTickCpuMs": 118.813,
+        "largestGapMs": 434.9033330000002,
+        "firstTickGapMs": 434.9033330000002,
+        "windowMs": 500.53499999999985,
+        "maximumGap": {
+          "startMs": 7387.30375,
+          "endMs": 7822.207083
+        },
+        "postPublicationMaximum": {
+          "startMs": 0,
+          "endMs": 133.44700000000012,
+          "durationMs": 133.44700000000012
+        },
+        "restoreWallMs": 1620.7959999999994
+      },
+      "receipts": [
+        {
+          "path": "runs/01-baseline/app.json",
+          "bytes": 46399,
+          "sha256": "a5cdb5e6457152bf51269bf001204012579157987c2ba0a3fbc2422204a8ce9b"
+        },
+        {
+          "path": "runs/01-baseline/supervisor.json",
+          "bytes": 12382,
+          "sha256": "63164e345d98ed2ecf1ec30cf2c3196e824ee076ab6001e9339d7632ddcf8539"
+        },
+        {
+          "path": "runs/01-baseline/retirement.json",
+          "bytes": 428,
+          "sha256": "70f587d833f0157f7a74757185f6e6eedeb81de52c0ab93e8dd97a4391bc2c39"
+        },
+        {
+          "path": "runs/01-baseline/scope.json",
+          "bytes": 63305,
+          "sha256": "e7d33f90ea57e324f26c54e71b7164dca20d346f8a16d67712cb984dd4fcb235"
+        },
+        {
+          "path": "runs/01-baseline/worker-stdout.log",
+          "bytes": 406,
+          "sha256": "14bebba02aa7bc9f8e32d26858b817fdab39f74beaa0f8e94441311979824178"
+        },
+        {
+          "path": "runs/01-baseline/worker-stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "admissionRefused": false
+    },
+    {
+      "name": "02-candidate",
+      "checksPassed": true,
+      "cleanupPassed": true,
+      "supervisorStopped": true,
+      "workerExit": {
+        "code": 0,
+        "signal": null
+      },
+      "retiredIdentities": 55,
+      "retirement": {
+        "root": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-60xDUm",
+        "consumer": "/private/tmp/raycast-packaged-desktop.noindex-tsZJVC",
+        "removedRoot": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-60xDUm",
+        "removedConsumer": "/private/tmp/raycast-packaged-desktop.noindex-tsZJVC",
+        "retiredIdentities": 55,
+        "fixtureIntact": true,
+        "ownedAppStopped": true
+      },
+      "scope": {
+        "host": {
+          "role": "candidate",
+          "index": 2,
+          "seconds": 0,
+          "freeMemory": 5459165184,
+          "availableMemory": 34342944768
+        },
+        "product": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143"
+      },
+      "abi": 6,
+      "electron": "42.3.0",
+      "focus": 0,
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "metrics": {
+        "count": 64,
+        "reader": "joined",
+        "wireDigest": "ad7c9c6b502b1470b9d1a5e46734044d217c48397a3e91a9897e232a1e870aca",
+        "validationMs": 186.3532090000008,
+        "validationCpuMs": 102.234,
+        "reads": 8,
+        "joins": 8,
+        "revisions": 8,
+        "closeCounts": [
+          1
+        ],
+        "callbacks": {
+          "clicks": 0,
+          "tracking": 0,
+          "open": 0,
+          "send": 0
+        },
+        "publicationMs": 101.84804199999962,
+        "firstTickMs": 158.698625,
+        "firstTickCpuMs": 144.154,
+        "largestGapMs": 447.40862500000003,
+        "firstTickGapMs": 447.40862500000003,
+        "windowMs": 505.1669160000001,
+        "maximumGap": {
+          "startMs": 7137.61525,
+          "endMs": 7585.023875
+        },
+        "postPublicationMaximum": {
+          "startMs": 0,
+          "endMs": 158.698625,
+          "durationMs": 158.698625
+        },
+        "restoreWallMs": 1607.742709
+      },
+      "receipts": [
+        {
+          "path": "runs/02-candidate/app.json",
+          "bytes": 47654,
+          "sha256": "293ef37bce6a1f1a39bdcaaa8d6da80769c29f60e1f60a9ea88bb6d01068369d"
+        },
+        {
+          "path": "runs/02-candidate/supervisor.json",
+          "bytes": 12597,
+          "sha256": "342ad896d789f6b86fa6ea4abb95163cae96dc1dd7f8a7d10aabcd894b9c34c4"
+        },
+        {
+          "path": "runs/02-candidate/retirement.json",
+          "bytes": 428,
+          "sha256": "7c728c1a28fa6521558afee8ebdfc4f20939a5366e28808dcb7f969346bface3"
+        },
+        {
+          "path": "runs/02-candidate/scope.json",
+          "bytes": 63306,
+          "sha256": "3f5cbab77bf192e365d86aad6c4cf8c7461e4d5d44bbdc5f07d039adaf7f8445"
+        },
+        {
+          "path": "runs/02-candidate/worker-stdout.log",
+          "bytes": 406,
+          "sha256": "6a0b07950c7bd749a059e8c60cfe29ba6b990f98109a63fd0e8d4c67923b333d"
+        },
+        {
+          "path": "runs/02-candidate/worker-stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "admissionRefused": false
+    },
+    {
+      "name": "03-candidate",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "supervisorStopped": true,
+      "workerExit": {
+        "code": 1,
+        "signal": null
+      },
+      "retiredIdentities": 58,
+      "retirement": {
+        "root": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-bKXVAh",
+        "consumer": "/private/tmp/raycast-packaged-desktop.noindex-sGkrsQ",
+        "removedRoot": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-bKXVAh",
+        "removedConsumer": "/private/tmp/raycast-packaged-desktop.noindex-sGkrsQ",
+        "retiredIdentities": 58,
+        "fixtureIntact": true,
+        "ownedAppStopped": true
+      },
+      "scope": {
+        "host": {
+          "role": "candidate",
+          "index": 3,
+          "seconds": 0,
+          "freeMemory": 5077188608,
+          "availableMemory": 33601945600
+        },
+        "product": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143"
+      },
+      "metrics": null,
+      "receipts": [
+        {
+          "path": "runs/03-candidate/app.json",
+          "bytes": 28000,
+          "sha256": "a35fa9751fc7e4fce4b84ed103f8821248d5525d9bce9490c977670bee41ce5e"
+        },
+        {
+          "path": "runs/03-candidate/supervisor.json",
+          "bytes": 45475,
+          "sha256": "3539d604b61dae8c3595600494a69ef39d393b000d5d357087865067a0ba67f6"
+        },
+        {
+          "path": "runs/03-candidate/retirement.json",
+          "bytes": 428,
+          "sha256": "b2d48a8b68b190fd624b18b4e35a0559a5ceef7deb8896979283c724f545b27d"
+        },
+        {
+          "path": "runs/03-candidate/scope.json",
+          "bytes": 63306,
+          "sha256": "6d5cc915535ffdf468358677b33e4586c1e2c16beb73b01265adaa44b23b6d55"
+        },
+        {
+          "path": "runs/03-candidate/worker-stdout.log",
+          "bytes": 15675,
+          "sha256": "52d17d15160d05bfaa6a46b2d2172fcd2d97f5bc93826b851d6f27717bac7c48"
+        },
+        {
+          "path": "runs/03-candidate/worker-stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "admissionRefused": true
+    }
+  ],
+  "fixtureRetirement": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "f315185edc9cacce8d7c8715cd744fa844ddb9aa6dc86eebfc2f694e0fd8f903",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "moduleRetirements": [
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "bbd8fac84ede3e22006e4652a7de23458a6dbea565fc4c6860e65c0c0854d757",
+      "files": 2,
+      "directories": 1,
+      "bytes": 640047,
+      "symlinks": 0
+    },
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "ea7928febb0ee9ba372f494dd92e1251ced23f54995583d229ebb9141d816941",
+      "files": 2,
+      "directories": 1,
+      "bytes": 640982,
+      "symlinks": 0
+    }
+  ],
+  "wholeGoalComplete": false
+}
