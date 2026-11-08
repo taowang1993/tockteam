@@ -128,7 +128,7 @@ export function prepareDetailProof(fixture, userData) {
   return { fixture, identity, startupArgs: [] }
 }
 
-async function readLoadedRenderer(page, cdp) {
+export async function readLoadedRenderer(page, cdp) {
   const url = await page.evaluate(() => new URL('./launcher.js', location.href).href)
   const scripts = new Set()
   const observe = event => { if (event.url === url) scripts.add(event.scriptId) }

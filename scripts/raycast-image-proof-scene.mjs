@@ -13,7 +13,7 @@ function pngChunk(type, data) {
   return result
 }
 
-function solidPng(rgba) {
+export function solidPng(rgba) {
   assert.ok(Array.isArray(rgba) && rgba.length === 4 && rgba.every(value => Number.isInteger(value) && value >= 0 && value <= 255))
   const raw = Buffer.alloc((1 + 32 * 4) * 32)
   for (let y = 0; y < 32; y++) {
@@ -150,13 +150,13 @@ export async function startImageProofServer(remoteURL, bytes) {
   }
 }
 
-function assertPixel(actual, expected, label) {
+export function assertPixel(actual, expected, label) {
   assert.equal(actual.length, 4, label)
   for (let channel = 0; channel < 4; channel++) assert.ok(Math.abs(actual[channel] - expected[channel]) <= 2, label + ' channel ' + channel + ': expected ' + expected[channel] + ', got ' + actual[channel])
 }
 
 /** Decode the actual whole-page screenshot in Chromium, then read only selected pixels. */
-async function screenshotSamples(page, bytes, points) {
+export async function screenshotSamples(page, bytes, points) {
   assert.ok(bytes.length <= 8 * 1024 * 1024 && points.length <= 32)
   return page.evaluate(async ({ png, points }) => {
     const binary = Uint8Array.from(atob(png), value => value.charCodeAt(0))

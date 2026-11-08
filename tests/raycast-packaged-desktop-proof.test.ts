@@ -143,6 +143,20 @@ test('packaged Detail requires an exclusive direct signed proof scene', () => {
   assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
 })
 
+test('packaged Detail Media requires an exclusive direct signed proof scene', () => {
+  assert.equal(packagedProofScene({ detailMediaOnly: true }), 'detail-media')
+  for (const other of ['detailOnly', 'imageOnly', 'collectionGridOnly', 'reviewedInstalledOnly']) {
+    assert.throws(() => packagedProofScene({ detailMediaOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--detail-media-only', '--disposable-installed', '--single-install',
+    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /Detail Media requires the direct private signed app/u)
+  assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+})
+
 test('packaged no-view lifecycle selects one exclusive signed private scene', () => {
   assert.equal(packagedProofScene({ noViewLifecycleOnly: true }), 'no-view-lifecycle')
   for (const other of ['storageOnly', 'imageOnly', 'nativeOnly', 'iconEditorOnly', 'artworkOnly', 'nativeOwnerOnly', 'nativeQuitOnly', 'savedMenuRestoreOnly', 'backgroundRefreshOnly', 'searchFallbacksOnly']) {
