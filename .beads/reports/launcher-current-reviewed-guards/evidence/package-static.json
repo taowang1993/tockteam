@@ -1,0 +1,153 @@
+{
+  "schema": "private-launcher-renderer-package-static/v1",
+  "head": "173e6f940d7b442e4c7eb1b6e27304b50e31cd47",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app",
+  "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 538203059,
+    "uid": 501,
+    "mode": 16877
+  },
+  "asarPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "archive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37208722,
+    "sha256": "70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "538203590",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37208722",
+      "mtimeNs": "1794156100955078757",
+      "ctimeNs": "1794156100955078757"
+    }
+  },
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1331456,
+    "sha256": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "538203669",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1331456",
+      "mtimeNs": "1794156100955832664",
+      "ctimeNs": "1794156100955832664"
+    }
+  },
+  "main": {
+    "path": "dist/main.js",
+    "bytes": 4478280,
+    "sha256": "b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8",
+    "unpacked": false
+  },
+  "info": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist",
+    "bytes": 5282,
+    "sha256": "d5bb4c478f93e0dd2654d773c28f001814e635ada2646af28d284711e3ae705f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "538203061",
+      "uid": "501",
+      "mode": "33188",
+      "size": "5282",
+      "mtimeNs": "1794156104741041892",
+      "ctimeNs": "1794156104741041892"
+    }
+  },
+  "asarHeaderSha256": "7c4d04c6aef27e49d9f6339d032b14e7e19a5ceb51df0a1c15e467ba2787e6db",
+  "schemes": [
+    "tocktutor",
+    "tockteam"
+  ],
+  "build": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/build-result.json",
+    "bytes": 2792,
+    "sha256": "8656696bb5f3df59d432b8213182fb37982d00a57909a4295696c7d594a90263",
+    "identity": {
+      "dev": "16777234",
+      "ino": "538496194",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2792",
+      "mtimeNs": "1794156163998339802",
+      "ctimeNs": "1794156163998339802"
+    }
+  },
+  "baseline": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-sEd6nz/result.json",
+    "bytes": 3204,
+    "sha256": "52815aea97c19f505411a047c7495e17abec2e23e61de3f7faf8268f98288e62",
+    "identity": {
+      "dev": "16777234",
+      "ino": "537634807",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3204",
+      "mtimeNs": "1794151860874254685",
+      "ctimeNs": "1794151860874254685"
+    }
+  },
+  "changed": [
+    "dist/launcher.css"
+  ],
+  "renderer": [
+    {
+      "path": "dist/launcher.css",
+      "bytes": 1568754,
+      "sha256": "ed536b1a38113b4337a86c9207ff674c99bd79c831a90d08d7f0d9a20a97a7dd",
+      "unpacked": false
+    }
+  ],
+  "firstParty": 152,
+  "dependencies": 3743,
+  "runtime": [
+    {
+      "path": "dsh-runtime",
+      "schemaVersion": 1,
+      "sha256": "14fd6bef7840cf1cbdcdedd63af4b1088a175e3d8bd2e869e32788b58c501b53",
+      "files": 227563,
+      "directories": 39544,
+      "symlinks": 18827,
+      "bytes": 2410985364
+    },
+    {
+      "path": "node-runtime",
+      "schemaVersion": 1,
+      "sha256": "0d86afda783eecc28251ded23ce4dc9132d7e65cb8d1341d18330cc41b4e8daa",
+      "files": 5249,
+      "directories": 1194,
+      "symlinks": 4,
+      "bytes": 215623445
+    },
+    {
+      "path": "bin",
+      "schemaVersion": 1,
+      "sha256": "91ba953319976965c0e60fdd3a1452ef78db2708cdc29b8ed1f7d93adb4e9854",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1422
+    },
+    {
+      "path": "lib",
+      "schemaVersion": 1,
+      "sha256": "6d43f94e0933d5b8ae6608c3c41e48fcdf3a4472e8f6662f3e6b9d5c86edced4",
+      "files": 2,
+      "directories": 2,
+      "symlinks": 0,
+      "bytes": 50711
+    }
+  ],
+  "topology": {
+    "files": 233148,
+    "directories": 41003,
+    "aliases": 18845,
+    "bytes": 2968358801
+  },
+  "noExternalFileLinks": true
+}
