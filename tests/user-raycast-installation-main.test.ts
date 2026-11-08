@@ -11,6 +11,7 @@ import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from '../src/user-raycast-install-selection.ts'
 import { isUserRaycastStatus, USER_RAYCAST_IPC, type UserRaycastStatus } from '../src/user-raycast-contract.ts'
 import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
+import { createLauncherIpcGuard, createLauncherUrlPolicy } from '../src/launcher-security.ts'
 import { createLauncherCommandShortcutStore } from '../src/launcher-command-shortcut-store.ts'
 import { createLauncherCommandAliasStore } from '../src/launcher-command-alias-store.ts'
 import { createLauncherCommandVisibilityStore } from '../src/launcher-command-visibility-store.ts'
@@ -94,7 +95,8 @@ function fixture(t: TestContext) {
   const selection = evaluate(binding.selection) as UserRaycastInstallSelection; context.userRaycastSelection = selection
   const state = evaluate(binding.state) as (snapshot?: UserRaycastStatus, isCurrent?: () => boolean) => Promise<UserRaycastStatus>; context.userRaycastState = state
   const call = (name: string) => { const code = binding.callbacks.get(name); assert.ok(code, `Missing production ${name} callback`); return evaluate(code) }
-  return { root, marker, legacy, first, secondSource, privatePath, catalog, selection, state, owner, warnings, starts, context, call,
+  const approve = (digest: string) => call('approve')(owner, digest, () => current) as Promise<UserRaycastStatus>
+  return { root, marker, legacy, first, secondSource, privatePath, catalog, selection, state, owner, window, warnings, starts, context, call, approve,
     ownerOptions: () => evaluate(binding.owner), closes: () => closes, chooseCount: () => chooseCount, loseOwner: () => { current = false }, stop: (fn: () => Promise<void>) => { stop = fn }, reply: (fn: (options: any) => Promise<{ response: number }>) => { reply = fn } }
 }
 
@@ -138,7 +140,7 @@ test('approval can restore inert saved menus while its source rescan is still pe
   } }
   f.context.userRaycastRefresh = { sync: () => { syncs++ } }
   f.context.rescan = async () => { rescanning.resolve(); await release.promise }
-  const approving = f.call('approve')(f.owner, candidate.digest)
+  const approving = f.approve(candidate.digest)
   try {
     await rescanning.promise
     assert.equal(f.context.userRaycastSourceBusy, true)
@@ -178,8 +180,8 @@ test('production Main prepares and separately approves independent installs whil
   assert.equal((await f.state()).selectedId, 'legacy'); assert.equal(isUserRaycastStatus(await f.state()), true)
   const chosen = await f.call('choose')(f.owner)
   assert.equal(chosen.extensionId, 'second-extension'); assert.equal((await f.state()).candidate!.digest, chosen.digest); assert.equal((await f.state()).digest, f.first.digest)
-  const applied = await f.call('approve')(f.owner, chosen.digest)
-  assert.notEqual(applied.selectedId, 'legacy'); assert.equal(applied.enabled, false); assert.equal(applied.installations.length, 2)
+  const applied = await f.approve(chosen.digest)
+  assert.notEqual(applied.selectedId, 'legacy'); assert.equal(applied.enabled, false); assert.equal(applied.installations?.length, 2)
   assert.match(f.warnings[0].detail, /account|sandbox/); assert.equal(f.legacy.status().digest, f.first.digest); assert.equal(f.legacy.status().enabled, true)
   await f.call('select')(f.owner, { id: 'legacy', digest: f.first.digest })
   assert.equal((await f.state()).selectedId, 'legacy'); assert.equal(f.closes(), 1); assert.deepEqual(readFileSync(f.privatePath), before); assert.equal(existsSync(f.marker), false)
@@ -268,7 +270,7 @@ test('production mutation finishes its search refresh but rejects a response to 
 test('held native install approval locks competing selection, management and launch without consuming the candidate', async t => {
   const f = fixture(t), chosen = await f.call('choose')(f.owner), gate = Promise.withResolvers<{ response: number }>()
   f.reply(() => gate.promise)
-  const pending = f.call('approve')(f.owner, chosen.digest)
+  const pending = f.approve(chosen.digest)
   await assert.rejects(f.call('select')(f.owner, { id: 'legacy', digest: f.first.digest }), /busy/)
   await assert.rejects(f.call('mutate')('disable', { id: 'legacy', digest: f.first.digest }, f.owner), /busy/)
   await assert.rejects(f.call('open')(f.owner, { installationId: 'legacy', digest: f.first.digest, arguments: {} }), /busy/)
@@ -277,8 +279,56 @@ test('held native install approval locks competing selection, management and lau
   assert.equal(f.legacy.status().enabled, true); assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
 })
 
+test('a late install approval cannot commit after its Launcher document retires', async t => {
+  for (const retirement of ['new frame', 'same-frame reload'] as const) await t.test(retirement, async t => {
+    const f = fixture(t), chosen = await f.call('choose')(f.owner)
+    const before = readFileSync(f.privatePath), entered = Promise.withResolvers<void>()
+    const decision = Promise.withResolvers<{ response: number }>()
+    const urlPolicy = createLauncherUrlPolicy({ launcherHtmlPath: join(f.root, 'launcher.html') })
+    const session = {}, url = urlPolicy.entryUrl, frame = { url }
+    const contents = Object.assign(f.window.webContents, { session, getURL: () => url, mainFrame: frame })
+    const window = Object.assign(f.window, { webContents: contents })
+    const guard = createLauncherIpcGuard({ launcherSession: session, urlPolicy,
+      resolveWindow: sender => sender === contents ? window : null, roleOf: () => 'launcher',
+    })
+    const handlers = new Map<string, (...args: any[]) => any>()
+    t.after(registerUserRaycastIpcHandlers({
+      guard, ipcMain: { handle: (channel, handler) => handlers.set(channel, handler), removeHandler: channel => handlers.delete(channel) },
+      getState: f.call('getState'), choose: f.call('choose'), sourcePrepare: f.call('sourcePrepare'), sourceBuild: f.call('sourceBuild'),
+      approve: f.call('approve'), mutate: f.call('mutate'), open: f.call('open'), send: () => {}, close: async () => {},
+    }))
+    f.reply(() => { entered.resolve(); return decision.promise })
+    const approve = handlers.get(USER_RAYCAST_IPC.approve)!, request = { digest: chosen.digest }
+    const oldEvent = { sender: contents, senderFrame: frame }
+    const outcome = approve(oldEvent, request).then((value: unknown) => ({ value }), (error: unknown) => ({ error }))
+    try {
+      await Promise.race([entered.promise, outcome.then(() => assert.fail('Approval did not reach its dialog'))])
+      if (retirement === 'new frame') contents.mainFrame = { url }
+      else f.context.launcherOwnerGeneration++
+      assert.equal(window.isDestroyed(), false)
+      decision.resolve({ response: 0 })
+      const result = await outcome
+      assert.equal(f.catalog.selected().id, 'legacy', 'A retired document must leave the installed selection untouched')
+      assert.equal(f.catalog.pending()?.digest, chosen.digest, 'The candidate must remain available for a fresh approval')
+      assert.ok('error' in result, 'The retired request must reject')
+      assert.match(String(result.error), /approval|IPC outside the main frame/)
+      assert.equal(f.context.userRaycastSourceBusy, false)
+      assert.equal(f.warnings.length, 1)
+
+      f.reply(async () => ({ response: 0 }))
+      const current = await approve({ sender: contents, senderFrame: contents.mainFrame }, request)
+      assert.equal(current.digest, chosen.digest)
+      assert.equal(current.enabled, false)
+      assert.equal(f.warnings.length, 2)
+      assert.deepEqual(readFileSync(f.privatePath), before)
+      assert.deepEqual(f.starts, [])
+      assert.equal(existsSync(f.marker), false)
+    } finally { decision.resolve({ response: 1 }) }
+  })
+})
+
 test('production selection and mutation drain failures retain the active identity and data', async t => {
-  const f = fixture(t), chosen = await f.call('choose')(f.owner), applied = await f.call('approve')(f.owner, chosen.digest)
+  const f = fixture(t), chosen = await f.call('choose')(f.owner), applied = await f.approve(chosen.digest)
   f.stop(async () => { throw new Error('Controlled group stop failed') })
   await assert.rejects(f.call('select')(f.owner, { id: 'legacy', digest: f.first.digest }), /stop failed/)
   assert.equal((await f.state()).selectedId, applied.selectedId)
@@ -292,7 +342,7 @@ test('production selection and mutation drain failures retain the active identit
 test('private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC', async t => {
   for (const nonselected of [false, true]) await t.test(nonselected ? 'fault in another installation' : 'fault in selected installation', async t => {
     const f = fixture(t), original = readFileSync(f.privatePath)
-    if (nonselected) { const chosen = await f.call('choose')(f.owner); await f.call('approve')(f.owner, chosen.digest); f.selection.install.enable() }
+    if (nonselected) { const chosen = await f.call('choose')(f.owner); await f.approve(chosen.digest); f.selection.install.enable() }
     const selected = f.catalog.selected(), digest = selected.install.status().digest, stateDirectory = join(f.root, 'launcher', 'user-raycast-install', 'state'), preserved = join(f.root, 'preserved-state')
     renameSync(stateDirectory, preserved); writeFileSync(stateDirectory, 'Private Fault Fixture')
     const handlers = new Map<string, (...args: any[]) => any>(), event = {}, dispose = registerUserRaycastIpcHandlers({
@@ -341,7 +391,7 @@ test('late, aborted or missing-owner permission grants are denied and never reus
 })
 
 test('production owner resolves exact installed namespaces and captures the newly selected install instead of legacy', async t => {
-  const f = fixture(t), chosen = await f.call('choose')(f.owner), applied = await f.call('approve')(f.owner, chosen.digest), options = f.ownerOptions()
+  const f = fixture(t), chosen = await f.call('choose')(f.owner), applied = await f.approve(chosen.digest), options = f.ownerOptions()
   assert.equal(options.install.status().digest, chosen.digest)
   assert.equal(options.resolveInstall({ extensionName: 'first-extension', ownerOrAuthorName: 'first-extension Author' }).status().digest, f.first.digest)
   assert.equal(options.resolveInstall({ extensionName: 'first-extension', ownerOrAuthorName: 'Wrong Author' }), undefined)

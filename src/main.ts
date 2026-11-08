@@ -3894,11 +3894,13 @@ function initializeLauncher(): void {
       userRaycastBuildDone = done
       return await operation
     },
-    approve: async (owner, digest) => {
+    approve: async (owner, digest, isCurrent) => {
       if (!userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Local extensions are unavailable or busy')
       const candidate = userRaycastCatalog.pending()
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the selected extension again')
+      const generation = launcherOwnerGeneration
+      const current = () => !quitting && generation === launcherOwnerGeneration && !window.isDestroyed() && isCurrent()
       userRaycastSourceBusy = true
       syncCommandShortcuts()
       try {
@@ -3907,7 +3909,7 @@ function initializeLauncher(): void {
           message: `Run ${candidate.title} as a local program?`,
           detail: `This extension can access files, the network, and processes using your account. A separate child process is not a security sandbox. Review its source before approving.\n\nCommand: ${candidate.command}\nSHA-256: ${candidate.digest}`,
         })
-        if (decision.response !== 0 || window.isDestroyed() || quitting || userRaycastCatalog.pending()?.digest !== digest) throw new Error('Extension approval was canceled or changed')
+        if (decision.response !== 0 || !current() || userRaycastCatalog.pending()?.digest !== digest) throw new Error('Extension approval was canceled or changed')
         await userRaycastCatalog.approve(digest)
         destroyUserRaycastMenu(); restoreUserRaycastMenus()
         await rescan()

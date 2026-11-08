@@ -33,7 +33,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   choose: (owner: UserRaycastOwner) => Promise<UserRaycastCandidate | undefined>
   sourcePrepare: (owner: UserRaycastOwner, selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   sourceBuild: (owner: UserRaycastOwner, digest: string, isCurrent: () => boolean) => Promise<UserRaycastStatus>
-  approve: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
+  approve: (owner: UserRaycastOwner, digest: string, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   select?: (owner: UserRaycastOwner, selection: UserRaycastSelection) => Promise<UserRaycastStatus>
   mutate: (action: UserRaycastMutation, selection: UserRaycastSelection | undefined, owner: UserRaycastOwner, command?: string) => Promise<UserRaycastStatus> | UserRaycastStatus
   open: (owner: UserRaycastOwner, request?: UserRaycastOpenRequest) => Promise<void>
@@ -380,8 +380,10 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       const digest = request.digest, state = await readState(event, owner)
       assertOwner(event, owner)
       if (state.candidate?.digest !== digest) throw new Error('Extension digest must be reviewed again')
-      const result = await args.approve(owner, digest)
-      if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension approval result')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      const result = await args.approve(owner, digest, isCurrent)
+      assertOwner(event, owner)
+      if (!isUserRaycastStatus(result)) throw new Error('Invalid extension approval result')
       return result
     }],
     [USER_RAYCAST_IPC.select, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
