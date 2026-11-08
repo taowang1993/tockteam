@@ -1,12 +1,12 @@
 # Bundled Commands in the Current Disposable Mac App
 
-Signed Mac product **173e6f94** ran Google Translate, Kaomoji Search, and Can I Use from one disposable **Applications** copy. The same private profile served two launches. Both apps exited normally, and their windows stayed nonfocusable on the primary display. Launcher exposed neither `window.require` nor `window.process` in the command views. [App Receipt](evidence/app.json) · [Launch Scope](evidence/scope.json)
+Signed Mac product **173e6f94** ran Google Translate, Kaomoji Search, and Can I Use from one disposable **Applications** copy. The same private profile served two launches. Both app processes exited normally, and their windows stayed nonfocusable on the primary display. Launcher exposed neither `window.require` nor `window.process` in the command views. [App Receipt](evidence/app.json) · [Launch Scope](evidence/scope.json)
 
 | Command | Installed Result | Capture |
 | --- | --- | --- |
 | **Translate** | Saved the **Auto-Detect → French** language set, kept it on warm reopen, and found it after restart. The input stayed empty. | [Google Translate](evidence/packaged-bundled-google-translate.png) |
 | **Search Kaomoji** | Found **Upside Down Lenny**. **Copy to Clipboard** reached the effect guard and left command state intact. Disabling the extension persisted across restart and Launcher offered setup. | [Kaomoji Search](evidence/packaged-bundled-kaomoji.png) |
-| **Can I Use** | Saved `chrome 100`, searched for `textcontent`, and rendered all 14 browser rows for **Node.textContent**. **Open in Browser** reached the effect guard, and **Back** restored the query. The preference and direct entry survived restart. | [Can I Use](evidence/packaged-bundled-can-i-use.png) |
+| **Can I Use** | Saved `chrome 100`, searched for `textcontent`, and rendered all 14 browser rows for **Node.textContent**. **Open in Browser** reached the effect guard, and **Back** restored the query. The browser preference was read back during the first launch, and direct entry worked after restart. | [Can I Use](evidence/packaged-bundled-can-i-use.png) |
 
 The older proof runner refused the current archive at admission. Its three bundled extension archives, preload, and compiled clipboard and browser guard callbacks matched the previous reviewed build byte for byte. Runner **90492975** admitted the current exact archive digest alongside the previous one. The focused suite passed all 97 checks and TypeScript passed with incremental compilation disabled. [Compiled Guard Comparison](evidence/effect-guards.json) · [Runner](/Users/taowang/projects/tockteam/scripts/raycast-bundled-installed-proof-scene.mjs)
 
