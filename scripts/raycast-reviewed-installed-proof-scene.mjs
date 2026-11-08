@@ -208,8 +208,10 @@ function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTra
     assert.ok(target && !started.has(target.preload), 'Reviewed command was already admitted')
     started.add(target.preload)
     const actual = original.call(this, file, controlled, options)
-    capture(actual, target, options, plan.guards.fixture, createTrace)
     brewAdmitted = target.folder === 'brew' && target.command === 'services-menu'
+    // The production manager still needs its child handle if private evidence capture fails.
+    try { capture(actual, target, options, plan.guards.fixture, createTrace) }
+    catch (error) { console.error('Reviewed child evidence is unavailable', String(error)) }
     return actual
   }
   process.getBuiltinModule('node:module').syncBuiltinESMExports()

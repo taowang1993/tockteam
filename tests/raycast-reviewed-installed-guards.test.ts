@@ -21,6 +21,17 @@ test('reviewed startup evidence binds split traffic to one child and omits paylo
   assert.throws(() => trace.read('child', frame('ready', { sessionId: 'other' })), /identity/u)
 })
 
+test('reviewed startup evidence distinguishes a credential read refusal from provider registration', () => {
+  const frames: unknown[] = []
+  const trace = createReviewedGuardTrace(identity, (value: unknown) => frames.push(value))
+  trace.read('child', frame('oauth-credentials', { requestId: 'oauth-1', request: { kind: 'get', providerId: 'fixture' } }))
+  trace.read('main', frame('oauth-result', { requestId: 'oauth-1', succeeded: false, message: 'OAuth credentials are unavailable' }))
+  trace.read('child', frame('error', { message: 'Error: OAuth credentials are unavailable' }))
+  trace.finish()
+  assert.equal(verifyReviewedGuardTrace('slack/search', frames).kind, 'oauth-credentials-refused')
+  assert.throws(() => verifyReviewedGuardTrace('slack/search', [...frames, { direction: 'child', type: 'oauth-credentials', kind: 'other' }]), /first OAuth request/u)
+})
+
 test('the inert Brew menu requests Start only for the current fixture service', async () => {
   const clicks: unknown[][] = [], events: unknown[] = []
   const menu = createReviewedBrewMenu((...args: unknown[]) => clicks.push(args), (event: unknown) => events.push(event))

@@ -38,7 +38,10 @@ export function createReviewedGuardTrace(identity, note) {
         if (typeof eventId === 'string') entry.eventId = eventId.slice(0, 128)
         if (typeof succeeded === 'boolean') entry.succeeded = succeeded
         if (type === 'event') entry.kind = frame.kind === 'menuAction' ? 'menuAction' : 'other'
-        if (type === 'oauth-credentials') entry.kind = frame.request?.kind === 'registration' ? 'registration' : 'other'
+        if (type === 'oauth-credentials') {
+          const kind = frame.request?.kind
+          entry.kind = kind === 'registration' || kind === 'get' ? kind : 'other'
+        }
         if (type === 'hud-presentation' && typeof frame.request?.title === 'string') entry.title = frame.request.title.slice(0, 512)
         if (typeof frame.message === 'string' && (type === 'error' || type === 'outcome' || type.endsWith('-result'))) entry.message = frame.message.slice(0, 512)
         note(entry)
@@ -147,11 +150,16 @@ export function verifyReviewedGuardTrace(key, frames) {
   }
   if (mode !== 'no-view') {
     assert.equal(ready, undefined, key + ' must stop before Ready')
-    const registration = exchange('oauth-credentials', 'oauth-result', frame => frame.kind === 'registration', 'OAuth provider registration is unavailable')
-    assert.deepEqual(frames.filter(frame => frame.direction === 'child' && frame.type === 'oauth-credentials'), [registration.request])
-    const error = find('child', 'error', frame => frame.message === 'Error: OAuth provider registration is unavailable')
-    assert.ok(error && frames.indexOf(error) > frames.indexOf(registration.response), key + ' did not report the registration refusal')
-    return { kind: 'oauth-registration-refused', registration, error }
+    const requests = frames.filter(frame => frame.direction === 'child' && frame.type === 'oauth-credentials')
+    assert.equal(requests.length, 1, key + ' must stop after its first OAuth request')
+    const requestKind = requests[0].kind
+    assert.ok(requestKind === 'get' || requestKind === 'registration', key + ' must only read credentials or registration')
+    const registration = requestKind === 'registration'
+    const denial = registration ? 'OAuth provider registration is unavailable' : 'OAuth credentials are unavailable'
+    const oauth = exchange('oauth-credentials', 'oauth-result', frame => frame.kind === requestKind, denial)
+    const error = find('child', 'error', frame => frame.message === 'Error: ' + denial)
+    assert.ok(error && frames.indexOf(error) > frames.indexOf(oauth.response), key + ' did not report the OAuth refusal')
+    return { kind: registration ? 'oauth-registration-refused' : 'oauth-credentials-refused', oauth, error }
   }
   const selection = key === 'google-translate/instant-translate-copy'
   const guard = selection
@@ -216,16 +224,8 @@ export async function runReviewedInstalledGuards(page, { fixtures, record, phase
     assert.deepEqual(run.receipt, { row, workspace: birth.workspace, pid: birth.pid })
     run.controls = readLines(join(fixture, `controls-${birth.pid}.jsonl`))
     assert.ok(run.controls.every(entry => entry.pid === birth.pid && entry.allowed === true && entry.kind === 'process'))
-    run.evidence = verifyReviewedGuardTrace(key, frames)
-    if (key === brewKey) {
-      const serviceStart = join(birth.workspace, 'fixture-brew/bin/brew') + ' services start fixture-service'
-      assert.equal(run.controls.filter(entry => entry.method === 'exec' && entry.file === serviceStart).length, 1)
-      record.brewMenu = readLines(join(fixture, 'brew-menu.jsonl'))
-      assert.ok(record.brewMenu.some(entry => entry.type === 'projection' && entry.tooltip === 'Homebrew Services'
-        && entry.fixtureStart === run.evidence.action.eventId))
-      assert.deepEqual(record.brewMenu.filter(entry => entry.type === 'action').map(entry => entry.eventId), [run.evidence.action.eventId])
-    } else {
-      assert.deepEqual(run.controls, [])
+    if (key !== brewKey) {
+      assert.deepEqual(run.controls, [], key + ' must stop before process or network calls')
       if (await back.isVisible()) await back.click()
       await search.waitFor()
       await waitFor(observeChildren, children => children.length === 0, 10000)
@@ -243,6 +243,7 @@ export function finishReviewedInstalledGuards(fixtures, record, witnesses) {
     assert.equal(frames.at(-1).type, 'close')
     run.frames = frames
     run.exit = frames.at(-1)
+    run.controls = readLines(join(fixture, `controls-${run.pid}.jsonl`))
   }
   assert.ok(witnesses.every(witness => record.runs.some(run => run.pid === witness.pid && run.frames[0].parent === witness.parent)))
   const receipts = readdirSync(fixture).filter(name => /^main-\d+\.jsonl$/u.test(name)).sort()
@@ -251,4 +252,18 @@ export function finishReviewedInstalledGuards(fixtures, record, witnesses) {
   record.brewMenu = readLines(join(fixture, 'brew-menu.jsonl'))
   assert.equal(record.brewMenu.filter(entry => entry.type === 'close').length, 1)
   assert.equal(record.brewMenu.at(-1).type, 'close')
+  for (const run of record.runs) {
+    const key = targetKey(run.row)
+    run.evidence = verifyReviewedGuardTrace(key, run.frames)
+    if (key !== brewKey) {
+      assert.deepEqual(run.controls, [], key + ' must stop before process or network calls')
+      continue
+    }
+    const serviceStart = join(run.receipt.workspace, 'fixture-brew/bin/brew') + ' services start fixture-service'
+    assert.ok(run.controls.every(entry => entry.pid === run.pid && entry.allowed === true && entry.kind === 'process'))
+    assert.equal(run.controls.filter(entry => entry.method === 'exec' && entry.file === serviceStart).length, 1)
+    const { eventId } = run.evidence.action
+    assert.ok(record.brewMenu.some(entry => entry.type === 'projection' && entry.tooltip === 'Homebrew Services' && entry.fixtureStart === eventId))
+    assert.deepEqual(record.brewMenu.filter(entry => entry.type === 'action').map(entry => entry.eventId), [eventId])
+  }
 }
