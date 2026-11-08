@@ -1,0 +1,40 @@
+{
+  "removed": {
+    "roster": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "930ed772cb750a35f8e62b1f064e567ef522bb142b1bad7b412fcdcb015af0b6",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "module": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "47051c0221a7b4de50aa7c1735fc6758f5a09d7abbbc017f9b7da6d4c8ae6e3f",
+      "files": 6,
+      "directories": 2,
+      "bytes": 686434,
+      "symlinks": 0
+    },
+    "consumer": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2x7ndP",
+      "removed": true
+    },
+    "supervisor": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-first-restore-tick-product-supervision.noindex-WF1qbZ",
+      "removed": true
+    }
+  },
+  "removedRoots": 4,
+  "protectedFiles": {
+    "count": 15654,
+    "sha256": "87221b120e26dc07996e5471dba0107e719312e929c640be53ebc3f35e8fa6e7"
+  },
+  "verifiedAppAndSupervisorRetirement": true,
+  "packageRetained": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app",
+  "fullGoalComplete": false
+}

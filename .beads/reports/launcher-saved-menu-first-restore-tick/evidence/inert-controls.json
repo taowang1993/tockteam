@@ -1,0 +1,29 @@
+{
+  "schema": "first-restore-tick-inert-control/v1",
+  "generatedModule": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-ef12fd7a-01c7-4745-a9af-3ca57d202f60.noindex/bundle-inputs/measure.mjs",
+  "success": {
+    "updatedHandles": 64,
+    "firstObserverTickLiveItems": 64,
+    "closeAttemptsPerHandle": [
+      1
+    ],
+    "firstLiveTickAt": 16.873416,
+    "firstAfterCloseTickAt": 17.061375,
+    "separateAfterCloseTick": true
+  },
+  "rejection": {
+    "rejected": true,
+    "updatedHandles": 64,
+    "closeAttemptsPerHandle": [
+      1
+    ]
+  },
+  "currentnessFailure": {
+    "rejected": true,
+    "updatedHandles": 64,
+    "closeAttemptsPerHandle": [
+      1
+    ]
+  },
+  "archivedInlineCloseComparison": "omitted"
+}

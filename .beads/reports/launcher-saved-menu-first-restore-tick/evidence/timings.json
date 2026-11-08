@@ -1,0 +1,158 @@
+{
+  "head": "63530ba6c6abb6df3d3517ed59d472c5c7cd3a2e",
+  "signedProduct": "dbc9f6dd1ba45156c52df7b807d08d6aaca6a182",
+  "singleSample": true,
+  "matchingWires": 64,
+  "protectedFileCount": 15654,
+  "previousInlineClose": {
+    "app": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-saved-menu-native-revision-checks/evidence/product-app.json",
+      "bytes": 47030,
+      "sha256": "0c7aec6455adf337e3e76166005e429a6a4f8b8f12bf14cf44ad1fa75dd22185",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536012392",
+        "uid": "501",
+        "mode": "33152",
+        "size": "47030",
+        "mtimeNs": "1794125399539573980",
+        "ctimeNs": "1794125399539573980"
+      }
+    },
+    "maximumGapMs": 347.3498330000002,
+    "afterTeardownMs": 51.718792000000576
+  },
+  "beforeClose": {
+    "app": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-2x7ndP/result.json",
+      "bytes": 47656,
+      "sha256": "ccea5a2dade37eec6ccdc1637d2ddb50b9241898ad24901f114c03bd617d2bf6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536092846",
+        "uid": "501",
+        "mode": "33152",
+        "size": "47656",
+        "mtimeNs": "1794126831198690765",
+        "ctimeNs": "1794126831198690765"
+      }
+    },
+    "maximumGapMs": 480.93712499999947,
+    "closeLoopMs": 15.634250000000065,
+    "wallMs": 1589.8772920000001,
+    "ticks": {
+      "liveItems": 64,
+      "restoreResolved": 7643.599333,
+      "firstLiveTick": 7795.436791,
+      "firstAfterCloseTick": 7819.954208,
+      "publicationToLiveTickMs": 151.84054100000048,
+      "restoreResolutionToLiveTickMs": 151.83745799999997,
+      "teardownToNextTickMs": 8.78295799999978,
+      "publicationToLiveTickGcMs": 0,
+      "teardownToNextTickGcMs": 0
+    },
+    "timing": {
+      "finalMs": 329.01920900000005,
+      "checkedBeforePublicationMs": 231.5527090000005,
+      "publicationMs": 97.46649999999954,
+      "nativeBatchMs": 119.8077919999987,
+      "nativeBatches": [
+        {
+          "jobs": 8,
+          "ms": 17.352916999999252,
+          "startMs": 7338.558541,
+          "endMs": 7355.911458
+        },
+        {
+          "jobs": 8,
+          "ms": 14.87383299999965,
+          "startMs": 7360.30425,
+          "endMs": 7375.178083
+        },
+        {
+          "jobs": 8,
+          "ms": 14.73241699999926,
+          "startMs": 7379.502083,
+          "endMs": 7394.2345
+        },
+        {
+          "jobs": 8,
+          "ms": 14.630083000000013,
+          "startMs": 7398.484583,
+          "endMs": 7413.114666
+        },
+        {
+          "jobs": 8,
+          "ms": 14.746374999999716,
+          "startMs": 7417.412333,
+          "endMs": 7432.158708
+        },
+        {
+          "jobs": 8,
+          "ms": 14.47900000000027,
+          "startMs": 7436.472416,
+          "endMs": 7450.951416
+        },
+        {
+          "jobs": 8,
+          "ms": 14.569917000000714,
+          "startMs": 7455.293916,
+          "endMs": 7469.863833
+        },
+        {
+          "jobs": 8,
+          "ms": 14.423249999999825,
+          "startMs": 7474.124791,
+          "endMs": 7488.548041
+        }
+      ],
+      "timeline": {
+        "restoreStarted": 6053.722041,
+        "validationStarted": 7314.577041,
+        "publicationStarted": 7546.12975,
+        "finalEnded": 7643.59625,
+        "teardownStarted": 7795.537,
+        "teardownEnded": 7811.17125,
+        "maximumGap": {
+          "startMs": 7314.542416,
+          "endMs": 7795.479541,
+          "durationMs": 480.93712499999947,
+          "slices": {
+            "before-restore": 0,
+            "discovery": 0.034624999999323336,
+            "final-validation": 231.5527090000005,
+            "native-publication": 97.46649999999954,
+            "restore-continuation": 151.8832910000001,
+            "teardown": 0,
+            "after-teardown": 0
+          }
+        },
+        "maxDiscoveryStepMs": 23.792042000000038,
+        "discoverySteps": 66,
+        "nativeGuard": {
+          "startMs": 7546.493375,
+          "endMs": 7546.609958,
+          "ms": 0.11658299999999144
+        },
+        "gc": {
+          "observed": 4,
+          "overlappingMaximum": [
+            {
+              "startMs": 7503.800708,
+              "endMs": 7504.681249801452,
+              "kind": 1
+            }
+          ],
+          "truncated": false
+        }
+      }
+    }
+  },
+  "compactLeafTrial": {
+    "medianPairedPostNativeSavedMs": 2.1974580000005517,
+    "medianPairedFinalSavedMs": 3.5395000000007713,
+    "finalFasterPairs": 6,
+    "passed": false
+  },
+  "wholeGoalComplete": false
+}
