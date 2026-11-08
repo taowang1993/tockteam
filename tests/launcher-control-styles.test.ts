@@ -59,6 +59,15 @@ test('launcher control editors retain their compiled layout and selected-color s
   for (const editor of editors) assert.ok(scanned.has(join(root, editor)), `${editor} contributes its actual styles to the launcher`)
 })
 
+test('the packaged Launcher stylesheet makes Markdown code blocks scroll horizontally', async () => {
+  const scanned = new Set<string>()
+  const css = await buildTailwindCss(root, launcherSources(), event => {
+    if (event.kind === 'scanner') for (const file of event.files) scanned.add(file)
+  })
+  assert.ok(/\.overflow-x-auto\{overflow-x:auto\}/u.test(css), 'Long code lines need the compiled horizontal scroll utility')
+  assert.ok(scanned.has(join(root, 'src/user-raycast-detail-markdown.ts')), 'The packaged scan must include the Markdown renderer')
+})
+
 test('launcher styles hide hidden control panels without overriding visible panels or other surfaces', async () => {
   const css = await buildTailwindCss(root, launcherSources())
   // Keep the actual compiled display rules; JSDOM does not parse the full modern stylesheet.

@@ -23,6 +23,7 @@ const markdown = [
   '4. Second item', '',
   '```ts',
   'const value = "<script>Not Executable</script>";',
+  'const longLine = "' + 'detail-proof-'.repeat(15) + '";',
   '```', '',
   '---', '',
   '| Name | State |',
@@ -101,14 +102,14 @@ exports.default = function Command() {
 }
 `
 
-const digest = '6da20083bce0bab3b93f0d652314b5a62aa2d1af75339d2c052e6b0ae08847a2'
+const digest = '3c1bb330830d40c0fe356a44fe78924477c41b459ee040b19483fff2740f3d33'
 const sourceSeal = {
   schemaVersion: 1,
-  sha256: 'a0c08dd1172f6632142c9fe054c870345dcd9319df5cc1cb5b31c193a053db54',
+  sha256: 'ef42d20f1355cff509b18ed2c581036d4c9d0c18916d941212fc1a06fbc08a2b',
   files: 2,
   directories: 1,
   symlinks: 0,
-  bytes: 3327,
+  bytes: 3546,
 }
 
 export function prepareDetailProof(fixture, userData) {
@@ -160,6 +161,8 @@ async function readMarkdown() {
     inline: body.querySelector('p code')?.textContent, quote: body.querySelector('blockquote')?.textContent?.trim(),
     orderedStart: ordered?.start, orderedStyle: getComputedStyle(ordered).listStyleType,
     nested: body.querySelector('ol ul li')?.textContent, code: code?.textContent, codeOverflow: getComputedStyle(code).overflowX,
+    codeClientWidth: code.clientWidth, codeScrollWidth: code.scrollWidth,
+    codeRight: code.getBoundingClientRect().right,
     horizontalRules: body.querySelectorAll('hr').length,
     table: [...body.querySelectorAll('table th, table td')].map(cell => cell.textContent),
     unavailable: [...body.querySelectorAll('[data-slot="detail-link-unavailable"],[data-slot="detail-image-unavailable"]')].map(node => node.textContent),
@@ -234,9 +237,12 @@ export async function runDetailProof(page, { fixtures, phase, shot, activeChildr
     let narrow
     try {
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: 480, height: 949, deviceScaleFactor: 2, mobile: false })
+      await page.waitForFunction(() => innerWidth === 480)
       narrow = await page.evaluate(readMarkdown)
       assert.equal(narrow.width, 480)
       assert.ok(narrow.left >= 0 && narrow.right <= 480 && narrow.bodyRight <= 480)
+      assert.ok(narrow.codeClientWidth > 0 && narrow.codeScrollWidth > narrow.codeClientWidth)
+      assert.ok(narrow.codeRight <= narrow.bodyRight && narrow.codeOverflow === 'auto')
       assert.equal(narrow.activeHtml, 0)
     } finally {
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
