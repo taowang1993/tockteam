@@ -93,8 +93,9 @@ type RetainedFile = 0 | 1 | 2
 type NativeFilePlan = readonly [path: string, frame: string, dev: bigint, ino: bigint, mode: bigint, size: bigint, mtimeNs: bigint, ctimeNs: bigint, retain: RetainedFile]
 type NativeJob = readonly [executable: boolean, files: readonly NativeFilePlan[]]
 type NativeResult = readonly [digest: string, manifest: Buffer, icon: Buffer]
+type NativeBatchResult = readonly (NativeResult | undefined)[] & Readonly<{ verifyRevisions?: () => readonly boolean[] }>
 /** An absent bridge returns undefined. An individual undefined slot is a failed read. */
-export type UserRaycastSavedMenuBatchReader = (jobs: readonly NativeJob[]) => readonly (NativeResult | undefined)[] | undefined
+export type UserRaycastSavedMenuBatchReader = (jobs: readonly NativeJob[]) => NativeBatchResult | undefined
 type FilePlan = Readonly<{ path: string; stat: BigIntStats }>
 const ownsExecute = (stat: BigIntStats): boolean => (stat.mode & 0o100n) !== 0n
 
@@ -181,7 +182,23 @@ function nativeBytes(plan: BundlePlan, result: NativeResult | undefined): Bundle
   return { get: path => path === 'package.json' ? manifest : icon, digest }
 }
 
-type ReadBundle = Readonly<{ plan: BundlePlan; bytes: BundleBytes }>
+function bindRevisionCheck(verify: () => readonly boolean[], count: number): (index: number) => boolean {
+  let revisions: readonly boolean[] | undefined
+  return index => {
+    if (revisions === undefined) {
+      // A throw or malformed result refuses the group without retrying.
+      revisions = []
+      const result = verify()
+      if (Array.isArray(result) && result.length === count) {
+        const slots = Array.from({ length: count }, (_, index) => Object.getOwnPropertyDescriptor(result, index)?.value)
+        if (slots.every(slot => typeof slot === 'boolean')) revisions = slots
+      }
+    }
+    return revisions[index] === true
+  }
+}
+
+type ReadBundle = Readonly<{ plan: BundlePlan; bytes: BundleBytes; verifyFiles?: () => boolean }>
 function readBundleGroup(directories: readonly (string | undefined)[], readBatch: UserRaycastSavedMenuBatchReader): (ReadBundle | undefined)[] {
   const jobs: NativeJob[] = []
   const entries = directories.map(directory => {
@@ -193,10 +210,18 @@ function readBundleGroup(directories: readonly (string | undefined)[], readBatch
     } catch { return }
   })
   let results: ReturnType<UserRaycastSavedMenuBatchReader>
+  let verifyRevision: ReturnType<typeof bindRevisionCheck> | undefined
   if (jobs.length > 1) {
     try {
       results = readBatch(jobs)
-      if (results !== undefined && (!Array.isArray(results) || results.length !== jobs.length)) throw new Error('Invalid saved menu batch result')
+      if (results !== undefined) {
+        if (!Array.isArray(results) || results.length !== jobs.length) throw new Error('Invalid saved menu batch result')
+        const revision = Object.getOwnPropertyDescriptor(results, 'verifyRevisions')
+        if (revision) {
+          if (typeof revision.value !== 'function') throw new Error('Invalid saved menu revision check')
+          verifyRevision = bindRevisionCheck(revision.value, jobs.length)
+        }
+      }
     } catch {
       results = jobs.map(() => undefined)
     }
@@ -204,8 +229,11 @@ function readBundleGroup(directories: readonly (string | undefined)[], readBatch
   return entries.map(entry => {
     if (!entry) return
     try {
-      const bytes = results && entry.index !== undefined ? nativeBytes(entry.plan, results[entry.index]) : readPlannedBytes(entry.plan)
-      return bytes && { plan: entry.plan, bytes }
+      const { plan, index } = entry
+      if (!results || index === undefined) return { plan, bytes: readPlannedBytes(plan) }
+      const bytes = nativeBytes(plan, results[index])
+      const check = verifyRevision
+      return bytes && { plan, bytes, ...(check ? { verifyFiles: () => check(index) } : {}) }
     } catch { return }
   })
 }
@@ -221,7 +249,8 @@ export function readSavedMenuBundles(directories: readonly (string | undefined)[
     if (!entry) return
     try {
       // An in-place edit during any later group's read leaves its directory unchanged.
-      if (!entry.plan.frames.every(currentEntry)) return
+      const filesCurrent = entry.verifyFiles ? entry.verifyFiles() : entry.plan.frames.every(currentEntry)
+      if (!filesCurrent) return
       return completeBundle(entry.plan, entry.bytes)
     } catch { return }
   })

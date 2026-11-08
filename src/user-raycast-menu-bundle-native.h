@@ -11,6 +11,7 @@
 #include <atomic>
 #include <cerrno>
 #include <cstdint>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -149,11 +150,77 @@ void readJob(Job& job, std::vector<unsigned char>& scratch) {
   require(CC_SHA256_Final(job.digest.data(), &sha) == 1, "SHA-256 finalization failed");
 }
 
+int keepRevisionPlans;
+using RevisionPlans = std::vector<std::vector<File>>;
+
+napi_value verifyFileRevisions(napi_env env, napi_callback_info info) {
+  try {
+    size_t argc = 0;
+    void* data = nullptr;
+    check(napi_get_cb_info(env, info, &argc, nullptr, nullptr, &data));
+    require(data, "Missing saved menu revision plans");
+    auto plans = std::exchange(*static_cast<RevisionPlans*>(data), {});
+    std::array<bool, maximumJobs> valid{};
+    if (!plans.empty()) {
+      const auto lanes = std::min<uint32_t>(standardLanes, plans.size());
+      std::array<std::thread, standardLanes - 1> threads;
+      std::atomic<uint32_t> next{0};
+      const auto lane = [&]() noexcept {
+        for (;;) {
+          const uint32_t index = next.fetch_add(1, std::memory_order_relaxed);
+          if (index >= plans.size()) break;
+          const auto& files = plans[index];
+          valid[index] = !files.empty() && std::all_of(files.begin(), files.end(), [](const File& file) {
+            struct stat actual;
+            return lstat(file.path.c_str(), &actual) == 0 && sameFile(actual, file);
+          });
+        }
+      };
+      try {
+        for (uint32_t index = 1; index < lanes; ++index) threads[index - 1] = std::thread(lane);
+      } catch (...) { /* Remaining work stays on the caller and successfully started lanes. */ }
+      lane();
+      for (auto& thread : threads) if (thread.joinable()) thread.join();
+    }
+    napi_value result;
+    check(napi_create_array_with_length(env, plans.size(), &result));
+    for (uint32_t index = 0; index < plans.size(); ++index) {
+      napi_value value;
+      check(napi_get_boolean(env, valid[index], &value));
+      check(napi_set_element(env, result, index, value));
+    }
+    return result;
+  } catch (const std::exception& error) {
+    bool pending = false;
+    napi_is_exception_pending(env, &pending);
+    if (!pending) napi_throw_error(env, nullptr, error.what());
+    return nullptr;
+  }
+}
+
+napi_value bindRevisionCheck(napi_env env, std::vector<Job>& jobs) {
+  auto pending = std::make_unique<RevisionPlans>(jobs.size());
+  for (size_t i = 0; i < jobs.size(); ++i) {
+    if (!jobs[i].accepted) continue;
+    for (auto& file : jobs[i].files) std::string{}.swap(file.frame);
+    (*pending)[i] = std::move(jobs[i].files);
+  }
+  napi_value verify;
+  check(napi_create_function(env, "verifySavedMenuFiles", NAPI_AUTO_LENGTH, verifyFileRevisions, pending.get(), &verify));
+  check(napi_add_finalizer(env, verify, pending.get(), [](napi_env, void* data, void*) {
+    delete static_cast<RevisionPlans*>(data);
+  }, nullptr, nullptr));
+  pending.release();
+  return verify;
+}
+
 napi_value run(napi_env env, napi_callback_info info) {
   try {
     napi_value argv[2];
     size_t argc = 2;
-    check(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
+    void* data = nullptr;
+    check(napi_get_cb_info(env, info, &argc, argv, nullptr, &data));
+    const bool recheck = data == &keepRevisionPlans;
     require(argc == 1, "Require saved menu read jobs");
     const auto count = arrayLength(env, argv[0], maximumJobs);
     require(count > 0, "Require a nonempty saved menu batch");
@@ -241,6 +308,7 @@ napi_value run(napi_env env, napi_callback_info info) {
       }
       check(napi_set_element(env, result, index, row));
     }
+    if (recheck) check(napi_set_named_property(env, result, "verifyRevisions", bindRevisionCheck(env, jobs)));
     return result;
   } catch (const std::exception& error) {
     bool pending = false;
@@ -252,8 +320,10 @@ napi_value run(napi_env env, napi_callback_info info) {
 }  // namespace
 
 inline bool install(napi_env env, napi_value exports) {
-  napi_value function;
-  return napi_create_function(env, "readSavedMenuBatch", NAPI_AUTO_LENGTH, run, nullptr, &function) == napi_ok
-    && napi_set_named_property(env, exports, "readSavedMenuBatch", function) == napi_ok;
+  napi_value plain, withRevision;
+  return napi_create_function(env, "readSavedMenuBatch", NAPI_AUTO_LENGTH, run, nullptr, &plain) == napi_ok
+    && napi_set_named_property(env, exports, "readSavedMenuBatch", plain) == napi_ok
+    && napi_create_function(env, "readSavedMenuBatchWithRevisionCheck", NAPI_AUTO_LENGTH, run, &keepRevisionPlans, &withRevision) == napi_ok
+    && napi_set_named_property(env, exports, "readSavedMenuBatchWithRevisionCheck", withRevision) == napi_ok;
 }
 }  // namespace TockTeamSavedMenuBundle

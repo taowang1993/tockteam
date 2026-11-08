@@ -251,13 +251,17 @@ test('readSavedMenuBatch rechecks the catalog after reading the last member rece
   }
 })
 
-test('readSavedMenuBatch rechecks an earlier file revision after the batch joins', async t => {
+test('readSavedMenuBatch ignores an inherited verifier and rechecks an earlier file revision', async t => {
   const first = await installed(t, { buttonTitle: 'Saved Batch One' })
   const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
   const bundles = [first, second]
   let changed = false
+  let inheritedCalls = 0
   const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
     const results = jobs.map(job => batchOutput(job, bundles))
+    Object.setPrototypeOf(results, Object.create(Array.prototype, {
+      verifyRevisions: { value: () => { inheritedCalls++; return jobs.map(() => true) } },
+    }))
     const path = jobs[0]?.[1].find(([file]) => file.endsWith('/run.js'))?.[0]
     assert.ok(path)
     const directory = join(path, '..'), before = fs.lstatSync(directory, { bigint: true })
@@ -275,6 +279,7 @@ test('readSavedMenuBatch rechecks an earlier file revision after the batch joins
 
   assert.equal(await view.menus.restore(), false, 'A late same-size file edit refuses the authenticated batch')
   assert.equal(changed, true)
+  assert.equal(inheritedCalls, 0)
   assert.deepEqual(view.natives, [])
   assert.deepEqual(view.errors, [])
 })
@@ -311,7 +316,9 @@ test('readSavedMenuBatch rechecks the first group after later groups join', asyn
 
 type SavedMenuBatchFile = readonly [path: string, frame: string, dev: bigint, ino: bigint, mode: bigint, size: bigint, mtimeNs: bigint, ctimeNs: bigint, retain: 0 | 1 | 2]
 type SavedMenuBatchJob = readonly [executable: boolean, files: readonly SavedMenuBatchFile[]]
-type SavedMenuBatchResult = readonly (readonly [digest: string, manifest: Buffer, icon: Buffer] | undefined)[] | undefined
+type SavedMenuBatchResult = (readonly (readonly [digest: string, manifest: Buffer, icon: Buffer] | undefined)[] & Readonly<{
+  verifyRevisions?: () => readonly boolean[]
+}>) | undefined
 type SavedMenuBatchPort = Readonly<{ readSavedMenuBatch(jobs: readonly SavedMenuBatchJob[]): SavedMenuBatchResult }>
 
 function batchOutput(job: SavedMenuBatchJob, bundles: readonly Awaited<ReturnType<typeof addInstalled>>[]) {
@@ -327,6 +334,83 @@ function batchOutput(job: SavedMenuBatchJob, bundles: readonly Awaited<ReturnTyp
   assert.ok(job[1].some(file => file[0] === join(runtime, 'run.js') && file[8] === 0))
   return [bundle.candidate.digest, readFileSync(manifest[0]), readFileSync(icon[0])] as const
 }
+
+function verifiedBatchOutputs(jobs: readonly SavedMenuBatchJob[], bundles: readonly Awaited<ReturnType<typeof addInstalled>>[], verifyRevisions: () => readonly boolean[]): SavedMenuBatchResult {
+  return Object.assign(jobs.map(job => batchOutput(job, bundles)), { verifyRevisions })
+}
+
+async function tenInstalledMenus(t: TestContext) {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const bundles = [first]
+  for (let index = 1; index < 10; index++) {
+    bundles.push({ ...first, ...await addInstalled(first.catalog, first.root, `menu-fixture-${index}`, `Batch ${index}`) })
+  }
+  return { first, bundles }
+}
+
+test('readSavedMenuBatch verifies every group after all reads and before restore publication', async t => {
+  const { first, bundles } = await tenInstalledMenus(t)
+  const groupSizes: number[] = []
+  const verificationCalls: Array<{ group: number; readGroups: number; jobCount: number; nativeCount: number }> = []
+  let view!: ReturnType<typeof roster>
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    groupSizes.push(jobs.length)
+    const group = groupSizes.length
+    return verifiedBatchOutputs(jobs, bundles, () => {
+      verificationCalls.push({ group, readGroups: groupSizes.length, jobCount: jobs.length, nativeCount: view.natives.length })
+      return jobs.map(() => true)
+    })
+  } }
+  view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), true)
+  assert.deepEqual(groupSizes, [8, 2])
+  assert.deepEqual(verificationCalls, [
+    { group: 1, readGroups: 2, jobCount: 8, nativeCount: 0 },
+    { group: 2, readGroups: 2, jobCount: 2, nativeCount: 0 },
+  ], 'Each result array is checked once after both native reads and before any button is created')
+  assert.deepEqual(view.natives.map(record => record.snapshots.at(-1)?.title).sort(),
+    ['Saved Batch One', ...Array.from({ length: 9 }, (_, index) => `Saved Batch ${index + 1}`)].sort())
+  assert.deepEqual(view.natives.map(record => record.closes), Array(10).fill(0))
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+  view.menus.close()
+  assert.deepEqual(view.natives.map(record => record.closes), Array(10).fill(1))
+})
+
+test('readSavedMenuBatch refuses a sparse revision vector with an inherited verdict', async t => {
+  const { first, bundles } = await tenInstalledMenus(t)
+  const groupSizes: number[] = []
+  const verificationCalls: Array<{ group: number; readGroups: number; jobCount: number; nativeCount: number }> = []
+  let view!: ReturnType<typeof roster>
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    groupSizes.push(jobs.length)
+    const group = groupSizes.length
+    return verifiedBatchOutputs(jobs, bundles, () => {
+      verificationCalls.push({ group, readGroups: groupSizes.length, jobCount: jobs.length, nativeCount: view.natives.length })
+      if (group !== 1) return jobs.map(() => true)
+      const sparse = new Array<boolean>(jobs.length)
+      for (let index = 1; index < sparse.length; index++) sparse[index] = true
+      Object.setPrototypeOf(sparse, Object.create(Array.prototype, { 0: { value: true } }))
+      return sparse
+    })
+  } }
+  view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  assert.equal(await view.menus.restore(), false, 'A missing verdict fails closed for the full restored roster')
+  assert.deepEqual(groupSizes, [8, 2])
+  assert.deepEqual(verificationCalls, [
+    { group: 1, readGroups: 2, jobCount: 8, nativeCount: 0 },
+    { group: 2, readGroups: 2, jobCount: 2, nativeCount: 0 },
+  ], 'Each examined result array is checked exactly once after both native reads')
+  assert.deepEqual(view.natives, [])
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+})
 
 type CurrentRead = { generation: number; requestedLength: number; viewBytes: number; backingBytes: number; bytesRead: number }
 function watchCurrentRun(t: TestContext, targetPath: string, beforeRead?: (generation: number) => void) {

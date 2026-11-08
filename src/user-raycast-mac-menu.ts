@@ -11,7 +11,6 @@ function assertMacMenuPath(path: string): void {
 
 type MenuBridge = {
   create: (click: UserRaycastMacMenuClick, tracking: UserRaycastMacMenuTracking) => UserRaycastMacMenu
-  readSavedMenuBatch?: unknown
 }
 function loadMacMenu(path: string): MenuBridge {
   const file = lstatSync(path)
@@ -31,8 +30,10 @@ export function createUserRaycastMacMenu(path: string, click: UserRaycastMacMenu
 /** Older bridges can use the checked TypeScript reader. A failed native read must fail closed. */
 export function readUserRaycastMacMenuBatch(path: string, jobs: Parameters<UserRaycastSavedMenuBatchReader>[0]): ReturnType<UserRaycastSavedMenuBatchReader> {
   assertMacMenuPath(path)
-  const reader = loadMacMenu(path).readSavedMenuBatch
-  if (reader === undefined) return
-  if (typeof reader !== 'function') throw new Error('The packaged saved menu reader is unavailable')
-  return (reader as UserRaycastSavedMenuBatchReader)(jobs)
+  const bridge = loadMacMenu(path)
+  const reader = Object.getOwnPropertyDescriptor(bridge, 'readSavedMenuBatchWithRevisionCheck')
+    ?? Object.getOwnPropertyDescriptor(bridge, 'readSavedMenuBatch')
+  if (!reader) return
+  if (typeof reader.value !== 'function') throw new Error('The packaged saved menu reader is unavailable')
+  return (reader.value as UserRaycastSavedMenuBatchReader)(jobs)
 }
