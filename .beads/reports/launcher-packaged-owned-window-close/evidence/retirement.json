@@ -1,0 +1,101 @@
+{
+  "removed": [
+    "/private/tmp/raycast-packaged-desktop.noindex-xpJksg",
+    "/Users/taowang/projects/tockteam/.cache/raycast-owned-window-close-supervision.noindex-i364X3",
+    "/private/tmp/raycast-packaged-desktop.noindex-W7qCKg",
+    "/Users/taowang/projects/tockteam/.cache/raycast-owned-window-close-supervision.noindex-B8kh0w",
+    "/private/tmp/raycast-packaged-desktop.noindex-2VHwC3",
+    "/Users/taowang/projects/tockteam/.cache/raycast-owned-window-close-supervision.noindex-swERNN"
+  ],
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-Onhexi/result.json",
+  "protectedFileCount": 15746,
+  "protectedFileSha256": "dc616abeaeb449564929157385eed633e01550b980e536b3f017600ae5fa6caa",
+  "archived": [
+    {
+      "file": "evidence/main-build.json",
+      "bytes": 4490,
+      "sha256": "21fd60f8e3dcaa70a78b69a39f55b1cb4bbc039d2293a5c9f67c20d28d0ce080"
+    },
+    {
+      "file": "evidence/private-app-clone.json",
+      "bytes": 46643,
+      "sha256": "ac6ce6ac98d6fbf84c5584767698105f7fcfc0c392807d4174a0563916326bc2"
+    },
+    {
+      "file": "evidence/package-build.json",
+      "bytes": 2776,
+      "sha256": "50b3bd66379fdf377fd9be919f1d40e6f2b0767bc4edcfe95629f1b7ec7fc329"
+    },
+    {
+      "file": "evidence/package-static.json",
+      "bytes": 4785,
+      "sha256": "ffe53f92694f3629c976ea5d0d54c2d19c3f60529158ec1723494a45920eaacd"
+    },
+    {
+      "file": "evidence/package-signing.json",
+      "bytes": 2837,
+      "sha256": "d1e231db6f84c55e59f960d3718b11415263a9df460187fcdbbb16c9477c3af2"
+    },
+    {
+      "file": "evidence/package-proof.json",
+      "bytes": 3188,
+      "sha256": "ed3ab107a2a2d6b9033b7c06db5b080851af97be6fbc445f5e060c0754555196"
+    },
+    {
+      "file": "evidence/first-app.json",
+      "bytes": 29306,
+      "sha256": "cace8df0334f7fcb086075f39a31d1f2716cb78b105b62302618e2b9768118d9"
+    },
+    {
+      "file": "evidence/first-supervisor.json",
+      "bytes": 21100,
+      "sha256": "3e56e09bb86c0c89c2c4a74f97bf66b96cadcfa96f7c3a22df33935790253cf6"
+    },
+    {
+      "file": "evidence/second-app.json",
+      "bytes": 36179,
+      "sha256": "15561637fa06cb40eb1814eba2ad94a5d584b4b7e0ce495c87553cb7aa708c2b"
+    },
+    {
+      "file": "evidence/second-supervisor.json",
+      "bytes": 16238,
+      "sha256": "73a26f9d8f24cd18ee05177c186680a15369c45ee5b2eaf4eed7e0e92d581f0b"
+    },
+    {
+      "file": "evidence/app.json",
+      "bytes": 33300,
+      "sha256": "35ee12e054d18d386161d09bd357ed194b91f19e2a27269a60e15b4dc95197b9"
+    },
+    {
+      "file": "evidence/supervisor.json",
+      "bytes": 17170,
+      "sha256": "987fd938dcac1b018b4a1b734ce23b9c8564f255bc970851f684c921d132c323"
+    },
+    {
+      "file": "evidence/launch-scope.json",
+      "bytes": 18887,
+      "sha256": "5d98ed0a0589e152eded3d6068f2a1442a9eae7e0a41cf79f2582f2c9b8374c8"
+    },
+    {
+      "file": "evidence/launch-closure.json",
+      "bytes": 51893,
+      "sha256": "12e5e91e1e97704547d54cceabf865c3e74f5a4c1111679f5874b929611afab9"
+    },
+    {
+      "file": "evidence/verification.json",
+      "bytes": 3113,
+      "sha256": "b820810465d907a6e4996b75295758bc52f12ce3b37c006db69378b7b69c1ff1"
+    },
+    {
+      "file": "captures/packaged-owned-window-close-guard.png",
+      "bytes": 461392,
+      "sha256": "9b118a540af5280c16680db50a401c20ccc4f8165886416af324754e4b2825ca"
+    },
+    {
+      "file": "captures/packaged-owned-window-close.png",
+      "bytes": 457533,
+      "sha256": "0311f6afc4e448b22bb2b9bc37fbd4dfaa1b830bbf028001a9e42b01eccc4f93"
+    }
+  ],
+  "originalCapturesReviewed": true
+}

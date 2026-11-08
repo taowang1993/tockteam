@@ -1,0 +1,38 @@
+{
+  "productHead": "5e8649a68aab99f8ee2ecc7d5d59e29822b60300",
+  "runnerHead": "4a42ea4fe2e685701d1ad9df02fe64eaedd843ca",
+  "node": "v24.20.0",
+  "concurrency": 4,
+  "timeoutMs": 45000,
+  "testFiles": [
+    "tests/launcher-installed-first-use.test.ts",
+    "tests/user-raycast-window-main.test.ts",
+    "tests/user-raycast-window-proof.test.ts",
+    "tests/user-raycast-window-api.test.ts",
+    "tests/user-raycast-window-custody.test.ts",
+    "tests/user-raycast-window-owner.test.ts",
+    "tests/user-raycast-window-channel.test.ts",
+    "tests/user-raycast-window-child.test.ts",
+    "tests/raycast-packaged-desktop-proof.test.ts"
+  ],
+  "tests": {
+    "passed": 121,
+    "failed": 0
+  },
+  "typescript": {
+    "exitCode": 0
+  },
+  "observerFollowUp": {
+    "focusedTestsPassed": 3,
+    "syntaxExitCode": 0
+  },
+  "censusFollowUp": {
+    "focusedTestsPassed": 1,
+    "syntaxExitCode": 0
+  },
+  "independentReview": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ]
+}
