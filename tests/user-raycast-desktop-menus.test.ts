@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import fs, { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import type { UserRaycastMacMenuClick, UserRaycastMacMenuSnapshot, UserRaycastMacMenuTracking } from '../src/user-raycast-desktop-menu.ts'
@@ -367,6 +367,116 @@ function watchCurrentRun(t: TestContext, targetPath: string, beforeRead?: (gener
     },
   }
 }
+
+test('saved menu restoration brackets each saved-state read with two directory admissions', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const bundles = [first, second]
+  const stateFiles = bundles.map(bundle => bundle.install.statePath(bundle.candidate.extensionId) + '.menu-commands.v1.json')
+  const directoriesByFile = new Map(stateFiles.map(path => [path, dirname(path)] as const))
+  const watchedDirectories = new Set(directoriesByFile.values())
+  const events: Array<{ kind: 'directory' | 'file'; path: string }> = []
+  let observing = false
+  const originalOpenSync = fs.openSync
+  const openMock = t.mock.method(fs, 'openSync', ((file: fs.PathLike, ...args: unknown[]) => {
+    const path = String(file)
+    if (observing && watchedDirectories.has(path)) events.push({ kind: 'directory', path })
+    else if (observing && stateFiles.includes(path)) events.push({ kind: 'file', path })
+    return (originalOpenSync as (...values: unknown[]) => number).apply(fs, [file, ...args])
+  }) as typeof fs.openSync)
+  syncBuiltinESMExports()
+
+  let view!: ReturnType<typeof roster>
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    const outputs = jobs.map(job => batchOutput(job, bundles))
+    observing = true
+    return outputs
+  } }
+  view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  let restored: boolean
+  try {
+    restored = await view.menus.restore()
+  } finally {
+    observing = false
+    openMock.mock.restore()
+    syncBuiltinESMExports()
+  }
+
+  assert.equal(restored, true)
+  assert.deepEqual(view.natives.map(record => record.snapshots.at(-1)?.title).sort(), ['Saved Batch One', 'Saved Batch Two'])
+  for (const path of stateFiles) {
+    const fileIndex = events.findIndex(event => event.kind === 'file' && event.path === path)
+    assert.notEqual(fileIndex, -1, `The final saved-state bytes must be opened for ${path}`)
+    assert.equal(events.filter(event => event.kind === 'file' && event.path === path).length, 1)
+    const directory = directoriesByFile.get(path)!
+    const before = events.slice(0, fileIndex).filter(event => event.kind === 'directory' && event.path === directory).length
+    const after = events.slice(fileIndex + 1).filter(event => event.kind === 'directory' && event.path === directory).length
+    assert.ok(before > 0, 'The state directory is admitted before reading saved bytes')
+    assert.ok(after > 0, 'The state directory ancestry is checked again after reading saved bytes')
+    const admissionOpenLimit = directory === fs.realpathSync(directory) ? 4 : 2
+    assert.ok(before + after <= admissionOpenLimit,
+      `Each saved-state read uses two bracketing admissions; observed ${before} opens before and ${after} after (limit ${admissionOpenLimit})`)
+  }
+  assert.deepEqual(view.natives.map(record => record.closes), [0, 0])
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+  view.menus.close()
+  assert.deepEqual(view.natives.map(record => record.closes), [1, 1])
+})
+
+test('saved menu restoration rejects an inode replacement before reading its bytes', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' })
+  const second = await addInstalled(f.catalog, f.root, 'menu-fixture-second', 'Batch Two')
+  const stateFile = f.install.statePath(f.candidate.extensionId) + '.menu-commands.v1.json'
+  const original = readFileSync(stateFile)
+  const heldOriginal = stateFile + '.observed-original'
+  const changed = JSON.parse(original.toString('utf8')) as { records: Array<{ button: { title: string } }> }
+  changed.records[0]!.button.title = 'Replacement State'
+  const replacement = Buffer.from(JSON.stringify(changed))
+  const watch = watchCurrentRun(t, stateFile)
+  let observing = false, replaced = false
+  const originalLstatSync = fs.lstatSync
+  const lstatMock = t.mock.method(fs, 'lstatSync', ((path: fs.PathLike, ...args: unknown[]) => {
+    const stat = (originalLstatSync as (...values: unknown[]) => fs.Stats).apply(fs, [path, ...args])
+    if (observing && String(path) === stateFile && !replaced) {
+      fs.renameSync(stateFile, heldOriginal)
+      writeFileSync(stateFile, replacement, { flag: 'wx', mode: 0o600 })
+      replaced = true
+    }
+    return stat
+  }) as typeof fs.lstatSync)
+  syncBuiltinESMExports()
+
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    const outputs = jobs.map(job => batchOutput(job, [f, second]))
+    observing = true
+    watch.start()
+    return outputs
+  } }
+  const view = roster(f.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  try {
+    await assert.rejects(view.menus.restore(), /state/i)
+  } finally {
+    observing = false
+    lstatMock.mock.restore()
+    syncBuiltinESMExports()
+    watch.stop()
+  }
+
+  assert.equal(replaced, true, 'The original inode is replaced after its first final-read lstat')
+  assert.equal(watch.reads.reduce((total, read) => total + read.bytesRead, 0), 0, 'No bytes may be read from the replacement inode')
+  assert.deepEqual(view.natives, [], 'A replaced saved-state inode refuses publication before any native button')
+  assert.deepEqual(readFileSync(stateFile), replacement, 'The replacement contents remain in place')
+  assert.deepEqual(readFileSync(heldOriginal), original, 'The observed original remains preserved beside the replacement')
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+})
 
 test('saved menu restoration yields before publishing its authenticated batch', async t => {
   const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)

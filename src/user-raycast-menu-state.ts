@@ -1,4 +1,4 @@
-import { createUserRaycastCommandState } from './user-raycast-command-state.ts'
+import { createUserRaycastCommandState, readUserRaycastCommandState } from './user-raycast-command-state.ts'
 import { snapshotUserRaycastCommandLaunch, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import { USER_RAYCAST_ITEM_ICON_FIELDS } from './user-raycast-item-icon.ts'
@@ -46,4 +46,8 @@ function snapshot(value: unknown): UserRaycastSavedMenu {
 /** Host-owned derived command state; never SDK LocalStorage, Cache or an execution receipt. */
 export function createUserRaycastMenuState(path: string, extensionId: string) {
   return createUserRaycastCommandState(path, extensionId, snapshot, 'menu')
+}
+
+export function readUserRaycastMenuState(path: string, extensionId: string): readonly UserRaycastSavedMenu[] {
+  return readUserRaycastCommandState(path, extensionId, snapshot, 'menu')
 }

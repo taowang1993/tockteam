@@ -6,7 +6,7 @@ import { UserRaycastFiles, writeUserRaycastFiles } from './user-raycast-file-mod
 import { digestFiles, readFiles, readSavedMenuBundle, readSavedMenuBundles, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles,
   type UserRaycastSavedMenuBatchReader, type UserRaycastSavedMenuBundle } from './user-raycast-bundle-files.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
-import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
+import { createUserRaycastMenuState, readUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
 import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo, type UserRaycastRefreshSetting, type UserRaycastRefreshStatus } from './user-raycast-contract.ts'
 import { createUserRaycastStorage } from './user-raycast-storage.ts'
@@ -167,12 +167,16 @@ export class UserRaycastInstall {
     // A separate owned namespace reuses the bounded atomic string store, never SDK Cache/LocalStorage bytes.
     return createUserRaycastStorage(join(state, `${extensionId}.json.command-metadata.v1.json`))
   }
-  private menuState(extensionId: string, create = false) {
+  private menuStatePath(extensionId: string, create = false): string | undefined {
     if (!ID.test(extensionId)) throw new Error('Invalid saved menu identity')
     if (create) this.statePath(extensionId)
     const state = this.path('state')
     if (!existsSync(state)) return
-    return createUserRaycastMenuState(join(state, `${extensionId}.json.menu-commands.v1.json`), extensionId)
+    return join(state, `${extensionId}.json.menu-commands.v1.json`)
+  }
+  private menuState(extensionId: string, create = false) {
+    const path = this.menuStatePath(extensionId, create)
+    return path === undefined ? undefined : createUserRaycastMenuState(path, extensionId)
   }
   private noViewRefreshState(extensionId: string, create = false) {
     if (!ID.test(extensionId)) throw new Error('Invalid refresh storage identity')
@@ -373,9 +377,11 @@ export class UserRaycastInstall {
     return this.snapshotMenuRecords(snapshot)
   }
   private snapshotMenuRecords(snapshot: InstallSnapshot<UserRaycastCandidateFiles>): readonly UserRaycastSavedMenu[] {
-    const { manifest } = snapshot
+    const { manifest, candidate } = snapshot
     const readDigest = () => snapshot.candidate.digest
-    return Object.freeze((this.menuState(snapshot.candidate.extensionId)?.read() ?? []).filter(entry => entry.digest === snapshot.candidate.digest).map(entry => {
+    const path = this.menuStatePath(candidate.extensionId)
+    const records = path === undefined ? [] : readUserRaycastMenuState(path, candidate.extensionId)
+    return Object.freeze(records.filter(entry => entry.digest === candidate.digest).map(entry => {
       const command = manifest.commands.find(item => item.name === entry.command)
       if (!command || describeCandidate(snapshot.files, entry.command, readDigest, manifest).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
       return entry
