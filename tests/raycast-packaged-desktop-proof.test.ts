@@ -14,6 +14,8 @@ const { validateMacBundle } = await import('../scripts/install-mac.mjs')
 const { fingerprintMacBundle } = await import('../scripts/raycast-private-bundle.mjs')
 // @ts-expect-error Proof-only spawn control runs before the packaged Main entry point.
 const { reviewedInstalledSpawnArgs, reviewedUnexpectedDenials } = await import('../scripts/raycast-reviewed-installed-proof-scene.mjs')
+// @ts-expect-error First-party bundled archive proof admission.
+const { readBundledInstalledInputs } = await import('../scripts/raycast-bundled-installed-proof-scene.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
 test('packaged symbol job proof refuses plain Node before reading files', async () => {
@@ -184,6 +186,18 @@ test('packaged bundled installed scene is exclusive and requires disposable sing
     '--main-display-authorized', '--bundled-installed-only', '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires --disposable-installed and --single-install/u)
+})
+
+test('packaged bundled inputs read identities only for reviewed archive digests', t => {
+  const app = mkdtempSync(join(repo, '.cache/bundled-archive-proof.noindex-'))
+  t.after(() => rmSync(app, { recursive: true, force: true }))
+  assert.throws(() => readBundledInstalledInputs(app, '0'.repeat(64)), /requires the reviewed effect guards/u)
+  for (const sha256 of [
+    '49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab',
+    '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
+  ]) {
+    assert.throws(() => readBundledInstalledInputs(app, sha256), { code: 'ENOENT' })
+  }
 })
 
 test('packaged reviewed installed view is an exclusive scene', () => {

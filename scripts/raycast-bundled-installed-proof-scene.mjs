@@ -14,11 +14,14 @@ const expected = {
   'can-i-use': ['trusted-raycast-can-i-use', '152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54'],
 }
 const expectedResolution = 'e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47'
-// The audited Main in this archive denies the two system actions exercised below.
-const expectedAsar = '49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab'
+// The audited Main in each archive denies the two system actions exercised below.
+const reviewedAsarHashes = new Set([
+  '49f8b47faf8dc53f80c4998acdfce17173cc92cca934ed7b5504d66694d2e3ab',
+  '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
+])
 
 export function readBundledInstalledInputs(app, asarSha256) {
-  assert.equal(asarSha256, expectedAsar, 'Bundled command verification requires the reviewed effect guards')
+  assert.ok(reviewedAsarHashes.has(asarSha256), 'Bundled command verification requires the reviewed effect guards')
   return Object.fromEntries(Object.entries(expected).map(([id, [directory, child]]) => {
     const identity = readTrustedRaycastBuildIdentity(join(app, 'Contents/Resources/app.asar.unpacked/dist', directory), trustedRaycastDescriptors[id])
     assert.equal(identity.childSha256, child, id)
