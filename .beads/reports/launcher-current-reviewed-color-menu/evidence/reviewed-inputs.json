@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "904929759609377432666748e46055acdf673fc1",
+  "approval": {
+    "source": "2026-10-29 Run With Test Data",
+    "reference": ".beads/reports/2026-10-29-raycast-controlled-runtime.md",
+    "controlledTestDataOnly": true,
+    "exactApprovedCommandsOnly": true
+  },
+  "reviewedInputs": {
+    "receipt": ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+    "receiptSha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+    "approvedOutputs": [
+      {
+        "folder": "kill-process",
+        "extensionId": "kill-process",
+        "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+        "files": 5,
+        "bytes": 252818,
+        "commands": [
+          {
+            "command": "index",
+            "mode": "view"
+          }
+        ]
+      },
+      {
+        "folder": "color-picker",
+        "extensionId": "color-picker",
+        "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "files": 14,
+        "bytes": 3468165,
+        "commands": [
+          {
+            "command": "menu-bar",
+            "mode": "menu-bar"
+          },
+          {
+            "command": "pick-color",
+            "mode": "no-view"
+          }
+        ]
+      },
+      {
+        "folder": "google-chrome",
+        "extensionId": "google-chrome",
+        "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "files": 14,
+        "bytes": 1266532,
+        "commands": [
+          {
+            "command": "new-window",
+            "mode": "no-view"
+          },
+          {
+            "command": "search-tab",
+            "mode": "view"
+          }
+        ]
+      },
+      {
+        "folder": "google-translate",
+        "extensionId": "translate",
+        "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "files": 8,
+        "bytes": 7234354,
+        "commands": [
+          {
+            "command": "translate",
+            "mode": "view"
+          },
+          {
+            "command": "instant-translate-copy",
+            "mode": "no-view"
+          }
+        ]
+      },
+      {
+        "folder": "spotify-player",
+        "extensionId": "spotify-player",
+        "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+        "files": 42,
+        "bytes": 12639175,
+        "commands": [
+          {
+            "command": "nowPlayingMenuBar",
+            "mode": "menu-bar"
+          }
+        ]
+      },
+      {
+        "folder": "visual-studio-code-recent-projects",
+        "extensionId": "visual-studio-code",
+        "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+        "files": 10,
+        "bytes": 343628,
+        "commands": [
+          {
+            "command": "index",
+            "mode": "view"
+          }
+        ]
+      },
+      {
+        "folder": "slack",
+        "extensionId": "slack",
+        "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+        "files": 13,
+        "bytes": 10988096,
+        "commands": [
+          {
+            "command": "search",
+            "mode": "view"
+          }
+        ]
+      },
+      {
+        "folder": "brew",
+        "extensionId": "brew",
+        "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+        "files": 13,
+        "bytes": 1771309,
+        "commands": [
+          {
+            "command": "services-menu",
+            "mode": "menu-bar"
+          }
+        ]
+      },
+      {
+        "folder": "notion",
+        "extensionId": "notion",
+        "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+        "files": 23,
+        "bytes": 5407429,
+        "commands": [
+          {
+            "command": "search-page",
+            "mode": "view"
+          }
+        ]
+      }
+    ],
+    "outputFiles": 142,
+    "outputBytes": 43371506,
+    "controls": {
+      ".beads/reports/2026-11-08-raycast-current-release-verification/evidence/chrome-test-data.json": "116babd6fb0b0bdea614f0e750c8716a7d2914190403e5e6fd53b634320d4a63",
+      "scripts/user-raycast-controlled-runtime.cjs": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3",
+      "scripts/user-raycast-controlled-http.cjs": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+    },
+    "existingVscodeProduct": false,
+    "executed": false,
+    "wholeGoalComplete": false
+  },
+  "compiled": {
+    "result": [
+      {
+        "revision": "151a39e3",
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FnRnyh/result.json",
+        "proofSha256": "214e84763dddaa8541c32dab2239192964030775c4064622a52df84d62952623",
+        "asarSha256": "b1e3fe8534d8b621c4d94c48836bacf1b799f55cfb036792bbcdd3a55716dfb7",
+        "mainSha256": "d08b2970cbb9ff9a332971f6449524b3e964f6272912535740c035c8d88d7aba",
+        "bundleSha256": "b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc",
+        "bindings": {
+          "color": {
+            "beforeLine": 108456,
+            "nativeLine": 108459
+          }
+        },
+        "verified": {
+          "colorBlock": {
+            "bytes": 507,
+            "sha256": "0a446ddc9082c48d1d34fa863624181e0f5ee428fee24fdbf0145189d9cfdad2"
+          },
+          "spawn": {
+            "bytes": 1051,
+            "sha256": "58f4b58d77457155be9fe292c0fa4c349e2f69f1e81455747e85ba6e1405f11b"
+          },
+          "callbacks": {
+            "bytes": 13329,
+            "sha256": "c4531491e41141858351b310d2b0f11c1e3c71e91b9078181ab66d4352e15e96"
+          },
+          "mode": {
+            "bytes": 481,
+            "sha256": "e19691bab6d3a1e47b8852ed4ced97c3d2e52fa6e5c1725223a05d4361e16cbd"
+          },
+          "deny": {
+            "bytes": 166,
+            "sha256": "950bf60a7989a973ada4cbc790ed10f9e82d385d4d2d32bad400cefd26c388f1"
+          },
+          "close": {
+            "bytes": 2494,
+            "sha256": "c6c5df9c0edf59815226f5700c28f081c9dbc79d9cea6db00aeea5af85997c55"
+          }
+        }
+      },
+      {
+        "revision": "5d3eb100",
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-g0jYsw/result.json",
+        "proofSha256": "042eb7e70293c6830590dfc68ecd83f39c055c67e01824e1db5dab317fb938f4",
+        "asarSha256": "74828c83f9389ceeead9d68f9cea55693739d0a7f66a1515d9d61077e815b328",
+        "mainSha256": "6036bd7129d8ff85e0cf3d2c3b60cb73a638c3b69f55b88580f9733c19e72704",
+        "bundleSha256": "0d696595f1b60a7967c1214e12945889e56a415cba154929c5095848dbd827d1",
+        "bindings": {
+          "color": {
+            "beforeLine": 108485,
+            "nativeLine": 108488
+          },
+          "notion": {
+            "beforeLine": 25185,
+            "startLine": 33583
+          }
+        },
+        "verified": {
+          "colorBlock": {
+            "bytes": 507,
+            "sha256": "0a446ddc9082c48d1d34fa863624181e0f5ee428fee24fdbf0145189d9cfdad2"
+          },
+          "spawn": {
+            "bytes": 1051,
+            "sha256": "58f4b58d77457155be9fe292c0fa4c349e2f69f1e81455747e85ba6e1405f11b"
+          },
+          "callbacks": {
+            "bytes": 13329,
+            "sha256": "c4531491e41141858351b310d2b0f11c1e3c71e91b9078181ab66d4352e15e96"
+          },
+          "mode": {
+            "bytes": 481,
+            "sha256": "e19691bab6d3a1e47b8852ed4ced97c3d2e52fa6e5c1725223a05d4361e16cbd"
+          },
+          "deny": {
+            "bytes": 166,
+            "sha256": "950bf60a7989a973ada4cbc790ed10f9e82d385d4d2d32bad400cefd26c388f1"
+          },
+          "notionResolver": {
+            "bytes": 2681,
+            "sha256": "4bf8b9e147aedb7670585e6e8f71c1ea4cb807a2a9b11d1fb4d98f3b1b6a107f"
+          },
+          "notionCaller": {
+            "bytes": 694,
+            "sha256": "8826ca45ef56233c4740e067ab740645a043288a9d79baf4c56d7925cb8d5d0e"
+          },
+          "close": {
+            "bytes": 2494,
+            "sha256": "c6c5df9c0edf59815226f5700c28f081c9dbc79d9cea6db00aeea5af85997c55"
+          }
+        }
+      },
+      {
+        "revision": "173e6f94",
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/result.json",
+        "proofSha256": "1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47",
+        "asarSha256": "70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9",
+        "mainSha256": "b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8",
+        "bundleSha256": "3e16d4fb31bce80d0d218b0e6864dad8c231403ebddd80723cf143afa4de634e",
+        "bindings": {
+          "color": {
+            "beforeLine": 108553,
+            "nativeLine": 108556
+          },
+          "notion": {
+            "beforeLine": 25234,
+            "startLine": 33632
+          }
+        },
+        "verified": {
+          "colorBlock": {
+            "bytes": 507,
+            "sha256": "0a446ddc9082c48d1d34fa863624181e0f5ee428fee24fdbf0145189d9cfdad2"
+          },
+          "spawn": {
+            "bytes": 1051,
+            "sha256": "58f4b58d77457155be9fe292c0fa4c349e2f69f1e81455747e85ba6e1405f11b"
+          },
+          "callbacks": {
+            "bytes": 13329,
+            "sha256": "c4531491e41141858351b310d2b0f11c1e3c71e91b9078181ab66d4352e15e96"
+          },
+          "mode": {
+            "bytes": 481,
+            "sha256": "e19691bab6d3a1e47b8852ed4ced97c3d2e52fa6e5c1725223a05d4361e16cbd"
+          },
+          "deny": {
+            "bytes": 166,
+            "sha256": "950bf60a7989a973ada4cbc790ed10f9e82d385d4d2d32bad400cefd26c388f1"
+          },
+          "notionResolver": {
+            "bytes": 2681,
+            "sha256": "4bf8b9e147aedb7670585e6e8f71c1ea4cb807a2a9b11d1fb4d98f3b1b6a107f"
+          },
+          "notionCaller": {
+            "bytes": 694,
+            "sha256": "8826ca45ef56233c4740e067ab740645a043288a9d79baf4c56d7925cb8d5d0e"
+          },
+          "close": {
+            "bytes": 2820,
+            "sha256": "8d06d9c2a32326e8634eb5876a24c1a02de674f5f324a394cd9390105b7009e1"
+          }
+        }
+      }
+    ],
+    "exactMatchAcrossAll": [
+      "colorBlock",
+      "spawn",
+      "callbacks",
+      "mode",
+      "deny"
+    ],
+    "exactMatchAgainstNotionBaseline": [
+      "notionResolver",
+      "notionCaller"
+    ],
+    "scope": "compiled guard and breakpoint comparison",
+    "notionAndColorBreakpointsRequireRuntimeVerification": true,
+    "extensionExecuted": false,
+    "wholeGoalComplete": false
+  },
+  "extensionExecuted": false,
+  "wholeGoalComplete": false
+}
