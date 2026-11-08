@@ -1,0 +1,138 @@
+{
+  "removedRoots": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-5cc095cb-e85b-4738-a438-c68925069815.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-abba-probe-addons-02.noindex-NI5kQt",
+    "/private/tmp/raycast-packaged-desktop.noindex-H43vRX",
+    "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-fixed-profile-supervision.noindex-aTnW0E",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-user-raycast-roster-983b1cda-37c1-4e5b-9245-8d13a43a78ac.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-v1lnUz",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-6wtif2"
+  ],
+  "removedModule": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "efbab1305969c6d52e146747a86677a2b99e9d79f07cdea40e6c5467879f1fa1",
+    "files": 3,
+    "directories": 1,
+    "bytes": 420978,
+    "symlinks": 0
+  },
+  "removedUnusedModule": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "3d41da6479afbb9c4961cb25c027b94bb6e4fbc06773dec163e062e945f5176f",
+    "files": 3,
+    "directories": 1,
+    "bytes": 420978,
+    "symlinks": 0
+  },
+  "nativeTrace": {
+    "schemaVersion": 1,
+    "sha256": "bcbd9992353ccdc44f7af0e84268a880450041338bb62bc1681f496d7548b795",
+    "files": 252,
+    "directories": 68,
+    "symlinks": 0,
+    "bytes": 29082790
+  },
+  "protectedFiles": 15776,
+  "protectedSha256": "2f956bbf0c71221b68eda2d673a0b562594244a7e2af24a0981c0a6f89b821fd",
+  "archived": [
+    {
+      "name": "app.json",
+      "bytes": 38155,
+      "sha256": "0ed3710f55caab9ead57ff39ccd8ffd736bb39e129051dccb97fa0675307e64e"
+    },
+    {
+      "name": "supervisor.json",
+      "bytes": 15574,
+      "sha256": "fd35c4f0e8a3c9c5d6b9627d586f855c9076f5496dc4c25925982b8eda085204"
+    },
+    {
+      "name": "scope.json",
+      "bytes": 26448,
+      "sha256": "4dab6968e95d93b9f3ba586e1a8d88fac8902d39f8fa4e8b147ac36ef70b4010"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 8854,
+      "sha256": "30babd7bdf58c25a522aaa2aee32d818e949e723df017d40bb3df7931e438501"
+    },
+    {
+      "name": "export.json",
+      "bytes": 8503,
+      "sha256": "00e9c69abc75e433a711184606274a8234bd4d8e6d38796edb3ad3dca666c9f0"
+    },
+    {
+      "name": "decoded.json",
+      "bytes": 176101,
+      "sha256": "e3bc43066f9fb3daed00dfe1ac3c4ef6532bcf609d2589a39fcfc1c84192c4c3"
+    },
+    {
+      "name": "image-branches.json",
+      "bytes": 2121,
+      "sha256": "137e4003aa841523053dbc4ee984ac41e43e74289a4de90001db70339dc15fe7"
+    },
+    {
+      "name": "entry.mjs",
+      "bytes": 16644,
+      "sha256": "7206540bfee3f8896ebe391af65bacd5ef75f1ab5095ebbdaa9d08dfb791bd52"
+    },
+    {
+      "name": "module.json",
+      "bytes": 56199,
+      "sha256": "8c2c9525b9ca2e576cb4037fca0300f19f401aac4ffaaf452dcc1c5f4fa3f533"
+    },
+    {
+      "name": "probe-build.json",
+      "bytes": 27072,
+      "sha256": "3df43977e6ea1f36e8f93f09941c558a49fb91839a87913b27260097d1eed78a"
+    },
+    {
+      "name": "marker-build.json",
+      "bytes": 7779,
+      "sha256": "55e9336b02beb9b69eafbd69dc21bb47d1e9703ce26036e88d3aa1a53ce528ee"
+    },
+    {
+      "name": "saved-menu-fixed-trace-decode-01.mjs",
+      "bytes": 13144,
+      "sha256": "918901cd1b9e3b4ccfb14533121eae8b74d470895d9a428a3f1990c12a3a20f6"
+    },
+    {
+      "name": "saved-menu-fixed-trace-windows-01.mjs",
+      "bytes": 3082,
+      "sha256": "ef0d22a1e4020aaf6edfe920471cb2eb22b530e13220db75c754b491e8dfc523"
+    },
+    {
+      "name": "saved-menu-fixed-trace-image-branches-01.mjs",
+      "bytes": 3093,
+      "sha256": "422f22310b645047225e773ee3ba2f8f26fc744360bfd07b6037c18cd0da14f9"
+    },
+    {
+      "name": "saved-menu-fixed-trace-windows-01.test.mjs",
+      "bytes": 2501,
+      "sha256": "5b1c1d045b45c3415aaa94676742b0eb300e7197190896cf48e699f07a2b7e83"
+    }
+  ],
+  "offlineCrossCheck": {
+    "offlineDecodeByteIdentical": true,
+    "sax": {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/sax@1.6.1/node_modules/sax/lib/sax.js",
+      "sha256": "1cdc1270d987cb0f6ee66dd8efb01c50511aa14d17b6163bbbffb21df8cf1c06"
+    },
+    "imageScript": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-trace-image-branches-01.mjs",
+      "sha256": "422f22310b645047225e773ee3ba2f8f26fc744360bfd07b6037c18cd0da14f9"
+    },
+    "imageBranches": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-image-branches.json",
+      "sha256": "137e4003aa841523053dbc4ee984ac41e43e74289a4de90001db70339dc15fe7"
+    }
+  },
+  "retainedPackage": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/result.json",
+  "samplerAndClockTestsPassed": 10,
+  "independentReview": "No material issue in scope or timing. The offline replay pinned the prior SAX parser and matched the original decode byte-for-byte."
+}

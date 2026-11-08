@@ -1,0 +1,92 @@
+{
+  "schema": "saved-menu-fixed-image-branch-counts/v1",
+  "target": {
+    "pid": 79060,
+    "tid": 111444818
+  },
+  "pass": 4,
+  "parser": {
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/sax@1.6.1/node_modules/sax/lib/sax.js",
+    "sha256": "1cdc1270d987cb0f6ee66dd8efb01c50511aa14d17b6163bbbffb21df8cf1c06"
+  },
+  "largestLater": {
+    "beginNs": 4108401583,
+    "endNs": 4245437666,
+    "wallMs": 137.036,
+    "runningSamples": 79,
+    "groups": {
+      "appKitStatusItem": {
+        "samples": 45,
+        "weightNs": 45000000
+      },
+      "drawStatusButton": {
+        "samples": 29,
+        "weightNs": 29000000
+      },
+      "imageRepresentation": {
+        "samples": 4,
+        "weightNs": 4000000
+      },
+      "statusButtonImageDraw": {
+        "samples": 15,
+        "weightNs": 15000000
+      },
+      "coreUIImageEffects": {
+        "samples": 3,
+        "weightNs": 3000000
+      },
+      "coreUITextAndSymbols": {
+        "samples": 4,
+        "weightNs": 4000000
+      },
+      "statusItemImageRepresentation": {
+        "samples": 4,
+        "weightNs": 4000000
+      },
+      "statusItemCoreUITextAndSymbols": {
+        "samples": 4,
+        "weightNs": 4000000
+      }
+    }
+  },
+  "afterFirst": {
+    "beginNs": 4108401583,
+    "endNs": 4588064166,
+    "wallMs": 479.663,
+    "runningSamples": 286,
+    "groups": {
+      "appKitStatusItem": {
+        "samples": 174,
+        "weightNs": 174000000
+      },
+      "drawStatusButton": {
+        "samples": 70,
+        "weightNs": 70000000
+      },
+      "imageRepresentation": {
+        "samples": 6,
+        "weightNs": 6000000
+      },
+      "statusButtonImageDraw": {
+        "samples": 38,
+        "weightNs": 38000000
+      },
+      "coreUIImageEffects": {
+        "samples": 11,
+        "weightNs": 11000000
+      },
+      "coreUITextAndSymbols": {
+        "samples": 11,
+        "weightNs": 11000000
+      },
+      "statusItemImageRepresentation": {
+        "samples": 6,
+        "weightNs": 6000000
+      },
+      "statusItemCoreUITextAndSymbols": {
+        "samples": 11,
+        "weightNs": 11000000
+      }
+    }
+  }
+}

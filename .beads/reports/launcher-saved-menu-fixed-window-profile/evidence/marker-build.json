@@ -1,0 +1,252 @@
+{
+  "schema": "saved-menu-native-tail-phase-marker-build/v1",
+  "head": "7830ede813f7d8afe8c0c4a26a5d4bf2dcd6264f",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1",
+    "dev": 16777234,
+    "ino": 536633523,
+    "uid": 501,
+    "mode": 16832
+  },
+  "source": {
+    "archive": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-saved-menu-native-tail-profile/evidence/phase-marker.cc",
+      "bytes": 1000,
+      "sha256": "4a6a728ba13239475736b828ae194b2591112c56487a09a421008921e8b989d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536272456",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1000",
+        "mtimeNs": "1794130900315990235",
+        "ctimeNs": "1794130900315990235"
+      }
+    },
+    "built": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.cc",
+      "bytes": 1000,
+      "sha256": "4a6a728ba13239475736b828ae194b2591112c56487a09a421008921e8b989d4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536633533",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1000",
+        "mtimeNs": "1794138175626066325",
+        "ctimeNs": "1794138175626066325"
+      }
+    }
+  },
+  "headers": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api.h",
+      "bytes": 10370,
+      "sha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485784",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10370",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336701626125"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/node_api_types.h",
+      "bytes": 1930,
+      "sha256": "a25356630d3058f0a0c8937d9f297e9471e037fda58c2696d8a505c2bd99cb00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485753",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1930",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336667748673"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api.h",
+      "bytes": 33158,
+      "sha256": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485803",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33158",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336720307372"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node/js_native_api_types.h",
+      "bytes": 7871,
+      "sha256": "4f19cb90d240765cc0961d92a1ee20f65fdc50db7de1ab0a5cb6bc227224e1a0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "469485775",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7871",
+        "mtimeNs": "1787733581000000000",
+        "ctimeNs": "1792374336691761127"
+      }
+    }
+  ],
+  "compiler": {
+    "requestedPath": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+    "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+    "bytes": 124676976,
+    "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152531087",
+      "uid": "0",
+      "mode": "33261",
+      "size": "124676976",
+      "mtimeNs": "1787717326000000000",
+      "ctimeNs": "1789082126700554003"
+    }
+  },
+  "sdk": {
+    "requestedPath": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+    "identity": {
+      "dev": "16777234",
+      "ino": "152534517",
+      "uid": "0",
+      "mode": "16877",
+      "size": "224",
+      "mtimeNs": "1788112159000000000",
+      "ctimeNs": "1789082128645734609"
+    }
+  },
+  "flags": [
+    "-arch",
+    "arm64",
+    "-mmacosx-version-min=12.0",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-bundle",
+    "-undefined",
+    "dynamic_lookup",
+    "-I",
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.cc",
+    "-o",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.node"
+  ],
+  "marker": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.node",
+    "bytes": 68528,
+    "sha256": "7eb5675cf92b6f78080418d1eba08571476eeaeb36408a524164ada969ae874f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536633558",
+      "uid": "501",
+      "mode": "33261",
+      "size": "68528",
+      "mtimeNs": "1794138176182966520",
+      "ctimeNs": "1794138176183021102"
+    },
+    "arch": "arm64",
+    "strictAdHocVerified": true,
+    "loaded": false
+  },
+  "operations": [
+    {
+      "label": "compile-phase-marker",
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.cc",
+        "-o",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.node"
+      ],
+      "pid": 78352,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "sign-phase-marker",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.node"
+      ],
+      "pid": 78375,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.node: replacing existing signature\n"
+    },
+    {
+      "label": "verify-phase-marker-strict",
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.node"
+      ],
+      "pid": 78396,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "",
+      "err": ""
+    },
+    {
+      "label": "lipo-phase-marker",
+      "file": "/usr/bin/lipo",
+      "args": [
+        "-archs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-native-tail-phase-marker-01.noindex-RHgcm1/phase-marker.node"
+      ],
+      "pid": 78417,
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "out": "arm64\n",
+      "err": ""
+    }
+  ],
+  "nativeLoaded": false,
+  "productWritten": false
+}

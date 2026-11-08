@@ -1,0 +1,245 @@
+{
+  "head": "7830ede813f7d8afe8c0c4a26a5d4bf2dcd6264f",
+  "verification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-fixed-profile-verification-01.json",
+    "bytes": 8854,
+    "sha256": "30babd7bdf58c25a522aaa2aee32d818e949e723df017d40bb3df7931e438501",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536637202",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8854",
+      "mtimeNs": "1794138545338584314",
+      "ctimeNs": "1794138545338584314"
+    }
+  },
+  "app": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-H43vRX/result.json",
+    "bytes": 38155,
+    "sha256": "0ed3710f55caab9ead57ff39ccd8ffd736bb39e129051dccb97fa0675307e64e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536637193",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38155",
+      "mtimeNs": "1794138544899902429",
+      "ctimeNs": "1794138544899902429"
+    }
+  },
+  "supervisor": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-saved-menu-fixed-profile-supervision.noindex-aTnW0E/supervisor-result.json",
+    "bytes": 15574,
+    "sha256": "fd35c4f0e8a3c9c5d6b9627d586f855c9076f5496dc4c25925982b8eda085204",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536637194",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15574",
+      "mtimeNs": "1794138545088657534",
+      "ctimeNs": "1794138545088657534"
+    }
+  },
+  "trace": {
+    "pid": 79889,
+    "targetPid": 79060,
+    "trace": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/native-tail.trace",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "retired": true,
+    "out": "Starting recording with the Time Profiler template and Points of Interest Instrument. Attaching to: TockTeam Desktop (79060). Time limit: 6.0 s\nCtrl-C to stop the recording\nReached specified time limit, ending recording...\nRecording completed. Saving output file...\nOutput file saved as: native-tail.trace\n",
+    "err": "",
+    "owner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/native-tail.trace",
+      "dev": 16777234,
+      "ino": 536636440,
+      "uid": 501,
+      "mode": 16877
+    },
+    "recorder": {
+      "pid": 79889,
+      "parent": 79060,
+      "group": 79889,
+      "birth": "Sun Nov  8 19:48:10 2026",
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xctrace record --template Time Profiler --instrument Points of Interest --attach 79060 --time-limit 6s --no-prompt --output /Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/native-tail.trace"
+    }
+  },
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-fixed-profile-scope-01.json",
+    "bytes": 26448,
+    "sha256": "4dab6968e95d93b9f3ba586e1a8d88fac8902d39f8fa4e8b147ac36ef70b4010",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536633793",
+      "uid": "501",
+      "mode": "33152",
+      "size": "26448",
+      "mtimeNs": "1794138377843121640",
+      "ctimeNs": "1794138377843121640"
+    }
+  },
+  "exports": {
+    "toc": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-toc.xml",
+      "bytes": 13367,
+      "sha256": "c93e4604ca2e0351ddfe10bf26cc84f3a7cb0019ec476f30c9b8f1374af23cfd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536637271",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13367",
+        "mtimeNs": "1794138639495800395",
+        "ctimeNs": "1794138639495800395"
+      }
+    },
+    "signposts": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-signposts.xml",
+      "bytes": 12195,
+      "sha256": "3603464e9a5ac6b74b900dd0cd02467fc8556ee8550d3a63e0e7685e9d894a00",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536637583",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12195",
+        "mtimeNs": "1794138641549061485",
+        "ctimeNs": "1794138641549061485"
+      }
+    },
+    "samples": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-samples.xml",
+      "bytes": 3135502,
+      "sha256": "55b9c05fe7174c1909da51da8c24dc15b2c88b3f2c3e11104a9832278e1849c4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "536637894",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3135502",
+        "mtimeNs": "1794138643986910097",
+        "ctimeNs": "1794138643986910097"
+      }
+    }
+  },
+  "decoder": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-trace-decode-01.mjs",
+    "bytes": 13144,
+    "sha256": "918901cd1b9e3b4ccfb14533121eae8b74d470895d9a428a3f1990c12a3a20f6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536632831",
+      "uid": "501",
+      "mode": "33188",
+      "size": "13144",
+      "mtimeNs": "1794137930447599643",
+      "ctimeNs": "1794137930447599643"
+    }
+  },
+  "windows": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-trace-windows-01.mjs",
+    "bytes": 3082,
+    "sha256": "ef0d22a1e4020aaf6edfe920471cb2eb22b530e13220db75c754b491e8dfc523",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536632667",
+      "uid": "501",
+      "mode": "33188",
+      "size": "3082",
+      "mtimeNs": "1794137858500969989",
+      "ctimeNs": "1794137858500969989"
+    }
+  },
+  "decoded": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-trace-decoded.json",
+    "bytes": 176101,
+    "sha256": "e3bc43066f9fb3daed00dfe1ac3c4ef6532bcf609d2589a39fcfc1c84192c4c3",
+    "identity": {
+      "dev": "16777234",
+      "ino": "536638215",
+      "uid": "501",
+      "mode": "33152",
+      "size": "176101",
+      "mtimeNs": "1794138644765404249",
+      "ctimeNs": "1794138644765404249"
+    }
+  },
+  "operations": [
+    {
+      "file": "/usr/bin/xctrace",
+      "args": [
+        "export",
+        "--input",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/native-tail.trace",
+        "--toc",
+        "--output",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-toc.xml"
+      ],
+      "pid": 80269,
+      "close": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "stderr": ""
+    },
+    {
+      "file": "/usr/bin/xctrace",
+      "args": [
+        "export",
+        "--input",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/native-tail.trace",
+        "--xpath",
+        "/trace-toc/run[@number=\"1\"]/data/table[@schema=\"os-signpost\"]",
+        "--output",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-signposts.xml"
+      ],
+      "pid": 80284,
+      "close": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "stderr": ""
+    },
+    {
+      "file": "/usr/bin/xctrace",
+      "args": [
+        "export",
+        "--input",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/native-tail.trace",
+        "--xpath",
+        "/trace-toc/run[@number=\"1\"]/data/table[@schema=\"time-profile\"]",
+        "--output",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-samples.xml"
+      ],
+      "pid": 80299,
+      "close": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "stderr": ""
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-trace-decode-01.mjs",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-signposts.xml",
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixed-native-trace.noindex-dPhGHJ/fixed-samples.xml",
+        "/private/tmp/raycast-packaged-desktop.noindex-H43vRX/result.json"
+      ],
+      "pid": 80313,
+      "close": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "stderr": ""
+    }
+  ]
+}

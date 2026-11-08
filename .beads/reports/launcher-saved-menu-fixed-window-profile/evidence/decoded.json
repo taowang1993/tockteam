@@ -1,0 +1,3207 @@
+{
+  "schema": "saved-menu-fixed-window-trace/v1",
+  "target": {
+    "pid": 79060,
+    "tid": 111444818,
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-B6DrfB/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"
+  },
+  "parser": {
+    "package": "sax@1.6.1",
+    "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/sax@1.6.1/node_modules/sax/lib/sax.js",
+    "sha256": "1cdc1270d987cb0f6ee66dd8efb01c50511aa14d17b6163bbbffb21df8cf1c06"
+  },
+  "inputs": {
+    "signpostsBytes": 12195,
+    "samplesBytes": 3135502
+  },
+  "rawMatchingMarkers": 32,
+  "uniqueMatchingMarkers": 16,
+  "allSampleRows": 2220,
+  "observedMainSamples": 1195,
+  "selection": {
+    "primaryPass": 4,
+    "fastFirstThenStallReproduced": true,
+    "firstTickMaxMs": 25,
+    "laterGapMinMs": 75,
+    "controlLaterGapAtLeast75Ms": true
+  },
+  "windowRule": "Sample states from the exact owned PID and Main TID. Named stack groups count each Running sample at most once per group.",
+  "measured": [
+    {
+      "pass": 1,
+      "mode": "control",
+      "firstTickMs": 142.36733300000014,
+      "windowElapsedMs": 501.6270829999994,
+      "firstClockErrorMs": 0.026042000000131793,
+      "windowClockErrorMs": 0.01183300000059262,
+      "beforeFirst": {
+        "beginNs": 1430696000,
+        "endNs": 1573037291,
+        "wallMs": 142.341,
+        "states": {
+          "Running": 118
+        },
+        "runningSamples": 118,
+        "runningWeightMs": 118,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 66,
+            "weightNs": 66000000
+          },
+          "connectStatusItemScene": {
+            "samples": 32,
+            "weightNs": 32000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 19,
+            "weightNs": 19000000
+          },
+          "drawStatusButton": {
+            "samples": 29,
+            "weightNs": 29000000
+          },
+          "coreAnimationCommit": {
+            "samples": 51,
+            "weightNs": 51000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 16,
+            "weightNs": 16000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 21,
+            "weightNs": 21000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 30,
+            "weightNs": 30000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 22,
+            "weightNs": 22000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 6,
+            "weightNs": 6000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "objc_retain [libobjc.A.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__CFStringEqual [CoreFoundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "-[__NSCFString hash] [CoreFoundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "-[NSConcreteMapTable getKeys:values:] [Foundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "<deduplicated_symbol> [libobjc.A.dylib]",
+            "samples": 2,
+            "weightNs": 2000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "objc_destructInstance_nonnull_realized(objc_object*) [libobjc.A.dylib]",
+            "objc_destructInstance [libobjc.A.dylib]",
+            "_CFRelease [CoreFoundation]",
+            "AutoreleasePoolPage::releaseUntil(objc_object**) [libobjc.A.dylib]",
+            "objc_autoreleasePoolPop [libobjc.A.dylib]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "+[BSXPCServiceConnectionProxy encodeArguments:inArgs:toMessage:forConnection:] [BoardServices]",
+            "__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke [BoardServices]",
+            "__85-[FBSWorkspaceScenesClient scene:didUpdateClientSettings:withDiff:transitionContext:]_block_invoke [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_async_and_wait_invoke_and_complete_recurse [libdispatch.dylib]",
+            "_dispatch_async_and_wait_f [libdispatch.dylib]",
+            "-[BSServiceDispatchQueue performAsyncAndWait:] [BoardServices]",
+            "-[FBSWorkspaceScenesClient scene:didUpdateClientSettings:withDiff:transitionContext:] [FrontBoardServices]",
+            "-[FBSScene _sendUpdate:] [FrontBoardServices]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fca0c [AppKit]",
+            "0x1899fcbb0 [AppKit]",
+            "0x189994238 [AppKit]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ [CoreFoundation]",
+            "__CFRunLoopDoBlocks [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "-[NSFont _metaType] [UIFoundation]",
+            "-[NSFont fontForAppearance:] [UIFoundation]",
+            "__131-[NSCoreTypesetter _getLineMetricsForRange:attributes:attributedString:applySpacing:usesSystemFontLeading:usesNegativeFontLeading:]_block_invoke [UIFoundation]",
+            "-[NSCoreTypesetter _getLineMetricsForRange:attributes:attributedString:applySpacing:usesSystemFontLeading:usesNegativeFontLeading:] [UIFoundation]",
+            "-[NSCoreTypesetter _NSFastDrawString:length:attributes:paragraphStyle:typesetterBehavior:lineBreakMode:rect:padding:graphicsContext:baselineRendering:usesFontL… [UIFoundation]",
+            "-[NSCoreTypesetter _stringDrawingCoreTextEngineWithOriginalString:rect:padding:graphicsContext:forceClipping:attributes:stringDrawingOptions:drawingContext:str… [UIFoundation]",
+            "__NSStringDrawingEngine [UIFoundation]",
+            "-[NSAttributedString(NSExtendedStringDrawing) boundingRectWithSize:options:context:] [UIFoundation]",
+            "-[NSButtonAppearanceBasedVisualProvider _combinedTitleMetricsWithinSize:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider contentMetricsInFrame:allowImageScaling:compactContent:compressionOptions:coordinateSpace:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider cellSizeForBounds:coordinateSpace:compressionOptions:] [AppKit]",
+            "-[NSButtonCell cellSizeForBounds:compressionOptions:] [AppKit]",
+            "-[NSButtonCell cellSizeForBounds:] [AppKit]",
+            "-[NSCell cellSize] [AppKit]",
+            "-[NSButtonCell cellSize] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider intrinsicContentSizeWithinSize:] [AppKit]",
+            "-[NSButton intrinsicContentSizeWithinSize:] [AppKit]",
+            "-[NSButton intrinsicContentSize] [AppKit]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _makeOrUpdateContentSizeWidthConstraint:heightConstraint:] [AppKit]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _updateContentSizeConstraints] [AppKit]",
+            "-[NSView updateConstraints] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a655cc [AppKit]",
+            "0x189a661b0 [AppKit]",
+            "___NSViewUpdateConstraints_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "_NSViewUpdateConstraints [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__82-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]_block_invoke [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke_2 [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView updateConstraintsForSubtreeIfNeeded] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) updateConstraintsIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForUpdateConstraints_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]"
+          ],
+          "appKitStatusItem": [
+            "objc_msgSend [libobjc.A.dylib]",
+            "_NSRemoteContextIDForWindow [AppKit]",
+            "-[_NSTrackingAreaAKManager _updateStructuralRegionCreateIfNeeded:] [AppKit]",
+            "__43-[_NSTrackingAreaAKManager initWithWindow:]_block_invoke [AppKit]",
+            "__CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ [CoreFoundation]",
+            "___CFXRegistrationPost_block_invoke [CoreFoundation]",
+            "_CFXRegistrationPost [CoreFoundation]",
+            "_CFXNotificationPost [CoreFoundation]",
+            "-[NSNotificationCenter postNotificationName:object:userInfo:] [Foundation]",
+            "-[NSWindow _reallyDoOrderWindowAboveOrBelow:] [AppKit]",
+            "-[NSWindow _reallyDoOrderWindow:] [AppKit]",
+            "-[NSWindow _doOrderWindow:] [AppKit]",
+            "font_format_check$cxxbridge1$194$is_cff2 [Electron Framework]",
+            "orderWindowFrontInAppKitOnly [AppKit]",
+            "-[NSSceneStatusItem _wakeStatusItem] [AppKit]",
+            "-[NSSceneStatusItem _setupReplicantScene:] [AppKit]",
+            "-[NSSceneStatusItem _connectScene:] [AppKit]",
+            "-[NSStatusBar(NSInternal) _connectScene:] [AppKit]",
+            "-[NSStatusItemScene initWithSession:connectionOptions:] [AppKit]",
+            "0x189b07b9c [AppKit]",
+            "0x189b08444 [AppKit]",
+            "0x189b076bc [AppKit]",
+            "0x189a995a4 [AppKit]",
+            "0x189a986c4 [AppKit]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2 [FrontBoardServices]",
+            "__95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:] [FrontBoardServices]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:] [FrontBoardServices]",
+            "__92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      },
+      "afterFirst": {
+        "beginNs": 1573037541,
+        "endNs": 1932334916,
+        "wallMs": 359.297,
+        "states": {
+          "Running": 175
+        },
+        "runningSamples": 175,
+        "runningWeightMs": 175,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 96,
+            "weightNs": 96000000
+          },
+          "connectStatusItemScene": {
+            "samples": 51,
+            "weightNs": 51000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 51,
+            "weightNs": 51000000
+          },
+          "drawStatusButton": {
+            "samples": 45,
+            "weightNs": 45000000
+          },
+          "coreAnimationCommit": {
+            "samples": 37,
+            "weightNs": 37000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 10,
+            "weightNs": 10000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 27,
+            "weightNs": 27000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 52,
+            "weightNs": 52000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 14,
+            "weightNs": 14000000
+          },
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 9,
+            "weightNs": 9000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "_platform_memmove [libsystem_platform.dylib]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "node::PrincipalRealm::inspector_disable_network_tracking() const [Electron Framework]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "bool objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object>, objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociat… [libobjc.A.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "empty [Foundation]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "objc_autoreleaseReturnValue [libobjc.A.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          }
+        ],
+        "representative": {
+          "appKitStatusItem": [
+            "weak_unregister_no_lock [libobjc.A.dylib]",
+            "objc_moveWeak [libobjc.A.dylib]",
+            "_CFXNotificationRegistrarAddObserver [CoreFoundation]",
+            "CFXNotificationRegistrarAdd [CoreFoundation]",
+            "_CFXNotificationRegisterObserver [CoreFoundation]",
+            "-[NSNotificationCenter addObserverForName:object:queue:usingBlock:] [Foundation]",
+            "-[_NSTrackingAreaAKManager initWithWindow:] [AppKit]",
+            "-[NSView(NSTrackingAreaRoot) _trackingAreaRootDidChange] [AppKit]",
+            "-[NSView(NSViewRoot) _updateViewRoot] [AppKit]",
+            "-[NSView _setWindow:] [AppKit]",
+            "-[NSNextStepFrame initWithFrame:styleMask:owner:] [AppKit]",
+            "-[NSWindow _commonInitFrame:styleMask:backing:defer:] [AppKit]",
+            "-[NSWindow _initContent:styleMask:backing:defer:contentView:] [AppKit]",
+            "-[NSWindow initWithContentRect:styleMask:backing:defer:] [AppKit]",
+            "-[NSStatusBarWindow initForStatusItem:] [AppKit]",
+            "-[NSStatusItem _initWithStatusBar:length:priority:systemInsertOrder:activeItem:] [AppKit]",
+            "-[NSSceneStatusItem _initWithStatusBar:length:priority:systemInsertOrder:activeItem:] [AppKit]",
+            "-[NSSceneStatusItem _setupReplicantScene:] [AppKit]",
+            "-[NSSceneStatusItem _connectScene:] [AppKit]",
+            "-[NSStatusBar(NSInternal) _connectScene:] [AppKit]",
+            "-[NSStatusItemScene initWithSession:connectionOptions:] [AppKit]",
+            "0x189b07b9c [AppKit]",
+            "0x189b08444 [AppKit]",
+            "0x189b076bc [AppKit]",
+            "0x189a995a4 [AppKit]",
+            "0x189a986c4 [AppKit]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2 [FrontBoardServices]",
+            "__95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:] [FrontBoardServices]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:] [FrontBoardServices]",
+            "__92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]"
+          ],
+          "neitherStatusItemNorCommit": [
+            "node::PrincipalRealm::inspector_disable_network_tracking() const [Electron Framework]",
+            "node::PrincipalRealm::inspector_disable_network_tracking() const [Electron Framework]",
+            "logging$internal$cxxbridge1$194$RustFmtArguments$operator$alignof [Electron Framework]",
+            "_dispatch_dispose [libdispatch.dylib]",
+            "__destroy_helper_block_8_32c35_ZTS29dispatch_block_private_data_s [libdispatch.dylib]",
+            "_call_dispose_helpers_excp [libsystem_blocks.dylib]",
+            "_Block_release [libsystem_blocks.dylib]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "-[CAFenceHandle _createXPCObjForCoding:] [QuartzCore]",
+            "-[NSSceneFenceAction encodeWithXPCDictionary:] [AppKit]",
+            "BSSerializeBSXPCEncodableObjectToXPCDictionary [BaseBoard]",
+            "BSCreateSerializedBSXPCEncodableObject [BaseBoard]",
+            "__BSSerializeArrayOfBSXPCEncodableObjectsToXPCDictionaryWithKey_block_invoke [BaseBoard]",
+            "BSSerializeArrayToXPCDictionaryWithKey [BaseBoard]",
+            "BSSerializeBSXPCEncodableObjectToXPCDictionary [BaseBoard]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "BSSettingsEncodeSettingObject [BaseBoard]",
+            "__38-[BSSettings encodeWithXPCDictionary:]_block_invoke_2.21 [BaseBoard]",
+            "BSSettingsEncodeAppendSettingArrayEntry [BaseBoard]",
+            "__38-[BSSettings encodeWithXPCDictionary:]_block_invoke_2 [BaseBoard]",
+            "BSIntegerMapEnumerateKeysWithBlock [BaseBoard]",
+            "-[BSSettings _enumerateSettingsInMap:withBlock:] [BaseBoard]",
+            "__38-[BSSettings encodeWithXPCDictionary:]_block_invoke [BaseBoard]",
+            "-[BSSettings encodeWithXPCDictionary:] [BaseBoard]",
+            "-[BSKeyedSettings encodeWithXPCDictionary:] [BaseBoard]",
+            "BSSerializeBSXPCEncodableObjectToXPCDictionary [BaseBoard]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "-[FBSSettings encodeWithBSXPCCoder:] [FrontBoardServices]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "+[BSXPCServiceConnectionProxy encodeArguments:inArgs:toMessage:forConnection:] [BoardServices]",
+            "__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke [BoardServices]",
+            "__85-[FBSWorkspaceScenesClient scene:didUpdateClientSettings:withDiff:transitionContext:]_block_invoke [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_async_and_wait_invoke_and_complete_recurse [libdispatch.dylib]",
+            "_dispatch_async_and_wait_f [libdispatch.dylib]",
+            "-[BSServiceDispatchQueue performAsyncAndWait:] [BoardServices]",
+            "-[FBSWorkspaceScenesClient scene:didUpdateClientSettings:withDiff:transitionContext:] [FrontBoardServices]",
+            "-[FBSScene _sendUpdate:] [FrontBoardServices]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fbf88 [AppKit]",
+            "0x189bc1830 [AppKit]",
+            "__CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ [CoreFoundation]",
+            "___CFXRegistrationPost_block_invoke [CoreFoundation]",
+            "_CFXRegistrationPost [CoreFoundation]",
+            "_CFXNotificationPost [CoreFoundation]",
+            "-[NSNotificationCenter postNotificationName:object:userInfo:] [Foundation]",
+            "-[NSWindow _setFrameCommon:display:fromServer:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _changeWindowFrameFromConstraintsIfNecessary] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForLayout_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]"
+          ]
+        }
+      },
+      "largestLater": {
+        "beginNs": 1686636666,
+        "endNs": 1707641333,
+        "wallMs": 21.005,
+        "states": {
+          "Running": 18
+        },
+        "runningSamples": 18,
+        "runningWeightMs": 18,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 13,
+            "weightNs": 13000000
+          },
+          "connectStatusItemScene": {
+            "samples": 6,
+            "weightNs": 6000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 8,
+            "weightNs": 8000000
+          },
+          "drawStatusButton": {
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          "coreAnimationCommit": {
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "commitWithoutStatusItem": {
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 3,
+            "weightNs": 3000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "_platform_memmove [libsystem_platform.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "-[__NSSetM addObject:] [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "-[_NSSimpleLRUCacheKeyValuePair initWithKey:value:] [AppKit]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "-[NSCGSContext saveGraphicsState] [AppKit]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "+[NSParagraphStyle defaultWritingDirectionForLanguage:] [UIFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "<deduplicated_symbol> [CoreGraphics]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "0x1898f0b38 [AppKit]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "0x189b078d4 [AppKit]",
+            "samples": 1,
+            "weightNs": 1000000
+          }
+        ],
+        "representative": {
+          "appKitStatusItem": [
+            "-[_NSSimpleLRUCacheKeyValuePair initWithKey:value:] [AppKit]",
+            "-[_NSSimpleLRUCache objectForKey:creationBlock:] [AppKit]",
+            "-[NSImageSymbolRepProvider bestRepresentationForImage:hints:] [AppKit]",
+            "__38-[NSImage bestRepresentationForHints:]_block_invoke [AppKit]",
+            "-[NSImage bestRepresentationForHints:] [AppKit]",
+            "-[NSImage bestRepresentationForRect:context:hints:] [AppKit]",
+            "-[NSImage _usingBestRepresentationForRect:context:hints:body:] [AppKit]",
+            "-[NSImage CGImageForProposedRect:context:hints:] [AppKit]",
+            "-[NSImage _drawInRect:withState:backgroundStyle:tintColor:operation:fraction:flip:hints:] [AppKit]",
+            "-[NSAppearanceContentStyle drawStylizedImage:inAlignmentRect:operation:fraction:flip:hints:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawImage:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawImage:withFrame:inView:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSStatusBarButtonCell drawWithFrame:inView:] [AppKit]",
+            "__22-[NSControl drawRect:]_block_invoke [AppKit]",
+            "-[NSControl drawRect:] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a66e0c [AppKit]",
+            "0x189a679e4 [AppKit]",
+            "_NSViewDrawRect [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "-[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit]",
+            "-[NSViewBackingLayer drawInContext:] [AppKit]",
+            "0x189ac3fb0 [AppKit]",
+            "0x189ac4a80 [AppKit]",
+            "0x189b5fe14 [AppKit]",
+            "0x189b603d8 [AppKit]",
+            "-[NSViewBackingLayer display] [AppKit]",
+            "-[CALayer renderInContext:] [QuartzCore]",
+            "-[CALayer _renderSublayersInContext:] [QuartzCore]",
+            "-[CALayer renderInContext:] [QuartzCore]",
+            "-[NSView _renderLayerInContext:] [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "__47-[NSView displayRectIgnoringOpacity:inContext:]_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView displayRectIgnoringOpacity:inContext:] [AppKit]",
+            "__77-[NSView(CacheDisplay) _cacheDisplayInRect:toBitmapImageRep:includeSubviews:]_block_invoke [AppKit]",
+            "-[NSBitmapImageRep _captureDrawing:] [AppKit]",
+            "-[NSView(CacheDisplay) _cacheDisplayInRect:toBitmapImageRep:includeSubviews:] [AppKit]",
+            "-[NSStatusItem _redrawReplicantSnapshot:sourceView:] [AppKit]",
+            "-[NSStatusItem _updateReplicant:] [AppKit]",
+            "-[NSSceneStatusItem _updateForDiff:] [AppKit]",
+            "-[NSSceneStatusItem _setupScene:] [AppKit]",
+            "-[NSSceneStatusItem _setupReplicantScene:] [AppKit]",
+            "-[NSSceneStatusItem _connectScene:] [AppKit]",
+            "-[NSStatusBar(NSInternal) _connectScene:] [AppKit]",
+            "-[NSStatusItemScene initWithSession:connectionOptions:] [AppKit]",
+            "0x189b07b9c [AppKit]",
+            "0x189b08444 [AppKit]",
+            "0x189b076bc [AppKit]",
+            "0x189a995a4 [AppKit]",
+            "0x189a986c4 [AppKit]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2 [FrontBoardServices]",
+            "__95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:] [FrontBoardServices]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:] [FrontBoardServices]",
+            "__92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]"
+          ],
+          "neitherStatusItemNorCommit": [
+            "0x189b078d4 [AppKit]",
+            "0x189b08444 [AppKit]",
+            "0x189b076bc [AppKit]",
+            "0x189a995a4 [AppKit]",
+            "0x189a986c4 [AppKit]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2 [FrontBoardServices]",
+            "__95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:] [FrontBoardServices]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:] [FrontBoardServices]",
+            "__92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "<deduplicated_symbol> [CoreGraphics]",
+            "dl_Finalize(void const*) [CoreGraphics]",
+            "_CFRelease [CoreFoundation]",
+            "_DictionaryStorage.deinit [libswiftCore.dylib]",
+            "_DictionaryStorage.__deallocating_deinit [libswiftCore.dylib]",
+            "_swift_release_dealloc [libswiftCore.dylib]",
+            "bool swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlin… [libswiftCore.dylib]",
+            "0x189b6201c [AppKit]",
+            "0x189b613d8 [AppKit]",
+            "0x189b61340 [AppKit]",
+            "0x189b61788 [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      }
+    },
+    {
+      "pass": 2,
+      "mode": "before",
+      "firstTickMs": 139.71291699999892,
+      "windowElapsedMs": 501.1802919999991,
+      "firstClockErrorMs": 0.013666999998918072,
+      "windowClockErrorMs": 0.013416000000916029,
+      "beforeFirst": {
+        "beginNs": 2316014833,
+        "endNs": 2455714083,
+        "wallMs": 139.699,
+        "states": {
+          "Running": 122
+        },
+        "runningSamples": 122,
+        "runningWeightMs": 122,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 65,
+            "weightNs": 65000000
+          },
+          "connectStatusItemScene": {
+            "samples": 33,
+            "weightNs": 33000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 24,
+            "weightNs": 24000000
+          },
+          "drawStatusButton": {
+            "samples": 36,
+            "weightNs": 36000000
+          },
+          "coreAnimationCommit": {
+            "samples": 54,
+            "weightNs": 54000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 14,
+            "weightNs": 14000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 19,
+            "weightNs": 19000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 35,
+            "weightNs": 35000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 22,
+            "weightNs": 22000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 10,
+            "weightNs": 10000000
+          },
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          {
+            "name": "__CFStringHash [CoreFoundation]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "cppgc::internal::WeakPersistentPolicy::GetPersistentRegion(void const*) [Electron Framework]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "objc_release [libobjc.A.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "v8::Isolate::InContext() [Electron Framework]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__CFStringEqual [CoreFoundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "-[__NSStackBlock__ release] [libsystem_blocks.dylib]",
+            "-[BSKeyedSettings enumerateKeyedFlagsWithBlock:] [BaseBoard]",
+            "+[BSKeyedSettingsDiff diffFromSettings:toSettings:] [BaseBoard]",
+            "+[BSSettingsDiff diffFromSettings:toSettings:] [BaseBoard]",
+            "-[FBSSettingsDiff initWithChangesFromSettings:toSettings:] [FrontBoardServices]",
+            "+[FBSSettingsDiff diffFromSettings:toSettings:] [FrontBoardServices]",
+            "+[FBSSceneClientSettingsDiff diffFromSettings:toSettings:] [FrontBoardServices]",
+            "-[FBSScene _sendUpdate:] [FrontBoardServices]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fca0c [AppKit]",
+            "0x1899fcbb0 [AppKit]",
+            "0x189994238 [AppKit]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ [CoreFoundation]",
+            "__CFRunLoopDoBlocks [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "objc_msgSend [libobjc.A.dylib]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__82-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]_block_invoke [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke_2 [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView updateConstraintsForSubtreeIfNeeded] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) updateConstraintsIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForUpdateConstraints_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "appKitStatusItem": [
+            "_CFRetain [CoreFoundation]",
+            "invocation function for block in CGSGetMainConnection() [SkyLight]",
+            "SLSMainConnection [SkyLight]",
+            "get_space_state_snapshot [SkyLight]",
+            "SLSWindowServerClientGetSpaceNeedsSafeAperture [SkyLight]",
+            "0x189a1f760 [AppKit]",
+            "0x189a1ff90 [AppKit]",
+            "0x189a1e7d8 [AppKit]",
+            "0x189a1fc78 [AppKit]",
+            "0x189a1fd08 [AppKit]",
+            "_NXVisibleRectForScreen [AppKit]",
+            "-[NSWindow _setFrameCommon:display:fromServer:] [AppKit]",
+            "-[NSStatusItem _setDisplayIdentifier:] [AppKit]",
+            "-[NSSceneStatusItem _updateForDiff:] [AppKit]",
+            "-[NSSceneStatusItem scene:didUpdateSettings:] [AppKit]",
+            "-[FBSSceneObserver scene:didUpdateSettings:] [FrontBoardServices]",
+            "__76-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:]_block_invoke.138 [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] [FrontBoardServices]",
+            "-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:] [FrontBoardServices]",
+            "__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_2.cold.1 [FrontBoardServices]",
+            "__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_2 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      },
+      "afterFirst": {
+        "beginNs": 2455715666,
+        "endNs": 2817208541,
+        "wallMs": 361.493,
+        "states": {
+          "Running": 182
+        },
+        "runningSamples": 182,
+        "runningWeightMs": 182,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 92,
+            "weightNs": 92000000
+          },
+          "connectStatusItemScene": {
+            "samples": 46,
+            "weightNs": 46000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 42,
+            "weightNs": 42000000
+          },
+          "drawStatusButton": {
+            "samples": 37,
+            "weightNs": 37000000
+          },
+          "coreAnimationCommit": {
+            "samples": 46,
+            "weightNs": 46000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 9,
+            "weightNs": 9000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 10,
+            "weightNs": 10000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 36,
+            "weightNs": 36000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 54,
+            "weightNs": 54000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 19,
+            "weightNs": 19000000
+          },
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 9,
+            "weightNs": 9000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          {
+            "name": "__CF_IS_OBJC [CoreFoundation]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "empty [Foundation]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "logging$internal$cxxbridge1$194$RustFmtArguments$operator$alignof [Electron Framework]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "objc_retain [libobjc.A.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "_kernelrpc_mach_port_extract_member_trap [libsystem_kernel.dylib]",
+            "samples": 2,
+            "weightNs": 2000000
+          }
+        ],
+        "representative": {
+          "commitWithoutStatusItem": [
+            "DYLD-STUB$$objc_retain [BaseBoard]",
+            "BSIntegerMapEnumerateKeysWithBlock [BaseBoard]",
+            "-[BSSettings _enumerateSettingsInMap:withBlock:] [BaseBoard]",
+            "-[BSSettings _enumerateSettingsForObjectsWithBlock:] [BaseBoard]",
+            "-[BSKeyedSettings enumerateKeyedObjectsWithBlock:] [BaseBoard]",
+            "+[BSKeyedSettingsDiff diffFromSettings:toSettings:] [BaseBoard]",
+            "+[BSSettingsDiff diffFromSettings:toSettings:] [BaseBoard]",
+            "__51+[BSKeyedSettingsDiff diffFromSettings:toSettings:]_block_invoke.210 [BaseBoard]",
+            "__50-[BSKeyedSettings enumerateKeyedObjectsWithBlock:]_block_invoke [BaseBoard]",
+            "BSIntegerMapEnumerateKeysWithBlock [BaseBoard]",
+            "-[BSSettings _enumerateSettingsInMap:withBlock:] [BaseBoard]",
+            "-[BSSettings _enumerateSettingsForObjectsWithBlock:] [BaseBoard]",
+            "-[BSKeyedSettings enumerateKeyedObjectsWithBlock:] [BaseBoard]",
+            "+[BSKeyedSettingsDiff diffFromSettings:toSettings:] [BaseBoard]",
+            "+[BSSettingsDiff diffFromSettings:toSettings:] [BaseBoard]",
+            "-[FBSSettingsDiff initWithChangesFromSettings:toSettings:] [FrontBoardServices]",
+            "+[FBSSettingsDiff diffFromSettings:toSettings:] [FrontBoardServices]",
+            "+[FBSSceneClientSettingsDiff diffFromSettings:toSettings:] [FrontBoardServices]",
+            "-[FBSScene _sendUpdate:] [FrontBoardServices]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fbf88 [AppKit]",
+            "0x189bc1830 [AppKit]",
+            "__CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ [CoreFoundation]",
+            "___CFXRegistrationPost_block_invoke [CoreFoundation]",
+            "_CFXRegistrationPost [CoreFoundation]",
+            "_CFXNotificationPost [CoreFoundation]",
+            "-[NSNotificationCenter postNotificationName:object:userInfo:] [Foundation]",
+            "-[NSWindow _setFrameCommon:display:fromServer:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _changeWindowFrameFromConstraintsIfNecessary] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForLayout_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]"
+          ],
+          "appKitStatusItem": [
+            "AutoreleasePoolPage::add(objc_object*) [libobjc.A.dylib]",
+            "<deduplicated_symbol> [libobjc.A.dylib]",
+            "objc_retainAutoreleasedReturnValue [libobjc.A.dylib]",
+            "NSResolvedAppearanceForStyle [AppKit]",
+            "-[NSAppearanceContentStyle _resolvedAppearanceForEffectConfiguration:textStyleName:] [AppKit]",
+            "-[NSAppearanceContentStyle _equivalentForegroundColorForColor:textStyleName:contentType:] [AppKit]",
+            "-[_NSWidgetContentStyle _equivalentForegroundColorForColor:textStyleName:contentType:] [AppKit]",
+            "-[NSAppearanceContentStyle stylizedStringAttributesForAttributes:] [AppKit]",
+            "__72-[NSAppearanceContentStyle stylizedAttributedStringForAttributedString:]_block_invoke [AppKit]",
+            "-[NSAttributedString enumerateAttributesInRange:options:usingBlock:] [Foundation]",
+            "-[NSAppearanceContentStyle stylizedAttributedStringForAttributedString:] [AppKit]",
+            "NSButtonDrawVerticallyCenteredTitle [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawTitle:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawTitle:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell _configureAndDrawTitleWithCellFrame:controlView:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSStatusBarButtonCell drawWithFrame:inView:] [AppKit]",
+            "__22-[NSControl drawRect:]_block_invoke [AppKit]",
+            "-[NSControl drawRect:] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a66e0c [AppKit]",
+            "0x189a679e4 [AppKit]",
+            "_NSViewDrawRect [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "-[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit]",
+            "-[NSViewBackingLayer drawInContext:] [AppKit]",
+            "0x189ac3fb0 [AppKit]",
+            "0x189ac4a80 [AppKit]",
+            "0x189b5fe14 [AppKit]",
+            "0x189b603d8 [AppKit]",
+            "-[NSViewBackingLayer display] [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]"
+          ],
+          "neitherStatusItemNorCommit": [
+            "node::PrincipalRealm::inspector_disable_network_tracking() const [Electron Framework]",
+            "node::PrincipalRealm::inspector_disable_network_tracking() const [Electron Framework]",
+            "logging$internal$cxxbridge1$194$RustFmtArguments$operator$alignof [Electron Framework]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "-[BSXPCServiceConnectionMessageBatch commitWithReason:] [BoardServices]",
+            "__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_3 [FrontBoardServices]",
+            "__76-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:]_block_invoke [FrontBoardServices]",
+            "-[BSBlockSentinel signalWithContext:] [BaseBoard]",
+            "-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:] [FrontBoardServices]",
+            "__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_2.cold.1 [FrontBoardServices]",
+            "__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_2 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      },
+      "largestLater": {
+        "beginNs": 2505097875,
+        "endNs": 2527049083,
+        "wallMs": 21.951,
+        "states": {
+          "Running": 18
+        },
+        "runningSamples": 18,
+        "runningWeightMs": 18,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 11,
+            "weightNs": 11000000
+          },
+          "connectStatusItemScene": {
+            "samples": 6,
+            "weightNs": 6000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 8,
+            "weightNs": 8000000
+          },
+          "drawStatusButton": {
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          "coreAnimationCommit": {
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "commitWithoutStatusItem": {
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 5,
+            "weightNs": 5000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "-[__NSCFString hash] [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "-[FBSSceneSpecification disablesClientBatching] [FrontBoardServices]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "-[NSCache objectForKey:] [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "+[CUIRuntimeStatistics sharedRuntimeStatistics] [CoreUI]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "argb32_image_mark_argb32 [CoreGraphics]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "CA::Render::Shmem::new_bitmap(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [QuartzCore]",
+            "samples": 1,
+            "weightNs": 1000000
+          }
+        ],
+        "representative": {
+          "appKitStatusItem": [
+            "-[__NSCFString hash] [CoreFoundation]",
+            "NSKVOPendingNotificationStackIdentifierHash [Foundation]",
+            "___CFBasicHashFindBucket_Linear [CoreFoundation]",
+            "CFDictionaryGetValue [CoreFoundation]",
+            "NSKVOCopyPendingNotificationStack [Foundation]",
+            "NSKeyValueWillChangeWithPerThreadPendingNotifications [Foundation]",
+            "-[NSWindow _setWindowLayerContext:] [AppKit]",
+            "NSWindowUpdateLayerTree [AppKit]",
+            "-[NSWindow _contextForLayerHosting] [AppKit]",
+            "-[NSWindow _commonAwake] [AppKit]",
+            "-[NSWindow _commonInitFrame:styleMask:backing:defer:] [AppKit]",
+            "-[NSWindow _initContent:styleMask:backing:defer:contentView:] [AppKit]",
+            "-[NSWindow initWithContentRect:styleMask:backing:defer:] [AppKit]",
+            "-[NSStatusBarWindow initForStatusItem:] [AppKit]",
+            "-[NSStatusItem _initWithStatusBar:length:priority:systemInsertOrder:activeItem:] [AppKit]",
+            "-[NSSceneStatusItem _initWithStatusBar:length:priority:systemInsertOrder:activeItem:] [AppKit]",
+            "-[NSSceneStatusItem _setupReplicantScene:] [AppKit]",
+            "-[NSSceneStatusItem _connectScene:] [AppKit]",
+            "-[NSStatusBar(NSInternal) _connectScene:] [AppKit]",
+            "-[NSStatusItemScene initWithSession:connectionOptions:] [AppKit]",
+            "0x189b07b9c [AppKit]",
+            "0x189b08444 [AppKit]",
+            "0x189b076bc [AppKit]",
+            "0x189a995a4 [AppKit]",
+            "0x189a986c4 [AppKit]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2 [FrontBoardServices]",
+            "__95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:] [FrontBoardServices]",
+            "__93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:] [FrontBoardServices]",
+            "__92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]"
+          ],
+          "neitherStatusItemNorCommit": [
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "CA::Render::Shmem::new_bitmap(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [QuartzCore]",
+            "CABackingStorePrepareUpdates_(CABackingStore*, unsigned long, unsigned long, unsigned int, unsigned int, unsigned int, unsigned long long, CA::GenericContext*,… [QuartzCore]",
+            "CABackingStoreUpdate_ [QuartzCore]",
+            "invocation function for block in CA::Layer::display_() [QuartzCore]",
+            "-[CALayer _display] [QuartzCore]",
+            "0x189b613d8 [AppKit]",
+            "0x189b61340 [AppKit]",
+            "0x189b61788 [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      }
+    },
+    {
+      "pass": 3,
+      "mode": "before",
+      "firstTickMs": 137.9432909999996,
+      "windowElapsedMs": 501.0904580000006,
+      "firstClockErrorMs": 0.011207999999584217,
+      "windowClockErrorMs": 0.01645799999943165,
+      "beforeFirst": {
+        "beginNs": 3205906625,
+        "endNs": 3343838708,
+        "wallMs": 137.932,
+        "states": {
+          "Running": 126
+        },
+        "runningSamples": 126,
+        "runningWeightMs": 126,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 67,
+            "weightNs": 67000000
+          },
+          "connectStatusItemScene": {
+            "samples": 37,
+            "weightNs": 37000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 28,
+            "weightNs": 28000000
+          },
+          "drawStatusButton": {
+            "samples": 33,
+            "weightNs": 33000000
+          },
+          "coreAnimationCommit": {
+            "samples": 50,
+            "weightNs": 50000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 12,
+            "weightNs": 12000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 15,
+            "weightNs": 15000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 35,
+            "weightNs": 35000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 24,
+            "weightNs": 24000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 7,
+            "weightNs": 7000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 6,
+            "weightNs": 6000000
+          },
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          {
+            "name": "_CFXNotificationRegistrarFindObject [CoreFoundation]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "logging$internal$cxxbridge1$194$RustFmtArguments$operator$alignof [Electron Framework]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "objc_release [libobjc.A.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__CFCheckCFInfoPACSignature_Bridged [CoreFoundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "__CFStringHash [CoreFoundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "objc_msgSend [libobjc.A.dylib]",
+            "__38-[BSSettings encodeWithXPCDictionary:]_block_invoke [BaseBoard]",
+            "-[BSSettings encodeWithXPCDictionary:] [BaseBoard]",
+            "-[BSKeyedSettings encodeWithXPCDictionary:] [BaseBoard]",
+            "BSSerializeBSXPCEncodableObjectToXPCDictionary [BaseBoard]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "-[BSSettingsDiff encodeWithBSXPCCoder:] [BaseBoard]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "BSSettingsEncodeSettingObject [BaseBoard]",
+            "__38-[BSSettings encodeWithXPCDictionary:]_block_invoke_2.21 [BaseBoard]",
+            "BSSettingsEncodeAppendSettingArrayEntry [BaseBoard]",
+            "__38-[BSSettings encodeWithXPCDictionary:]_block_invoke_2 [BaseBoard]",
+            "BSIntegerMapEnumerateKeysWithBlock [BaseBoard]",
+            "-[BSSettings _enumerateSettingsInMap:withBlock:] [BaseBoard]",
+            "__38-[BSSettings encodeWithXPCDictionary:]_block_invoke [BaseBoard]",
+            "-[BSSettings encodeWithXPCDictionary:] [BaseBoard]",
+            "-[BSKeyedSettings encodeWithXPCDictionary:] [BaseBoard]",
+            "BSSerializeBSXPCEncodableObjectToXPCDictionary [BaseBoard]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "-[BSSettingsDiff encodeWithBSXPCCoder:] [BaseBoard]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "-[FBSSettingsDiff encodeWithXPCDictionary:] [FrontBoardServices]",
+            "BSSerializeBSXPCEncodableObjectToXPCDictionary [BaseBoard]",
+            "___BSXPCEncodeObjectForKey_block_invoke.285 [BaseBoard]",
+            "_BSXPCEncodeDictionaryWithKey [BaseBoard]",
+            "_BSXPCEncodeObjectForKey [BaseBoard]",
+            "+[BSXPCServiceConnectionProxy encodeArguments:inArgs:toMessage:forConnection:] [BoardServices]",
+            "__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke [BoardServices]",
+            "__85-[FBSWorkspaceScenesClient scene:didUpdateClientSettings:withDiff:transitionContext:]_block_invoke [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_async_and_wait_invoke_and_complete_recurse [libdispatch.dylib]",
+            "_dispatch_async_and_wait_f [libdispatch.dylib]",
+            "-[BSServiceDispatchQueue performAsyncAndWait:] [BoardServices]",
+            "-[FBSWorkspaceScenesClient scene:didUpdateClientSettings:withDiff:transitionContext:] [FrontBoardServices]",
+            "-[FBSScene _sendUpdate:] [FrontBoardServices]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fca0c [AppKit]",
+            "0x1899fcbb0 [AppKit]",
+            "0x189994238 [AppKit]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ [CoreFoundation]",
+            "__CFRunLoopDoBlocks [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]"
+          ],
+          "commitWithoutStatusItem": [
+            "-[NSFont _usesAppearanceFontSize] [UIFoundation]",
+            "-[NSButtonCell _preferredFontForFont:] [AppKit]",
+            "-[NSCell _textAttributesWithInteriorBackgroundStyle:] [AppKit]",
+            "-[NSButtonCell _textAttributes] [AppKit]",
+            "-[NSCell _unformattedAttributedStringValue:] [AppKit]",
+            "-[NSButtonCell _displayedAttributedTitle] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider _combinedTitleMetricsWithinSize:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider contentMetricsInFrame:allowImageScaling:compactContent:compressionOptions:coordinateSpace:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider cellSizeForBounds:coordinateSpace:compressionOptions:] [AppKit]",
+            "-[NSButtonCell cellSizeForBounds:compressionOptions:] [AppKit]",
+            "-[NSButtonCell cellSizeForBounds:] [AppKit]",
+            "-[NSCell cellSize] [AppKit]",
+            "-[NSButtonCell cellSize] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider intrinsicContentSizeWithinSize:] [AppKit]",
+            "-[NSButton intrinsicContentSizeWithinSize:] [AppKit]",
+            "-[NSButton intrinsicContentSize] [AppKit]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _makeOrUpdateContentSizeWidthConstraint:heightConstraint:] [AppKit]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _updateContentSizeConstraints] [AppKit]",
+            "-[NSView updateConstraints] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a655cc [AppKit]",
+            "0x189a661b0 [AppKit]",
+            "___NSViewUpdateConstraints_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "_NSViewUpdateConstraints [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__82-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]_block_invoke [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke_2 [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView updateConstraintsForSubtreeIfNeeded] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) updateConstraintsIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForUpdateConstraints_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]"
+          ],
+          "appKitStatusItem": [
+            "-[NSConcreteMapTable assign:key:value:isNew:] [Foundation]",
+            "BSIntegerMapSetObjectForKey [BaseBoard]",
+            "__27-[BSSettings _deepCopyMap:]_block_invoke [BaseBoard]",
+            "BSIntegerMapEnumerateWithBlock [BaseBoard]",
+            "-[BSSettings initWithSettings:] [BaseBoard]",
+            "-[BSKeyedSettings initWithSettings:] [BaseBoard]",
+            "-[FBSSettings _settings:] [FrontBoardServices]",
+            "-[FBSSettings _rootSettingsForLocal:createIfNeeded:] [FrontBoardServices]",
+            "-[FBSSettings _setValue:forSetting:].cold.2 [FrontBoardServices]",
+            "-[FBSSettings _setValue:forSetting:] [FrontBoardServices]",
+            "___realizeSettingsExtension_block_invoke.315 [FrontBoardServices]",
+            "__54-[NSSceneStatusItem _setSelectedContentFrame:options:]_block_invoke [AppKit]",
+            "__47-[NSStatusItemScene updateSettings:transition:]_block_invoke_2 [AppKit]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "__47-[NSStatusItemScene updateSettings:transition:]_block_invoke [AppKit]",
+            "-[NSStatusItemScene updateSettings:transition:] [AppKit]",
+            "-[NSSceneStatusItem _setSelectedContentFrame:options:] [AppKit]",
+            "-[NSSystemStatusBar drawBackgroundInRect:inView:highlight:] [AppKit]",
+            "-[NSStatusBarButtonCell drawWithFrame:inView:] [AppKit]",
+            "__22-[NSControl drawRect:]_block_invoke [AppKit]",
+            "-[NSControl drawRect:] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a66e0c [AppKit]",
+            "0x189a679e4 [AppKit]",
+            "_NSViewDrawRect [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "-[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit]",
+            "-[NSViewBackingLayer drawInContext:] [AppKit]",
+            "0x189ac3fb0 [AppKit]",
+            "0x189ac4a80 [AppKit]",
+            "0x189b5fe14 [AppKit]",
+            "0x189b603d8 [AppKit]",
+            "-[NSViewBackingLayer display] [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]"
+          ]
+        }
+      },
+      "afterFirst": {
+        "beginNs": 3343839000,
+        "endNs": 3707013541,
+        "wallMs": 363.175,
+        "states": {
+          "Running": 168
+        },
+        "runningSamples": 168,
+        "runningWeightMs": 168,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 89,
+            "weightNs": 89000000
+          },
+          "connectStatusItemScene": {
+            "samples": 49,
+            "weightNs": 49000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 40,
+            "weightNs": 40000000
+          },
+          "drawStatusButton": {
+            "samples": 37,
+            "weightNs": 37000000
+          },
+          "coreAnimationCommit": {
+            "samples": 43,
+            "weightNs": 43000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 15,
+            "weightNs": 15000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 12,
+            "weightNs": 12000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 31,
+            "weightNs": 31000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 48,
+            "weightNs": 48000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 13,
+            "weightNs": 13000000
+          },
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 12,
+            "weightNs": 12000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          {
+            "name": "__mmap [libsystem_kernel.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "cppgc::internal::WeakPersistentPolicy::GetPersistentRegion(void const*) [Electron Framework]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "kevent_id [libsystem_kernel.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__CFStringHash [CoreFoundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "_CFRelease [CoreFoundation]",
+            "samples": 2,
+            "weightNs": 2000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "_kernelrpc_mach_port_insert_member_trap [libsystem_kernel.dylib]",
+            "mach_port_insert_member [libsystem_kernel.dylib]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "bool objc::DenseMapBase<objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, obj… [libobjc.A.dylib]",
+            "objc::DenseMapBase<objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::de… [libobjc.A.dylib]",
+            "objc_getAssociatedObject [libobjc.A.dylib]",
+            "NSViewHierarchyInvalidateVisibleRect [AppKit]",
+            "-[NSView setFrameSize:] [AppKit]",
+            "-[NSNextStepFrame setFrameSize:] [AppKit]",
+            "-[NSView setFrame:] [AppKit]",
+            "-[NSView resizeWithOldSuperviewSize:] [AppKit]",
+            "__56-[NSView _layoutSubtreeIfNeededAndAllowTemporaryEngine:]_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView _layoutSubtreeIfNeededAndAllowTemporaryEngine:] [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView layoutSubtreeIfNeeded] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _layoutViewTree] [AppKit]",
+            "-[NSWindow _oldPlaceWindow:fromServer:] [AppKit]",
+            "-[NSWindow _setFrameCommon:display:fromServer:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _changeWindowFrameFromConstraintsIfNecessary] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForLayout_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "appKitStatusItem": [
+            "CGFontRenderingGetCustomAntialiasingStyle [CoreGraphics]",
+            "CGContextDelegateDrawGlyphs [CoreGraphics]",
+            "draw_glyphs.18922 [CoreGraphics]",
+            "CGContextShowGlyphsWithAdvances [CoreGraphics]",
+            "EnumerateOverlappingGlyphs(CGContext*, TFont const&, unsigned short const*, long, int, void (CFRange, bool) block_pointer) [CoreText]",
+            "CTFontDrawGlyphsWithAdvancesInternal [CoreText]",
+            "-[NSCoreTypesetter _NSFastDrawString:length:attributes:paragraphStyle:typesetterBehavior:lineBreakMode:rect:padding:graphicsContext:baselineRendering:usesFontL… [UIFoundation]",
+            "-[NSCoreTypesetter _stringDrawingCoreTextEngineWithOriginalString:rect:padding:graphicsContext:forceClipping:attributes:stringDrawingOptions:drawingContext:str… [UIFoundation]",
+            "__NSStringDrawingEngine [UIFoundation]",
+            "NSButtonDrawVerticallyCenteredTitle [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawTitle:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawTitle:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell _configureAndDrawTitleWithCellFrame:controlView:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSStatusBarButtonCell drawWithFrame:inView:] [AppKit]",
+            "__22-[NSControl drawRect:]_block_invoke [AppKit]",
+            "-[NSControl drawRect:] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a66e0c [AppKit]",
+            "0x189a679e4 [AppKit]",
+            "_NSViewDrawRect [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "-[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit]",
+            "-[NSViewBackingLayer drawInContext:] [AppKit]",
+            "0x189ac3fb0 [AppKit]",
+            "0x189ac4a80 [AppKit]",
+            "0x189b5fe14 [AppKit]",
+            "0x189b603d8 [AppKit]",
+            "-[NSViewBackingLayer display] [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      },
+      "largestLater": {
+        "beginNs": 3343839000,
+        "endNs": 3372621250,
+        "wallMs": 28.782,
+        "states": {
+          "Running": 24
+        },
+        "runningSamples": 24,
+        "runningWeightMs": 24,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 14,
+            "weightNs": 14000000
+          },
+          "connectStatusItemScene": {
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 6,
+            "weightNs": 6000000
+          },
+          "drawStatusButton": {
+            "samples": 9,
+            "weightNs": 9000000
+          },
+          "coreAnimationCommit": {
+            "samples": 9,
+            "weightNs": 9000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 5,
+            "weightNs": 5000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 6,
+            "weightNs": 6000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "__CFNumberGetValue [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "__CFStringEqual [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "__mmap [libsystem_kernel.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "__NSGetSizeAndAlignment [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "_CASCreateFencePort [QuartzCore]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "_CFRetain [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "_kernelrpc_mach_port_insert_member_trap [libsystem_kernel.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "_kernelrpc_mach_port_insert_member_trap [libsystem_kernel.dylib]",
+            "mach_port_insert_member [libsystem_kernel.dylib]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "bool objc::DenseMapBase<objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, obj… [libobjc.A.dylib]",
+            "objc::DenseMapBase<objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::de… [libobjc.A.dylib]",
+            "objc_getAssociatedObject [libobjc.A.dylib]",
+            "NSViewHierarchyInvalidateVisibleRect [AppKit]",
+            "-[NSView setFrameSize:] [AppKit]",
+            "-[NSNextStepFrame setFrameSize:] [AppKit]",
+            "-[NSView setFrame:] [AppKit]",
+            "-[NSView resizeWithOldSuperviewSize:] [AppKit]",
+            "__56-[NSView _layoutSubtreeIfNeededAndAllowTemporaryEngine:]_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView _layoutSubtreeIfNeededAndAllowTemporaryEngine:] [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView layoutSubtreeIfNeeded] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _layoutViewTree] [AppKit]",
+            "-[NSWindow _oldPlaceWindow:fromServer:] [AppKit]",
+            "-[NSWindow _setFrameCommon:display:fromServer:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _changeWindowFrameFromConstraintsIfNecessary] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForLayout_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "appKitStatusItem": [
+            "CGFontRenderingGetCustomAntialiasingStyle [CoreGraphics]",
+            "CGContextDelegateDrawGlyphs [CoreGraphics]",
+            "draw_glyphs.18922 [CoreGraphics]",
+            "CGContextShowGlyphsWithAdvances [CoreGraphics]",
+            "EnumerateOverlappingGlyphs(CGContext*, TFont const&, unsigned short const*, long, int, void (CFRange, bool) block_pointer) [CoreText]",
+            "CTFontDrawGlyphsWithAdvancesInternal [CoreText]",
+            "-[NSCoreTypesetter _NSFastDrawString:length:attributes:paragraphStyle:typesetterBehavior:lineBreakMode:rect:padding:graphicsContext:baselineRendering:usesFontL… [UIFoundation]",
+            "-[NSCoreTypesetter _stringDrawingCoreTextEngineWithOriginalString:rect:padding:graphicsContext:forceClipping:attributes:stringDrawingOptions:drawingContext:str… [UIFoundation]",
+            "__NSStringDrawingEngine [UIFoundation]",
+            "NSButtonDrawVerticallyCenteredTitle [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawTitle:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawTitle:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell _configureAndDrawTitleWithCellFrame:controlView:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSStatusBarButtonCell drawWithFrame:inView:] [AppKit]",
+            "__22-[NSControl drawRect:]_block_invoke [AppKit]",
+            "-[NSControl drawRect:] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a66e0c [AppKit]",
+            "0x189a679e4 [AppKit]",
+            "_NSViewDrawRect [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "-[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit]",
+            "-[NSViewBackingLayer drawInContext:] [AppKit]",
+            "0x189ac3fb0 [AppKit]",
+            "0x189ac4a80 [AppKit]",
+            "0x189b5fe14 [AppKit]",
+            "0x189b603d8 [AppKit]",
+            "-[NSViewBackingLayer display] [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      }
+    },
+    {
+      "pass": 4,
+      "mode": "control",
+      "firstTickMs": 21.340833000000202,
+      "windowElapsedMs": 500.9864579999994,
+      "firstClockErrorMs": 0.00983300000020293,
+      "windowClockErrorMs": 0.007417000000600638,
+      "beforeFirst": {
+        "beginNs": 4087070291,
+        "endNs": 4108401291,
+        "wallMs": 21.331,
+        "states": {
+          "Running": 18
+        },
+        "runningSamples": 18,
+        "runningWeightMs": 18,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          "connectStatusItemScene": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "drawStatusItemReplica": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "drawStatusButton": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "coreAnimationCommit": {
+            "samples": 8,
+            "weightNs": 8000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "commitWithoutStatusItem": {
+            "samples": 8,
+            "weightNs": 8000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 9,
+            "weightNs": 9000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__StringStorage.isEqualToString(to:) [libswiftCore.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "_kernelrpc_mach_port_type_trap [libsystem_kernel.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "_xpc_collection_apply_f [libxpc.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "_xpc_serializer_append [libxpc.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "ares_llist_replace_destructor [Electron Framework]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "bool objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object const>, unsigned long, (anonymous namespace)::RefcountMapValuePurgeable, objc::DenseMapInfo<Dis… [libobjc.A.dylib]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "CA::Layer::getter(unsigned int, _CAValueType, void*) [QuartzCore]",
+            "samples": 1,
+            "weightNs": 1000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "_kernelrpc_mach_port_type_trap [libsystem_kernel.dylib]",
+            "mach_port_type [libsystem_kernel.dylib]",
+            "CARenderServerGetServerPort [QuartzCore]",
+            "+[CAFenceHandle newFenceFromDefaultServer] [QuartzCore]",
+            "+[NSSceneFenceAction fenceActionForWindow:] [AppKit]",
+            "0x1899fbe38 [AppKit]",
+            "0x1899fcc88 [AppKit]",
+            "0x1899fbf18 [AppKit]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fca0c [AppKit]",
+            "0x1899fcbb0 [AppKit]",
+            "0x189994238 [AppKit]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ [CoreFoundation]",
+            "__CFRunLoopDoBlocks [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "objc_msgSend [libobjc.A.dylib]",
+            "-[NSButtonCell _hasTitle] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider idealContentInsets:maximumContentInsets:forRect:flipped:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider idealContentRect:maximumContentRect:forBounds:flipped:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider cellSizeForBounds:coordinateSpace:compressionOptions:] [AppKit]",
+            "-[NSButtonCell cellSizeForBounds:compressionOptions:] [AppKit]",
+            "-[NSButtonCell cellSizeForBounds:] [AppKit]",
+            "-[NSCell cellSize] [AppKit]",
+            "-[NSButtonCell cellSize] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider intrinsicContentSizeWithinSize:] [AppKit]",
+            "-[NSButton intrinsicContentSizeWithinSize:] [AppKit]",
+            "-[NSButton intrinsicContentSize] [AppKit]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _makeOrUpdateContentSizeWidthConstraint:heightConstraint:] [AppKit]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _updateContentSizeConstraints] [AppKit]",
+            "-[NSView updateConstraints] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a655cc [AppKit]",
+            "0x189a661b0 [AppKit]",
+            "___NSViewUpdateConstraints_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "_NSViewUpdateConstraints [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__82-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]_block_invoke [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke_2 [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "__45-[NSView updateConstraintsForSubtreeIfNeeded]_block_invoke [AppKit]",
+            "NSPerformVisuallyAtomicChange [AppKit]",
+            "-[NSView updateConstraintsForSubtreeIfNeeded] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSView(NSConstraintBasedLayoutInternal) _withAutomaticEngineOptimizationDisabled:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) updateConstraintsIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForUpdateConstraints_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]"
+          ],
+          "appKitStatusItem": [
+            "__StringStorage.isEqualToString(to:) [libswiftCore.dylib]",
+            "@objc __StringStorage.isEqualToString(to:) [libswiftCore.dylib]",
+            "-[NSSceneStatusItem _disconnectScene:] [AppKit]",
+            "-[NSStatusBar(NSInternal) _disconnectScene:] [AppKit]",
+            "-[NSStatusItemScene sceneWillInvalidate:] [AppKit]",
+            "-[FBSSceneObserver sceneWillInvalidate:] [FrontBoardServices]",
+            "-[FBSScene _callOutQueue_willDestroyWithTransitionContext:completion:] [FrontBoardServices]",
+            "__84-[FBSWorkspaceScenesClient _queue_invalidateScene:withTransitionContext:completion:]_block_invoke.428 [FrontBoardServices]",
+            "-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] [FrontBoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ]
+        }
+      },
+      "afterFirst": {
+        "beginNs": 4108401583,
+        "endNs": 4588064166,
+        "wallMs": 479.663,
+        "states": {
+          "Running": 286
+        },
+        "runningSamples": 286,
+        "runningWeightMs": 286,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 174,
+            "weightNs": 174000000
+          },
+          "connectStatusItemScene": {
+            "samples": 87,
+            "weightNs": 87000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 72,
+            "weightNs": 72000000
+          },
+          "drawStatusButton": {
+            "samples": 70,
+            "weightNs": 70000000
+          },
+          "coreAnimationCommit": {
+            "samples": 98,
+            "weightNs": 98000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 18,
+            "weightNs": 18000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 31,
+            "weightNs": 31000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 67,
+            "weightNs": 67000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 45,
+            "weightNs": 45000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 22,
+            "weightNs": 22000000
+          },
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 17,
+            "weightNs": 17000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 8,
+            "weightNs": 8000000
+          },
+          {
+            "name": "_platform_memset [libsystem_platform.dylib]",
+            "samples": 7,
+            "weightNs": 7000000
+          },
+          {
+            "name": "__CFStringEqual [CoreFoundation]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "cppgc::internal::WeakPersistentPolicy::GetPersistentRegion(void const*) [Electron Framework]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "objc_release [libobjc.A.dylib]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "__CFStringHash [CoreFoundation]",
+            "samples": 3,
+            "weightNs": 3000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "bool objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object const>, unsigned long, (anonymous namespace)::RefcountMapValuePurgeable, objc::DenseMapInfo<Dis… [libobjc.A.dylib]",
+            "objc_object::sidetable_clearDeallocating() [libobjc.A.dylib]",
+            "objc_destructInstance_nonnull_realized(objc_object*) [libobjc.A.dylib]",
+            "_objc_rootDealloc [libobjc.A.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "-[BSXPCServiceConnectionMessageBatch commitWithReason:] [BoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "-[__NSCFString UTF8String] [CoreFoundation]",
+            "___realizeSettingsExtension_block_invoke.311 [FrontBoardServices]",
+            "0x1899fbe38 [AppKit]",
+            "0x1899fcc88 [AppKit]",
+            "0x1899fbf18 [AppKit]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fbf88 [AppKit]",
+            "0x189bc1830 [AppKit]",
+            "__CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ [CoreFoundation]",
+            "___CFXRegistrationPost_block_invoke [CoreFoundation]",
+            "_CFXRegistrationPost [CoreFoundation]",
+            "_CFXNotificationPost [CoreFoundation]",
+            "-[NSNotificationCenter postNotificationName:object:userInfo:] [Foundation]",
+            "-[NSWindow _setFrameCommon:display:fromServer:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _changeWindowFrameFromConstraintsIfNecessary] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForLayout_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "appKitStatusItem": [
+            "swift_dynamicCastUnknownClassImpl(void const*, swift::TargetMetadata<swift::InProcess> const*) [libswiftCore.dylib]",
+            "tryCastFromClassToObjCBridgeable(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProce… [libswiftCore.dylib]",
+            "tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::Target… [libswiftCore.dylib]",
+            "tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::Target… [libswiftCore.dylib]",
+            "swift_dynamicCast [libswiftCore.dylib]",
+            "closure #2 in static Dictionary._forceBridgeFromObjectiveC(_:result:) [Foundation]",
+            "partial apply for closure #2 in static Dictionary._forceBridgeFromObjectiveC(_:result:) [Foundation]",
+            "_NativeDictionary.init(_unsafeUninitializedCapacity:allowingDuplicates:initializingWith:) [Foundation]",
+            "static Dictionary._unconditionallyBridgeFromObjectiveC(_:) [Foundation]",
+            "0x189af23c0 [AppKit]",
+            "-[NSImageRep CGImageForProposedRect:context:hints:] [AppKit]",
+            "__48-[NSImage CGImageForProposedRect:context:hints:]_block_invoke [AppKit]",
+            "-[NSImage _usingBestRepresentationForRect:context:hints:body:] [AppKit]",
+            "-[NSImage CGImageForProposedRect:context:hints:] [AppKit]",
+            "-[NSImage _drawInRect:withState:backgroundStyle:tintColor:operation:fraction:flip:hints:] [AppKit]",
+            "-[NSAppearanceContentStyle drawStylizedImage:inAlignmentRect:operation:fraction:flip:hints:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawImage:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawImage:withFrame:inView:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSStatusBarButtonCell drawWithFrame:inView:] [AppKit]",
+            "__22-[NSControl drawRect:]_block_invoke [AppKit]",
+            "-[NSControl drawRect:] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a66e0c [AppKit]",
+            "0x189a679e4 [AppKit]",
+            "_NSViewDrawRect [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "-[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit]",
+            "-[NSViewBackingLayer drawInContext:] [AppKit]",
+            "0x189ac3fb0 [AppKit]",
+            "0x189ac4a80 [AppKit]",
+            "0x189b5fe14 [AppKit]",
+            "0x189b603d8 [AppKit]",
+            "-[NSViewBackingLayer display] [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]"
+          ]
+        }
+      },
+      "largestLater": {
+        "beginNs": 4108401583,
+        "endNs": 4245437666,
+        "wallMs": 137.036,
+        "states": {
+          "Running": 79
+        },
+        "runningSamples": 79,
+        "runningWeightMs": 79,
+        "groups": {
+          "appKitStatusItem": {
+            "samples": 45,
+            "weightNs": 45000000
+          },
+          "connectStatusItemScene": {
+            "samples": 18,
+            "weightNs": 18000000
+          },
+          "drawStatusItemReplica": {
+            "samples": 12,
+            "weightNs": 12000000
+          },
+          "drawStatusButton": {
+            "samples": 29,
+            "weightNs": 29000000
+          },
+          "coreAnimationCommit": {
+            "samples": 48,
+            "weightNs": 48000000
+          },
+          "appKitConstraintLayout": {
+            "samples": 11,
+            "weightNs": 11000000
+          },
+          "namedV8GarbageCollection": {
+            "samples": 0,
+            "weightNs": 0
+          },
+          "statusItemAndCommit": {
+            "samples": 20,
+            "weightNs": 20000000
+          },
+          "commitWithoutStatusItem": {
+            "samples": 28,
+            "weightNs": 28000000
+          },
+          "neitherStatusItemNorCommit": {
+            "samples": 6,
+            "weightNs": 6000000
+          }
+        },
+        "topLeaves": [
+          {
+            "name": "objc_msgSend [libobjc.A.dylib]",
+            "samples": 6,
+            "weightNs": 6000000
+          },
+          {
+            "name": "mach_msg2_trap [libsystem_kernel.dylib]",
+            "samples": 4,
+            "weightNs": 4000000
+          },
+          {
+            "name": "__CFStringEqual [CoreFoundation]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__kdebug_trace64 [libsystem_kernel.dylib]",
+            "samples": 3,
+            "weightNs": 3000000
+          },
+          {
+            "name": "__munmap [libsystem_kernel.dylib]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "append_referrer(weak_entry_t*, objc_object**) [libobjc.A.dylib]",
+            "samples": 2,
+            "weightNs": 2000000
+          },
+          {
+            "name": "__CFCheckCFInfoPACSignature_Bridged [CoreFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          },
+          {
+            "name": "__CTFontGetExtraData [UIFoundation]",
+            "samples": 1,
+            "weightNs": 1000000
+          }
+        ],
+        "representative": {
+          "neitherStatusItemNorCommit": [
+            "bool objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object const>, unsigned long, (anonymous namespace)::RefcountMapValuePurgeable, objc::DenseMapInfo<Dis… [libobjc.A.dylib]",
+            "objc_object::sidetable_clearDeallocating() [libobjc.A.dylib]",
+            "objc_destructInstance_nonnull_realized(objc_object*) [libobjc.A.dylib]",
+            "_objc_rootDealloc [libobjc.A.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_dictionary_node_free [libxpc.dylib]",
+            "_xpc_dictionary_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "_xpc_array_dispose [libxpc.dylib]",
+            "-[OS_xpc_object dealloc] [libxpc.dylib]",
+            "-[BSXPCServiceConnectionMessageBatch commitWithReason:] [BoardServices]",
+            "_dispatch_client_callout [libdispatch.dylib]",
+            "_dispatch_block_invoke_direct [libdispatch.dylib]",
+            "__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ [BoardServices]",
+            "BSServiceMainRunLoopSourceHandler [BoardServices]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource0 [CoreFoundation]",
+            "__CFRunLoopDoSources0 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "commitWithoutStatusItem": [
+            "-[__NSCFString UTF8String] [CoreFoundation]",
+            "___realizeSettingsExtension_block_invoke.311 [FrontBoardServices]",
+            "0x1899fbe38 [AppKit]",
+            "0x1899fcc88 [AppKit]",
+            "0x1899fbf18 [AppKit]",
+            "-[FBSScene _updateClientSettings:] [FrontBoardServices]",
+            "0x1899fbcb8 [AppKit]",
+            "0x1899fbf88 [AppKit]",
+            "0x189bc1830 [AppKit]",
+            "__CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ [CoreFoundation]",
+            "___CFXRegistrationPost_block_invoke [CoreFoundation]",
+            "_CFXRegistrationPost [CoreFoundation]",
+            "_CFXNotificationPost [CoreFoundation]",
+            "-[NSNotificationCenter postNotificationName:object:userInfo:] [Foundation]",
+            "-[NSWindow _setFrameCommon:display:fromServer:] [AppKit]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) _changeWindowFrameFromConstraintsIfNecessary] [AppKit]",
+            "-[NSISEngine withBehaviors:performModifications:] [CoreAutoLayout]",
+            "-[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded] [AppKit]",
+            "__NSWindowGetDisplayCycleObserverForLayout_block_invoke [AppKit]",
+            "NSDisplayCycleObserverInvoke [AppKit]",
+            "NSDisplayCycleFlush [AppKit]",
+            "CA::Transaction::run_commit_handlers(CATransactionPhase) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]",
+            "v8::ObjectTemplate::SetInternalFieldCount(int) [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "cxxbridge1$box$rust_png$ResultOfReader$drop [Electron Framework]",
+            "ElectronMain [Electron Framework]",
+            "start [dyld]"
+          ],
+          "appKitStatusItem": [
+            "swift_dynamicCastUnknownClassImpl(void const*, swift::TargetMetadata<swift::InProcess> const*) [libswiftCore.dylib]",
+            "tryCastFromClassToObjCBridgeable(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProce… [libswiftCore.dylib]",
+            "tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::Target… [libswiftCore.dylib]",
+            "tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::Target… [libswiftCore.dylib]",
+            "swift_dynamicCast [libswiftCore.dylib]",
+            "closure #2 in static Dictionary._forceBridgeFromObjectiveC(_:result:) [Foundation]",
+            "partial apply for closure #2 in static Dictionary._forceBridgeFromObjectiveC(_:result:) [Foundation]",
+            "_NativeDictionary.init(_unsafeUninitializedCapacity:allowingDuplicates:initializingWith:) [Foundation]",
+            "static Dictionary._unconditionallyBridgeFromObjectiveC(_:) [Foundation]",
+            "0x189af23c0 [AppKit]",
+            "-[NSImageRep CGImageForProposedRect:context:hints:] [AppKit]",
+            "__48-[NSImage CGImageForProposedRect:context:hints:]_block_invoke [AppKit]",
+            "-[NSImage _usingBestRepresentationForRect:context:hints:body:] [AppKit]",
+            "-[NSImage CGImageForProposedRect:context:hints:] [AppKit]",
+            "-[NSImage _drawInRect:withState:backgroundStyle:tintColor:operation:fraction:flip:hints:] [AppKit]",
+            "-[NSAppearanceContentStyle drawStylizedImage:inAlignmentRect:operation:fraction:flip:hints:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawImage:withFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawImage:withFrame:inView:] [AppKit]",
+            "-[NSButtonAppearanceBasedVisualProvider drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSButtonCell drawInteriorWithFrame:inView:] [AppKit]",
+            "-[NSStatusBarButtonCell drawWithFrame:inView:] [AppKit]",
+            "__22-[NSControl drawRect:]_block_invoke [AppKit]",
+            "-[NSControl drawRect:] [AppKit]",
+            "0x189aa14f0 [AppKit]",
+            "0x189aa1518 [AppKit]",
+            "0x189a66e0c [AppKit]",
+            "0x189a679e4 [AppKit]",
+            "_NSViewDrawRect [AppKit]",
+            "-[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:] [AppKit]",
+            "-[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:] [AppKit]",
+            "-[NSViewBackingLayer drawInContext:] [AppKit]",
+            "0x189ac3fb0 [AppKit]",
+            "0x189ac4a80 [AppKit]",
+            "0x189b5fe14 [AppKit]",
+            "0x189b603d8 [AppKit]",
+            "-[NSViewBackingLayer display] [AppKit]",
+            "CA::Layer::display_if_needed(CA::Transaction*) [QuartzCore]",
+            "CA::Context::commit_transaction(CA::Transaction*, double, double*) [QuartzCore]",
+            "CA::Transaction::commit() [QuartzCore]",
+            "CA::Transaction::flush_as_runloop_observer(bool) [QuartzCore]",
+            "stepTransactionFlush [AppKit]",
+            "UC::DriverCore::continueProcessing() [UpdateCycle]",
+            "__CFMachPortPerform [CoreFoundation]",
+            "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ [CoreFoundation]",
+            "__CFRunLoopDoSource1 [CoreFoundation]",
+            "__CFRunLoopRun [CoreFoundation]",
+            "_CFRunLoopRunSpecificWithOptions [CoreFoundation]",
+            "RunCurrentEventLoopInMode [HIToolbox]",
+            "ReceiveNextEventCommon [HIToolbox]",
+            "_BlockUntilNextEventMatchingListInMode [HIToolbox]",
+            "_DPSBlockUntilNextEventMatchingListInMode [AppKit]",
+            "_DPSNextEvent [AppKit]",
+            "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] [AppKit]",
+            "-[NSApplication run] [AppKit]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "v8::String::StringEquals(v8::Local<v8::String>) const [Electron Framework]",
+            "node::PrincipalRealm::crypto_key_object_private_constructor() const [Electron Framework]",
+            "v8::CppHeap::Create(v8::Platform*, v8::CppHeapCreateParams const&) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "v8::TryCatch::set_can_continue(bool) [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "node::PrincipalRealm::http2session_on_ping_function() const [Electron Framework]",
+            "rust_png$cxxbridge1$194$new_writer [Electron Framework]"
+          ]
+        }
+      }
+    }
+  ]
+}
