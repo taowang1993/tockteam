@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "head": "86b7429c99961713af83898b7b4b4649af98db30",
+  "index": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-current-reference-impact-after-matrix-01.json",
+    "sha256": "caeb06ee1c089bf40599ac2e5326db0d6d2ecf11132fa3457a663c311a29972d",
+    "head": "bb6f387a086d0a15387a2f7fb32e8352286c1936",
+    "baseline": "788efa2f12dee44e4fa8f43b9183c47d3fa8104b"
+  },
+  "filesReviewed": 7,
+  "referenceCount": 11,
+  "clauseCount": 11,
+  "groupCount": 6,
+  "confirmedProductRegressions": 0,
+  "rows": [
+    {
+      "anchor": {
+        "id": "e96",
+        "kind": "source",
+        "path": "src/user-raycast-date-renderer.ts",
+        "previousLine": 18,
+        "currentLine": 18,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 28,
+          "group": "forms-date",
+          "clause": "DatePicker Date/null and date/date_time"
+        }
+      ],
+      "sourceSha256": "ef3c3256b041d8113504a06e9db3bb168364782e1e4809b2d349c38ec11ededc",
+      "testPath": "tests/user-raycast-date-controls-renderer.test.ts",
+      "testLine": 15,
+      "testName": "All Day preserves the local calendar day and returning to a time emits an exact midnight instant",
+      "summary": "Date expressions use the shared popup and retain date-only, timed and empty field handling.",
+      "scope": "The source changes the popup surface and suggestion highlight. The checks verified nullable field values, date-only and timed edits, exact local-to-UTC conversion, and the compiled surface class."
+    },
+    {
+      "anchor": {
+        "id": "e102",
+        "kind": "source",
+        "path": "src/user-raycast-calendar-renderer.ts",
+        "previousLine": 9,
+        "currentLine": 9,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 30,
+          "group": "forms-date",
+          "clause": "full-day and natural expressions/presets/calendar keyboard"
+        }
+      ],
+      "sourceSha256": "e6cdf6dc31b489ca2585568db81642cad4f495724a51da95c773e38ebcd60c65",
+      "testPath": "tests/user-raycast-date-controls-renderer.test.ts",
+      "testLine": 153,
+      "testName": "production CSS keeps date popup surfaces and selection states visible without a skin",
+      "summary": "The calendar distinguishes the selected day from the keyboard cursor.",
+      "scope": "The changed classes add hover and selection fill while preserving the separate keyboard outline. The CSS and DOM check verified the two states after Arrow Right."
+    },
+    {
+      "anchor": {
+        "id": "e187",
+        "kind": "test",
+        "path": "tests/user-raycast-durable-cache.test.ts",
+        "previousLine": 126,
+        "currentLine": 138,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 63,
+          "group": "cache",
+          "clause": "capacity/LRU/directory and interrupted-publication preservation"
+        }
+      ],
+      "sourceSha256": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d",
+      "testPath": "tests/user-raycast-durable-cache.test.ts",
+      "testLine": 138,
+      "testName": "the shared live-entry ceiling evicts the oldest new entry without discarding its candidate",
+      "summary": "The shared Cache cap evicts the oldest live entry and preserves the incoming candidate.",
+      "scope": "The selected native SQLite fixture still asserts the exact 256 live entries and the retained new value. Changes to the file cover other tests’ owned process and fixture cleanup."
+    },
+    {
+      "anchor": {
+        "id": "e193",
+        "kind": "test",
+        "path": "tests/user-raycast-durable-cache.test.ts",
+        "previousLine": 684,
+        "currentLine": 708,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 64,
+          "group": "cache",
+          "clause": "default/legacy data and command separation"
+        }
+      ],
+      "sourceSha256": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d",
+      "testPath": "tests/user-raycast-durable-cache.test.ts",
+      "testLine": 708,
+      "testName": "named and approved custom Cache directories persist exact strings without importing legacy values",
+      "summary": "Named and custom Cache directories preserve exact strings and keep legacy data separate.",
+      "scope": "The selected native SQLite fixture still checks the raw legacy file, distinct directories, and UTF-16 and empty-string round trips."
+    },
+    {
+      "anchor": {
+        "id": "e275",
+        "kind": "test",
+        "path": "tests/user-raycast-application-lookup-manager.test.ts",
+        "previousLine": 210,
+        "currentLine": 243,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 82,
+          "group": "application-reads",
+          "clause": "all/suitable/default/frontmost application metadata"
+        }
+      ],
+      "sourceSha256": "bba8765d50515c867237f7097e3dbc62332a5a11985f06342c8745be0a7e7a59",
+      "testPath": "tests/user-raycast-application-lookup-manager.test.ts",
+      "testLine": 243,
+      "testName": "the Manager privately returns an application read without native-action authority",
+      "summary": "A private application listing reply is scoped to the requesting session.",
+      "scope": "The common Manager fixture now supplies a synthetic process census and close acknowledgement. The selected test verifies the all-applications request and keeps the fixture path and bundle ID outside published messages. The manifest-default application lookup has separate evidence."
+    },
+    {
+      "anchor": {
+        "id": "e280",
+        "kind": "test",
+        "path": "tests/user-raycast-application-lookup-manager.test.ts",
+        "previousLine": 145,
+        "currentLine": 178,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 83,
+          "group": "application-reads",
+          "clause": "immutable bounded private replies and cancellation"
+        }
+      ],
+      "sourceSha256": "bba8765d50515c867237f7097e3dbc62332a5a11985f06342c8745be0a7e7a59",
+      "testPath": "tests/user-raycast-application-lookup-manager.test.ts",
+      "testLine": 178,
+      "testName": "application and clipboard reads share one eight-slot bound while keeping identities and cancellation separate",
+      "summary": "Application and Clipboard share an eight-slot cap, with independent cancellation and recovery.",
+      "scope": "The selected test runs the same admission and reply assertions through the common synthetic process fixture. The crossed cancellation leaves the application request current and the released slot accepts a later Clipboard read."
+    },
+    {
+      "anchor": {
+        "id": "e310",
+        "kind": "test",
+        "path": "tests/user-raycast-fallback-main.test.ts",
+        "previousLine": 37,
+        "currentLine": 37,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 90,
+          "group": "arguments-context",
+          "clause": "launchContext JSON, fallbackText, draft and launch type"
+        }
+      ],
+      "sourceSha256": "99dd441b87fff7b7c0d9a5d135d76297f51b5d4410dba4c902163db117489f24",
+      "testPath": "tests/user-raycast-fallback-main.test.ts",
+      "testLine": 37,
+      "testName": "production Main forwards a chosen fallback with exact transient query and arguments",
+      "summary": "A chosen fallback forwards transient search text and its separate arguments.",
+      "scope": "The VM gained the required presentation guard stub. The production Main binding still forwards the exact Unicode query, arguments and selected digest without saving that query in the fixture. The forwarded fallback flag at src/main.ts line 3250 is outside the selected assertion."
+    },
+    {
+      "anchor": {
+        "id": "e330",
+        "kind": "test",
+        "path": "tests/user-raycast-deep-link-main.test.ts",
+        "previousLine": 79,
+        "currentLine": 109,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 93,
+          "group": "command-launch-metadata",
+          "clause": "own independent deep links, unknown-command errors"
+        }
+      ],
+      "sourceSha256": "972cafbee9a38c5238de45dd3a00b5e432b64d65f5338da654e42a9446eee218",
+      "testPath": "tests/user-raycast-deep-link-main.test.ts",
+      "testLine": 109,
+      "testName": "a menu link asks before saving any inputs and starts only after a current affirmative answer",
+      "summary": "A menu command link waits for current affirmative consent and keeps inputs out of the question.",
+      "scope": "The test now injects the shared dialog entry point. The actual Main binding in the VM still withholds launch until consent and omits the supplied values from the dialog options. Unknown-command errors and independent link delivery have separate evidence."
+    },
+    {
+      "anchor": {
+        "id": "e428",
+        "kind": "test",
+        "path": "tests/user-raycast-remote-images-child.test.ts",
+        "previousLine": 228,
+        "currentLine": 230,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 110,
+          "group": "images-enums",
+          "clause": "asset/URL/data/fileIcon and light/dark/fallback source forms"
+        }
+      ],
+      "sourceSha256": "968b489bd5f808d9edac5fe9a86c5def0962ec8e032ae80fafa55223e467d47b",
+      "testPath": "tests/user-raycast-remote-images-child.test.ts",
+      "testLine": 230,
+      "testName": "a normal Grid ImageLike URL resolves through the selected first-party child",
+      "summary": "One loopback PNG request supplies the exact Grid image bytes for both appearances.",
+      "scope": "The selected child still projects bounded data URLs and keeps the original HTTP URL out of the projection. The test file gained a separate passive SVG case."
+    },
+    {
+      "anchor": {
+        "id": "e434",
+        "kind": "test",
+        "path": "tests/user-raycast-remote-images-child.test.ts",
+        "previousLine": 243,
+        "currentLine": 258,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 111,
+          "group": "images-enums",
+          "clause": "tint/mask/theme changes across list/actions/metadata/pickers"
+        }
+      ],
+      "sourceSha256": "968b489bd5f808d9edac5fe9a86c5def0962ec8e032ae80fafa55223e467d47b",
+      "testPath": "tests/user-raycast-remote-images-child.test.ts",
+      "testLine": 258,
+      "testName": "one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown",
+      "summary": "A shared image fetch serves Grid, List, Action, Detail and Form Dropdown.",
+      "scope": "One controlled fetch still produces the expected data image for each checked field. This anchor covers resource sharing across surfaces. Rendered tint, mask and theme fidelity require separate evidence."
+    },
+    {
+      "anchor": {
+        "id": "e442",
+        "kind": "test",
+        "path": "tests/user-raycast-remote-images-child.test.ts",
+        "previousLine": 294,
+        "currentLine": 309,
+        "anchor": "same-anchor-line-in-changed-file"
+      },
+      "clauses": [
+        {
+          "index": 112,
+          "group": "images-enums",
+          "clause": "bounded private loading and ownership-safe helpers"
+        }
+      ],
+      "sourceSha256": "968b489bd5f808d9edac5fe9a86c5def0962ec8e032ae80fafa55223e467d47b",
+      "testPath": "tests/user-raycast-remote-images-child.test.ts",
+      "testLine": 309,
+      "testName": "closing the selected image owner aborts its outstanding loopback request",
+      "summary": "Closing the selected image owner aborts its in-flight request.",
+      "scope": "The same first-party loopback fixture still sees the request arrive and observes the connection abort after Manager close."
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/user-raycast-date-renderer.ts",
+      "hunks": [
+        "@@ -29 +29 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu",
+        "@@ -95 +95 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu"
+      ]
+    },
+    {
+      "path": "src/user-raycast-calendar-renderer.ts",
+      "hunks": [
+        "@@ -61 +61 @@ export function createUserRaycastCalendar(document: Document, options: Options)",
+        "@@ -63 +63 @@ export function createUserRaycastCalendar(document: Document, options: Options)"
+      ]
+    },
+    {
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "hunks": [
+        "@@ -6 +6 @@ import { pathToFileURL } from 'node:url'",
+        "@@ -25 +25,3 @@ test('a larger exact cache string persists in its real namespace without rewriti",
+        "@@ -29,2 +31,10 @@ test('a larger exact cache string persists in its real namespace without rewriti",
+        "@@ -66 +76 @@ test('a larger exact cache string persists in its real namespace without rewriti",
+        "@@ -73,0 +84 @@ test('a larger exact cache string persists in its real namespace without rewriti",
+        "@@ -75,0 +87 @@ test('a larger exact cache string persists in its real namespace without rewriti",
+        "@@ -585 +597,2 @@ for (const phase of ['Intent', 'Identity', 'Payload', 'Before Commit', 'After Co",
+        "@@ -619,2 +632,2 @@ for (const phase of ['Intent', 'Identity', 'Payload', 'Before Commit', 'After Co",
+        "@@ -640 +653,12 @@ for (const phase of ['Intent', 'Identity', 'Payload', 'Before Commit', 'After Co",
+        "@@ -712 +736,14 @@ test('two owned commands serialize larger Cache writes and report bounded native",
+        "@@ -721 +758 @@ test('two owned commands serialize larger Cache writes and report bounded native",
+        "@@ -723,3 +760,2 @@ test('two owned commands serialize larger Cache writes and report bounded native",
+        "@@ -744,0 +781 @@ test('two owned commands serialize larger Cache writes and report bounded native",
+        "@@ -751 +788 @@ test('a classified Cache hit rechecks the latest committed view before touching",
+        "@@ -757,2 +794,2 @@ test('a classified Cache hit rechecks the latest committed view before touching",
+        "@@ -764 +801 @@ test('a classified Cache hit rechecks the latest committed view before touching",
+        "@@ -861 +898,2 @@ for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as cons",
+        "@@ -886 +924,5 @@ for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as cons",
+        "@@ -919,0 +962 @@ for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as cons",
+        "@@ -921,3 +964,8 @@ for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as cons"
+      ]
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-manager.test.ts",
+      "hunks": [
+        "@@ -26 +26 @@ const flush = async (): Promise<void> => { await new Promise<void>(resolve => se",
+        "@@ -36,3 +35,0 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead",
+        "@@ -39,0 +37,16 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead",
+        "@@ -44 +57,6 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead",
+        "@@ -49 +67,2 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead",
+        "@@ -56,0 +76,12 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead",
+        "@@ -60,0 +92,2 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead",
+        "@@ -88 +121 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead",
+        "@@ -93 +126 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead"
+      ]
+    },
+    {
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "hunks": [
+        "@@ -28 +28 @@ async function fixture(t: TestContext) {"
+      ]
+    },
+    {
+      "path": "tests/user-raycast-deep-link-main.test.ts",
+      "hunks": [
+        "@@ -8,0 +9 @@ import { parseUserRaycastDeepLink } from '../src/user-raycast-deep-link.ts'",
+        "@@ -25,0 +27 @@ function harness(options: {",
+        "@@ -34 +36,2 @@ function harness(options: {",
+        "@@ -48 +51 @@ function harness(options: {",
+        "@@ -52,0 +56,27 @@ function harness(options: {",
+        "@@ -94 +124 @@ test('a menu link asks before saving any inputs and starts only after a current"
+      ]
+    },
+    {
+      "path": "tests/user-raycast-remote-images-child.test.ts",
+      "hunks": [
+        "@@ -19,0 +20 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQ",
+        "@@ -55,0 +57 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str",
+        "@@ -242,0 +245,13 @@ test('a normal Grid ImageLike URL resolves through the selected first-party chil"
+      ]
+    }
+  ],
+  "verification": {
+    "fixture": {
+      "command": "set -eu\ntock_reference_root=$(/usr/bin/mktemp -d /private/tmp/tockteam-reference-impact.noindex-XXXXXX)\ntock_reference_owner=$(/usr/bin/stat -f '%d:%i:%u:%p' \"$tock_reference_root\")\nprintf 'fixtureRoot=%s identity=%s\\n' \"$tock_reference_root\" \"$tock_reference_owner\"\nset +e\nenv -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 TMPDIR=\"$tock_reference_root\" \\\n  /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 \\\n  --test-name-pattern='^(the shared live-entry ceiling evicts the oldest new entry without discarding its candidate|named and approved custom Cache directories persist exact strings without importing legacy values|application and clipboard reads share one eight-slot bound while keeping identities and cancellation separate|the Manager privately returns an application read without native-action authority|production Main forwards a chosen fallback with exact transient query and arguments|a menu link asks before saving any inputs and starts only after a current affirmative answer|a normal Grid ImageLike URL resolves through the selected first-party child|one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown|closing the selected image owner aborts its outstanding loopback request)$' \\\n  tests/user-raycast-durable-cache.test.ts tests/user-raycast-application-lookup-manager.test.ts \\\n  tests/user-raycast-fallback-main.test.ts tests/user-raycast-deep-link-main.test.ts tests/user-raycast-remote-images-child.test.ts\ntock_reference_exit=$?\nset -e\ntest \"$(/usr/bin/stat -f '%d:%i:%u:%p' \"$tock_reference_root\")\" = \"$tock_reference_owner\"\nrmdir \"$tock_reference_root\"\ntest ! -e \"$tock_reference_root\"\nprintf 'fixtureRetired=true runnerExit=%s\\n' \"$tock_reference_exit\"\nexit \"$tock_reference_exit\"",
+      "exitCode": 0,
+      "output": "fixtureRoot=/private/tmp/tockteam-reference-impact.noindex-Jc2UPk identity=16777234:540344433:501:40700\n✔ application and clipboard reads share one eight-slot bound while keeping identities and cancellation separate (62.477708ms)\n✔ the Manager privately returns an application read without native-action authority (100.770041ms)\n✔ a menu link asks before saving any inputs and starts only after a current affirmative answer (64.38725ms)\n✔ the shared live-entry ceiling evicts the oldest new entry without discarding its candidate (15176.136833ms)\n✔ named and approved custom Cache directories persist exact strings without importing legacy values (481.445584ms)\n✔ production Main forwards a chosen fallback with exact transient query and arguments (239.198208ms)\n✔ a normal Grid ImageLike URL resolves through the selected first-party child (799.23775ms)\nℹ Stopped remote-image child groups: 60592\nℹ Removed remote-image fixture root: /private/tmp/tockteam-reference-impact.noindex-Jc2UPk/tockteam-raycast-remote-images-child-hh7PJL dev=16777234 ino=540344533\n✔ one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown (593.781167ms)\nℹ Stopped remote-image child groups: 60598\nℹ Removed remote-image fixture root: /private/tmp/tockteam-reference-impact.noindex-Jc2UPk/tockteam-raycast-remote-images-child-EUmsAq dev=16777234 ino=540345469\n✔ closing the selected image owner aborts its outstanding loopback request (536.857625ms)\nℹ Stopped remote-image child groups: 60610\nℹ Removed remote-image fixture root: /private/tmp/tockteam-reference-impact.noindex-Jc2UPk/tockteam-raycast-remote-images-child-eTRGeE dev=16777234 ino=540346388\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 15876.348583\nfixtureRetired=true runnerExit=0\n"
+    },
+    "date": {
+      "command": "env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern='^(All Day preserves the local calendar day and returning to a time emits an exact midnight instant|an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability|production CSS keeps date popup surfaces and selection states visible without a skin)$' tests/user-raycast-date-controls-renderer.test.ts",
+      "exitCode": 0,
+      "output": "✔ All Day preserves the local calendar day and returning to a time emits an exact midnight instant (77.660041ms)\n✔ an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability (14.335791ms)\n✔ production CSS keeps date popup surfaces and selection states visible without a skin (174.287708ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 862.437\n"
+    }
+  },
+  "fixtureRootRetired": "/private/tmp/tockteam-reference-impact.noindex-Jc2UPk",
+  "impactReferences": 94,
+  "priorReviewed": [
+    "e461"
+  ],
+  "remainingInImpactSet": 82,
+  "wholeGoalComplete": false,
+  "independentReview": {
+    "referenceIds": [
+      "e187",
+      "e193",
+      "e275",
+      "e280",
+      "e310",
+      "e330",
+      "e428",
+      "e434",
+      "e442"
+    ],
+    "changedTestBodies": [
+      "e330 dialog stub updated"
+    ],
+    "scopeClarifications": {
+      "e275": "The manifest-default application lookup has separate evidence.",
+      "e310": "The forwarded fallback flag at src/main.ts line 3250 is outside the selected assertion.",
+      "e330": "Unknown-command errors and independent link delivery have separate evidence.",
+      "e434": "Rendered tint, mask and theme fidelity require separate evidence."
+    }
+  }
+}
