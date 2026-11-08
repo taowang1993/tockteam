@@ -4,8 +4,7 @@ export const reviewedNotionPackage = {
   bundleSha256: "0d696595f1b60a7967c1214e12945889e56a415cba154929c5095848dbd827d1",
   asarSha256: "74828c83f9389ceeead9d68f9cea55693739d0a7f66a1515d9d61077e815b328",
   mainSha256: "6036bd7129d8ff85e0cf3d2c3b60cb73a638c3b69f55b88580f9733c19e72704",
-  beforeLine: 25185,
-  startLine: 33583,
+  notion: { beforeLine: 25185, startLine: 33583 },
 }
 export const reviewedNotionCatalogs = [
   { label: 'matching', applications: [{ name: 'Notion', path: '/Applications/Fixture Notion.app', bundleId: 'test.fixture.notion' }] },

@@ -19,7 +19,6 @@ import { createPrivateMacInstallation } from './raycast-private-installation.mjs
 import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
 import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-storage-proof-scene.mjs'
 import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } from './raycast-saved-menu-restore-proof-scene.mjs'
-import { reviewedNotionPackage } from './raycast-reviewed-installed-notion-default.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
 const dateProofAppearances = {
@@ -294,7 +293,8 @@ async function main(){
   const emptyNative=nativeOnly||artworkOnly||nativeOwnerOnly||nativeQuitOnly
   assert.ok(!((emptyNative||iconEditorOnly)&&values['disposable-installed']===true),'--native-only, --icon-editor-only, and --artwork-only cannot be combined with --disposable-installed')
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
-  if(reviewedInstalledNotionDefaultOnly)assert.equal(values['package-proof-sha256'],reviewedNotionPackage.proofSha256,'Require the exact signed Notion default package')
+  const reviewedScene=reviewedInstalled?await import('./raycast-reviewed-installed-proof-scene.mjs'):undefined
+  const reviewedPackage=reviewedScene?.reviewedInstalledPackage(values['package-proof-sha256'],reviewedInstalledNotionDefaultOnly)
   assert.ok(!savedMenuRestoreOnly||values['disposable-installed']!==true,'Saved menu restore requires the direct private signed app')
   if(signedProof&&values['disposable-installed']){
     assert.ok(signedProof.singleDisposableInstall,signedProof.label+' requires the direct private signed app')
@@ -311,9 +311,8 @@ async function main(){
   const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true||signedCommandScene,requireSigned:savedMenuRestoreOnly||signedCommandScene||bundledInstalledOnly||reviewedInstalled}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
   const bundledScene=bundledInstalledOnly?await import('./raycast-bundled-installed-proof-scene.mjs'):undefined
-  const reviewedScene=reviewedInstalled?await import('./raycast-reviewed-installed-proof-scene.mjs'):undefined
   const reviewedGuards=reviewedInstalledGuards?await import('./raycast-reviewed-installed-guards.mjs'):undefined
-  reviewedScene?.assertReviewedInstalledPackage(pkg,asarSha256,reviewedInstalledNotionDefaultOnly)
+  reviewedScene?.assertReviewedInstalledPackage(pkg,asarSha256,reviewedPackage)
   const bundledIdentities=bundledScene?.readBundledInstalledInputs(pkg.privateApp,asarSha256)
   const privateInstall=values['disposable-installed']?createPrivateMacInstallation({root:realpathSync(mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))),source:pkg.privateApp,asarSha256,bundle:pkg.bundle}):undefined
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
@@ -586,7 +585,7 @@ async function main(){
     if(reviewedScene){
       phase('reviewed-installed-catalog')
       reviewedFixtures=await reviewedScene.prepareReviewedInstalledProof(fixture,userData,runtimeApp,{
-        guardsOnly:reviewedInstalledGuards,colorOnly:reviewedInstalledColorMenuOnly,notionDefaultOnly:reviewedInstalledNotionDefaultOnly,
+        guardsOnly:reviewedInstalledGuards,colorOnly:reviewedInstalledColorMenuOnly,notionDefaultOnly:reviewedInstalledNotionDefaultOnly,reviewedPackage,
       })
       const {inputs,rows}=reviewedFixtures
       const record=reviewedGuards?{inputs,rows,runs:[]}:{inputs,rows,search:[],views:[]}

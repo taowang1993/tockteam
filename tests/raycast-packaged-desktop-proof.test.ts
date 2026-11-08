@@ -13,7 +13,7 @@ const { validateMacBundle } = await import('../scripts/install-mac.mjs')
 // @ts-expect-error First-party no-follow bundle seal.
 const { fingerprintMacBundle } = await import('../scripts/raycast-private-bundle.mjs')
 // @ts-expect-error Proof-only spawn control runs before the packaged Main entry point.
-const { reviewedInstalledSpawnArgs, reviewedUnexpectedDenials } = await import('../scripts/raycast-reviewed-installed-proof-scene.mjs')
+const { assertReviewedInstalledPackage, reviewedInstalledPackage, reviewedInstalledSpawnArgs, reviewedUnexpectedDenials } = await import('../scripts/raycast-reviewed-installed-proof-scene.mjs')
 // @ts-expect-error First-party bundled archive proof admission.
 const { readBundledInstalledInputs } = await import('../scripts/raycast-bundled-installed-proof-scene.mjs')
 
@@ -307,6 +307,43 @@ test('packaged Notion default proof requires an exclusive approved scene and its
   refuse([display, ...installed], /separate reviewed runtime approval/u)
   refuse([...installed, approved], /direct human main-display authorization/u)
   refuse([display, ...installed, approved, '--package-proof-sha256=' + 'a'.repeat(64)], /exact signed Notion default package/u)
+
+  const current = '1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47'
+  const missing = join(repo, '.cache/raycast-private-mac-package.noindex-fixtureNoPackage20261109', 'result.json')
+  assert.equal(existsSync(missing), false)
+  const currentPackage = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--reviewed-installed-notion-default-only', display, approved, ...installed,
+    '--package-proof=' + missing, '--package-proof-sha256=' + current], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(currentPackage.status, 1)
+  assert.match(currentPackage.stderr, /ENOENT/u)
+})
+
+test('reviewed installed verification admits the current signed package and its exact Main hook positions', () => {
+  const proof = '1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47'
+  const asar = '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9'
+  const main = 'b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8'
+  const bundle = '3e16d4fb31bce80d0d218b0e6864dad8c231403ebddd80723cf143afa4de634e'
+  const pkg = { bundle: { sha256: bundle }, inspection: { main: { sha256: main } } }
+
+  for (const notionOnly of [false, true]) {
+    const expected = reviewedInstalledPackage(proof, notionOnly)
+    assert.doesNotThrow(() => assertReviewedInstalledPackage(pkg, asar, expected))
+    assert.deepEqual(expected.color, { beforeLine: 108553, nativeLine: 108556 })
+    assert.deepEqual(expected.notion, { beforeLine: 25234, startLine: 33632 })
+    assert.throws(() => assertReviewedInstalledPackage(pkg, 'f'.repeat(64), expected), /reviewed application archive/u)
+    assert.throws(() => assertReviewedInstalledPackage({ ...pkg, bundle: { sha256: 'f'.repeat(64) } }, asar, expected), /reviewed bundle seal/u)
+    assert.throws(() => assertReviewedInstalledPackage({ ...pkg, inspection: { main: { sha256: 'f'.repeat(64) } } }, asar, expected), /reviewed Main/u)
+  }
+})
+
+test('reviewed installed verification keeps historical and current package scopes separate', () => {
+  const original = '214e84763dddaa8541c32dab2239192964030775c4064622a52df84d62952623'
+  const notion = '042eb7e70293c6830590dfc68ecd83f39c055c67e01824e1db5dab317fb938f4'
+  assert.deepEqual(reviewedInstalledPackage(original).color, { beforeLine: 108456, nativeLine: 108459 })
+  assert.deepEqual(reviewedInstalledPackage(notion, true).notion, { beforeLine: 25185, startLine: 33583 })
+  assert.throws(() => reviewedInstalledPackage(original, true), /exact signed Notion default package/u)
+  assert.throws(() => reviewedInstalledPackage(notion), /exact signed reviewed command package/u)
+  assert.throws(() => reviewedInstalledPackage('f'.repeat(64)), /exact signed reviewed command package/u)
 })
 
 test('reviewed installed spawn requires the exact owned view snapshot and preload', t => {

@@ -37,14 +37,39 @@ const readPinned = ({ path, sha256 }) => {
 }
 const save = (path, bytes) => writeFileSync(path, bytes, { flag: 'wx', mode: 0o600 })
 
-export function assertReviewedInstalledPackage(pkg, asarSha256, notionDefaultOnly = false) {
-  // The reviewed Main starts each user child through the intercepted spawn and denies Host effects.
-  assert.equal(asarSha256, notionDefaultOnly ? reviewedNotionPackage.asarSha256 : 'b1e3fe8534d8b621c4d94c48836bacf1b799f55cfb036792bbcdd3a55716dfb7')
-  assert.equal(pkg.bundle.sha256, notionDefaultOnly ? reviewedNotionPackage.bundleSha256 : 'b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc')
+// Each receipt binds the reviewed Main and hook positions to one sealed bundle.
+const originalReviewedPackage = {
+  proofSha256: '214e84763dddaa8541c32dab2239192964030775c4064622a52df84d62952623',
+  asarSha256: 'b1e3fe8534d8b621c4d94c48836bacf1b799f55cfb036792bbcdd3a55716dfb7',
+  bundleSha256: 'b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc',
+  mainSha256: 'd08b2970cbb9ff9a332971f6449524b3e964f6272912535740c035c8d88d7aba',
+  color: { beforeLine: 108456, nativeLine: 108459 },
+}
+const currentReviewedPackage = {
+  proofSha256: '1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47',
+  asarSha256: '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
+  bundleSha256: '3e16d4fb31bce80d0d218b0e6864dad8c231403ebddd80723cf143afa4de634e',
+  mainSha256: 'b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8',
+  color: { beforeLine: 108553, nativeLine: 108556 },
+  notion: { beforeLine: 25234, startLine: 33632 },
+}
+
+export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false) {
+  if (proofSha256 === currentReviewedPackage.proofSha256) return currentReviewedPackage
+  const previous = notionDefaultOnly ? reviewedNotionPackage : originalReviewedPackage
+  assert.equal(proofSha256, previous.proofSha256,
+    notionDefaultOnly ? 'Require the exact signed Notion default package' : 'Require an exact signed reviewed command package')
+  return previous
+}
+
+export function assertReviewedInstalledPackage(pkg, asarSha256, expected) {
+  assert.equal(asarSha256, expected.asarSha256, 'Require the reviewed application archive')
+  assert.equal(pkg.bundle.sha256, expected.bundleSha256, 'Require the reviewed bundle seal')
+  assert.equal(pkg.inspection.main.sha256, expected.mainSha256, 'Require the reviewed Main')
 }
 
 export async function prepareReviewedInstalledProof(fixture, userData, app,
-  { guardsOnly = false, colorOnly = false, notionDefaultOnly = false } = {}) {
+  { guardsOnly = false, colorOnly = false, notionDefaultOnly = false, reviewedPackage } = {}) {
   assert.ok(!(colorOnly && notionDefaultOnly) && (!(colorOnly || notionDefaultOnly) || guardsOnly))
   const { admissionReceipt } = JSON.parse(readPinned(inputPins.builds))
   const builds = admissionReceipt.results.filter(row => row.success)
@@ -138,12 +163,12 @@ export async function prepareReviewedInstalledProof(fixture, userData, app,
   if (guardsOnly) plan.guards = { fixture, native: join(app, 'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node') }
   if (colorOnly) plan.guards.color = {
     fixture, color: reviewedFixtureColor, parentURL: pathToFileURL(join(app, 'Contents/Resources/app.asar/dist/main.js')).href,
-    mainSha256: 'd08b2970cbb9ff9a332971f6449524b3e964f6272912535740c035c8d88d7aba', beforeLine: 108456, nativeLine: 108459,
+    mainSha256: reviewedPackage.mainSha256, ...reviewedPackage.color,
   }
   if (notionDefaultOnly) plan.guards.notion = {
     fixture, digest: targets[0].digest, catalogs: reviewedNotionCatalogs, proofFlag: LAUNCHER_INSTALLED_FIRST_USE_FLAG,
     parentURL: pathToFileURL(join(app, 'Contents/Resources/app.asar/dist/main.js')).href,
-    mainSha256: reviewedNotionPackage.mainSha256, beforeLine: reviewedNotionPackage.beforeLine, startLine: reviewedNotionPackage.startLine,
+    mainSha256: reviewedPackage.mainSha256, ...reviewedPackage.notion,
   }
   return { rows, plan, fixture, inputs: { ...inputPins, preferenceOverrides, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })),
     ...(colorOnly ? { savedColor: reviewedFixtureColor } : {}), ...(notionDefaultOnly ? { notionCatalogs: reviewedNotionCatalogs } : {}) } }
