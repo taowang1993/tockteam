@@ -548,7 +548,9 @@ async function main(){
       assert.deepEqual(session.normalExit,{code:0,signal:null})
       assert.deepEqual(observeChildren(),[])
       report.reviewedInstalled.childWitnesses=[...commandSceneChildren.values()]
-      assert.deepEqual([...commandSceneChildren.keys()].sort(),report.reviewedInstalled.views.map(view=>identity(view.child)).sort())
+      assert.deepEqual([...commandSceneChildren.keys()].sort(),report.reviewedInstalled.views.flatMap(view=>view.child?[identity(view.child)]:[]).sort())
+      const searchFailures=report.reviewedInstalled.search.filter(row=>!row.visible).map(row=>row.resultId)
+      assert.deepEqual(searchFailures,[],'Every reviewed command must appear in search')
       const projectionFailures=report.reviewedInstalled.views.filter(view=>!view.projection).map(view=>view.row.folder)
       assert.deepEqual(projectionFailures,[],'Every reviewed view must show its pinned fixture')
       assert.deepEqual(report.errors,[])

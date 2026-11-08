@@ -182,38 +182,58 @@ export async function runReviewedInstalledProof(page, { fixtures, record, phase,
   assert.deepEqual(JSON.parse(readFileSync(join(fixture, 'armed.json'))), { pid: appPid })
   const search = page.locator('#launcher-search')
   const back = page.getByRole('button', { name: 'Back to Search', exact: true })
-  const result = row => page.locator(`[data-result-id="user-raycast:${row.id}:${row.command}"]`)
+  const resultId = row => `user-raycast:${row.id}:${row.command}`
+  const result = row => page.getByRole('option').and(page.locator(`[data-result-id="${resultId(row)}"]`))
   const assertIdle = () => assert.deepEqual(observeChildren(), [])
+  const returnToSearch = async () => {
+    if (await back.isVisible()) await back.click()
+    await search.waitFor()
+    await waitFor(observeChildren, children => children.length === 0, 10000)
+  }
   phase('reviewed-installed-search')
   assertIdle()
   for (const row of rows) {
-    await search.fill(row.title)
-    const locator = result(row)
-    await locator.waitFor()
-    assert.equal(await locator.getAttribute('role'), 'option')
-    assert.equal(await locator.getAttribute('title'), row.title)
-    record.search.push({ folder: row.folder, command: row.command, resultId: await locator.getAttribute('data-result-id') })
+    const observed = { folder: row.folder, command: row.command, resultId: resultId(row), visible: false }
+    record.search.push(observed)
+    try {
+      await search.fill(row.title)
+      const label = result(row).locator('strong').first()
+      await label.waitFor({ state: 'visible' })
+      assert.equal(await label.textContent(), row.title)
+      observed.visible = true
+    } catch (error) { observed.failure = String(error) }
   }
   assertIdle()
   for (const [key, text] of viewChecks) {
     const target = plan.targets.find(row => row.folder + '/' + row.command === key)
+    const row = rows.find(row => row.id === target.id && row.command === target.command)
+    const view = { row, projection: false }
+    record.views.push(view)
     phase('reviewed-view-' + target.folder)
-    await search.fill(target.title)
-    await result(target).click()
-    await result(target).and(page.locator('[aria-selected="true"]')).waitFor()
-    await search.press('Enter')
-    const [child] = await waitFor(observeChildren, children => children.length === 1, 10000)
+    let children
+    try {
+      await search.fill(target.title)
+      await result(target).click()
+      await result(target).and(page.locator('[aria-selected="true"]')).waitFor()
+      await search.press('Enter')
+      children = await waitFor(observeChildren, children => children.length > 0, 10000)
+    } catch (error) {
+      view.startFailure = String(error)
+      view.visibleText = await page.locator('body').innerText({ timeout: 1000 }).catch(() => null)
+      await returnToSearch()
+      continue
+    }
+    assert.equal(children.length, 1)
+    const [child] = children
     assert.equal(child.parent, appPid)
     assert.equal(child.group, child.pid)
     const receipt = JSON.parse(await waitFor(() => {
       try { return readFileSync(join(fixture, `child-${child.pid}.json`), 'utf8') }
       catch (error) { if (error.code !== 'ENOENT') throw error }
     }, Boolean, 5000))
-    const row = rows.find(row => row.id === target.id && row.command === target.command)
     assert.deepEqual(receipt, { row, workspace: receipt.workspace, pid: child.pid })
     assert.equal(child.command, `${plan.node} --require ${target.preload} ${join(receipt.workspace, 'child.mjs')}`)
-    const view = { row, child, receipt, projection: false }
-    record.views.push(view)
+    Object.assign(view, { child, receipt })
     try {
       if (target.folder === 'google-translate') {
         await page.getByRole('button', { name: 'Language Set', exact: true }).waitFor()
@@ -226,9 +246,7 @@ export async function runReviewedInstalledProof(page, { fixtures, record, phase,
       view.projectionFailure = String(error)
       view.visibleText = await page.locator('body').innerText({ timeout: 1000 }).catch(() => null)
     }
-    if (await back.isVisible()) await back.click()
-    await search.waitFor()
-    await waitFor(observeChildren, children => children.length === 0, 10000)
+    await returnToSearch()
     const journal = readFileSync(join(fixture, `controls-${child.pid}.jsonl`), 'utf8')
     view.controls = journal.trim().split('\n').filter(Boolean).map(line => JSON.parse(line))
     assert.ok(view.controls.every(event => event.pid === child.pid && event.allowed === true), 'Unexpected reviewed child effect')
