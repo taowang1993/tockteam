@@ -37,6 +37,7 @@ export function canonicalSupportRoot(root: string): Readonly<{ path: string; ide
       retain(ancestor, openDirectoryIdentity(ancestor, undefined, entry))
     }
   }
+  const observedLeaf = ancestors.at(-1)!
   const path = realpathSync(absolute)
   if (path !== absolute) {
     const canonicalBase = parse(path).root, canonicalParts = path.slice(canonicalBase.length).split(sep).filter(Boolean)
@@ -44,6 +45,8 @@ export function canonicalSupportRoot(root: string): Readonly<{ path: string; ide
     let physical = canonicalBase
     retain(physical, directoryIdentity(physical))
     for (const part of canonicalParts) { physical = join(physical, part); retain(physical, directoryIdentity(physical)) }
+    if (!sameDirectory(observedLeaf, ancestors.at(-1)!)) throw new Error('Support directory changed during admission')
   }
-  return Object.freeze({ path, identity: directoryIdentity(path), ancestors: Object.freeze(ancestors) })
+  // Bind the final open to the leaf already recorded in the ancestry.
+  return Object.freeze({ path, identity: directoryIdentity(path, observedLeaf), ancestors: Object.freeze(ancestors) })
 }

@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import fs, { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import type { UserRaycastMacMenuClick, UserRaycastMacMenuSnapshot, UserRaycastMacMenuTracking } from '../src/user-raycast-desktop-menu.ts'
@@ -509,6 +509,67 @@ test('saved menu restoration brackets each saved-state read with two directory a
   assert.deepEqual(view.errors, [])
   view.menus.close()
   assert.deepEqual(view.natives.map(record => record.closes), [1, 1])
+})
+
+test('saved menu restoration rejects a state directory replacement before reading its bytes', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const stateFile = first.install.statePath(first.candidate.extensionId) + '.menu-commands.v1.json'
+  const stateDir = dirname(stateFile), stateName = basename(stateFile)
+  const canonicalStateDir = fs.realpathSync(stateDir)
+  const original = readFileSync(stateFile)
+  const heldOriginal = stateDir + '.observed-original'
+  const preparedReplacement = stateDir + '.prepared-replacement'
+  const changed = JSON.parse(original.toString('utf8')) as { records: Array<{ button: { title: string } }> }
+  changed.records[0]!.button.title = 'Replacement State'
+  const replacement = Buffer.from(JSON.stringify(changed))
+  mkdirSync(preparedReplacement, { mode: 0o700 })
+  writeFileSync(join(preparedReplacement, stateName), replacement, { flag: 'wx', mode: 0o600 })
+
+  const watch = watchCurrentRun(t, stateFile)
+  const originalRealpathSync = fs.realpathSync
+  let armed = false, replaced = false, oldObservation: string | undefined
+  const realpathMock = t.mock.method(fs, 'realpathSync', ((path: fs.PathLike, ...args: unknown[]) => {
+    const observed = (originalRealpathSync as (...values: unknown[]) => string).apply(fs, [path, ...args])
+    if (armed && String(path) === stateDir && !replaced) {
+      oldObservation = observed
+      fs.renameSync(stateDir, heldOriginal)
+      fs.renameSync(preparedReplacement, stateDir)
+      replaced = true
+    }
+    return observed
+  }) as typeof fs.realpathSync)
+  syncBuiltinESMExports()
+
+  const bundles = [first, second]
+  const port: SavedMenuBatchPort = { readSavedMenuBatch(jobs) {
+    const outputs = jobs.map(job => batchOutput(job, bundles))
+    armed = true
+    watch.start()
+    return outputs
+  } }
+  const view = roster(first.catalog, port as unknown as Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]>)
+  t.after(() => view.menus.close())
+
+  try {
+    await assert.rejects(view.menus.restore(), /state/i)
+  } finally {
+    armed = false
+    realpathMock.mock.restore()
+    syncBuiltinESMExports()
+    watch.stop()
+  }
+
+  assert.equal(replaced, true, 'The original state directory is replaced after realpath returns its original observation')
+  assert.equal(oldObservation, canonicalStateDir)
+  assert.equal(watch.reads.reduce((total, read) => total + read.bytesRead, 0), 0,
+    'No saved-state bytes may be read from the replacement directory')
+  assert.deepEqual(view.natives, [], 'A replaced saved-state directory refuses publication before any native button')
+  assert.deepEqual(readFileSync(stateFile), replacement, 'The valid replacement state remains in place')
+  assert.deepEqual(readFileSync(join(heldOriginal, stateName)), original, 'The observed original state remains preserved')
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
 })
 
 test('saved menu restoration rejects an inode replacement before reading its bytes', async t => {
