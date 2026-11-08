@@ -1541,7 +1541,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         for (const { item } of selected) {
           const row = document.createElement('li'), id = itemIds.get(item)!
           const recipe = isGrid ? 'flex min-w-0 flex-col items-stretch justify-center gap-2 rounded-md border border-border p-0 text-center' : 'flex flex-wrap items-center justify-between gap-2 rounded-md border border-border p-2'
-          row.className = `${recipe} ${id === selectedItem ? 'bg-accent text-accent-foreground' : ''}`
+          row.className = `${recipe} ${id === selectedItem ? 'bg-[var(--dsw-alias-bg-layer-3,color-mix(in_srgb,CanvasText_16%,Canvas))] text-accent-foreground' : ''}`
           if (isGrid) { row.style.aspectRatio = layout.aspectRatio; row.style.padding = layout.padding }
           row.dataset.itemId = id; row.setAttribute('role', 'row'); row.setAttribute('aria-selected', String(id === selectedItem)); row.tabIndex = id === selectedItem ? 0 : -1
           row.addEventListener('click', event => { if (!(event.target as HTMLElement).closest('button')) selectItem(id) })

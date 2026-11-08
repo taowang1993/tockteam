@@ -84,6 +84,7 @@ function readCollectionViewport() {
   const [row] = rows
   const { top, bottom } = row.getBoundingClientRect()
   const { top: viewportTop, bottom: viewportBottom } = viewport.getBoundingClientRect()
+  const neighbor = row.nextElementSibling ?? row.previousElementSibling
   return {
     selected: row.dataset.itemId,
     page: viewport.querySelector('nav[aria-label="Result Pages"] [role="status"]')?.textContent,
@@ -92,6 +93,8 @@ function readCollectionViewport() {
     scrollTop: viewport.scrollTop,
     scrollHeight: viewport.scrollHeight,
     clientHeight: viewport.clientHeight,
+    selectedFill: getComputedStyle(row).backgroundColor,
+    neighborFill: neighbor && getComputedStyle(neighbor).backgroundColor,
   }
 }
 
@@ -106,6 +109,9 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
       && state.top >= state.viewportTop - 1 && state.bottom <= state.viewportBottom + 1, 15000)
     assert.equal(state.rows, index === 0 ? 64 : 32)
     assert.ok(state.bottom > state.top && state.clientHeight > 0 && state.scrollHeight > state.clientHeight)
+    assert.ok(state.neighborFill, 'The selected row must have a neighboring row for the appearance check')
+    assert.notEqual(state.selectedFill, 'rgba(0, 0, 0, 0)', 'The selected row must have a visible fill')
+    assert.notEqual(state.selectedFill, state.neighborFill, 'The selected fill must differ from the neighboring row')
     return state
   }
   const selectAction = (id, title) => row(id).getByRole('button', { name: title, exact: true }).click()

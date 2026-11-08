@@ -104,7 +104,7 @@ document.body.dataset.proofMode=proof.mode;`
     const path = resolve(repo, name), bytes = readFileSync(path); return { path, sha256: hash(bytes), bytes: bytes.length }
   })
   const css = await buildTailwindCss(repo, [{ base: join(repo, 'src'), pattern: 'user-raycast-renderer.ts', negated: false }])
-  for (const utility of scope.previewDetail === true ? ['.bg-surface', '.text-foreground', '.border-border', '.rounded-md', '.flex-wrap'] : ['.p-2', '.bg-accent', '.text-accent-foreground', '.grid{display:grid}', '.box-border', '.w-full']) assert.ok(css.includes(utility), `Renderer-only CSS discovery: ${utility}`)
+  for (const utility of scope.previewDetail === true ? ['.bg-surface', '.text-foreground', '.border-border', '.rounded-md', '.flex-wrap'] : ['.p-2', 'background-color:var(--dsw-alias-bg-layer-3,color-mix(', '.text-accent-foreground', '.grid{display:grid}', '.box-border', '.w-full']) assert.ok(css.includes(utility), `Renderer-only CSS discovery: ${utility}`)
   const themePath = join(repo, '.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js')
   const themeBytes = readFileSync(themePath), themeSheets = [...themeBytes.toString().matchAll(/^\s*var \w+_css_default = (".*");$/gm)].map(([, literal]) => JSON.parse(literal))
   assert.equal(themeSheets.length, 6, 'Require all six actual staged DSH theme sheets')

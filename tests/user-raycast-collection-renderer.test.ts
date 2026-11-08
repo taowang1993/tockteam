@@ -342,11 +342,13 @@ test('selection failures are visible and acknowledged callbacks finish before it
   } finally { release(); f.close() }
 })
 
-test('current collection source alone declares its padding and selected-state CSS utilities', async () => {
+test('the collection stylesheet preserves the selected fill in the built-in appearance', async () => {
   const { buildTailwindCss } = await import('../scripts/tailwind.mjs'), { fileURLToPath } = await import('node:url')
   const css = await buildTailwindCss(fileURLToPath(new URL('../', import.meta.url)), [{ base: fileURLToPath(new URL('../src', import.meta.url)), pattern: 'user-raycast-renderer.ts', negated: false }])
   assert.ok(css.includes('.p-2'), 'Row padding must not rely on a different component declaring that class')
-  assert.ok(css.includes('.bg-accent') && css.includes('.text-accent-foreground'), 'Selection colors remain semantic and discoverable')
+  assert.match(css, /background-color:var\(--dsw-alias-bg-layer-3,color-mix\(in srgb,\s*CanvasText 16%,\s*Canvas\)\)/iu,
+    'The selected fill must resolve when the built-in appearance omits the skin layer')
+  assert.ok(css.includes('.text-accent-foreground'), 'Selection text retains its semantic color')
   assert.ok(css.includes('.grid{display:grid}') && css.includes('.text-center') && css.includes('.justify-center'), 'Grid tile layout must be discoverable from this renderer source alone')
 })
 
