@@ -1,0 +1,74 @@
+{
+  "head": "e1e03e584d904eee3e259a8b916586e6bf7deade",
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "gates": {
+    "minimumMedianPairedValidationSavingsMs": 10,
+    "requireBothValidationPairsFaster": true,
+    "eachPassLiveWindowMs": 500,
+    "discoveryYielding": true,
+    "fourDistinctOwnedColdLaunches": true
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/fixture-setup.json",
+    "bytes": 4983,
+    "sha256": "152a6227a804d97bdd31c33270ce7e9b3675d9c88927bbd8b739551d8ae70264",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541172945",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4983",
+      "mtimeNs": "1794175764599263678",
+      "ctimeNs": "1794175764599263678"
+    }
+  },
+  "modules": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/restore-modules.json",
+    "bytes": 168811,
+    "sha256": "0a926e404f56fa771c124a87d87c702dd4fcd0862fe6b27a3177a9556211534c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541173043",
+      "uid": "501",
+      "mode": "33152",
+      "size": "168811",
+      "mtimeNs": "1794175913774386498",
+      "ctimeNs": "1794175913774386498"
+    }
+  },
+  "baseline": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/result.json",
+    "bytes": 3180,
+    "sha256": "37a1743ff3ccb1ea7a782ebe5a2e6a43927c883d1c3e92ab9f3b296f89999dd6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540702972",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3180",
+      "mtimeNs": "1794171722554133481",
+      "ctimeNs": "1794171722554133481"
+    }
+  },
+  "candidate": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/result.json",
+    "bytes": 3101,
+    "sha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541466486",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3101",
+      "mtimeNs": "1794176420883272760",
+      "ctimeNs": "1794176420883272760"
+    }
+  },
+  "historicalWireDigest": "ad7c9c6b502b1470b9d1a5e46734044d217c48397a3e91a9897e232a1e870aca",
+  "authority": "User October 26 main-display approval for own inactive Electron only"
+}

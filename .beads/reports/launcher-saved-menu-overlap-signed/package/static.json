@@ -1,0 +1,84 @@
+{
+  "head": "e1e03e584d904eee3e259a8b916586e6bf7deade",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/output/mac-arm64/TockTeam Desktop.app",
+  "archive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37209953,
+    "sha256": "9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541173702",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37209953",
+      "mtimeNs": "1794176039304974946",
+      "ctimeNs": "1794176039304974946"
+    }
+  },
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1333936,
+    "sha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541173782",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1333936",
+      "mtimeNs": "1794176039305809330",
+      "ctimeNs": "1794176039305809330"
+    }
+  },
+  "asarHeaderSha256": "8219281cf0bb60842541b6b7b06da4a3b7b538c1c71e9985033b06cee638a96c",
+  "topology": {
+    "files": 233148,
+    "directories": 41003,
+    "links": 18845
+  },
+  "comparedEntries": 3895,
+  "changes": [
+    {
+      "path": "dist/main.js",
+      "from": "945e541c45a39f1bdf0df25dd97b6281b7078b9865a025afed9b62cce22961c2",
+      "to": "6376b30f608e82f6263c0cbc2460a8df999abccbfde864ca870a6518f81ea1e6",
+      "bytes": 4479511,
+      "unpacked": false
+    },
+    {
+      "path": "dist/user-raycast/menu-native.node",
+      "from": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+      "to": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+      "bytes": 1333936,
+      "unpacked": true
+    }
+  ],
+  "baseline": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/result.json",
+    "bytes": 3180,
+    "sha256": "37a1743ff3ccb1ea7a782ebe5a2e6a43927c883d1c3e92ab9f3b296f89999dd6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540702972",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3180",
+      "mtimeNs": "1794171722554133481",
+      "ctimeNs": "1794171722554133481"
+    }
+  },
+  "build": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/build-result.json",
+    "bytes": 2782,
+    "sha256": "a539f120c2e87b5c8f838c65355a21f04aad905013a25b9ace7a3334a3147612",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541466311",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2782",
+      "mtimeNs": "1794176103846219417",
+      "ctimeNs": "1794176103846219417"
+    }
+  },
+  "noExternalHardlinks": true
+}

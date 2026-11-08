@@ -1,0 +1,86 @@
+{
+  "head": "e1e03e584d904eee3e259a8b916586e6bf7deade",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/output/mac-arm64/TockTeam Desktop.app",
+  "sign": {
+    "phase": "sign-overlap-private-app",
+    "args": [
+      "--force",
+      "--deep",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+    "stopped": true
+  },
+  "verify": {
+    "phase": "verify-overlap-private-app",
+    "args": [
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/output/mac-arm64/TockTeam Desktop.app"
+    ],
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "stopped": true
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "d2841049a2517a400237a0175fdc5abb6298cd264b170888a23ac79c009f68db",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102084214
+  },
+  "runtime": [
+    {
+      "path": "dsh-runtime",
+      "schemaVersion": 1,
+      "sha256": "14fd6bef7840cf1cbdcdedd63af4b1088a175e3d8bd2e869e32788b58c501b53",
+      "files": 227563,
+      "directories": 39544,
+      "symlinks": 18827,
+      "bytes": 2410985364
+    },
+    {
+      "path": "node-runtime",
+      "schemaVersion": 1,
+      "sha256": "0d86afda783eecc28251ded23ce4dc9132d7e65cb8d1341d18330cc41b4e8daa",
+      "files": 5249,
+      "directories": 1194,
+      "symlinks": 4,
+      "bytes": 215623445
+    },
+    {
+      "path": "bin",
+      "schemaVersion": 1,
+      "sha256": "91ba953319976965c0e60fdd3a1452ef78db2708cdc29b8ed1f7d93adb4e9854",
+      "files": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 1422
+    },
+    {
+      "path": "lib",
+      "schemaVersion": 1,
+      "sha256": "6d43f94e0933d5b8ae6608c3c41e48fcdf3a4472e8f6662f3e6b9d5c86edced4",
+      "files": 2,
+      "directories": 2,
+      "symlinks": 0,
+      "bytes": 50711
+    }
+  ],
+  "unpackedChanged": [
+    "dist/user-raycast/menu-native.node"
+  ],
+  "noExternalHardlinks": true,
+  "contentsRetainedThroughSigning": true,
+  "appStarted": false
+}

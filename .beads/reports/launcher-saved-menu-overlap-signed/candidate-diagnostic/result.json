@@ -1,0 +1,57 @@
+{
+  "app": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/diagnostic/app.json",
+    "bytes": 22944,
+    "sha256": "9bd9c1bfb9a10629a4d1dbc35ee83ce1bf0be41ed73d4463d41f568612c63736",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541472332",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22944",
+      "mtimeNs": "1794177174385780460",
+      "ctimeNs": "1794177174385780460"
+    }
+  },
+  "sample": {
+    "diagnostic": true,
+    "resource": {
+      "stage": "resource-diagnostic",
+      "availableMemory": 4767498240,
+      "constrainedMemory": 0,
+      "freeMemory": 4767498240,
+      "totalMemory": 68719476736,
+      "rss": 364838912,
+      "heapTotal": 99729408,
+      "heapUsed": 46985280,
+      "external": 10367180,
+      "arrayBuffers": 0,
+      "diskFreeBytes": 359146057728,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    "samplerFailures": [],
+    "nativeStarterExportLoaded": true,
+    "menusCreated": 0,
+    "commandsStarted": 0
+  },
+  "protectedCount": 16114,
+  "moduleRetirement": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "87509b5de636cf61843c67166c8e7bd370222c064349b62f2a0330ccf2457de6",
+    "files": 1,
+    "directories": 1,
+    "bytes": 1469,
+    "symlinks": 0
+  },
+  "consumer": "/private/tmp/raycast-packaged-desktop.noindex-7c6ogS",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-overlap-diagnostic-supervision.noindex-AEeob4",
+  "retiredIdentities": 65,
+  "appStarted": true,
+  "timingSampleAccepted": false,
+  "fullRestoreAttempted": false
+}

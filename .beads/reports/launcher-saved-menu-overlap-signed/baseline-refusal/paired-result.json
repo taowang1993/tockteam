@@ -1,0 +1,91 @@
+{
+  "plan": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/plan.json",
+    "bytes": 2400,
+    "sha256": "7f10315500930cc3a08ae7ccb3084c2cb950613c18f90ab998c444e3e5940054",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541466649",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2400",
+      "mtimeNs": "1794176510951322515",
+      "ctimeNs": "1794176510951322515"
+    }
+  },
+  "observations": [],
+  "pairs": [],
+  "validationSavingsMedianMs": null,
+  "gatePassed": false,
+  "failure": "Error: Packaged-command supervision failed\n    at runPackagedAppProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-packaged-command-supervisor-06.mjs:58:33)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at launch (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/run-pair.mjs:178:22)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/run-pair.mjs:272:5",
+  "fixtureRetirement": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "22b9c75a844a95aa36fb9bddf3545b3a09df1bd0511b1d048b6491d2b5caeb93",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "moduleRetirements": [
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "f40fa40760b5b9c2e9d115c6129bb9c08fd3a82237be6fd0e89a3e2bc91b9fd9",
+      "files": 2,
+      "directories": 1,
+      "bytes": 637704,
+      "symlinks": 0
+    },
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "ae413a5ca6c3a5f4ab03aa2b121c849e2cfe0238fa5be8049772c92d34fc0e87",
+      "files": 2,
+      "directories": 1,
+      "bytes": 638639,
+      "symlinks": 0
+    }
+  ],
+  "resources": [
+    {
+      "stage": "before-launch",
+      "availableMemory": 35879337984,
+      "constrainedMemory": 0,
+      "freeMemory": 11073634304,
+      "totalMemory": 68719476736,
+      "rss": 108331008,
+      "heapTotal": 32784384,
+      "heapUsed": 16341776,
+      "external": 5025699,
+      "arrayBuffers": 2541184,
+      "diskFreeBytes": 355909664768,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    },
+    {
+      "stage": "after-launch",
+      "availableMemory": 35405545472,
+      "constrainedMemory": 0,
+      "freeMemory": 6560153600,
+      "totalMemory": 68719476736,
+      "rss": 451280896,
+      "heapTotal": 206061568,
+      "heapUsed": 76912608,
+      "external": 47315356,
+      "arrayBuffers": 17220844,
+      "diskFreeBytes": 355906895872,
+      "constrainedMemoryState": "unknown-zero",
+      "promiseObservation": "not-a-promise",
+      "passed": true,
+      "issues": ""
+    }
+  ],
+  "appAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}

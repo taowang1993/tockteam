@@ -1,0 +1,318 @@
+{
+  "productRevision": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+  "checkoutAtProof": "e1e03e584d904eee3e259a8b916586e6bf7deade",
+  "packagedBaseline": "24cd1e1f",
+  "preservedExact": [
+    {
+      "name": "package/result.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/result.json",
+      "bytes": 3101,
+      "sha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d"
+    },
+    {
+      "name": "package/build-result.json",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/build-result.json",
+      "bytes": 2782,
+      "sha256": "a539f120c2e87b5c8f838c65355a21f04aad905013a25b9ace7a3334a3147612"
+    },
+    {
+      "name": "package/static.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-package.noindex-UwmZr4/package-static-02.json",
+      "bytes": 2941,
+      "sha256": "591042fed03682005ede2eaf55c12a7cbc6006522987a48fec726eca4e91c41d"
+    },
+    {
+      "name": "package/signing.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-package.noindex-UwmZr4/package-signing-02.json",
+      "bytes": 2441,
+      "sha256": "3d7d4b19d40ac95f1140759fdd8e5bb0e58ff59b19ea1354a1471aa8b04c7131"
+    },
+    {
+      "name": "fixture-setup.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/fixture-setup.json",
+      "bytes": 4983,
+      "sha256": "152a6227a804d97bdd31c33270ce7e9b3675d9c88927bbd8b739551d8ae70264"
+    },
+    {
+      "name": "baseline-refusal/plan.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/plan.json",
+      "bytes": 2400,
+      "sha256": "7f10315500930cc3a08ae7ccb3084c2cb950613c18f90ab998c444e3e5940054"
+    },
+    {
+      "name": "baseline-refusal/paired-result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/paired-result.json",
+      "bytes": 3062,
+      "sha256": "df522d88afb1d6bc939016b9363ae3e1c723bc8ff52ba95b5ffb1a750fe387c4"
+    },
+    {
+      "name": "baseline-refusal/retirement.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/01-baseline/retirement.json",
+      "bytes": 428,
+      "sha256": "768bec4fcd316e89fcc45d0d30b895a90e3ad499c3c0cd6082a6863d5db0c92d"
+    },
+    {
+      "name": "baseline-refusal/worker-stdout.log",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/01-baseline/worker-stdout.log",
+      "bytes": 2141,
+      "sha256": "17b9f78e13b3ec673c39e9d723b67c6b01c3c1de1f52ed83da4188c03e2ecb19"
+    },
+    {
+      "name": "baseline-refusal/resource-refusal-attribution.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/resource-refusal-attribution.json",
+      "bytes": 272,
+      "sha256": "f09efab9ad1eef3a87ac0511f06774c366dd47b22910ad2705aefb12e290e50a"
+    },
+    {
+      "name": "candidate-diagnostic/result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/diagnostic/result.json",
+      "bytes": 1730,
+      "sha256": "bc0f38911783b742335418c6829888e25822cf52fc5ae80bbef917f3c5e9dc95"
+    }
+  ],
+  "privateRetained": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-package.noindex-UwmZr4/private-app-clone.json",
+      "bytes": 46693,
+      "sha256": "3017d3d0667bb310f1791e38157d7ddfa6debcc0f5d37fac6df03d38c47c13c7"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-package.noindex-UwmZr4/package-run-scope-02.json",
+      "bytes": 40642,
+      "sha256": "576c8c1c5874b1f5824b91afaf2056fdeeeab13adf6ddfbf80c8158b600bc5ec"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-package.noindex-UwmZr4/package-run-review-02.json",
+      "bytes": 2103,
+      "sha256": "40d4c76735888364cc0b359c513b17319136f3cb57d8dee2c8252c5d78e5cc50"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/discarded-build.json",
+      "bytes": 2776,
+      "sha256": "574b19c94a4108639fd46d9a774ae25d4cdb59a0a16d599e258beecad694f07e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/discarded-package.json",
+      "bytes": 1156,
+      "sha256": "efd97364fe1d3000d3b69de583323beb9b261ce02bcf15d3b1244172d09c60ad"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/roster-inventory.json",
+      "bytes": 7026831,
+      "sha256": "cf742321e5be9303ba02a4722e0125686f4ac37f5150c73639b3786aa5959a38"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/restore-modules.json",
+      "bytes": 168811,
+      "sha256": "0a926e404f56fa771c124a87d87c702dd4fcd0862fe6b27a3177a9556211534c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/01-baseline/scope.json",
+      "bytes": 63201,
+      "sha256": "fcb33a6f777bb2bf8d5e078353b48595dc36dee7ebef1cd0561bf3bc916fdbf9"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/diagnostic/app.json",
+      "bytes": 22944,
+      "sha256": "9bd9c1bfb9a10629a4d1dbc35ee83ce1bf0be41ed73d4463d41f568612c63736"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/diagnostic/supervisor.json",
+      "bytes": 14995,
+      "sha256": "9b01b86ad4dff78e964df3bf2883880e63727d9f7906cc14e1bdc564030f492c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/diagnostic/scope.json",
+      "bytes": 61339,
+      "sha256": "5b075f880769dee3c5f575069e6ea7d406b74d8c95c4551d5384629897846e30"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/diagnostic/worker-stdout.log",
+      "bytes": 406,
+      "sha256": "fb4e5e40b00049143417c016661c0dd2cfe0262d4963fe634f7064727aa4317b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/prepare-fixture.mjs",
+      "bytes": 10589,
+      "sha256": "bf972beb6062d2022c6c5768b10dde649daa5d599546d7737bad3f502e44565e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/first-build-restore-modules.mjs",
+      "bytes": 7854,
+      "sha256": "0ff89dc10f3930edf51757a5e42b19d9c2ce9b7f4dcd884da4f985f2dae364f2"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/first-restore-entry.mjs",
+      "bytes": 10479,
+      "sha256": "323ddee56ab57ec24acedea179d42240e20708c184a1abe8b1e04feac393b4b8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/first-run-pair.mjs",
+      "bytes": 19475,
+      "sha256": "c1ff380d74f11cc8fdea97d94fe1f497f51fad8c40fecb26ec3c0e6ff1b07cfe"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/proof-observation.mjs",
+      "bytes": 970,
+      "sha256": "a0093bf1ad6390eae2ac1e29cbbe7b91de8bd465fe16eab7ea9484bf34faa6cd"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/proof-observation.test.mjs",
+      "bytes": 1902,
+      "sha256": "0fc1c49e9e97cdb95a7925bfa593a2343410a7eb51c6498d61791e4f1e08383a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/resource-diagnostic-entry.mjs",
+      "bytes": 1469,
+      "sha256": "a5ad30ae7e5b058bec1b8b1e15313f022e0b53b09de0648a8cfc4100d2b837d4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/restore-entry.mjs",
+      "bytes": 10602,
+      "sha256": "03124875d0c7c83503bcbc2f932d749ca0b5034c42cfebee6f2463941df8135b"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/run-pair.mjs",
+      "bytes": 19638,
+      "sha256": "0e5cb3583954ca6b5a884a6ca6c02d5ebf5af6d6891ab1ddf48a0fe7fb7c4169"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/build-restore-modules.mjs",
+      "bytes": 8425,
+      "sha256": "75156e6ef20cf7ad518d7362832ec7f5b5c6497ba88e820f4389420d4c35c616"
+    }
+  ],
+  "firstBuild": {
+    "root": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-rguVDs",
+    "firstBuildSha256": "574b19c94a4108639fd46d9a774ae25d4cdb59a0a16d599e258beecad694f07e",
+    "discardedUmask": "077",
+    "correctedUmask": "022",
+    "modes": [
+      {
+        "path": "app.asar",
+        "discarded": 384,
+        "corrected": 420
+      },
+      {
+        "path": "dsh-runtime",
+        "discarded": 448,
+        "corrected": 493
+      },
+      {
+        "path": "dsh-runtime/package.json",
+        "discarded": 420,
+        "corrected": 420
+      },
+      {
+        "path": "node-runtime",
+        "discarded": 448,
+        "corrected": 493
+      },
+      {
+        "path": "node-runtime/bin",
+        "discarded": 448,
+        "corrected": 493
+      },
+      {
+        "path": "bin",
+        "discarded": 448,
+        "corrected": 493
+      },
+      {
+        "path": "lib",
+        "discarded": 448,
+        "corrected": 493
+      },
+      {
+        "path": "lib/tockteam",
+        "discarded": 448,
+        "corrected": 493
+      },
+      {
+        "path": "app.asar.unpacked/dist/user-raycast/menu-native.node",
+        "discarded": 448,
+        "corrected": 493
+      }
+    ],
+    "signedButNeverLaunched": true,
+    "retired": true,
+    "initialPostSigningError": "The comparison passed a receipt object instead of its path."
+  },
+  "firstRunReceiptLoss": {
+    "invalidLocalCopies": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/01-baseline/app.json",
+        "bytes": 10,
+        "sha256": "770c2d18aa4ec3159f46da461ef452972949942ff4f6a9771044485faa146398"
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/runs/01-baseline/supervisor.json",
+        "bytes": 10,
+        "sha256": "770c2d18aa4ec3159f46da461ef452972949942ff4f6a9771044485faa146398"
+      }
+    ],
+    "cause": "The JSON loader dropped the raw bytes before the save call.",
+    "originalAppAndSupervisorBytesUnavailable": true,
+    "exactFailedFieldAvailable": false,
+    "acceptedTimingSamples": 0
+  },
+  "correctedProof": {
+    "red": {
+      "exitCode": 1,
+      "passed": 0,
+      "total": 3
+    },
+    "green": {
+      "exitCode": 0,
+      "passed": 3,
+      "total": 3,
+      "output": "✔ preserves the exact app or supervisor receipt bytes before retirement (0.763916ms)\n✔ rejects an archive receipt that does not match the source bytes (0.466292ms)\n✔ reports the actual resource stage and failed field through the inspector error message (0.108875ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 37.361708"
+    },
+    "testFile": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-proof.noindex-doUnuC/proof-observation.test.mjs",
+    "inMemoryCompile": {
+      "verifiedInMemory": true,
+      "modules": [
+        {
+          "role": "baseline",
+          "module": {
+            "bytes": 574604,
+            "sha256": "c3f1feb951244538caabc7ef783b60a99b4686662dd7801ee51179c8ec56bd4f"
+          },
+          "inputs": 124
+        },
+        {
+          "role": "candidate",
+          "module": {
+            "bytes": 575539,
+            "sha256": "608870f03086c4581e0aa703b0540811d6f463bc8b5efbc43a034f3f58f31263"
+          },
+          "inputs": 124
+        }
+      ],
+      "changed": [
+        "/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts",
+        "/Users/taowang/projects/tockteam/src/user-raycast-mac-menu.ts"
+      ]
+    }
+  },
+  "diagnostic": {
+    "appChecksPassed": true,
+    "cleanupPassed": true,
+    "sourceBundleMatches": true,
+    "securityAgentAppeared": false,
+    "changedProtectedFiles": [],
+    "closeResult": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "terminalExecSessions": {
+    "fixture": 38914,
+    "builder": 59778,
+    "signing": 63851,
+    "baseline": 76483,
+    "diagnostic": 80197,
+    "correctedCompile": 48499
+  },
+  "wholeGoalComplete": false
+}

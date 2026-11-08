@@ -1,0 +1,8 @@
+{
+  "moduleSha256": "8b589782f81739f583f39eecc29545ca040a1cee961660a46f44cdf3821f4091",
+  "reconstructedInMemory": true,
+  "reportedLine": 12787,
+  "compiledStatement": "resources.check(\"before-restore\");",
+  "confirmedStage": "before-restore",
+  "acceptedSamples": 0
+}
