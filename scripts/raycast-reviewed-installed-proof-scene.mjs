@@ -177,6 +177,15 @@ export function reviewedInstalledBeforeEntry({ plan, fixture }) {
   return `(${armReviewedInstalledSpawn.toString()})(${reviewedInstalledSpawnArgs.toString()},${JSON.stringify(plan)},${JSON.stringify(join(fixture, 'armed.json'))});`
 }
 
+export function reviewedUnexpectedDenials(row, pid, events) {
+  assert.ok(events.every(event => event.pid === pid && typeof event.allowed === 'boolean'), 'Reviewed control journal identity changed')
+  const denied = events.filter(event => !event.allowed)
+  if (row.folder !== 'google-chrome' || row.command !== 'search-tab') return denied
+  // The approved Search Tabs readiness and action journals each recorded one blocked fetch.
+  const expected = denied.findIndex(event => event.kind === 'network' && event.method === 'fetch')
+  return denied.filter((_, index) => index !== expected)
+}
+
 export async function runReviewedInstalledProof(page, { fixtures, record, phase, shot, observeChildren, appPid }) {
   const { rows, plan, fixture } = fixtures
   assert.deepEqual(JSON.parse(readFileSync(join(fixture, 'armed.json'))), { pid: appPid })
@@ -247,10 +256,10 @@ export async function runReviewedInstalledProof(page, { fixtures, record, phase,
       view.visibleText = await page.locator('body').innerText({ timeout: 1000 }).catch(() => null)
     }
     await returnToSearch()
+    view.retired = true
     const journal = readFileSync(join(fixture, `controls-${child.pid}.jsonl`), 'utf8')
     view.controls = journal.trim().split('\n').filter(Boolean).map(line => JSON.parse(line))
-    assert.ok(view.controls.every(event => event.pid === child.pid && event.allowed === true), 'Unexpected reviewed child effect')
-    view.retired = true
+    view.unexpectedDenials = reviewedUnexpectedDenials(row, child.pid, view.controls)
   }
   assertIdle()
 }

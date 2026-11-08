@@ -553,6 +553,8 @@ async function main(){
       assert.deepEqual(searchFailures,[],'Every reviewed command must appear in search')
       const projectionFailures=report.reviewedInstalled.views.filter(view=>!view.projection).map(view=>view.row.folder)
       assert.deepEqual(projectionFailures,[],'Every reviewed view must show its pinned fixture')
+      const unexpectedDenials=report.reviewedInstalled.views.flatMap(view=>view.unexpectedDenials??[])
+      assert.deepEqual(unexpectedDenials,[],'Unexpected reviewed child requests were denied')
       assert.deepEqual(report.errors,[])
       assert.deepEqual(report.failedRequests,[])
       report.checksPassed=true

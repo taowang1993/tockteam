@@ -13,7 +13,7 @@ const { validateMacBundle } = await import('../scripts/install-mac.mjs')
 // @ts-expect-error First-party no-follow bundle seal.
 const { fingerprintMacBundle } = await import('../scripts/raycast-private-bundle.mjs')
 // @ts-expect-error Proof-only spawn control runs before the packaged Main entry point.
-const { reviewedInstalledSpawnArgs } = await import('../scripts/raycast-reviewed-installed-proof-scene.mjs')
+const { reviewedInstalledSpawnArgs, reviewedUnexpectedDenials } = await import('../scripts/raycast-reviewed-installed-proof-scene.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
 test('packaged symbol job proof refuses plain Node before reading files', async () => {
@@ -163,6 +163,18 @@ test('reviewed installed spawn requires the exact owned view snapshot and preloa
   writeFileSync(entry, 'approved bytes')
   writeFileSync(preload, 'modified control')
   assert.throws(() => reviewedInstalledSpawnArgs(plan, plan.node, args, options), /control changed/u)
+})
+
+test('reviewed installed proof recognizes only the recorded Search Tabs fetch denial', () => {
+  const chrome = { folder: 'google-chrome', command: 'search-tab' }
+  const allowed = { pid: 41, kind: 'process', method: 'execFile', file: 'osascript', allowed: true }
+  const fetch = { pid: 41, kind: 'network', method: 'fetch', allowed: false }
+  const deniedProcess = { ...allowed, allowed: false }
+  assert.deepEqual(reviewedUnexpectedDenials(chrome, 41, [allowed, fetch]), [])
+  assert.deepEqual(reviewedUnexpectedDenials(chrome, 41, [allowed, fetch, deniedProcess]), [deniedProcess])
+  assert.deepEqual(reviewedUnexpectedDenials(chrome, 41, [fetch, fetch]), [fetch])
+  assert.deepEqual(reviewedUnexpectedDenials({ ...chrome, command: 'new-window' }, 41, [fetch]), [fetch])
+  assert.throws(() => reviewedUnexpectedDenials(chrome, 42, [fetch]), /journal identity/u)
 })
 
 test('packaged cold command links select one exclusive signed private scene', () => {
