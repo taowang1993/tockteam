@@ -1,0 +1,178 @@
+{
+  "schema": "launcher-signed-main-saved-menu-binding/v1",
+  "packageRevision": "173e6f940d7b442e4c7eb1b6e27304b50e31cd47",
+  "sourceHead": "012d8f815afdb17c86a90b704b5d843068babea5",
+  "node": "v24.20.0",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/result.json",
+    "sha256": "1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47",
+    "strictSignatureVerified": true
+  },
+  "packageEntries": {
+    "main": "dist/main.js",
+    "mainSha256": "b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8",
+    "archiveSha256": "70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "d1029e2eab3fce28770d88a53be8b8dc63289caaaa31436496ceb5b69ad4fc2f",
+    "abiVersion": 6
+  },
+  "mainLines": {
+    "source": {
+      "platform": 2700,
+      "pathRoot": 2580,
+      "menuPath": 2726,
+      "assign": 2727,
+      "port": 2729,
+      "startup": 3030
+    },
+    "signed": {
+      "platform": 108418,
+      "pathRoot": 108277,
+      "menuPath": 108452,
+      "assign": 108453,
+      "port": 108455,
+      "startup": 108787
+    },
+    "signedFunctions": {
+      "trustedRaycastCandidateRoot": 12346,
+      "assertMacMenuPath": 39156,
+      "loadMacMenu": 39160,
+      "readUserRaycastMacMenuBatch": 39175,
+      "createUserRaycastMacMenu": 39167,
+      "createUserRaycastDesktopMenus": 39020,
+      "restoreUserRaycastMenus": 111012
+    }
+  },
+  "publishedWithInertAppKit": true,
+  "startedElectron": false,
+  "extensionChildStarted": false,
+  "fixture": {
+    "root": "/private/tmp/tockteam-signed-main-binding.noindex-LCszb7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540399180",
+      "uid": "501",
+      "mode": "16832",
+      "size": "64",
+      "mtimeNs": "1794169930963344527",
+      "ctimeNs": "1794169930963375694"
+    },
+    "retired": true
+  },
+  "packageFilesPreserved": true,
+  "scenarios": [
+    {
+      "scenario": "grouped",
+      "events": [
+        "grouped-read",
+        "revision-check",
+        "publish",
+        "publish"
+      ],
+      "jobCounts": [
+        2
+      ],
+      "revisions": [
+        true,
+        true
+      ],
+      "exactNativePathLoads": 3,
+      "titles": [
+        "Proof Menu A",
+        "Proof Menu B"
+      ],
+      "refresh": 1,
+      "getters": 0,
+      "closes": 2
+    },
+    {
+      "scenario": "legacy",
+      "events": [
+        "legacy-read",
+        "publish",
+        "publish"
+      ],
+      "jobCounts": [
+        2
+      ],
+      "revisions": [],
+      "exactNativePathLoads": 3,
+      "titles": [
+        "Proof Menu A",
+        "Proof Menu B"
+      ],
+      "refresh": 1,
+      "getters": 0,
+      "closes": 2
+    },
+    {
+      "scenario": "absent",
+      "events": [
+        "publish",
+        "publish"
+      ],
+      "jobCounts": [],
+      "revisions": [],
+      "exactNativePathLoads": 3,
+      "titles": [
+        "Proof Menu A",
+        "Proof Menu B"
+      ],
+      "refresh": 1,
+      "getters": 0,
+      "closes": 2
+    },
+    {
+      "scenario": "accessor",
+      "events": [],
+      "jobCounts": [],
+      "revisions": [],
+      "exactNativePathLoads": 1,
+      "titles": [],
+      "refresh": 0,
+      "getters": 0,
+      "closes": 0
+    },
+    {
+      "scenario": "renderer",
+      "events": [],
+      "jobCounts": [],
+      "revisions": [],
+      "exactNativePathLoads": 0,
+      "titles": [],
+      "refresh": 0,
+      "getters": 0,
+      "closes": 0
+    },
+    {
+      "scenario": "other-platform",
+      "events": [],
+      "jobCounts": [],
+      "revisions": [],
+      "exactNativePathLoads": 0,
+      "titles": [],
+      "refresh": 0,
+      "getters": 0,
+      "closes": 0
+    },
+    {
+      "scenario": "edited-after-read",
+      "events": [
+        "grouped-read",
+        "revision-check"
+      ],
+      "jobCounts": [
+        2
+      ],
+      "revisions": [
+        true,
+        false
+      ],
+      "exactNativePathLoads": 1,
+      "titles": [],
+      "refresh": 0,
+      "getters": 0,
+      "closes": 0
+    }
+  ]
+}

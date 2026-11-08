@@ -1,0 +1,10 @@
+{
+  "schema": "launcher-signed-main-binding-verification/v1",
+  "command": "env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-main-saved-menu-binding-03.mjs'",
+  "probeSha256": "f19ad53dc90e146a56aa2242b129d115d97b50b5e675546aa0374f56aacdf5c2",
+  "exit": 0,
+  "notes": [
+    "The first two fixture-only probes used incorrect assertions for the placeholder wire. The final probe checks a single Loading… row with no event ID and no session ID.",
+    "The shipped assembly and state were read only. The probe used an isolated two-installation roster and inert AppKit and image adapters."
+  ]
+}
