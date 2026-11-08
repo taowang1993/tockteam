@@ -17,6 +17,7 @@ const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 type ManagerOptions = ConstructorParameters<typeof UserRaycastManager>[0]
 type FixtureOptions = Pick<ManagerOptions, 'applicationLookup'>
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
+const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="#3078b0"/></svg>'
 const waitFor = async (check: () => boolean, label: string, timeout = 10000): Promise<void> => {
   const deadline = performance.now() + timeout
   while (!check() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5))
@@ -53,6 +54,7 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str
     }
     if (route === '/redirect.png') { response.writeHead(302, { location: `${otherBase}/pixel.png` }); response.end(); return }
     if (route === '/invalid-redirect.png') { response.writeHead(302, { location: `${otherBase.replace('http://', 'http://user:pass@')}/never.png` }); response.end(); return }
+    if (route === '/vector.svg') { response.writeHead(200, { 'content-type': 'image/svg+xml' }); response.end(svg); return }
     if (/^\/target-\d+\.png$/.test(route)) { respondWithPNG(response); return }
     if (/^\/large-\d+\.png$/.test(route)) {
       const large = Buffer.alloc(50 * 1024); png.copy(large, 0, 0, 33)
@@ -238,6 +240,19 @@ test('a normal Grid ImageLike URL resolves through the selected first-party chil
   assert.equal(item.props.contentLight, item.props.contentDark)
   assert.deepEqual(f.requests, ['/pixel.png'], 'Identical light/dark URLs share one bounded fetch')
   assert.ok(!JSON.stringify(f.latest().root).includes(url('/pixel.png')), 'Raw remote URLs never cross into the general projection')
+})
+
+test('a loopback Grid SVG resolves as passive data without publishing its URL', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => `const React=require('react');const{Grid}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,React.createElement(Grid.Item,{id:'vector',title:'Remote SVG',content:${JSON.stringify(base + '/vector.svg')}}))`)
+  const item = () => nodes(f.latest().root as Node).find(node => node.props.id === 'vector')
+  const prefix = 'data:image/svg+xml;base64,'
+  await waitFor(() => String(item()?.props.contentDark ?? '').startsWith(prefix), 'The owned SVG did not resolve as passive image data')
+  const { contentLight, contentDark } = item()!.props
+  assert.equal(contentLight, contentDark)
+  const decoded = Buffer.from(String(contentDark).slice(prefix.length), 'base64').toString('utf8')
+  assert.match(decoded, /<rect\b[^>]*\bfill="#3078b0"/u)
+  assert.deepEqual(f.requests, ['/vector.svg'])
+  assert.ok(!JSON.stringify(f.latest().root).includes(f.url('/vector.svg')))
 })
 
 test('one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown', { timeout: 20000 }, async t => {
