@@ -248,6 +248,16 @@ static void deliver(napi_env env, napi_value callback, void *, void *data) {
   napi_call_function(env, receiver, callback, 3, args, nullptr);
 }
 
+static NSString *statusButtonTitle(NSDictionary *snapshot) {
+  NSString *title = snapshot[@"title"];
+  return [snapshot[@"loading"] boolValue] ? [title stringByAppendingString:@" …"] : title;
+}
+
+static CGFloat statusButtonLength(NSString *title) {
+  CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
+  return MIN(240, MAX(24, width));
+}
+
 @interface TockTeamExtensionMenu : NSObject <NSMenuDelegate>
 @property(nonatomic, strong) NSStatusItem *status;
 @property(nonatomic, strong) NSDictionary *snapshot;
@@ -362,16 +372,14 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
   if (!rows.count) { NSMenuItem *empty = [[NSMenuItem alloc] initWithTitle:[snapshot[@"loading"] boolValue] ? @"Loading…" : @"No Actions" action:nil keyEquivalent:@""]; empty.enabled = NO; empty.representedObject = @{@"rowIdentity": @"empty"}; [menu addItem:empty]; }
   return menu;
 }
-- (void)button:(NSDictionary *)snapshot {
-  NSString *title = snapshot[@"title"];
-  if ([snapshot[@"loading"] boolValue]) title = [title stringByAppendingString:@" …"];
+- (void)button:(NSDictionary *)snapshot widthAlreadySet:(BOOL)widthAlreadySet {
+  NSString *title = statusButtonTitle(snapshot);
   self.status.button.title = title; self.status.button.toolTip = snapshot[@"tooltip"];
   NSImage *fallback = [snapshot[@"symbol"] length] ? symbol(snapshot[@"symbol"]) : self.image;
   self.status.button.image = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
   self.status.button.imagePosition = NSImageLeft;
   self.status.button.cell.lineBreakMode = NSLineBreakByTruncatingTail;
-  CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
-  self.status.length = MIN(240, MAX(24, width));
+  if (!widthAlreadySet) self.status.length = statusButtonLength(title);
 }
 - (void)update:(NSDictionary *)snapshot {
   if (self.closed) @throw [NSException exceptionWithName:@"ClosedMenu" reason:@"Native menu is closed" userInfo:nil];
@@ -380,13 +388,17 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
   if ([snapshot[@"symbol"] length]) symbol(snapshot[@"symbol"]);
   NSMenu *prepared = [self menu:snapshot[@"rows"] snapshot:snapshot];
   self.image = image; self.imageBytes = snapshot[@"image"];
-  if (!self.status) self.status = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
+  const BOOL setInitialWidth = !self.status && [snapshot[@"placeholder"] boolValue];
+  if (!self.status) {
+    CGFloat length = setInitialWidth ? statusButtonLength(statusButtonTitle(snapshot)) : NSVariableStatusItemLength;
+    self.status = [NSStatusBar.systemStatusBar statusItemWithLength:length];
+  }
   if (!self.status || !self.status.button) @throw [NSException exceptionWithName:@"UnavailableMenu" reason:@"Native menu is unavailable" userInfo:nil];
   if (self.status.menu) reconcileMenu(self.status.menu, prepared); else self.status.menu = prepared;
   self.snapshot = snapshot;
   // Rows are current immediately. Only the status button waits, keeping its anchor fixed.
   if (self.tracking) self.deferred = snapshot;
-  else { self.deferred = nil; [self button:snapshot]; }
+  else { self.deferred = nil; [self button:snapshot widthAlreadySet:setInitialWidth]; }
 }
 - (void)menuWillOpen:(NSMenu *)menu { if (menu == self.status.menu) { self.tracking = YES; [self publishTracking]; } }
 - (void)menuDidClose:(NSMenu *)menu {
@@ -394,7 +406,7 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
   self.tracking = NO;
   [self publishTracking];
   if (!self.closed && self.deferred) {
-    NSDictionary *next = self.deferred; self.deferred = nil; [self button:next];
+    NSDictionary *next = self.deferred; self.deferred = nil; [self button:next widthAlreadySet:NO];
   }
 }
 - (void)close {
