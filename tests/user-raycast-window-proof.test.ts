@@ -222,6 +222,7 @@ test('root search applies a real no-view close while startup confirmation is del
     userRaycastHud: { present: async () => undefined }, userRaycastAlerts: { present: async () => undefined },
     clipboard: { writeText: () => {}, readText: () => '' }, shell: { openExternal: async () => '', openPath: async () => '', trashItem: async () => {}, showItemInFolder: () => {} },
     USER_RAYCAST_IPC, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion,
+    assertDesktopPresentationAllowed: () => {},
     restoreUserRaycastMenus: () => {},
   }
   const bindings = argumentMainBindings({ commandOwner: true, windowCloser: true })

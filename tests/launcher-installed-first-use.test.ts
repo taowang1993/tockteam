@@ -139,6 +139,30 @@ test('app-owned open-url command-link proof is a private receiver with no launch
   }
 })
 
+test('owned window close proof admits one exact command in an inactive private profile', () => {
+  const flag = '--tockteam-launcher-owned-window-close-proof'
+  const userDataDir = '/private/tmp/raycast-packaged-desktop.noindex-Window1/user-data'
+  const options = { ...base, explicitUserDataDir: true, userDataDir, argv: [...base.argv, '--user-data-dir=' + userDataDir, flag] }
+  const proof = resolveLauncherProofMode(options)
+  assert.equal(proof.ownedWindowClose?.extensionId, 'owned-window-close-proof')
+  assert.equal(proof.ownedWindowClose?.command, 'show')
+  assert.match(proof.ownedWindowClose?.digest ?? '', /^[a-f0-9]{64}$/u)
+  assert.ok(Object.isFrozen(proof.ownedWindowClose))
+  assert.equal(proof.installedFirstUse, true)
+  assert.equal(proof.inactive, true)
+
+  for (const patch of [{ argv: ['electron', flag] }, { explicitUserDataDir: false }, { userDataDir: '/private/tmp/ordinary-profile' },
+    { isPackaged: false }, { packagedSmokeEnabled: false }, { ipcConnected: false }, { denyEffectsRequested: false },
+    { nonce: undefined }, { inactiveRequested: false }]) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, ...patch }), /proof/u)
+  }
+  for (const extra of [flag, '--toggle', '/foreign-vault', '--user-data-dir', '--user-data-dir=' + userDataDir,
+    '--user-data-dir=/private/tmp/ordinary-profile', LAUNCHER_COLD_COMMAND_LINK_FIXTURE.url,
+    '--tockteam-launcher-cold-command-link-proof', LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG, '--tockteam-launcher-open-url-command-link-proof']) {
+    assert.throws(() => resolveLauncherProofMode({ ...options, argv: [...options.argv, extra] }), /proof|select one/u)
+  }
+})
+
 test('installed first-use harness is inactive, authenticated, direct, and first-use-only', async () => {
   const main = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
   const packaged = await readFile(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url), 'utf8')

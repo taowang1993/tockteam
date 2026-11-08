@@ -51,6 +51,7 @@ function mainContext() {
     launcherWindowRegistry: { roleOf: (candidate: object) => roles.get(candidate) },
     launcherController: controller,
     createUserRaycastDesktopWindowCloser,
+    launcherProofMode: {},
     quitting: false,
     trustedRaycastDenyEffectsProofEnabled: false,
     userRaycastSourceBusy: false,
@@ -163,6 +164,32 @@ test('the real Main closer awaits applied UI, then hides only the captured launc
   await promise
   assert.equal(f.window.isVisible(), false)
   assert.equal(f.window.hideCount, 1)
+})
+
+test('inactive Main closes only the exact owned window proof command', async () => {
+  const f = mainContext(), { closer } = extractCloser(f)
+  f.setDenied(true)
+  const from = origin()
+  f.context.launcherProofMode = { ownedWindowClose: {
+    extensionId: from.extensionId, command: from.command, digest: from.digest,
+  } }
+  let applied = 0
+  const apply = async () => { applied++ }
+  for (const other of [
+    { ...from, extensionId: 'other-extension' }, { ...from, command: 'other-command' },
+    { ...from, digest: 'b'.repeat(64) }, origin('no-view'), origin('menu-bar'), origin('view', 'background'),
+  ]) {
+    await assert.rejects(invoke(closer, f, { from: other, apply }), /unavailable|unsupported/u)
+  }
+  await assert.rejects(invoke(closer, f, { owner: { webContentsId: 42 }, from, apply }), /unavailable/u)
+  assert.equal(applied, 0)
+  assert.equal(f.window.isVisible(), true)
+
+  await invoke(closer, f, { from, apply })
+  assert.equal(applied, 1)
+  assert.equal(f.window.isVisible(), false)
+  assert.equal(f.window.hideCount, 1)
+  assert.equal(f.foreign.hideCount, 0)
 })
 
 test('Main closer refuses held, replaced, stale, menu, and background owners without hiding another window', async () => {

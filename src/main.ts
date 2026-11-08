@@ -327,6 +327,7 @@ const launcherProofMode = resolveLauncherProofMode({
   argv: process.argv,
   denyEffectsRequested: process.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF === '1',
   explicitUserDataDir: app.commandLine.hasSwitch('user-data-dir'),
+  userDataDir: app.commandLine.getSwitchValue('user-data-dir'),
   inactiveRequested: process.env.TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF === '1',
   hiddenRequested: launcherHiddenVisualProofRequest === '1',
   ipcConnected: typeof process.send === 'function' && process.connected === true,
@@ -2578,8 +2579,11 @@ function initializeLauncher(): void {
   launcherOs = os
   const trustedCandidateRoot = trustedRaycastCandidateRoot(app.getAppPath(), app.isPackaged)
   const userRaycastWindowCloser = createUserRaycastDesktopWindowCloser({
-    captureOwner: owner => {
-      const available = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !userRaycastSourceBusy
+    captureOwner: (owner, origin) => {
+      const fixture = trustedRaycastDenyEffectsProofEnabled ? launcherProofMode.ownedWindowClose : undefined
+      const proofCommand = fixture !== undefined && origin.mode === 'view' && origin.extensionId === fixture.extensionId
+        && origin.command === fixture.command && origin.digest === fixture.digest
+      const available = () => !quitting && (!trustedRaycastDenyEffectsProofEnabled || proofCommand) && !userRaycastSourceBusy
         && !userRaycastSelection?.busy && !userRaycastSelection?.preferencesOpen
       if (!available() || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId <= 0) throw Error('Window closing is unavailable for this owner')
       const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
