@@ -1,0 +1,46 @@
+{
+  "source": "dcac92408f9c156f41d0ad9bd3f9e7cf09094e5f",
+  "base": "b35294dd508c0bb659ea7f0d18587a82105d758a",
+  "red": {
+    "tests": 2,
+    "passed": 0,
+    "failures": [
+      "Three ancestry walks around each read",
+      "306 bytes read from substituted state before rejection"
+    ],
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern=\"saved menu restoration brackets each saved-state read|saved menu restoration rejects an inode replacement\" tests/user-raycast-desktop-menus.test.ts"
+  },
+  "green": {
+    "tests": 163,
+    "pass": 163,
+    "fail": 0,
+    "aliasTests": 2,
+    "aliasPass": 2,
+    "typeCheckExit": 0,
+    "commands": {
+      "tests": "set -eu\nproof_tmp=\"$(./.stage/node-runtime/bin/node -e 'process.stdout.write(require(\"node:fs\").realpathSync(require(\"node:os\").tmpdir()))')\"\n[[ \"$proof_tmp\" == /private/var/folders/*/T ]]\nexec /usr/bin/env -i HOME=/Users/taowang TMPDIR=\"$proof_tmp\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 ./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-desktop-menus.test.ts tests/user-raycast-desktop-menu-main.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-no-view-refresh-state-boundaries.test.ts tests/user-raycast-no-view-refresh-records.test.ts tests/user-raycast-no-view-refresh-install.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-install.test.ts tests/user-raycast-owned-directory.test.ts tests/user-raycast-helper-modes.test.ts",
+      "types": "exec /usr/bin/env -i HOME=/Users/taowang PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 ./.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "alias": "set -eu\nproof_tmp=\"$(./.stage/node-runtime/bin/node -e 'const dir=require(\"node:fs\").realpathSync(require(\"node:os\").tmpdir());process.stdout.write(dir.replace(/^\\/private\\/var\\//,\"/var/\"))')\"\n[[ \"$proof_tmp\" == /var/folders/*/T ]]\nexec /usr/bin/env -i HOME=/Users/taowang TMPDIR=\"$proof_tmp\" PATH=/usr/bin:/bin LANG=C LC_ALL=C NODE_DISABLE_COMPILE_CACHE=1 ./.stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 --test-name-pattern='saved menu restoration brackets each saved-state read|saved menu restoration rejects an inode replacement' tests/user-raycast-desktop-menus.test.ts"
+    }
+  },
+  "review": {
+    "perspectives": [
+      "code simplification",
+      "security and hardening",
+      "performance optimization"
+    ],
+    "independent": "/root/restore_directory_review",
+    "materialFindings": 0,
+    "scope": "Current exact diff. The I/O regression counts opens for the state leaf. Both full ancestry calls are verified by inspection."
+  },
+  "timingGate": {
+    "medianPairedPostNativeSavedMs": 5.386375000000044,
+    "finalFasterPairs": 6,
+    "passed": true,
+    "minPairedPostNativeMs": 4,
+    "minFinalFasterPairs": 4
+  },
+  "runtime": "Staged Node with the signed b5b13a45 native reader",
+  "packagedCandidateVerified": false,
+  "wholeGoalComplete": false
+}
