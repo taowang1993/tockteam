@@ -1,11 +1,11 @@
-import { closeSync, constants, fstatSync, lstatSync, openSync, realpathSync } from 'node:fs'
+import { closeSync, constants, fstatSync, lstatSync, openSync, realpathSync, type Stats } from 'node:fs'
 import { join, parse, resolve, sep } from 'node:path'
 
 type DirectoryIdentity = Readonly<{ dev: number; ino: number }>
 export const sameDirectory = (left: DirectoryIdentity, right: DirectoryIdentity): boolean => left.dev === right.dev && left.ino === right.ino
-export function directoryIdentity(path: string, expected?: DirectoryIdentity): DirectoryIdentity {
+function openDirectoryIdentity(path: string, expected?: DirectoryIdentity, observed?: Stats): DirectoryIdentity {
   if (!Number.isInteger(constants.O_DIRECTORY) || !Number.isInteger(constants.O_NOFOLLOW)) throw new Error('No-follow directories are unsupported')
-  const before = lstatSync(path)
+  const before = observed ?? lstatSync(path)
   if (!before.isDirectory() || expected && !sameDirectory(before, expected)) throw new Error('Support path must be an unchanged real directory')
   const fd = openSync(path, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW)
   try {
@@ -13,6 +13,9 @@ export function directoryIdentity(path: string, expected?: DirectoryIdentity): D
     if (!opened.isDirectory() || !after.isDirectory() || !sameDirectory(before, opened) || !sameDirectory(opened, after)) throw new Error('Support directory changed during admission')
     return Object.freeze({ dev: opened.dev, ino: opened.ino })
   } finally { closeSync(fd) }
+}
+export function directoryIdentity(path: string, expected?: DirectoryIdentity): DirectoryIdentity {
+  return openDirectoryIdentity(path, expected)
 }
 export function canonicalSupportRoot(root: string): Readonly<{ path: string; identity: DirectoryIdentity; ancestors: ReadonlyArray<Readonly<DirectoryIdentity & { path: string }>> }> {
   const absolute = resolve(root), base = parse(absolute).root, parts = absolute.slice(base.length).split(sep).filter(Boolean)
@@ -29,7 +32,10 @@ export function canonicalSupportRoot(root: string): Readonly<{ path: string; ide
       if (process.platform !== 'darwin' || !['/var', '/tmp'].includes(ancestor) || realpathSync(ancestor) !== `/private${ancestor}`) throw new Error('Support root contains an ancestor link')
       retain(ancestor, entry)
       const target = realpathSync(ancestor); retain(target, directoryIdentity(target))
-    } else retain(ancestor, directoryIdentity(ancestor))
+    } else {
+      // Bind the opened directory to the same observation that established its type.
+      retain(ancestor, openDirectoryIdentity(ancestor, undefined, entry))
+    }
   }
   const path = realpathSync(absolute)
   if (path !== absolute) {
