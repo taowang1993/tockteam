@@ -5,6 +5,7 @@ import { lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
+import { LAUNCHER_INSTALLED_FIRST_USE_FLAG } from '../src/launcher-proof-mode.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { digestFiles, readFiles } from '../src/user-raycast-install.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
@@ -12,6 +13,7 @@ import { waitFor } from './launcher-packaged-smoke.mjs'
 import { reviewedTranslationResponses } from './user-raycast-reviewed-command-proof.mjs'
 import { captureReviewedGuardChild, createReviewedBrewMenu, createReviewedGuardTrace, reviewedGuardModes } from './raycast-reviewed-installed-guards.mjs'
 import { armReviewedColorMenu, createReviewedColorMenu, reviewedColorKey, reviewedFixtureColor } from './raycast-reviewed-installed-color-menu.mjs'
+import { armReviewedNotionCatalog, reviewedNotionCatalogs, reviewedNotionKey, reviewedNotionPackage } from './raycast-reviewed-installed-notion-default.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const inputPins = {
@@ -35,14 +37,15 @@ const readPinned = ({ path, sha256 }) => {
 }
 const save = (path, bytes) => writeFileSync(path, bytes, { flag: 'wx', mode: 0o600 })
 
-export function assertReviewedInstalledPackage(pkg, asarSha256) {
+export function assertReviewedInstalledPackage(pkg, asarSha256, notionDefaultOnly = false) {
   // The reviewed Main starts each user child through the intercepted spawn and denies Host effects.
-  assert.equal(asarSha256, 'b1e3fe8534d8b621c4d94c48836bacf1b799f55cfb036792bbcdd3a55716dfb7')
-  assert.equal(pkg.bundle.sha256, 'b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc')
+  assert.equal(asarSha256, notionDefaultOnly ? reviewedNotionPackage.asarSha256 : 'b1e3fe8534d8b621c4d94c48836bacf1b799f55cfb036792bbcdd3a55716dfb7')
+  assert.equal(pkg.bundle.sha256, notionDefaultOnly ? reviewedNotionPackage.bundleSha256 : 'b1a290613ae465f124311255f4d59227481a0e2c1016ff2f35092406483822bc')
 }
 
-export async function prepareReviewedInstalledProof(fixture, userData, app, guardsOnly = false, colorOnly = false) {
-  assert.ok(!colorOnly || guardsOnly)
+export async function prepareReviewedInstalledProof(fixture, userData, app,
+  { guardsOnly = false, colorOnly = false, notionDefaultOnly = false } = {}) {
+  assert.ok(!(colorOnly && notionDefaultOnly) && (!(colorOnly || notionDefaultOnly) || guardsOnly))
   const { admissionReceipt } = JSON.parse(readPinned(inputPins.builds))
   const builds = admissionReceipt.results.filter(row => row.success)
   assert.equal(builds.length, 9)
@@ -60,7 +63,8 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
   const launcher = join(userData, 'launcher')
   const catalog = new UserRaycastInstallCatalog({ root: join(launcher, 'user-raycast-catalog'), legacyRoot: join(launcher, 'user-raycast-install') })
   const rows = [], targets = [], preferenceOverrides = []
-  const candidates = colorOnly ? builds.filter(build => build.folder === 'color-picker') : builds
+  const selectedKey = notionDefaultOnly ? reviewedNotionKey : colorOnly ? reviewedColorKey : undefined
+  const candidates = selectedKey ? builds.filter(build => build.folder === selectedKey.split('/')[0]) : builds
   for (const build of candidates) {
     assert.equal(build.built, join(repo, '.cache/raycast-admitted-builds.noindex-Gv1DVy', build.folder))
     assert.equal(realpathSync(build.built), build.built)
@@ -85,10 +89,10 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
       const row = { folder: build.folder, id, extensionId: candidate.extensionId, command, title: entry.launch.title, mode, digest: build.digest }
       rows.push(row)
       const key = build.folder + '/' + command
-      if (colorOnly ? key !== reviewedColorKey : !(guardsOnly ? reviewedGuardModes : viewChecks).has(key)) continue
+      if (selectedKey ? key !== selectedKey : !(guardsOnly ? reviewedGuardModes : viewChecks).has(key)) continue
       assert.equal(mode, colorOnly ? 'menu-bar' : guardsOnly ? reviewedGuardModes.get(key) : 'view')
       const preferences = colorOnly ? { colorFormat: 'hex' }
-        : guardsOnly ? (key === 'notion/search-page' ? { open_in: '' } : undefined)
+        : guardsOnly ? (key === reviewedNotionKey && !notionDefaultOnly ? { open_in: '' } : undefined)
         : build.folder === 'google-translate' ? { autoInput: false, langFrom: 'en', lang1: 'zh-CN', lang2: 'fr', proxy: '' }
           : build.folder === 'visual-studio-code-recent-projects' ? { showGitBranch: false, terminalApp: '' } : undefined
       if (preferences) {
@@ -99,8 +103,14 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
         const { definitions, values, missingRequired, invalidSaved } = install.preferences(command, build.digest)
         assert.deepEqual(missingRequired, [], key + ' is missing fixture preferences')
         assert.deepEqual(invalidSaved, [], key + ' has invalid fixture preferences')
-        assert.ok(definitions.every(({ kind, name }) => kind !== 'appPicker' || !Object.hasOwn(values, name)),
-          key + ' must start without resolving a Host application')
+        const appPickers = definitions.filter(({ kind, name }) => kind === 'appPicker' && Object.hasOwn(values, name))
+        assert.deepEqual(appPickers.map(({ name }) => name), notionDefaultOnly ? ['open_in'] : [])
+        if (notionDefaultOnly) {
+          assert.equal(candidate.extensionId, 'notion')
+          assert.equal(appPickers[0].defaultValue, 'Notion')
+          assert.equal(appPickers[0].required, false)
+          assert.equal(values.open_in, 'Notion')
+        }
       }
       if (colorOnly) {
         assert.equal(candidate.extensionId, 'color-picker')
@@ -121,17 +131,22 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
       targets.push({ ...row, files: build.files, preload, sha256: hash(source) })
     }
   }
-  assert.equal(new Set(rows.map(row => row.id)).size, colorOnly ? 1 : 9)
-  assert.equal(rows.length, colorOnly ? 2 : 12)
-  assert.equal(targets.length, colorOnly ? 1 : (guardsOnly ? reviewedGuardModes : viewChecks).size)
+  assert.equal(new Set(rows.map(row => row.id)).size, selectedKey ? 1 : 9)
+  assert.equal(rows.length, notionDefaultOnly ? 1 : colorOnly ? 2 : 12)
+  assert.equal(targets.length, selectedKey ? 1 : (guardsOnly ? reviewedGuardModes : viewChecks).size)
   const plan = { targets, controls, node: join(app, 'Contents/Resources/node-runtime/bin/node'), temporary: join(userData, 'tmp') }
   if (guardsOnly) plan.guards = { fixture, native: join(app, 'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node') }
   if (colorOnly) plan.guards.color = {
     fixture, color: reviewedFixtureColor, parentURL: pathToFileURL(join(app, 'Contents/Resources/app.asar/dist/main.js')).href,
     mainSha256: 'd08b2970cbb9ff9a332971f6449524b3e964f6272912535740c035c8d88d7aba', beforeLine: 108456, nativeLine: 108459,
   }
+  if (notionDefaultOnly) plan.guards.notion = {
+    fixture, digest: targets[0].digest, catalogs: reviewedNotionCatalogs, proofFlag: LAUNCHER_INSTALLED_FIRST_USE_FLAG,
+    parentURL: pathToFileURL(join(app, 'Contents/Resources/app.asar/dist/main.js')).href,
+    mainSha256: reviewedNotionPackage.mainSha256, beforeLine: reviewedNotionPackage.beforeLine, startLine: reviewedNotionPackage.startLine,
+  }
   return { rows, plan, fixture, inputs: { ...inputPins, preferenceOverrides, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })),
-    ...(colorOnly ? { savedColor: reviewedFixtureColor } : {}) } }
+    ...(colorOnly ? { savedColor: reviewedFixtureColor } : {}), ...(notionDefaultOnly ? { notionCatalogs: reviewedNotionCatalogs } : {}) } }
 }
 
 function installReviewedChildControl(config) {
@@ -207,13 +222,15 @@ export function reviewedInstalledSpawnArgs(plan, file, args, options) {
   return ['--require', target.preload, ...args]
 }
 
-function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTrace, createBrewMenu, armColorMenu, createColorMenu) {
+function armReviewedInstalledSpawn(chooseArgs, plan, receipt, armNotionCatalog, capture, createTrace, createBrewMenu, armColorMenu, createColorMenu) {
   const child = process.getBuiltinModule('node:child_process'), original = child.spawn
   const fs = process.getBuiltinModule('node:fs')
   const started = new Set()
+  const electron = () => process.getBuiltinModule('node:module').createRequire(process.execPath)('electron')
   const admitColorMenu = plan.guards?.color
-    ? armColorMenu(plan.guards.color, createColorMenu, process.getBuiltinModule('node:module').createRequire(process.execPath)('electron'))
+    ? armColorMenu(plan.guards.color, createColorMenu, electron())
     : undefined
+  const verifyNotionSpawn = plan.guards?.notion ? armNotionCatalog(plan.guards.notion, electron().app) : undefined
   let brewAdmitted = false, menuCreated = false
   if (plan.guards) {
     const assert = process.getBuiltinModule('node:assert/strict'), path = process.getBuiltinModule('node:path')
@@ -236,12 +253,18 @@ function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTra
     if (!plan.guards) return original.call(this, file, controlled, options)
     const assert = process.getBuiltinModule('node:assert/strict')
     const target = plan.targets.find(row => row.preload === controlled[1])
-    assert.ok(target && !started.has(target.preload), 'Reviewed command was already admitted')
+    assert.ok(target, 'Reviewed command was not admitted')
+    if (verifyNotionSpawn) {
+      assert.equal(target.folder + '/' + target.command, 'notion/search-page')
+      verifyNotionSpawn(options.env)
+    } else {
+      assert.ok(!started.has(target.preload), 'Reviewed command was already admitted')
+    }
     if (admitColorMenu) {
       assert.equal(target.folder + '/' + target.command, 'color-picker/menu-bar')
       admitColorMenu(options.env.TOCKTEAM_USER_RAYCAST_SESSION)
     }
-    started.add(target.preload)
+    if (!verifyNotionSpawn) started.add(target.preload)
     const actual = original.call(this, file, controlled, options)
     brewAdmitted = target.folder === 'brew' && target.command === 'services-menu'
     // The production manager still needs its child handle if private evidence capture fails.
@@ -254,9 +277,10 @@ function armReviewedInstalledSpawn(chooseArgs, plan, receipt, capture, createTra
 }
 
 export function reviewedInstalledBeforeEntry({ plan, fixture }) {
+  const notionHook = plan.guards?.notion ? armReviewedNotionCatalog.toString() : 'undefined'
   const guardHooks = plan.guards ? ',' + [captureReviewedGuardChild, createReviewedGuardTrace, createReviewedBrewMenu,
     ...(plan.guards.color ? [armReviewedColorMenu, createReviewedColorMenu] : [])].map(hook => hook.toString()).join(',') : ''
-  return `(${armReviewedInstalledSpawn.toString()})(${reviewedInstalledSpawnArgs.toString()},${JSON.stringify(plan)},${JSON.stringify(join(fixture, 'armed.json'))}${guardHooks});`
+  return `(${armReviewedInstalledSpawn.toString()})(${reviewedInstalledSpawnArgs.toString()},${JSON.stringify(plan)},${JSON.stringify(join(fixture, 'armed.json'))},${notionHook}${guardHooks});`
 }
 
 export function reviewedUnexpectedDenials(row, pid, events) {

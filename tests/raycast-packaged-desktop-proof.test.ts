@@ -194,6 +194,27 @@ test('packaged reviewed installed color menu flags require disposable single-ins
   assert.match(misplacedApproval, /--reviewed-installed-color-menu-only/u)
 })
 
+test('packaged Notion default proof requires an exclusive approved scene and its exact signed package', () => {
+  assert.equal(packagedProofScene({ reviewedInstalledNotionDefaultOnly: true }), 'reviewed-installed-notion-default')
+  for (const other of ['reviewedInstalledOnly', 'reviewedInstalledGuardsOnly', 'reviewedInstalledColorMenuOnly', 'storageOnly']) {
+    assert.throws(() => packagedProofScene({ reviewedInstalledNotionDefaultOnly: true, [other]: true }), /exclusive proof scene/u)
+  }
+  if (process.platform !== 'darwin') return
+  const installed = ['--disposable-installed', '--single-install']
+  const display = '--main-display-authorized', approved = '--reviewed-runtime-approved'
+  const refuse = (args: string[], reason: RegExp) => {
+    const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+      '--reviewed-installed-notion-default-only', '--package-proof=/absent/result.json', ...args], { encoding: 'utf8', timeout: 5000 })
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, reason)
+    assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
+  }
+  refuse([display, '--disposable-installed', approved], /requires --disposable-installed and --single-install/u)
+  refuse([display, ...installed], /separate reviewed runtime approval/u)
+  refuse([...installed, approved], /direct human main-display authorization/u)
+  refuse([display, ...installed, approved, '--package-proof-sha256=' + 'a'.repeat(64)], /exact signed Notion default package/u)
+})
+
 test('reviewed installed spawn requires the exact owned view snapshot and preload', t => {
   const f = privateMacFixture(t)
   const temporary = realpathSync(f.root), workspace = join(temporary, 'tockteam-user-raycast-Abc123')

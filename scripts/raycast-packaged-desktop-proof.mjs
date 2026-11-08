@@ -19,6 +19,7 @@ import { createPrivateMacInstallation } from './raycast-private-installation.mjs
 import { fingerprintMacBundle, fingerprintMacBundleFile } from './raycast-private-bundle.mjs'
 import { prepareBuildStorageProof, runBuildStorageProof } from './raycast-build-storage-proof-scene.mjs'
 import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } from './raycast-saved-menu-restore-proof-scene.mjs'
+import { reviewedNotionPackage } from './raycast-reviewed-installed-notion-default.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
 const dateProofAppearances = {
@@ -27,8 +28,8 @@ const dateProofAppearances = {
   'jade-light': { activeId: SKIN_ID.jade, fallbackTheme: 'light', version: 2 },
 }
 
-export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, searchFallbacksOnly = false, noViewLifecycleOnly = false, bundledInstalledOnly = false, reviewedInstalledOnly = false, reviewedInstalledGuardsOnly = false, reviewedInstalledColorMenuOnly = false, coldCommandLinkOnly = false, warmCommandLinkOnly = false, openUrlCommandLinkOnly = false, dateControlsOnly = false } = {}) {
-  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,searchFallbacksOnly,noViewLifecycleOnly,bundledInstalledOnly,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,coldCommandLinkOnly,warmCommandLinkOnly,openUrlCommandLinkOnly,dateControlsOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
+export function packagedProofScene({ storageOnly = false, imageOnly = false, nativeOnly = false, iconEditorOnly = false, artworkOnly = false, nativeOwnerOnly = false, nativeQuitOnly = false, savedMenuRestoreOnly = false, backgroundRefreshOnly = false, searchFallbacksOnly = false, noViewLifecycleOnly = false, bundledInstalledOnly = false, reviewedInstalledOnly = false, reviewedInstalledGuardsOnly = false, reviewedInstalledColorMenuOnly = false, reviewedInstalledNotionDefaultOnly = false, coldCommandLinkOnly = false, warmCommandLinkOnly = false, openUrlCommandLinkOnly = false, dateControlsOnly = false } = {}) {
+  assert.ok([storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,savedMenuRestoreOnly,backgroundRefreshOnly,searchFallbacksOnly,noViewLifecycleOnly,bundledInstalledOnly,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,reviewedInstalledNotionDefaultOnly,coldCommandLinkOnly,warmCommandLinkOnly,openUrlCommandLinkOnly,dateControlsOnly].filter(Boolean).length<=1, 'Select one exclusive proof scene')
   if(dateControlsOnly)return 'date-controls'
   if(openUrlCommandLinkOnly)return 'open-url-command-link'
   if(warmCommandLinkOnly)return 'warm-command-link'
@@ -36,6 +37,7 @@ export function packagedProofScene({ storageOnly = false, imageOnly = false, nat
   if(reviewedInstalledOnly)return 'reviewed-installed'
   if(reviewedInstalledGuardsOnly)return 'reviewed-installed-guards'
   if(reviewedInstalledColorMenuOnly)return 'reviewed-installed-color-menu'
+  if(reviewedInstalledNotionDefaultOnly)return 'reviewed-installed-notion-default'
   if(bundledInstalledOnly)return 'bundled-installed'
   if(noViewLifecycleOnly)return 'no-view-lifecycle'
   if(searchFallbacksOnly)return 'search-fallbacks'
@@ -230,21 +232,22 @@ const profileInventory = root => {
 }
 
 async function main(){
-  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'date-controls-only':{type:'boolean'},'date-appearance':{type:'string'}}})
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'},'disposable-installed':{type:'boolean'},'single-install':{type:'boolean'},'build-storage-only':{type:'boolean'},'image-only':{type:'boolean'},'native-only':{type:'boolean'},'icon-editor-only':{type:'boolean'},'artwork-only':{type:'boolean'},'native-owner-only':{type:'boolean'},'native-quit-only':{type:'boolean'},'native-owner-module':{type:'string'},'native-owner-module-sha256':{type:'string'},'saved-menu-restore-only':{type:'boolean'},'saved-menu-restore-module':{type:'string'},'saved-menu-restore-module-sha256':{type:'string'},'background-refresh-only':{type:'boolean'},'search-fallbacks-only':{type:'boolean'},'no-view-lifecycle-only':{type:'boolean'},'bundled-installed-only':{type:'boolean'},'reviewed-installed-only':{type:'boolean'},'reviewed-installed-guards-only':{type:'boolean'},'reviewed-installed-color-menu-only':{type:'boolean'},'reviewed-installed-notion-default-only':{type:'boolean'},'reviewed-runtime-approved':{type:'boolean'},'cold-command-link-only':{type:'boolean'},'warm-command-link-only':{type:'boolean'},'open-url-command-link-only':{type:'boolean'},'date-controls-only':{type:'boolean'},'date-appearance':{type:'string'}}})
   const singleInstall=values['single-install']===true
   const reviewedInstalledOnly=values['reviewed-installed-only']===true
   const reviewedInstalledGuardsOnly=values['reviewed-installed-guards-only']===true
   const reviewedInstalledColorMenuOnly=values['reviewed-installed-color-menu-only']===true
-  const reviewedInstalledGuards=reviewedInstalledGuardsOnly||reviewedInstalledColorMenuOnly
+  const reviewedInstalledNotionDefaultOnly=values['reviewed-installed-notion-default-only']===true
+  const reviewedInstalledGuards=reviewedInstalledGuardsOnly||reviewedInstalledColorMenuOnly||reviewedInstalledNotionDefaultOnly
   const reviewedInstalled=reviewedInstalledOnly||reviewedInstalledGuards
   assert.ok(!reviewedInstalled||singleInstall&&values['disposable-installed']===true,'Reviewed command verification requires --disposable-installed and --single-install')
-  assert.ok(reviewedInstalled||!values['reviewed-runtime-approved'],'--reviewed-runtime-approved requires --reviewed-installed-only, --reviewed-installed-guards-only or --reviewed-installed-color-menu-only')
+  assert.ok(reviewedInstalled||!values['reviewed-runtime-approved'],'--reviewed-runtime-approved requires --reviewed-installed-only, --reviewed-installed-guards-only, --reviewed-installed-color-menu-only or --reviewed-installed-notion-default-only')
   assert.ok(!reviewedInstalled||values['reviewed-runtime-approved']===true,'Requires separate reviewed runtime approval')
   assert.ok(values['bundled-installed-only']!==true||singleInstall&&values['disposable-installed']===true,'Bundled command verification requires --disposable-installed and --single-install')
   assert.ok(!singleInstall||values['disposable-installed']===true,'Single-install mode requires --disposable-installed')
   assert.ok(!(values['native-owner-only']===true&&values['disposable-installed']===true),'--native-owner-only cannot be combined with --disposable-installed')
   assert.ok(!(values['native-quit-only']===true&&values['disposable-installed']===true),'--native-quit-only cannot be combined with --disposable-installed')
-  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true,noViewLifecycleOnly:values['no-view-lifecycle-only']===true,bundledInstalledOnly:values['bundled-installed-only']===true,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,coldCommandLinkOnly:values['cold-command-link-only']===true,warmCommandLinkOnly:values['warm-command-link-only']===true,openUrlCommandLinkOnly:values['open-url-command-link-only']===true,dateControlsOnly:values['date-controls-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
+  const scene=packagedProofScene({storageOnly:values['build-storage-only']===true,imageOnly:values['image-only']===true,nativeOnly:values['native-only']===true,iconEditorOnly:values['icon-editor-only']===true,artworkOnly:values['artwork-only']===true,nativeOwnerOnly:values['native-owner-only']===true,nativeQuitOnly:values['native-quit-only']===true,savedMenuRestoreOnly:values['saved-menu-restore-only']===true,backgroundRefreshOnly:values['background-refresh-only']===true,searchFallbacksOnly:values['search-fallbacks-only']===true,noViewLifecycleOnly:values['no-view-lifecycle-only']===true,bundledInstalledOnly:values['bundled-installed-only']===true,reviewedInstalledOnly,reviewedInstalledGuardsOnly,reviewedInstalledColorMenuOnly,reviewedInstalledNotionDefaultOnly,coldCommandLinkOnly:values['cold-command-link-only']===true,warmCommandLinkOnly:values['warm-command-link-only']===true,openUrlCommandLinkOnly:values['open-url-command-link-only']===true,dateControlsOnly:values['date-controls-only']===true}),storageOnly=scene==='storage',imageOnly=scene==='images',nativeOnly=scene==='native',iconEditorOnly=scene==='icon-editor',artworkOnly=scene==='native-artwork',nativeOwnerOnly=scene==='native-owner',nativeQuitOnly=scene==='native-quit'
   const savedMenuRestoreOnly=scene==='saved-menu-restore'
   const bundledInstalledOnly=scene==='bundled-installed'
   const coldCommandLinkOnly=scene==='cold-command-link'
@@ -275,6 +278,7 @@ async function main(){
   const emptyNative=nativeOnly||artworkOnly||nativeOwnerOnly||nativeQuitOnly
   assert.ok(!((emptyNative||iconEditorOnly)&&values['disposable-installed']===true),'--native-only, --icon-editor-only, and --artwork-only cannot be combined with --disposable-installed')
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
+  if(reviewedInstalledNotionDefaultOnly)assert.equal(values['package-proof-sha256'],reviewedNotionPackage.proofSha256,'Require the exact signed Notion default package')
   assert.ok(!savedMenuRestoreOnly||values['disposable-installed']!==true,'Saved menu restore requires the direct private signed app')
   if(signedProof)assert.ok(values['disposable-installed']!==true,signedProof.label+' requires the direct private signed app')
   assert.ok(savedMenuRestoreOnly||(values['saved-menu-restore-module']===undefined&&values['saved-menu-restore-module-sha256']===undefined),'Saved menu restore module options require --saved-menu-restore-only')
@@ -290,7 +294,7 @@ async function main(){
   const bundledScene=bundledInstalledOnly?await import('./raycast-bundled-installed-proof-scene.mjs'):undefined
   const reviewedScene=reviewedInstalled?await import('./raycast-reviewed-installed-proof-scene.mjs'):undefined
   const reviewedGuards=reviewedInstalledGuards?await import('./raycast-reviewed-installed-guards.mjs'):undefined
-  reviewedScene?.assertReviewedInstalledPackage(pkg,asarSha256)
+  reviewedScene?.assertReviewedInstalledPackage(pkg,asarSha256,reviewedInstalledNotionDefaultOnly)
   const bundledIdentities=bundledScene?.readBundledInstalledInputs(pkg.privateApp,asarSha256)
   const privateInstall=values['disposable-installed']?createPrivateMacInstallation({root:realpathSync(mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))),source:pkg.privateApp,asarSha256,bundle:pkg.bundle}):undefined
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
@@ -560,10 +564,13 @@ async function main(){
     if(privateInstall){phase('initial-installation');report.privateInstallation.transactions.push({phase:'initial',...await privateInstall.install(signal)});assert.equal(fileHash(nativePath),nativeSha256)}
     if(reviewedScene){
       phase('reviewed-installed-catalog')
-      reviewedFixtures=await reviewedScene.prepareReviewedInstalledProof(fixture,userData,runtimeApp,reviewedInstalledGuards,reviewedInstalledColorMenuOnly)
+      reviewedFixtures=await reviewedScene.prepareReviewedInstalledProof(fixture,userData,runtimeApp,{
+        guardsOnly:reviewedInstalledGuards,colorOnly:reviewedInstalledColorMenuOnly,notionDefaultOnly:reviewedInstalledNotionDefaultOnly,
+      })
       const {inputs,rows}=reviewedFixtures
       const record=reviewedGuards?{inputs,rows,runs:[]}:{inputs,rows,search:[],views:[]}
       if(reviewedInstalledColorMenuOnly)report.reviewedInstalledColorMenu=record
+      else if(reviewedInstalledNotionDefaultOnly)report.reviewedInstalledNotionDefault=record
       else if(reviewedGuards)report.reviewedInstalledGuards=record
       else report.reviewedInstalled=record
       const session=await start(signal,1)

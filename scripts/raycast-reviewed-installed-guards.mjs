@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { reviewedColorKey } from './raycast-reviewed-installed-color-menu.mjs'
+import { reviewedNotionKey } from './raycast-reviewed-installed-notion-default.mjs'
 
 const brewKey = 'brew/services-menu'
 export const reviewedGuardModes = new Map([
@@ -10,7 +11,7 @@ export const reviewedGuardModes = new Map([
   ['color-picker/pick-color', 'no-view'],
   ['google-translate/instant-translate-copy', 'no-view'],
   ['slack/search', 'view'],
-  ['notion/search-page', 'view'],
+  [reviewedNotionKey, 'view'],
   ['spotify-player/nowPlayingMenuBar', 'menu-bar'],
   [brewKey, 'menu-bar'],
 ])
@@ -214,7 +215,10 @@ export function verifyReviewedGuardTrace(key, frames) {
 
 const readLines = path => readFileSync(path, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line))
 const targetKey = row => row.folder + '/' + row.command
-const guardKeys = plan => plan.guards.color ? [reviewedColorKey] : [...reviewedGuardModes.keys()]
+const guardKeys = plan => {
+  if (plan.guards.notion) return plan.guards.notion.catalogs.map(() => reviewedNotionKey)
+  return plan.guards.color ? [reviewedColorKey] : [...reviewedGuardModes.keys()]
+}
 
 export async function runReviewedInstalledGuards(page, { fixtures, record, phase, observeChildren, appPid }) {
   const { rows, plan, fixture } = fixtures
@@ -224,15 +228,17 @@ export async function runReviewedInstalledGuards(page, { fixtures, record, phase
   const back = page.getByRole('button', { name: 'Back to Search', exact: true })
   const inputs = page.locator('[data-launcher-command-inputs]')
   const started = () => readdirSync(fixture).filter(name => /^main-\d+\.jsonl$/u.test(name)).sort()
-  for (const key of guardKeys(plan)) {
+  for (const [index, key] of guardKeys(plan).entries()) {
     const fixtureMenu = key === brewKey || key === reviewedColorKey
+    const notionCase = plan.guards.notion?.catalogs[index]?.label
     const row = rows.find(row => targetKey(row) === key)
     assert.ok(plan.targets.some(target => targetKey(target) === key && target.digest === row.digest))
     const run = { row }
     record.runs.push(run)
-    phase('reviewed-guard-' + row.folder)
+    phase('reviewed-guard-' + (notionCase ? row.folder + '-' + notionCase : row.folder))
     const previous = started()
     const result = page.getByRole('option').and(page.locator(`[data-result-id="user-raycast:${row.id}:${row.command}"]`))
+    if (notionCase && index > 0) await search.fill('')
     await search.fill(row.title)
     const label = result.locator('strong').first()
     await label.waitFor({ state: 'visible' })
@@ -295,6 +301,28 @@ export function finishReviewedInstalledGuards(fixtures, record, witnesses) {
   const receipts = readdirSync(fixture).filter(name => /^main-\d+\.jsonl$/u.test(name)).sort()
   assert.deepEqual(receipts, record.runs.map(run => `main-${run.pid}.jsonl`).sort())
   record.childWitnesses = witnesses
+  if (plan.guards.notion) {
+    const { catalogs, mainSha256, beforeLine } = plan.guards.notion
+    const [binding, ...cases] = readLines(join(fixture, 'notion-default.jsonl'))
+    assert.deepEqual(binding, { type: 'main-script', sha256: mainSha256, lineNumber: beforeLine })
+    assert.equal(cases.length, catalogs.length * 2)
+    assert.equal(new Set(record.runs.map(run => run.frames[0].sessionId)).size, catalogs.length)
+    const ownerId = cases[0].ownerId
+    assert.ok(Number.isSafeInteger(ownerId) && ownerId > 0)
+    for (const [index, { label, applications }] of catalogs.entries()) {
+      const run = record.runs[index]
+      const [lookup, preferences] = cases.slice(index * 2, index * 2 + 2)
+      assert.deepEqual(lookup, { type: 'catalog', case: label, ownerId, defaultValue: 'Notion', rows: applications.length })
+      const openIn = applications[0]
+      assert.deepEqual(preferences, { type: 'preferences', case: label, sessionId: run.frames[0].sessionId, ...(openIn ? { openIn } : {}) })
+      assert.deepEqual(run.controls, [])
+      run.evidence = verifyReviewedGuardTrace(reviewedNotionKey, run.frames)
+      assert.equal(run.evidence.kind, 'oauth-credentials-refused')
+      run.catalog = { lookup, preferences }
+    }
+    record.mainScript = binding
+    return
+  }
   if (plan.guards.color) {
     const { color } = plan.guards.color
     record.colorMenu = readLines(join(fixture, 'color-menu.jsonl'))
