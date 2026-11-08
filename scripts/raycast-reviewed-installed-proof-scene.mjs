@@ -55,7 +55,7 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
   finally { await repository.close() }
   const launcher = join(userData, 'launcher')
   const catalog = new UserRaycastInstallCatalog({ root: join(launcher, 'user-raycast-catalog'), legacyRoot: join(launcher, 'user-raycast-install') })
-  const rows = [], targets = []
+  const rows = [], targets = [], preferenceOverrides = []
   for (const build of builds) {
     assert.equal(build.built, join(repo, '.cache/raycast-admitted-builds.noindex-Gv1DVy', build.folder))
     assert.equal(realpathSync(build.built), build.built)
@@ -82,9 +82,20 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
       const key = build.folder + '/' + command
       if (!(guardsOnly ? reviewedGuardModes : viewChecks).has(key)) continue
       assert.equal(mode, guardsOnly ? reviewedGuardModes.get(key) : 'view')
-      const preferences = !guardsOnly && (build.folder === 'google-translate' ? { autoInput: false, langFrom: 'en', lang1: 'zh-CN', lang2: 'fr', proxy: '' }
-        : build.folder === 'visual-studio-code-recent-projects' ? { showGitBranch: false, terminalApp: '' } : undefined)
-      if (preferences) install.updatePreferences(command, build.digest, install.preferences(command, build.digest).revision, preferences)
+      const preferences = guardsOnly ? (key === 'notion/search-page' ? { open_in: '' } : undefined)
+        : build.folder === 'google-translate' ? { autoInput: false, langFrom: 'en', lang1: 'zh-CN', lang2: 'fr', proxy: '' }
+          : build.folder === 'visual-studio-code-recent-projects' ? { showGitBranch: false, terminalApp: '' } : undefined
+      if (preferences) {
+        install.updatePreferences(command, build.digest, install.preferences(command, build.digest).revision, preferences)
+        preferenceOverrides.push({ key, preferences })
+      }
+      if (guardsOnly) {
+        const { definitions, values, missingRequired, invalidSaved } = install.preferences(command, build.digest)
+        assert.deepEqual(missingRequired, [], key + ' is missing fixture preferences')
+        assert.deepEqual(invalidSaved, [], key + ' has invalid fixture preferences')
+        assert.ok(definitions.every(({ kind, name }) => kind !== 'appPicker' || !Object.hasOwn(values, name)),
+          key + ' must start without resolving a Host application')
+      }
       const processes = guardsOnly ? [] : [{ method: 'execSync', file: 'brew --prefix', args: [], stdout: join(fixture, 'fixture-brew') + '\n' }]
       if (!guardsOnly && build.folder === 'google-chrome') processes.push(...chrome.slice(1).map(item => item.function === 'getOpenTabs'
         ? { ...item, stdout: 'Fixture Tab~~~https://fixture.invalid/~~~~~~1~~~1\n' } : item))
@@ -103,7 +114,7 @@ export async function prepareReviewedInstalledProof(fixture, userData, app, guar
   assert.equal(targets.length, (guardsOnly ? reviewedGuardModes : viewChecks).size)
   const plan = { targets, controls, node: join(app, 'Contents/Resources/node-runtime/bin/node'), temporary: join(userData, 'tmp') }
   if (guardsOnly) plan.guards = { fixture, native: join(app, 'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node') }
-  return { rows, plan, fixture, inputs: { ...inputPins, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })) } }
+  return { rows, plan, fixture, inputs: { ...inputPins, preferenceOverrides, preloads: targets.map(({ folder, sha256 }) => ({ folder, sha256 })) } }
 }
 
 function installReviewedChildControl(config) {

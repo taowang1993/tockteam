@@ -203,11 +203,17 @@ export async function runReviewedInstalledGuards(page, { fixtures, record, phase
       .getByText('This menu saves these inputs, including passwords, on this Mac.', { exact: true }).waitFor()
     else await inputs.waitFor({ state: 'hidden' })
     await search.press('Enter')
-    const journal = await waitFor(() => {
-      const newFiles = started().filter(name => !previous.includes(name))
-      assert.ok(newFiles.length <= 1, 'The selected row spawned multiple children')
-      return newFiles[0]
-    }, Boolean, 10000)
+    let journal
+    try {
+      journal = await waitFor(() => {
+        const newFiles = started().filter(name => !previous.includes(name))
+        assert.ok(newFiles.length <= 1, 'The selected row spawned multiple children')
+        return newFiles[0]
+      }, Boolean, 10000)
+    } catch (error) {
+      run.launchStatus = await page.locator('#launcher-status').textContent({ timeout: 1000 }).catch(() => null)
+      throw new Error(key + ' did not produce an owned child receipt', { cause: error })
+    }
     const path = join(fixture, journal)
     const frames = await waitFor(() => readLines(path), entries => entries.some(entry => entry.type === 'trace-error'
       || entry.type === 'close' || key === brewKey && entry.type === 'outcome'), 15000)
