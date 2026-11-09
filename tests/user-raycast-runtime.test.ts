@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import childProcess, { type ChildProcess, type SpawnOptions } from 'node:child_process'
 import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -7,6 +9,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 import { colorPickerMenu } from '../src/user-raycast-menu.ts'
 import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
@@ -27,64 +30,57 @@ test('a failed child stop retains cleanup ownership and blocks another extension
   const install = new UserRaycastInstall(join(root, 'installed'))
   const messages: any[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
-  const signal = process.kill.bind(process)
-  let pid: number | undefined
-  let workspace: string | undefined
+  const children: ChildProcess[] = []
+  const realSpawn = childProcess.spawn
+  const spawn = t.mock.method(childProcess, 'spawn', ((file: string, args: readonly string[], options: SpawnOptions) => {
+    const child = realSpawn(file, args, options)
+    if (file === process.execPath && typeof options?.cwd === 'string' && options.detached
+      && args[0] === join(options.cwd, 'child.mjs')) children.push(child)
+    return child
+  }) as typeof childProcess.spawn)
+  syncBuiltinESMExports()
   let restoreSignal: (() => void) | undefined
   try {
     await buildUserRaycast(runtime)
     const candidate = install.prepare(folder, 'browse')
     install.approve(candidate.digest); install.enable()
     await manager.start(owner)
-    pid = manager.childPid
-    assert.ok(pid)
-    t.diagnostic(`Owned fixture process group: ${pid}`)
-    workspace = readFileSync(proof, 'utf8')
+    const [child] = children
+    assert.ok(child?.pid)
+    assert.equal(manager.childPid, child.pid)
+    const workspace = readFileSync(proof, 'utf8')
     const ready = messages.find(message => message.type === 'ready')
     assert.ok(ready)
     const action = JSON.stringify(ready.root).match(/"actionEventId":"([^"]+)"/)
     assert.ok(action)
-    const failingSignal = t.mock.method(process, 'kill', (target: number, name?: NodeJS.Signals | number) => {
-      if (target === -pid! && name === 'SIGTERM') throw Object.assign(new Error('Fixture stop failure'), { code: 'EIO' })
-      return signal(target, name)
-    })
+    const stopFailure = Object.assign(new Error('Fixture stop failure'), { code: 'EIO' })
+    const failingSignal = t.mock.method(child, 'kill', () => { throw stopFailure })
     restoreSignal = () => failingSignal.mock.restore()
-    await assert.rejects(manager.close(), /Fixture stop failure/)
-    assert.equal(manager.childPid, pid, 'the stopped command remains owned until its process group is gone')
-    assert.equal(signal(-pid, 0), true)
+    await assert.rejects(manager.close(), error => error instanceof AggregateError && error.errors.includes(stopFailure))
+    assert.equal(manager.childPid, child.pid, 'the command remains owned until its process group is gone')
+    assert.equal(child.exitCode, null)
+    assert.equal(child.signalCode, null)
     assert.ok(existsSync(workspace), 'a live child keeps its runtime files')
     await assert.rejects(manager.start(owner), /busy/i)
     assert.throws(() => manager.send(owner, { revision: ready.revision, eventId: action[1]!, kind: 'action' }), /stale/i)
     await manager.closeOwner({ webContentsId: owner.webContentsId + 1 })
-    assert.equal(manager.childPid, pid)
+    assert.equal(manager.childPid, child.pid)
     restoreSignal()
+    restoreSignal = undefined
     await manager.closeOwner(owner)
     assert.equal(manager.childPid, undefined)
     assert.equal(existsSync(workspace), false)
-    assert.throws(() => signal(-pid!, 0), /ESRCH/)
-    t.diagnostic(`Stopped owned fixture process group: ${pid}`)
+    assert.equal(hasOwnedChildRetired(child, { group: true }), true)
     await manager.start(owner)
-    pid = manager.childPid
-    workspace = readFileSync(proof, 'utf8')
-    assert.ok(pid, 'a successful cleanup permits the next run')
-    t.diagnostic(`Owned fixture process group: ${pid}`)
+    const next = children[1]
+    assert.ok(next?.pid, 'a successful cleanup permits the next run')
+    assert.equal(manager.childPid, next.pid)
   } finally {
     restoreSignal?.()
+    spawn.mock.restore()
+    syncBuiltinESMExports()
     await manager.close()
-    if (pid) {
-      try { signal(-pid, 'SIGKILL') } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error }
-      let stopped = false
-      for (let attempt = 0; attempt < 100; attempt++) {
-        try { signal(-pid, 0) } catch (error) {
-          if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error
-          stopped = true; break
-        }
-        await new Promise(resolve => setTimeout(resolve, 20))
-      }
-      assert.ok(stopped, 'the full fixture process group stopped')
-      t.diagnostic(`Stopped owned fixture process group: ${pid}`)
-    }
-    if (workspace) rmSync(workspace, { recursive: true, force: true })
+    for (const child of children) assert.equal(hasOwnedChildRetired(child, { group: true }), true)
     rmSync(root, { recursive: true, force: true })
   }
 })

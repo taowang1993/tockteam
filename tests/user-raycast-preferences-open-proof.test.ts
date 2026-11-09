@@ -108,6 +108,7 @@ test('saved caller settings flow through the real menu child, Host, IPC, preload
     userRaycastSelection: selection, userRaycastSourceBusy, quitting, trustedRaycastDenyEffectsProofEnabled: false,
     BrowserWindow: { getAllWindows: () => [launcher] }, launcherWindowRegistry: { roleOf: () => 'launcher' }, launcherController,
     randomBytes: (await import('node:crypto')).randomBytes, USER_RAYCAST_PREFERENCE_IPC,
+    syncCommandShortcuts: () => {},
     userRaycastRefresh: { recordRun: () => {} },
     userRaycastDesktopMenu: { accept: () => {}, suspend: () => {}, close: () => {} },
     destroyUserRaycastMenu: () => {}, appendLog: () => {}, restoreUserRaycastMenus: () => {},
