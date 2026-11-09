@@ -251,6 +251,46 @@ test('readSavedMenuBatch rechecks the catalog after reading the last member rece
   }
 })
 
+test('saved menu restore withholds the roster when an enabled decision is edited in place during its final read', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const receipt = join(first.root, 'catalog', first.id, 'trust.json')
+  const decision = JSON.parse(readFileSync(receipt, 'utf8'))
+  const enabled = JSON.stringify({ ...decision, enabled: true }) + '\n'
+  const disabled = JSON.stringify({ ...decision, enabled: false })
+  assert.equal(Buffer.byteLength(enabled), Buffer.byteLength(disabled))
+  writeFileSync(receipt, enabled)
+  const fixedTime = new Date('2024-01-02T03:04:05Z')
+  fs.utimesSync(receipt, fixedTime, fixedTime)
+  const lstatSync = fs.lstatSync, before = lstatSync(receipt, { bigint: true })
+  let finalRead = false, observations = 0
+  const probe = t.mock.method(fs, 'lstatSync', ((path: fs.PathLike, ...args: unknown[]) => {
+    if (finalRead && path === receipt && ++observations === 2) {
+      writeFileSync(receipt, disabled, { flag: 'r+' })
+      fs.utimesSync(receipt, fixedTime, fixedTime)
+    }
+    return (lstatSync as (...values: unknown[]) => unknown)(path, ...args)
+  }) as typeof fs.lstatSync)
+  syncBuiltinESMExports()
+  const view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    const outputs = jobs.map(job => batchOutput(job, [first, second]))
+    finalRead = true
+    return outputs
+  } })
+  t.after(() => view.menus.close())
+
+  let restored: boolean
+  try { restored = await view.menus.restore() }
+  finally { probe.mock.restore(); syncBuiltinESMExports() }
+  const after = lstatSync(receipt, { bigint: true })
+  assert.equal(observations, 2, 'The edit landed after the final read and before its closing pathname check')
+  assert.deepEqual([after.dev, after.ino, after.mode, after.size, after.mtimeNs], [before.dev, before.ino, before.mode, before.size, before.mtimeNs])
+  assert.notEqual(after.ctimeNs, before.ctimeNs)
+  assert.equal(first.install.status().enabled, false)
+  assert.equal(restored, false, 'An outdated enabled decision must refuse the complete cold roster')
+  assert.deepEqual([view.natives, view.opens, view.sends, view.errors], [[], [], [], []])
+})
+
 test('readSavedMenuBatch ignores an inherited verifier and rechecks an earlier file revision', async t => {
   const first = await installed(t, { buttonTitle: 'Saved Batch One' })
   const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')

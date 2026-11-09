@@ -26,7 +26,8 @@ export function readTrustedRaycastFile(path: string, maxBytes = MAX_DERIVED_FILE
 }
 
 const sameFileRevision = (left: BigIntStats, right: BigIntStats): boolean =>
-  left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs
+  left.dev === right.dev && left.ino === right.ino && left.mode === right.mode
+    && left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs
 
 function withTrustedRaycastFile<T>(path: string, maxBytes: number, read: (fd: number, stat: BigIntStats) => T, expected?: BigIntStats): T {
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 0) throw new Error('Invalid trusted Raycast size bound')
@@ -38,18 +39,15 @@ function withTrustedRaycastFile<T>(path: string, maxBytes: number, read: (fd: nu
   try {
     const stat = fstatSync(file, { bigint: true })
     if (!stat.isFile()) throw new Error('trusted Raycast file is not a regular file')
-    if (stat.dev !== selected.dev || stat.ino !== selected.ino || stat.mode !== selected.mode
-      || expected && !sameFileRevision(stat, expected)) throw new Error('trusted Raycast file changed while opening')
-    if (stat.size > BigInt(maxBytes)) throw new Error('trusted Raycast file exceeds its reviewed size bound')
+    if (!sameFileRevision(stat, selected)) throw new Error('trusted Raycast file changed while opening')
     const contents = read(file, stat)
     const current = lstatSync(path, { bigint: true })
-    if (!current.isFile() || current.dev !== stat.dev || current.ino !== stat.ino || current.size !== stat.size || current.mode !== stat.mode
-      || expected && !sameFileRevision(current, stat)) throw new Error('trusted Raycast file changed while reading')
+    if (!current.isFile() || !sameFileRevision(current, stat)) throw new Error('trusted Raycast file changed while reading')
     return contents
   } finally { closeSync(file) }
 }
 
-/** Keep mode and bytes bound to the same checked regular-file descriptor. */
+/** Keep mode and bytes bound to the checked regular-file revision. */
 export function readTrustedRaycastFileSnapshot(path: string, maxBytes = MAX_DERIVED_FILE, expected?: BigIntStats): Readonly<{ bytes: Buffer; mode: number }> {
   return withTrustedRaycastFile(path, maxBytes, (file, stat) => {
     const bytes = Buffer.alloc(Number(stat.size))

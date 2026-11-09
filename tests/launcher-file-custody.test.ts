@@ -220,6 +220,48 @@ test('artifact reads preserve binary bytes and enforce exact size bounds', () =>
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
 })
 
+test('artifact admission refuses an in-place revision made while opening the selected file', t => {
+  const root = fs.mkdtempSync(join(tmpdir(), 'artifact-revision-contract-'))
+  const selected = join(root, 'artifact.bin')
+  fs.writeFileSync(selected, '1234')
+  const fixedTime = new Date('2024-01-02T03:04:05Z')
+  fs.utimesSync(selected, fixedTime, fixedTime)
+  const before = fs.lstatSync(selected, { bigint: true })
+  const nativeOpen = fs.openSync, nativeRead = fs.readSync
+  let opened: number | undefined, bytesRead = 0
+  t.mock.method(fs, 'openSync', (path: fs.PathLike, flags: fs.OpenMode, mode?: fs.Mode) => {
+    const fd = nativeOpen(path, flags, mode)
+    if (path === selected) {
+      opened = fd
+      const editor = nativeOpen(selected, 'r+')
+      try { fs.writeFileSync(editor, '6789') } finally { fs.closeSync(editor) }
+      fs.utimesSync(selected, fixedTime, fixedTime)
+    }
+    return fd
+  })
+  t.mock.method(fs, 'readSync', (fd: number, buffer: NodeJS.ArrayBufferView, offset: number, length: number, position: fs.ReadPosition | null) => {
+    const count = nativeRead(fd, buffer, offset, length, position)
+    if (fd === opened) bytesRead += count
+    return count
+  })
+  syncBuiltinESMExports()
+  try {
+    assert.throws(() => readTrustedRaycastFile(selected, 4), /changed while opening/)
+    const after = fs.lstatSync(selected, { bigint: true })
+    assert.equal(after.ino, before.ino)
+    assert.equal(after.size, before.size)
+    assert.equal(after.mtimeNs, before.mtimeNs)
+    assert.notEqual(after.ctimeNs, before.ctimeNs)
+    assert.equal(bytesRead, 0)
+    assert.ok(opened !== undefined)
+    assert.throws(() => fs.fstatSync(opened!), { code: 'EBADF' })
+  } finally {
+    t.mock.restoreAll()
+    syncBuiltinESMExports()
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 for (const reader of readers) for (const mode of ['symlink', 'symlink-on-open', 'file-on-open', 'symlink-on-read', 'growth'] as const) {
   test(`bounded ${reader.name} reads fail closed and release their descriptor: ${mode}`, t => {
     const root = fs.mkdtempSync(join(tmpdir(), 'windows-nofollow-contract-'))
