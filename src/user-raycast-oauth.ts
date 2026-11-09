@@ -165,10 +165,13 @@ async function listenForCode(data: RequestData, options: AuthorizeOptions): Prom
   const server = createServer({ maxHeaderSize: 8192, requestTimeout: 5000, headersTimeout: 5000 }, (request, response) => {
     response.setHeader('cache-control', 'no-store'); response.setHeader('content-type', 'text/plain; charset=utf-8'); response.setHeader('referrer-policy', 'no-referrer')
     if (request.method !== 'GET' || !request.url || request.url.length > 4096 || request.headers.host !== `127.0.0.1:${String((server.address() as { port: number }).port)}`) { response.writeHead(404).end(); return }
+    const matchesPath = request.url.split('?', 1)[0] === callbackURI.pathname
     let callback: URL
-    try { callback = new URL(request.url, 'http://127.0.0.1') }
-    catch { response.writeHead(400).end('Invalid sign-in response'); return }
-    if (request.url.split('?', 1)[0] !== callbackURI.pathname || request.url.includes('#') || callback.searchParams.getAll('state').length !== 1) { response.writeHead(404).end(); return }
+    try {
+      // Anchor the registered request target to the listener, including paths that start with two slashes.
+      callback = new URL(matchesPath ? callbackURI.origin + request.url : request.url, callbackURI.origin)
+    } catch { response.writeHead(400).end('Invalid sign-in response'); return }
+    if (!matchesPath || request.url.includes('#') || callback.searchParams.getAll('state').length !== 1) { response.writeHead(404).end(); return }
     const supplied = Buffer.from(callback.searchParams.get('state')!)
     const expected = Buffer.from(data.state)
     if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) { response.writeHead(400).end('Invalid sign-in state'); return }

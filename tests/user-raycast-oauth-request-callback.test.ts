@@ -236,6 +236,22 @@ test('ignores wrong method, host, path, and state, then rejects ambiguous or uns
   await assertPortCanBeRebound(port)
 })
 
+test('completes sign-in at an independently registered double-slash callback', async t => {
+  const port = await freePort()
+  t.after(() => assertPortCanBeRebound(port))
+  const redirectURI = 'http://127.0.0.1:' + port + '//'
+  const request = createUserRaycastPkceRequest({ endpoint, clientId: 'example-client', scope: 'read', redirectURI })
+  const result = await authorizeUserRaycastPkceRequest(request, {
+    timeoutMs: 2000,
+    onAuthorizeUrl: async url => {
+      assert.equal(new URL(url).searchParams.get('redirect_uri'), redirectURI)
+      assert.equal(await sendRaw(port, '/?state=' + request.state + '&code=wrong-path'), 404)
+      await completeFromUrl(url, 'double-slash-code')
+    },
+  })
+  assert.deepEqual(result, { code: 'double-slash-code', codeVerifier: request.codeVerifier, redirectURI })
+})
+
 test('treats a provider denial as cancellation and releases the callback port', async () => {
   const port = await freePort()
   const request = makeRequest(port)
