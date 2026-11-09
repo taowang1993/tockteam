@@ -1,0 +1,125 @@
+{
+  "schema": "saved-menu-native-directory-enumeration-verification/v1",
+  "sourceHead": "131944e0cfdb99801b64e4603c4d497328f4f0b8",
+  "timedPasses": 54,
+  "bundlesPerPass": 64,
+  "identicalCheckedPlans": true,
+  "controls": {
+    "baseline": {
+      "inPlaceEditRefused": true,
+      "symlinkRefused": true
+    },
+    "relative": {
+      "inPlaceEditRefused": true,
+      "symlinkRefused": true
+    },
+    "bulk": {
+      "inPlaceEditRefused": true,
+      "symlinkRefused": true
+    }
+  },
+  "nativeControls": {
+    "entriesChecked": 5,
+    "relative": "matched",
+    "bulk": "matched",
+    "refusalsChecked": 2,
+    "staleRevisionChecks": 2
+  },
+  "gateResult": {
+    "relative": {
+      "totals": {
+        "full": {
+          "medianSavedMs": -0.7004164999996192,
+          "faster": 1,
+          "medianCpuRatio": 0.9992502322859661
+        },
+        "mixed": {
+          "medianSavedMs": -0.6071459999993749,
+          "faster": 2,
+          "medianCpuRatio": 0.9964159869024088
+        },
+        "compact": {
+          "medianSavedMs": -0.2837300000005598,
+          "faster": 3,
+          "medianCpuRatio": 0.9987569624435184
+        }
+      },
+      "passed": false
+    },
+    "bulk": {
+      "totals": {
+        "full": {
+          "medianSavedMs": 0.22800000000006548,
+          "faster": 4,
+          "medianCpuRatio": 0.9868687318685287
+        },
+        "mixed": {
+          "medianSavedMs": 0.8999785000005431,
+          "faster": 5,
+          "medianCpuRatio": 0.9723776406065099
+        },
+        "compact": {
+          "medianSavedMs": 0.3168749999990723,
+          "faster": 5,
+          "medianCpuRatio": 0.9619072777781386
+        }
+      },
+      "passed": false
+    }
+  },
+  "fixture": {
+    "root": "/private/tmp/tockteam-native-menu-enumeration.noindex.CfRllC/tockteam-user-raycast-roster-8d6dc081-31e9-4f3f-b22c-f847b0fe4c13.noindex",
+    "sha256": "43ea38f039c98afab110eb552f529dc736e3fc37149f75ed069e7f3e52a9a270",
+    "totals": {
+      "files": 16384,
+      "directories": 321,
+      "bytes": 1057675456,
+      "symlinks": 0
+    }
+  },
+  "removal": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "43ea38f039c98afab110eb552f529dc736e3fc37149f75ed069e7f3e52a9a270",
+    "files": 16384,
+    "directories": 321,
+    "bytes": 1057675456,
+    "symlinks": 0
+  },
+  "productChanged": false,
+  "liveAppKitMeasured": false,
+  "fullAcceptanceComplete": false,
+  "files": [
+    {
+      "name": "result.json",
+      "sha256": "6403f92d9ba201c469526bbd834d7c56b0874397a3016951f7aed991e90e7a6d",
+      "bytes": 53903
+    },
+    {
+      "name": "gate.json",
+      "sha256": "b2ed5c9559246fdac994be684e7342313f59d06a6e79656534f3926429ce95cb",
+      "bytes": 412
+    },
+    {
+      "name": "compare-enumeration.mjs",
+      "sha256": "2e5e4bacf42411d09399aab611fa63cc5d16bfc86006669b54c16087b2cfaaa2",
+      "bytes": 20203
+    },
+    {
+      "name": "enumeration-probe.cc",
+      "sha256": "60d0c198fcbe34c062dd76bbbc89f2f70ce00dc8de487429fe2f011186471298",
+      "bytes": 10639
+    },
+    {
+      "name": "bundle-files-enumerated.ts",
+      "sha256": "feaeea5004042542d75fcfbab20f0a06bc9b5c9d8a4207005b892419d97b1e26",
+      "bytes": 16871
+    },
+    {
+      "name": "directory-controls-reviewed.mjs",
+      "sha256": "ad42ce47187c7e585211ece830e3f6baded356cd54a0a615d0da36def86fe7b5",
+      "bytes": 3135
+    }
+  ]
+}

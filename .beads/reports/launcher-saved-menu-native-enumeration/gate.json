@@ -1,0 +1,17 @@
+{
+  "schema": "saved-menu-native-directory-enumeration/v1",
+  "sourceHead": "131944e0cfdb99801b64e4603c4d497328f4f0b8",
+  "arms": [
+    "baseline",
+    "relative",
+    "bulk"
+  ],
+  "fullMedianSavedMs": 8,
+  "fullImprovedPairs": 5,
+  "maxOtherMedianRegressionMs": 3,
+  "maxCpuRatio": 1.1,
+  "requireFullPlanParity": true,
+  "requireNoProbeFallback": true,
+  "timingPairsPerRoster": 6,
+  "bundlesPerRoster": 64
+}
