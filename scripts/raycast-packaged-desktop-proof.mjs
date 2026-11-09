@@ -22,7 +22,8 @@ import { readPrivateSavedMenuRestoreModule, verifyPackagedSavedMenuRestore } fro
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
 const dateProofAppearances = {
-  'default-dark': { activeId: null, fallbackTheme: 'dark', version: 2 },
+  // A fresh profile applies this fallback before its appearance is migrated.
+  'default-dark': { activeId: null, fallbackTheme: 'dark' },
   'default-light': { activeId: null, fallbackTheme: 'light', version: 2 },
   'jade-light': { activeId: SKIN_ID.jade, fallbackTheme: 'light', version: 2 },
 }
