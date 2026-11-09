@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
+import { Script } from 'node:vm'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { waitFor } from './launcher-packaged-smoke.mjs'
 import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
@@ -10,14 +11,54 @@ const command = { name: 'show', title: 'Extension Actions Proof', mode: 'view' }
 const manifest = { name: 'extension-actions-proof', author: 'Fixture Author', title: command.title, commands: [command] }
 const needle = 'Needle Beyond Sixteen'
 const commandSource = `const React = require('react')
-const { Action, ActionPanel, List } = require('@raycast/api')
+const { Action, ActionPanel, Detail, Form, Grid, List, useNavigation } = require('@raycast/api')
 const h = React.createElement
+const icon = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='
+
+function GridScope() {
+  const [primary, setPrimary] = React.useState(0)
+  const [global, setGlobal] = React.useState(0)
+  return h(Grid, { navigationTitle: 'Grid Action Scope', selectedItemId: 'grid-current',
+    actions: h(ActionPanel, null, h(Action, { title: 'Record Grid Global', onAction: () => setGlobal(n => n + 1) })) },
+    h(Grid.Item, { id: 'grid-current', title: 'Grid Action Tile', content: icon,
+      subtitle: 'Grid Primary ' + primary + ' Global ' + global,
+      actions: h(ActionPanel, null, h(Action, { title: 'Record Grid Primary', onAction: () => setPrimary(n => n + 1) })) }))
+}
+
+function DetailScope() {
+  const [primary, setPrimary] = React.useState(0)
+  const [removed, setRemoved] = React.useState(0)
+  return h(Detail, { markdown: '# Detail Action Scope\\n\\nDetail Primary ' + primary + ' Remove ' + removed,
+    actions: h(ActionPanel, null,
+      h(Action, { title: 'Record Detail Primary', onAction: () => setPrimary(n => n + 1) }),
+      h(Action, { title: 'Remove Fixture Entry', icon: { source: icon }, style: Action.Style.Destructive,
+        shortcut: { modifiers: ['cmd'], key: 'j' }, onAction: () => setRemoved(n => n + 1) })) })
+}
+
+function EmptyScope() {
+  const [calls, setCalls] = React.useState(0)
+  return h(List, { navigationTitle: 'Empty Action Scope' },
+    h(List.EmptyView, { title: 'Empty Action Scope', description: 'Empty Primary ' + calls,
+      actions: h(ActionPanel, null, h(Action, { title: 'Record Empty Primary', onAction: () => setCalls(n => n + 1) })) }))
+}
+
+function FormScope() {
+  const [result, setResult] = React.useState({ count: 0, draft: '' })
+  return h(Form, { actions: h(ActionPanel, null, h(Action.SubmitForm, { title: 'Save Scope Form', onSubmit: values => {
+    if (Object.keys(values).length !== 1 || typeof values.draft !== 'string') throw Error('Unexpected scope form values')
+    setResult(previous => ({ count: previous.count + 1, draft: values.draft }))
+  } })) },
+    h(Form.TextField, { id: 'draft', title: 'Scope Draft', defaultValue: 'Initial Scope Draft' }),
+    h(Form.Description, { text: result.count ? 'Scope Form Saved ' + result.count + ' ' + result.draft : 'Scope Form Idle' }))
+}
 
 exports.default = function ExtensionActionsProof() {
   const [calls, setCalls] = React.useState({ primary: [], peer: [] })
+  const { push } = useNavigation()
   const action = (row, title, marker) => h(Action, {
     title, onAction: () => setCalls(previous => ({ ...previous, [row]: [...previous[row], marker] })),
   })
+  const open = (title, component) => h(Action, { title, onAction: () => push(h(component)) })
   const subtitle = row => (calls[row].at(-1) ?? 'Idle') + ' ' + calls[row].length
   const routines = Array.from({ length: 21 }, (_, index) => {
     const title = 'Routine Action ' + String(index + 1).padStart(2, '0')
@@ -30,11 +71,15 @@ exports.default = function ExtensionActionsProof() {
         h(ActionPanel.Section, { title: 'Nested Actions' },
           h(ActionPanel.Submenu, { title: 'More Tools' }, action('primary', ${JSON.stringify(needle)}, 'Primary Needle')))) }),
     h(List.Item, { id: 'peer', title: 'Peer Catalog', subtitle: subtitle('peer'),
-      actions: h(ActionPanel, null, h(ActionPanel.Section, { title: 'Peer Tools' }, action('peer', ${JSON.stringify(needle)}, 'Peer Needle'))) }))
+      actions: h(ActionPanel, null, h(ActionPanel.Section, { title: 'Peer Tools' }, action('peer', ${JSON.stringify(needle)}, 'Peer Needle'))) }),
+    h(List.Item, { id: 'scopes', title: 'Action Scopes', actions: h(ActionPanel, null,
+      open('Open Grid Scope', GridScope), open('Open Detail Scope', DetailScope),
+      open('Open Empty Scope', EmptyScope), open('Open Form Scope', FormScope)) }))
 }
 `
 
 export function prepareExtensionActionsProof(fixture, userData) {
+  new Script(commandSource)
   writeFileSync(join(fixture, 'package.json'), JSON.stringify(manifest), { flag: 'wx', mode: 0o600 })
   writeFileSync(join(fixture, 'show.js'), commandSource, { flag: 'wx', mode: 0o600 })
   const install = new UserRaycastInstall(join(userData, 'launcher', 'user-raycast-install'))
@@ -98,6 +143,10 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   const group = name => panel.getByRole('group', { name, exact: true })
   const primary = page.locator('[data-item-id="primary"]')
   const peer = page.locator('[data-item-id="peer"]')
+  const scopes = page.locator('[data-item-id="scopes"]')
+  const selected = page.locator('[aria-selected="true"]')
+  const back = page.getByRole('button', { name: 'Back', exact: true })
+  const readyForActions = () => trigger.and(page.locator(':enabled')).waitFor()
   const marker = (row, value) => row.getByText(value, { exact: true })
   const expectActiveOption = async name => {
     const active = panel.getByRole('option', { name, exact: true, selected: true })
@@ -105,6 +154,19 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
     assert.equal(await query.getAttribute('aria-activedescendant'), await active.getAttribute('id'))
   }
   const focused = locator => locator.evaluate(node => node.ownerDocument.activeElement === node)
+  const invokeFromPanel = async name => {
+    await expectActiveOption(name)
+    await query.press('Enter')
+    await panel.waitFor({ state: 'hidden' })
+  }
+  const openScope = async name => {
+    await scopes.and(selected).waitFor()
+    await readyForActions()
+    await collectionSearch.press('Meta+k')
+    await query.fill(name)
+    await invokeFromPanel(name)
+    await back.waitFor()
+  }
 
   phase('extension-actions-open')
   assert.deepEqual(activeChildren(), [])
@@ -148,6 +210,15 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   await panel.waitFor({ state: 'hidden' })
   assert.equal(await focused(collectionSearch), true)
 
+  phase('extension-actions-list-primary')
+  await collectionSearch.press('Enter')
+  await marker(primary, 'Routine Action 01 1').waitFor()
+  await readyForActions()
+  await collectionSearch.press('Meta+k')
+  await invokeFromPanel('Routine Action 01')
+  await marker(primary, 'Routine Action 01 2').waitFor()
+  await readyForActions()
+
   phase('extension-actions-fuzzy-invoke')
   await collectionSearch.press('Meta+k')
   await query.fill('ndl')
@@ -159,7 +230,7 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   assert.ok(retired)
   try {
     await query.press('Enter')
-    await marker(primary, 'Primary Needle 1').waitFor()
+    await marker(primary, 'Primary Needle 3').waitFor()
     await panel.waitFor({ state: 'hidden' })
     assert.equal(await retired.evaluate(node => {
       const detached = !node.isConnected
@@ -171,6 +242,7 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   }
 
   phase('extension-actions-current-row')
+  await readyForActions()
   await collectionSearch.press('ArrowDown')
   await peer.and(page.locator('[aria-selected="true"]')).waitFor()
   await trigger.click()
@@ -180,7 +252,85 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   await expectActiveOption(needle)
   await query.press('Enter')
   await marker(peer, 'Peer Needle 1').waitFor()
-  assert.ok(await marker(primary, 'Primary Needle 1').isVisible())
+  assert.ok(await marker(primary, 'Primary Needle 3').isVisible())
+
+  phase('extension-actions-grid-scope')
+  await readyForActions()
+  await collectionSearch.press('ArrowDown')
+  await openScope('Open Grid Scope')
+  const grid = page.locator('[data-item-id="grid-current"]')
+  await grid.and(selected).waitFor()
+  await readyForActions()
+  await collectionSearch.press('Enter')
+  await marker(grid, 'Grid Primary 1 Global 0').waitFor()
+  await readyForActions()
+  await collectionSearch.press('Meta+k')
+  await invokeFromPanel('Record Grid Primary')
+  await marker(grid, 'Grid Primary 2 Global 0').waitFor()
+  await readyForActions()
+  await collectionSearch.press('Meta+k')
+  await query.fill('Record Grid Global')
+  await invokeFromPanel('Record Grid Global')
+  await marker(grid, 'Grid Primary 2 Global 1').waitFor()
+  await back.click()
+
+  phase('extension-actions-detail-scope')
+  await openScope('Open Detail Scope')
+  const detail = page.getByRole('region', { name: 'Extension Detail', exact: true })
+  const detailPrimary = page.getByRole('option', { name: 'Record Detail Primary', exact: true })
+  await marker(detail, 'Detail Primary 0 Remove 0').waitFor()
+  await readyForActions()
+  assert.equal(await focused(page.locator('[data-user-raycast="true"]')), true)
+  await page.keyboard.press('Enter')
+  await marker(detail, 'Detail Primary 1 Remove 0').waitFor()
+  await readyForActions()
+  await page.keyboard.press('Meta+k')
+  await invokeFromPanel('Record Detail Primary')
+  await marker(detail, 'Detail Primary 2 Remove 0').waitFor()
+  await readyForActions()
+  await page.keyboard.press('Meta+k')
+  await query.waitFor()
+  const destructive = panel.getByRole('option', { name: 'Remove Fixture Entry', exact: true })
+  const image = destructive.locator('[data-slot="action-icon"] img')
+  await image.waitFor()
+  await waitFor(() => image.evaluate(node => node.complete && node.naturalWidth === 1 && node.naturalHeight === 1), Boolean, 5000)
+  assert.equal(await destructive.getAttribute('aria-description'), 'Destructive Action')
+  assert.equal(await destructive.getAttribute('aria-keyshortcuts'), 'Meta+J')
+  assert.equal(await destructive.locator('kbd').textContent(), '⌘J')
+  const textColor = control => control.evaluate(node => getComputedStyle(node).color)
+  assert.notEqual(await textColor(destructive), await textColor(detailPrimary))
+  await shot('packaged-extension-actions-detail-scope.png')
+  await query.press('Meta+j')
+  await marker(detail, 'Detail Primary 2 Remove 1').waitFor()
+  await back.click()
+
+  phase('extension-actions-empty-scope')
+  await openScope('Open Empty Scope')
+  const empty = page.locator('[data-slot="empty-view"]')
+  await marker(empty, 'Empty Primary 0').waitFor()
+  await readyForActions()
+  await collectionSearch.press('Enter')
+  await marker(empty, 'Empty Primary 1').waitFor()
+  await readyForActions()
+  await collectionSearch.press('Meta+k')
+  await invokeFromPanel('Record Empty Primary')
+  await marker(empty, 'Empty Primary 2').waitFor()
+  await back.click()
+
+  phase('extension-actions-form-scope')
+  await openScope('Open Form Scope')
+  const draft = page.getByRole('textbox', { name: 'Scope Draft', exact: true })
+  const form = page.getByRole('form', { name: 'Extension Form', exact: true })
+  await draft.fill('Edited Scope Draft')
+  await draft.press('Meta+Enter')
+  await marker(form, 'Scope Form Saved 1 Edited Scope Draft').waitFor()
+  await readyForActions()
+  await draft.press('Meta+k')
+  await invokeFromPanel('Save Scope Form')
+  await marker(form, 'Scope Form Saved 2 Edited Scope Draft').waitFor()
+  await back.click()
+  await scopes.and(selected).waitFor()
+
   assert.deepEqual(activeChildren(), [child])
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   await launcherSearch.waitFor()
@@ -188,5 +338,7 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   await waitFor(activeChildren, children => children.length === 0, 15000)
   assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
   return { children: [child], groups: { routine: 21, submenu: 1 }, layout, selectionFill, arrowSelection: true, noResults: true,
-    escapeRestoredFocus: true, fuzzyMatched: true, retiredOptionDetached: true, primaryCalls: 1, peerCalls: 1, childRetired: true }
+    escapeRestoredFocus: true, fuzzyMatched: true, retiredOptionDetached: true, primaryCalls: 3, peerCalls: 1, childRetired: true,
+    scopes: { listPrimary: 2, gridPrimary: 2, gridGlobal: 1, detailPrimary: 2, detailDestructiveShortcut: 1,
+      emptyPrimary: 2, formSubmissions: 2 } }
 }
