@@ -1,0 +1,89 @@
+{
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "rootsRemoved": [
+    "/private/tmp/raycast-packaged-desktop.noindex-tlkjgA",
+    "/Users/taowang/projects/tockteam/.cache/raycast-signed-image-shapes-supervision.noindex-smf0Ej"
+  ],
+  "archived": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/scope.json",
+      "bytes": 17994,
+      "sha256": "6a9c21b58c9c33f64913ddb0817469fe5294c87e0f15ba57f437e6b3366b0fe3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/supervisor.json",
+      "bytes": 29094,
+      "sha256": "16e4d3234eb1d11dd9aed75308d4e1cd370006e435c63fd56ab3d55f4877359e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/app.json",
+      "bytes": 88824,
+      "sha256": "f3fa31ecdee368a0c6171da573ffba852f58fc56e14ac285cf0b41dc52c760c3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/host-admission.json",
+      "bytes": 345,
+      "sha256": "81b5ee0b3a3707d57bad4716f2e4e284673185b5fa1c0d80081a0b4b9a27e94f"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/outer-bundle-seal-1.json",
+      "bytes": 1061,
+      "sha256": "16952a16692d591b54e6c7cb41e71f8387b812404446aed89f053056f1a59fd4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/outer-bundle-seal-2.json",
+      "bytes": 1067,
+      "sha256": "a1321ab57634235d9362139efaa32d4cac2bf6917344c020408289e68844c113"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/outer-bundle-seal-3.json",
+      "bytes": 1062,
+      "sha256": "09da369a781d5b90ad4bcc8c497ce979b4e954c99c6e028af6efc66d625b30d5"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/outer-bundle-seal-4.json",
+      "bytes": 1068,
+      "sha256": "4c6b522172a1e5f38ce56d42db522d4b624669424b5aa954839381723b38a992"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/packaged-image-shapes-dark-list-actions.png",
+      "bytes": 468320,
+      "sha256": "50848b2f500518056698eb959a350d1c61dcedcf6020369fdebfa25787767301"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/packaged-image-shapes-dark-detail-metadata.png",
+      "bytes": 460560,
+      "sha256": "5e99662f66d44c84e6befa5330c7587434fed10b6560b8abc988eb38f9462fd8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/packaged-image-shapes-dark-form-picker.png",
+      "bytes": 467970,
+      "sha256": "3394e4f1f7819d3ea0bbb2dd43fa1ff82b0a39f63f7957c7bd10ea871fe390e0"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/packaged-image-shapes-light-list-actions.png",
+      "bytes": 521716,
+      "sha256": "463176ba2a8e7bdcfce1e3376b49a06e7fab8ea8963cf3b7c57b03cb0af90d03"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/packaged-image-shapes-light-detail-metadata.png",
+      "bytes": 503807,
+      "sha256": "f71018615fc9f23a35ac6b2f6deb624df98e142abcf0f6ddb1aac48ebe1655bc"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/packaged-image-shapes-light-form-picker.png",
+      "bytes": 505574,
+      "sha256": "b869cb5356195518d7d209213a621a1418194e04b0ea4e0b4c2460a44ce624db"
+    }
+  ],
+  "captures": 6,
+  "seals": 4,
+  "processIdentitiesAbsent": 106,
+  "protectedFiles": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-tlkjgA/protected-files.json",
+    "bytes": 3778616,
+    "sha256": "33d53f7b52365d0cb658f5ac9957b02c7658d84f738e6bf5c1a418bbee1ed7e9",
+    "count": 16225
+  }
+}

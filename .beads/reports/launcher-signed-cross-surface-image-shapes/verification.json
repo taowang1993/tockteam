@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "3406dd1e380d69ab47d38f2d896876133e99f2f6",
+  "signedProduct": "c99eb1f7",
+  "packageProofSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+  "coveredLedgerPositions": [
+    110,
+    111
+  ],
+  "samples": 80,
+  "icons": 20,
+  "visualReview": {
+    "allSixInspected": true,
+    "geometry": [
+      3024,
+      1898
+    ],
+    "expectedVisibleShapes": true
+  },
+  "scenes": [
+    {
+      "appearance": "dark",
+      "scene": "list-actions",
+      "icons": 6,
+      "pixels": 24,
+      "screenshotSha256": "50848b2f500518056698eb959a350d1c61dcedcf6020369fdebfa25787767301"
+    },
+    {
+      "appearance": "dark",
+      "scene": "detail-metadata",
+      "icons": 2,
+      "pixels": 8,
+      "screenshotSha256": "5e99662f66d44c84e6befa5330c7587434fed10b6560b8abc988eb38f9462fd8"
+    },
+    {
+      "appearance": "dark",
+      "scene": "form-picker",
+      "icons": 2,
+      "pixels": 8,
+      "screenshotSha256": "3394e4f1f7819d3ea0bbb2dd43fa1ff82b0a39f63f7957c7bd10ea871fe390e0"
+    },
+    {
+      "appearance": "light",
+      "scene": "list-actions",
+      "icons": 6,
+      "pixels": 24,
+      "screenshotSha256": "463176ba2a8e7bdcfce1e3376b49a06e7fab8ea8963cf3b7c57b03cb0af90d03"
+    },
+    {
+      "appearance": "light",
+      "scene": "detail-metadata",
+      "icons": 2,
+      "pixels": 8,
+      "screenshotSha256": "f71018615fc9f23a35ac6b2f6deb624df98e142abcf0f6ddb1aac48ebe1655bc"
+    },
+    {
+      "appearance": "light",
+      "scene": "form-picker",
+      "icons": 2,
+      "pixels": 8,
+      "screenshotSha256": "b869cb5356195518d7d209213a621a1418194e04b0ea4e0b4c2460a44ce624db"
+    }
+  ],
+  "captures": [
+    {
+      "path": "captures/packaged-image-shapes-dark-list-actions.png",
+      "sha256": "50848b2f500518056698eb959a350d1c61dcedcf6020369fdebfa25787767301",
+      "bytes": 468320,
+      "colorScheme": "dark"
+    },
+    {
+      "path": "captures/packaged-image-shapes-dark-detail-metadata.png",
+      "sha256": "5e99662f66d44c84e6befa5330c7587434fed10b6560b8abc988eb38f9462fd8",
+      "bytes": 460560,
+      "colorScheme": "dark"
+    },
+    {
+      "path": "captures/packaged-image-shapes-dark-form-picker.png",
+      "sha256": "3394e4f1f7819d3ea0bbb2dd43fa1ff82b0a39f63f7957c7bd10ea871fe390e0",
+      "bytes": 467970,
+      "colorScheme": "dark"
+    },
+    {
+      "path": "captures/packaged-image-shapes-light-list-actions.png",
+      "sha256": "463176ba2a8e7bdcfce1e3376b49a06e7fab8ea8963cf3b7c57b03cb0af90d03",
+      "bytes": 521716,
+      "colorScheme": "light"
+    },
+    {
+      "path": "captures/packaged-image-shapes-light-detail-metadata.png",
+      "sha256": "f71018615fc9f23a35ac6b2f6deb624df98e142abcf0f6ddb1aac48ebe1655bc",
+      "bytes": 503807,
+      "colorScheme": "light"
+    },
+    {
+      "path": "captures/packaged-image-shapes-light-form-picker.png",
+      "sha256": "b869cb5356195518d7d209213a621a1418194e04b0ea4e0b4c2460a44ce624db",
+      "bytes": 505574,
+      "colorScheme": "light"
+    }
+  ],
+  "outerSeals": [
+    {
+      "sha256": "16952a16692d591b54e6c7cb41e71f8387b812404446aed89f053056f1a59fd4",
+      "index": 1,
+      "phase": "admission",
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 11048,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 5173116928,
+      "before": {
+        "freeBytes": 8842559488,
+        "availableBytes": 34269757440,
+        "rssBytes": 56098816,
+        "fileBackedBytes": 17011982336
+      },
+      "after": {
+        "freeBytes": 8088649728,
+        "availableBytes": 33425539072,
+        "rssBytes": 102580224,
+        "fileBackedBytes": 15051702272
+      },
+      "elapsedMs": 38484.687292,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    },
+    {
+      "sha256": "a1321ab57634235d9362139efaa32d4cac2bf6917344c020408289e68844c113",
+      "index": 2,
+      "phase": "full-seal",
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 11262,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 6908821504,
+      "before": {
+        "freeBytes": 6936625152,
+        "availableBytes": 34196570112,
+        "rssBytes": 56131584,
+        "fileBackedBytes": 17699602432
+      },
+      "after": {
+        "freeBytes": 7352598528,
+        "availableBytes": 33491353600,
+        "rssBytes": 102662144,
+        "fileBackedBytes": 17406377984
+      },
+      "elapsedMs": 28101.834042000002,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    },
+    {
+      "sha256": "09da369a781d5b90ad4bcc8c497ce979b4e954c99c6e028af6efc66d625b30d5",
+      "index": 3,
+      "phase": "full-seal",
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 12462,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 7125712896,
+      "before": {
+        "freeBytes": 7125712896,
+        "availableBytes": 32888963072,
+        "rssBytes": 56115200,
+        "fileBackedBytes": 17688838144
+      },
+      "after": {
+        "freeBytes": 11625873408,
+        "availableBytes": 35036381184,
+        "rssBytes": 102432768,
+        "fileBackedBytes": 15271821312
+      },
+      "elapsedMs": 38615.989334,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    },
+    {
+      "sha256": "4c6b522172a1e5f38ce56d42db522d4b624669424b5aa954839381723b38a992",
+      "index": 4,
+      "phase": "full-seal",
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 13425,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 8020983808,
+      "before": {
+        "freeBytes": 11140169728,
+        "availableBytes": 34800353280,
+        "rssBytes": 56098816,
+        "fileBackedBytes": 15622799360
+      },
+      "after": {
+        "freeBytes": 9480339456,
+        "availableBytes": 34077589504,
+        "rssBytes": 102416384,
+        "fileBackedBytes": 15125151744
+      },
+      "elapsedMs": 39072.339958000004,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    }
+  ],
+  "app": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/app.json",
+    "bytes": 88824,
+    "sha256": "f3fa31ecdee368a0c6171da573ffba852f58fc56e14ac285cf0b41dc52c760c3"
+  },
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/scope.json",
+    "bytes": 17994,
+    "sha256": "6a9c21b58c9c33f64913ddb0817469fe5294c87e0f15ba57f437e6b3366b0fe3"
+  },
+  "retirement": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/retirement.json",
+    "bytes": 4349,
+    "sha256": "958a20bcdbf168cc2cd5b5b4761625fe9e3a4f9a53211701dbfd9c699f97aa2b"
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/fixture-preflight.json",
+    "bytes": 842,
+    "sha256": "0754a7505e5a987ca87016f53b025d1528ba28580256304705f61bbc180c7b03"
+  },
+  "host": {
+    "firstRefusal": {
+      "pin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/host-admission-first-refusal.json",
+        "bytes": 3916,
+        "sha256": "276cf71594b95db581551c6dbf3e2f14ee0f3662aea1e28fd522106844914e5b"
+      },
+      "samples": [
+        {
+          "time": "2026-11-09T06:31:23.332Z",
+          "freeBytes": 7968112640
+        },
+        {
+          "time": "2026-11-09T06:31:24.375Z",
+          "freeBytes": 7959855104
+        },
+        {
+          "time": "2026-11-09T06:31:25.408Z",
+          "freeBytes": 7954923520
+        },
+        {
+          "time": "2026-11-09T06:31:26.458Z",
+          "freeBytes": 7874150400
+        },
+        {
+          "time": "2026-11-09T06:31:27.509Z",
+          "freeBytes": 7878639616
+        },
+        {
+          "time": "2026-11-09T06:31:28.562Z",
+          "freeBytes": 8262172672
+        },
+        {
+          "time": "2026-11-09T06:31:29.595Z",
+          "freeBytes": 8259452928
+        },
+        {
+          "time": "2026-11-09T06:31:30.628Z",
+          "freeBytes": 7889387520
+        },
+        {
+          "time": "2026-11-09T06:31:31.661Z",
+          "freeBytes": 6445875200
+        },
+        {
+          "time": "2026-11-09T06:31:32.691Z",
+          "freeBytes": 6253903872
+        },
+        {
+          "time": "2026-11-09T06:31:33.722Z",
+          "freeBytes": 6245482496
+        },
+        {
+          "time": "2026-11-09T06:31:34.756Z",
+          "freeBytes": 5686771712
+        },
+        {
+          "time": "2026-11-09T06:31:35.809Z",
+          "freeBytes": 6009470976
+        },
+        {
+          "time": "2026-11-09T06:31:36.859Z",
+          "freeBytes": 6020988928
+        },
+        {
+          "time": "2026-11-09T06:31:37.909Z",
+          "freeBytes": 6368116736
+        },
+        {
+          "time": "2026-11-09T06:31:38.959Z",
+          "freeBytes": 6366003200
+        },
+        {
+          "time": "2026-11-09T06:31:40.012Z",
+          "freeBytes": 6399639552
+        },
+        {
+          "time": "2026-11-09T06:31:41.063Z",
+          "freeBytes": 6410190848
+        },
+        {
+          "time": "2026-11-09T06:31:42.115Z",
+          "freeBytes": 6437306368
+        },
+        {
+          "time": "2026-11-09T06:31:43.146Z",
+          "freeBytes": 6448807936
+        },
+        {
+          "time": "2026-11-09T06:31:44.191Z",
+          "freeBytes": 6460080128
+        },
+        {
+          "time": "2026-11-09T06:31:45.242Z",
+          "freeBytes": 6453592064
+        },
+        {
+          "time": "2026-11-09T06:31:46.289Z",
+          "freeBytes": 6471417856
+        },
+        {
+          "time": "2026-11-09T06:31:47.339Z",
+          "freeBytes": 6470565888
+        },
+        {
+          "time": "2026-11-09T06:31:48.391Z",
+          "freeBytes": 6473695232
+        },
+        {
+          "time": "2026-11-09T06:31:49.440Z",
+          "freeBytes": 6481444864
+        },
+        {
+          "time": "2026-11-09T06:31:50.490Z",
+          "freeBytes": 6479921152
+        },
+        {
+          "time": "2026-11-09T06:31:51.541Z",
+          "freeBytes": 6484279296
+        },
+        {
+          "time": "2026-11-09T06:31:52.592Z",
+          "freeBytes": 7279362048
+        },
+        {
+          "time": "2026-11-09T06:31:53.646Z",
+          "freeBytes": 7279919104
+        },
+        {
+          "time": "2026-11-09T06:31:54.696Z",
+          "freeBytes": 7282327552
+        },
+        {
+          "time": "2026-11-09T06:31:55.728Z",
+          "freeBytes": 7273234432
+        },
+        {
+          "time": "2026-11-09T06:31:56.780Z",
+          "freeBytes": 7272546304
+        },
+        {
+          "time": "2026-11-09T06:31:57.832Z",
+          "freeBytes": 7274610688
+        },
+        {
+          "time": "2026-11-09T06:31:58.884Z",
+          "freeBytes": 7273365504
+        },
+        {
+          "time": "2026-11-09T06:31:59.935Z",
+          "freeBytes": 7336951808
+        },
+        {
+          "time": "2026-11-09T06:32:00.987Z",
+          "freeBytes": 7044497408
+        },
+        {
+          "time": "2026-11-09T06:32:02.039Z",
+          "freeBytes": 6906216448
+        },
+        {
+          "time": "2026-11-09T06:32:03.089Z",
+          "freeBytes": 6950469632
+        },
+        {
+          "time": "2026-11-09T06:32:04.139Z",
+          "freeBytes": 6988120064
+        },
+        {
+          "time": "2026-11-09T06:32:05.188Z",
+          "freeBytes": 7019036672
+        },
+        {
+          "time": "2026-11-09T06:32:06.220Z",
+          "freeBytes": 7040811008
+        },
+        {
+          "time": "2026-11-09T06:32:07.272Z",
+          "freeBytes": 7109099520
+        },
+        {
+          "time": "2026-11-09T06:32:08.323Z",
+          "freeBytes": 7132528640
+        },
+        {
+          "time": "2026-11-09T06:32:09.372Z",
+          "freeBytes": 9167945728
+        }
+      ],
+      "hostMinBytes": 9126805504,
+      "consecutive": 1,
+      "passed": false
+    },
+    "retry": {
+      "pin": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/archived/host-admission.json",
+        "bytes": 345,
+        "sha256": "81b5ee0b3a3707d57bad4716f2e4e284673185b5fa1c0d80081a0b4b9a27e94f"
+      },
+      "samples": [
+        {
+          "time": "2026-11-09T06:35:01.767Z",
+          "freeBytes": 9297543168
+        },
+        {
+          "time": "2026-11-09T06:35:02.810Z",
+          "freeBytes": 9138225152
+        },
+        {
+          "time": "2026-11-09T06:35:03.859Z",
+          "freeBytes": 9189965824
+        }
+      ],
+      "hostMinBytes": 9126805504,
+      "consecutive": 3,
+      "passed": true
+    }
+  },
+  "replay": {
+    "pin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/read-only-replay.json",
+      "bytes": 7388,
+      "sha256": "51f3b71ef83f52169a03c5feb8cca87b7b1c49b253f184a1d65396951a7f5941"
+    },
+    "originalExit": 1,
+    "reason": "The image scene uses the supervised cleanQuit receipt",
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/launch-retry.log",
+      "bytes": 1913,
+      "sha256": "0d4b51e859e2db6058c9f637fbc50fae82b205dc28afd011ee44c296f4d2f977",
+      "identity": {
+        "dev": "16777234",
+        "ino": "548672773",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1913",
+        "mtimeNs": "1794206302401108755",
+        "ctimeNs": "1794206302401108755"
+      }
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-image-shapes.noindex-OSpshA/launch-retry.stderr.log",
+      "bytes": 288,
+      "sha256": "617148b9ef22d59c7cebfeac48de38817f48777658167d4fd1c1494f3205a109",
+      "identity": {
+        "dev": "16777234",
+        "ino": "548672774",
+        "uid": "501",
+        "mode": "33152",
+        "size": "288",
+        "mtimeNs": "1794206302595943278",
+        "ctimeNs": "1794206302595943278"
+      }
+    }
+  },
+  "terminalSessions": {
+    "initialHostRefusal": 87345,
+    "readmissionObservation": 85604,
+    "signedProof": 63805
+  },
+  "completedNativeFinderProof": false,
+  "completeImageAcceptance": false,
+  "wholeGoalComplete": false
+}
