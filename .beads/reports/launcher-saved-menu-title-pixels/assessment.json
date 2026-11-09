@@ -1,0 +1,221 @@
+{
+  "head": "a8ea94093ec4a4137491ad38be04c020fa327c3c",
+  "issue": "tockteam-qwzg.8.13.8.1.9.9",
+  "calibration": {
+    "routes": [
+      {
+        "route": "cell",
+        "cases": 80,
+        "glyphChecks": 24,
+        "withoutIcon": 0
+      },
+      {
+        "route": "cell-interior",
+        "cases": 80,
+        "glyphChecks": 24,
+        "withoutIcon": 0
+      },
+      {
+        "route": "detached-view",
+        "cases": 80,
+        "glyphChecks": 24,
+        "withoutIcon": 0
+      },
+      {
+        "route": "unordered-view",
+        "cases": 80,
+        "glyphChecks": 80,
+        "withoutIcon": 40
+      },
+      {
+        "route": "direct-title",
+        "cases": 80,
+        "glyphChecks": 0,
+        "withoutIcon": 0
+      },
+      {
+        "route": "ordinary-button",
+        "cases": 80,
+        "glyphChecks": 80,
+        "withoutIcon": 40
+      }
+    ],
+    "titlePairs": 5,
+    "originalScaleFailures": 4,
+    "differentAppearancePixels": 40,
+    "differentHighlightPixels": 0,
+    "bitmapScaleMatchesView": true,
+    "smallestDifferenceWithoutIcon": 156
+  },
+  "candidate": {
+    "matchingPixels": 80,
+    "matchingState": 80,
+    "timing": {
+      "pairs": [
+        {
+          "pair": 1,
+          "order": [
+            "plain-title",
+            "explicit-font"
+          ],
+          "drawSavingsMs": 0.8462490000000074,
+          "drawSavingsFraction": 0.057827431261126515,
+          "inclusiveSavingsMs": 1.967917
+        },
+        {
+          "pair": 2,
+          "order": [
+            "explicit-font",
+            "plain-title"
+          ],
+          "drawSavingsMs": 0.20500000000000007,
+          "drawSavingsFraction": 0.014531362152875888,
+          "inclusiveSavingsMs": 0.9271670000000007
+        },
+        {
+          "pair": 3,
+          "order": [
+            "explicit-font",
+            "plain-title"
+          ],
+          "drawSavingsMs": 0.7354520000000004,
+          "drawSavingsFraction": 0.052762340826505195,
+          "inclusiveSavingsMs": 1.7875000000000014
+        },
+        {
+          "pair": 4,
+          "order": [
+            "plain-title",
+            "explicit-font"
+          ],
+          "drawSavingsMs": 0.7370049999999946,
+          "drawSavingsFraction": 0.05274101496353307,
+          "inclusiveSavingsMs": 1.7354170000000018
+        },
+        {
+          "pair": 5,
+          "order": [
+            "plain-title",
+            "explicit-font"
+          ],
+          "drawSavingsMs": 0.7538699999999992,
+          "drawSavingsFraction": 0.054286679640107915,
+          "inclusiveSavingsMs": 1.759999999999998
+        },
+        {
+          "pair": 6,
+          "order": [
+            "explicit-font",
+            "plain-title"
+          ],
+          "drawSavingsMs": 0.977753000000007,
+          "drawSavingsFraction": 0.06927150826795733,
+          "inclusiveSavingsMs": 2.467623999999997
+        },
+        {
+          "pair": 7,
+          "order": [
+            "explicit-font",
+            "plain-title"
+          ],
+          "drawSavingsMs": 0.15891599999999428,
+          "drawSavingsFraction": 0.011481091592330243,
+          "inclusiveSavingsMs": 0.8973750000000003
+        },
+        {
+          "pair": 8,
+          "order": [
+            "plain-title",
+            "explicit-font"
+          ],
+          "drawSavingsMs": 0.8862119999999987,
+          "drawSavingsFraction": 0.06265618319848616,
+          "inclusiveSavingsMs": 2.119250000000001
+        }
+      ],
+      "drawSavingsMs": 0.7454374999999969,
+      "drawSavingsFraction": 0.05352451023330655,
+      "inclusiveSavingsMs": 1.7737499999999997,
+      "positivePairs": 8
+    },
+    "threshold": {
+      "medianDrawingSavingsMs": 4,
+      "medianDrawingSavingsFraction": 0.15,
+      "positivePairs": 6,
+      "minimumMedianInclusiveSavingsMs": 0
+    },
+    "advance": false
+  },
+  "ownedChildrenRetired": 8,
+  "statusItemsCreated": 0,
+  "signedNativeComparison": false,
+  "productChanged": false,
+  "wholeGoalComplete": false,
+  "receipts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/result.json",
+      "bytes": 124022,
+      "sha256": "e1389fc5e165850b4ed48005322ec800dce6f64c5c61782465994100b82b1432"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/integral-geometry/gate.json",
+      "bytes": 1895,
+      "sha256": "fdd11072a0a12de444965b707391512cdaf6520c02c1623ba8e61976b0e428ea"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/integral-geometry/result.json",
+      "bytes": 193616,
+      "sha256": "6e4aec59e3fdce62a7e44570febc7b01780b2ef933551d6c70e7dce1a5cb78db"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/explicit-font/gate.json",
+      "bytes": 2207,
+      "sha256": "18a36badec2b793729a019a81730223587204bdc6a4365b050c0dda12d30e6e3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/explicit-font/result.json",
+      "bytes": 39521,
+      "sha256": "ff6debf91197a82cb4c331a233bebaa558188f5ce3859b2f5f3f6e6c2319cc46"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/compiler-process.json",
+      "bytes": 930,
+      "sha256": "1b5fc2241039ce749552376c2d1a8a4f95bed32e2428ce777236d9078fae72e9"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/probe-process.json",
+      "bytes": 542,
+      "sha256": "818135c0d3215832e80056cd84eead433ead10ca74859ec4a3e07fb05e6765df"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/scale-calibrated/compiler-process.json",
+      "bytes": 964,
+      "sha256": "6631594f9bfad4f96d4fef0d6cfa58c090cd9305ef40108fd35fc6798d2f248e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/scale-calibrated/probe-process.json",
+      "bytes": 585,
+      "sha256": "b95c8db7712455b501541a788af64a9c817b15953d8357c2b57b74ca673d440e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/integral-geometry/compiler-process.json",
+      "bytes": 966,
+      "sha256": "0b7166c94f057bcf04b23db7aab8bc6de72a077b69291913d06e29107c36fdbe"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/integral-geometry/probe-process.json",
+      "bytes": 561,
+      "sha256": "325680712d08163b8a9e29066f66eed0db9ee2ac85a1fecbc942f4b67e4960cf"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/explicit-font/compiler-process.json",
+      "bytes": 958,
+      "sha256": "8f30116eb9fc7b0c7fbf0cb5b3ca3c3fc31f22865ecf19b57e30277a03028fd7"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-title-pixels.noindex-7Uxfre/explicit-font/probe-process.json",
+      "bytes": 556,
+      "sha256": "d19df629b84047f07b561e0af341775d865536d5b5236b2e6d7c24a184eeedca"
+    }
+  ]
+}
