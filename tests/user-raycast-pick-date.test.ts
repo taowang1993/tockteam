@@ -10,6 +10,7 @@ import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { createRequire, registerHooks } from 'node:module'
 import { pathToFileURL } from 'node:url'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
 const react = pathToFileURL(require.resolve('react')).href
 const hooks = registerHooks({ resolve(specifier, context, next) { return specifier === 'react' ? { url: react, shortCircuit: true } : next(specifier, context) } })
@@ -66,18 +67,35 @@ test('PickDate preserves day-only intent through date-time bounds and Form defau
 })
 
 async function fixture(t: TestContext, command: string) {
+  const childObserver = observeSpawnedChildren(t)
+  const retirements: CapturedChildRetirement[] = []
   const root = mkdtempSync(join(tmpdir(), 'tockteam-date-action-')), runtime = join(root, 'runtime'), source = join(root, 'command'), install = new UserRaycastInstall(join(root, 'installed'))
   t.diagnostic(`Owned fixture root: ${root}`)
   mkdirSync(source); writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'date-action-proof', title: 'Offline Date Actions', commands: [{ name: 'show', mode: 'view' }] })); writeFileSync(join(source, 'show.js'), command)
-  const owner = { webContentsId: 41 }, messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = [], copies: string[] = []
+  const owner = { webContentsId: 41 }, messages: UserRaycastMessage[] = [], errors: string[] = [], copies: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message), copyText: (_owner, text) => { copies.push(text) } })
-  t.after(async () => { try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned groups: ${pids.join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false); t.diagnostic(`Removed fixture root: ${root}`) } })
-  await buildUserRaycast(runtime); const chosen = install.prepare(source, 'show'); install.approve(chosen.digest); install.enable(); const pending = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await pending
+  t.after(async () => {
+    try {
+      await manager.close()
+      for (const retirement of retirements) retirement.assertRetired({ group: true })
+      t.diagnostic(`Stopped owned groups: ${retirements.map(retirement => retirement.pid).join(', ')}`)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+      assert.equal(existsSync(root), false)
+      t.diagnostic(`Removed fixture root: ${root}`)
+    }
+  })
+  await buildUserRaycast(runtime)
+  const chosen = install.prepare(source, 'show'); install.approve(chosen.digest); install.enable()
+  const opening = manager.start(owner)
+  const pid = manager.childPid
+  try { await opening }
+  finally { retirements.push(childObserver.capture(pid)) }
   const latest = () => messages.filter(message => message.root).at(-1)!
   const nodes = (type: string): any[] => { const found: any[] = []; const visit = (node: any): void => { if (!node || typeof node === 'string') return; if (node.type === type) found.push(node); for (const child of node.children) visit(child) }; visit(latest().root); return found }
   const event = (title: string, value: string | null, kind = 'datePicked') => { const current = latest(), action = nodes('raycast-action').find(node => node.props.title === title); assert.ok(action); return { sessionId: current.sessionId, revision: current.revision, eventId: action.props.actionEventId, kind, value } }
   const pick = async (title: string, value: string | null) => { const input = event(title, value), before = messages.length; manager.send(owner, input as any); const deadline = Date.now() + 3000; while (!messages.slice(before).some(message => message.type === 'outcome' && message.eventId === input.eventId && message.revision === input.revision) && !errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10)); const outcome = messages.slice(before).find(message => message.type === 'outcome' && message.eventId === input.eventId && message.revision === input.revision); assert.ok(outcome, JSON.stringify({ errors, messages })); return outcome }
-  return { manager, owner, messages, errors, pids, copies, latest, nodes, event, pick }
+  return { manager, owner, messages, errors, copies, latest, nodes, event, pick }
 }
 const command = (props = '', body = '', callback = "setResults(old=>[...old,describe(date)])") => `const React=require('react');const {Action,ActionPanel,Detail,Form}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>{const[results,setResults]=React.useState([]);const describe=date=>({date:date instanceof Date,iso:date===null?null:Date.prototype.toISOString.call(date),fullDay:Action.PickDate.isFullDay(date),formMeaning:Form.DatePicker.isFullDay(date)});${body};return React.createElement(Detail,{markdown:JSON.stringify(results),actions:React.createElement(ActionPanel,null,React.createElement(Action.PickDate,{title:'Choose a Date',onChange:async date=>{await new Promise(resolve=>setTimeout(resolve,20));${callback}},${props}}),React.createElement(Action,{title:'Ordinary Action',onAction:()=>setResults(old=>[...old,'ordinary'])}))})}`
 

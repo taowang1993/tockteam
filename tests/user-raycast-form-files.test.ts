@@ -10,6 +10,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastFilePickerOptions } from '../src/user-raycast-files.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
 const react = pathToFileURL(require.resolve('react')).href
@@ -18,16 +19,35 @@ const api = await import('../src/trusted-raycast-compat-api.ts').finally(() => h
 const owner = { webContentsId: 17 }, artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 async function fixture(t: TestContext, body: string, options: { chooseFiles?: (owner: Readonly<{ webContentsId: number }>, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal) => Promise<readonly string[] | null> } = {}) {
   assert.equal(typeof (api.Form as unknown as { FilePicker?: unknown }).FilePicker, 'function', 'Public Form.FilePicker is missing')
+  const childObserver = observeSpawnedChildren(t)
+  const retirements: CapturedChildRetirement[] = []
   const root = mkdtempSync(join(tmpdir(), 'tockteam-form-files-')), source = join(root, 'source'), runtime = join(root, 'runtime')
+  t.diagnostic(`Owned fixture root: ${root}`)
   mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'offline-file-fields', title: 'Offline File Fields', commands: [{ name: 'edit', mode: 'view' }] }))
   writeFileSync(join(source, 'edit.js'), `const React=require('react');const{Form,Action,ActionPanel,List}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};if(typeof Form.FilePicker!=='function')throw Error('Public Form.FilePicker is missing');${body}`)
-  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ ...options, install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
-  t.after(async () => { try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned file-field groups: ${pids.join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    try {
+      await manager.close()
+      for (const retirement of retirements) retirement.assertRetired({ group: true })
+      t.diagnostic(`Stopped owned file-field groups: ${retirements.map(retirement => retirement.pid).join(', ')}`)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
   await buildUserRaycast(runtime)
   const chosen = install.prepare(source, 'edit'); install.approve(chosen.digest); install.enable()
-  const open = async () => { await manager.close(); messages.length = 0; errors.length = 0; const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening }
+  const open = async () => {
+    await manager.close()
+    messages.length = 0
+    errors.length = 0
+    const opening = manager.start(owner)
+    const pid = manager.childPid
+    try { await opening }
+    finally { retirements.push(childObserver.capture(pid)) }
+  }
   await open()
   const latest = () => messages.filter(message => message.root).at(-1)!
   const nodes = (type: string): any[] => { const found: any[] = []; const walk = (node: any): void => { if (!node || typeof node === 'string') return; if (node.type === type) found.push(node); for (const child of node.children) walk(child) }; walk(latest().root); return found }

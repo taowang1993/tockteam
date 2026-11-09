@@ -7,20 +7,37 @@ import { test, type TestContext } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 17 }
 async function fixture(t: TestContext, code: string, mode = 'no-view') {
+  const childObserver = observeSpawnedChildren(t)
+  const retirements: CapturedChildRetirement[] = []
   const root = mkdtempSync(join(tmpdir(), 'tockteam-metadata-runtime-')), source = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
+  t.diagnostic(`Owned fixture root: ${root}`)
   mkdirSync(source)
   const manifest = JSON.stringify({ name: 'metadata-fixture', title: 'Metadata Fixture', commands: [{ name: 'run', mode, subtitle: 'Manifest Default' }, { name: 'other', mode: 'view', subtitle: 'Other Default' }] })
   writeFileSync(join(source, 'package.json'), manifest); writeFileSync(join(source, 'other.js'), 'exports.default=function Other(){}')
   writeFileSync(join(source, 'run.js'), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};${code}`)
-  const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = [], done = Promise.withResolvers<UserRaycastMessage>(); let nativeCalls = 0
+  const messages: UserRaycastMessage[] = [], errors: string[] = [], done = Promise.withResolvers<UserRaycastMessage>(); let nativeCalls = 0
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), copyText: () => { nativeCalls++ }, onMessage: (_owner, message) => { messages.push(message); if (message.type === 'outcome') done.resolve(message) }, onError: (_owner, error) => errors.push(error.message) })
-  t.after(async () => { try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped metadata groups: ' + pids.join(',')) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => {
+    try {
+      await manager.close()
+      for (const retirement of retirements) retirement.assertRetired({ group: true })
+      t.diagnostic('Stopped metadata groups: ' + retirements.map(retirement => retirement.pid).join(','))
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
   await buildUserRaycast(runtime)
   const selected = install.prepare(source, 'run'); install.approve(selected.digest); install.enable()
-  const open = async () => { const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening }
+  const open = async () => {
+    const opening = manager.start(owner)
+    const pid = manager.childPid
+    try { await opening }
+    finally { retirements.push(childObserver.capture(pid)) }
+  }
   return { root, source, install, manager, selected, messages, errors, open, outcome: done.promise, nativeCalls: () => nativeCalls, manifest }
 }
 
