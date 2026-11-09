@@ -1,0 +1,83 @@
+{
+  "head": "989b55a78c3a57859fab1effec9298d82b462877",
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "gates": {
+    "minimumMedianPairedValidationSavingsMs": 10,
+    "requireBothValidationPairsFaster": true,
+    "eachPassLiveWindowMs": 500,
+    "discoveryYielding": true,
+    "fourDistinctOwnedColdLaunches": true,
+    "minimumHostFreeBeforeLaunchBytes": 4563402752,
+    "hostWaitSeconds": 150,
+    "restoreAdmission": {
+      "minimumAvailableBytes": 5637144576,
+      "readings": 16,
+      "intervalMs": 5000
+    },
+    "maxAdmissionRetries": 2,
+    "recoveryDelayMs": 20000
+  },
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/fixture-setup.json",
+    "bytes": 7120,
+    "sha256": "9bf38ef8b2cdc160200e3cd1d65c0a6a753991e796fe59543a64b0f83913bc10",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541954348",
+      "uid": "501",
+      "mode": "33152",
+      "size": "7120",
+      "mtimeNs": "1794181675405564522",
+      "ctimeNs": "1794181675405564522"
+    }
+  },
+  "modules": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/restore-modules.json",
+    "bytes": 170177,
+    "sha256": "4784d6f8bb7b67880167045d24910abf7da321010a67963def8d66a6e1ba67d6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541954362",
+      "uid": "501",
+      "mode": "33152",
+      "size": "170177",
+      "mtimeNs": "1794181705940104807",
+      "ctimeNs": "1794181705940104807"
+    }
+  },
+  "baseline": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/result.json",
+    "bytes": 3180,
+    "sha256": "37a1743ff3ccb1ea7a782ebe5a2e6a43927c883d1c3e92ab9f3b296f89999dd6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "540702972",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3180",
+      "mtimeNs": "1794171722554133481",
+      "ctimeNs": "1794171722554133481"
+    }
+  },
+  "candidate": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/result.json",
+    "bytes": 3101,
+    "sha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "541466486",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3101",
+      "mtimeNs": "1794176420883272760",
+      "ctimeNs": "1794176420883272760"
+    }
+  },
+  "historicalWireDigest": "ad7c9c6b502b1470b9d1a5e46734044d217c48397a3e91a9897e232a1e870aca",
+  "authority": "User October 26 main-display approval for own inactive Electron only"
+}

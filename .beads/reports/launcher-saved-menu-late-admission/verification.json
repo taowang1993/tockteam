@@ -1,0 +1,191 @@
+{
+  "scope": "Late resource admission and one bounded retry before signed AppKit restore",
+  "baseline": "24cd1e1f",
+  "candidate": "5f4d5be5",
+  "acceptedFreshObservations": 0,
+  "candidateLaunched": false,
+  "originalInAppFloorBytes": 4294967296,
+  "lateReserve": {
+    "minimumAvailableBytes": 5637144576,
+    "readings": 16,
+    "intervalMs": 5000
+  },
+  "retries": {
+    "sameArm": 1,
+    "fullComparison": 2,
+    "delayMs": 20000,
+    "cleanRetryObserved": true
+  },
+  "runs": [
+    {
+      "role": "baseline",
+      "attempt": 1,
+      "preRestoreRefusal": true,
+      "retiredIdentities": 97,
+      "readings": 16,
+      "minimumBytes": 2663596032,
+      "maximumBytes": 5185667072,
+      "atOrAboveOriginalFloor": 2,
+      "privateReceipts": {
+        "app": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-1/app.json",
+          "bytes": 34047,
+          "sha256": "d96e58ea2b28ae6e61b3afe60319939150530bfddafb429b24de1771273635ef"
+        },
+        "supervisor": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-1/supervisor.json",
+          "bytes": 51801,
+          "sha256": "4af16303572acc4c8685d708d701684f08f4a0a45c7481008111c4666caf7a52"
+        },
+        "scope": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-1/scope.json",
+          "bytes": 63316,
+          "sha256": "a67ede03db7df2f97e9a5624bf96387675c1ebba0138e4a7898d28de28060c00"
+        },
+        "retirement": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-1/retirement.json",
+          "bytes": 428,
+          "sha256": "2b04351d49e14aca920ccf5af245a5b1c33f91b67e4dd5c3cc175f8926971258"
+        },
+        "admission": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-1/admission-refusal.json",
+          "bytes": 10208,
+          "sha256": "a43115ee8c6c7b7e5d3501c96ff081b307d1db36acbc519a1b15aa7a74312f34"
+        }
+      }
+    },
+    {
+      "role": "baseline",
+      "attempt": 2,
+      "preRestoreRefusal": true,
+      "retiredIdentities": 100,
+      "readings": 16,
+      "minimumBytes": 2594144256,
+      "maximumBytes": 4951949312,
+      "atOrAboveOriginalFloor": 8,
+      "privateReceipts": {
+        "app": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-2/app.json",
+          "bytes": 36337,
+          "sha256": "77617b6ff5168c944e1bf4e7d83cd40483c20672d494873455e161d6de5a20bf"
+        },
+        "supervisor": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-2/supervisor.json",
+          "bytes": 49186,
+          "sha256": "c9ccfd5412650454ffed9bea0f98e8b3211e12ac26650a66d1b08dd66a7d8792"
+        },
+        "scope": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-2/scope.json",
+          "bytes": 63316,
+          "sha256": "6af18febce7c37d8a961648b43ca87c4139108f190cfdc57b1b196bf22bbc35e"
+        },
+        "retirement": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-2/retirement.json",
+          "bytes": 429,
+          "sha256": "3395d123ba3d0f07a7d9e302716084a4cb9147011690e0304c78a3bd882a6b40"
+        },
+        "admission": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/01-baseline-attempt-2/admission-refusal.json",
+          "bytes": 10035,
+          "sha256": "6c5a7a6cf822fe68948f5a1680f1937f7affe401edd6ebb08e2897206c660890"
+        }
+      }
+    }
+  ],
+  "rootsVerifiedAbsent": [
+    "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-7e6ca134-77f2-4c65-b23d-3b279ed3fc0f.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/tockteam-user-raycast-roster-8a0cf4ee-b71c-4f66-b29f-208423ceeff2.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/tockteam-user-raycast-roster-5e2b313d-c751-46d5-bc38-8a0bf428e0f2.noindex",
+    "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-ytZKzO",
+    "/private/tmp/raycast-packaged-desktop.noindex-eRqH8E",
+    "/Users/taowang/projects/tockteam/.cache/raycast-overlap-supervision.noindex-shK55S",
+    "/private/tmp/raycast-packaged-desktop.noindex-YLfZvd"
+  ],
+  "archived": {
+    "fixture-setup.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/fixture-setup.json",
+      "bytes": 7120,
+      "sha256": "9bf38ef8b2cdc160200e3cd1d65c0a6a753991e796fe59543a64b0f83913bc10"
+    },
+    "plan.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/plan.json",
+      "bytes": 2661,
+      "sha256": "5a0626ea4b43c859bacbd9c61eab96f4cae041e25104b8d735a9180f3d93d820"
+    },
+    "paired-result.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/runs/paired-result.json",
+      "bytes": 28009,
+      "sha256": "3ed5ddbb2707c832b2155cd2af6cc9f9c35efd9171a1698fdd383a211ad3c72d"
+    }
+  },
+  "privateSetupResources": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/setup-resources.json",
+    "bytes": 73578,
+    "sha256": "ace38384ed57602c4db7342bbd6cb5fe3d3728a6939aa61868c428a4c20ef24c"
+  },
+  "privateRosterInventory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/roster-inventory.json",
+    "bytes": 7026831,
+    "sha256": "5b77eb6cd8cf41349ed5886eee518ceeed6b0e065bc7f34633eebcdbe9402496"
+  },
+  "moduleReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/restore-modules.json",
+    "bytes": 170177,
+    "sha256": "4784d6f8bb7b67880167045d24910abf7da321010a67963def8d66a6e1ba67d6"
+  },
+  "moduleInputsPerBuild": 124,
+  "helpers": {
+    "proof-observation.mjs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/proof-observation.mjs",
+      "bytes": 4291,
+      "sha256": "82b98f1bd3f3b8641e23406dd9044aaf51cbd764f2fb3bf1a595439c8a09b578"
+    },
+    "proof-observation.test.mjs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/proof-observation.test.mjs",
+      "bytes": 1902,
+      "sha256": "0fc1c49e9e97cdb95a7925bfa593a2343410a7eb51c6498d61791e4f1e08383a"
+    },
+    "late-admission.test.mjs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/late-admission.test.mjs",
+      "bytes": 5947,
+      "sha256": "9fc0e46f566bc70d9b48995b55a4bfc15c3bfc05e11265572c2270267a4df493"
+    },
+    "run-pair.mjs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/run-pair.mjs",
+      "bytes": 23240,
+      "sha256": "3d695f4b59d21f07a3754ccaf6cc918240308aaa6fb6114acaee5b49b5af31e6"
+    },
+    "restore-entry.mjs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/restore-entry.mjs",
+      "bytes": 10892,
+      "sha256": "095fd2103a5872306ae5f2975fa2b3703d00a542dcb915f5fd94f2bd563a9af1"
+    }
+  },
+  "checks": {
+    "red": {
+      "passed": 0,
+      "failed": 1,
+      "reason": "5 GiB reading admitted before the added reserve"
+    },
+    "green": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "completedSessions": {
+    "fixture": {
+      "id": 93191,
+      "exitCode": 0
+    },
+    "modules": {
+      "id": 77790,
+      "exitCode": 0
+    },
+    "comparison": {
+      "id": 38310,
+      "exitCode": 1
+    }
+  },
+  "appAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}
