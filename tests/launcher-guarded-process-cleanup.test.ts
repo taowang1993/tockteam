@@ -6,6 +6,7 @@ import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import type { ProofProcessRow } from '../scripts/trusted-raycast-focus-proof-client.ts'
 import { hasOwnedChildRetired, trackOwnedChild } from '../src/user-raycast-process.ts'
 
 class FixtureChild extends EventEmitter {
@@ -147,5 +148,82 @@ test('guarded Mac startup failure retires the exact app without using its closed
     } finally {
       descendants.clear()
     }
+  })
+
+  // @ts-expect-error JavaScript harness helper is directly exercised here.
+  const { createInstalledFirstUseProcessEvidence } = await import('../scripts/launcher-installed-smoke.mjs')
+  const profile = '/fixture-profile'
+  const foreign = 45125
+  const rows = new Map<number, ProofProcessRow>()
+  let snapshotReads = 0
+  const snapshot = async () => { snapshotReads++; return [...rows.values()] }
+  const app = `${profile}/TockTeam Desktop`
+  const helper = `${profile}/command-child`
+
+  function startInstalledChild() {
+    child = new FixtureChild()
+    processSignals.length = 0
+    const owned = trackOwnedChild(child as unknown as ChildProcess, { detached: true })
+    descendants.set(child.pid, `${child.pid} ${process.pid} ${child.pid} ${ownerUid} ${birth} 10`)
+    descendants.set(orphan, `${orphan} ${child.pid} ${orphan} ${ownerUid} ${birth} 11`)
+    rows.set(child.pid, { pid: child.pid, ppid: process.pid, pgid: child.pid, command: app })
+    rows.set(orphan, { pid: orphan, ppid: child.pid, pgid: orphan, command: helper })
+    return owned
+  }
+
+  await t.test('installed first-use reports reused and marker-only processes without signaling them', async () => {
+    const owned = startInstalledChild()
+    const evidence = await createInstalledFirstUseProcessEvidence(owned, [], [profile], snapshot)
+    child.close(0)
+    descendants.clear(); rows.clear()
+    await stopTrackedChild(owned)
+    const replacement = 'Mon Nov 9 18:16:01 2026'
+    descendants.set(orphan, `${orphan} 1 ${orphan} ${ownerUid} ${replacement} 12`)
+    descendants.set(foreign, `${foreign} 1 ${foreign} ${ownerUid} ${replacement} 13`)
+    rows.set(orphan, { pid: orphan, ppid: 1, pgid: orphan, command: helper })
+    rows.set(foreign, { pid: foreign, ppid: 1, pgid: foreign, command: `unrelated ${profile}` })
+    try {
+      await assert.rejects(evidence.cleanup(), (error: Error) => {
+        assert.match(error.message, /owned installed processes remain/u)
+        assert.doesNotMatch(error.message, /fixture-profile/u)
+        return true
+      })
+      assert.deepEqual(processSignals, [])
+      assert.deepEqual(child.signals, [])
+    } finally { descendants.clear(); rows.clear() }
+    const receipt = await evidence.cleanup()
+    assert.deepEqual(receipt, { rootPid: child.pid, observedPids: [child.pid, orphan], residuePids: [] })
+    const completedQueries = snapshotReads
+    assert.strictEqual(await evidence.cleanup(), receipt)
+    assert.equal(snapshotReads, completedQueries)
+  })
+
+  await t.test('installed first-use retains a detached descendant that survives the app exit', async () => {
+    const owned = startInstalledChild()
+    const evidence = await createInstalledFirstUseProcessEvidence(owned, [], [profile], snapshot)
+    child.close(0)
+    descendants.delete(child.pid); rows.delete(child.pid)
+    descendants.set(orphan, `${orphan} 1 ${orphan} ${ownerUid} ${birth} 11`)
+    rows.set(orphan, { pid: orphan, ppid: 1, pgid: orphan, command: helper })
+    try {
+      await stopTrackedChild(owned)
+      if (!descendants.has(orphan)) rows.delete(orphan)
+      await assert.doesNotReject(evidence.cleanup())
+      assert.deepEqual(processSignals, [[orphan, 'SIGTERM']])
+      assert.deepEqual(child.signals, [])
+    } finally { descendants.clear(); rows.clear() }
+  })
+
+  await t.test('an empty final scan cannot substitute for verified first-use process retirement', async () => {
+    const owned = startInstalledChild()
+    const evidence = await createInstalledFirstUseProcessEvidence(owned, [], [profile], snapshot)
+    child.close(0)
+    descendants.clear(); rows.clear()
+    const readsBeforeCleanup = snapshotReads
+    await assert.rejects(evidence.cleanup(), /process retirement was not verified/u)
+    assert.equal(snapshotReads, readsBeforeCleanup)
+    assert.deepEqual(processSignals, [])
+    await stopTrackedChild(owned)
+    assert.deepEqual((await evidence.cleanup()).residuePids, [])
   })
 })

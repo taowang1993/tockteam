@@ -42,6 +42,7 @@ export {
 } from './windows-portable-archive.mjs'
 import { assertOwnedProcessGone } from './process-cleanup.mjs'
 import { findFocusProofResidue, focusProofDescendants, readFocusProofProcessSnapshot } from './trusted-raycast-focus-proof-client.ts'
+import { hasOwnedChildRetired, observeOwnedChild } from './trusted-raycast-process.mjs'
 import { LAUNCHER_INSTALLED_FIRST_USE_FLAG } from '../src/launcher-proof-mode.ts'
 import { waitForTrustedProofPage } from './trusted-raycast-proof-pages.ts'
 import { admitTrustedRaycastArtifact } from '../src/trusted-raycast-artifact-admission.ts'
@@ -328,6 +329,48 @@ async function installedSession(executable, userData, inventory, target, options
   }
 }
 
+export async function createInstalledFirstUseProcessEvidence(child, processBaseline, pathMarkers, readSnapshot = readFocusProofProcessSnapshot) {
+  const rootPid = child.pid
+  const observedProcesses = new Map()
+  let samplingError, sampling, cleaned
+  const running = () => child.exitCode === null && child.signalCode === null
+  const captureProcesses = async () => {
+    if (!running()) return
+    try {
+      await observeOwnedChild(child)
+      if (!running()) return
+      const snapshot = await readSnapshot()
+      if (!running()) return
+      for (const row of focusProofDescendants(snapshot, rootPid)) observedProcesses.set(row.pid, row)
+      for (const row of snapshot) if (pathMarkers.some(marker => row.command.includes(marker))) observedProcesses.set(row.pid, row)
+    } catch (error) {
+      samplingError ??= error
+    }
+  }
+  const observe = () => sampling ??= captureProcesses().finally(() => { sampling = undefined })
+  const sampler = setInterval(observe, 100)
+  sampler.unref()
+  await observe()
+  return {
+    observe,
+    async cleanup() {
+      if (cleaned !== undefined) return cleaned
+      clearInterval(sampler)
+      await sampling
+      if (!Number.isSafeInteger(rootPid) || rootPid <= 0) throw new Error('installed first-use proof has no root PID')
+      if (!hasOwnedChildRetired(child, { group: true })) throw new Error('installed first-use process retirement was not verified')
+      if (samplingError !== undefined) throw new Error(`installed process sampling failed: ${samplingError instanceof Error ? samplingError.message : String(samplingError)}`)
+      // This scan is diagnostic. The retained child owner supplies all signal authority.
+      const residue = findFocusProofResidue(processBaseline, await readSnapshot(), {
+        gatePgid: rootPid, markers: pathMarkers, observedDescendants: [...observedProcesses.values()],
+      })
+      if (residue.length) throw new Error(`owned installed processes remain or ownership is unknown (PIDs ${residue.map(row => row.pid).join(', ')})`)
+      cleaned = Object.freeze({ observedPids: [...observedProcesses.keys()].sort((left, right) => left - right), residuePids: [], rootPid })
+      return cleaned
+    },
+  }
+}
+
 async function installedFirstUseSession(executable, userData, inventory, options = {}) {
   const port = await freePort()
   const processBaseline = await readFocusProofProcessSnapshot()
@@ -340,60 +383,8 @@ async function installedFirstUseSession(executable, userData, inventory, options
   )
   let browser
   let browserErrors
-  const observedProcesses = new Map()
   const pathMarkers = [userData, options.installRoot].filter(marker => typeof marker === 'string' && marker !== '')
-  let samplingError
-  let sampling = Promise.resolve()
-  const captureProcesses = async () => {
-    try {
-      const snapshot = await readFocusProofProcessSnapshot()
-      for (const row of [...focusProofDescendants(snapshot, launched.child.pid), ...snapshot.filter(row => pathMarkers.some(marker => row.command.includes(marker)))]) observedProcesses.set(row.pid, row)
-    } catch (error) {
-      samplingError ??= error
-    }
-  }
-  const sampler = setInterval(() => { sampling = sampling.then(captureProcesses) }, 100)
-  sampler.unref()
-  await captureProcesses()
-  const processEvidence = {
-    cleaned: undefined,
-    async cleanup() {
-      if (this.cleaned !== undefined) return this.cleaned
-      clearInterval(sampler)
-      await sampling
-      await captureProcesses()
-      const rootPid = launched.child.pid
-      if (!Number.isSafeInteger(rootPid) || rootPid <= 0) throw new Error('installed first-use proof has no root PID')
-      const markers = pathMarkers
-      const matches = snapshot => findFocusProofResidue(processBaseline, snapshot, { gatePgid: rootPid, markers, observedDescendants: [...observedProcesses.values()] })
-      const killOwned = async (signal, snapshot) => {
-        const residue = matches(snapshot)
-        const groups = new Set()
-        for (const row of residue) {
-          const observed = observedProcesses.get(row.pid)
-          if (observed?.command !== row.command) continue
-          if (row.pgid === row.pid) groups.add(row.pid)
-          else {
-            try { process.kill(row.pid, signal) } catch {}
-          }
-        }
-        for (const pgid of groups) { try { process.kill(-pgid, signal) } catch {} }
-      }
-      let snapshot = await readFocusProofProcessSnapshot()
-      for (const signal of ['SIGTERM', 'SIGKILL']) {
-        const residue = matches(snapshot)
-        if (residue.length === 0) break
-        await killOwned(signal, snapshot)
-        await new Promise(resolve => setTimeout(resolve, 300))
-        snapshot = await readFocusProofProcessSnapshot()
-      }
-      const residue = matches(snapshot)
-      if (samplingError !== undefined) throw new Error(`installed process sampling failed: ${samplingError instanceof Error ? samplingError.message : String(samplingError)}`)
-      if (residue.length) throw new Error(`owned installed processes remain: ${residue.map(row => `${row.pid}:${row.command}`).join('; ')}`)
-      this.cleaned = Object.freeze({ observedPids: [...observedProcesses.keys()].sort((left, right) => left - right), residuePids: [], rootPid })
-      return this.cleaned
-    },
-  }
+  const processEvidence = await createInstalledFirstUseProcessEvidence(launched.child, processBaseline, pathMarkers)
   try {
     assert.ok(launched.focus !== undefined, 'installed first-use proof must authenticate inherited focus IPC')
     assert.ok(launched.child.pid !== undefined, 'installed first-use proof must expose a root PID')
@@ -461,6 +452,7 @@ async function installedFirstUseSession(executable, userData, inventory, options
 
 async function closeInstalledSession(session, executable = undefined, installRoot = undefined) {
   const errors = []
+  try { if (session.processEvidence !== undefined) await session.processEvidence.observe() } catch (error) { errors.push(error) }
   try { session.browserErrors?.beginShutdown() } catch (error) { errors.push(error) }
   try { if (session.launched.focus !== undefined && !session.launched.focus.closed) await session.launched.focus.shutdownAndWait() } catch (error) { errors.push(error) }
   try { session.launched.launcher.close() } catch (error) { errors.push(error) }
