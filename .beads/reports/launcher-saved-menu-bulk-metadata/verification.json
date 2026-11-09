@@ -1,0 +1,123 @@
+{
+  "source": "8ea5f28eaf943ec7e0e0299410a84a34c7f4ee8f",
+  "session": 67005,
+  "terminalCode": 0,
+  "fixture": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-bulk-metadata.noindex-bPsd69/tockteam-user-raycast-roster-bfc35bad-30cb-4d1a-80d4-352bb778b708.noindex",
+    "totals": {
+      "files": 16384,
+      "directories": 387,
+      "bytes": 4100352,
+      "symlinks": 0
+    },
+    "sha256": "905227704490c0d63442a979d976c044ab0430a1f6f49c3f22bb8e65dfff1ae1"
+  },
+  "timing": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-bulk-metadata.noindex-bPsd69/timing.jsonl",
+    "bytes": 6635,
+    "sha256": "f9ea9c58b06b988e6ad7f90a52a3e018c600346eb4dd7050d24084f578268ca9"
+  },
+  "run": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-bulk-metadata.noindex-bPsd69/result.json",
+    "bytes": 782,
+    "sha256": "c97a447428cab6d003716758ae90689391850170acf066544b8452be3cc87476"
+  },
+  "retirement": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-bulk-metadata.noindex-bPsd69/retirement.json",
+    "bytes": 244,
+    "sha256": "a5acf19676e1bf983b8313cfdaf3fd0ac4f776e0ada52abf03d8666616cc7aca"
+  },
+  "comparisons": [
+    {
+      "group": "flat 1",
+      "arm": "path",
+      "medianWallMs": 7.310475,
+      "medianCpuMs": 7.3125,
+      "medianPairedSavingsMs": 0
+    },
+    {
+      "group": "flat 1",
+      "arm": "relative",
+      "medianWallMs": 5.977729999999999,
+      "medianCpuMs": 5.971,
+      "medianPairedSavingsMs": 1.3812900000000004
+    },
+    {
+      "group": "flat 1",
+      "arm": "bulk",
+      "medianWallMs": 4.2457899999999995,
+      "medianCpuMs": 4.2435,
+      "medianPairedSavingsMs": 3.02281
+    },
+    {
+      "group": "flat 4",
+      "arm": "path",
+      "medianWallMs": 3.36679,
+      "medianCpuMs": 12.6905,
+      "medianPairedSavingsMs": 0
+    },
+    {
+      "group": "flat 4",
+      "arm": "relative",
+      "medianWallMs": 3.51821,
+      "medianCpuMs": 13.1345,
+      "medianPairedSavingsMs": -0.15725500000000014
+    },
+    {
+      "group": "flat 4",
+      "arm": "bulk",
+      "medianWallMs": 2.7590399999999997,
+      "medianCpuMs": 10.059000000000001,
+      "medianPairedSavingsMs": 0.6011450000000003
+    },
+    {
+      "group": "split 1",
+      "arm": "path",
+      "medianWallMs": 7.39227,
+      "medianCpuMs": 7.394,
+      "medianPairedSavingsMs": 0
+    },
+    {
+      "group": "split 1",
+      "arm": "relative",
+      "medianWallMs": 6.77092,
+      "medianCpuMs": 6.7684999999999995,
+      "medianPairedSavingsMs": 0.6289850000000001
+    },
+    {
+      "group": "split 1",
+      "arm": "bulk",
+      "medianWallMs": 5.422835,
+      "medianCpuMs": 5.42,
+      "medianPairedSavingsMs": 2.0280650000000002
+    },
+    {
+      "group": "split 4",
+      "arm": "path",
+      "medianWallMs": 3.42948,
+      "medianCpuMs": 12.8795,
+      "medianPairedSavingsMs": 0
+    },
+    {
+      "group": "split 4",
+      "arm": "relative",
+      "medianWallMs": 4.167895,
+      "medianCpuMs": 15.343,
+      "medianPairedSavingsMs": -0.7537500000000001
+    },
+    {
+      "group": "split 4",
+      "arm": "bulk",
+      "medianWallMs": 3.2734750000000004,
+      "medianCpuMs": 11.690999999999999,
+      "medianPairedSavingsMs": 0.1402549999999998
+    }
+  ],
+  "sourceProbe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-menu-bulk-metadata.noindex-bPsd69/metadata-probe.cc",
+    "bytes": 10029,
+    "sha256": "7ad72918e65523df239a1661b0a8ddb7e780d3485768d7623ef9dc4f3d37a5b5"
+  },
+  "timedPasses": 72,
+  "advancedToProduct": false
+}
