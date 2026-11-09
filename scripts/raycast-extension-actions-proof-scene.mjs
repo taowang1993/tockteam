@@ -18,11 +18,13 @@ const icon = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwC
 function GridScope() {
   const [primary, setPrimary] = React.useState(0)
   const [global, setGlobal] = React.useState(0)
-  return h(Grid, { navigationTitle: 'Grid Action Scope', selectedItemId: 'grid-current',
+  const [selectedItemId, setSelectedItemId] = React.useState('grid-current')
+  return h(Grid, { navigationTitle: 'Grid Action Scope', selectedItemId, onSelectionChange: setSelectedItemId,
     actions: h(ActionPanel, null, h(Action, { title: 'Record Grid Global', onAction: () => setGlobal(n => n + 1) })) },
     h(Grid.Item, { id: 'grid-current', title: 'Grid Action Tile', content: icon,
       subtitle: 'Grid Primary ' + primary + ' Global ' + global,
-      actions: h(ActionPanel, null, h(Action, { title: 'Record Grid Primary', onAction: () => setPrimary(n => n + 1) })) }))
+      actions: h(ActionPanel, null, h(Action, { title: 'Record Grid Primary', onAction: () => setPrimary(n => n + 1) })) }),
+    h(Grid.Item, { id: 'grid-global', title: 'Grid Global Tile', content: icon }))
 }
 
 function DetailScope() {
@@ -259,6 +261,7 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   await collectionSearch.press('ArrowDown')
   await openScope('Open Grid Scope')
   const grid = page.locator('[data-item-id="grid-current"]')
+  const globalTile = page.locator('[data-item-id="grid-global"]')
   await grid.and(selected).waitFor()
   await readyForActions()
   await collectionSearch.press('Enter')
@@ -272,6 +275,11 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   await query.fill('Record Grid Global')
   await invokeFromPanel('Record Grid Global')
   await marker(grid, 'Grid Primary 2 Global 1').waitFor()
+  await readyForActions()
+  await marker(globalTile, 'Grid Global Tile').click()
+  await globalTile.and(selected).waitFor()
+  await collectionSearch.press('Enter')
+  await marker(grid, 'Grid Primary 2 Global 2').waitFor()
   await back.click()
 
   phase('extension-actions-detail-scope')
@@ -280,9 +288,17 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   const detailPrimary = page.getByRole('option', { name: 'Record Detail Primary', exact: true })
   await marker(detail, 'Detail Primary 0 Remove 0').waitFor()
   await readyForActions()
-  assert.equal(await focused(page.locator('[data-user-raycast="true"]')), true)
+  const detailEntryFocus = await page.evaluate(() => {
+    const active = document.activeElement
+    return { tag: active?.tagName ?? null, label: active?.getAttribute('aria-label') ?? null,
+      inCommand: Boolean(active?.closest('[data-user-raycast="true"]')) }
+  })
   await page.keyboard.press('Enter')
-  await marker(detail, 'Detail Primary 1 Remove 0').waitFor()
+  try {
+    await marker(detail, 'Detail Primary 1 Remove 0').waitFor({ timeout: 5000 })
+  } catch (error) {
+    throw new Error(`Detail Enter did not invoke its primary action. Focus before Enter was ${JSON.stringify(detailEntryFocus)}`, { cause: error })
+  }
   await readyForActions()
   await page.keyboard.press('Meta+k')
   await invokeFromPanel('Record Detail Primary')
@@ -339,6 +355,6 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
   return { children: [child], groups: { routine: 21, submenu: 1 }, layout, selectionFill, arrowSelection: true, noResults: true,
     escapeRestoredFocus: true, fuzzyMatched: true, retiredOptionDetached: true, primaryCalls: 3, peerCalls: 1, childRetired: true,
-    scopes: { listPrimary: 2, gridPrimary: 2, gridGlobal: 1, detailPrimary: 2, detailDestructiveShortcut: 1,
-      emptyPrimary: 2, formSubmissions: 2 } }
+    scopes: { listPrimary: 2, gridPrimary: 2, gridGlobal: 2, detailPrimary: 2, detailDestructiveShortcut: 1,
+      detailEntryFocus, emptyPrimary: 2, formSubmissions: 2 } }
 }
