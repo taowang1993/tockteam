@@ -67,6 +67,26 @@ async function measurePanel(panel) {
   return layout
 }
 
+export async function verifyExtensionActionSelectionFill(panel) {
+  const search = panel.getByRole('combobox', { name: 'Search Actions', exact: true })
+  const options = panel.getByRole('option')
+  const read = () => options.evaluateAll(rows => rows.slice(0, 3).map(row => ({
+    selected: row.getAttribute('aria-selected') === 'true',
+    fill: getComputedStyle(row).backgroundColor,
+  })))
+  const before = await read()
+  await search.press('ArrowDown')
+  const after = await read()
+  assert.deepEqual(before.map(row => row.selected), [true, false, false])
+  assert.deepEqual(after.map(row => row.selected), [false, true, false])
+  const [selected, ordinary, neighbor] = before.map(row => row.fill)
+  assert.notEqual(selected, 'rgba(0, 0, 0, 0)', 'The selected action must have a visible fill')
+  assert.equal(ordinary, neighbor, 'Both unselected actions must have the same fill')
+  assert.notEqual(selected, ordinary, 'The keyboard-selected action must have a different fill from its neighbors')
+  assert.deepEqual(after.map(row => row.fill), [ordinary, selected, neighbor], 'The highlight must move and clear its previous row')
+  return { before, after }
+}
+
 export async function runExtensionActionsProof(page, { fixtures, phase, shot, activeChildren }) {
   const { fixture, identity } = fixtures
   const launcherSearch = page.locator('#launcher-search')
@@ -107,7 +127,7 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   assert.equal(await group('Peer Tools').count(), 0)
   assert.equal(await options.count(), 22)
   await expectActiveOption('Routine Action 01')
-  await query.press('ArrowDown')
+  const selectionFill = await verifyExtensionActionSelectionFill(panel)
   await expectActiveOption('Routine Action 02')
   const layout = await measurePanel(panel)
   await shot('packaged-extension-actions-groups.png')
@@ -167,6 +187,6 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   await panel.waitFor({ state: 'hidden' })
   await waitFor(activeChildren, children => children.length === 0, 15000)
   assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
-  return { children: [child], groups: { routine: 21, submenu: 1 }, layout, arrowSelection: true, noResults: true,
+  return { children: [child], groups: { routine: 21, submenu: 1 }, layout, selectionFill, arrowSelection: true, noResults: true,
     escapeRestoredFocus: true, fuzzyMatched: true, retiredOptionDetached: true, primaryCalls: 1, peerCalls: 1, childRetired: true }
 }

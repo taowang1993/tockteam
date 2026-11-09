@@ -57,7 +57,8 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     selected = controls[index]?.dataset.userRaycastAction ?? ''
     for (const control of controls) {
       const current = control.dataset.userRaycastAction === selected
-      control.setAttribute('aria-selected', String(current)); control.classList.toggle('bg-accent', current)
+      control.setAttribute('aria-selected', String(current))
+      control.style.backgroundColor = current ? 'var(--dsw-alias-bg-layer-3, color-mix(in srgb, CanvasText 16%, Canvas))' : ''
       if (current) { search.setAttribute('aria-activedescendant', control.id); control.scrollIntoView?.({ block: 'nearest' }) }
     }
     if (!selected) search.removeAttribute('aria-activedescendant')
