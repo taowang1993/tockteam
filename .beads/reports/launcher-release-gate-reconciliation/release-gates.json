@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "auditedCheckout": "baf13cf599d4f3c6b0dc738be609349954edecf1",
+  "scope": {
+    "reference": {
+      "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+      "sdkVersion": "2.0.3",
+      "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+      "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+      "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+    },
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": [
+      "No registration or takeover of raycast:// or com.raycast://; provider sign-ins requiring those claims remain incompatible",
+      "Raycast-only AI/browser/window services, non-PKCE proxy and tool/AI entry points remain unsupported",
+      "Windows/Linux unavailable until separately evidenced; no universal Store guarantee"
+    ]
+  },
+  "approvedExtraControlsRetained": true,
+  "auditedGroup": "final-product-gates",
+  "gates": [
+    {
+      "index": 126,
+      "clause": "current existing-three plus at least ten pinned-command matrix",
+      "state": "verified-on-earlier-signed-build",
+      "proof": [
+        "matrixReport",
+        "matrixViews",
+        "matrixGuards",
+        "matrixColorPicker",
+        "bundledCommands"
+      ],
+      "open": "The exact approved test-data matrix on the eventual final signed product"
+    },
+    {
+      "index": 127,
+      "clause": "boot/render/action/effect recorded separately",
+      "state": "separate-outcomes-recorded",
+      "proof": [
+        "matrixReport",
+        "bundledReport",
+        "currentInstalledApp"
+      ],
+      "open": "Live providers and physical macOS effects"
+    },
+    {
+      "index": 128,
+      "clause": "full source gates and coordinated build/stage",
+      "state": "partially-verified",
+      "proof": [
+        "coordinatedSource",
+        "broaderSource",
+        "currentFocusedSource",
+        "currentBuild",
+        "currentPackage"
+      ],
+      "open": "Final coordinated source and stage acceptance within the recorded test authorization"
+    },
+    {
+      "index": 129,
+      "clause": "owned final Desktop and one installed smoke",
+      "state": "verified-for-current-guarded-smoke",
+      "proof": [
+        "currentInstalledSmoke",
+        "currentInstalledApp",
+        "currentInstalledArchive"
+      ],
+      "open": "Owned Desktop and installed acceptance on the final signed build after remaining product work"
+    },
+    {
+      "index": 130,
+      "clause": "notices/licensing/reference reconciliation and human acceptance",
+      "state": "partially-verified",
+      "proof": [
+        "currentNoticeReadback",
+        "memberIndex",
+        "manualNativeReceipt"
+      ],
+      "open": "Shipped CommonMark wording, complete scope reconciliation and remaining human acceptance"
+    }
+  ],
+  "matrix": {
+    "signedProduct": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+    "signedProofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+    "approvedBuilds": 9,
+    "approvedFiles": 142,
+    "bundledCommands": [
+      "Translate",
+      "Search Kaomoji",
+      "Can I Use"
+    ],
+    "rows": [
+      {
+        "extension": "Google Chrome",
+        "command": "Search Tabs",
+        "boot": "Opened View",
+        "render": "Fixture Tab",
+        "action": "Returned to Search",
+        "effect": "Fixture process responses and one expected fetch denial"
+      },
+      {
+        "extension": "Google Chrome",
+        "command": "Create New Window",
+        "boot": "Ready",
+        "render": "No View",
+        "action": "Requested window close and HUD",
+        "effect": "Both requests refused"
+      },
+      {
+        "extension": "Google Translate",
+        "command": "Translate",
+        "boot": "Opened View",
+        "render": "你好",
+        "action": "Entered `hello`",
+        "effect": "Fixed translation responses"
+      },
+      {
+        "extension": "Google Translate",
+        "command": "Instant Translate Copy",
+        "boot": "Ready",
+        "render": "No View",
+        "action": "Requested selected text and HUD",
+        "effect": "Both requests refused"
+      },
+      {
+        "extension": "Kill Process",
+        "command": "Kill Process",
+        "boot": "Opened View",
+        "render": "FixtureProcess",
+        "action": "Returned to Search",
+        "effect": "Fixture process-list response"
+      },
+      {
+        "extension": "VS Code Recent Projects",
+        "command": "Search Recent Projects",
+        "boot": "Opened View",
+        "render": "Fixture Project",
+        "action": "Returned to Search",
+        "effect": "Application lookup refused"
+      },
+      {
+        "extension": "Color Picker",
+        "command": "Pick Color",
+        "boot": "Ready",
+        "render": "No View",
+        "action": "Requested window close",
+        "effect": "Window close refused"
+      },
+      {
+        "extension": "Color Picker",
+        "command": "Menu Bar Color Picker",
+        "boot": "Ready",
+        "render": "Favorites in the test menu",
+        "action": "Selected #3B82F6",
+        "effect": "Clipboard request refused"
+      },
+      {
+        "extension": "Slack",
+        "command": "Open Channel",
+        "boot": "Stopped Before Ready",
+        "render": "—",
+        "action": "Requested stored credentials",
+        "effect": "Credential read refused"
+      },
+      {
+        "extension": "Notion",
+        "command": "Search Notion",
+        "boot": "Stopped Before Ready",
+        "render": "—",
+        "action": "Requested stored credentials",
+        "effect": "Credential read refused with the optional app preference blank"
+      },
+      {
+        "extension": "Spotify Player",
+        "command": "Menu Bar Player",
+        "boot": "Stopped Before Ready",
+        "render": "—",
+        "action": "Requested stored credentials",
+        "effect": "Credential read refused"
+      },
+      {
+        "extension": "Brew",
+        "command": "Services Menu Bar",
+        "boot": "Ready",
+        "render": "Homebrew Services in the test menu",
+        "action": "Selected Start for fixture-service",
+        "effect": "Fixture process call and HUD refusal"
+      }
+    ]
+  },
+  "currentSmoke": {
+    "signedProduct": "c99eb1f7",
+    "accessibleMetadataLinks": 3,
+    "protectedFiles": 16195,
+    "retiredIdentities": 148,
+    "outerFirstExit": 1,
+    "readOnlyPostflightPassed": true
+  },
+  "notices": {
+    "directByteMatches": 51,
+    "packed": 2,
+    "unpacked": 49,
+    "correction": {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "line": 156,
+      "describesImagesAsUnavailable": true
+    },
+    "schemeList": [
+      "tockteam",
+      "tocktutor"
+    ]
+  },
+  "finalAcceptanceComplete": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "pinnedLedger": {
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "bytes": 792583,
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    },
+    "memberIndex": {
+      "path": ".beads/reports/2026-11-06-raycast-current-member-reference-refresh/launcher-current-member-reference-refresh-result-01.json",
+      "bytes": 4363,
+      "sha256": "7a4d4b500875e58c5b98e96151f4db30f699b7241d8049be7b71279298766b68"
+    },
+    "matrixReport": {
+      "path": ".beads/reports/launcher-saved-menu-overlap-reviewed-matrix/report.md",
+      "bytes": 3956,
+      "sha256": "2e0fe63448d7c587edaaf9ca4cd9da9ff80653aa652a95d8074f3f9c956faec0"
+    },
+    "matrixViews": {
+      "path": ".beads/reports/launcher-saved-menu-overlap-reviewed-views/verification.json",
+      "bytes": 6091,
+      "sha256": "1c9157f1b2a3c0ae89880e3da815334d727519e333b592a1ca46558ae201542d"
+    },
+    "matrixGuards": {
+      "path": ".beads/reports/launcher-saved-menu-overlap-reviewed-guards/verification.json",
+      "bytes": 5197,
+      "sha256": "4bb9e711816c04d0892e9f650626d9cb980da4fd4cae01a10b20a54a87844ba1"
+    },
+    "matrixColorPicker": {
+      "path": ".beads/reports/launcher-saved-menu-overlap-reviewed-matrix/color-menu.json",
+      "bytes": 2878,
+      "sha256": "bc5f6f741d8e389724e3b2c171b2a2cd179dcd712f0e8ee537030ca31cfe93ba"
+    },
+    "bundledCommands": {
+      "path": ".beads/reports/launcher-saved-menu-overlap-current-installed/verification.json",
+      "bytes": 6028,
+      "sha256": "ad29bb84f9afca1a8df74b5da686b6664b1a0d204b2387b131696e44eb894b69"
+    },
+    "bundledReport": {
+      "path": ".beads/reports/launcher-saved-menu-overlap-current-installed/report.md",
+      "bytes": 3963,
+      "sha256": "2b7a06ac7e8c646da97d24f73a8ee4698abcd75f6bb0225b232218d27a13b749"
+    },
+    "coordinatedSource": {
+      "path": ".beads/reports/launcher-coordinated-source/verification.json",
+      "bytes": 88921,
+      "sha256": "1dd5486035beda267b7b5d584baa572b4b514d244458d7c42792db94b40714d9"
+    },
+    "broaderSource": {
+      "path": ".beads/reports/launcher-broader-root-verification/verification.json",
+      "bytes": 10250,
+      "sha256": "c0274a5a7c3ebca9d00f245f3d94ab935e0a7ea62279eee2de413dcbbd23f08e"
+    },
+    "currentFocusedSource": {
+      "path": ".beads/reports/launcher-saved-menu-trust-revision/report.md",
+      "bytes": 4067,
+      "sha256": "d926d88f7a1986eea02b9fd7189ae084d45b6af8aef41a2ea4bfcd75455935dd"
+    },
+    "currentBuild": {
+      "path": ".beads/reports/launcher-signed-trust-revision/evidence/package-build.json",
+      "bytes": 2782,
+      "sha256": "c1b8d799cd4692c5dc63a272b14c519d476a4b13508d430b940f1ba16ce0c72a"
+    },
+    "currentPackage": {
+      "path": ".beads/reports/launcher-signed-trust-revision/evidence/package-proof.json",
+      "bytes": 3168,
+      "sha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec"
+    },
+    "currentInstalledSmoke": {
+      "path": ".beads/reports/launcher-signed-trust-revision/evidence/verification.json",
+      "bytes": 4892,
+      "sha256": "e8087c7e5e45683a2a6ca70332b5a642e918ec5ee913e65fbb787ef127888a44"
+    },
+    "currentInstalledApp": {
+      "path": ".beads/reports/launcher-signed-trust-revision/evidence/app.json",
+      "bytes": 36283,
+      "sha256": "a20bfd72a10b4258501dbad67fb93d6a93c1dbe37967445803f9b50be21ff058"
+    },
+    "currentInstalledArchive": {
+      "path": ".beads/reports/launcher-signed-trust-revision/evidence/archive-manifest.json",
+      "bytes": 35793,
+      "sha256": "05da59fd0bcb9a3467d1725d843013a2826fd37de8444583ceb2230094b2c14e"
+    },
+    "manualNativeReceipt": {
+      "path": ".beads/reports/2026-10-29-raycast-native-interactions.json",
+      "bytes": 30656,
+      "sha256": "7f61978e2c0a2ba93ea543f7d5b5c8662c50536570c9f932ff3d66b668100759"
+    },
+    "currentNoticeReadback": {
+      "path": ".beads/reports/launcher-release-gate-reconciliation/signed-notices.json",
+      "bytes": 13726,
+      "sha256": "79c89fff2bd2e045caff896fe3ea5a709b3b1a630ef1a259c58f29769b362bd7"
+    },
+    "noticeReadbackScript": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-release-gates.noindex-nMsQ3L/read-current-notices-reviewed.mjs",
+      "bytes": 6156,
+      "sha256": "9d85669e86cdf2c3a7b64cb5812362f999f2cdbe1b244239c3ab7ff2f2baf985"
+    },
+    "remainingFullAppKitTiming": {
+      "path": ".beads/reports/launcher-saved-menu-signed-full-comparison/report.md",
+      "bytes": 1936,
+      "sha256": "825b85c6ac4ddac55ecd7c76c8f84d20b0d1041fd750d3b942c04e4994a3ee9e"
+    },
+    "latestCompactAppKitTiming": {
+      "path": ".beads/reports/launcher-saved-menu-status-transactions/scoped-analysis.json",
+      "bytes": 10861,
+      "sha256": "97b8f5c4e426922043f0e07f8aa64eb2f6c11a68435d57af5650a4379fba81f9"
+    }
+  }
+}

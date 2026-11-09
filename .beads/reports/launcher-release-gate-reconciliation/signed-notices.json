@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "signedProduct": "c99eb1f7",
+  "package": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/result.json",
+    "bytes": 3168,
+    "sha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec"
+  },
+  "archive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37210104,
+    "sha256": "4c1e8b233f7583cf130c5ab2404ff19065857d8e1f5b4862dcdb7333f109ab8d"
+  },
+  "previousAudit": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-saved-menu-overlap-current-installed/notice-retention.json",
+    "bytes": 11464,
+    "sha256": "0d038f6f721d8fec219eeb6dde9b83a5fe718d0bd68d992b6fe931a31c4b4572"
+  },
+  "matched": [
+    {
+      "path": "LICENSE",
+      "bytes": 579,
+      "sha256": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+      "location": "app.asar"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 22386,
+      "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+      "location": "app.asar"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/inventory.json",
+      "bytes": 13306,
+      "sha256": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+      "bytes": 1073,
+      "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+      "bytes": 1381,
+      "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+      "bytes": 1077,
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+      "bytes": 1056,
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/strnum.LICENSE",
+      "bytes": 1077,
+      "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/lucide.LICENSE",
+      "bytes": 880,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+      "bytes": 1059,
+      "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+      "bytes": 1087,
+      "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+      "bytes": 1082,
+      "sha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+      "bytes": 1085,
+      "sha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+      "bytes": 1077,
+      "sha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+      "bytes": 1077,
+      "sha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+      "bytes": 1106,
+      "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+      "bytes": 1099,
+      "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+      "bytes": 1099,
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+      "bytes": 1150,
+      "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+      "bytes": 1099,
+      "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+      "bytes": 1094,
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "location": "app.asar.unpacked"
+    },
+    {
+      "path": "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+      "bytes": 153847,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "location": "app.asar.unpacked"
+    }
+  ],
+  "commonMarkNotice": {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "line": 156,
+    "describesImagesAsUnavailable": true
+  },
+  "declaredSchemes": [
+    "tockteam",
+    "tocktutor"
+  ],
+  "infoPlist": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist",
+    "bytes": 5282,
+    "sha256": "eeb38bfb6da00eb41eab8a53ba3c86cd2dcb49eaaf3b7bee84309ade4e928631"
+  },
+  "appLaunched": false
+}
