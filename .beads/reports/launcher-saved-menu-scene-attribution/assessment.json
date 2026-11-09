@@ -1,0 +1,317 @@
+{
+  "head": "cf8c351ff6af9ad4af6d1294b7e47192d29a6f2a",
+  "product": "f1d14a12898cd212ccaf977ff17fa57a7afbf575",
+  "design": {
+    "order": [
+      "control",
+      "blank",
+      "blank",
+      "control"
+    ],
+    "compactSynthetic": true,
+    "authenticatedRoster": false,
+    "itemsPerPass": 64,
+    "observationWindowMs": 500,
+    "method": "Disjoint Running stack categories sampled on the exact owned Main thread. Categories measure named branches rather than the time of individual functions."
+  },
+  "sampleQuality": {
+    "enoughSamples": true,
+    "uniqueMarkers": 16,
+    "mainSamples": 1118,
+    "maxClockDifferenceMs": 0.026041000000248005
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "control",
+      "firstClockErrorMs": 0.023792000001577662,
+      "windowClockErrorMs": 0.026041000000248005,
+      "publicationMs": 117.28066599999875,
+      "firstTickMs": 123.05012500000157,
+      "windowMs": 501.35599999999977,
+      "largestGapMs": 240.33079100000032,
+      "largestLaterGapMs": 20.782250000000204,
+      "measuredMainCpuMs": 299.318,
+      "throughWindowCpuMs": 403.993,
+      "whole": {
+        "runningMs": 301,
+        "runningSamples": 301,
+        "knownStatusItemMs": 155,
+        "buckets": {
+          "buttonDrawing": 65,
+          "replicaWithoutDrawing": 26,
+          "sceneWithoutReplicaOrDrawing": 47,
+          "otherStatusItem": 17,
+          "coreAnimationWithoutStatusItem": 66,
+          "other": 80
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 73
+      },
+      "first": {
+        "runningMs": 110,
+        "runningSamples": 110,
+        "knownStatusItemMs": 57,
+        "buckets": {
+          "buttonDrawing": 24,
+          "replicaWithoutDrawing": 10,
+          "sceneWithoutReplicaOrDrawing": 21,
+          "otherStatusItem": 2,
+          "coreAnimationWithoutStatusItem": 30,
+          "other": 23
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 31
+      },
+      "late": {
+        "runningMs": 191,
+        "runningSamples": 191,
+        "knownStatusItemMs": 98,
+        "buckets": {
+          "buttonDrawing": 41,
+          "replicaWithoutDrawing": 16,
+          "sceneWithoutReplicaOrDrawing": 26,
+          "otherStatusItem": 15,
+          "coreAnimationWithoutStatusItem": 36,
+          "other": 57
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 42
+      }
+    },
+    {
+      "pass": 2,
+      "mode": "blank",
+      "firstClockErrorMs": 0.01341600000077392,
+      "windowClockErrorMs": 0.015958999998588297,
+      "publicationMs": 87.73791699999856,
+      "firstTickMs": 80.73870800000077,
+      "windowMs": 501.80895800000144,
+      "largestGapMs": 168.47662499999933,
+      "largestLaterGapMs": 14.959250000003522,
+      "measuredMainCpuMs": 247.746,
+      "throughWindowCpuMs": 326.063,
+      "whole": {
+        "runningMs": 254,
+        "runningSamples": 254,
+        "knownStatusItemMs": 105,
+        "buckets": {
+          "buttonDrawing": 15,
+          "replicaWithoutDrawing": 25,
+          "sceneWithoutReplicaOrDrawing": 51,
+          "otherStatusItem": 14,
+          "coreAnimationWithoutStatusItem": 71,
+          "other": 78
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 76
+      },
+      "first": {
+        "runningMs": 75,
+        "runningSamples": 75,
+        "knownStatusItemMs": 27,
+        "buckets": {
+          "buttonDrawing": 3,
+          "replicaWithoutDrawing": 8,
+          "sceneWithoutReplicaOrDrawing": 13,
+          "otherStatusItem": 3,
+          "coreAnimationWithoutStatusItem": 30,
+          "other": 18
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 21
+      },
+      "late": {
+        "runningMs": 179,
+        "runningSamples": 179,
+        "knownStatusItemMs": 78,
+        "buckets": {
+          "buttonDrawing": 12,
+          "replicaWithoutDrawing": 17,
+          "sceneWithoutReplicaOrDrawing": 38,
+          "otherStatusItem": 11,
+          "coreAnimationWithoutStatusItem": 41,
+          "other": 60
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 55
+      }
+    },
+    {
+      "pass": 3,
+      "mode": "blank",
+      "firstClockErrorMs": 0.01175000000007742,
+      "windowClockErrorMs": 0.014749999997945906,
+      "publicationMs": 123.50441599999976,
+      "firstTickMs": 59.861417000000074,
+      "windowMs": 500.35104200000205,
+      "largestGapMs": 183.36583299999984,
+      "largestLaterGapMs": 19.78612499999872,
+      "measuredMainCpuMs": 261.797,
+      "throughWindowCpuMs": 347.388,
+      "whole": {
+        "runningMs": 269,
+        "runningSamples": 269,
+        "knownStatusItemMs": 120,
+        "buckets": {
+          "buttonDrawing": 23,
+          "replicaWithoutDrawing": 21,
+          "sceneWithoutReplicaOrDrawing": 50,
+          "otherStatusItem": 26,
+          "coreAnimationWithoutStatusItem": 76,
+          "other": 73
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 71
+      },
+      "first": {
+        "runningMs": 54,
+        "runningSamples": 54,
+        "knownStatusItemMs": 21,
+        "buckets": {
+          "buttonDrawing": 2,
+          "replicaWithoutDrawing": 3,
+          "sceneWithoutReplicaOrDrawing": 15,
+          "otherStatusItem": 1,
+          "coreAnimationWithoutStatusItem": 17,
+          "other": 16
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 18
+      },
+      "late": {
+        "runningMs": 215,
+        "runningSamples": 215,
+        "knownStatusItemMs": 99,
+        "buckets": {
+          "buttonDrawing": 21,
+          "replicaWithoutDrawing": 18,
+          "sceneWithoutReplicaOrDrawing": 35,
+          "otherStatusItem": 25,
+          "coreAnimationWithoutStatusItem": 59,
+          "other": 57
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 53
+      }
+    },
+    {
+      "pass": 4,
+      "mode": "control",
+      "firstClockErrorMs": 0.012000000000710997,
+      "windowClockErrorMs": 0.012291999997387393,
+      "publicationMs": 127.61737500000163,
+      "firstTickMs": 160.8851250000007,
+      "windowMs": 501.7137500000026,
+      "largestGapMs": 288.5025000000023,
+      "largestLaterGapMs": 19.039874999994936,
+      "measuredMainCpuMs": 300.51,
+      "throughWindowCpuMs": 391.019,
+      "whole": {
+        "runningMs": 294,
+        "runningSamples": 294,
+        "knownStatusItemMs": 158,
+        "buckets": {
+          "buttonDrawing": 64,
+          "replicaWithoutDrawing": 16,
+          "sceneWithoutReplicaOrDrawing": 62,
+          "otherStatusItem": 16,
+          "coreAnimationWithoutStatusItem": 79,
+          "other": 57
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 78
+      },
+      "first": {
+        "runningMs": 110,
+        "runningSamples": 110,
+        "knownStatusItemMs": 62,
+        "buckets": {
+          "buttonDrawing": 33,
+          "replicaWithoutDrawing": 5,
+          "sceneWithoutReplicaOrDrawing": 21,
+          "otherStatusItem": 3,
+          "coreAnimationWithoutStatusItem": 30,
+          "other": 18
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 26
+      },
+      "late": {
+        "runningMs": 184,
+        "runningSamples": 184,
+        "knownStatusItemMs": 96,
+        "buckets": {
+          "buttonDrawing": 31,
+          "replicaWithoutDrawing": 11,
+          "sceneWithoutReplicaOrDrawing": 41,
+          "otherStatusItem": 13,
+          "coreAnimationWithoutStatusItem": 49,
+          "other": 39
+        },
+        "titleDrawMs": 0,
+        "sceneAndReplicaWithoutDrawingMs": 52
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 1,
+      "order": [
+        "control",
+        "blank"
+      ],
+      "gapSavingsMs": 71.85416600000099,
+      "cpuSavingsMs": 51.571999999999974,
+      "drawStackSavingsMs": 50,
+      "sceneAndReplicaWithoutDrawingSavingsMs": -3,
+      "otherStatusStackSavingsMs": 3,
+      "unassignedCoreAnimationSavingsMs": -5,
+      "blankRemainingSceneAndReplicaMs": 76
+    },
+    {
+      "pair": 2,
+      "order": [
+        "blank",
+        "control"
+      ],
+      "gapSavingsMs": 105.13666700000249,
+      "cpuSavingsMs": 38.712999999999965,
+      "drawStackSavingsMs": 41,
+      "sceneAndReplicaWithoutDrawingSavingsMs": 7,
+      "otherStatusStackSavingsMs": -10,
+      "unassignedCoreAnimationSavingsMs": 3,
+      "blankRemainingSceneAndReplicaMs": 71
+    }
+  ],
+  "directional": {
+    "gap": true,
+    "cpu": true,
+    "drawing": true,
+    "sceneAndReplica": false
+  },
+  "readbacks": 256,
+  "wholeGoalComplete": false,
+  "pins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-scene-attribution.noindex-iwE8EL/verification.json",
+      "bytes": 11322,
+      "sha256": "24a88337f2db51fc171ec7fa441076011183d2f072e8fb9ed645d11e6e74eba1"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-scene-attribution.noindex-iwE8EL/export.json",
+      "bytes": 9110,
+      "sha256": "bc511385d162ba188957d71f54e393cc09f346398b0ae659d1aae4b2bd01bbb6"
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-TCVAnD/result.json",
+      "bytes": 40071,
+      "sha256": "5eac6c5aaebed1a697f031c7c544641d500ac2f1f32767a0a19336767799eb2d"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-scene-attribution.noindex-iwE8EL/capture-retry.noindex/fixed-trace-decoded.json",
+      "bytes": 170851,
+      "sha256": "32b8010df4141dff5e839d81cf4f7b00a1379745f75a05112a470bdae9ea3740"
+    }
+  ]
+}
