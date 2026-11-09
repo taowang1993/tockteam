@@ -53,7 +53,7 @@ const priorReviewedPackage = {
   color: { beforeLine: 108553, nativeLine: 108556 },
   notion: { beforeLine: 25234, startLine: 33632 },
 }
-const currentReviewedPackage = {
+const menuOverlapReviewedPackage = {
   proofSha256: 'fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d',
   asarSha256: '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
   bundleSha256: 'd2841049a2517a400237a0175fdc5abb6298cd264b170888a23ac79c009f68db',
@@ -61,9 +61,18 @@ const currentReviewedPackage = {
   color: { beforeLine: 108590, nativeLine: 108593 },
   notion: { beforeLine: 25259, startLine: 33657 },
 }
+const datePickerReviewedPackage = {
+  proofSha256: 'babbbb8d6e20f55303fffafe19e6e77f294fd39be375af04e961619b15967ef7',
+  asarSha256: '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2',
+  bundleSha256: 'dad5b74b20700e6bf8c31191f10c7527c5c8499a9857e05c8510e9124a0ef803',
+  mainSha256: '37473440bf568a2a63f7d7b9c828966c7900edf81dec3c91f10bd9e60b186440',
+  color: { beforeLine: 108599, nativeLine: 108602 },
+  notion: { beforeLine: 25268, startLine: 33666 },
+}
 
 export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false) {
-  if (proofSha256 === currentReviewedPackage.proofSha256) return currentReviewedPackage
+  if (proofSha256 === datePickerReviewedPackage.proofSha256) return datePickerReviewedPackage
+  if (proofSha256 === menuOverlapReviewedPackage.proofSha256) return menuOverlapReviewedPackage
   if (proofSha256 === priorReviewedPackage.proofSha256) return priorReviewedPackage
   const previous = notionDefaultOnly ? reviewedNotionPackage : originalReviewedPackage
   assert.equal(proofSha256, previous.proofSha256,

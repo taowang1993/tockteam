@@ -389,6 +389,14 @@ test('reviewed installed verification admits the current signed package and its 
       color: { beforeLine: 108590, nativeLine: 108593 },
       notion: { beforeLine: 25259, startLine: 33657 },
     },
+    {
+      proof: 'babbbb8d6e20f55303fffafe19e6e77f294fd39be375af04e961619b15967ef7',
+      asar: '1279e9013ab68aca2f524ca237dc8e179bf79602438081d7edb3b8b05a4026e2',
+      main: '37473440bf568a2a63f7d7b9c828966c7900edf81dec3c91f10bd9e60b186440',
+      bundle: 'dad5b74b20700e6bf8c31191f10c7527c5c8499a9857e05c8510e9124a0ef803',
+      color: { beforeLine: 108599, nativeLine: 108602 },
+      notion: { beforeLine: 25268, startLine: 33666 },
+    },
   ]
   for (const { proof, asar, main, bundle, color, notion } of packages) {
     const pkg = { bundle: { sha256: bundle }, inspection: { main: { sha256: main } } }
