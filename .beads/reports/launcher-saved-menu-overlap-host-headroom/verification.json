@@ -1,0 +1,211 @@
+{
+  "sourceHead": "c9d094e0e9f831c6c2cd470306f838e168f04384",
+  "signedProofs": {
+    "baseline": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-D4C1d0/result.json",
+      "bytes": 3180,
+      "sha256": "37a1743ff3ccb1ea7a782ebe5a2e6a43927c883d1c3e92ab9f3b296f89999dd6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "540702972",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3180",
+        "mtimeNs": "1794171722554133481",
+        "ctimeNs": "1794171722554133481"
+      }
+    },
+    "candidate": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/result.json",
+      "bytes": 3101,
+      "sha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "541466486",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3101",
+        "mtimeNs": "1794176420883272760",
+        "ctimeNs": "1794176420883272760"
+      }
+    }
+  },
+  "fixture": {
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "setup": {
+    "checks": 205,
+    "durationMs": 450559,
+    "minimumFreeBytes": 4555046912,
+    "descriptorCalls": 21942,
+    "restoredHooks": true
+  },
+  "moduleInputs": [
+    {
+      "role": "baseline",
+      "revision": "24cd1e1fe609f3a5f04dd860d4daffb018121a98",
+      "inputCount": 124,
+      "body": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/tockteam-user-raycast-roster-51995814-838e-4861-a0c2-0f5f5678314d.noindex/restore.mjs",
+        "bytes": 576629,
+        "sha256": "7027edcb0da2d1a84d71bab251058896aa232c5eb30d13577b5e1c50165e99e7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "544478569",
+          "uid": "501",
+          "mode": "33152",
+          "size": "576629",
+          "mtimeNs": "1794189301959838137",
+          "ctimeNs": "1794189301959838137"
+        }
+      }
+    },
+    {
+      "role": "candidate",
+      "revision": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+      "inputCount": 124,
+      "body": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/tockteam-user-raycast-roster-a1589a0a-4c64-41ff-8795-41dd95c5f993.noindex/restore.mjs",
+        "bytes": 577564,
+        "sha256": "a18e98761e88d31bcfaac549eb8003307de5d7aff360de49f6983ca97c0e6507",
+        "identity": {
+          "dev": "16777234",
+          "ino": "544478579",
+          "uid": "501",
+          "mode": "33152",
+          "size": "577564",
+          "mtimeNs": "1794189302746616620",
+          "ctimeNs": "1794189302746616620"
+        }
+      }
+    }
+  ],
+  "changedSources": [
+    "/Users/taowang/projects/tockteam/src/user-raycast-bundle-files.ts",
+    "/Users/taowang/projects/tockteam/src/user-raycast-mac-menu.ts"
+  ],
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "gates": {
+    "minimumMedianPairedValidationSavingsMs": 10,
+    "requireBothValidationPairsFaster": true,
+    "eachPassLiveWindowMs": 500,
+    "discoveryYielding": true,
+    "fourDistinctOwnedColdLaunches": true,
+    "minimumHostFreeBeforeLaunchBytes": 7516192768,
+    "consecutiveHostReadings": 3,
+    "hostWaitSeconds": 150,
+    "restoreAdmission": {
+      "minimumAvailableBytes": 5637144576,
+      "readings": 16,
+      "intervalMs": 5000
+    },
+    "maxAdmissionRetries": 2,
+    "recoveryDelayMs": 20000
+  },
+  "originalInAppFloorBytes": 4294967296,
+  "finalHost": {
+    "role": "baseline",
+    "index": 1,
+    "seconds": 150,
+    "freeMemory": 6106087424,
+    "availableMemory": 34992799744,
+    "consecutive": 0
+  },
+  "hostSamplePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/host-headroom.json",
+    "sha256": "a1552eae9bda38c152c54bef6b5d2d937173a5b922e494e23dfd100efce9759e",
+    "minimum": 5925289984,
+    "maximum": 8264368128,
+    "longest": 17
+  },
+  "freshAppLaunches": 0,
+  "freshTimingObservations": 0,
+  "retirement": [
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "0eaeaa452170294e1287e0e6d61c20faa83ef993cdb2e81b249dfa0333472a4b",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "8ec8a54a7ba94509737b8dd8ba7154fb408668527920433d8b46cee0940bf018",
+      "files": 2,
+      "directories": 1,
+      "bytes": 641183,
+      "symlinks": 0
+    },
+    {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "8b173d61143a82f2236dbe4d774fa009e7f1b6f7b6ba920abcbff9f1f848cd1d",
+      "files": 2,
+      "directories": 1,
+      "bytes": 642118,
+      "symlinks": 0
+    }
+  ],
+  "rootsVerifiedAbsent": [
+    "/Users/taowang/projects/tockteam/.cache/tockteam-user-raycast-roster-f2fc31bd-f815-4fc2-8690-6be685bd6d09.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/tockteam-user-raycast-roster-51995814-838e-4861-a0c2-0f5f5678314d.noindex",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/tockteam-user-raycast-roster-a1589a0a-4c64-41ff-8795-41dd95c5f993.noindex"
+  ],
+  "terminal": {
+    "seed": {
+      "session": 19105,
+      "exit": 0
+    },
+    "modules": {
+      "session": 69984,
+      "exit": 0
+    },
+    "comparison": {
+      "session": 5968,
+      "exit": 1
+    }
+  },
+  "receipts": {
+    "staging": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/staging.json",
+      "bytes": 1602,
+      "sha256": "725fa5ea99ab2cc79b7d846bdeef973b5576310e9926e06ea132f0db2520a3bc"
+    },
+    "setup": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/fixture-setup.json",
+      "bytes": 7128,
+      "sha256": "369e843704f2a08db84ef3bdaec286c60158ddb1e47597ecaa5f784b2ce04999"
+    },
+    "modules": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/restore-modules.json",
+      "bytes": 170249,
+      "sha256": "aa7c2ad3be69bb0fd4416f37d2428e34a0bed597eb87896d59b5fd4e0eaeaa3e"
+    },
+    "plan": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/runs/plan.json",
+      "bytes": 2703,
+      "sha256": "c705df96b79d64d91d536775249fe1c325c976ddfed6b3b92f6dcf89c3c68324"
+    },
+    "comparison": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/runs/paired-result.json",
+      "bytes": 2366,
+      "sha256": "2c683431f63fe32c13be46acc3a8f0c4c6abee8d8547e82080fd26bc8e34f069"
+    }
+  },
+  "timingGatePassed": false,
+  "wholeGoalComplete": false
+}

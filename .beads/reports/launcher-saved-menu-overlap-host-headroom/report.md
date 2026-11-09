@@ -1,0 +1,9 @@
+# Host Admission for the Signed 64-Menu Restore
+
+The fresh comparison stopped before the first signed launch. The controller required three consecutive host readings at or above **7 GiB free** and waited 150 seconds. It ended at **5.69 GiB** without admitting the baseline. The attempt produced zero app launches and zero timing samples. [Verification](verification.json)
+
+The stronger host check addressed the gap between the host and in-app readings from the earlier attempts. The two earlier launches lost about **1.00 GiB** and **1.55 GiB** between the host reading and the first Electron reading. This run retained the existing 4 GiB in-app floor, the 5.25 GiB reserve and the same restore code. Host free memory was **9.70 GiB** in a separate reading before module assembly and **2.98 GiB** at the first launch admission check. These readings establish the drop across that interval. The share attributable to fixture verification is still unmeasured. [Earlier App Admission](../launcher-saved-menu-late-admission/report.md)
+
+The isolated seed sealed **25,415 files** in **329 directories** totalling **3,292,041,188 bytes**. All 205 setup resource checks passed. The 21,942 descriptor calls completed and the filesystem hooks were restored before either timing module was built. The two modules share the exact 124-input list and differ in the two intended product source files. Both signed package receipts matched. The controller verified and removed the sealed fixture and both timing modules after the host refusal. [Verification](verification.json)
+
+The original four-run same-fixture comparison remains open. The earlier two timed observations remain directional evidence. The next admission investigation should measure memory immediately before and after the full fixture verification pass, separately from Electron startup, while preserving the existing in-app limits. [Earlier Timed Pair](../launcher-saved-menu-signed-appkit-pair/report.md)
