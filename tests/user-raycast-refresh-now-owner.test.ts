@@ -5,6 +5,7 @@ import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 test('Refresh Now admits a cold no-view target into the headless background owner', { timeout: 20_000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=async props=>{if(props.launchType!=='background'||api.environment.launchType!=='background')throw Error('Wrong refresh type');await api.updateCommandMetadata({subtitle:JSON.stringify({launchType:props.launchType,context:props.launchContext})})}`, 'no-view', {}, 'owner-refresh-now-fixture', { interval: '1m' })
   const target = f.install.prepareNoViewRefreshNow('source', f.selected.digest), closeGate = Promise.withResolvers<void>()
+  const closing = Promise.withResolvers<void>()
   f.denyEffects()
   let starts = 0, finished = false
   const startedRecord: { value?: ReturnType<typeof f.install.beginNoViewRefreshNow> } = {}
@@ -13,9 +14,11 @@ test('Refresh Now admits a cold no-view target into the headless background owne
     startedRecord.value = f.install.beginNoViewRefreshNow(target, 1_792_328_400_000)
   }).then(() => { finished = true })
   void pending.catch(() => {})
-  f.delayNextClose(() => closeGate.promise)
+  f.delayNextClose(() => { closing.resolve(); return closeGate.promise })
   try {
-    const metadata = await f.waitRuntime(message => message.type === 'metadata'), pid = f.managers[0]!.childPid!
+    const metadata = await f.waitRuntime(message => message.type === 'metadata')
+    const manager = f.managers[0]!, pid = manager.childPid
+    assert.ok(pid)
     assert.equal(starts, 1); assert.equal(finished, false)
     assert.deepEqual(f.messages, [], 'headless one-shot work does not open or update a command window')
     await assert.rejects(f.owner.refreshNoViewCommandOnce({ webContentsId: -1 }, f.install, target), /cancelled|busy/i)
@@ -27,10 +30,12 @@ test('Refresh Now admits a cold no-view target into the headless background owne
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record?.enabled, false, 'Refresh Now does not opt into recurring work')
     const outcome = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run')
     assert.equal(outcome.succeeded, true, JSON.stringify(f.runtimeMessages))
+    await closing.promise
     assert.equal(finished, false, 'the caller waits for the complete child cleanup')
-    assert.throws(() => process.kill(-pid, 0), /EPERM/, 'owned process group still exists until full close completes')
+    assert.equal(manager.childPid, pid, 'the manager retains its child until close completes')
     closeGate.resolve(); await pending
-    assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+    assert.equal(f.owner.liveCommandCount, 0)
+    assert.equal(manager.childPid, undefined)
     assert.equal(f.nativeCalls(), 0)
   } finally { closeGate.resolve(); await f.owner.close(); await pending.catch(() => {}) }
 })

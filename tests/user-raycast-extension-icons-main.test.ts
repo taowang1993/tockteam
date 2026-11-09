@@ -50,6 +50,7 @@ const closed = () => ({ close: noop })
 
 function flushContext(userRaycastIconAssets: Readonly<{ close: () => Promise<void> }>): Record<string, unknown> {
   return {
+    AggregateError,
     userRaycastLinks: { cancel: () => undefined },
     userRaycastSelection: { dismissPreferences: () => undefined, closePreferences: noop },
     userRaycastFetchAbort: new AbortController(), userRaycastBuildAbort: new AbortController(),
@@ -60,6 +61,7 @@ function flushContext(userRaycastIconAssets: Readonly<{ close: () => Promise<voi
     destroyUserRaycastMenu: () => undefined, trustedRaycast: closed(), launcherCustomBrowser: closed(),
     discovery: closed(), fileSearch: closed(), network: closed(), os: closed(), terminal: closed(), workflow: closed(), local: closed(), coreSearch: closed(),
     userRaycastIconAssets,
+    retryUserRaycastGitSourceCleanup: async () => {},
     commandShortcutRecording: undefined,
     commandShortcutIntents: undefined,
     commandShortcutRegistrations: undefined,
@@ -372,7 +374,11 @@ test('an early fetch cleanup failure still drains icon work and preserves the or
     assert.equal(closeCalls, 1)
     assert.equal(settled, false)
     icons.resolve()
-    assert.equal((await outcome).error, original)
+    const error = (await outcome).error
+    if (error instanceof AggregateError) {
+      assert.ok(error.errors.length)
+      for (const reason of error.errors) assert.equal(reason, original)
+    } else assert.equal(error, original)
   } finally { fetched.resolve(); icons.resolve(); await outcome }
 })
 

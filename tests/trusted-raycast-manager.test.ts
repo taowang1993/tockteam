@@ -1,9 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import type { ChildProcess } from 'node:child_process'
+import { EventEmitter } from 'node:events'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { TrustedRaycastManager } from '../src/trusted-raycast-manager.ts'
+import { trackOwnedChild } from '../src/user-raycast-process.ts'
 // @ts-expect-error Build helper is JavaScript.
 import { buildTrustedRaycast } from '../scripts/trusted-raycast-build.mjs'
 import { createTrustedRaycastLineReader, TRUSTED_RAYCAST_INPUT_FRAME_BYTES, isTrustedRaycastViewEvent, KAOMOJI_PREFERENCE_DEFAULTS, parseTrustedRaycastChildMessage, type TrustedRaycastViewMessage } from '../src/trusted-raycast-contract.ts'
@@ -48,17 +51,26 @@ test('manager has no default artifact fallback and rejects events without a live
 test('one global manager forbids preview while any trusted extension child is active', async () => {
   const resolved: string[] = []
   const manager = new TrustedRaycastManager({ runtimeDir: extensionId => { resolved.push(extensionId); return '/missing' }, nodePath: process.execPath, onMessage() {} })
-  if (process.platform === 'darwin') manager.availableFor('kaomoji-search')
-  assert.ok(process.platform !== 'darwin' || resolved.includes('kaomoji-search'))
-  ;(manager as unknown as { session: unknown }).session = { input: { extensionId: 'google-translate' }, revoked: false }
-  await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /busy/)
-  ;(manager as unknown as { session: undefined }).session = undefined
-  await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /ENOENT|build\.json/)
-  await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /ENOENT|build\.json/, 'failed setup releases the preview reservation')
-  const orphan = mkdtempSync(join(tmpdir(), 'raycast-preview-orphan-'))
-  ;(manager as unknown as { preview: unknown }).preview = { child: { exitCode: 0, signalCode: null, pid: undefined }, workspace: orphan, phase: 'cleanup-failed' }
-  await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /ENOENT|build\.json/)
-  assert.equal(existsSync(orphan), false, 'the normal preview flow retries retained cleanup before creating another child')
+  const root = mkdtempSync(join(tmpdir(), 'raycast-preview-orphan-test-'))
+  try {
+    if (process.platform === 'darwin') manager.availableFor('kaomoji-search')
+    assert.ok(process.platform !== 'darwin' || resolved.includes('kaomoji-search'))
+    const state = manager as unknown as { session: unknown; preview: unknown }
+    state.session = { input: { extensionId: 'google-translate' }, revoked: false }
+    try { await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /busy/) }
+    finally { state.session = undefined }
+    await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /ENOENT|build\.json/)
+    await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /ENOENT|build\.json/, 'failed setup releases the preview reservation')
+    const orphan = mkdtempSync(join(root, 'orphan-'))
+    const child = trackOwnedChild(Object.assign(new EventEmitter(), { exitCode: null, signalCode: null, pid: undefined }) as unknown as ChildProcess, { detached: true })
+    child.emit('error', new Error('Fixture child failed to spawn'))
+    child.emit('close', null, null)
+    state.preview = { child, workspace: orphan, phase: 'cleanup-failed' }
+    await assert.rejects(manager.previewRuntime('/missing', 'kaomoji-search'), /ENOENT|build\.json/)
+    assert.equal(existsSync(orphan), false, 'the normal preview flow retries retained cleanup before creating another child')
+  } finally {
+    try { await manager.close() } finally { rmSync(root, { recursive: true, force: true }) }
+  }
 })
 
 test('install-store runtime resolution fails closed before any child can load', async () => {

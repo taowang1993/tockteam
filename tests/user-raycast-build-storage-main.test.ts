@@ -236,6 +236,7 @@ function shutdown(context: Record<string, any>, closed: string[]) {
     trustedRaycast: resource('trusted'), launcherCustomBrowser: resource('browser'), discovery: resource('discovery'), fileSearch: resource('files'),
     network: resource('network'), os: resource('os'), terminal: resource('terminal'), workflow: resource('workflow'), local: resource('local'), coreSearch: resource('core'),
     commandShortcutIntents: undefined, commandShortcutRecording: undefined, commandShortcutRegistrations: undefined,
+    retryUserRaycastGitSourceCleanup: async () => {},
   })
   return expression('flush', context) as () => Promise<void>
 }
