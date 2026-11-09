@@ -283,7 +283,7 @@ async function main(){
       load:()=>import('./raycast-collection-grid-proof-scene.mjs').then(({prepareCollectionGridProof:prepare,runCollectionGridProof:run})=>({prepare,run}))},
     'collection-viewport': {label:'Collection viewport',reportKey:'collectionViewport',checkpoint:'afterCollectionViewport',
       load:()=>import('./raycast-collection-viewport-proof-scene.mjs').then(({prepareCollectionViewportProof:prepare,runCollectionViewportProof:run})=>({prepare,run}))},
-    'owned-window-close': {label:'Owned window close',reportKey:'ownedWindowClose',checkpoint:'afterOwnedWindowClose',
+    'owned-window-close': {label:'Owned window close',reportKey:'ownedWindowClose',checkpoint:'afterOwnedWindowClose',singleDisposableInstall:true,
       load:()=>import('./raycast-owned-window-close-proof-scene.mjs').then(({prepareOwnedWindowCloseProof:prepare,runOwnedWindowCloseProof:run})=>({prepare,run}))},
     'form-presentation': {label:'Form presentation',reportKey:'formPresentation',checkpoint:'afterFormPresentation',singleDisposableInstall:true,
       load:()=>import('./raycast-form-presentation-proof-scene.mjs').then(({prepareFormPresentationProof:prepare,runFormPresentationProof:run,verifyFormPresentationFixture:prepareReopen})=>({prepare,run,prepareReopen}))},
@@ -338,7 +338,10 @@ async function main(){
   const bundledIdentities=bundledScene?.readBundledInstalledInputs(pkg.privateApp,asarSha256)
   const privateInstall=values['disposable-installed']?createPrivateMacInstallation({root:realpathSync(mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-'))),source:pkg.privateApp,asarSha256,bundle:pkg.bundle}):undefined
   const runtimeApp=privateInstall?.destination??pkg.privateApp,executable=join(runtimeApp,'Contents/MacOS/TockTeam Desktop'),asar=join(runtimeApp,'Contents/Resources/app.asar'),nativePath=join(runtimeApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node')
-  const root=privateInstall?.root??realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')),userData=join(root,'user-data'),fixture=join(root,'first-party-command'),output=join(root,'unpublished'),deadline=Date.now()+(privateInstall?1800000:600000)
+  const root=privateInstall?.root??realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-'))
+  // The signed window-close guard requires a dedicated profile under the temporary proof root.
+  const profileRoot=ownedWindowCloseOnly&&privateInstall?realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')):root
+  const userData=join(profileRoot,'user-data'),fixture=join(root,'first-party-command'),output=join(root,'unpublished'),deadline=Date.now()+(privateInstall?1800000:600000)
   for(const path of emptyNative||savedMenuRestoreOnly||bundledInstalledOnly?[userData,output]:[userData,fixture,output])mkdirSync(path,{mode:0o700})
   if(!emptyNative&&!savedMenuRestoreOnly)save(join(userData,'skins.json'),datePreferences ?? {activeId:null,fallbackTheme:'dark'})
   if(bundledScene)await bundledScene.prepareBundledInstalledProof(userData)
@@ -360,6 +363,7 @@ async function main(){
   const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:fileHash(join(repo,path))}))
   save(join(root,'protected-files.json'),protectedFiles)
   const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],sourceAsar,sourceNative,asar,asarSha256,nativePath,nativeSha256,bundle:pkg.bundle},privateInstallation:privateInstall?{source:pkg.privateApp,destination:runtimeApp,systemInstallation:false,singleInstall,sameArtifactReinstall:!singleInstall,skippedTransitionRequest:singleInstall?'same-artifact-reinstall-and-forced-final-validation-rollback':null,transactions:[]}:undefined,storageOnly,imageOnly,nativeOnly,iconEditorOnly,artworkOnly,nativeOwnerOnly,nativeQuitOnly,nativeOwnerModule,iconFixtures,commandDigest:candidate?.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
+  if(profileRoot!==root)report.isolatedProfileRoot=profileRoot
   let child,sender,launched,browser,page,cdp,imageServer,reviewedFixtures,securityAgentAppeared=false
   const appExits=new WeakMap(),observed=new Map(),commandSceneChildren=new Map(),progress=createPackagedProofProgress(root,{baseline:census()})
   const observeCommandSceneChildren=rows=>observePackagedExtensionChildren(collectInstalledProcesses(rows,observed),commandSceneChildren)
@@ -571,7 +575,7 @@ async function main(){
     assert.equal(session.placement.armedBeforeWindows,true);assert.ok(session.placement.windows.every(window=>window.focusable===false&&window.primaryDisplayId===window.displayId))
     launched=undefined;phase(`launch-${session.index}-stopped`)
   }
-  console.log(JSON.stringify({phase:'starting-composed-private-app',root,privateApp:runtimeApp,disposableInstalled:Boolean(privateInstall)}))
+  console.log(JSON.stringify({phase:'starting-composed-private-app',root,privateApp:runtimeApp,disposableInstalled:Boolean(privateInstall),isolatedProfileRoot:report.isolatedProfileRoot}))
   try{await superviseMainDisplayCapture({inspect,stop,capture:async signal=>{try{
     if(savedMenuRestoreOnly){
       const session=await start(signal,1)
@@ -741,7 +745,7 @@ async function main(){
       report.processTree=[...observed.values()]
       const groups=new Set(report.processTree.map(row=>row.group))
       report.unownedGroupMatches=rows.filter(row=>!observed.has(identity(row))&&groups.has(row.group))
-      report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(root))
+      report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&(row.command.includes(root)||row.command.includes(profileRoot)))
       report.cleanupPassed=report.cleanupFailure===undefined&&report.remainingOwned.length===0&&report.unownedGroupMatches.length===0&&report.unownedMarkerMatches.length===0
     } catch(error){report.cleanupFailure??=String(error)}
     // Copy removal is allowed only after the complete observed app tree has stopped.

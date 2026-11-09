@@ -90,17 +90,26 @@ test('packaged background refresh keeps the child witness if ps replaces its com
   assert.deepEqual([...witnesses.values()], [child])
 })
 
-test('packaged owned window close requires an exclusive direct signed proof scene', () => {
+test('packaged owned window close admits a direct signed app or one disposable installation', t => {
   assert.equal(packagedProofScene({ ownedWindowCloseOnly: true }), 'owned-window-close')
   for (const other of ['storageOnly', 'nativeOnly', 'backgroundRefreshOnly', 'coldCommandLinkOnly', 'openUrlCommandLinkOnly']) {
     assert.throws(() => packagedProofScene({ ownedWindowCloseOnly: true, [other]: true }), /one.*scene|exclusive/iu)
   }
   if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--owned-window-close-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /requires the direct private signed app/u)
+  const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const proof = join(root, 'result.json')
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--owned-window-close-only', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+
+  for (const result of [run(), run('--disposable-installed', '--single-install')]) {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /ENOENT/u)
+    assert.ok(result.stderr.includes(proof), result.stderr)
+  }
+  const multiple = run('--disposable-installed')
+  assert.equal(multiple.status, 1)
+  assert.match(multiple.stderr, /Owned window close disposable installation requires --single-install/u)
 })
 
 test('packaged install approval selects an exclusive direct signed proof scene', () => {
