@@ -1,0 +1,16 @@
+{
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "compiler": "/Library/Developer/CommandLineTools/usr/bin/clang",
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+  "sourceSha256": "2519d3dd282195c5769f848da15b3c34a97aef027e64d9ab2562576089a42bad",
+  "binary": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-application-web-targets.noindex-GeueTx/native-build/applications-helper",
+    "bytes": 147600,
+    "sha256": "052f644f434691d9a561678cee2e52d0d5260b0df2f718c62284b41d7b4d1498"
+  },
+  "compilerGroupRetired": true,
+  "nativeHelperExecuted": false
+}

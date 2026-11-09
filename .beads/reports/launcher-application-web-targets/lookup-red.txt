@@ -1,0 +1,35 @@
+✖ application lookups send web URLs as canonical URL targets through the read provider (1.493167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.093292
+
+✖ failing tests:
+
+test at tests/user-raycast-applications.test.ts:56:1
+✖ application lookups send web URLs as canonical URL targets through the read provider (1.493167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      {
+        kind: 'suitable',
+  +     path: '/Users/taowang/projects/tockteam/HTTPS:/EXAMPLE.INVALID:443/entry?fixture=one#section'
+  -     url: 'https://example.invalid/entry?fixture=one#section'
+      }
+    ]
+
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-applications.test.ts:66:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'suitable', path: '/Users/taowang/projects/tockteam/HTTPS:/EXAMPLE.INVALID:443/entry?fixture=one#section' } ],
+    expected: [ { kind: 'suitable', url: 'https://example.invalid/entry?fixture=one#section' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

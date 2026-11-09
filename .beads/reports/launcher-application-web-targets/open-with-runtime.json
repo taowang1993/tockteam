@@ -1,0 +1,151 @@
+{
+  "name": "open-with-runtime",
+  "head": "1c221e03b3be444282e191afdb85c3ade5ea55f9",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "startedAt": "2026-11-09T08:50:32.616Z",
+  "endedAt": "2026-11-09T08:50:46.117Z",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=90000",
+    "--test-reporter=tap",
+    "tests/user-raycast-open-with-runtime.test.ts"
+  ],
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "counts": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": [
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "bytes": 12625,
+      "sha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+      "mode": 420
+    }
+  ],
+  "stdout": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-application-web-targets.noindex-GeueTx/final-runtime/open-with-runtime.tap",
+    "bytes": 3161,
+    "sha256": "c30973462f35e53a26358de1f03acabb74b461207a8eea417fe7337f3eedbf05"
+  },
+  "stderr": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-application-web-targets.noindex-GeueTx/final-runtime/open-with-runtime.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed": [
+    {
+      "pid": 27239,
+      "parent": 27197,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:32 2026"
+    },
+    {
+      "pid": 27241,
+      "parent": 27239,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:32 2026"
+    },
+    {
+      "pid": 27244,
+      "parent": 27241,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:32 2026"
+    },
+    {
+      "pid": 27245,
+      "parent": 27241,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:32 2026"
+    },
+    {
+      "pid": 27247,
+      "parent": 27241,
+      "group": 27247,
+      "birth": "Mon Nov  9 16:50:33 2026"
+    },
+    {
+      "pid": 27265,
+      "parent": 27241,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:34 2026"
+    },
+    {
+      "pid": 27270,
+      "parent": 27241,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:34 2026"
+    },
+    {
+      "pid": 27272,
+      "parent": 27241,
+      "group": 27272,
+      "birth": "Mon Nov  9 16:50:35 2026"
+    },
+    {
+      "pid": 27285,
+      "parent": 27241,
+      "group": 27285,
+      "birth": "Mon Nov  9 16:50:36 2026"
+    },
+    {
+      "pid": 27297,
+      "parent": 27241,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:38 2026"
+    },
+    {
+      "pid": 27299,
+      "parent": 27241,
+      "group": 27299,
+      "birth": "Mon Nov  9 16:50:38 2026"
+    },
+    {
+      "pid": 27312,
+      "parent": 27241,
+      "group": 27312,
+      "birth": "Mon Nov  9 16:50:40 2026"
+    },
+    {
+      "pid": 27326,
+      "parent": 27241,
+      "group": 27326,
+      "birth": "Mon Nov  9 16:50:42 2026"
+    },
+    {
+      "pid": 27334,
+      "parent": 27241,
+      "group": 27239,
+      "birth": "Mon Nov  9 16:50:44 2026"
+    },
+    {
+      "pid": 27340,
+      "parent": 27241,
+      "group": 27340,
+      "birth": "Mon Nov  9 16:50:44 2026"
+    }
+  ],
+  "remaining": [],
+  "unowned": [],
+  "temporary": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-src.noindex-jbsgMX",
+  "retired": true,
+  "residue": [],
+  "removedFixtures": [
+    "open-with-00RoVZ",
+    "open-with-7RNhoR",
+    "open-with-ATKBCV",
+    "open-with-GerncR",
+    "open-with-Hx63LW",
+    "open-with-KfX89S",
+    "open-with-LlifTz"
+  ],
+  "error": null
+}

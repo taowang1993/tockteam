@@ -1,0 +1,124 @@
+{
+  "baseline": "1c221e03b3be444282e191afdb85c3ade5ea55f9",
+  "product": "f628b2db24303828aeb77e85936f943bfdf3207f",
+  "sources": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "bytes": 83869,
+      "sha256": "a36d1df7cd0f4998d77e7b0465295f2929a64d9f068a1db1ac919227b3d800a9",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-applications.m",
+      "bytes": 19531,
+      "sha256": "2519d3dd282195c5769f848da15b3c34a97aef027e64d9ab2562576089a42bad",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-applications.ts",
+      "bytes": 8105,
+      "sha256": "dd755a17ba68167c430355b692e029ad5023439fe446cd63c4b16f3924c917ed",
+      "mode": 420
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "bytes": 47822,
+      "sha256": "2761160f84324cf53f2e09373c2688bdf0bdada94ac9e2cd50dfb14ecfb2ff1b",
+      "mode": 420
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-contract.test.ts",
+      "bytes": 2759,
+      "sha256": "58ee55a0cebde28dafe9d49ff740ff710af5719f73c33d6e74ea9c04d71b22e7",
+      "mode": 420
+    },
+    {
+      "path": "tests/user-raycast-applications.test.ts",
+      "bytes": 13174,
+      "sha256": "f9f68523d1032ad5073e2f700b40c1cab209b7f9204e4b009c1dd63db042da93",
+      "mode": 420
+    },
+    {
+      "path": "tests/user-raycast-native-applications.test.ts",
+      "bytes": 13771,
+      "sha256": "b650c840a8f3973687ba4fbe5327b6ce2dbb2a42ebadd8c0b5f429e7b436631f",
+      "mode": 420
+    },
+    {
+      "path": "tests/user-raycast-open-with-api.test.ts",
+      "bytes": 3104,
+      "sha256": "f6bf0f6bf812762962bd41d312684ec43f77b94a21d2c72cd3b7ef1ba14b5099",
+      "mode": 420
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "bytes": 12625,
+      "sha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+      "mode": 420
+    }
+  ],
+  "focused": {
+    "passed": 227,
+    "failed": 0,
+    "skipped": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-application-web-targets.noindex-GeueTx/lookup-final.log",
+      "bytes": 19857,
+      "sha256": "552c5e837debf48f2f596d4150081dcac248359f29f292bed503e4cdf1942477"
+    }
+  },
+  "chooser": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "retired": true,
+    "processIdentitiesAbsent": 15,
+    "receipt": {
+      "path": ".beads/reports/launcher-application-web-targets/open-with-runtime.json",
+      "bytes": 3551,
+      "sha256": "1b6db4786eded4174f1c5f1f0d1e7dce844bdd71e8a217440796956cc9218434"
+    }
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false"
+    ]
+  },
+  "foundationParser": {
+    "accepted": 5,
+    "refused": 14,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-application-web-targets.noindex-GeueTx/foundation-url-check.log",
+      "bytes": 71,
+      "sha256": "489d6533304dc94411c8d8be8fe959a0c3508b47810c36b75eca200aa68a8a4d"
+    }
+  },
+  "nativeBuild": {
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "sameCompilerWarningsAsBaseline": true,
+    "receipt": {
+      "path": ".beads/reports/launcher-application-web-targets/native-helper-build.json",
+      "bytes": 606,
+      "sha256": "97054a6f060e9ce1554fc2511dbc81180f9f5c08c4c35a1d50ec8ac598cf61ff"
+    }
+  },
+  "liveApplicationLookup": false,
+  "signedPackageBuiltForThisProduct": false,
+  "wholeGoalComplete": false,
+  "baselineRegression": {
+    "exitCode": 1,
+    "raw": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-application-web-targets.noindex-GeueTx/lookup-red.log",
+      "bytes": 1331,
+      "sha256": "638fb7743a31370c862198052c75ac2f6afc77d59f8560820b454d34b06d89c8"
+    },
+    "displayTrailingWhitespaceTrimmed": true
+  }
+}
