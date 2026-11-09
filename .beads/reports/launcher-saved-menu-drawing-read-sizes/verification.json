@@ -1,0 +1,111 @@
+{
+  "schema": "launcher-saved-menu-restore-rendering-and-reader-trials/v1",
+  "sourceHead": "d360a8f7d101d9fc461e3cf7915ead03436c8921",
+  "productChanged": false,
+  "singleLine": {
+    "eligible": 28,
+    "paintedEligible": 14,
+    "extraCases": 8,
+    "allStatesAndPixelsMatched": true,
+    "medianSavedMs": 0.09910449999999926,
+    "medianSavedRatio": 0.011044134515430681,
+    "positivePairs": 5,
+    "pairs": 8,
+    "processGroup": 17845,
+    "retired": true
+  },
+  "readChunks": {
+    "timedPasses": 54,
+    "filesMatchedAndRemoved": 16384,
+    "gateResult": {
+      "1MiB": {
+        "totals": {
+          "full": {
+            "medianSavedMs": 0.2313325000000077,
+            "faster": 4,
+            "medianCpuRatio": 0.9973594719635774
+          },
+          "mixed": {
+            "medianSavedMs": -0.7025205000009009,
+            "faster": 2,
+            "medianCpuRatio": 1.0091302492948366
+          },
+          "compact": {
+            "medianSavedMs": -0.43399999999928696,
+            "faster": 1,
+            "medianCpuRatio": 1.0094795523981213
+          }
+        },
+        "passed": false
+      },
+      "2MiB": {
+        "totals": {
+          "full": {
+            "medianSavedMs": -0.925333000000137,
+            "faster": 0,
+            "medianCpuRatio": 1.0127126555386392
+          },
+          "mixed": {
+            "medianSavedMs": -1.1622710000010557,
+            "faster": 0,
+            "medianCpuRatio": 1.0139449757640624
+          },
+          "compact": {
+            "medianSavedMs": -0.029229499999019026,
+            "faster": 3,
+            "medianCpuRatio": 1.0029104719041184
+          }
+        },
+        "passed": false
+      }
+    }
+  },
+  "priorProfile": {
+    "sha256": "137e4003aa841523053dbc4ee984ac41e43e74289a4de90001db70339dc15fe7",
+    "wallMs": 137.036,
+    "samples": 79,
+    "statusItem": 45,
+    "drawStatusButton": 29,
+    "textOrSymbol": 4
+  },
+  "newAppKitRestoreLaunch": false,
+  "fullAcceptanceComplete": false,
+  "files": [
+    {
+      "name": "offscreen.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-single-line.noindex-d3lvba/result.json",
+      "bytes": 26816,
+      "sha256": "c87a881de1270652a7f263ed45a493a19134aceafcabccac05eb033a1bd86b04"
+    },
+    {
+      "name": "offscreen-gate.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-single-line.noindex-d3lvba/gate.json",
+      "bytes": 842,
+      "sha256": "99d9f115b2ff20dc6beac0b515e30589d34fedf8363bb38ddf5c1f39bfc078a8"
+    },
+    {
+      "name": "read-chunks.json",
+      "path": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/result.json",
+      "bytes": 52996,
+      "sha256": "f4c2b4911d0c74e4c0f55e271574a02a2deeb05654093fcbfb6039fcf464c783"
+    },
+    {
+      "name": "single-line-probe.mm",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-single-line.noindex-d3lvba/single-line-probe.mm",
+      "bytes": 11255,
+      "sha256": "528d08a63a6e54f1d539eae635d86636674ab3b50b9da54c280732084edf2942"
+    },
+    {
+      "name": "run-offscreen-probe.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-single-line.noindex-d3lvba/run-probe.mjs",
+      "bytes": 3019,
+      "sha256": "991de494cce11bf339534aa57399a8002ca2147a88b145cf937fa0c5c8d539e3"
+    },
+    {
+      "name": "compare-read-chunks.mjs",
+      "path": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/compare-read-chunks.mjs",
+      "bytes": 17943,
+      "sha256": "fe4aa6a33890f61c993e50a4de20382afc1a60d18a5967d138e2bfb8f10d32c2"
+    }
+  ]
+}

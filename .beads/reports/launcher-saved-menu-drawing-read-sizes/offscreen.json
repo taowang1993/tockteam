@@ -1,0 +1,1309 @@
+{
+  "binarySha256": "ab1e3031576a27f941ffc84c05db0d5a0f93152b35a159e0367bf368d84265b1",
+  "ownedGroupRetired": true,
+  "diagnostics": "",
+  "checks": [
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": ""
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": ""
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Build 64 …"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Build 64 …"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Saved Menu 009"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Saved Menu 009"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "查看 🧪"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "查看 🧪"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "مخطط …"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "مخطط …"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "é — ∞ …"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "é — ∞ …"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved\nMenu"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved\nMenu"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved Menu"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved Menu"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Long menu 🧪 ≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰"
+    },
+    {
+      "appearance": "NSAppearanceNameAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Long menu 🧪 ≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": ""
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": ""
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Build 64 …"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Build 64 …"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Saved Menu 009"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Saved Menu 009"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "查看 🧪"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "查看 🧪"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "مخطط …"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "مخطط …"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "é — ∞ …"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "é — ∞ …"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved\nMenu"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved\nMenu"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved Menu"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": false,
+      "stateMismatches": [],
+      "title": "Saved Menu"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "baselinePaint1x": false,
+      "baselinePaint2x": false,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "image": false,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Long menu 🧪 ≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰"
+    },
+    {
+      "appearance": "NSAppearanceNameDarkAqua",
+      "arm": "single-line",
+      "baselineCounts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "baselinePaint1x": true,
+      "baselinePaint2x": true,
+      "candidateSingleLine": true,
+      "cell": "NSStatusBarButtonCell",
+      "controlSingleLine": false,
+      "counts": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "image": true,
+      "pixels1x": true,
+      "pixels2x": true,
+      "singleLineSafeInput": true,
+      "stateMismatches": [],
+      "title": "Long menu 🧪 ≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰x≥🧰"
+    }
+  ],
+  "countsOrder": [
+    "display",
+    "rect",
+    "updateCell",
+    "updateCellInside",
+    "intrinsicSize"
+  ],
+  "offscreen": true,
+  "specializedMethods": {
+    "invalidateIntrinsicContentSize": false,
+    "setImage:": true,
+    "setImagePosition:": false,
+    "setTitle:": false,
+    "updateCell:": false
+  },
+  "stateOrder": [
+    "title",
+    "tooltip",
+    "image",
+    "template",
+    "imagePosition",
+    "lineBreakMode",
+    "bounds",
+    "intrinsicSize",
+    "accessibilityTitle",
+    "cellOwner",
+    "target",
+    "action",
+    "needsDisplay"
+  ],
+  "statusItemsCreated": 0,
+  "timings": [
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 9.265333,
+      "items": 64,
+      "milliseconds": 0.903084
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 8.978625,
+      "items": 64,
+      "milliseconds": 0.859
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 9.011375,
+      "items": 64,
+      "milliseconds": 0.86
+    },
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 8.605708,
+      "items": 64,
+      "milliseconds": 0.848167
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 8.64475,
+      "items": 64,
+      "milliseconds": 0.843
+    },
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 8.77075,
+      "items": 64,
+      "milliseconds": 0.853833
+    },
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 9.073166,
+      "items": 64,
+      "milliseconds": 0.854917
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 8.911958,
+      "items": 64,
+      "milliseconds": 0.866791
+    },
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 8.7985,
+      "items": 64,
+      "milliseconds": 0.862
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 8.998875,
+      "items": 64,
+      "milliseconds": 0.875083
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 8.839,
+      "items": 64,
+      "milliseconds": 0.854125
+    },
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 8.989042,
+      "items": 64,
+      "milliseconds": 0.8615
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 9.309667,
+      "items": 64,
+      "milliseconds": 0.868583
+    },
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 9.206084,
+      "items": 64,
+      "milliseconds": 0.879792
+    },
+    {
+      "arm": "control",
+      "bitmapBytes": 4001312,
+      "counts": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "drawingMs": 9.350667,
+      "items": 64,
+      "milliseconds": 0.907417
+    },
+    {
+      "arm": "single-line",
+      "bitmapBytes": 4001312,
+      "counts": [
+        384,
+        384,
+        384,
+        320,
+        320
+      ],
+      "drawingMs": 9.278458,
+      "items": 64,
+      "milliseconds": 0.906292
+    }
+  ],
+  "windows": 0
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "launcher-saved-menu-single-line-offscreen/v1",
+  "head": "d360a8f7d101d9fc461e3cf7915ead03436c8921",
+  "arms": [
+    "current setters",
+    "single-line before current setters"
+  ],
+  "factors": [
+    "Aqua",
+    "Dark Aqua",
+    "1x",
+    "2x",
+    "symbol present",
+    "symbol absent",
+    "plain Latin",
+    "CJK and emoji",
+    "right to left",
+    "combining glyph",
+    "truncated",
+    "line separators"
+  ],
+  "independentBlocks": 8,
+  "buttonsPerTiming": 64,
+  "acceptance": {
+    "minimumMedianDrawingSavingMs": 4,
+    "minimumMedianDrawingSavingRatio": 0.15,
+    "minimumPositivePairs": 6,
+    "allSingleLineCasesMatchStateAndPixels": true,
+    "requireNonemptyDrawing": true
+  },
+  "afterPass": "Evaluate the same candidate with live native items and the fixed 500 ms observation window before product adoption"
+}

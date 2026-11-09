@@ -1,0 +1,2225 @@
+{
+  "baseline": "d360a8f7d101d9fc461e3cf7915ead03436c8921",
+  "node": "v24.20.0",
+  "productInputs": [
+    {
+      "path": "src/user-raycast-menu-bundle-native.h",
+      "sha256": "c770bc035d4d227af7e16da35095927a63a034231603112b3ea5567d5706b61a"
+    },
+    {
+      "path": "src/user-raycast-bundle-files.ts",
+      "sha256": "0f139b3b8b169b44bced687e210ae3ed0f7e8afc7d8b424a8bc79c9d8c2caf93"
+    },
+    {
+      "path": "src/user-raycast-file-modes.ts",
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
+    },
+    {
+      "path": "scripts/user-raycast-roster-saved-state.mjs",
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    }
+  ],
+  "nodeApiSha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+  "variants": [
+    {
+      "arm": "256KiB",
+      "factor": 256,
+      "compiled": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/256KiB/chunks-proof.node",
+      "compiledSha": "8a7b1dc50776c60c7396d6f2b0098ebdb67bf30a578684e310bfa1a17cebe7cd",
+      "modulePath": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/256KiB/proof.cc",
+      "trialHeader": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/256KiB/bundle-proof.h",
+      "sourceSha": "c770bc035d4d227af7e16da35095927a63a034231603112b3ea5567d5706b61a"
+    },
+    {
+      "arm": "1MiB",
+      "factor": 1024,
+      "compiled": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/1MiB/chunks-proof.node",
+      "compiledSha": "cfed565b38df6a8b09f2c1af1a0b6cc8ebdd7c88707dda0693025a7c062bcf44",
+      "modulePath": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/1MiB/proof.cc",
+      "trialHeader": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/1MiB/bundle-proof.h",
+      "sourceSha": "34ceb9007353d18caef5fd44608ae1a2368c7a44f3350a802b46d4c82f03398c"
+    },
+    {
+      "arm": "2MiB",
+      "factor": 2048,
+      "compiled": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/2MiB/chunks-proof.node",
+      "compiledSha": "782eb9a094549cdb8cf8128593aea9f142990df54b79f32e9e32d908dce4a71b",
+      "modulePath": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/2MiB/proof.cc",
+      "trialHeader": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/2MiB/bundle-proof.h",
+      "sourceSha": "4e3a75a3f4f344d5872e1d171c4bae9c83d183bc14493e0e45d8113fea356fc4"
+    }
+  ],
+  "controls": {
+    "256KiB": {
+      "oneShot": true,
+      "wrongRevisionRefused": true
+    },
+    "1MiB": {
+      "oneShot": true,
+      "wrongRevisionRefused": true
+    },
+    "2MiB": {
+      "oneShot": true,
+      "wrongRevisionRefused": true
+    }
+  },
+  "gate": {
+    "fullMedianSavedMs": 6,
+    "fullImprovedPairs": 5,
+    "maxOtherMedianRegressionMs": 3,
+    "maxCpuRatio": 1.05
+  },
+  "gateResult": {
+    "1MiB": {
+      "totals": {
+        "full": {
+          "medianSavedMs": 0.2313325000000077,
+          "faster": 4,
+          "medianCpuRatio": 0.9973594719635774
+        },
+        "mixed": {
+          "medianSavedMs": -0.7025205000009009,
+          "faster": 2,
+          "medianCpuRatio": 1.0091302492948366
+        },
+        "compact": {
+          "medianSavedMs": -0.43399999999928696,
+          "faster": 1,
+          "medianCpuRatio": 1.0094795523981213
+        }
+      },
+      "passed": false
+    },
+    "2MiB": {
+      "totals": {
+        "full": {
+          "medianSavedMs": -0.925333000000137,
+          "faster": 0,
+          "medianCpuRatio": 1.0127126555386392
+        },
+        "mixed": {
+          "medianSavedMs": -1.1622710000010557,
+          "faster": 0,
+          "medianCpuRatio": 1.0139449757640624
+        },
+        "compact": {
+          "medianSavedMs": -0.029229499999019026,
+          "faster": 3,
+          "medianCpuRatio": 1.0029104719041184
+        }
+      },
+      "passed": false
+    }
+  },
+  "rows": [
+    {
+      "name": "full",
+      "round": 1,
+      "passes": [
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 107.91491700000006,
+          "cpuMs": 809.008
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.93816700000025,
+          "cpuMs": 819.762
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 110.24416699999983,
+          "cpuMs": 844.548
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "round": 2,
+      "passes": [
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.82379200000014,
+          "cpuMs": 813.443
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 110.51258300000063,
+          "cpuMs": 824.518
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 109.51699999999983,
+          "cpuMs": 817.825
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "round": 3,
+      "passes": [
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.46241699999973,
+          "cpuMs": 815.762
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.37991599999987,
+          "cpuMs": 810.412
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.10233400000016,
+          "cpuMs": 808.038
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "round": 4,
+      "passes": [
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 111.42658300000039,
+          "cpuMs": 821.996
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.06483299999945,
+          "cpuMs": 809.002
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.66045800000029,
+          "cpuMs": 810.909
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "round": 5,
+      "passes": [
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.34079199999996,
+          "cpuMs": 808.901
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.52587500000027,
+          "cpuMs": 812.846
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 109.38095799999974,
+          "cpuMs": 840.596
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "round": 6,
+      "passes": [
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.21562499999891,
+          "cpuMs": 808.049
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.94308300000012,
+          "cpuMs": 817.546
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 108.85104200000023,
+          "cpuMs": 811.712
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "round": 1,
+      "passes": [
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 80.01533299999937,
+          "cpuMs": 513.531
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.58779200000026,
+          "cpuMs": 507.294
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 80.9349170000005,
+          "cpuMs": 508.819
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "round": 2,
+      "passes": [
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.51208300000144,
+          "cpuMs": 508.084
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 80.13925000000017,
+          "cpuMs": 534.875
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 78.73429199999919,
+          "cpuMs": 503.762
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "round": 3,
+      "passes": [
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 81.39058400000067,
+          "cpuMs": 512.739
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.19520799999918,
+          "cpuMs": 505.365
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 81.04991700000028,
+          "cpuMs": 524.657
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "round": 4,
+      "passes": [
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.5396669999991,
+          "cpuMs": 509.848
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 78.90841700000055,
+          "cpuMs": 505.079
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.41650000000118,
+          "cpuMs": 505.497
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "round": 5,
+      "passes": [
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.31337499999972,
+          "cpuMs": 507.706
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 78.68612500000017,
+          "cpuMs": 502.838
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.35275000000001,
+          "cpuMs": 509.525
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "round": 6,
+      "passes": [
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 79.18204100000003,
+          "cpuMs": 506.387
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 81.73966699999983,
+          "cpuMs": 536.202
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 81.101584,
+          "cpuMs": 512.273
+        }
+      ]
+    },
+    {
+      "name": "compact",
+      "round": 1,
+      "passes": [
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 48.79854200000045,
+          "cpuMs": 193.924
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.404875000000175,
+          "cpuMs": 196.43
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.6512500000008,
+          "cpuMs": 198.189
+        }
+      ]
+    },
+    {
+      "name": "compact",
+      "round": 2,
+      "passes": [
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.867207999999664,
+          "cpuMs": 198.044
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.113250000000335,
+          "cpuMs": 196.447
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.654624999999214,
+          "cpuMs": 197.866
+        }
+      ]
+    },
+    {
+      "name": "compact",
+      "round": 3,
+      "passes": [
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 50.39466700000048,
+          "cpuMs": 221.409
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.02320800000052,
+          "cpuMs": 194.98
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.284874999999374,
+          "cpuMs": 196.157
+        }
+      ]
+    },
+    {
+      "name": "compact",
+      "round": 4,
+      "passes": [
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.66370899999856,
+          "cpuMs": 197.55
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 51.01116600000023,
+          "cpuMs": 213.519
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.30175000000054,
+          "cpuMs": 195.75
+        }
+      ]
+    },
+    {
+      "name": "compact",
+      "round": 5,
+      "passes": [
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 53.50749999999971,
+          "cpuMs": 207.791
+        },
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 50.32537499999853,
+          "cpuMs": 199.471
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.29612500000076,
+          "cpuMs": 195.989
+        }
+      ]
+    },
+    {
+      "name": "compact",
+      "round": 6,
+      "passes": [
+        {
+          "arm": "256KiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.66412499999933,
+          "cpuMs": 197.365
+        },
+        {
+          "arm": "2MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.360624999999345,
+          "cpuMs": 196.699
+        },
+        {
+          "arm": "1MiB",
+          "calls": {
+            "active": 0,
+            "started": 8,
+            "joined": 8,
+            "verified": 8
+          },
+          "durationMs": 49.417750000000524,
+          "cpuMs": 196.163
+        }
+      ]
+    }
+  ],
+  "shapeSizes": {
+    "full": 1057301312,
+    "mixed": 528831456,
+    "compact": 361600
+  },
+  "parity": {
+    "full": "3e7a649a98d816305c53ac5ffdd92a7cd8f80565be9560d72184690107f52da3",
+    "mixed": "b3ee3150b1a8ab027aff0db83decacca717b4e9d79e609e925cc5ede0c020040",
+    "compact": "c614f25d23b94ae2087bea107b703497b3b759952dee984cddf194e562cc5bba"
+  },
+  "resources": [
+    {
+      "phase": "before-fixture",
+      "available": 35177201664,
+      "free": 7970652160,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 93667328,
+      "diskFree": 346276298752
+    },
+    {
+      "phase": "seed-0",
+      "available": 35160473600,
+      "free": 7953924096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 110739456,
+      "diskFree": 346276298752
+    },
+    {
+      "phase": "seed-8",
+      "available": 35160473600,
+      "free": 7953924096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 121585664,
+      "diskFree": 346134347776
+    },
+    {
+      "phase": "seed-16",
+      "available": 35160473600,
+      "free": 7953924096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 123224064,
+      "diskFree": 345992495104
+    },
+    {
+      "phase": "seed-24",
+      "available": 35160473600,
+      "free": 7953924096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 128008192,
+      "diskFree": 345851990016
+    },
+    {
+      "phase": "seed-32",
+      "available": 35160473600,
+      "free": 7953924096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 134414336,
+      "diskFree": 345710497792
+    },
+    {
+      "phase": "seed-40",
+      "available": 35212443648,
+      "free": 8142143488,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 135643136,
+      "diskFree": 345569095680
+    },
+    {
+      "phase": "seed-48",
+      "available": 35212443648,
+      "free": 8142143488,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 136593408,
+      "diskFree": 345427218432
+    },
+    {
+      "phase": "seed-56",
+      "available": 35212443648,
+      "free": 8142143488,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 139329536,
+      "diskFree": 345285660672
+    },
+    {
+      "phase": "after-seal",
+      "available": 35098247168,
+      "free": 6741180416,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 246906880,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-warm-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 258179072,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-warm-end",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 279560192,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-warm-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 279560192,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-warm-end",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 305479680,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-warm-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 305479680,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-warm-end",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 312459264,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-1-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 312459264,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-1-end",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 316620800,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-1-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 316620800,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-1-end",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 326598656,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-1-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 326598656,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-1-end",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 333070336,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-2-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 333070336,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-2-end",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 341344256,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-2-start",
+      "available": 35098574848,
+      "free": 6741508096,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 341344256,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-2-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 364658688,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-2-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 364658688,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-2-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 371818496,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-3-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 371818496,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-3-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 395116544,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-3-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 395116544,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-3-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 398245888,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-3-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 398245888,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-3-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 400408576,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-4-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 400408576,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-4-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 423149568,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-4-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 423149568,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-4-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 424280064,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-4-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 424280064,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-4-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 441679872,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-5-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 441679872,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-5-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 442761216,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-5-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 442761216,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-5-end",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460144640,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-5-start",
+      "available": 34977923072,
+      "free": 6620856320,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460144640,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-5-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460537856,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-6-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460537856,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-256KiB-6-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460537856,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-6-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460537856,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-2MiB-6-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460636160,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-6-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460636160,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "full-1MiB-6-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 460652544,
+      "diskFree": 345144528896
+    },
+    {
+      "phase": "mixed-256KiB-warm-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463831040,
+      "diskFree": 345148928000
+    },
+    {
+      "phase": "mixed-256KiB-warm-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463831040,
+      "diskFree": 345148923904
+    },
+    {
+      "phase": "mixed-1MiB-warm-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463831040,
+      "diskFree": 345148923904
+    },
+    {
+      "phase": "mixed-1MiB-warm-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463831040,
+      "diskFree": 345148923904
+    },
+    {
+      "phase": "mixed-2MiB-warm-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463831040,
+      "diskFree": 345148923904
+    },
+    {
+      "phase": "mixed-2MiB-warm-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463863808,
+      "diskFree": 345148923904
+    },
+    {
+      "phase": "mixed-256KiB-1-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463863808,
+      "diskFree": 345148923904
+    },
+    {
+      "phase": "mixed-256KiB-1-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463863808,
+      "diskFree": 345148878848
+    },
+    {
+      "phase": "mixed-1MiB-1-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463863808,
+      "diskFree": 345148878848
+    },
+    {
+      "phase": "mixed-1MiB-1-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463880192,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-1-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463880192,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-1-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463896576,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-2-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 463896576,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-2-end",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 468090880,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-2-start",
+      "available": 34881880064,
+      "free": 6524829696,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 468090880,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-2-end",
+      "available": 34867118080,
+      "free": 6510329856,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472547328,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-2-start",
+      "available": 34867118080,
+      "free": 6510329856,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472547328,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-2-end",
+      "available": 34865299456,
+      "free": 6508527616,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472547328,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-3-start",
+      "available": 34865299456,
+      "free": 6508527616,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472547328,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-3-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472547328,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-3-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472547328,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-3-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472875008,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-3-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 472875008,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-3-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-4-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-4-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-4-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-4-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-4-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-4-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-5-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-1MiB-5-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-5-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473022464,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-5-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-5-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-5-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-6-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-256KiB-6-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-6-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148940288
+    },
+    {
+      "phase": "mixed-2MiB-6-end",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148776448
+    },
+    {
+      "phase": "mixed-1MiB-6-start",
+      "available": 34865725440,
+      "free": 6508953600,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148776448
+    },
+    {
+      "phase": "mixed-1MiB-6-end",
+      "available": 34859384832,
+      "free": 6502662144,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148899328
+    },
+    {
+      "phase": "compact-256KiB-warm-start",
+      "available": 34858336256,
+      "free": 6501613568,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473038848,
+      "diskFree": 345148899328
+    },
+    {
+      "phase": "compact-256KiB-warm-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473071616,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-warm-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473071616,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-warm-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473071616,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-warm-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473071616,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-warm-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473071616,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-1-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473071616,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-1-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473088000,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-1-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473088000,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-1-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473088000,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-1-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473088000,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-1-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473104384,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-2-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473104384,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-2-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473104384,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-2-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473104384,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-2-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473120768,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-2-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473120768,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-2-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473202688,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-3-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473202688,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-3-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473399296,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-3-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473399296,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-3-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473399296,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-3-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473399296,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-3-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473399296,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-4-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473399296,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-2MiB-4-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-4-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-4-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-4-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-256KiB-4-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-5-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148866560
+    },
+    {
+      "phase": "compact-1MiB-5-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148862464
+    },
+    {
+      "phase": "compact-256KiB-5-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148862464
+    },
+    {
+      "phase": "compact-256KiB-5-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148862464
+    },
+    {
+      "phase": "compact-2MiB-5-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148862464
+    },
+    {
+      "phase": "compact-2MiB-5-end",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148928000
+    },
+    {
+      "phase": "compact-256KiB-6-start",
+      "available": 34857598976,
+      "free": 6500892672,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473432064,
+      "diskFree": 345148928000
+    },
+    {
+      "phase": "compact-256KiB-6-end",
+      "available": 34537291776,
+      "free": 6207979520,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473448448,
+      "diskFree": 345148944384
+    },
+    {
+      "phase": "compact-2MiB-6-start",
+      "available": 34537291776,
+      "free": 6207979520,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473448448,
+      "diskFree": 345148944384
+    },
+    {
+      "phase": "compact-2MiB-6-end",
+      "available": 34539225088,
+      "free": 6209912832,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473448448,
+      "diskFree": 345148944384
+    },
+    {
+      "phase": "compact-1MiB-6-start",
+      "available": 34539225088,
+      "free": 6209912832,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473448448,
+      "diskFree": 345148944384
+    },
+    {
+      "phase": "compact-1MiB-6-end",
+      "available": 34539225088,
+      "free": 6209912832,
+      "total": 68719476736,
+      "constrained": 0,
+      "rss": 473464832,
+      "diskFree": 345148944384
+    }
+  ],
+  "tools": [
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/256KiB/proof.cc",
+        "-o",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/256KiB/chunks-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/256KiB/chunks-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/1MiB/proof.cc",
+        "-o",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/1MiB/chunks-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/1MiB/chunks-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+      "args": [
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=12.0",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-bundle",
+        "-undefined",
+        "dynamic_lookup",
+        "-I",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/include/node",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/2MiB/proof.cc",
+        "-o",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/2MiB/chunks-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/2MiB/chunks-proof.node"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "file": "/usr/bin/git",
+      "args": [
+        "--no-optional-locks",
+        "-C",
+        "/Users/taowang/projects/tockteam",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "fixture": {
+    "root": "/private/tmp/tockteam-native-menu-chunks.noindex.KR7BSc/tockteam-user-raycast-roster-7ad22768-7c17-4379-9343-c77d0ac8608a.noindex",
+    "sha256": "d9d3f6f91db9ea5781e0189e951c09fae051b0661d15609c391d009e29462492",
+    "totals": {
+      "files": 16384,
+      "directories": 129,
+      "bytes": 1057675456,
+      "symlinks": 0
+    }
+  },
+  "removal": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "d9d3f6f91db9ea5781e0189e951c09fae051b0661d15609c391d009e29462492",
+    "files": 16384,
+    "directories": 129,
+    "bytes": 1057675456,
+    "symlinks": 0
+  },
+  "partialWriteControl": {
+    "recoveredBytes": 5,
+    "removed": true
+  }
+}
