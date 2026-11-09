@@ -253,7 +253,7 @@ test('the isolated Main Finder factory denies proof mode, closed windows, stale 
   const dispatched: string[] = [], globals = { trustedRaycastDenyEffectsProofEnabled: false, requestUserRaycastFinderReveal,
     userRaycast: { menuActive: true }, // A different menu runtime cannot authorize this foreground command.
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => windowClosed, webContents: { id: ownerId, isDestroyed: () => contentsClosed } }] },
-    shell: { showItemInFolder: (target: string) => { dispatched.push(target) } },
+    revealDesktopPath: (target: string) => { dispatched.push(target) },
   }
   const adapter = runInNewContext(compiled, globals)(Object.freeze({ mode: 'view' })) as (owner: { webContentsId: number }, path: string, isCurrent: () => boolean) => Promise<void>
   const owner = { webContentsId: 23 }, lease = () => current

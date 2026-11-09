@@ -70,7 +70,7 @@ test('the isolated Main file adapter denies proof mode, owner loss and stale lea
   const calls: string[] = [], context = { trustedRaycastDenyEffectsProofEnabled: false, requestUserRaycastFileOpen,
     userRaycast: { menuActive: true }, // A different menu cannot keep a foreground owner alive.
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => windowClosed, webContents: { id: ownerId, isDestroyed: () => contentsClosed } }] },
-    shell: { openPath: async (target: string) => { calls.push(target); return '' } },
+    openDesktopPath: async (target: string) => { calls.push(target); return '' },
   }
   const adapter = runInNewContext(compiled, context)(Object.freeze({ mode: 'view' })) as (owner: { webContentsId: number }, path: string, isCurrent: () => boolean) => Promise<void>
   const owner = { webContentsId: 29 }, lease = () => current

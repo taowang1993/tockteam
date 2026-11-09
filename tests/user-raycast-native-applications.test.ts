@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import childProcess from 'node:child_process'
+import childProcess, { type ChildProcess } from 'node:child_process'
 import { EventEmitter } from 'node:events'
 import { syncBuiltinESMExports } from 'node:module'
-import { PassThrough, Writable } from 'node:stream'
+import { PassThrough } from 'node:stream'
 import { createUserRaycastApplicationReader, type NativeApplicationRequest } from '../src/user-raycast-applications.ts'
+import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
 
 const app = { name: 'Fixture', path: '/fixture/Fixture.app', bundleId: 'com.example.fixture' }
 const options = { helperPath: '/fixture/applications-helper', roots: () => ['/fixture'], platform: 'darwin' as const, ownProcessId: 42 }
@@ -155,33 +156,47 @@ test('closing aborts and drains pending native reads without publishing late res
 })
 
 test('the fixed helper pipe works with stream-based process instrumentation', async t => {
-  const originalSpawn = childProcess.spawn
-  let input = '', calls = 0, childSignal: AbortSignal | undefined
-  const stdout = new PassThrough(), stderr = new PassThrough()
-  let child: EventEmitter & { stdin: Writable; stdout: PassThrough; stderr: PassThrough; pid: undefined; exitCode: number; signalCode: null }
-  const stdin = new Writable({
-    write(chunk, _encoding, done) { input += String(chunk); done() },
-    final(done) { queueMicrotask(() => { stdout.end(JSON.stringify([app])); stderr.end(); child.emit('close', 0, null) }); done() },
+  const stdin = new PassThrough(), stdout = new PassThrough(), stderr = new PassThrough()
+  let input = '', spawnCalls = 0, censusCalls = 0
+  const child = Object.assign(new EventEmitter(), {
+    stdin, stdout, stderr, pid: 91000, exitCode: null as number | null, signalCode: null,
+    kill() { throw Error('The naturally closed helper must not be signalled') },
   })
-  child = Object.assign(new EventEmitter(), { stdin, stdout, stderr, pid: undefined, exitCode: 0, signalCode: null })
-  childProcess.spawn = ((file: string, args: string[], settings: { shell: boolean; detached: boolean; signal: AbortSignal; stdio: string[] }) => {
+  stdin.on('data', chunk => { input += String(chunk) })
+  stdin.once('finish', () => {
+    stdout.end(JSON.stringify([app])); stderr.end()
+    child.exitCode = 0; child.emit('close', 0, null)
+  })
+  const spawn = t.mock.method(childProcess, 'spawn', ((file: string, args: string[], settings: { shell: boolean; detached: boolean; signal?: AbortSignal; stdio: string[] }) => {
     assert.equal(file, options.helperPath); assert.deepEqual(args, []); assert.equal(settings.shell, false); assert.equal(settings.detached, true)
-    assert.deepEqual(settings.stdio, ['pipe', 'pipe', 'pipe']); assert.ok(settings.signal instanceof AbortSignal); assert.equal(settings.signal.aborted, false)
-    calls++; childSignal = settings.signal; return child
-  }) as unknown as typeof childProcess.spawn
+    assert.deepEqual(settings.stdio, ['pipe', 'pipe', 'pipe']); assert.equal(settings.signal, undefined)
+    spawnCalls++; return child
+  }) as unknown as typeof childProcess.spawn)
+  const census = t.mock.method(childProcess, 'execFile', ((file: string, args: string[], _options: unknown, callback: (error: null, stdout: string) => void) => {
+    assert.equal(file, '/bin/ps')
+    assert.deepEqual(args, ['-A', '-o', `pid=,ppid=,pgid=,uid=,lstart=,${process.platform === 'darwin' ? 'sess' : 'sid'}=`])
+    assert.equal(child.exitCode, 0)
+    const query = new EventEmitter()
+    censusCalls++
+    queueMicrotask(() => { callback(null, ''); query.emit('close', 0, null) })
+    return query
+  }) as unknown as typeof childProcess.execFile)
+  const kill = t.mock.method(process, 'kill', () => { throw Error('The fixture must not signal numeric process IDs') })
+  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
+  Object.defineProperty(process, 'platform', { ...platform, value: 'darwin' })
   syncBuiltinESMExports()
-  let reader: ReturnType<typeof createUserRaycastApplicationReader> | undefined
+  const reader = createUserRaycastApplicationReader(options)
   t.after(async () => {
-    try { await reader?.close() }
+    try { await reader.close() }
     finally {
-      childProcess.spawn = originalSpawn; syncBuiltinESMExports()
+      Object.defineProperty(process, 'platform', platform)
+      spawn.mock.restore(); census.mock.restore(); kill.mock.restore(); syncBuiltinESMExports()
       stdin.destroy(); stdout.destroy(); stderr.destroy()
     }
   })
-  const fresh = await import(new URL('../src/user-raycast-applications.ts?stream-instrumentation', import.meta.url).href) as typeof import('../src/user-raycast-applications.ts')
-  reader = fresh.createUserRaycastApplicationReader(options)
   const result = await reader.forSession('view')({ kind: 'all' }, () => true, new AbortController().signal)
-  assert.deepEqual(result, [app]); assert.equal(calls, 1)
-  assert.ok(childSignal instanceof AbortSignal); assert.equal(childSignal.aborted, false)
+  assert.deepEqual(result, [app]); assert.equal(spawnCalls, 1)
   assert.deepEqual(JSON.parse(input), { kind: 'all', roots: ['/fixture'] })
+  assert.ok(censusCalls > 0)
+  assert.equal(hasOwnedChildRetired(child as unknown as ChildProcess, { group: true }), true)
 })
