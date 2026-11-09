@@ -1,0 +1,65 @@
+{
+  "archived": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/archived/app.json",
+      "bytes": 44188,
+      "sha256": "e2915630b2b9c8201da38751030f2eaf7a30c668bbece5cd2f95c1e392487ccc"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/archived/supervisor.json",
+      "bytes": 28327,
+      "sha256": "b624adbd045a74f5333e41ec3252856dd811703ff3b70aee123f918ed0e81ce7"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/archived/scope.json",
+      "bytes": 34013,
+      "sha256": "10bbfb376617758647cb8c562fff71e3f7df67debbbbc1e3ce2c19bde863631c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/archived/host-admission.json",
+      "bytes": 430,
+      "sha256": "06ad86bbb43c66851014b99102179625ba3940b241f2ec05b30bf469721c2902"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/archived/ipc-timing-1.jsonl",
+      "bytes": 1080,
+      "sha256": "2bb72b641906cd84d09f98799c72b4dd6b0ba97c24392b38722ccc208d876f06"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/archived/ipc-timing-2.jsonl",
+      "bytes": 1076,
+      "sha256": "332a6d420c82263b884a859590b7d34460cabf01520d13eb0a9ed03b4f5563ce"
+    }
+  ],
+  "rootsRemoved": [
+    "/private/tmp/raycast-packaged-desktop.noindex-bc88Jb",
+    "/Users/taowang/projects/tockteam/.cache/raycast-ipc-timing-supervision.noindex-zXYVDd"
+  ],
+  "protectedFiles": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-bc88Jb/protected-files.json",
+    "bytes": 3793870,
+    "sha256": "da0a9c70550ab82c481b9eb15e0c7f53ce7ada619824fa3399d48dd50ad6c85a",
+    "count": 16298
+  },
+  "processIdentitiesAbsent": 97,
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "warningTimes": [
+    {
+      "session": 1,
+      "themeMsAfterQuitRequest": 7.838459000000512,
+      "dispatchMsAfterQuitRequest": 130.4862090000006,
+      "msAfterThemeHandlerRemoval": 4.5321670000003,
+      "msFromDispatchEntryToRefusal": 0.2055000000000291,
+      "msFromQuitRequestToExit": 239.39025000000038
+    },
+    {
+      "session": 2,
+      "themeMsAfterQuitRequest": 7.205375000000004,
+      "dispatchMsAfterQuitRequest": 34.436249999999745,
+      "msAfterThemeHandlerRemoval": 3.976375000000189,
+      "msFromDispatchEntryToRefusal": 0.22704099999964455,
+      "msFromQuitRequestToExit": 144.39137500000015
+    }
+  ]
+}

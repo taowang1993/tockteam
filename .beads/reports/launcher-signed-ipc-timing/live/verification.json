@@ -1,0 +1,280 @@
+{
+  "head": "0ce20bd72c7c0738bc3a7ce075e3c6d7929f7f68",
+  "product": "7a68bb6a",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/result.json",
+    "bytes": 3156,
+    "sha256": "25921fc9cc5534df57f39fb70cf139dbd54c9381b39e7208f8ab1998c8c70bd8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549320251",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3156",
+      "mtimeNs": "1794208683172819394",
+      "ctimeNs": "1794208683172819394"
+    }
+  },
+  "closurePin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-trust-revision/evidence/closure.json",
+    "bytes": 53847,
+    "sha256": "2c039cf62c7af7a492eb1e37d14dc7cc1df32f38b94e59593686ff2ac1231a55",
+    "identity": {
+      "dev": "16777234",
+      "ino": "548660578",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53847",
+      "mtimeNs": "1794201469446601195",
+      "ctimeNs": "1794201469446601195"
+    }
+  },
+  "sourcePaths": 167,
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/scope.json",
+    "bytes": 34013,
+    "sha256": "10bbfb376617758647cb8c562fff71e3f7df67debbbbc1e3ce2c19bde863631c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549687402",
+      "uid": "501",
+      "mode": "33152",
+      "size": "34013",
+      "mtimeNs": "1794216410575966910",
+      "ctimeNs": "1794216410575966910"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-ipc-timing-supervision.noindex-zXYVDd/supervisor-result.json",
+    "bytes": 28327,
+    "sha256": "b624adbd045a74f5333e41ec3252856dd811703ff3b70aee123f918ed0e81ce7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549690277",
+      "uid": "501",
+      "mode": "33152",
+      "size": "28327",
+      "mtimeNs": "1794216572264897801",
+      "ctimeNs": "1794216572264897801"
+    }
+  },
+  "app": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-bc88Jb/result.json",
+    "bytes": 44188,
+    "sha256": "e2915630b2b9c8201da38751030f2eaf7a30c668bbece5cd2f95c1e392487ccc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549690276",
+      "uid": "501",
+      "mode": "33152",
+      "size": "44188",
+      "mtimeNs": "1794216572068384851",
+      "ctimeNs": "1794216572068384851"
+    }
+  },
+  "protectedPin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-bc88Jb/protected-files.json",
+    "bytes": 3793870,
+    "sha256": "da0a9c70550ab82c481b9eb15e0c7f53ce7ada619824fa3399d48dd50ad6c85a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549687430",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3793870",
+      "mtimeNs": "1794216470115449237",
+      "ctimeNs": "1794216470115449237"
+    }
+  },
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1333936,
+    "sha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549026579",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1333936",
+      "mtimeNs": "1794208306473802807",
+      "ctimeNs": "1794208306473802807"
+    }
+  },
+  "archive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37210104,
+    "sha256": "81432109d672217d2d349124481a395a34be98d483933ea79ccb2e47b76a833b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549026500",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37210104",
+      "mtimeNs": "1794208306473182665",
+      "ctimeNs": "1794208306473182665"
+    }
+  },
+  "hostReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-ipc-timing-live.noindex-1SGzin/host-admission.json",
+    "bytes": 430,
+    "sha256": "06ad86bbb43c66851014b99102179625ba3940b241f2ec05b30bf469721c2902",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549687399",
+      "uid": "501",
+      "mode": "33152",
+      "size": "430",
+      "mtimeNs": "1794216410532269124",
+      "ctimeNs": "1794216410532269124"
+    }
+  },
+  "trace": [
+    {
+      "session": 1,
+      "artifact": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-bc88Jb/ipc-timing-1.jsonl",
+        "bytes": 1080,
+        "sha256": "2bb72b641906cd84d09f98799c72b4dd6b0ba97c24392b38722ccc208d876f06",
+        "identity": {
+          "dev": "16777234",
+          "ino": "549687493",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1080",
+          "mtimeNs": "1794216506629991767",
+          "ctimeNs": "1794216506629991767"
+        }
+      },
+      "ready": {
+        "sequence": 5,
+        "elapsedMs": 2964.872625,
+        "event": "workbench-ready",
+        "accepted": true
+      },
+      "shutdown": {
+        "sequence": 6,
+        "elapsedMs": 5390.762083,
+        "event": "authorized-shutdown-command"
+      },
+      "themeRegistration": {
+        "sequence": 3,
+        "elapsedMs": 175.21875,
+        "event": "registered",
+        "channel": "launcher:theme-sync"
+      },
+      "themeRemoval": {
+        "sequence": 8,
+        "elapsedMs": 5394.068375,
+        "event": "removed",
+        "channel": "launcher:theme-sync"
+      },
+      "warnings": [
+        {
+          "sequence": 9,
+          "elapsedMs": 5398.600542,
+          "event": "theme-handler-missing",
+          "afterShutdown": true,
+          "afterThemeRemoval": true
+        },
+        {
+          "sequence": 11,
+          "elapsedMs": 5521.248292,
+          "event": "dispatch-sender-unavailable",
+          "afterShutdown": true
+        }
+      ],
+      "shutdownDispatches": [
+        {
+          "sequence": 10,
+          "elapsedMs": 5521.042792,
+          "event": "dispatch-during-shutdown",
+          "destroyed": false,
+          "hasFrame": true,
+          "mainFrame": true,
+          "sameContents": true,
+          "sameOrigin": true
+        }
+      ],
+      "quit": {
+        "sequence": 12,
+        "elapsedMs": 5630.152333,
+        "event": "quit",
+        "code": 0
+      }
+    },
+    {
+      "session": 2,
+      "artifact": {
+        "path": "/private/tmp/raycast-packaged-desktop.noindex-bc88Jb/ipc-timing-2.jsonl",
+        "bytes": 1076,
+        "sha256": "332a6d420c82263b884a859590b7d34460cabf01520d13eb0a9ed03b4f5563ce",
+        "identity": {
+          "dev": "16777234",
+          "ino": "549690057",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1076",
+          "mtimeNs": "1794216538646530320",
+          "ctimeNs": "1794216538646530320"
+        }
+      },
+      "ready": {
+        "sequence": 5,
+        "elapsedMs": 2091.338459,
+        "event": "workbench-ready",
+        "accepted": true
+      },
+      "shutdown": {
+        "sequence": 6,
+        "elapsedMs": 3621.58725,
+        "event": "authorized-shutdown-command"
+      },
+      "themeRegistration": {
+        "sequence": 3,
+        "elapsedMs": 145.940875,
+        "event": "registered",
+        "channel": "launcher:theme-sync"
+      },
+      "themeRemoval": {
+        "sequence": 8,
+        "elapsedMs": 3624.81625,
+        "event": "removed",
+        "channel": "launcher:theme-sync"
+      },
+      "warnings": [
+        {
+          "sequence": 9,
+          "elapsedMs": 3628.792625,
+          "event": "theme-handler-missing",
+          "afterShutdown": true,
+          "afterThemeRemoval": true
+        },
+        {
+          "sequence": 11,
+          "elapsedMs": 3656.0235,
+          "event": "dispatch-sender-unavailable",
+          "afterShutdown": true
+        }
+      ],
+      "shutdownDispatches": [
+        {
+          "sequence": 10,
+          "elapsedMs": 3655.796459,
+          "event": "dispatch-during-shutdown",
+          "destroyed": false,
+          "hasFrame": true,
+          "mainFrame": true,
+          "sameContents": true,
+          "sameOrigin": true
+        }
+      ],
+      "quit": {
+        "sequence": 12,
+        "elapsedMs": 3765.978625,
+        "event": "quit",
+        "code": 0
+      }
+    }
+  ],
+  "checksPassed": true
+}

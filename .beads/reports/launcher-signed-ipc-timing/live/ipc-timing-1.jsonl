@@ -1,0 +1,12 @@
+{"sequence":1,"elapsedMs":0.047375,"event":"observer-armed"}
+{"sequence":2,"elapsedMs":160.703792,"event":"registered","channel":"launcher:workbench-route-ready"}
+{"sequence":3,"elapsedMs":175.21875,"event":"registered","channel":"launcher:theme-sync"}
+{"sequence":4,"elapsedMs":342.074667,"event":"registered","channel":"desktop:tocktutor-dispatch-next"}
+{"sequence":5,"elapsedMs":2964.872625,"event":"workbench-ready","accepted":true}
+{"sequence":6,"elapsedMs":5390.762083,"event":"authorized-shutdown-command"}
+{"sequence":7,"elapsedMs":5394.028042,"event":"removed","channel":"launcher:workbench-route-ready"}
+{"sequence":8,"elapsedMs":5394.068375,"event":"removed","channel":"launcher:theme-sync"}
+{"sequence":9,"elapsedMs":5398.600542,"event":"theme-handler-missing"}
+{"sequence":10,"elapsedMs":5521.042792,"event":"dispatch-during-shutdown","destroyed":false,"hasFrame":true,"mainFrame":true,"sameContents":true,"sameOrigin":true}
+{"sequence":11,"elapsedMs":5521.248292,"event":"dispatch-sender-unavailable"}
+{"sequence":12,"elapsedMs":5630.152333,"event":"quit","code":0}
