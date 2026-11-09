@@ -1,0 +1,169 @@
+{
+  "signedCandidate": true,
+  "candidateReceipt": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/result.json",
+  "candidateSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+  "controls": 18,
+  "passed": true,
+  "rows": [
+    {
+      "member": "dist/main.js",
+      "stageOnly": false,
+      "signedCandidate": true,
+      "baselineSha256": "6376b30f608e82f6263c0cbc2460a8df999abccbfde864ca870a6518f81ea1e6",
+      "candidateSha256": "b107c709168e4424c2126324e0d814c1a9073c05205745a52ab2b1f0e2c0f48f",
+      "baseline": [
+        {
+          "phase": "stable",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "opening",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "closing",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        }
+      ],
+      "candidate": [
+        {
+          "phase": "stable",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "opening",
+          "reject": true,
+          "pathChecks": 1,
+          "readBytes": 0,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "closing",
+          "reject": true,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        }
+      ]
+    },
+    {
+      "member": "dist/plugins/trusted-raycast/runtime.js",
+      "stageOnly": true,
+      "signedCandidate": false,
+      "baselineSha256": "1af2767994f983046db3e6c9fd3ff0f0c64081f7ef3f06ca9cb37adcfc65308d",
+      "candidateSha256": "3a7ab024290eefa80b0db96e18a28bc5abc08897819bc1b05c2d7eda1d8f15a4",
+      "baseline": [
+        {
+          "phase": "stable",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "opening",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "closing",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        }
+      ],
+      "candidate": [
+        {
+          "phase": "stable",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "opening",
+          "reject": true,
+          "pathChecks": 1,
+          "readBytes": 0,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "closing",
+          "reject": true,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        }
+      ]
+    },
+    {
+      "member": "dist/user-raycast/child.mjs",
+      "stageOnly": false,
+      "signedCandidate": true,
+      "baselineSha256": "fd23ff092ed7e1625bb1cee390f98e297793c1b1355b5289ff160ae63dfd28bf",
+      "candidateSha256": "0601836652044e6d5090fa568bb661b8a0cddf4e167121d8c96f40e3eec90792",
+      "baseline": [
+        {
+          "phase": "stable",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "opening",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "closing",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        }
+      ],
+      "candidate": [
+        {
+          "phase": "stable",
+          "reject": false,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "opening",
+          "reject": true,
+          "pathChecks": 1,
+          "readBytes": 0,
+          "descriptorClosed": true
+        },
+        {
+          "phase": "closing",
+          "reject": true,
+          "pathChecks": 2,
+          "readBytes": 17,
+          "descriptorClosed": true
+        }
+      ]
+    }
+  ],
+  "removedFixture": true
+}

@@ -1,0 +1,6 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at file:///Users/taowang/projects/tockteam/[eval1]:202:8
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
