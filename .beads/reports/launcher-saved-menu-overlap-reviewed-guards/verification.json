@@ -1,0 +1,174 @@
+{
+  "mode": "guards",
+  "signedProduct": "5f4d5be5",
+  "sourceRevision": "673cf83cb52014ddea18dd411a8bd1ae20987493",
+  "signedProofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "approvedBuilds": 9,
+  "approvedFiles": 142,
+  "cases": [
+    {
+      "extension": "google-chrome",
+      "command": "new-window",
+      "title": "Create New Window",
+      "mode": "no-view",
+      "result": "window-close-refused",
+      "ready": true,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "window-close",
+          "message": "Window closing is unavailable or no longer current"
+        },
+        {
+          "type": "hud-presentation",
+          "message": "HUD is unavailable for this owner"
+        }
+      ]
+    },
+    {
+      "extension": "color-picker",
+      "command": "pick-color",
+      "title": "Pick Color",
+      "mode": "no-view",
+      "result": "window-close-refused",
+      "ready": true,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "window-close",
+          "message": "Window closing is unavailable or no longer current"
+        }
+      ]
+    },
+    {
+      "extension": "google-translate",
+      "command": "instant-translate-copy",
+      "title": "Instant Translate Copy",
+      "mode": "no-view",
+      "result": "selection-refused",
+      "ready": true,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "selection-read",
+          "message": "Selection is unavailable for this owner"
+        },
+        {
+          "type": "hud-presentation",
+          "message": "HUD is unavailable for this owner"
+        }
+      ]
+    },
+    {
+      "extension": "slack",
+      "command": "search",
+      "title": "Open Channel",
+      "mode": "view",
+      "result": "oauth-credentials-refused",
+      "ready": false,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "oauth-credentials",
+          "message": "OAuth credentials are unavailable"
+        }
+      ]
+    },
+    {
+      "extension": "notion",
+      "command": "search-page",
+      "title": "Search Notion",
+      "mode": "view",
+      "result": "oauth-credentials-refused",
+      "ready": false,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "oauth-credentials",
+          "message": "OAuth credentials are unavailable"
+        }
+      ]
+    },
+    {
+      "extension": "spotify-player",
+      "command": "nowPlayingMenuBar",
+      "title": "Menu Bar Player",
+      "mode": "menu-bar",
+      "result": "oauth-credentials-refused",
+      "ready": false,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "oauth-credentials",
+          "message": "OAuth credentials are unavailable"
+        }
+      ]
+    },
+    {
+      "extension": "brew",
+      "command": "services-menu",
+      "title": "Services Menu Bar",
+      "mode": "menu-bar",
+      "result": "brew-fixture-action",
+      "ready": true,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "hud-presentation",
+          "message": "HUD is unavailable for this owner"
+        }
+      ]
+    }
+  ],
+  "brew": {
+    "closed": true
+  },
+  "install": {
+    "launches": 1,
+    "profilePreserved": 1618,
+    "protectedFiles": 16151,
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-yV5ILd",
+      "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-guards-supervision.noindex-FaozZA"
+    ],
+    "processIdentitiesAbsent": 169,
+    "mainChildSpawnAndClose": 7,
+    "appChildSamples": 3
+  },
+  "archived": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/accepted/app.json",
+      "bytes": 73199,
+      "sha256": "e5af8894269809dcc96fe571497bd575bc36a5d4d2ed164d34a3af1896d066e0"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/accepted/supervisor.json",
+      "bytes": 30738,
+      "sha256": "726c75c7c8be5b5ea1ff42dc152a6fe04a0077d1b1714676cccc7ed2dd156a04"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/accepted/archive-manifest.json",
+      "bytes": 45123,
+      "sha256": "af79070ed662b84221770fc0f08dadd7d181e387bc0c0bfb03650c0df0469384"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/accepted/retirement.json",
+      "bytes": 32551,
+      "sha256": "c7f372472c94f3dbc056014166e4223d9d5bd23ffae5a0c6f135e37516917aa3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/accepted/scope.json",
+      "bytes": 21943,
+      "sha256": "4df2f8a5c5bcf60f7aa3b11ba8e552132eacdfd1027c62b0ad8b10cd543a74ef"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/accepted/current-package-binding.json",
+      "bytes": 3523,
+      "sha256": "2b096af1f10e7cbb8a0bd0bc28b774d744779bc300bf1eb0bf5149906d371310"
+    }
+  ],
+  "terminal": {
+    "id": 13200,
+    "exitCode": 0
+  }
+}
