@@ -1,0 +1,130 @@
+{
+  "baseline": "c7b32779f30a11d328d4843f1b8eb4e075bf2cc0",
+  "baselineSha": "6e3bd6c0af49f4693cdbf977f504997b59ca383c81851e105be08b04da5ce299",
+  "candidateSha": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+  "packageProofSha256": "521c180b1d19fd12a47ba5737fb5154730b57d7675fb987ce9a3bdfd977098d8",
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-RWWWin/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1333936,
+    "sha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+    "identity": [
+      "16777234",
+      "547419616",
+      "33261",
+      "1333936",
+      "1794197446446975912",
+      "1794197446446975912"
+    ]
+  },
+  "preflight": {
+    "available": 33998045184,
+    "free": 6410600448,
+    "total": 68719476736,
+    "rss": 120291328,
+    "disk": 355034689536
+  },
+  "rows": [
+    {
+      "variant": "baseline",
+      "edit": false,
+      "restored": true,
+      "starts": 8,
+      "joins": 8,
+      "late": 8,
+      "buttons": 64,
+      "closed": 64,
+      "visibleInMicrotask": 64,
+      "wireSha256": "ab61c0318dbcee2f89f85d749168753c72152f11311a8521547b5e4ef7cd5197",
+      "counts": {
+        "openSync": 5724,
+        "lstatSync": 19898,
+        "fstatSync": 5724,
+        "readSync": 450
+      }
+    },
+    {
+      "variant": "candidate",
+      "edit": false,
+      "restored": true,
+      "starts": 8,
+      "joins": 8,
+      "late": 8,
+      "buttons": 64,
+      "closed": 64,
+      "visibleInMicrotask": 64,
+      "wireSha256": "ab61c0318dbcee2f89f85d749168753c72152f11311a8521547b5e4ef7cd5197",
+      "counts": {
+        "openSync": 5724,
+        "lstatSync": 19898,
+        "fstatSync": 5724,
+        "readSync": 450
+      }
+    },
+    {
+      "variant": "baseline",
+      "edit": true,
+      "restored": true,
+      "starts": 8,
+      "joins": 8,
+      "late": 8,
+      "buttons": 64,
+      "closed": 64,
+      "visibleInMicrotask": 64,
+      "wireSha256": "ab61c0318dbcee2f89f85d749168753c72152f11311a8521547b5e4ef7cd5197",
+      "counts": {
+        "openSync": 5725,
+        "lstatSync": 19898,
+        "fstatSync": 5724,
+        "readSync": 450
+      },
+      "editRevision": {
+        "sameInodeSizeModeAndMtime": true,
+        "oldCtimeNs": "1794199503329812581",
+        "newCtimeNs": "1794199505099928495"
+      }
+    },
+    {
+      "variant": "candidate",
+      "edit": true,
+      "restored": false,
+      "starts": 8,
+      "joins": 8,
+      "late": 8,
+      "buttons": 0,
+      "closed": 0,
+      "visibleInMicrotask": 0,
+      "wireSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "counts": {
+        "openSync": 4652,
+        "lstatSync": 17715,
+        "fstatSync": 4651,
+        "readSync": 377
+      },
+      "editRevision": {
+        "sameInodeSizeModeAndMtime": true,
+        "oldCtimeNs": "1794199505132322800",
+        "newCtimeNs": "1794199505522707272"
+      }
+    }
+  ],
+  "fixture": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-restore-file-revision.noindex-cqbmRa/tockteam-user-raycast-roster-61363737-d706-480a-a037-cb2792db6377.noindex",
+    "initialSha256": "8f91e11eed00f8b4fb04cc4ab93039c2a3f67cefe8f917bdaeacb08cf36b4424",
+    "finalSha256": "7d7456b5e615f8194fb4935552afbd63b42c7be81161be7223afea17fc07e9fa",
+    "onlyTrustFileCtimeChanged": true,
+    "files": 8643,
+    "directories": 197,
+    "bytes": 973891,
+    "symlinks": 0
+  },
+  "cleanup": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "7d7456b5e615f8194fb4935552afbd63b42c7be81161be7223afea17fc07e9fa",
+    "files": 8643,
+    "directories": 197,
+    "bytes": 973891,
+    "symlinks": 0
+  }
+}
