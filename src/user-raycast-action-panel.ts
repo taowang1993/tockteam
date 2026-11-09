@@ -141,7 +141,14 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   return {
     element, toggle, close,
     update(scopes: readonly Scope[], key: string) { if (context !== key) close(false); context = key; source = entries(scopes); setHidden(element, source.length === 0); if (!source.length) close(false); else if (opened) paint() },
-    setBlocked(value: boolean) { blocked = value; trigger.disabled = value; search.disabled = value; for (const control of controls) control.disabled = value },
+    setBlocked(value: boolean) {
+      blocked = value
+      trigger.disabled = value
+      // Keep focus in the panel until close can hand it back to the command.
+      search.readOnly = value
+      if (value && controls.some(control => control === document.activeElement)) search.focus()
+      for (const control of controls) control.disabled = value
+    },
     get opened() { return opened },
     dispose() { close(false); disposed = true; source = []; document.removeEventListener('pointerdown', outside); document.removeEventListener('focusin', outside); element.remove() },
   }

@@ -1502,8 +1502,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       else if ((event.key === 'Home' || event.key === 'End') && !searchText) next = event.key === 'Home' ? 0 : matchedItems.length - 1
       else if (event.key === 'Enter' && !event.repeat) {
         if ((event.target as HTMLElement).closest('button')) return
-        const action = selectedRow()?.querySelector<HTMLButtonElement>('button') ?? results.querySelector<HTMLButtonElement>('[aria-label="Empty View Actions"] button:not([disabled])')
-        if (action) { event.preventDefault(); action.click() }
+        invokePrimaryAction(event)
         return
       } else return
       event.preventDefault(); if (matchedItems[next]) selectItem(itemIds.get(matchedItems[next]!)!)
@@ -1779,6 +1778,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (navigationEventId && active) { if (!busy && !actionPending) void runAction(navigationEventId, active.sessionId) }
     else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
   }
+  const invokePrimaryAction = (event: KeyboardEvent): void => {
+    const primary = rendered.querySelector<HTMLButtonElement>(`
+      [data-item-id][aria-selected="true"] button[data-user-raycast-action],
+      [data-slot="detail-actions"] button[data-user-raycast-action],
+      [aria-label="Empty View Actions"] button[data-user-raycast-action],
+      [aria-label="Extension Actions"] button[data-user-raycast-action]`)
+    if (!primary || primary.disabled || primary.closest('[hidden], [inert], [aria-hidden="true"]')) return
+    event.preventDefault()
+    event.stopPropagation()
+    primary.click()
+  }
   const keydown = (event: KeyboardEvent): void => {
     if (recordingBusy) {
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); commandShortcuts.cancelRecording() }
@@ -1787,8 +1797,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
     const target = event.target as HTMLElement | null
     if (event.key === 'Enter' && !busy && !actionPending && active && !formMode && !preferences.opened && !actionsMenu?.opened && !target?.closest('input, textarea, select, button, [contenteditable]:not([contenteditable="false"])')) {
-      const primary = rendered.querySelector<HTMLButtonElement>('[data-item-id][aria-selected="true"] button[data-user-raycast-action], [data-slot="detail-actions"] button[data-user-raycast-action], [aria-label="Empty View Actions"] button[data-user-raycast-action], [aria-label="Extension Actions"] button[data-user-raycast-action]')
-      if (primary && !primary.disabled && !primary.closest('[hidden], [inert], [aria-hidden="true"]')) { event.preventDefault(); event.stopPropagation(); primary.click() }
+      invokePrimaryAction(event)
       return
     }
     const editingField = target?.closest('input, textarea, select, [data-user-raycast-file-field], [contenteditable]:not([contenteditable="false"])')

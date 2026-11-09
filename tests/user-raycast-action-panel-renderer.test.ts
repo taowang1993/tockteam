@@ -39,6 +39,74 @@ test('the panel reaches later selected-row and global actions but excludes hidde
   assert.equal(f.rows().some(row => row.dataset.userRaycastAction?.includes('second')), false)
 })
 
+test('Enter from collection search uses the same primary action as the panel when the row has no actions', async t => {
+  const examples = [
+    { name: 'List skips hidden row Detail', type: 'raycast-list', item: 'raycast-list-item', showDetail: false, first: 'Global Primary' },
+    { name: 'Grid falls back to the collection action', type: 'raycast-grid', item: 'raycast-grid-item', showDetail: false, first: 'Global Primary' },
+    { name: 'List uses visible row Detail before the collection action', type: 'raycast-list', item: 'raycast-list-item', showDetail: true, first: 'Detail Primary' },
+  ]
+  for (const example of examples) {
+    await t.test(example.name, async subtest => {
+      const collection = {
+        type: example.type, props: { selectedItemId: 'current', isShowingDetail: example.showDetail },
+        children: [
+          { type: example.item, props: { id: 'current', title: 'Current Item' },
+            children: example.type === 'raycast-list' ? [detail(action('Detail Primary'))] : [] },
+          panel(action('Global Primary')),
+        ],
+      }
+      const f = await actionPanelFixture(subtest, collection)
+      f.emit(collection, { searchable: true })
+      const search = f.document.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!
+      search.focus()
+      f.key('k', { metaKey: true })
+      assert.equal(f.rows()[0]?.getAttribute('aria-label'), example.first)
+      f.key('Escape')
+      assert.equal(f.document.activeElement, search)
+      f.key('Enter')
+      await flush()
+      assert.deepEqual(f.events.map(event => event.eventId), [example.first])
+    })
+  }
+})
+
+test('choosing a panel action keeps focus in a pushed Detail when disabling the active control would blur it', async t => {
+  const list = { type: 'raycast-list', props: {}, children: [
+    { type: 'raycast-list-item', props: { id: 'current', title: 'Current Item' }, children: [panel(action('open-detail', 'Open Detail'))] },
+  ] }
+  for (const useOption of [false, true]) {
+    await t.test(useOption ? 'focused option click' : 'Enter in Search Actions', async subtest => {
+      const f = await actionPanelFixture(subtest, list, async event => {
+        if (event.eventId === 'open-detail') f.emit(detail(action('detail-primary')), { navigationKey: 1, navigationDepth: 1, navigationEventId: 'back' })
+        f.outcome(String(event.eventId))
+      })
+      f.emit(list, { searchable: true })
+      const search = f.document.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!
+      search.focus()
+      f.key('k', { metaKey: true })
+      const control = useOption ? f.rows()[0]! : f.query()
+      control.focus()
+      const disabled = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(control), 'disabled')!
+      Object.defineProperty(control, 'disabled', {
+        get: () => disabled.get!.call(control),
+        set: (value: boolean) => {
+          // Model a browser that removes focus when the active control becomes disabled.
+          if (value && f.document.activeElement === control) control.blur()
+          disabled.set!.call(control, value)
+        },
+      })
+      if (useOption) control.click()
+      else f.key('Enter')
+      await flush()
+      assert.ok(f.document.querySelector('[aria-label="Extension Detail"]'))
+      assert.equal(f.document.activeElement, f.view.element)
+      f.key('Enter')
+      await flush()
+      assert.deepEqual(f.events.map(event => event.eventId), ['open-detail', 'detail-primary'])
+    })
+  }
+})
+
 test('Form actions beyond sixteen use the existing form submission and drain the field edit first', async t => {
   const form = { type: 'raycast-form', props: { formId: 'form' }, children: [
     { type: 'raycast-text-field', props: { fieldEventId: 'name', fieldKind: 'text', title: 'Name', id: 'name', value: '' }, children: [] },
