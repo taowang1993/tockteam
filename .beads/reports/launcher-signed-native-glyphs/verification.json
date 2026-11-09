@@ -1,0 +1,152 @@
+{
+  "head": "d607a83301d85f62bbf7618889fb2ac85f0ba666",
+  "product": "7a68bb6a",
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/result.json",
+    "bytes": 3156,
+    "sha256": "25921fc9cc5534df57f39fb70cf139dbd54c9381b39e7208f8ab1998c8c70bd8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549320251",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3156",
+      "mtimeNs": "1794208683172819394",
+      "ctimeNs": "1794208683172819394"
+    }
+  },
+  "closurePin": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/launcher-signed-trust-revision/evidence/closure.json",
+    "bytes": 53847,
+    "sha256": "2c039cf62c7af7a492eb1e37d14dc7cc1df32f38b94e59593686ff2ac1231a55",
+    "identity": {
+      "dev": "16777234",
+      "ino": "548660578",
+      "uid": "501",
+      "mode": "33152",
+      "size": "53847",
+      "mtimeNs": "1794201469446601195",
+      "ctimeNs": "1794201469446601195"
+    }
+  },
+  "sourcePaths": 167,
+  "scope": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/scope.json",
+    "bytes": 21853,
+    "sha256": "c3abb00d0010af78095dc63eb4230e732172bd0b1f01a3e166f9dd79eead5d0a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549362063",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21853",
+      "mtimeNs": "1794212249417898948",
+      "ctimeNs": "1794212249417898948"
+    }
+  },
+  "terminal": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-native-glyph-supervision.noindex-dshqHt/supervisor-result.json",
+    "bytes": 25373,
+    "sha256": "b96ae86bf6251ccb49a1d3721f05a2fd26169c1ddc3bfc57285882f30e1f672a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549365104",
+      "uid": "501",
+      "mode": "33152",
+      "size": "25373",
+      "mtimeNs": "1794212429694566159",
+      "ctimeNs": "1794212429694566159"
+    }
+  },
+  "app": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-e4n9Uy/result.json",
+    "bytes": 82234,
+    "sha256": "af8f14e8192578c5c2e2c4d0f7867833cef93730d723c8681290939cb624b26a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549365102",
+      "uid": "501",
+      "mode": "33152",
+      "size": "82234",
+      "mtimeNs": "1794212429501026191",
+      "ctimeNs": "1794212429501026191"
+    }
+  },
+  "protectedPin": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-e4n9Uy/protected-files.json",
+    "bytes": 3788181,
+    "sha256": "3b1f05fdf6ef44e30934b9429f9e5895eb18ee9fe25a6c4d363d26e0ca57d9af",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549362106",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3788181",
+      "mtimeNs": "1794212311900203805",
+      "ctimeNs": "1794212311900203805"
+    }
+  },
+  "native": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1333936,
+    "sha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549026579",
+      "uid": "501",
+      "mode": "33261",
+      "size": "1333936",
+      "mtimeNs": "1794208306473802807",
+      "ctimeNs": "1794208306473802807"
+    }
+  },
+  "archive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-nGGQpX/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37210104,
+    "sha256": "81432109d672217d2d349124481a395a34be98d483933ea79ccb2e47b76a833b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549026500",
+      "uid": "501",
+      "mode": "33188",
+      "size": "37210104",
+      "mtimeNs": "1794208306473182665",
+      "ctimeNs": "1794208306473182665"
+    }
+  },
+  "hostReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/host-admission.json",
+    "bytes": 348,
+    "sha256": "87b6e867c178fd9266849720aac1fabf844e15347708088d5d66594c476cd951",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549362060",
+      "uid": "501",
+      "mode": "33152",
+      "size": "348",
+      "mtimeNs": "1794212249384326218",
+      "ctimeNs": "1794212249384326218"
+    }
+  },
+  "glyphs": [
+    {
+      "id": "glyph-circle",
+      "whitePixels": 175,
+      "whiteArea": 0.16069788797061524,
+      "centerFilled": false
+    },
+    {
+      "id": "glyph-circle-fill",
+      "whitePixels": 819,
+      "whiteArea": 0.7520661157024794,
+      "centerFilled": true
+    },
+    {
+      "id": "glyph-square-fill",
+      "whitePixels": 850,
+      "whiteArea": 0.9792626728110599,
+      "centerFilled": true
+    }
+  ],
+  "checksPassed": true
+}

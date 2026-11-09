@@ -1,0 +1,272 @@
+{
+  "product": "7a68bb6a",
+  "nativeSha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+  "proofSource": "d607a83301d85f62bbf7618889fb2ac85f0ba666",
+  "app": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-e4n9Uy/result.json",
+    "bytes": 82234,
+    "sha256": "af8f14e8192578c5c2e2c4d0f7867833cef93730d723c8681290939cb624b26a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "549365102",
+      "uid": "501",
+      "mode": "33152",
+      "size": "82234",
+      "mtimeNs": "1794212429501026191",
+      "ctimeNs": "1794212429501026191"
+    }
+  },
+  "glyphs": [
+    {
+      "id": "glyph-circle",
+      "whitePixels": 175,
+      "whiteArea": 0.16069788797061524,
+      "centerFilled": false
+    },
+    {
+      "id": "glyph-circle-fill",
+      "whitePixels": 819,
+      "whiteArea": 0.7520661157024794,
+      "centerFilled": true
+    },
+    {
+      "id": "glyph-square-fill",
+      "whitePixels": 850,
+      "whiteArea": 0.9792626728110599,
+      "centerFilled": true
+    }
+  ],
+  "decodedGlyphs": [
+    {
+      "id": "glyph-circle",
+      "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+      "width": 80,
+      "height": 80,
+      "colorSpace": "srgb",
+      "bounds": {
+        "left": 6,
+        "top": 6,
+        "right": 73,
+        "bottom": 73
+      },
+      "allTransparent": false,
+      "glyph": {
+        "whitePixels": 175,
+        "bounds": {
+          "left": 23,
+          "top": 24,
+          "right": 55,
+          "bottom": 56
+        }
+      },
+      "samples": {
+        "topLeft": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "topRight": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "bottomLeft": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "bottomRight": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "tile": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "center": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "corner": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "glyph-circle-fill",
+      "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+      "width": 80,
+      "height": 80,
+      "colorSpace": "srgb",
+      "bounds": {
+        "left": 6,
+        "top": 6,
+        "right": 73,
+        "bottom": 73
+      },
+      "allTransparent": false,
+      "glyph": {
+        "whitePixels": 819,
+        "bounds": {
+          "left": 23,
+          "top": 24,
+          "right": 55,
+          "bottom": 56
+        }
+      },
+      "samples": {
+        "topLeft": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "topRight": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "bottomLeft": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "bottomRight": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "tile": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "center": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "corner": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "glyph-square-fill",
+      "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+      "width": 80,
+      "height": 80,
+      "colorSpace": "srgb",
+      "bounds": {
+        "left": 6,
+        "top": 6,
+        "right": 73,
+        "bottom": 73
+      },
+      "allTransparent": false,
+      "glyph": {
+        "whitePixels": 850,
+        "bounds": {
+          "left": 24,
+          "top": 27,
+          "right": 54,
+          "bottom": 54
+        }
+      },
+      "samples": {
+        "topLeft": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "topRight": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "bottomLeft": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "bottomRight": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "tile": [
+          71,
+          85,
+          105,
+          255
+        ],
+        "center": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "corner": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "pngs": [
+    {
+      "id": "glyph-circle",
+      "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334",
+      "file": "native-output-glyph-circle.png",
+      "bytes": 2416
+    },
+    {
+      "id": "glyph-circle-fill",
+      "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e",
+      "file": "native-output-glyph-circle-fill.png",
+      "bytes": 1816
+    },
+    {
+      "id": "glyph-square-fill",
+      "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271",
+      "file": "native-output-glyph-square-fill.png",
+      "bytes": 1356
+    }
+  ],
+  "paletteCount": 18,
+  "queuedJobs": 43,
+  "outputPngs": 24,
+  "allQueuedJobsSettled": true,
+  "refusedOverCapacity": true,
+  "bothSessionsCleanQuit": true,
+  "symbolGlyphIdentityVerified": true,
+  "cancellationVerified": false,
+  "pendingEnvironmentTeardownVerified": false,
+  "fullNativeArtworkMatrix": false
+}

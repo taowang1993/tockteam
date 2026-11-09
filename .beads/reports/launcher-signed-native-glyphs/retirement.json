@@ -1,0 +1,177 @@
+{
+  "archived": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/app.json",
+      "bytes": 82234,
+      "sha256": "af8f14e8192578c5c2e2c4d0f7867833cef93730d723c8681290939cb624b26a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/supervisor.json",
+      "bytes": 25373,
+      "sha256": "b96ae86bf6251ccb49a1d3721f05a2fd26169c1ddc3bfc57285882f30e1f672a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/scope.json",
+      "bytes": 21853,
+      "sha256": "c3abb00d0010af78095dc63eb4230e732172bd0b1f01a3e166f9dd79eead5d0a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/host-admission.json",
+      "bytes": 348,
+      "sha256": "87b6e867c178fd9266849720aac1fabf844e15347708088d5d66594c476cd951"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-input-asymmetric-tight.png",
+      "bytes": 111,
+      "sha256": "cc4cba8ffb093e4959757ec762f1f6ee2a3e33a4e50791c929077843ff6f0ceb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-input-asymmetric-padded.png",
+      "bytes": 135,
+      "sha256": "3635550154654415a7ac66da43e645750d3abe4764da21f5bba23de7385e67a8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-input-transparent-blank.png",
+      "bytes": 83,
+      "sha256": "25acce418126bf46a067ae33dbc0478cd4298edb5cb0aeffa33e6f648dd1bc2c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-input-malformed-decode.png",
+      "bytes": 58,
+      "sha256": "ae702abca7c69f32367011752d86bd9e7487ab9b487361ec58cef915c14b7c7c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-asymmetric-tight.png",
+      "bytes": 657,
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-asymmetric-padded.png",
+      "bytes": 657,
+      "sha256": "752c9de2b1a3c6580a8bb96bf69c1ba1a1e9a4f2b2c26b23f8b7e29d901a3c00"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-transparent-blank.png",
+      "bytes": 286,
+      "sha256": "15f3bd26fbea007df1d6438f722641af9e17a6c8bcd544b8e572d07aa33bbbb4"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-slate.png",
+      "bytes": 1910,
+      "sha256": "63bf4985042215fb36b751080f9578dfd2d92b75076e004dc649c88edb3ab523"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-gray.png",
+      "bytes": 1908,
+      "sha256": "4a60f2156eb0882d1ef65a2ebf68c2e3de684699be320f418e7b332218e4c207"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-zinc.png",
+      "bytes": 1882,
+      "sha256": "6a9501393f20e914020678ff66317593b059d1eb28b614b31afa20e3eb810482"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-brown.png",
+      "bytes": 1907,
+      "sha256": "106394a7d83f8f85bafbf514416e3b6bfacf05137a27e655e678e5345ffb0aab"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-red.png",
+      "bytes": 1847,
+      "sha256": "1b69c2376ef5c307657f8a5d170684b3fe661c83f8c693eb253d4d60344283db"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-orange.png",
+      "bytes": 1881,
+      "sha256": "59fd6c2cc96ffd4464c11750f0638c4725da42acfd009fbebfb317631282d511"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-amber.png",
+      "bytes": 1874,
+      "sha256": "5dcfa5c8305ef0a76269d612f49673325edde544c88c3fd2d3f100848f3060e1"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-yellow.png",
+      "bytes": 1883,
+      "sha256": "f0c3165cd2398fc5cb4ee8ed631451ca02a75b51a42cd589adf062d322b1b5a2"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-lime.png",
+      "bytes": 1929,
+      "sha256": "7c42aabfb740ee8200c45f9cf0fe2758db9c89891541448a0d2c8620b6f105d5"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-green.png",
+      "bytes": 1897,
+      "sha256": "d19d7cd2e57b5270928803925451aff6f3b2fb25ca8cea9b2bc2f43719c662a6"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-mint.png",
+      "bytes": 1902,
+      "sha256": "b194189e4fc7360417f4efafb2476d443712a5e08d2f82662f785699a8622eb8"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-teal.png",
+      "bytes": 1898,
+      "sha256": "19d7343a55928a564bb07ee7b1854ff31ad532b09ffc15e9f62fef5a0c248050"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-cyan.png",
+      "bytes": 1901,
+      "sha256": "e8c28079f81dc0c55b6c2c743c031114f647e79af184b92841a25e6055eeee7f"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-blue.png",
+      "bytes": 1860,
+      "sha256": "3995d66fddecbeab22227a7319fb17b50e87b164b0228a71c6f5e77b9dc82574"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-indigo.png",
+      "bytes": 1882,
+      "sha256": "68488656d88cfd42d3929d8e0a61f5073d2a9ee6ada1d34bfd8eac882ff181e7"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-violet.png",
+      "bytes": 1840,
+      "sha256": "c86ba327ec2b01ec542882d6828911f95a65c3e5cba539652bea27cb8665861e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-purple.png",
+      "bytes": 1831,
+      "sha256": "03aa5d97386841e9ddea7cd00714bffad072115431fe29da383658de7391af98"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-symbol-pink.png",
+      "bytes": 1860,
+      "sha256": "815419c82f18e515e3247f017a5214fea24b22168d3af9ca1dc52bf507fc4e0f"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-glyph-circle.png",
+      "bytes": 2416,
+      "sha256": "d0a60e89f65ec420922354834687449d0c4ec2f62030b2519a8eb1f89b3e1334"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-glyph-circle-fill.png",
+      "bytes": 1816,
+      "sha256": "091ae1bcd51099c841651709a3bafe92ad363acf29545461330816b6e7e9ea6e"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-native-glyphs.noindex-fs6e7i/archived/native-output-glyph-square-fill.png",
+      "bytes": 1356,
+      "sha256": "c1f665d623f62315f9ef758c93c046e8065e826ae36d5b84c6a774260d29e271"
+    }
+  ],
+  "rootsRemoved": [
+    "/private/tmp/raycast-packaged-desktop.noindex-e4n9Uy",
+    "/Users/taowang/projects/tockteam/.cache/raycast-native-glyph-supervision.noindex-dshqHt"
+  ],
+  "protectedFiles": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-e4n9Uy/protected-files.json",
+    "bytes": 3788181,
+    "sha256": "3b1f05fdf6ef44e30934b9429f9e5895eb18ee9fe25a6c4d363d26e0ca57d9af",
+    "count": 16270
+  },
+  "processIdentitiesAbsent": 89,
+  "checksPassed": true,
+  "cleanupPassed": true
+}
