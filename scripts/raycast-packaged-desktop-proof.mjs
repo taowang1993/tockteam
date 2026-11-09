@@ -305,15 +305,18 @@ async function main(){
   }
   const signedProof=signedScenes[scene]
   const signedCommandScene=signedProof!==undefined
+  const disposableInstalled=values['disposable-installed']===true
+  const installedIconEditor=iconEditorOnly&&disposableInstalled
   const emptyNative=nativeOnly||artworkOnly||nativeOwnerOnly||nativeQuitOnly
-  assert.ok(!((emptyNative||iconEditorOnly)&&values['disposable-installed']===true),'--native-only, --icon-editor-only, and --artwork-only cannot be combined with --disposable-installed')
+  assert.ok(!(emptyNative&&disposableInstalled),'Native-only scenes require the direct private signed app')
   assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
   const reviewedScene=reviewedInstalled?await import('./raycast-reviewed-installed-proof-scene.mjs'):undefined
   const reviewedPackage=reviewedScene?.reviewedInstalledPackage(values['package-proof-sha256'],reviewedInstalledNotionDefaultOnly)
   assert.ok(!savedMenuRestoreOnly||values['disposable-installed']!==true,'Saved menu restore requires the direct private signed app')
-  if(signedProof&&values['disposable-installed']){
-    assert.ok(signedProof.singleDisposableInstall,signedProof.label+' requires the direct private signed app')
-    assert.ok(singleInstall,signedProof.label+' disposable installation requires --single-install')
+  if((signedProof||iconEditorOnly)&&disposableInstalled){
+    const label=signedProof?.label??'Icon editor'
+    assert.ok(iconEditorOnly||signedProof?.singleDisposableInstall,label+' requires the direct private signed app')
+    assert.ok(singleInstall,label+' disposable installation requires --single-install')
   }
   assert.ok(savedMenuRestoreOnly||(values['saved-menu-restore-module']===undefined&&values['saved-menu-restore-module-sha256']===undefined),'Saved menu restore module options require --saved-menu-restore-only')
   const savedMenuRestoreModule=savedMenuRestoreOnly?readPrivateSavedMenuRestoreModule(values['saved-menu-restore-module'],values['saved-menu-restore-module-sha256']):undefined
@@ -323,7 +326,7 @@ async function main(){
   const nativeOwnerScene=(nativeOwnerOnly||nativeQuitOnly)?await import('./raycast-native-owner-proof-scene.mjs'):undefined
   const nativeOwnerModule=(nativeOwnerOnly||nativeQuitOnly)?nativeOwnerScene.readPrivateNativeOwnerModule(values['native-owner-module'],values['native-owner-module-sha256']):undefined
   const nativeQuitScene=nativeQuitOnly?await import('./raycast-native-quit-proof-scene.mjs'):undefined
-  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:values['disposable-installed']===true||signedCommandScene,requireSigned:savedMenuRestoreOnly||signedCommandScene||bundledInstalledOnly||reviewedInstalled}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
+  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256'],{requireBundleSeal:disposableInstalled||signedCommandScene,requireSigned:savedMenuRestoreOnly||signedCommandScene||bundledInstalledOnly||reviewedInstalled||installedIconEditor}),sourceAsar=pkg.inspection.appPath,asarSha256=fileHash(sourceAsar),sourceNative=join(pkg.privateApp,'Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node'),nativeSha256=fileHash(sourceNative),binding=savedMenuRestoreOnly?undefined:resolvePlaywrightBinding(values['playwright-module'])
   execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
   const bundledScene=bundledInstalledOnly?await import('./raycast-bundled-installed-proof-scene.mjs'):undefined
   const reviewedGuards=reviewedInstalledGuards?await import('./raycast-reviewed-installed-guards.mjs'):undefined
@@ -394,7 +397,7 @@ async function main(){
     assert.equal(Boolean(beforeEntryReviewed),reviewedInstalled)
     phase(`launch-${index}-starting`)
     const appArgs=['--inspect-brk=127.0.0.1:0','--lang=en-US',...startupArgs]
-    if(bundledInstalledOnly||reviewedInstalled||coldCommandLinkOnly||warmCommandLinkOnly||openUrlCommandLinkOnly||ownedWindowCloseOnly||scene==='date-controls'||scene==='collection-viewport'||scene==='collection-grid'||scene==='detail'||scene==='detail-media'||scene==='install-approval'||scene==='command-nicknames'||scene==='command-visibility')appArgs.push('--no-proxy-server')
+    if(bundledInstalledOnly||reviewedInstalled||installedIconEditor||coldCommandLinkOnly||warmCommandLinkOnly||openUrlCommandLinkOnly||ownedWindowCloseOnly||scene==='date-controls'||scene==='collection-viewport'||scene==='collection-grid'||scene==='detail'||scene==='detail-media'||scene==='install-approval'||scene==='command-nicknames'||scene==='command-visibility')appArgs.push('--no-proxy-server')
     launched=await launchPackaged(executable,userData,port,appArgs,{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;observeAppSpawn(child);await armInstalledBeforeEntry(child,0,`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');const placement=(${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement});${beforeEntryNative}${beforeEntryReviewed}${beforeEntrySigned}return placement})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
     const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};if(!skipNativeLoad){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:signedProof?signedProof.label+' scene':reviewedInstalled?'Reviewed installed command scene':bundledInstalledOnly?'Bundled command scene':savedMenuRestoreOnly?'Saved-menu restore scene':imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
     assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)

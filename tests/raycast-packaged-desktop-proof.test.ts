@@ -24,11 +24,30 @@ test('packaged symbol job proof refuses plain Node before reading files', async 
   await assert.rejects(verifyPackagedSymbolJobs('/not/a/native/file', '0'.repeat(64)), /macOS Electron Main/u)
 })
 
-test('packaged icon editor proof selects an exclusive scene before launching', () => {
+test('packaged icon editor proof admits a direct signed app or one disposable installation', t => {
   assert.equal(packagedProofScene({ iconEditorOnly: true }), 'icon-editor')
   for (const other of ['imageOnly', 'storageOnly', 'nativeOnly']) {
     assert.throws(() => packagedProofScene({ iconEditorOnly: true, [other]: true }), /one.*scene|exclusive/iu)
   }
+  if (process.platform !== 'darwin') return
+  const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const proof = join(root, 'result.json')
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--icon-editor-only', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+  const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /ENOENT/u)
+    assert.ok(result.stderr.includes(proof), result.stderr)
+  }
+
+  assertReadsMissingProof(run())
+  assertReadsMissingProof(run('--disposable-installed', '--single-install'))
+
+  const missingSingle = run('--disposable-installed')
+  assert.equal(missingSingle.status, 1)
+  assert.match(missingSingle.stderr, /Icon editor disposable installation requires --single-install/u)
+  assert.doesNotMatch(missingSingle.stderr, /ENOENT|result\.json/u)
 })
 
 test('packaged saved menu restore selects a dedicated scene before launch', () => {
