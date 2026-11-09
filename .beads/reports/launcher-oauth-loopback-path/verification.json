@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "baseline": "6186920a63219741517d3304a46c541e74c753f6",
+  "fixedSource": "7a68bb6a7e2a044e7d1f34024c632d1776da8b16",
+  "node": "v24.20.0",
+  "logs": {
+    "baselineRegression": {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-oauth-loopback.noindex-cB318O/red.tap",
+        "bytes": 1382,
+        "sha256": "5ff6d09bdd90249ff8640b6d564ef17170d1601d5174c8508c8ffa5b86bcd51f"
+      },
+      "exit": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0
+    },
+    "firstCorrection": {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-oauth-loopback.noindex-cB318O/focused.tap",
+        "bytes": 27617,
+        "sha256": "6f3154a8263a3b4fcb003d965d6061c639cb52e430c2004820667faf31b59587"
+      },
+      "exit": 1,
+      "pass": 82,
+      "fail": 1,
+      "skipped": 0
+    },
+    "bothPathContracts": {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-oauth-loopback.noindex-cB318O/two-paths.tap",
+        "bytes": 287,
+        "sha256": "13778715e78e2c76bcbda8df24784187fe91aeb6235f6326778f4705cda86701"
+      },
+      "exit": 0,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0
+    },
+    "focused": {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-oauth-loopback.noindex-cB318O/focused-final.tap",
+        "bytes": 26618,
+        "sha256": "106b60d5e607dad2d05c6e85a29899b6a1599af14a7d7df4dbb9eba64686be52"
+      },
+      "exit": 0,
+      "pass": 83,
+      "fail": 0,
+      "skipped": 0
+    },
+    "publicSdk": {
+      "file": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-oauth-loopback.noindex-cB318O/sdk-double-slash.tap",
+        "bytes": 667,
+        "sha256": "e410ea2babf1c8e688ee233b67f4136e74304b2b9408886b7c68e76c34a466cd"
+      },
+      "exit": 0,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "sources": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-oauth.ts",
+      "bytes": 15381,
+      "sha256": "dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-oauth-request-callback.test.ts",
+      "bytes": 17781,
+      "sha256": "4d9cc64dc902f6b6f2b8b0ca9cd108fbecd5b6ccb586adb19e67c33be4b97e40"
+    }
+  ],
+  "sdkVariant": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-oauth-loopback.noindex-cB318O/sdk-double-slash.test.ts",
+    "bytes": 15583,
+    "sha256": "d72268597cd061be87093cc8f12f5312a45cb51959273be251f59cd42b054957"
+  },
+  "typecheck": {
+    "exit": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-oauth-loopback.noindex-cB318O/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "testRootRetired": true,
+  "currentSignedPackageProduct": "c99eb1f7",
+  "newSignedPackageVerified": false,
+  "liveProviderAcceptance": false,
+  "wholeGoalComplete": false
+}
