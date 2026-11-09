@@ -294,7 +294,7 @@ async function main(){
       load:()=>import('./raycast-cold-command-link-proof-scene.mjs').then(({prepareColdCommandLinkProof:prepare,runColdCommandLinkProof:run})=>({prepare,run}))},
     'background-refresh': {label:'Background refresh',reportKey:'backgroundRefresh',checkpoint:'afterBackgroundRefresh',
       load:()=>import('./raycast-background-refresh-proof-scene.mjs').then(({prepareBackgroundRefreshProof:prepare,runBackgroundRefreshProof:run})=>({prepare,run}))},
-    'command-nicknames': {label:'Command nicknames',reportKey:'commandNicknames',checkpoint:'afterCommandNicknames',
+    'command-nicknames': {label:'Command nicknames',reportKey:'commandNicknames',checkpoint:'afterCommandNicknames',singleDisposableInstall:true,
       load:()=>import('./raycast-command-nicknames-proof-scene.mjs').then(({prepareCommandNicknamesProof:prepare,runCommandNicknamesProof:run,prepareCommandNicknamesReopen:prepareReopen})=>({prepare,run,prepareReopen}))},
     'command-visibility': {label:'Command visibility and order',reportKey:'commandVisibility',checkpoint:'afterCommandVisibility',singleDisposableInstall:true,
       load:()=>import('./raycast-command-visibility-proof-scene.mjs').then(({prepareCommandVisibilityProof:prepare,runCommandVisibilityProof:run,prepareCommandVisibilityReopen:prepareReopen})=>({prepare,run,prepareReopen}))},

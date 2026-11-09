@@ -145,17 +145,30 @@ test('packaged search fallbacks select one exclusive signed private scene', () =
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
-test('packaged command nicknames require an exclusive direct signed proof', () => {
+test('packaged command nicknames admit a direct signed app or one disposable installation', t => {
   assert.equal(packagedProofScene({ commandNicknamesOnly: true }), 'command-nicknames')
   for (const other of ['searchFallbacksOnly', 'reviewedInstalledOnly', 'iconEditorOnly']) {
     assert.throws(() => packagedProofScene({ commandNicknamesOnly: true, [other]: true }), /exclusive proof scene/u)
   }
   if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--command-nicknames-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /requires the direct private signed app/u)
+  const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const proof = join(root, 'result.json')
+  const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--command-nicknames-only', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+  const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /ENOENT/u)
+    assert.ok(result.stderr.includes(proof), result.stderr)
+  }
+
+  assertReadsMissingProof(run())
+  assertReadsMissingProof(run('--disposable-installed', '--single-install'))
+
+  const missingSingle = run('--disposable-installed')
+  assert.equal(missingSingle.status, 1)
+  assert.match(missingSingle.stderr, /Command nicknames disposable installation requires --single-install/u)
+  assert.doesNotMatch(missingSingle.stderr, /ENOENT|result\.json/u)
 })
 
 test('packaged command visibility and order admit a direct signed app or one disposable installation', t => {
