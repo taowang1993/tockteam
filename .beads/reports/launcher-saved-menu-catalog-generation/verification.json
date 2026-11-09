@@ -1,0 +1,92 @@
+{
+  "schema": "launcher-saved-menu-catalog-generation/v1",
+  "product": "d6464f4f1d62f415a5ef9efb8352df2c403dabe2",
+  "baseline": "689e787f5d5f8e48a7d0bd09bf00b0168de473e2",
+  "red": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/catalog-generation-red.tap",
+      "bytes": 890,
+      "sha256": "46824bfaa3564798ee5dfda86c302855f5658312ba3d7dcb9bdda616ac147c36"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/catalog-member-red.tap",
+      "bytes": 902,
+      "sha256": "5f8b2c61aa3d8d2fb0741fbbf259d3c003dc08763219da15b85b3f4deb59f1c6"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/catalog-same-token-red.tap",
+      "bytes": 1185,
+      "sha256": "deaae73e033731d933f3715f7d69d7b90aa11a2841ac07d356ccc257487a69ee"
+    }
+  ],
+  "focusedGreen": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/catalog-same-token-green.tap",
+    "bytes": 1823,
+    "sha256": "6929229c5a28fe3c91a038ecf1ec852049a6f73605cde540fcc0082d3db0830c"
+  },
+  "focused": {
+    "count": 203,
+    "exitCode": 0,
+    "stdout": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/focused-final.stdout.log",
+      "bytes": 47316,
+      "sha256": "c9752aa0fab4156e5029a6ca2a22dd0489d505081188bdf5bfa444c2445497b3"
+    },
+    "temporaryRootRetired": true,
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=45000",
+      "--test-reporter=tap",
+      "tests/user-raycast-desktop-menus.test.ts",
+      "tests/user-raycast-catalog.test.ts",
+      "tests/user-raycast-menu-state.test.ts",
+      "tests/user-raycast-owned-directory.test.ts",
+      "tests/user-raycast-install-selection.test.ts",
+      "tests/user-raycast-install.test.ts",
+      "tests/trusted-raycast-artifact-admission.test.ts",
+      "tests/user-raycast-installation-contract.test.ts",
+      "tests/user-raycast-installation-ipc.test.ts",
+      "tests/user-raycast-installation-main.test.ts"
+    ]
+  },
+  "typecheck": {
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--pretty",
+      "false"
+    ],
+    "exitCode": 0,
+    "logs": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/typecheck-final.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/typecheck-final.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "firstAggregateRun": {
+    "typecheckExit": 2,
+    "failedTest": "The /var alias test received a /private/tmp root. The corrected rerun uses the canonical per-user macOS temp directory."
+  },
+  "probe": {
+    "source": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/compare-catalog-generation.mjs",
+      "bytes": 12014,
+      "sha256": "a92a724abc0efc74d4a33bd7e67785917831f91c76301b1205cec26f693d3ebf"
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-catalog-cohort.noindex-zpvQWT/probe-result.json",
+      "bytes": 3855,
+      "sha256": "d8049f98f573e1387274f6346e2ae4e9d6fbbbd2df547924d99107486a1ac208"
+    }
+  },
+  "desktopLaunched": false,
+  "performanceGateComplete": false
+}
