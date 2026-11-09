@@ -1,0 +1,310 @@
+{
+  "source": "a1ef23b7e068ae6b8375df7747e140f207a13a57",
+  "repairs": [
+    "5b6c4de45de4f67ba3f2a5d2c166aa60b7b2673b",
+    "5715a930027c39a04bcb2771aab262abeb543c98",
+    "a1ef23b7e068ae6b8375df7747e140f207a13a57"
+  ],
+  "defaultRootFiles": 1009,
+  "selectedRootFiles": 1006,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts"
+  ],
+  "prohibited": [
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "categories": {
+    "historical-exact": 560,
+    "needs-review": 309,
+    "current": 137,
+    "display-gated": 1,
+    "prohibited": 2
+  },
+  "runner": {
+    "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "concurrency": 4,
+    "umask": "022",
+    "temporaryMode": "0700",
+    "originalInventory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-verification.noindex-oXSi6Y/inventory-root.json",
+      "bytes": 235524,
+      "sha256": "977ef0a0651fe2d11653765aee4c86b1c9de4a486a7f8fb1c13faffdaa677f0d"
+    },
+    "correctedInventory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/inventory-corrected-root.json",
+      "bytes": 235549,
+      "sha256": "b5bb620ce38e92e0e7e384ad2720b08dd561a6066944dafee348e2cd55b456ed"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/run-root.mjs",
+      "bytes": 10770,
+      "sha256": "34e1c6e8aa2e64cb931743d06b15ffe77b01e9a085d3e3df0d9ddcd7cfc191a6"
+    }
+  },
+  "runs": [
+    {
+      "name": "current-root",
+      "head": "5cbcd29870924919e29a6541f090f4063c8e382a",
+      "files": 1006,
+      "startedAt": "2026-11-09T02:44:00.115Z",
+      "endedAt": "2026-11-09T02:50:21.940Z",
+      "counts": {
+        "tests": 6836,
+        "pass": 6722,
+        "fail": 67,
+        "cancelled": 1,
+        "skipped": 46,
+        "todo": 0
+      },
+      "innerTerminal": {
+        "code": 1,
+        "signal": null
+      },
+      "supervisorCode": 1,
+      "rootRetiredInRunner": false,
+      "residue": 218,
+      "observed": 2159,
+      "remaining": [],
+      "unowned": [],
+      "integrity": {
+        "tracked": 15960,
+        "outputs": 207,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-verification.noindex-oXSi6Y/current-root.tap",
+        "bytes": 2222357,
+        "sha256": "24bbea49bacef3081e1bef8d573dac559d6c57a9c65d4206f6e8c1fe0ac34b95"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-verification.noindex-oXSi6Y/current-root.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-verification.noindex-oXSi6Y/current-root.json",
+        "bytes": 555744,
+        "sha256": "defd7968da0e57ae2cfa7537a59c9cbf65097a0baccc55edc5ff7d16ab0b43d1"
+      }
+    },
+    {
+      "name": "fixture-focus",
+      "head": "5cbcd29870924919e29a6541f090f4063c8e382a",
+      "files": 24,
+      "startedAt": "2026-11-09T02:58:07.742Z",
+      "endedAt": "2026-11-09T02:58:17.657Z",
+      "counts": {
+        "tests": 240,
+        "pass": 236,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0
+      },
+      "innerTerminal": {
+        "code": 1,
+        "signal": null
+      },
+      "supervisorCode": 1,
+      "rootRetiredInRunner": true,
+      "residue": 0,
+      "observed": 28,
+      "remaining": [],
+      "unowned": [],
+      "integrity": {
+        "tracked": 15960,
+        "outputs": 207,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/fixture-focus.tap",
+        "bytes": 77181,
+        "sha256": "c73908bf301133caff515bcd2f4a6dc50c5306bdea8c632a94a878b2faf39dd4"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/fixture-focus.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/fixture-focus.json",
+        "bytes": 11682,
+        "sha256": "8d299ff916f512904f72ed065ed0a962b28e6edd2fa92181ba66907f3178d1ff"
+      }
+    },
+    {
+      "name": "fixture-confirmation",
+      "head": "5cbcd29870924919e29a6541f090f4063c8e382a",
+      "files": 24,
+      "startedAt": "2026-11-09T02:59:20.276Z",
+      "endedAt": "2026-11-09T02:59:30.151Z",
+      "counts": {
+        "tests": 240,
+        "pass": 238,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0
+      },
+      "innerTerminal": {
+        "code": 0,
+        "signal": null
+      },
+      "supervisorCode": 0,
+      "rootRetiredInRunner": true,
+      "residue": 0,
+      "observed": 26,
+      "remaining": [],
+      "unowned": [],
+      "integrity": {
+        "tracked": 15960,
+        "outputs": 207,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/fixture-confirmation.tap",
+        "bytes": 72556,
+        "sha256": "ec23b42fd50e87ba49aff5a8099c1842490bfaf43e5d09e4154b54dc2f728262"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/fixture-confirmation.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/fixture-confirmation.json",
+        "bytes": 11463,
+        "sha256": "ea7f6b4d828801c155ee4bb1b9543161dacf733cc83f9b3dade2b47ad92e6e7e"
+      }
+    },
+    {
+      "name": "corrected-root",
+      "head": "a1ef23b7e068ae6b8375df7747e140f207a13a57",
+      "files": 1006,
+      "startedAt": "2026-11-09T03:00:32.693Z",
+      "endedAt": "2026-11-09T03:07:03.494Z",
+      "counts": {
+        "tests": 6836,
+        "pass": 6790,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 46,
+        "todo": 0
+      },
+      "innerTerminal": {
+        "code": 0,
+        "signal": null
+      },
+      "supervisorCode": 1,
+      "rootRetiredInRunner": false,
+      "residue": 217,
+      "observed": 2152,
+      "remaining": [],
+      "unowned": [],
+      "integrity": {
+        "tracked": 15960,
+        "outputs": 207,
+        "staged": 5,
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "staged": []
+        },
+        "newCacheRoots": [],
+        "missingCacheRoots": []
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/corrected-root.tap",
+        "bytes": 1972315,
+        "sha256": "0f3595433b02edf8b2bc91ff409904c0ac0ec859ce52491bb5fb4d6b73e65e74"
+      },
+      "stderr": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/corrected-root.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/corrected-root.json",
+        "bytes": 554983,
+        "sha256": "93a370cc1c3e3a0ac782e2005aa12ca7d0c2cfeee0605c06584008f94801c0f1"
+      }
+    }
+  ],
+  "environmentCheck": {
+    "files": 3,
+    "tests": 57,
+    "pass": 57,
+    "terminal": 0,
+    "rootRetired": true,
+    "tap": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/environment-probe.tap",
+      "bytes": 12043,
+      "sha256": "a385bbaed92dec4828d45e585b22a621dc91dd843e35d8c5c975d3cd76163ea1"
+    }
+  },
+  "typescript": {
+    "exitCode": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/typecheck-final-fixtures.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "retirement": {
+    "initial": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/original-root-retirement.json",
+      "bytes": 430,
+      "sha256": "44b663b67e2f2157b57ef105f0e7fd409628ef96b3f2781a25167a8b77afacac"
+    },
+    "corrected": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-root-repair.noindex-5Mb3zq/corrected-root-retirement.json",
+      "bytes": 431,
+      "sha256": "0f8cf603519408df7f802621e0a66b7988734f1d64558ade99ce4c3cda666eab"
+    }
+  },
+  "originalRootSession": 14766,
+  "correctedRootSession": 52570,
+  "focusedSessions": [
+    16783,
+    83241
+  ],
+  "symbolControl": {
+    "source": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-symbol-work.noindex-f4GUaM/symbol-work.mm",
+      "bytes": 1898,
+      "sha256": "a212fe3fbb4839a4b0c6f68438985ef77ae695535dbdf33f5229c12ffacd81ea"
+    },
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-symbol-work.noindex-f4GUaM/result.json",
+      "bytes": 843,
+      "sha256": "277b902ff5adad7b1bdf7230d8075649653830b4448994458c18252de91900cc"
+    },
+    "nativeApplicationLaunched": false
+  },
+  "selectedRootTestsPassed": true,
+  "wholeRepositoryDefaultCommandPassed": false,
+  "fullGoalComplete": false
+}
