@@ -1,0 +1,18 @@
+TAP version 13
+# Subtest: signed packaged SDK resolves and opens web targets through the private application protocol
+ok 1 - signed packaged SDK resolves and opens web targets through the private application protocol
+  ---
+  duration_ms: 434.276416
+  type: 'test'
+  ...
+# {"control":false,"proofSha":"0c3a201b6edd71519b7495041e6da5fb23e0441a91a59fc3464fd3938aeb9d9f","payload":[{"path":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-8VapxC/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar","sha256":"b026c6978848cf95655e033edaebe1f3f4cd992aab8950a2174d617984620574"},{"path":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-8VapxC/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs","sha256":"ec3ce6b1ccf9bf91ec193f5832c98f74efffc23bd7a9784f449a4deaeb5f1dab"},{"path":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-8VapxC/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs","sha256":"7a309747c3f4e5d1b46aa9467a74fadb3c01885c85e98494ffb610c59ad92070"},{"path":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-8VapxC/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node","sha256":"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"},{"path":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-8VapxC/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar","sha256":"7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"},{"path":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-8VapxC/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper","sha256":"052f644f434691d9a561678cee2e52d0d5260b0df2f718c62284b41d7b4d1498"}],"projection":"Lookups Passed","requests":[{"kind":"suitable","target":"url"},{"kind":"default","target":"url"},{"kind":"suitable","target":"url"}],"fakeOpeningCount":1,"originalCallbackCount":1,"nativeHelperExecuted":false,"prohibitedEffects":0}
+# {"processGroup":29492,"processGroupRetired":true,"fixtureRootRemoved":true,"packagedPayloadUnchanged":true}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 648.677833
