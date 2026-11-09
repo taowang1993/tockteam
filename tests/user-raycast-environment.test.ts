@@ -36,7 +36,8 @@ for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mo
     for (const command of ['browse', 'other']) {
       const expected = { extensionName: extensionId, entryPointName: command, entryPointType: 'command', entryPointMode: mode, commandName: command, commandMode: mode, isDevelopment: false }
       writeFileSync(join(folder, `${command}.js`), `
-        const React = require('react'), { List, MenuBarExtra, Cache, environment, showHUD } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited'); };
+        const React = require('react'), { List, MenuBarExtra, Cache, environment, showHUD, AI } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited'); };
+        if (environment.canAccess(AI) !== false) throw Error('A managed service must be unavailable before command startup');
         const read = () => ({ extensionName: environment.extensionName, entryPointName: environment.entryPointName, entryPointType: environment.entryPointType,
           entryPointMode: environment.entryPointMode, commandName: environment.commandName, commandMode: environment.commandMode, isDevelopment: environment.isDevelopment });
         const readTextSize = () => { try { return environment.textSize; } catch (error) { if (!/environment.textSize is not admitted/.test(String(error))) throw error; return 'unavailable'; } };

@@ -601,6 +601,8 @@ export const revokeUserRaycastOAuthTokens = oauthClients.revokeUserRaycastOAuthT
 
 export const environment = Object.freeze({
   isDevelopment: false,
+  // Raycast-managed services are unavailable in TockTeam.
+  canAccess(_api: unknown): boolean { return false },
   get extensionName(): string { return commandEnvironment?.extensionName ?? unsupported('environment.extensionName') },
   get entryPointName(): string { return commandEnvironment?.entryPointName ?? unsupported('environment.entryPointName') },
   get entryPointType(): 'command' { return commandEnvironment ? 'command' : unsupported('environment.entryPointType') },

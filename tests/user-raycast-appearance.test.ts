@@ -25,6 +25,17 @@ test('appearance and its legacy theme alias retain the validated launch snapshot
   assert.equal(Object.isFrozen(api.environment), true)
 })
 
+test('commands can choose a local fallback when a Raycast-managed service is unavailable', () => {
+  api.configureCompatibility({ ...base, environment })
+  const opaque = new Proxy({}, { get() { throw Error('Access checks must not inspect the argument') } })
+  for (const service of [api.AI, api.BrowserExtension, api.WindowManagement, opaque]) {
+    assert.equal(api.environment.canAccess(service), false)
+  }
+  const result = api.environment.canAccess(api.AI) ? api.AI.ask('Fixture') : 'Local Results'
+  assert.equal(result, 'Local Results')
+  assert.throws(() => api.AI.ask('Fixture'), /unavailable in TockTeam/)
+})
+
 test('missing appearance is explicit and invalid or accessor metadata cannot replace a valid provider', () => {
   api.configureCompatibility({ ...base, environment })
   for (const key of ['appearance', 'theme']) assert.throws(() => api.environment[key], /environment.appearance is not admitted/)
