@@ -1,0 +1,244 @@
+{
+  "sourceHead": "e6f6f3dfb71bf22766892b55eb8e6963d65b01f9",
+  "defaultReceipt": {
+    "path": ".beads/reports/launcher-coordinated-source/verification.json",
+    "bytes": 88921,
+    "sha256": "1dd5486035beda267b7b5d584baa572b4b514d244458d7c42792db94b40714d9"
+  },
+  "controlledFirstParty": {
+    "tests/user-raycast-appearance-runtime.test.ts": 4,
+    "tests/user-raycast-launch.test.ts": 8,
+    "tests/user-raycast-open-with-runtime.test.ts": 6,
+    "tests/user-raycast-search-dropdown-runtime.test.ts": 7
+  },
+  "combined": {
+    "testFiles": 137,
+    "passed": 1815,
+    "failed": 0,
+    "optionalSkip": [
+      "optional local research samples match pinned source and command blobs without executing them # SKIP set RAYCAST_EXTENSION_SAMPLES to verify the separately stored upstream source snapshot"
+    ]
+  },
+  "currentReferenceIndex": {
+    "manifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/inventory-verified.json",
+      "bytes": 202257,
+      "sha256": "6b0ead4dc7a9c5143ae79d87dc52cab46c70ac5bc7420c09781be62fea62c22d"
+    },
+    "evidenceRecords": 497,
+    "links": 610,
+    "remapped": 93,
+    "unresolved": 0
+  },
+  "typecheck": {
+    "exit": 0,
+    "log": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "initial": {
+    "executionHead": "1f50d61de978e2b4bb273fd03de8dffc4a3e7992",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "tests/user-raycast-appearance-runtime.test.ts",
+      "tests/user-raycast-launch.test.ts",
+      "tests/user-raycast-open-with-runtime.test.ts",
+      "tests/user-raycast-search-dropdown-runtime.test.ts"
+    ],
+    "counts": {
+      "tests": 25,
+      "pass": 22,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 1,
+      "signal": null
+    },
+    "startedAt": "2026-11-09T01:41:11.088Z",
+    "endedAt": "2026-11-09T01:41:34.373Z",
+    "inputs": [
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "bytes": 7690,
+        "sha256": "bb82a104e4a9fc8328dbe6cfa306c9469d73fc4137c98d5be4b199bdcba08f57",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "bytes": 16939,
+        "sha256": "9222e4c9fef819115eced4113ac1b1a4159c0b78abb1a13e02780a3c9b152809",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "bytes": 11767,
+        "sha256": "7bcb87e6e51f94906fbd86595130d8a68dafdcef4fcd1bd2b903975cc54c17e0",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "bytes": 11635,
+        "sha256": "ba79cd670afcc7aeb80f29b4f8548bc29da9242dd18252748f37fd3780f7305a",
+        "mode": 420
+      }
+    ],
+    "observedActors": 80,
+    "temporaryRetired": true,
+    "retainedFixturesRetired": 21,
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-initial.json",
+      "bytes": 13206,
+      "sha256": "4656e9ecb359e4880f89e8061b0219863578cb82d840235eb19a84a9498f25e1"
+    },
+    "tap": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-initial.tap",
+      "bytes": 14641,
+      "sha256": "d1015730c3e2f518eef1a90729de15303e40be3b35dd8c4e3e25ac3ce457bc62"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-initial.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "focused": {
+    "executionHead": "1f50d61de978e2b4bb273fd03de8dffc4a3e7992",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(no-view captures app appearance|selected no-view manual|no-view launch inputs survive)",
+      "tests/user-raycast-appearance-runtime.test.ts",
+      "tests/user-raycast-launch.test.ts"
+    ],
+    "counts": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "startedAt": "2026-11-09T01:42:38.893Z",
+    "endedAt": "2026-11-09T01:42:46.483Z",
+    "inputs": [
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "bytes": 7814,
+        "sha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "bytes": 17116,
+        "sha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "mode": 420
+      }
+    ],
+    "observedActors": 16,
+    "temporaryRetired": true,
+    "retainedFixturesRetired": 2,
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-green.json",
+      "bytes": 4281,
+      "sha256": "9ae45ba4c5c4d4c47a6b6f7cc0b2a69f1baaff1f9773fe725402e0abcb68314e"
+    },
+    "tap": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-green.tap",
+      "bytes": 1411,
+      "sha256": "ac34e51c727c7c63894bd06e786aae28d2194f6506f42fb49021dbdf50c3ab6d"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-green.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "accepted": {
+    "executionHead": "1f50d61de978e2b4bb273fd03de8dffc4a3e7992",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "tests/user-raycast-appearance-runtime.test.ts",
+      "tests/user-raycast-launch.test.ts",
+      "tests/user-raycast-open-with-runtime.test.ts",
+      "tests/user-raycast-search-dropdown-runtime.test.ts"
+    ],
+    "counts": {
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "startedAt": "2026-11-09T01:42:46.632Z",
+    "endedAt": "2026-11-09T01:43:13.319Z",
+    "inputs": [
+      {
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "bytes": 7814,
+        "sha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-launch.test.ts",
+        "bytes": 17116,
+        "sha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "bytes": 11767,
+        "sha256": "7bcb87e6e51f94906fbd86595130d8a68dafdcef4fcd1bd2b903975cc54c17e0",
+        "mode": 420
+      },
+      {
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "bytes": 11635,
+        "sha256": "ba79cd670afcc7aeb80f29b4f8548bc29da9242dd18252748f37fd3780f7305a",
+        "mode": 420
+      }
+    ],
+    "observedActors": 83,
+    "temporaryRetired": true,
+    "retainedFixturesRetired": 21,
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-fixed.json",
+      "bytes": 13560,
+      "sha256": "fadc57ab6b7287ed60bcb85c9cc5b3bc0f3a76a2804c60a6449f614373cea6db"
+    },
+    "tap": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-fixed.tap",
+      "bytes": 11430,
+      "sha256": "4c6877173ddd747712d00f78304783181c5a0409d2fa55d5f7f1b5eec0a26d0f"
+    },
+    "stderr": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-controlled-source.noindex-PBdS2Y/owned-fixed.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "currentSelectedLauncherSourceChecksPassed": true,
+  "broaderRepositoryGateOpen": true,
+  "wholeGoalComplete": false
+}
