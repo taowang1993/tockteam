@@ -135,6 +135,13 @@ export async function runFormPresentationProof(page, { fixtures, phase, shot, ac
   const checkbox = form.getByRole('checkbox', { name: 'Enable Notifications', exact: true })
   const paragraphs = form.locator('[data-slot="form-description"] p')
   await draft.waitFor()
+  // The search control is enabled again after the installed launch reply settles.
+  await waitFor(async () => !await search.isDisabled(), Boolean, 10000)
+  const entryFocus = await draft.evaluate(input => ({
+    focused: input === document.activeElement,
+    control: document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim(),
+  }))
+  assert.deepEqual(entryFocus, { focused: true, control: 'Draft' })
   const state = await page.evaluate(() => window.tockteamLauncher.userRaycastState())
   assert.deepEqual([state.selectedId, state.digest, state.launch?.command], [identity.installationId, identity.digest, identity.command])
   assert.deepEqual(await page.evaluate(() => [typeof window.require, typeof window.process]), ['undefined', 'undefined'])
@@ -186,5 +193,5 @@ export async function runFormPresentationProof(page, { fixtures, phase, shot, ac
   await form.waitFor({ state: 'hidden' })
   await waitFor(activeChildren, children => children.length === 0, 15000)
   verifyFormPresentationFixture(fixtures)
-  return { reopened, layout, edit, submitted, children: [child], childRetiredOnBack: true }
+  return { reopened, layout, entryFocus, edit, submitted, children: [child], childRetiredOnBack: true }
 }

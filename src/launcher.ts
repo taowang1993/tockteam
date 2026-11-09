@@ -934,7 +934,11 @@ async function bootstrap(): Promise<void> {
         commandInputs.succeeded()
         if (invocationShortcut && commandShortcut === invocationShortcut) await closeCommandShortcut(false)
         const startedView = currentInstalledInvocationView()
-        if (startedView) { startedView.focus(); return }
+        if (startedView) {
+          // The ready view may have already focused a field while the launch reply was pending.
+          if (!startedView.element.contains(document.activeElement)) startedView.focus()
+          return
+        }
       }
       if (invocationShortcut) {
         if (!commandShortcut) await renderSearch(search.value)

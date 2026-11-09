@@ -174,7 +174,45 @@ test('view launch opens the existing extension view and repeated submits are sin
     query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
     await drain()
     assert.equal(f.actions.length, 1)
+    const back = f.document.querySelector<HTMLButtonElement>('[data-user-raycast] button')!
+    assert.equal(back.textContent, 'Back to Search')
+    back.blur()
+    assert.equal(f.document.activeElement, f.document.body)
+    release(); await drain()
+    assert.equal(f.document.activeElement, back, 'A view without focus still receives the fallback focus after launch')
   } finally { release(); await drain(); f.dom.window.close() }
+})
+
+test('an installed Form keeps its entry focus when the launch reply arrives', async () => {
+  const launchReply = Promise.withResolvers<void>()
+  const identity = { extensionId: 'fixture', sessionId: 'session-form', revision: 0 }
+  const f = await launcher(async () => {
+    f.emit({ type: 'launching', ...identity, mode: 'view', launch: info.launch })
+    await launchReply.promise
+    return { ok: true }
+  })
+  try {
+    f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'Form'
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+    f.emit({ type: 'ready', ...identity, root: {
+      type: 'root', props: {}, children: [{ type: 'raycast-form', props: { formId: 'form' }, children: [
+        { type: 'raycast-text-field', props: { id: 'draft', title: 'Draft', fieldKind: 'text', fieldEventId: 'field-draft', value: 'Original Draft' }, children: [] },
+      ] }],
+    } })
+    await drain()
+    const draft = f.document.querySelector<HTMLInputElement>('input[aria-label="Draft"]')!
+    assert.ok(draft)
+    assert.equal(f.document.activeElement, draft, 'The Form must choose its first field before the launch reply')
+    draft.setSelectionRange(4, 4)
+
+    launchReply.resolve(); await drain()
+    const focused = f.document.activeElement!
+    assert.equal(focused.getAttribute('aria-label') ?? focused.textContent, 'Draft', 'The successful reply must preserve entry focus')
+    assert.equal(focused, draft)
+    assert.equal(draft.selectionStart, 4)
+  } finally { launchReply.resolve(); await drain(); f.dom.window.close() }
 })
 
 test('no-view launch keeps the launcher root visible and blocks a second invocation while pending', async () => {
