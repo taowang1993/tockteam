@@ -45,7 +45,7 @@ const originalReviewedPackage = {
   mainSha256: 'd08b2970cbb9ff9a332971f6449524b3e964f6272912535740c035c8d88d7aba',
   color: { beforeLine: 108456, nativeLine: 108459 },
 }
-const currentReviewedPackage = {
+const priorReviewedPackage = {
   proofSha256: '1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47',
   asarSha256: '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
   bundleSha256: '3e16d4fb31bce80d0d218b0e6864dad8c231403ebddd80723cf143afa4de634e',
@@ -53,9 +53,18 @@ const currentReviewedPackage = {
   color: { beforeLine: 108553, nativeLine: 108556 },
   notion: { beforeLine: 25234, startLine: 33632 },
 }
+const currentReviewedPackage = {
+  proofSha256: 'fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d',
+  asarSha256: '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
+  bundleSha256: 'd2841049a2517a400237a0175fdc5abb6298cd264b170888a23ac79c009f68db',
+  mainSha256: '6376b30f608e82f6263c0cbc2460a8df999abccbfde864ca870a6518f81ea1e6',
+  color: { beforeLine: 108590, nativeLine: 108593 },
+  notion: { beforeLine: 25259, startLine: 33657 },
+}
 
 export function reviewedInstalledPackage(proofSha256, notionDefaultOnly = false) {
   if (proofSha256 === currentReviewedPackage.proofSha256) return currentReviewedPackage
+  if (proofSha256 === priorReviewedPackage.proofSha256) return priorReviewedPackage
   const previous = notionDefaultOnly ? reviewedNotionPackage : originalReviewedPackage
   assert.equal(proofSha256, previous.proofSha256,
     notionDefaultOnly ? 'Require the exact signed Notion default package' : 'Require an exact signed reviewed command package')

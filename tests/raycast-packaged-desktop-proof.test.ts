@@ -333,20 +333,35 @@ test('packaged Notion default proof requires an exclusive approved scene and its
 })
 
 test('reviewed installed verification admits the current signed package and its exact Main hook positions', () => {
-  const proof = '1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47'
-  const asar = '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9'
-  const main = 'b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8'
-  const bundle = '3e16d4fb31bce80d0d218b0e6864dad8c231403ebddd80723cf143afa4de634e'
-  const pkg = { bundle: { sha256: bundle }, inspection: { main: { sha256: main } } }
-
-  for (const notionOnly of [false, true]) {
-    const expected = reviewedInstalledPackage(proof, notionOnly)
-    assert.doesNotThrow(() => assertReviewedInstalledPackage(pkg, asar, expected))
-    assert.deepEqual(expected.color, { beforeLine: 108553, nativeLine: 108556 })
-    assert.deepEqual(expected.notion, { beforeLine: 25234, startLine: 33632 })
-    assert.throws(() => assertReviewedInstalledPackage(pkg, 'f'.repeat(64), expected), /reviewed application archive/u)
-    assert.throws(() => assertReviewedInstalledPackage({ ...pkg, bundle: { sha256: 'f'.repeat(64) } }, asar, expected), /reviewed bundle seal/u)
-    assert.throws(() => assertReviewedInstalledPackage({ ...pkg, inspection: { main: { sha256: 'f'.repeat(64) } } }, asar, expected), /reviewed Main/u)
+  const packages = [
+    {
+      proof: '1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47',
+      asar: '70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9',
+      main: 'b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8',
+      bundle: '3e16d4fb31bce80d0d218b0e6864dad8c231403ebddd80723cf143afa4de634e',
+      color: { beforeLine: 108553, nativeLine: 108556 },
+      notion: { beforeLine: 25234, startLine: 33632 },
+    },
+    {
+      proof: 'fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d',
+      asar: '9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6',
+      main: '6376b30f608e82f6263c0cbc2460a8df999abccbfde864ca870a6518f81ea1e6',
+      bundle: 'd2841049a2517a400237a0175fdc5abb6298cd264b170888a23ac79c009f68db',
+      color: { beforeLine: 108590, nativeLine: 108593 },
+      notion: { beforeLine: 25259, startLine: 33657 },
+    },
+  ]
+  for (const { proof, asar, main, bundle, color, notion } of packages) {
+    const pkg = { bundle: { sha256: bundle }, inspection: { main: { sha256: main } } }
+    for (const notionOnly of [false, true]) {
+      const expected = reviewedInstalledPackage(proof, notionOnly)
+      assert.doesNotThrow(() => assertReviewedInstalledPackage(pkg, asar, expected))
+      assert.deepEqual(expected.color, color)
+      assert.deepEqual(expected.notion, notion)
+      assert.throws(() => assertReviewedInstalledPackage(pkg, 'f'.repeat(64), expected), /reviewed application archive/u)
+      assert.throws(() => assertReviewedInstalledPackage({ ...pkg, bundle: { sha256: 'f'.repeat(64) } }, asar, expected), /reviewed bundle seal/u)
+      assert.throws(() => assertReviewedInstalledPackage({ ...pkg, inspection: { main: { sha256: 'f'.repeat(64) } } }, asar, expected), /reviewed Main/u)
+    }
   }
 })
 
