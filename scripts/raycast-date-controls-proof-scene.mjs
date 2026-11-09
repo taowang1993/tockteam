@@ -99,7 +99,7 @@ async function readActiveDateChoice(cdp, control, choice, role) {
   return active
 }
 
-export async function runDateControlsProof(page, { fixtures, phase, shot, activeChildren, cdp }) {
+export async function runDateControlsProof(page, { fixtures, phase, shot, activeChildren, cdp, verifyCurrentExpressions = false }) {
   const { fixture, install, identity } = fixtures
   const assertSingleChild = child => assert.deepEqual(activeChildren(), [child], 'The date view must remain owned by the one observed command child')
   const popupSurfaces = {}
@@ -301,6 +301,59 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
   assert.deepEqual(clearedRecord, { calls: 4, iso: null, fullDay: false }, 'No Date must replace the prior selected Date with null')
   assertSingleChild(child)
 
+  let currentExpressions
+  if (verifyCurrentExpressions) {
+    phase('date-controls-current-form-expression')
+    await allDay.uncheck()
+    await waitFor(() => timedDate.getAttribute('type'), type => type === 'datetime-local', 10000)
+    const trailingClock = 'tomorrow 10am'
+    await expression.fill(trailingClock)
+    await expressionSuggestion.waitFor({ state: 'visible' })
+    await capturePopup(expressionSuggestion, 'suggestions', 'packaged-date-trailing-clock.png')
+    await expression.press('Enter')
+    await submit.click()
+    const trailingRecord = await waitForResult(value => value?.calls === 5, 'Form trailing clock callback')
+    await assertLocalParts(trailingRecord, { calls: 5, fullDay: false, parts: expected.tomorrowAtTen }, trailingClock, true)
+    assertSingleChild(child)
+
+    phase('date-controls-current-pick-date')
+    const presetGroup = await openPicker()
+    const presetInput = pickerExpression(presetGroup)
+    await presetInput.click()
+    const weekdays = await presetGroup.locator('[data-date-suggestion^="weekday-"]').evaluateAll(options => options.map(option => option.dataset.dateSuggestion))
+    assert.deepEqual(weekdays, ['weekday-2', 'weekday-3', 'weekday-4', 'weekday-5'])
+    const ambiguous = 'tomorrow 8am 9am'
+    await presetInput.fill(ambiguous)
+    await presetGroup.getByText('No Matching Dates', { exact: true }).waitFor({ state: 'visible' })
+    await presetInput.press('Enter')
+    assert.equal(await presetGroup.isVisible(), true)
+    assert.deepEqual(await readResult(), trailingRecord, 'Ambiguous clocks must leave the callback unchanged')
+    await presetGroup.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await presetGroup.waitFor({ state: 'detached' })
+
+    const pickExpressions = []
+    const tomorrow = expectedDay(expected.tomorrow)
+    const localTime = [...expected.tomorrow, 8, 30, 15, 123]
+    for (const [phrase, fullDay, parts] of [
+      ['tmr', true, expected.tomorrow],
+      [tomorrow + 'T08:30:15.123', false, localTime],
+      [tomorrow + ' 08:30:15.123', false, localTime],
+    ]) {
+      const group = await openPicker()
+      const input = pickerExpression(group)
+      const calls = 6 + pickExpressions.length
+      await input.fill(phrase)
+      await group.locator('[data-date-suggestion="expression"]').waitFor({ state: 'visible' })
+      await input.press('Enter')
+      await group.waitFor({ state: 'detached' })
+      const record = await waitForResult(value => value?.calls === calls, 'PickDate ' + phrase)
+      await assertLocalParts(record, { calls, fullDay, parts }, phrase, !fullDay)
+      pickExpressions.push({ phrase, ...record })
+      assertSingleChild(child)
+    }
+    currentExpressions = { trailingClock: { phrase: trailingClock, ...trailingRecord }, pickExpressions, weekdays, rejected: ambiguous }
+  }
+
   phase('date-controls-back-to-search')
   await page.getByRole('button', { name: 'Back to Search', exact: true }).click()
   await search.waitFor({ state: 'visible' })
@@ -317,7 +370,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     pickDateTomorrowLocalParts: pickTomorrowParts,
     callbacks: { afterCancel: beforeCancel.calls, afterTomorrow: pickTomorrowRecord.calls, afterNoDate: clearedRecord.calls },
     expressionSuggestionShown: true,
-    realSubmitFormCallbacks: 2,
+    realSubmitFormCallbacks: currentExpressions ? 3 : 2,
     calendarGridKeyboardSelection: true,
     pickDateTomorrowAndNoDateVerified: true,
     noStaleCallbackAfterCancel: true,
@@ -329,6 +382,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
       calendar: { active: activeDay.name, activeSelected: activeDay.selected, selected: selectedDayState.name },
       presets: { active: [initialPreset.name, activeNow.name, returnedPreset.name], selected: returnedPreset.name },
     },
+    ...(currentExpressions && { currentExpressions }),
     popupSurfaces,
     screenshotsCaptured: Object.keys(popupSurfaces),
   }

@@ -283,7 +283,7 @@ async function main(){
       load:()=>import('./raycast-collection-viewport-proof-scene.mjs').then(({prepareCollectionViewportProof:prepare,runCollectionViewportProof:run})=>({prepare,run}))},
     'owned-window-close': {label:'Owned window close',reportKey:'ownedWindowClose',checkpoint:'afterOwnedWindowClose',
       load:()=>import('./raycast-owned-window-close-proof-scene.mjs').then(({prepareOwnedWindowCloseProof:prepare,runOwnedWindowCloseProof:run})=>({prepare,run}))},
-    'date-controls': {label:'Date controls',reportKey:'dateControls',checkpoint:'afterDateControls',
+    'date-controls': {label:'Date controls',reportKey:'dateControls',checkpoint:'afterDateControls',singleDisposableInstall:true,
       load:()=>import('./raycast-date-controls-proof-scene.mjs').then(({prepareDateControlsProof:prepare,runDateControlsProof:run})=>({prepare,run}))},
     'open-url-command-link': {label:'Open URL command link',reportKey:'openUrlCommandLink',checkpoint:'afterOpenUrlCommandLink',
       load:()=>import('./raycast-cold-command-link-proof-scene.mjs').then(({prepareOpenUrlCommandLinkProof:prepare,runOpenUrlCommandLinkProof:run,emitPackagedOpenUrlCommandLink:emit})=>({prepare,run,emit}))},
@@ -595,7 +595,8 @@ async function main(){
         assert.equal(commandReport.event.url,url);assert.equal(commandReport.event.ingress,'open-url');assert.equal(commandReport.event.prevented,1)
       }
       const evaluateMain=(fn,args,name)=>evaluateOwnedMain(fn,args,name,signal)
-      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain})
+      commandReport.flow=await proof.run(page,{fixtures,phase,shot,activeChildren,cdp,evaluateMain,
+        verifyCurrentExpressions:scene==='date-controls'&&Boolean(privateInstall)})
       session[signedProof.checkpoint]=await launched.focus.checkpoint('after-'+scene)
       const exit=appExits.get(child)
       await shutdown(session)

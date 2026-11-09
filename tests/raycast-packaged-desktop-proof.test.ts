@@ -509,37 +509,43 @@ test('packaged date controls select an exclusive signed private scene', () => {
   for (const other of ['coldCommandLinkOnly', 'warmCommandLinkOnly', 'backgroundRefreshOnly', 'bundledInstalledOnly']) {
     assert.throws(() => packagedProofScene({ dateControlsOnly: true, [other]: true }), /one.*scene|exclusive/iu)
   }
-  if (process.platform !== 'darwin') return
-  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--date-controls-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
-  assert.equal(result.status, 1)
-  assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
-test('packaged date appearance options are scoped, allowlisted, and still require the direct signed app', () => {
+test('packaged date appearance options are scoped, allowlisted, and admit a direct signed app or one disposable installation', t => {
   if (process.platform !== 'darwin') return
+  const root = realpathSync(mkdtempSync(join(repo, '.cache', 'raycast-private-mac-package.noindex-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const proof = join(root, 'result.json')
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+  const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /ENOENT/u)
+    assert.ok(result.stderr.includes(proof), result.stderr)
+  }
 
   for (const appearance of ['default-light', 'unknown']) {
     const result = run('--date-appearance=' + appearance)
     assert.equal(result.status, 1)
     assert.match(result.stderr, /--date-appearance requires --date-controls-only/u)
-    assert.doesNotMatch(result.stderr, /Unknown date proof appearance|ENOENT|absent\/result\.json/u)
+    assert.doesNotMatch(result.stderr, /Unknown date proof appearance|ENOENT|result\.json/u)
   }
 
   const unknown = run('--date-controls-only', '--date-appearance=unknown')
   assert.equal(unknown.status, 1)
   assert.match(unknown.stderr, /Unknown date proof appearance/u)
-  assert.doesNotMatch(unknown.stderr, /ENOENT|absent\/result\.json/u)
+  assert.doesNotMatch(unknown.stderr, /ENOENT|result\.json/u)
 
   for (const appearance of ['default-light', 'jade-light']) {
-    const result = run('--date-controls-only', '--date-appearance=' + appearance, '--disposable-installed')
-    assert.equal(result.status, 1)
-    assert.match(result.stderr, /Date controls requires the direct private signed app/u)
-    assert.doesNotMatch(result.stderr, /Unknown option|ENOENT|absent\/result\.json/u)
+    assertReadsMissingProof(run('--date-controls-only', '--date-appearance=' + appearance))
+    assertReadsMissingProof(run('--date-controls-only', '--date-appearance=' + appearance,
+      '--disposable-installed', '--single-install'))
   }
+
+  const missingSingle = run('--date-controls-only', '--date-appearance=default-light', '--disposable-installed')
+  assert.equal(missingSingle.status, 1)
+  assert.match(missingSingle.stderr, /Date controls disposable installation requires --single-install/u)
+  assert.doesNotMatch(missingSingle.stderr, /ENOENT|result\.json/u)
 })
 
 test('packaged image proof selects an exclusive scene before launching', () => {
