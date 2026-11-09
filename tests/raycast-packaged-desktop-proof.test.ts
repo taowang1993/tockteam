@@ -157,6 +157,17 @@ test('packaged command nicknames require an exclusive direct signed proof', () =
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
 
+test('packaged command visibility and order require an exclusive direct signed proof', () => {
+  assert.equal(packagedProofScene({ commandVisibilityOnly: true }), 'command-visibility')
+  assert.throws(() => packagedProofScene({ commandVisibilityOnly: true, commandNicknamesOnly: true }), /exclusive proof scene/u)
+  if (process.platform !== 'darwin') return
+  const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
+    '--main-display-authorized', '--command-visibility-only', '--disposable-installed',
+    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /requires the direct private signed app/u)
+})
+
 test('packaged Detail requires an exclusive direct signed proof scene', () => {
   assert.equal(packagedProofScene({ detailOnly: true }), 'detail')
   for (const other of ['collectionGridOnly', 'imageOnly', 'reviewedInstalledOnly']) {
