@@ -1,0 +1,117 @@
+{
+  "sourceRevision": "07fd9f9671f05c2454cca24a963025ed494d5929",
+  "signedProduct": "d6464f4f1d62f415a5ef9efb8352df2c403dabe2",
+  "runnerExit": 0,
+  "temporaryParentRetired": true,
+  "fixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-owned-application-catalog.noindex-WffJ6q/verify-signed-owned-application-catalog.test.ts",
+    "bytes": 12159,
+    "sha256": "5a44b9d69b1a908d1df9c98917be516a72f185b13a143a52f107f6a9224799ca"
+  },
+  "transcript": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-owned-application-catalog.noindex-WffJ6q/catalog.tap",
+    "bytes": 3071,
+    "sha256": "6773a21df5979f1c327719b0923311b3fa7d5bac98fc278b90a1f9c80760f742"
+  },
+  "checks": {
+    "receiptDigest": "4493e52e5b5b6805e223bd8d670efbeba77193792700357e591e15a2e5400938",
+    "nativeCalls": 3,
+    "catalogRequest": "all",
+    "duplicatesCollapsed": true,
+    "nestedBundleExcluded": true,
+    "linkedPlistRejected": true,
+    "largeMetadataAccepted": true,
+    "exactInfoPath": true,
+    "publicFrames": [
+      "ready",
+      "outcome"
+    ],
+    "privateMetadataExposed": false,
+    "prohibitedEffects": 0,
+    "pins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/result.json",
+        "sha256": "4493e52e5b5b6805e223bd8d670efbeba77193792700357e591e15a2e5400938",
+        "inode": "550025986",
+        "bytes": 3139
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "sha256": "c20978e9cc058aaf40f7287312f359a222508a722344ab85af1a7ba94c4edd3d",
+        "inode": "549733099",
+        "bytes": 37213233
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "sha256": "ec3ce6b1ccf9bf91ec193f5832c98f74efffc23bd7a9784f449a4deaeb5f1dab",
+        "inode": "549733122",
+        "bytes": 199949
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "sha256": "7a309747c3f4e5d1b46aa9467a74fadb3c01885c85e98494ffb610c59ad92070",
+        "inode": "549733126",
+        "bytes": 780020
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "inode": "549739635",
+        "bytes": 121911744
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "inode": "549733116",
+        "bytes": 9031680
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+        "sha256": "052f644f434691d9a561678cee2e52d0d5260b0df2f718c62284b41d7b4d1498",
+        "inode": "549733123",
+        "bytes": 147600
+      }
+    ]
+  },
+  "cleanup": {
+    "actors": [
+      {
+        "role": "native",
+        "pid": 40827,
+        "close": {
+          "code": 0,
+          "signal": null
+        },
+        "retired": true
+      },
+      {
+        "role": "native",
+        "pid": 40833,
+        "close": {
+          "code": 4,
+          "signal": null
+        },
+        "retired": true
+      },
+      {
+        "role": "command",
+        "pid": 40840,
+        "close": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "retired": true
+      },
+      {
+        "role": "native",
+        "pid": 40843,
+        "close": {
+          "code": 0,
+          "signal": null
+        },
+        "retired": true
+      }
+    ],
+    "fixtureRetired": true
+  }
+}
