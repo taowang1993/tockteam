@@ -22,23 +22,23 @@ export async function prepareCommandVisibilityProof(fixture, userData) {
   write('package.json', JSON.stringify({ name: 'command-visibility-proof', title: 'Bulletin Fixture', author: 'Fixture Author', commands }))
   for (const command of commands) write(`${command.name}.js`, "throw Error('Visibility proof must never start a command')\n")
   const launcher = join(userData, 'launcher')
-  const catalog = new UserRaycastInstallCatalog({ root: join(launcher, 'user-raycast-catalog'), legacyRoot: join(launcher, 'user-raycast-install') })
-  const candidate = await catalog.prepare(fixture, target.name)
-  const { id, install } = await catalog.approve(candidate.digest)
-  install.enable()
-  const initialOrder = commands.map(command => resultId(id, command))
-  const movedOrder = [...initialOrder].reverse()
-  const choices = commands.map(command => ({ installationId: id, command: command.name }))
   const repository = await LauncherPersistenceRepository.open({ userDataPath: userData, secureStorageAvailable: false })
   try {
+    const catalog = new UserRaycastInstallCatalog({ root: join(launcher, 'user-raycast-catalog'), legacyRoot: join(launcher, 'user-raycast-install') })
+    const candidate = await catalog.prepare(fixture, target.name)
+    const { id, install } = await catalog.approve(candidate.digest)
+    install.enable()
+    const initialOrder = commands.map(command => resultId(id, command))
+    const movedOrder = [...initialOrder].reverse()
+    const choices = commands.map(command => ({ installationId: id, command: command.name }))
     await repository.updateSettings({
       favorites: initialOrder, [excludedKey]: [unrelated], [LAUNCHER_COMMAND_FALLBACK_SETTING]: choices,
       'searchEngine.id': 'fuzzysort', 'searchEngine.fuzziness': 0, 'general.searchHistory.enabled': false,
       'keyboardAndMouse.singleClickBehavior': 'selectSearchResultItem',
     })
+    return { file: join(launcher, 'settings.json'), initialOrder, movedOrder, choices,
+      identity: { id, digest: candidate.digest, sourceSeal: fingerprintMacBundle(fixture), commands: commands.map(command => command.name) } }
   } finally { await repository.close() }
-  return { file: join(launcher, 'settings.json'), initialOrder, movedOrder, choices,
-    identity: { id, digest: candidate.digest, sourceSeal: fingerprintMacBundle(fixture), commands: commands.map(command => command.name) } }
 }
 
 export function prepareCommandVisibilityReopen({ file, initialOrder, movedOrder, choices }) {

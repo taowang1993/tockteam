@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
@@ -166,6 +167,19 @@ test('packaged command visibility and order require an exclusive direct signed p
     '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires the direct private signed app/u)
+})
+
+test('packaged command visibility prepares an initially empty Launcher profile', async t => {
+  // @ts-expect-error Offline first-party fixture for the signed app proof.
+  const { prepareCommandVisibilityProof } = await import('../scripts/raycast-command-visibility-proof-scene.mjs')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'raycast-visibility-fixture-')))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const fixture = join(root, 'first-party-command'), profile = join(root, 'user-data')
+  for (const path of [fixture, profile]) mkdirSync(path, { mode: 0o700 })
+  const prepared = await prepareCommandVisibilityProof(fixture, profile)
+  const settings = JSON.parse(readFileSync(join(profile, 'launcher', 'settings.json'), 'utf8'))
+  assert.deepEqual(settings.favorites, prepared.initialOrder)
+  assert.deepEqual(settings['searchEngine.commandFallbacks'], prepared.choices)
 })
 
 test('packaged Detail requires an exclusive direct signed proof scene', () => {
