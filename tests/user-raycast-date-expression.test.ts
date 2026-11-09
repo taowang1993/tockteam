@@ -34,16 +34,23 @@ test('documented relative, weekday, month-name and future-time phrases use the s
 })
 
 test('quick choices share the parser clock, day intent and inclusive range limits', () => {
+  const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' })
+  const upcoming = ['2026-10-21', '2026-10-22', '2026-10-23', '2026-10-24'].map((value, index) => ({
+    id: `weekday-${index + 2}`, title: weekday.format(new Date(value)), value,
+  }))
   assert.deepEqual(userRaycastDateSuggestions(context()), [
     { id: 'none', title: 'No Date', value: null },
     { id: 'now', title: 'Now', value: '2026-10-19T10:35:15.123Z' },
     { id: 'today', title: 'Today', value: '2026-10-19' },
     { id: 'tomorrow', title: 'Tomorrow', value: '2026-10-20' },
     { id: 'yesterday', title: 'Yesterday', value: '2026-10-18' },
+    ...upcoming,
   ])
-  assert.deepEqual(userRaycastDateSuggestions(context({ type: 'date' })).map(item => item.id), ['none', 'today', 'tomorrow', 'yesterday'])
+  assert.deepEqual(userRaycastDateSuggestions(context({ type: 'date' })).map(item => item.id), ['none', 'today', 'tomorrow', 'yesterday', ...upcoming.map(item => item.id)])
   const bounded = context({ min: '2026-10-19T10:35:15.123Z', max: '2026-10-20' })
   assert.deepEqual(userRaycastDateSuggestions(bounded).map(item => item.id), ['none', 'now', 'tomorrow'])
+  const fridayOnly = context({ type: 'date', min: '2026-10-23', max: '2026-10-23' })
+  assert.deepEqual(userRaycastDateSuggestions(fridayOnly), [{ id: 'none', title: 'No Date', value: null }, upcoming[2]])
   assert.equal(parseUserRaycastDateExpression('today', bounded), undefined)
   assert.equal(parseUserRaycastDateExpression('now', bounded), bounded.min)
   assert.equal(parseUserRaycastDateExpression('tomorrow', bounded), bounded.max)

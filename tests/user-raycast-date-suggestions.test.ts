@@ -36,22 +36,32 @@ function fixture(t: TestContext) {
 
 test('presets stay ordered, range filtering updates rows, and replaced results cannot be replayed', t => {
   const f = fixture(t)
+  f.date.control.focus()
   f.date.open()
-  assert.deepEqual(f.rows().map(button => button.dataset.dateSuggestion), ['none', 'now', 'today', 'tomorrow', 'yesterday'])
+  const weekdays = f.rows().slice(5)
+  const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' })
+  assert.deepEqual(weekdays.map(button => button.firstElementChild?.textContent),
+    ['2026-10-21', '2026-10-22', '2026-10-23', '2026-10-24'].map(day => weekday.format(new Date(day))))
+  f.key('ArrowUp')
+  assert.equal(f.date.control.getAttribute('aria-activedescendant'), weekdays.at(-1)!.id)
+  f.key('Enter')
+  assert.deepEqual(f.chosen, ['2026-10-24'])
+
+  f.date.open()
   const staleNow = f.row('now')!
 
   f.state.min = '2026-10-20'; f.state.max = '2026-10-20'; f.date.update()
   assert.deepEqual(f.rows().map(button => button.dataset.dateSuggestion), ['none', 'tomorrow'])
   assert.equal(staleNow.isConnected, false)
   staleNow.click()
-  assert.deepEqual(f.chosen, [])
+  assert.deepEqual(f.chosen, ['2026-10-24'])
 
   const staleTomorrow = f.row('tomorrow')!
   f.date.control.value = 'yesterday'
   f.date.control.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
   assert.equal(staleTomorrow.isConnected, false)
   staleTomorrow.click()
-  assert.deepEqual(f.chosen, [])
+  assert.deepEqual(f.chosen, ['2026-10-24'])
   assert.deepEqual(f.rows(), [])
 })
 

@@ -83,6 +83,7 @@ const shiftMonth = (parts: UserRaycastDateParts, months: number): UserRaycastDat
   return { ...parts, year: first.getUTCFullYear(), month: first.getUTCMonth() + 1, day: Math.min(parts.day, last.getUTCDate()) }
 }
 const weekdays = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+const weekdayLabel = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' })
 const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
 const namedIndex = (name: string, names: string[]): number => names.findIndex(item => name === item || name.length === 3 && item.startsWith(name))
 
@@ -248,8 +249,18 @@ export function parseUserRaycastDateExpression(text: string, context: UserRaycas
 export function userRaycastDateSuggestions(context: UserRaycastDateExpressionContext): UserRaycastDateSuggestion[] {
   const choices = [{ id: 'none', title: 'No Date', expression: 'no date' }, ...context.type === 'date_time' ? [{ id: 'now', title: 'Now', expression: 'now' }] : [],
     { id: 'today', title: 'Today', expression: 'today' }, { id: 'tomorrow', title: 'Tomorrow', expression: 'tomorrow' }, { id: 'yesterday', title: 'Yesterday', expression: 'yesterday' }]
-  return choices.flatMap(({ id, title, expression }) => {
+  const presets = choices.flatMap(({ id, title, expression }) => {
     const value = parseUserRaycastDateExpression(expression, context)
     return value === undefined ? [] : [{ id, title, value }]
   })
+  if (!presets.length) return presets
+  const today = context.calendar.parts(context.now)
+  if (!today) return presets
+  for (let offset = 2; offset <= 5; offset++) {
+    const day = shiftDay(today, offset)
+    if (!day) continue
+    const value = parseUserRaycastDateExpression(dayText(day), context)
+    if (typeof value === 'string') presets.push({ id: `weekday-${offset}`, title: weekdayLabel.format(civilDate(day)), value })
+  }
+  return presets
 }
