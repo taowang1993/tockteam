@@ -1,0 +1,418 @@
+{
+  "startedAt": "2026-11-09T05:41:50.570Z",
+  "sourceRevision": "9d69e45ab0c2cef26eab02d4e6da1dc7e6738a11",
+  "root": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/result.json",
+    "sha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+    "sourceAsar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "4c1e8b233f7583cf130c5ab2404ff19065857d8e1f5b4862dcdb7333f109ab8d",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "52313c56c766fd3904d9b777b0989779273ec5841ac34a488d512f561ff7479d",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+      "files": 233157,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102084691
+    }
+  },
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "sessions": [
+    {
+      "index": 1,
+      "rootPid": 5362,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--inspect-brk=127.0.0.1:0",
+        "--lang=en-US",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=61705",
+        "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/user-data",
+        "--tockteam-launcher-packaged-smoke"
+      ],
+      "launchTiming": {
+        "spawnedAt": "2026-11-09T05:42:17.789Z",
+        "focusReadyAfterMs": 810,
+        "requestedReadyTimeoutMs": 60000
+      },
+      "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/placement-1.json",
+      "focus": {
+        "checkpoint": "ready-1",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "nativeLoad": {
+        "performed": false,
+        "reason": "Saved-menu restore scene"
+      }
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-11-09T05:41:50.610Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0001.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 2,
+      "recordedAt": "2026-11-09T05:41:50.639Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 3,
+      "recordedAt": "2026-11-09T05:42:17.757Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-ready",
+      "sequence": 4,
+      "recordedAt": "2026-11-09T05:42:22.631Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0004.json"
+    },
+    {
+      "phase": "saved-menu-restore",
+      "sequence": 5,
+      "recordedAt": "2026-11-09T05:42:22.659Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0005.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 6,
+      "recordedAt": "2026-11-09T05:42:22.782Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0006.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 7,
+      "recordedAt": "2026-11-09T05:42:22.887Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 8,
+      "recordedAt": "2026-11-09T05:42:22.915Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 9,
+      "recordedAt": "2026-11-09T05:42:22.969Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 10,
+      "recordedAt": "2026-11-09T05:42:23.036Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0010.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 11,
+      "recordedAt": "2026-11-09T05:42:23.048Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0011.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 12,
+      "recordedAt": "2026-11-09T05:43:00.089Z",
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/proof-phase-0012.json"
+    }
+  ],
+  "failureOutput": "\nDebugger listening on ws://127.0.0.1:61706/1364947e-6f3e-46ba-b463-4993553f4b9b\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:61706/1364947e-6f3e-46ba-b463-4993553f4b9b\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:61705/devtools/browser/a297cc73-e9c2-49b5-b387-49de40e042a8\nDebugger attached.\n",
+  "failure": "AssertionError [ERR_ASSERTION]: Packaged Main proof failed\n+ actual - expected\n\n+ {\n+   columnNumber: 0,\n+   exception: {\n+     className: 'AssertionError',\n+     description: 'AssertionError: Initial in-app memory 6496567296 bytes below 6.25 GiB\\n' +\n+       '    at Module.runSavedMenuRestore (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/tockteam-user-raycast-roster-b076ff52-c38c-49f7-beb4-44dbc1364e45.noindex/restore.mjs:8790:10)\\n' +\n+       '    at verifyPackagedSavedMenuRestore (<anonymous>:46:31)\\n' +\n+       '    at <anonymous>:53:3',\n+     objectId: '2996395186038168795.1.1',\n+     subtype: 'error',\n+     type: 'object'\n+   },\n+   exceptionId: 1,\n+   lineNumber: 0,\n+   text: 'Uncaught (in promise) AssertionError: Initial in-app memory 6496567296 bytes below 6.25 GiB'\n+ }\n- undefined\n\n    at evaluateOwnedMain (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:473:14)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at evaluateOwnedNativeMain (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:481:17)\n    at capture (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:561:31)\n    at superviseMainDisplayCapture (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (file:///Users/taowang/projects/tockteam/scripts/raycast-packaged-desktop-proof.mjs:556:7)",
+  "processTree": [
+    {
+      "pid": 5362,
+      "parent": 5142,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:17 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5372,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:18 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5373,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:18 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5374,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:18 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 5378,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:18 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/user-data --app-path=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=61705 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780661623569 --launch-time-ticks=4422277228860 --shared-files --field-trial-handle=1718379636,r,3590591843978253763,18070508788722082254,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,12360832609839270526,9698178941645610843,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=77"
+    },
+    {
+      "pid": 5381,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:18 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 5384,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:18 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 5385,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:19 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 5395,
+      "parent": 5362,
+      "group": 5395,
+      "birth": "Mon Nov  9 13:42:19 2026",
+      "command": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/raycast-packaged-desktop.noindex-PvpnDn/user-data/tmp/tockteam-trusted-raycast-NAHEVo/resolution.mjs /private/tmp/raycast-packaged-desktop.noindex-PvpnDn/user-data/tmp/tockteam-trusted-raycast-NAHEVo/child.mjs"
+    },
+    {
+      "pid": 5413,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "/usr/bin/mdfind kMDItemKind == 'Application'"
+    },
+    {
+      "pid": 5414,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5573,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5574,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5575,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 5645,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5647,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 5874,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5875,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5876,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5877,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5878,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5879,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5880,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5881,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:21 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5972,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5973,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5974,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5975,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5976,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5977,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 5978,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 6070,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 6071,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 6072,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 6073,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 6074,
+      "parent": 5362,
+      "group": 5362,
+      "birth": "Mon Nov  9 13:42:22 2026",
+      "command": "(sips)"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-11-09T05:43:03.314Z"
+}

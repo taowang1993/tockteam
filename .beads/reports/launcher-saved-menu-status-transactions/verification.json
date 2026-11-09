@@ -1,0 +1,232 @@
+{
+  "sourceHead": "9d69e45ab0c2cef26eab02d4e6da1dc7e6738a11",
+  "productChanged": false,
+  "offscreen": {
+    "result": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-button-cell.noindex-ra387Z/result.json",
+      "sha256": "c443e689d621df2e50e1c489da20fc8b2fa6f3e14fa621accb76fe77a614728e",
+      "bytes": 33320
+    },
+    "controlMedianMs": 0.8507295,
+    "controlCounts": [
+      320,
+      320,
+      320,
+      320,
+      320
+    ],
+    "countsOrder": [
+      "display",
+      "rect",
+      "updateCell",
+      "updateCellInside",
+      "intrinsicSize"
+    ],
+    "statusButtonHasSpecializedImageSetter": true,
+    "arms": [
+      {
+        "arm": "attached-cell",
+        "cases": 28,
+        "stateMatches": 28,
+        "equalBitmapsAtBothScales": 28,
+        "nonemptyAtBothScales": 14,
+        "pairedMedianSavingMs": -0.2714585,
+        "counts": [
+          320,
+          320,
+          320,
+          320,
+          320
+        ]
+      },
+      {
+        "arm": "detached-cell",
+        "cases": 28,
+        "stateMatches": 28,
+        "equalBitmapsAtBothScales": 28,
+        "nonemptyAtBothScales": 14,
+        "pairedMedianSavingMs": 0.10493750000000002,
+        "counts": [
+          128,
+          128,
+          128,
+          0,
+          64
+        ]
+      }
+    ]
+  },
+  "native": {
+    "packageReceipt": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+    "probeAddon": "94deec8c9b26d61c2929829b44e33f136b2c547b4eca2484eb497513210aeee2",
+    "itemsPerPass": 16,
+    "passPlan": 18,
+    "windowMs": 500,
+    "guardedInAppFloorBytes": 4294967296,
+    "runs": [
+      {
+        "label": "initial",
+        "hostMinimumBytes": 7516192768,
+        "consecutiveHostBytes": [
+          8321204224,
+          8323006464,
+          8312127488
+        ],
+        "initialFloorBytes": 5637144576,
+        "observedInitialBytes": null,
+        "observation": "after >= 4 * 1024 ** 3",
+        "acceptedTimings": 0,
+        "protectedFiles": {
+          "path": "/private/tmp/raycast-packaged-desktop.noindex-Qhmnjj/protected-files.json",
+          "bytes": 3776103,
+          "sha256": "cec2e4d9572ca9c5273ff1830ea4a8f1d364bf18c9443c0c4952dc9cc7e4d816",
+          "count": 16213
+        },
+        "archivePins": [
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/app.json",
+            "bytes": 15484,
+            "sha256": "484d8ed5d59beb2dd153a0b710b9ae3e9d3fcf8dc0d2593d0d292131e6a86813"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/supervisor.json",
+            "bytes": 19536,
+            "sha256": "20a7ac39ee0f06b9e5d3b6723d6365a33633bb240fd03737f3daefdcec928f43"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/scope.json",
+            "bytes": 20208,
+            "sha256": "093f73d6c77b046bdb812c6b545456ef641529a54c6d9214441203e723bbfef9"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/host-admission.json",
+            "bytes": 1110,
+            "sha256": "c1acf4ad3ab84aea46f913db330b0498355af8da6a442f26c63fdfd356147752"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/module-plan.json",
+            "bytes": 50079,
+            "sha256": "e0ed8f30cd7e395fa86991223b39383cb51c8ee8ef2398993b5ba76926ce46bf"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/entry.mjs",
+            "bytes": 12371,
+            "sha256": "4c06581f8acadda2efbd403cce06be235481d45d356544e811ef00d0516e35de"
+          }
+        ],
+        "processIdentitiesAbsent": 65,
+        "rootsRemoved": [
+          "/private/tmp/raycast-packaged-desktop.noindex-Qhmnjj",
+          "/Users/taowang/projects/tockteam/.cache/raycast-status-transactions-supervision.noindex-kdtbzm"
+        ],
+        "moduleRemoval": {
+          "removed": true,
+          "verifiedIdentity": true,
+          "verifiedContents": true,
+          "inventorySha256": "4052bcdd4091038487f5af5a92378b321d53e1d98a341a9173cc0e0ba1c8e1d5",
+          "files": 3,
+          "directories": 1,
+          "bytes": 394867,
+          "symlinks": 0
+        },
+        "app": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/app.json",
+          "sha256": "484d8ed5d59beb2dd153a0b710b9ae3e9d3fcf8dc0d2593d0d292131e6a86813",
+          "bytes": 15484
+        },
+        "host": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/host-admission.json",
+          "sha256": "c1acf4ad3ab84aea46f913db330b0498355af8da6a442f26c63fdfd356147752",
+          "bytes": 1110
+        },
+        "retirement": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-initial/retirement.json",
+          "sha256": "98b7f2ba683bc4ccdebcb1ff38a51728179420d03f4029ec4f8165cae1bc13ce",
+          "bytes": 2414
+        }
+      },
+      {
+        "label": "retry",
+        "hostMinimumBytes": 9126805504,
+        "consecutiveHostBytes": [
+          9535127552,
+          9552412672,
+          9559539712
+        ],
+        "initialFloorBytes": 6710886400,
+        "observedInitialBytes": 6496567296,
+        "observation": "Initial in-app memory 6496567296 bytes below 6.25 GiB",
+        "acceptedTimings": 0,
+        "protectedFiles": {
+          "path": "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn/protected-files.json",
+          "bytes": 3776103,
+          "sha256": "cec2e4d9572ca9c5273ff1830ea4a8f1d364bf18c9443c0c4952dc9cc7e4d816",
+          "count": 16213
+        },
+        "archivePins": [
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/app.json",
+            "bytes": 15028,
+            "sha256": "a4cfa001a8110c7bfd97b3228ce669ac36905207cf44f9957be3c8dc25dd0c42"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/supervisor.json",
+            "bytes": 17048,
+            "sha256": "7b818591ab7edf225736b92c12a48c7d4ad20583493e7d30a8e793220d7d7e6d"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/scope.json",
+            "bytes": 20242,
+            "sha256": "56c18ed035dcb82da1d36fff28dcc78e513a544403a5b5b8231a8e0987350dd2"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/host-admission.json",
+            "bytes": 345,
+            "sha256": "3afd9437cd610289647dcf66c667a97ad75ad3cc7eb10271f1e0d7959e4a52f8"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/module-plan.json",
+            "bytes": 50091,
+            "sha256": "29000a469437f2f4f4d715a6d08ea48633f19c05a05b5ba85a26750bfbc127ae"
+          },
+          {
+            "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/entry.mjs",
+            "bytes": 12577,
+            "sha256": "c6e515d3a2455442465a9b9b970e663a939fdd1d67ad6414a162272c1ab1f2d8"
+          }
+        ],
+        "processIdentitiesAbsent": 51,
+        "rootsRemoved": [
+          "/private/tmp/raycast-packaged-desktop.noindex-PvpnDn",
+          "/Users/taowang/projects/tockteam/.cache/raycast-status-transactions-supervision.noindex-Soulcz"
+        ],
+        "moduleRemoval": {
+          "removed": true,
+          "verifiedIdentity": true,
+          "verifiedContents": true,
+          "inventorySha256": "d4e92d18f68da199837d7f9ee2988457a52700157b0a5dc327528c8af02af071",
+          "files": 3,
+          "directories": 1,
+          "bytes": 395311,
+          "symlinks": 0
+        },
+        "app": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/app.json",
+          "sha256": "a4cfa001a8110c7bfd97b3228ce669ac36905207cf44f9957be3c8dc25dd0c42",
+          "bytes": 15028
+        },
+        "host": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/host-admission.json",
+          "sha256": "3afd9437cd610289647dcf66c667a97ad75ad3cc7eb10271f1e0d7959e4a52f8",
+          "bytes": 345
+        },
+        "retirement": {
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/archived-retry/retirement.json",
+          "sha256": "61511319c1018720f33bac32e219a3d3106cb268b51b28dc222a0dd1f3174784",
+          "bytes": 2399
+        }
+      }
+    ],
+    "timingGateEvaluated": false
+  }
+}
