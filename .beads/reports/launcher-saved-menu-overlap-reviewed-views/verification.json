@@ -1,0 +1,198 @@
+{
+  "proofRevision": "e7f96b5233e3b38439686e3061b375149a3a4b51",
+  "signedProduct": "5f4d5be5",
+  "signedProofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "exactApprovedBuilds": 9,
+  "exactApprovedFiles": 142,
+  "discovered": 12,
+  "views": [
+    {
+      "title": "Search Tabs",
+      "command": "search-tab",
+      "extension": "google-chrome",
+      "projection": "Fixture Tab",
+      "retired": true,
+      "controlledRequests": [
+        {
+          "kind": "process",
+          "allowed": true
+        },
+        {
+          "kind": "process",
+          "allowed": true
+        },
+        {
+          "kind": "process",
+          "allowed": true
+        },
+        {
+          "kind": "network",
+          "allowed": false
+        }
+      ],
+      "unexpectedDenials": 0
+    },
+    {
+      "title": "Translate",
+      "command": "translate",
+      "extension": "google-translate",
+      "projection": "你好",
+      "retired": true,
+      "controlledRequests": [
+        {
+          "kind": "network",
+          "allowed": true
+        },
+        {
+          "kind": "network",
+          "allowed": true
+        },
+        {
+          "kind": "network",
+          "allowed": true
+        },
+        {
+          "kind": "network",
+          "allowed": true
+        }
+      ],
+      "unexpectedDenials": 0
+    },
+    {
+      "title": "Kill Process",
+      "command": "index",
+      "extension": "kill-process",
+      "projection": "FixtureProcess",
+      "retired": true,
+      "controlledRequests": [
+        {
+          "kind": "process",
+          "allowed": true
+        }
+      ],
+      "unexpectedDenials": 0
+    },
+    {
+      "title": "Search Recent Projects",
+      "command": "index",
+      "extension": "visual-studio-code-recent-projects",
+      "projection": "Fixture Project",
+      "retired": true,
+      "controlledRequests": [],
+      "unexpectedDenials": 0
+    }
+  ],
+  "captureFiles": [
+    {
+      "file": "reviewed-google-chrome.png",
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "sameBytesAsEarlier": true
+    },
+    {
+      "file": "reviewed-google-translate.png",
+      "bytes": 478336,
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "sameBytesAsEarlier": true
+    },
+    {
+      "file": "reviewed-kill-process.png",
+      "bytes": 444027,
+      "sha256": "2f7b11ede30e565b0e3001b38b38fddc3bba2187bb3ebfcdf687e92ce90b0140",
+      "sameBytesAsEarlier": false
+    },
+    {
+      "file": "reviewed-visual-studio-code-recent-projects.png",
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "sameBytesAsEarlier": true
+    }
+  ],
+  "captureGeometry": [
+    3024,
+    1898
+  ],
+  "checks": {
+    "red": "Failed package admission until the new signed tuple was pinned",
+    "focusedPassed": 93,
+    "typescriptPassed": true,
+    "focusedCommand": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=45000 tests/raycast-packaged-desktop-proof.test.ts tests/launcher-installed-first-use.test.ts",
+    "typecheckCommand": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --incremental false"
+  },
+  "privateInstallation": {
+    "launches": 1,
+    "normalExit": {
+      "code": 0,
+      "signal": null
+    },
+    "profilePreserved": {
+      "entries": 1621,
+      "sha256": "d3762b028a5b2dc8b3573f399278c5bc34905228d424a2e36260c80b1714aaf1"
+    },
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-uDuzb2",
+      "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-views-supervision.noindex-jcEE0B"
+    ],
+    "protectedFiles": 16142,
+    "initialFlag": "--use-mock-keychain"
+  },
+  "childCensus": {
+    "app": 4,
+    "supervisor": 2,
+    "totalUniqueActorIdentities": 135
+  },
+  "initialInstallFailure": {
+    "appLaunches": 0,
+    "retiredActors": 65,
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-0LxYWF",
+      "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-views-supervision.noindex-DsMDUF"
+    ],
+    "reproducedCopyMode": {
+      "source": "755",
+      "reproducer": "755",
+      "bundleLinks": 18845,
+      "privateMask": "700",
+      "packageMask": "755"
+    },
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/reviewed-views/failed-install/retirement.json",
+      "bytes": 11719,
+      "sha256": "67f301cc7eeb58022c0443b31d2c4d840b69572a11de8d6bf3203d38986791d4"
+    }
+  },
+  "privateReceipts": {
+    "manifest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/reviewed-views/retry/accepted/archive-manifest.json",
+      "bytes": 44825,
+      "sha256": "eb8ed716a1c9a8113ef8769e2e01cc5b77f43fb5c1f05b560f01ec93ec016e54"
+    },
+    "retirement": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/reviewed-views/retry/accepted/retirement.json",
+      "bytes": 28873,
+      "sha256": "9c816ff00b2ec34fe32c87f3ee7c57460101d4c704e5515f3dc886ea8c079e7f"
+    },
+    "app": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/reviewed-views/retry/accepted/app.json",
+      "bytes": 57897,
+      "sha256": "1c7dfd9c938abe0b9eb13e78676066b9f05e0dc4ff1a46088c8f5e0dd7a5dc15"
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-late.noindex-w04ww8/reviewed-views/retry/accepted/supervisor.json",
+      "bytes": 27503,
+      "sha256": "d5a1344775f1df184931dfb8e10e4dc5a1852079ac5e2aa7a16be8add7134b2f"
+    }
+  },
+  "sessions": {
+    "initialInstall": {
+      "id": 41672,
+      "exitCode": 1
+    },
+    "corrected": {
+      "id": 25534,
+      "exitCode": 0
+    }
+  },
+  "completeReviewedMatrix": false,
+  "wholeGoalComplete": false
+}

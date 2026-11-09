@@ -1,0 +1,97 @@
+{
+  "revision": "5f4d5be5",
+  "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-3EGxg0/result.json",
+  "proofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "asarSha256": "9db1f9aca5d1359f40208b059a16c8d759aaeed34dbe6a24fba49416f4d8b6d6",
+  "bundleSha256": "d2841049a2517a400237a0175fdc5abb6298cd264b170888a23ac79c009f68db",
+  "mainSha256": "6376b30f608e82f6263c0cbc2460a8df999abccbfde864ca870a6518f81ea1e6",
+  "bindings": {
+    "color": {
+      "beforeLine": 108590,
+      "nativeLine": 108593
+    },
+    "notion": {
+      "beforeLine": 25259,
+      "startLine": 33657
+    }
+  },
+  "previous": {
+    "product": "173e6f94",
+    "proof": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-qmByD2/result.json",
+    "proofSha256": "1a80926a0e69a327ff33d2187001af1b6532b35b9e8cb8c8ce4a930d88ddec47",
+    "asarSha256": "70c14c3226a262797d045ac943b0b1be078399889b5fb7d7b7df503485a273c9",
+    "bundleSha256": "3e16d4fb31bce80d0d218b0e6864dad8c231403ebddd80723cf143afa4de634e",
+    "mainSha256": "b6589106376c195d8cc131e315da5e9e3fd0b87fa70cb31fa8b6dba06a76e6f8"
+  },
+  "verified": {
+    "notionResolver": {
+      "bytes": 2681,
+      "sha256": "4bf8b9e147aedb7670585e6e8f71c1ea4cb807a2a9b11d1fb4d98f3b1b6a107f",
+      "oldByte": 1207669,
+      "newByte": 1208363,
+      "oldLine": 25210
+    },
+    "notionCaller": {
+      "bytes": 694,
+      "sha256": "8826ca45ef56233c4740e067ab740645a043288a9d79baf4c56d7925cb8d5d0e",
+      "oldByte": 1472127,
+      "newByte": 1472821,
+      "oldLine": 33633
+    },
+    "colorBlock": {
+      "bytes": 507,
+      "sha256": "0a446ddc9082c48d1d34fa863624181e0f5ee428fee24fdbf0145189d9cfdad2",
+      "oldByte": 4310854,
+      "newByte": 4311925,
+      "oldLine": 108554
+    },
+    "spawn": {
+      "bytes": 1051,
+      "sha256": "58f4b58d77457155be9fe292c0fa4c349e2f69f1e81455747e85ba6e1405f11b",
+      "oldByte": 1474051,
+      "newByte": 1474745,
+      "oldLine": 33656
+    },
+    "callbacks": {
+      "bytes": 13329,
+      "sha256": "c4531491e41141858351b310d2b0f11c1e3c71e91b9078181ab66d4352e15e96",
+      "oldByte": 4313227,
+      "newByte": 4314298,
+      "oldLine": 108595
+    },
+    "mode": {
+      "bytes": 481,
+      "sha256": "e19691bab6d3a1e47b8852ed4ced97c3d2e52fa6e5c1725223a05d4361e16cbd",
+      "oldByte": 4182245,
+      "newByte": 4183316,
+      "oldLine": 106099
+    },
+    "deny": {
+      "bytes": 166,
+      "sha256": "950bf60a7989a973ada4cbc790ed10f9e82d385d4d2d32bad400cefd26c388f1",
+      "oldByte": 4188488,
+      "newByte": 4189559,
+      "oldLine": 106212
+    },
+    "close": {
+      "bytes": 2820,
+      "sha256": "8d06d9c2a32326e8634eb5876a24c1a02de674f5f324a394cd9390105b7009e1",
+      "oldByte": 4292839,
+      "newByte": 4293910,
+      "oldLine": 108278
+    }
+  },
+  "compiledDiff": {
+    "sha256": "9f5cb9591772232395f80085fba6727b2a86822a9423864c4094904bed240912",
+    "bytes": 6715,
+    "hunks": [
+      "@@ -12627,5 +12627,5 @@ function bindRevisionCheck(verify, count2) {",
+      "@@ -12639,17 +12639,19 @@ function readBundleGroup(directories, readBatch) {",
+      "@@ -12672,6 +12674,29 @@ function readSavedMenuBundles(directories, readBatch) {",
+      "@@ -39176,8 +39201,11 @@ function readUserRaycastMacMenuBatch(path12, jobs) {",
+      "@@ -40576,6 +40604,15 @@ function registerUserRaycastIpcHandlers(args) {",
+      "@@ -109781,9 +109818,11 @@ Source SHA-256: ${candidate2.digest}`",
+      "@@ -109801,5 +109840,5 @@ Command: ${candidate2.command}"
+    ]
+  }
+}
