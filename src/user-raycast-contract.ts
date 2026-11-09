@@ -296,7 +296,10 @@ export function isUserRaycastApplication(value: unknown): value is UserRaycastAp
   return value.kind === 'name' || value.kind === 'bundleId' && /^[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(text)
 }
 export type UserRaycastApplicationInfo = Readonly<{ name: string; path: string; localizedName?: string; bundleId?: string; windowsAppId?: string }>
-export type UserRaycastApplicationLookup = Readonly<{ kind: 'all' | 'frontmost' }> | Readonly<{ kind: 'suitable' | 'default' | 'file-icon' | 'system-icon'; path: string }>
+export type UserRaycastApplicationLookupTarget = Readonly<{ path: string } | { url: string }>
+export type UserRaycastApplicationLookup = Readonly<{ kind: 'all' | 'frontmost' }>
+  | (Readonly<{ kind: 'suitable' | 'default' }> & UserRaycastApplicationLookupTarget)
+  | Readonly<{ kind: 'file-icon' | 'system-icon'; path: string }>
 export function isUserRaycastApplicationLookup(value: unknown): value is UserRaycastApplicationLookup {
   if (!record(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return false
   const keys = Reflect.ownKeys(value), kind = Object.getOwnPropertyDescriptor(value, 'kind')
@@ -306,7 +309,11 @@ export function isUserRaycastApplicationLookup(value: unknown): value is UserRay
   const path = Object.getOwnPropertyDescriptor(value, 'path')
   if (kind.value === 'system-icon') return path?.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastSystemIconPath(path.value)
   if (kind.value === 'file-icon') return path?.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastFileIconPath(path.value)
-  return path?.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastFilePath(path.value)
+  if (path === undefined) {
+    const url = Object.getOwnPropertyDescriptor(value, 'url')
+    return url?.enumerable === true && Object.hasOwn(url, 'value') && isUserRaycastWebUrl(url.value) && new URL(url.value).href === url.value
+  }
+  return path.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastFilePath(path.value)
     && (path.value === '/' || path.value.split('/').slice(1).every((part: string) => !!part && part !== '.' && part !== '..'))
 }
 export const MAX_USER_RAYCAST_APPLICATIONS = 1024

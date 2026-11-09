@@ -32,6 +32,21 @@ test('suitability and defaults keep private paths; frontmost fallback excludes t
   assert.deepEqual(requests, [{ kind: 'suitable', path: '/fixture/Document.txt' }, { kind: 'default', path: '/fixture/Document.txt' }, { kind: 'frontmost', excludeProcessId: 42 }])
 })
 
+test('web suitability and default reads reach the native query as URLs', async t => {
+  const requests: NativeApplicationRequest[] = []
+  const reader = createUserRaycastApplicationReader({ ...options, query: async request => {
+    assert.equal(Object.isFrozen(request), true)
+    requests.push(request)
+    return request.kind === 'suitable' ? [app] : app
+  } })
+  t.after(() => reader.close())
+  const read = reader.forSession('view'), signal = new AbortController().signal
+  const url = 'https://example.invalid/document?fixture=1#section'
+  assert.deepEqual(await read({ kind: 'suitable', url }, () => true, signal), [app])
+  assert.deepEqual(await read({ kind: 'default', url }, () => true, signal), app)
+  assert.deepEqual(requests, [{ kind: 'suitable', url }, { kind: 'default', url }])
+})
+
 test('retired owners, aborted reads and unsupported platforms never query applications', async t => {
   let queries = 0
   const query = async () => { queries++; return [app] }

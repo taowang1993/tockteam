@@ -40,6 +40,16 @@ static BOOL filePath(id value) {
 static BOOL keys(NSDictionary *value, NSArray<NSString *> *expected) {
   return [[NSSet setWithArray:value.allKeys] isEqualToSet:[NSSet setWithArray:expected]];
 }
+static NSURL *applicationLookupURL(id value) {
+  if (!text(value, 4096) || [value rangeOfCharacterFromSet:NSCharacterSet.whitespaceAndNewlineCharacterSet].location != NSNotFound
+    || [value rangeOfString:@"\\"].location != NSNotFound) return nil;
+  NSURLComponents *parts = [NSURLComponents componentsWithString:value];
+  if ((![parts.scheme isEqualToString:@"http"] && ![parts.scheme isEqualToString:@"https"])
+    || !parts.host.length || parts.percentEncodedUser || parts.percentEncodedPassword
+    || ![parts.percentEncodedPath hasPrefix:@"/"] || parts.port.longLongValue > 65535 || parts.port.longLongValue < 0) return nil;
+  NSURL *target = parts.URL;
+  return [target.absoluteString isEqualToString:value] ? target : nil;
+}
 static NSDictionary *iconPNG(NSImage *icon) {
   if (!icon || !icon.valid) fail(4);
   const NSInteger pixels = 64;
@@ -268,8 +278,10 @@ static id lookup(NSDictionary *request) {
     return allApplications(request[@"roots"]);
   }
   if ([kind isEqualToString:@"suitable"] || [kind isEqualToString:@"default"]) {
-    if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"])) fail(2);
-    NSURL *target = [NSURL fileURLWithPath:request[@"path"]];
+    NSURL *target = nil;
+    if (keys(request, @[@"kind", @"path"]) && filePath(request[@"path"])) target = [NSURL fileURLWithPath:request[@"path"]];
+    else if (keys(request, @[@"kind", @"url"])) target = applicationLookupURL(request[@"url"]);
+    if (!target) fail(2);
     if ([kind isEqualToString:@"default"]) {
       NSURL *url = [NSWorkspace.sharedWorkspace URLForApplicationToOpenURL:target];
       return url ? application(url) : NSNull.null;

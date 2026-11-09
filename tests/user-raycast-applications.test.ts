@@ -42,6 +42,7 @@ test('frontmost application lookup returns complete metadata, not an empty or gu
 
 for (const [label, input] of [
   ['relative string', './Fixture #1.md'],
+  ['relative filename with a colon', 'https:Fixture Notes.md'],
   ['file URL', new URL('file:///fixture/Fixture%20%231.md')],
   ['UTF-8 Buffer', Buffer.from('/fixture/字 #1.md')],
 ] as const) test(`application lookup privately canonicalizes a ${label}`, async () => {
@@ -51,6 +52,22 @@ for (const [label, input] of [
   assert.deepEqual(await api.getApplications(input), [app])
   assert.deepEqual(await api.getDefaultApplication(input), app)
   assert.deepEqual(requests, [{ kind: 'suitable', path: expected }, { kind: 'default', path: expected }])
+})
+
+test('application lookups send web URLs as canonical URL targets through the read provider', async () => {
+  const original = 'HTTPS://EXAMPLE.INVALID:443/entry?fixture=one#section'
+  const url = 'https://example.invalid/entry?fixture=one#section'
+  const requests: unknown[] = []
+  configure(async request => {
+    assert.equal(Object.isFrozen(request), true)
+    requests.push(request)
+    return request.kind === 'default' ? app : [app]
+  })
+  assert.deepEqual(await api.getApplications(original), [app])
+  assert.deepEqual(requests, [{ kind: 'suitable', url }])
+  assert.deepEqual(await api.getApplications(Buffer.from(original)), [app])
+  assert.deepEqual(await api.getDefaultApplication(new URL(original)), app)
+  assert.deepEqual(requests, [{ kind: 'suitable', url }, { kind: 'suitable', url }, { kind: 'default', url }])
 })
 
 test('application results and optional metadata are fresh data on every read', async () => {
@@ -91,7 +108,10 @@ test('unavailable or refusing providers never pretend to return apps', async () 
 test('invalid, lossy and oversized paths reject before the read provider is called', async () => {
   let calls = 0
   configure(async () => { calls++; return app })
-  const invalid: unknown[] = ['', 42, null, {}, [], '/fixture/a\0b', '/fixture/\ud800', '/'+ '字'.repeat(1366), '/'+ './'.repeat(2100)+'Document.md', Buffer.from([0xff]), Buffer.alloc(4097, 46), new URL('https://example.invalid/file'), new URL('file://remote.invalid/file')]
+  const invalid: unknown[] = ['', 42, null, {}, [], '/fixture/a\0b', '/fixture/\ud800', '/'+ '字'.repeat(1366), '/'+ './'.repeat(2100)+'Document.md',
+    Buffer.from([0xff]), Buffer.alloc(4097, 46), new URL('ftp://example.invalid/file'), new URL('file://remote.invalid/file'),
+    ' https://example.invalid/file', 'https:/example.invalid/file', String.raw`https:\example.invalid\file`, 'https://user:secret@example.invalid/file',
+    'https://example.invalid/' + '字'.repeat(500), Buffer.concat([Buffer.from('https://example.invalid/'), Buffer.from([0xff])])]
   for (const input of invalid) {
     await assert.rejects(api.getApplications(input as PathLike))
     await assert.rejects(api.getDefaultApplication(input as PathLike))

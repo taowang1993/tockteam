@@ -19,7 +19,7 @@ const ownedRoot = process.env.TOCKTEAM_OWNED_CHECK_ROOT
 const enabled = process.platform === 'darwin' && ownedRoot?.includes('.noindex-')
 const controlled = { skip: enabled ? false : 'Requires a separately authorized owned verification run', timeout: 30000 }
 after(() => stop())
-async function fixture(t: TestContext, lookup: (request: UserRaycastApplicationLookup, signal: AbortSignal) => unknown = () => [cobalt, saffron], opening: () => unknown = () => {}) {
+async function fixture(t: TestContext, lookup: (request: UserRaycastApplicationLookup, signal: AbortSignal) => unknown = () => [cobalt, saffron], opening: () => unknown = () => {}, sourceTarget = original) {
   const root = mkdtempSync(join(ownedRoot!, 'open-with-')), runtime = join(root, 'runtime'), source = join(root, 'source'), owner = { webContentsId: 37 }
   const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], reads: UserRaycastApplicationLookup[] = [], effects: Array<{ target: string; application: unknown }> = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
@@ -35,7 +35,7 @@ async function fixture(t: TestContext, lookup: (request: UserRaycastApplicationL
   t.after(async () => { await manager.close(); t.diagnostic(`Fixture data retained at ${root}; native process cleanup is checked by its supported owner.`) })
   await buildUserRaycast(runtime); mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'open-with-fixture', title: 'Offline Open With', commands: [{ name: 'show', mode: 'view' }] }))
-  writeFileSync(join(source, 'show.js'), `const React=require('react');const{Detail,Action,ActionPanel,OpenWithAction}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>{const[count,setCount]=React.useState(0);const opened=value=>{if(value!==${JSON.stringify(original)})throw Error('Original callback path changed');setCount(value=>value+1)};return React.createElement(Detail,{markdown:'Callbacks '+count,actions:React.createElement(ActionPanel,null,React.createElement(Action.OpenWith,{path:${JSON.stringify(original)},onOpen:opened,shortcut:{modifiers:['cmd','shift'],key:'o'}}),React.createElement(OpenWithAction,{path:${JSON.stringify(original)},title:'Legacy Open With',onOpen:opened}),React.createElement(Action.OpenWith,{path:${JSON.stringify(original)},title:'Callback Error',onOpen:async()=>{throw Error('Open With Callback Failed')}}))})};`)
+  writeFileSync(join(source, 'show.js'), `const React=require('react');const{Detail,Action,ActionPanel,OpenWithAction}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};const target=${JSON.stringify(sourceTarget)};exports.default=()=>{const[count,setCount]=React.useState(0);const opened=value=>{if(value!==target)throw Error('Original callback path changed');setCount(value=>value+1)};return React.createElement(Detail,{markdown:'Callbacks '+count,actions:React.createElement(ActionPanel,null,React.createElement(Action.OpenWith,{path:target,onOpen:opened,shortcut:{modifiers:['cmd','shift'],key:'o'}}),React.createElement(OpenWithAction,{path:target,title:'Legacy Open With',onOpen:opened}),React.createElement(Action.OpenWith,{path:target,title:'Callback Error',onOpen:async()=>{throw Error('Open With Callback Failed')}}))})};`)
   const chosen = install.prepare(source, 'show'); install.approve(chosen.digest); install.enable(); await manager.start(owner)
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const tree = () => nodes(latest().root as Node)
@@ -65,6 +65,21 @@ test('modern and legacy choosers wait for selection and native acceptance before
     assert.ok(f.tree().some(node => node.props.markdown === 'Callbacks '+(title === 'Open With' ? 1 : 2)))
   }
   assert.deepEqual(f.reads, [{ kind: 'suitable', path }, { kind: 'suitable', path }]); f.privatePaths()
+})
+
+test('Open With looks up web applications privately and opens only after an application is chosen', controlled, async t => {
+  const sourceTarget = 'HTTPS://EXAMPLE.INVALID:443/entry?fixture=1#section'
+  const url = 'https://example.invalid/entry?fixture=1#section'
+  const f = await fixture(t, () => [cobalt], undefined, sourceTarget)
+  await f.invoke('Open With'); await f.wait(() => f.has('raycast-list-item', 'Cobalt'))
+  assert.deepEqual(f.reads, [{ kind: 'suitable', url }])
+  assert.deepEqual(f.effects, [])
+  await f.invoke('Open With Cobalt')
+  assert.deepEqual(f.effects, [{ target: url, application: { kind: 'path', value: cobalt.path } }])
+  await f.back()
+  assert.ok(f.tree().some(node => node.props.markdown === 'Callbacks 1'))
+  assert.ok(f.messages.every(message => !JSON.stringify(message.root ?? {}).includes('example.invalid')))
+  f.privatePaths()
 })
 
 test('lookup refusal, opening refusal and callback errors stay retryable without effect replay', controlled, async t => {

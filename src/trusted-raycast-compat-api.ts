@@ -42,7 +42,7 @@ export { Icon, Color }
 import { createUserRaycastOAuthClients } from './user-raycast-oauth-client.ts'
 import type { UserRaycastOAuthCredentialProvider, UserRaycastOAuthRegistrationProvider, UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
-import { USER_RAYCAST_PROJECTION_NODE_LIMIT, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
+import { USER_RAYCAST_PROJECTION_NODE_LIMIT, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastApplication, type UserRaycastApplicationLookup, type UserRaycastApplicationLookupTarget, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 const element = (type: string, props: Record<string, unknown> | null, children: React.ReactNode[] = []) => React.createElement(type, props, ...children)
 const component = (type: string) => (props: Record<string, unknown>) => element(type, props, React.Children.toArray(props.children as React.ReactNode))
@@ -619,19 +619,19 @@ export const environment = Object.freeze({
 export const Keyboard = { Shortcut: { Common: process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? { Copy: { modifiers: ['cmd'], key: 'c' }, MoveUp: { modifiers: ['cmd', 'shift'], key: 'arrowup' }, MoveDown: { modifiers: ['cmd', 'shift'], key: 'arrowdown' }, New: { modifiers: ['cmd'], key: 'n' }, Pin: { modifiers: ['cmd', 'shift'], key: 'p' }, RemoveAll: { modifiers: ['cmd', 'shift'], key: 'backspace' } } : userRaycastCommonShortcuts } }
 export const { Toast, showToast } = createUserRaycastToastApi(() => ({ owner: compatibilityOwner, legacy: compatibility.toast, lifecycle: toastLifecycle }))
 export type Toast = InstanceType<typeof Toast>
-type OpenWithChoice = { path: string; original: string; owner: symbol; onOpen: unknown }
-function OpenWithChooser({ path, original, owner, onOpen }: OpenWithChoice): React.ReactElement {
+type OpenWithChoice = { target: string; original: string; owner: symbol; onOpen: unknown }
+function OpenWithChooser({ target, original, owner, onOpen }: OpenWithChoice): React.ReactElement {
   const [data, setData] = React.useState<{ apps: Application[]; loading: boolean; failed: boolean }>({ apps: [], loading: true, failed: false })
   const [attempt, retry] = React.useState(0), [query, setQuery] = React.useState(''), [page, setPage] = React.useState(0)
   const current = (): void => { if (owner !== compatibilityOwner) throw new Error('Application chooser is no longer current') }
   React.useEffect(() => {
     let active = true
     setData({ apps: [], loading: true, failed: false }); setPage(0)
-    void Promise.resolve().then(() => { if (owner !== compatibilityOwner) throw new Error('Application chooser is no longer current'); return getApplications(path) }).then(apps => {
+    void Promise.resolve().then(() => { if (owner !== compatibilityOwner) throw new Error('Application chooser is no longer current'); return getApplications(target) }).then(apps => {
       if (active) setData({ apps, loading: false, failed: false })
     }, () => { if (active) setData({ apps: [], loading: false, failed: true }) })
     return () => { active = false }
-  }, [path, owner, attempt])
+  }, [target, owner, attempt])
   const needle = query.normalize('NFC').toLowerCase()
   const matching = data.apps.map((app, index) => ({ app, index })).filter(({ app }) => `${app.name} ${app.localizedName ?? ''}`.normalize('NFC').toLowerCase().includes(needle))
   const pages = Math.max(1, Math.ceil(matching.length / 64)), selectedPage = Math.min(page, pages - 1)
@@ -642,10 +642,10 @@ function OpenWithChooser({ path, original, owner, onOpen }: OpenWithChoice): Rea
   return React.createElement(List, { isLoading: data.loading, filtering: false, searchBarPlaceholder: 'Search Applications…',
     onSearchTextChange: (value: string) => { setQuery(value); setPage(0) }, actions: controls },
     React.createElement(List.EmptyView, { title: data.failed ? 'Applications Unavailable' : query ? 'No Matching Applications' : 'No Applications Found',
-      description: data.failed ? 'Could not load applications. Try again or go back.' : query ? 'Try another application name.' : 'No compatible applications were found for this file.' }),
+      description: data.failed ? 'Could not load applications. Try again or go back.' : query ? 'Try another application name.' : 'No compatible applications were found.' }),
     ...matching.slice(selectedPage * 64, (selectedPage + 1) * 64).map(({ app, index }) => React.createElement(List.Item, { key: index, id: `application-${index}`, title: app.localizedName ?? app.name,
       actions: React.createElement(ActionPanel, null, React.createElement(Action, { title: `Open With ${app.localizedName ?? app.name}`, onAction: () => afterSucceededEffect(async () => {
-        current(); await open(path, app); current()
+        current(); await open(target, app); current()
       }, onOpen, original) })) })))
 }
 const actionElement = (props: Record<string, unknown>, iconProps: Record<string, unknown> = props) => {
@@ -679,9 +679,9 @@ export const Action = Object.assign(action, {
   OpenWith: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Open With', icon: props.icon ?? Icon.Upload, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
     const original = props.path
     if (typeof original !== 'string' || !original || original.length > 4096 || Buffer.byteLength(original) > 4096 || !original.isWellFormed() || original.includes('\0')
-      || /^\s*[a-z][a-z\d+.-]*:/i.test(original) && !/^file:/i.test(original)) throw new Error('Invalid Open With path')
-    const path = applicationLookupPath(/^file:/i.test(original) ? new URL(original) : original)
-    pushView(React.createElement(OpenWithChooser, { path, original, owner: compatibilityOwner, onOpen: props.onOpen }))
+      || /^\s*[a-z][a-z\d+.-]*:/i.test(original) && !/^(?:file:|https?:\/\/)/i.test(original)) throw new Error('Invalid Open With path')
+    const lookup = applicationLookupTarget(/^file:/i.test(original) ? new URL(original) : original)
+    pushView(React.createElement(OpenWithChooser, { target: 'path' in lookup ? lookup.path : lookup.url, original, owner: compatibilityOwner, onOpen: props.onOpen }))
   } }),
   ShowInFinder: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Show in Finder', icon: props.icon ?? Icon.Finder, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
     // Retain the requested value if a mutable URL/Buffer changes while the Host acknowledgement waits.
@@ -918,16 +918,23 @@ export async function trash(path: PathLike | PathLike[]): Promise<void> {
   await compatibility.native({ kind: 'trash', paths })
 }
 export interface Application { name: string; path: string; localizedName?: string; bundleId?: string; windowsAppId?: string }
-function applicationLookupPath(path: PathLike): string {
+function applicationLookupTarget(path: PathLike): UserRaycastApplicationLookupTarget {
   if (Buffer.isBuffer(path) && path.byteLength > 4096) throw new Error('Application lookup requires a bounded UTF-8 filesystem path')
   const href = path instanceof URL ? URL.prototype.toString.call(path) : undefined
   if (href !== undefined && href.length > 12306) throw new Error('Application lookup requires a bounded UTF-8 file URL')
-  const value = href === undefined ? Buffer.isBuffer(path) ? Buffer.prototype.toString.call(path, 'utf8') : path : fileURLToPath(href)
-  if (typeof value !== 'string' || !value || value.length > 4096 || !value.isWellFormed() || value.includes('\0') || Buffer.byteLength(value) > 4096
-    || Buffer.isBuffer(path) && !Buffer.from(value).equals(path)) throw new Error('Application lookup requires a bounded UTF-8 filesystem path')
+  const raw = href ?? (Buffer.isBuffer(path) ? Buffer.prototype.toString.call(path, 'utf8') : path)
+  if (typeof raw !== 'string' || href === undefined && raw.length > 4096 || Buffer.isBuffer(path) && !Buffer.from(raw).equals(path)) {
+    throw new Error('Application lookup requires a bounded UTF-8 target')
+  }
+  if (isUserRaycastWebUrl(raw) && raw.isWellFormed()) return { url: new URL(raw).href }
+  if (/^\s*https?:[\\/]/i.test(raw)) throw new Error('Application lookup requires a bounded HTTP(S) URL')
+  const value = href === undefined ? raw : fileURLToPath(href)
+  if (!value || value.length > 4096 || !value.isWellFormed() || value.includes('\0') || Buffer.byteLength(value) > 4096) {
+    throw new Error('Application lookup requires a bounded UTF-8 filesystem path')
+  }
   const target = resolve(value)
   if (!isUserRaycastFilePath(target)) throw new Error('Application lookup requires a bounded absolute filesystem path')
-  return target
+  return { path: target }
 }
 async function readApplicationLookup<T>(request: UserRaycastApplicationLookup, project: (value: unknown) => T): Promise<T> {
   const provider = applicationLookup ?? unsupported('application lookup'), owner = compatibilityOwner
@@ -940,7 +947,7 @@ async function readApplicationLookup<T>(request: UserRaycastApplicationLookup, p
   return result
 }
 export async function getApplications(path?: PathLike): Promise<Application[]> {
-  const request: UserRaycastApplicationLookup = path === undefined ? { kind: 'all' } : { kind: 'suitable', path: applicationLookupPath(path) }
+  const request: UserRaycastApplicationLookup = path === undefined ? { kind: 'all' } : { kind: 'suitable', ...applicationLookupTarget(path) }
   return readApplicationLookup(request, value => {
     const apps = snapshotUserRaycastApplications(value)
     if (!apps) throw new Error('Application lookup returned invalid or oversized results')
@@ -954,7 +961,7 @@ function applicationLookupResult(value: unknown, kind: 'default' | 'frontmost'):
   return app
 }
 export async function getDefaultApplication(path: PathLike): Promise<Application> {
-  return readApplicationLookup({ kind: 'default', path: applicationLookupPath(path) }, value => applicationLookupResult(value, 'default'))
+  return readApplicationLookup({ kind: 'default', ...applicationLookupTarget(path) }, value => applicationLookupResult(value, 'default'))
 }
 export async function getFrontmostApplication(): Promise<Application> {
   return readApplicationLookup({ kind: 'frontmost' }, value => applicationLookupResult(value, 'frontmost'))

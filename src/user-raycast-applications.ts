@@ -4,8 +4,9 @@ import { isUserRaycastFileIconPath, snapshotUserRaycastFileIcon } from './user-r
 import { isUserRaycastSystemIconPath } from './user-raycast-system-icon-contract.ts'
 import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, MAX_USER_RAYCAST_APPLICATION_BYTES, type UserRaycastApplicationInfo, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'
 
-export type NativeApplicationRequest = Readonly<{ kind: 'all'; roots: readonly string[] }>
-  | Readonly<{ kind: 'suitable' | 'default' | 'info' | 'file-icon' | 'system-icon'; path: string }>
+export type NativeApplicationRequest = Exclude<UserRaycastApplicationLookup, { kind: 'all' | 'frontmost' }>
+  | Readonly<{ kind: 'all'; roots: readonly string[] }>
+  | Readonly<{ kind: 'info'; path: string }>
   | Readonly<{ kind: 'frontmost'; excludeProcessId?: number }>
 type ApplicationRead = (request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>
 type Options = Readonly<{ helperPath: string; roots: () => unknown; platform?: NodeJS.Platform; ownProcessId?: number; query?: (request: NativeApplicationRequest, signal: AbortSignal) => Promise<unknown> }>
@@ -99,7 +100,7 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
         if (!isUserRaycastApplicationLookup(request)) throw new Error('Invalid application lookup request')
         if (request.kind === 'file-icon' || request.kind === 'system-icon') return fileIcon(request.path, isCurrent, signal, request.kind)
         if (request.kind === 'frontmost' && prior) return snapshotUserRaycastApplicationInfo(prior)
-        const input: NativeApplicationRequest = 'path' in request ? { ...request }
+        const input: NativeApplicationRequest = 'path' in request || 'url' in request ? { ...request }
           : request.kind === 'all' ? { kind: 'all', roots: snapshotRoots(options.roots()) } : { kind: 'frontmost', excludeProcessId: ownProcessId }
         if (Buffer.byteLength(JSON.stringify(input)) > MAX_USER_RAYCAST_APPLICATION_BYTES) throw new Error('Invalid application search folders')
         let value: unknown
