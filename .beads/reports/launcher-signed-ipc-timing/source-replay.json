@@ -1,0 +1,19 @@
+{
+  "sourceSha256": "60b679042c95b459fc2be08694c079192c33ea20164e9bdb6e49bc444dfc30c6",
+  "themeWorksBeforeQuit": true,
+  "dispatchWorksBeforeQuit": true,
+  "themeRefusedAfterHandlerRemoval": true,
+  "dispatchStillAcceptedBeforeOriginRetirement": true,
+  "dispatchRefusedAfterOriginRetirementWithSameFrame": true,
+  "noPollAfterRefusal": true,
+  "normalQuit": true,
+  "calls": [
+    "Theme dark",
+    "Poll Retired",
+    "Theme Handler Removed",
+    "Poll Retired",
+    "Runtime Stop Entered",
+    "Normal Quit"
+  ],
+  "liveTimingMeasured": false
+}
