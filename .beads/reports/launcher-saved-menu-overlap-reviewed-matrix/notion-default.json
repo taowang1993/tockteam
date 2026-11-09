@@ -1,0 +1,115 @@
+{
+  "mode": "notion-default",
+  "signedProduct": "5f4d5be5",
+  "sourceRevision": "1c1f4ce7952a82807076d5fd13244655b602a3cd",
+  "signedProofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "approvedBuilds": 9,
+  "approvedFiles": 142,
+  "cases": [
+    {
+      "extension": "notion",
+      "command": "search-page",
+      "title": "Search Notion",
+      "mode": "view",
+      "result": "oauth-credentials-refused",
+      "ready": false,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "oauth-credentials",
+          "message": "OAuth credentials are unavailable"
+        }
+      ],
+      "catalog": {
+        "label": "matching",
+        "defaultValue": "Notion",
+        "rows": 1,
+        "resolvedApp": true
+      }
+    },
+    {
+      "extension": "notion",
+      "command": "search-page",
+      "title": "Search Notion",
+      "mode": "view",
+      "result": "oauth-credentials-refused",
+      "ready": false,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "oauth-credentials",
+          "message": "OAuth credentials are unavailable"
+        }
+      ],
+      "catalog": {
+        "label": "missing",
+        "defaultValue": "Notion",
+        "rows": 0,
+        "resolvedApp": false
+      }
+    }
+  ],
+  "postflight": {
+    "rootSnapshots": {
+      "app": "(TockTeam Desktop)",
+      "supervisor": "<defunct>"
+    },
+    "exactRendererMatches": 4,
+    "originalWrapperExit": 1,
+    "replayVerified": true,
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/notion-default/accepted/postflight-reconciliation.json",
+      "bytes": 3860,
+      "sha256": "db83b10ebd28e4a24b1a88878ad467ba7848b9f9f42976eef525002811548009"
+    }
+  },
+  "install": {
+    "launches": 1,
+    "profilePreserved": 1426,
+    "protectedFiles": 16153,
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zKS0Gh",
+      "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-notion-default-supervision.noindex-50iBXN"
+    ],
+    "processIdentitiesAbsent": 135,
+    "mainChildSpawnAndClose": 2,
+    "appChildSamples": 1
+  },
+  "archived": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/notion-default/accepted/app.json",
+      "bytes": 39361,
+      "sha256": "9ff24199f9ce83adec0bf90c8e399720612da838a81c681b70d3056b7ae1b191"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/notion-default/accepted/supervisor.json",
+      "bytes": 27084,
+      "sha256": "7f065b131b9b30afcbace757fd8a025817ab6486db3371e08130d639c82ade41"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/notion-default/accepted/archive-manifest.json",
+      "bytes": 46053,
+      "sha256": "22edc74efc7d76cfa5281b89286d05ed1bd516d017513ddce76dc1e2e56bf232"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/notion-default/accepted/retirement.json",
+      "bytes": 28574,
+      "sha256": "1a826ff755fb8647ab8c9f14e37e3cd93893ed4a3f5f4862eb6179dbcf329641"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/notion-default/accepted/scope.json",
+      "bytes": 25451,
+      "sha256": "c9fc2c17d73ab59331076197a00aa5b1a2d5a74aa60ed12d4f689c5ed8189433"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/notion-default/accepted/current-package-binding.json",
+      "bytes": 3523,
+      "sha256": "2b096af1f10e7cbb8a0bd0bc28b774d744779bc300bf1eb0bf5149906d371310"
+    }
+  ],
+  "terminal": {
+    "id": 80598,
+    "exitCode": 1,
+    "workerExitCode": 0
+  }
+}

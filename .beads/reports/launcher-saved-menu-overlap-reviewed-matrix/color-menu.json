@@ -1,0 +1,79 @@
+{
+  "mode": "color-menu",
+  "signedProduct": "5f4d5be5",
+  "sourceRevision": "1c1f4ce7952a82807076d5fd13244655b602a3cd",
+  "signedProofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "approvedBuilds": 9,
+  "approvedFiles": 142,
+  "cases": [
+    {
+      "extension": "color-picker",
+      "command": "menu-bar",
+      "title": "Menu Bar Color Picker",
+      "mode": "menu-bar",
+      "result": "saved-color-copy-refused",
+      "ready": true,
+      "retired": true,
+      "refusals": [
+        {
+          "type": "native",
+          "message": "Copy is unavailable for this owner"
+        }
+      ]
+    }
+  ],
+  "menu": {
+    "savedColor": "#3B82F6",
+    "matchedProjection": true,
+    "actions": 1,
+    "closed": true
+  },
+  "install": {
+    "launches": 1,
+    "profilePreserved": 1414,
+    "protectedFiles": 16153,
+    "rootsRemoved": [
+      "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-eSRFJH",
+      "/Users/taowang/projects/tockteam/.cache/raycast-current-reviewed-color-menu-supervision.noindex-wuxUPt"
+    ],
+    "processIdentitiesAbsent": 126,
+    "mainChildSpawnAndClose": 1,
+    "appChildSamples": 1
+  },
+  "archived": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/color-menu/accepted/app.json",
+      "bytes": 37697,
+      "sha256": "79f4eb35b396b0fb8561ff7c3d95d8806d33a50af8cf26c7bda7bb99ce03f6b1"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/color-menu/accepted/supervisor.json",
+      "bytes": 25684,
+      "sha256": "95a557234cabce6bad31a2010e7d58b9d60eead764a6f91b383033e93602a132"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/color-menu/accepted/archive-manifest.json",
+      "bytes": 39655,
+      "sha256": "3c1d8bfafee06a9d2ac1f92e4a6886d5b00fc47426ea2528941ab6ca908216dd"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/color-menu/accepted/retirement.json",
+      "bytes": 27015,
+      "sha256": "690e375920fb4fa9efe26d02b63614f9f95c88652496159361090841dbe819a9"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/color-menu/accepted/scope.json",
+      "bytes": 25386,
+      "sha256": "1f1a546ac81109bf1d242739f15256bc34c0af4d80af2482f0aa4a6da26a92d7"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-reviewed-guards.noindex-UOpbch/color-menu/accepted/current-package-binding.json",
+      "bytes": 3523,
+      "sha256": "2b096af1f10e7cbb8a0bd0bc28b774d744779bc300bf1eb0bf5149906d371310"
+    }
+  ],
+  "terminal": {
+    "id": 70713,
+    "exitCode": 0
+  }
+}
