@@ -1,0 +1,272 @@
+{
+  "sourceRevision": "33c43a42035f4d7d73a23789317232f993dee58b",
+  "signedProduct": "d6464f4f1d62f415a5ef9efb8352df2c403dabe2",
+  "payload": {
+    "receiptDigest": "4493e52e5b5b6805e223bd8d670efbeba77193792700357e591e15a2e5400938",
+    "pins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/result.json",
+        "sha256": "4493e52e5b5b6805e223bd8d670efbeba77193792700357e591e15a2e5400938",
+        "inode": "550025986",
+        "bytes": 3139
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "sha256": "c20978e9cc058aaf40f7287312f359a222508a722344ab85af1a7ba94c4edd3d",
+        "inode": "549733099",
+        "bytes": 37213233
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "sha256": "ec3ce6b1ccf9bf91ec193f5832c98f74efffc23bd7a9784f449a4deaeb5f1dab",
+        "inode": "549733122",
+        "bytes": 199949
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "sha256": "7a309747c3f4e5d1b46aa9467a74fadb3c01885c85e98494ffb610c59ad92070",
+        "inode": "549733126",
+        "bytes": 780020
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "inode": "549739635",
+        "bytes": 121911744
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "inode": "549733116",
+        "bytes": 9031680
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-5quRbP/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+        "sha256": "052f644f434691d9a561678cee2e52d0d5260b0df2f718c62284b41d7b4d1498",
+        "inode": "549733123",
+        "bytes": 147600
+      }
+    ],
+    "nativeHelperExecuted": false,
+    "electronStarted": false,
+    "packageUnchanged": true
+  },
+  "runnerExitCodes": [
+    1,
+    0,
+    0
+  ],
+  "initialNoView": "Extension readiness timed out",
+  "finalChecks": {
+    "passed": 3,
+    "failed": 0
+  },
+  "modes": [
+    {
+      "mode": "no-view",
+      "readyAfterModuleLookup": true,
+      "requests": [
+        {
+          "kind": "all"
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/missing"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/missing"
+        },
+        {
+          "kind": "frontmost"
+        }
+      ],
+      "fakeSystemQueries": [
+        {
+          "kind": "frontmost"
+        },
+        {
+          "kind": "all",
+          "roots": [
+            "/private/Fixture Application Catalog"
+          ]
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/missing"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/missing"
+        }
+      ],
+      "frontmost": "captured",
+      "lateQueryAborted": false,
+      "emptyMatches": true,
+      "missingDefaultRejected": true,
+      "successfulOutcomes": 1,
+      "fakeCopies": 1,
+      "publicFrames": 2,
+      "privateValuesExposed": false,
+      "prohibitedEffects": 0
+    },
+    {
+      "mode": "menu-bar",
+      "readyAfterModuleLookup": true,
+      "requests": [
+        {
+          "kind": "all"
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/missing"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/missing"
+        },
+        {
+          "kind": "frontmost"
+        },
+        {
+          "kind": "frontmost"
+        }
+      ],
+      "fakeSystemQueries": [
+        {
+          "kind": "frontmost"
+        },
+        {
+          "kind": "all",
+          "roots": [
+            "/private/Fixture Application Catalog"
+          ]
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/path?fixture=1#section"
+        },
+        {
+          "kind": "suitable",
+          "url": "https://lookup.example.invalid/missing"
+        },
+        {
+          "kind": "default",
+          "url": "https://lookup.example.invalid/missing"
+        },
+        {
+          "kind": "frontmost",
+          "excludeProcessId": 71231
+        },
+        {
+          "kind": "frontmost",
+          "excludeProcessId": 71231
+        }
+      ],
+      "frontmost": "live",
+      "lateQueryAborted": true,
+      "emptyMatches": true,
+      "missingDefaultRejected": true,
+      "successfulOutcomes": 1,
+      "fakeCopies": 0,
+      "publicFrames": 3,
+      "privateValuesExposed": false,
+      "prohibitedEffects": 0
+    }
+  ],
+  "finalReadiness": [
+    {
+      "mode": "no-view",
+      "setupMs": 71.12074999999999,
+      "readyMs": 56.26962500000002
+    },
+    {
+      "mode": "menu-bar",
+      "setupMs": 69.63762500000001,
+      "readyMs": 61.31333300000006
+    }
+  ],
+  "retirements": [
+    {
+      "mode": "no-view",
+      "processGroup": 36150,
+      "retired": true,
+      "fixtureRootRemoved": true
+    },
+    {
+      "mode": "menu-bar",
+      "processGroup": 36160,
+      "retired": true,
+      "fixtureRootRemoved": true
+    },
+    {
+      "mode": "no-view",
+      "processGroup": 37964,
+      "retired": true,
+      "fixtureRootRemoved": true
+    },
+    {
+      "mode": "no-view",
+      "processGroup": 38030,
+      "retired": true,
+      "fixtureRootRemoved": true
+    },
+    {
+      "mode": "menu-bar",
+      "processGroup": 38036,
+      "retired": true,
+      "fixtureRootRemoved": true
+    }
+  ],
+  "temporaryParentsRemoved": 3,
+  "test": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-application-read-modes.noindex-9xDJ4Q/retry-signed-application-read-modes.test.ts",
+    "bytes": 15669,
+    "sha256": "a88ffaf1c712c30286fc5864071f254e12f08f71a50f9152b080a5a71accb45b"
+  },
+  "transcripts": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-application-read-modes.noindex-9xDJ4Q/modes.tap",
+      "bytes": 5064,
+      "sha256": "93321312f6f563288edae311e1cb94b12f91879ee40723ecce0f1308419995bc"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-application-read-modes.noindex-9xDJ4Q/no-view-retry.tap",
+      "bytes": 3852,
+      "sha256": "d03b16d1e603035168363d97daec4aabf63f53ab01c21fcd1b9b04f143a91986"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-application-read-modes.noindex-9xDJ4Q/both-modes.tap",
+      "bytes": 5252,
+      "sha256": "d092291809c1a73463edbf11a8b16904120dd4843354f388fd1f632bed9237e2"
+    }
+  ]
+}
