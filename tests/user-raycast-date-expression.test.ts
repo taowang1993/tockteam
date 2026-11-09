@@ -33,6 +33,23 @@ test('documented relative, weekday, month-name and future-time phrases use the s
   ]) assert.equal(parseUserRaycastDateExpression(phrase!, context()), expected, phrase)
 })
 
+test('shorthand dates mean Tomorrow with or without an explicit time', () => {
+  assert.equal(parseUserRaycastDateExpression('tmr', context()), '2026-10-20')
+  assert.equal(parseUserRaycastDateExpression('tmr at10am', context()), '2026-10-20T10:00:00.000Z')
+})
+
+test('a trailing clock retains the named calendar day and the exact time', () => {
+  for (const [phrase, expected] of [
+    ['tomorrow 10am', '2026-10-20T10:00:00.000Z'], ['25 Dec 10:30 pm', '2026-12-25T22:30:00.000Z'],
+    ['next Friday 08:30:15.123', '2026-10-23T08:30:15.123Z'],
+  ] as const) assert.equal(parseUserRaycastDateExpression(phrase, context()), expected, phrase)
+  assert.equal(parseUserRaycastDateExpression('tmr 10am', context({ type: 'date' })), '2026-10-20')
+  assert.equal(parseUserRaycastDateExpression('tomorrow 10am', context({ min: '2026-10-20T10:01:00.000Z' })), undefined)
+  for (const phrase of ['tomorrow 10', 'tomorrow 8am 9am', 'tomorrow 8am at9am', '8am 9am', 'tomorrow 13pm', 'tomorrow 12:70']) {
+    assert.equal(parseUserRaycastDateExpression(phrase, context()), undefined, phrase)
+  }
+})
+
 test('quick choices share the parser clock, day intent and inclusive range limits', () => {
   const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' })
   const upcoming = ['2026-10-21', '2026-10-22', '2026-10-23', '2026-10-24'].map((value, index) => ({

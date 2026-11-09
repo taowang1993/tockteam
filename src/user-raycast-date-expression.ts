@@ -88,7 +88,7 @@ const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 
 const namedIndex = (name: string, names: string[]): number => names.findIndex(item => name === item || name.length === 3 && item.startsWith(name))
 
 /** Strict, bounded grammar; partial or unknown phrases produce no suggestion. */
-function parse(text: string, context: UserRaycastDateExpressionContext, now: UserRaycastDateParts): string | null | undefined {
+function parse(text: string, context: UserRaycastDateExpressionContext, now: UserRaycastDateParts, allowTrailingClock = true): string | null | undefined {
   if (/^(?:no date|none|clear)$/.test(text)) return null
   if (text === 'now') return context.type === 'date' ? valueFor(now, true, context) : new Date(context.now).toISOString()
   // Canonical instants retain their exact offset-fold and subsecond identity.
@@ -101,8 +101,12 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
     return context.type === 'date' ? parts && valueFor(parts, true, context) : text
   }
   const at = /^(.*?)\s+at\s*(.+)$/.exec(text)
-  if (at) {
-    const time = parseTime(at[2]!), day = parse(at[1]!, { ...context, type: 'date' }, now)
+  const clockSuffix = /^(.+?)\s+(\d{1,2}(?::[\d:.]+(?:\s*(?:am|pm))?|\s*(?:am|pm)))$/
+  const clock = at ?? (allowTrailingClock ? clockSuffix.exec(text) : null)
+  if (clock) {
+    const time = parseTime(clock[2]!)
+    // A trailing clock requires a day phrase. Preserve the explicit `at` interpretation.
+    const day = time && parse(clock[1]!, { ...context, type: at ? 'date' : 'date_time' }, now, false)
     if (!time || typeof day !== 'string' || !isUserRaycastCalendarDay(day)) return
     const [year, month, date] = day.split('-').map(Number)
     return valueFor({ ...now, year: year!, month: month!, day: date!, ...time }, false, context)
@@ -114,9 +118,9 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
     const [year, month, day] = local[1]!.split('-').map(Number)
     return valueFor({ ...now, year: year!, month: month!, day: day!, ...time }, false, context)
   }
-  const relativeDay = /^(today|tomorrow|yesterday|day after tomorrow|day before yesterday)$/.exec(text)
+  const relativeDay = /^(today|tomorrow|tmr|yesterday|day after tomorrow|day before yesterday)$/.exec(text)
   if (relativeDay) {
-    const offset = relativeDay[1] === 'tomorrow' ? 1 : relativeDay[1] === 'yesterday' ? -1 : relativeDay[1] === 'day after tomorrow' ? 2 : relativeDay[1] === 'day before yesterday' ? -2 : 0
+    const offset = relativeDay[1] === 'tomorrow' || relativeDay[1] === 'tmr' ? 1 : relativeDay[1] === 'yesterday' ? -1 : relativeDay[1] === 'day after tomorrow' ? 2 : relativeDay[1] === 'day before yesterday' ? -2 : 0
     const parts = shiftDay(now, offset); return parts && valueFor(parts, true, context)
   }
   const nextUnit = /^(next|last)\s+(day|week|month|year)$/.exec(text)

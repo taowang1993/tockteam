@@ -160,7 +160,7 @@ test('date expressions flow through the selected Main owner for Form and PickDat
   await chooseFormCalendarDay('2026-10-21', '2026-10-21')
   await submitForm({ iso: '2026-10-21T00:00:00.000Z', fullDay: true })
 
-  await chooseFormPhrase('tomorrow at10am', '2026-10-20T10:00:00.000Z')
+  await chooseFormPhrase('tomorrow 10am', '2026-10-20T10:00:00.000Z')
   await submitForm({ iso: '2026-10-20T10:00:00.000Z', fullDay: false })
   await chooseFormPhrase('in3days', '2026-10-22')
   await submitForm({ iso: '2026-10-22T00:00:00.000Z', fullDay: true })
@@ -196,19 +196,19 @@ test('date expressions flow through the selected Main owner for Form and PickDat
   const group = await openPicker()
   const pickInput = group.querySelector<HTMLInputElement>('[aria-label="Date and Time Date Expression"]')
   assert.ok(pickInput, 'PickDate shares the primary expression control')
-  pickInput.focus(); pickInput.value = '25dec'; pickInput.dispatchEvent(new dom.window.InputEvent('input', { bubbles: true }))
+  pickInput.focus(); pickInput.value = 'tmr'; pickInput.dispatchEvent(new dom.window.InputEvent('input', { bubbles: true }))
   const oldRow = group.querySelector<HTMLButtonElement>('[role="option"][data-date-suggestion="expression"]')
   assert.ok(oldRow)
   const beforePick = f.messages.length, startPick = sent.length
   pickInput.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
-  const decemberEvent = await waitSent(item => sent.indexOf(item) >= startPick && item.kind === 'datePicked' && item.value === '2026-12-25', 'PickDate December selection')
-  await waitFor(message => f.messages.indexOf(message) >= beforePick && message.type === 'outcome' && message.eventId === decemberEvent.eventId && message.revision === decemberEvent.revision && message.succeeded === true, 'PickDate December outcome')
-  const decemberResult = f.messages.find(message => f.messages.indexOf(message) >= beforePick && message.type === 'patch' && resultFor(message)?.iso === '2026-12-25T00:00:00.000Z' && resultFor(message)?.fullDay === true)
-  assert.ok(decemberResult)
+  const shorthandEvent = await waitSent(item => sent.indexOf(item) >= startPick && item.kind === 'datePicked' && item.value === '2026-10-20', 'PickDate shorthand selection')
+  await waitFor(message => f.messages.indexOf(message) >= beforePick && message.type === 'outcome' && message.eventId === shorthandEvent.eventId && message.revision === shorthandEvent.revision && message.succeeded === true, 'PickDate shorthand outcome')
+  const shorthandResult = f.messages.find(message => f.messages.indexOf(message) >= beforePick && message.type === 'patch' && resultFor(message)?.iso === '2026-10-20T00:00:00.000Z' && resultFor(message)?.fullDay === true)
+  assert.ok(shorthandResult)
   assert.equal(group.isConnected, false)
-  const eventCountAfterDecember = sent.length
+  const eventCountAfterShorthand = sent.length
   oldRow.click(); await pause()
-  assert.equal(sent.length, eventCountAfterDecember, 'a detached suggestion cannot replay the date action')
+  assert.equal(sent.length, eventCountAfterShorthand, 'a detached suggestion cannot replay the date action')
 
   const cancelGroup = await openPicker()
   const cancel = [...cancelGroup.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Cancel')
