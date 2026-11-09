@@ -15,10 +15,11 @@ const red = [240, 16, 32, 255], blue = [24, 48, 232, 255]
 const inline = solidPng(red), loopback = solidPng(blue)
 const inlineURL = 'data:image/png;base64,' + inline.toString('base64')
 const title = 'Detail Media Proof'
-const digest = 'e3bfa168c6c0401bf86b739306c6d9077ddf310e2a9bba264cbee11ae5ce8b4d'
+const fallbackLinkName = 'Fallback Website'
+const digest = '84a2fcb1088a315fc1f88bd3d51b0d680f55dc66647f8aa93b446e5304c3f91f'
 const sourceSeal = {
-  schemaVersion: 1, sha256: 'f1934ea7751ef9b9214a841b2954aa9604c32a51c682e3fb193dbec99ea4d617',
-  files: 2, directories: 1, symlinks: 0, bytes: 2106,
+  schemaVersion: 1, sha256: '89b7dbcfd5a1c625045c89af7f96b16d654d43e3a98f9f298312deac1a5024d2',
+  files: 2, directories: 1, symlinks: 0, bytes: 2232,
 }
 const manifest = {
   name: 'detail-media-proof', author: 'Fixture Author', title,
@@ -45,7 +46,9 @@ function SelectedMedia() {
 exports.default = function Command() {
   const { push } = useNavigation()
   return h(Detail, { markdown: ${JSON.stringify(markdown)},
-    metadata: h(Detail.Metadata, null, h(Detail.Metadata.Link, { title: 'Fixture Website', text: 'Owned Metadata Link', target: ${JSON.stringify(linkURL)} })),
+    metadata: h(Detail.Metadata, null,
+      h(Detail.Metadata.Link, { title: 'Fixture Website', text: 'Owned Metadata Link', target: ${JSON.stringify(linkURL)} }),
+      h(Detail.Metadata.Link, { title: ${JSON.stringify(fallbackLinkName)}, text: '  ', target: ${JSON.stringify(linkURL)} })),
     actions: h(ActionPanel, null, h(Action, { title: 'Show Selected Media', onAction: () => push(h(SelectedMedia)) })) })
 }
 `
@@ -133,20 +136,31 @@ export async function runDetailMediaProof(page, { fixtures, phase, shot, activeC
 
     phase('detail-media-link-guard')
     const markdownLink = panel.getByRole('link', { name: 'Owned Markdown Link', exact: true })
-    const metadataLink = panel.getByRole('button', { name: 'Owned Metadata Link', exact: true })
+    const metadata = panel.getByRole('region', { name: 'Detail Metadata', exact: true })
+    const metadataLink = metadata.getByRole('link', { name: 'Owned Metadata Link', exact: true })
+    const fallbackLink = metadata.getByRole('link', { name: fallbackLinkName, exact: true })
     const links = []
-    for (const control of [markdownLink, metadataLink]) {
+    for (const control of [markdownLink, metadataLink, fallbackLink]) {
       const state = await control.evaluate(node => ({ tag: node.tagName, href: node.getAttribute('href'), id: node.dataset.userRaycastAction, html: node.outerHTML }))
       assert.equal(state.tag, 'BUTTON'); assert.equal(state.href, null); assert.ok(state.id)
       assert.ok(!state.html.includes(linkURL))
       links.push(state.id)
     }
-    assert.notEqual(links[0], links[1])
-    await markdownLink.press('Enter')
+    assert.equal(new Set(links).size, 3)
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree')
+    const metadataRegion = nodes.filter(node => !node.ignored && node.role?.value === 'region' && node.name?.value === 'Detail Metadata')
+    assert.equal(metadataRegion.length, 1)
+    const accessibleLinks = ['Owned Markdown Link', 'Owned Metadata Link', fallbackLinkName].map(name => {
+      const found = nodes.filter(node => !node.ignored && node.role?.value === 'link' && node.name?.value === name)
+      assert.equal(found.length, 1, name)
+      assert.ok(found[0].properties?.some(property => property.name === 'focusable' && property.value?.value === true), name)
+      return name
+    })
+    await fallbackLink.press('Enter')
     const alert = page.getByRole('alert').filter({ hasText: 'Browser is unavailable for this owner' })
     await alert.waitFor()
     const guardedLink = await alert.textContent()
-    assert.equal(await markdownLink.isEnabled(), true)
+    assert.equal(await fallbackLink.isEnabled(), true)
 
     phase('detail-media-selection')
     await button('Show Selected Media').click()
@@ -168,7 +182,8 @@ export async function runDetailMediaProof(page, { fixtures, phase, shot, activeC
     await search.waitFor()
     await waitFor(activeChildren, children => children.length === 0, 15000)
     assert.deepEqual(fingerprintMacBundle(fixture), identity.sourceSeal)
-    flow = { children: [child], loadedRenderer, inlineImage, loopbackImage, rootCapture, narrow, links, guardedLink, first, second, selectedCapture, back }
+    flow = { children: [child], loadedRenderer, inlineImage, loopbackImage, rootCapture, narrow, links, accessibleLinks,
+      metadataRegion: 'Detail Metadata', guardedLink, guardedLinkName: fallbackLinkName, first, second, selectedCapture, back }
   } finally {
     page.off('request', observe)
     await server.close()

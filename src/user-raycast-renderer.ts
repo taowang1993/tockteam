@@ -1215,7 +1215,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     body.append(format, text, loading); content.append(body); region.append(content)
     const metadata = node.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-detail-metadata')
     if (metadata) {
-      const panel = document.createElement('div'); panel.setAttribute('aria-label', 'Detail Metadata'); panel.dataset.slot = 'detail-metadata'
+      const panel = document.createElement('section'); panel.setAttribute('aria-label', 'Detail Metadata'); panel.dataset.slot = 'detail-metadata'
       panel.className = selected ? 'flex min-w-0 flex-col gap-3 border-t border-border pt-3' : 'flex min-w-0 flex-1 flex-col gap-3 border-t border-border pt-3 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0'
       for (const child of metadata.children) {
         if (typeof child === 'string') continue
@@ -1231,7 +1231,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         if (child.type === 'raycast-detail-label') { value.textContent = String(child.props.text ?? ''); decorate(value, 'label', child.props) }
         else if (child.type === 'raycast-detail-link' && typeof child.props.actionEventId === 'string') {
           const id = child.props.actionEventId, screen = navigationKey
-          const control = button(String(child.props.text ?? ''), id, () => runAction(id, sessionId, undefined, () => control.isConnected && navigationKey === screen))
+          const text = String(child.props.text ?? ''), fallback = label.textContent.trim() || 'Open Link'
+          const control = button(text.trim() ? text : fallback, id, () => runAction(id, sessionId, undefined, () => control.isConnected && navigationKey === screen))
+          control.setAttribute('role', 'link')
           control.className = 'min-w-0 break-words rounded-sm text-left text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
           control.disabled = actionPending; value.append(control)
         }

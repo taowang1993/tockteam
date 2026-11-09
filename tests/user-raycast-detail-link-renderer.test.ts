@@ -8,7 +8,7 @@ import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 const node = (type: string, props = {}, children: Node[] = []): Node => ({ type, props, children })
-const detail = () => node('raycast-detail', { markdown: '# Body' }, [node('raycast-detail-metadata', {}, [node('raycast-detail-link', { title: 'Website', text: '<img>Literal Link', actionEventId: 'action-link' })])])
+const detail = (title = 'Website', text = '<img>Literal Link') => node('raycast-detail', { markdown: '# Body' }, [node('raycast-detail-metadata', {}, [node('raycast-detail-link', { title, text, actionEventId: 'action-link' })])])
 const tree = (selected = false, props = {}) => node('root', props, selected ? [node('raycast-list', { isShowingDetail: true, selectedItemId: 'first' }, [node('raycast-list-item', { id: 'first', title: 'First' }, [detail()]), node('raycast-list-item', { id: 'second', title: 'Second' }, [node('raycast-detail', { markdown: 'Second' })])])] : [detail()])
 const flush = () => new Promise(resolve => setImmediate(resolve))
 async function fixture(t: TestContext, selected = false) {
@@ -20,9 +20,11 @@ async function fixture(t: TestContext, selected = false) {
   const control = () => document.querySelector<HTMLButtonElement>('[aria-label="Detail Metadata"] button')!
   return { dom, document, view, emit, events, control, outcome: (succeeded: boolean) => { const event = events.at(-1)!; listener?.({ type: 'outcome', extensionId: 'link', sessionId: 'session', revision: Number(event.revision), eventId: String(event.eventId), succeeded, message: succeeded ? '' : 'Browser rejected' }) } }
 }
-for (const selected of [false, true]) test(`Detail Metadata Link is an inert-target native button in ${selected ? 'selected' : 'standalone'} Detail`, async t => {
+for (const selected of [false, true]) test(`Detail Metadata Link exposes a guarded link in ${selected ? 'selected' : 'standalone'} Detail`, async t => {
   const f = await fixture(t, selected), control = f.control()
+  assert.ok(f.document.querySelector('section[aria-label="Detail Metadata"]'), 'Metadata has a named region')
   assert.ok(control, 'A metadata Link must expose an owned native button'); assert.equal(control.type, 'button'); assert.equal(control.tabIndex, 0); assert.equal(control.textContent, '<img>Literal Link')
+  assert.equal(control.getAttribute('role'), 'link')
   assert.equal(f.document.querySelector('[aria-label="Detail Metadata"] a, [aria-label="Detail Metadata"] img, [aria-label="Detail Metadata"] [href], [aria-label="Detail Metadata"] script'), null)
   control.focus(); f.emit(tree(selected)); assert.equal(control.isConnected, false); assert.equal(f.document.activeElement, f.control())
   control.click(); await flush(); assert.deepEqual(f.events, [])
@@ -30,6 +32,15 @@ for (const selected of [false, true]) test(`Detail Metadata Link is an inert-tar
   f.control().click(); await flush(); assert.equal(f.events.length, 1)
   f.outcome(false); assert.equal(f.control().disabled, false); assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Browser rejected')
   f.control().click(); await flush(); f.outcome(true); assert.equal(f.control().disabled, false)
+})
+test('Detail Metadata Link has a visible name when the supplied link text is blank', async t => {
+  const f = await fixture(t)
+  for (const [title, text, expected] of [['Project Website', '', 'Project Website'], [' ', '\t', 'Open Link']]) {
+    f.emit(node('root', {}, [detail(title, text)]))
+    assert.equal(f.control().textContent, expected)
+    assert.equal(f.control().getAttribute('role'), 'link')
+    assert.equal(f.control().hasAttribute('href'), false)
+  }
 })
 test('retired metadata Link controls cannot cross selection, screen or disposal ownership', async t => {
   const f = await fixture(t, true), old = f.control(); assert.ok(old, 'Selected Link must exist')
