@@ -18,6 +18,7 @@ type TestRow = {
   bounds: NativeArtworkPixelBounds | null
   allTransparent: boolean
   samples: NativeArtworkSampleSet
+  glyph?: { whitePixels: number; bounds: NativeArtworkPixelBounds }
 }
 
 const sha = (digit: string) => digit.repeat(64)
@@ -53,6 +54,16 @@ function validRows(): { rows: TestRow[]; palette: NativeArtworkPaletteEntry[] } 
       ]
       return { id: `symbol-${item.id}`, sha256: (index + 1).toString(16).padStart(64, '0'), width: 80, height: 80, colorSpace: 'srgb' as const, bounds: { left: 6, top: 6, right: 73, bottom: 73 }, allTransparent: false, samples: samples(color) }
     }),
+    ...[
+      { id: 'glyph-circle', hash: 'c', whitePixels: 460, center: rgba(0, 0, 1) },
+      { id: 'glyph-circle-fill', hash: 'd', whitePixels: 930, center: rgba(255, 255, 255) },
+      { id: 'glyph-square-fill', hash: 'e', whitePixels: 1140, center: rgba(255, 255, 255) },
+    ].map(({ id, hash, whitePixels, center }) => ({
+      id, sha256: sha(hash), width: 80, height: 80, colorSpace: 'srgb' as const,
+      bounds: { left: 6, top: 6, right: 73, bottom: 73 }, allTransparent: false,
+      samples: { ...samples(rgba(0, 0, 1)), center },
+      glyph: { whitePixels, bounds: { left: 23, top: 23, right: 56, bottom: 56 } },
+    })),
   ]
   return { rows, palette }
 }
@@ -70,7 +81,7 @@ test('rejects symbol artwork whose sampled quadrant orientation is flipped', () 
   assert.throws(() => assertNativeArtworkImages(rows, palette), /topLeft/i)
 })
 
-test('accepts the full three-artwork and 18-symbol palette', () => {
+test('accepts the artwork and palette with distinct hollow circle, filled circle and filled square glyphs', () => {
   const { rows, palette } = validRows()
   const summary = assertNativeArtworkImages(rows, palette)
   assert.deepEqual(summary, {
@@ -81,6 +92,11 @@ test('accepts the full three-artwork and 18-symbol palette', () => {
       'asymmetric-padded': { left: 21, top: 9, right: 58, bottom: 70 },
     },
     symbolExtentRange: { min: 68, max: 68 },
+    glyphs: [
+      { id: 'glyph-circle', whitePixels: 460, whiteArea: 460 / 1156, centerFilled: false },
+      { id: 'glyph-circle-fill', whitePixels: 930, whiteArea: 930 / 1156, centerFilled: true },
+      { id: 'glyph-square-fill', whitePixels: 1140, whiteArea: 1140 / 1156, centerFilled: true },
+    ],
     tolerance: 2,
   })
 })
@@ -89,6 +105,16 @@ test('rejects different native-output hashes for trimmed identical artwork', () 
   const { rows, palette } = validRows()
   rows[1] = { ...rowAt(rows, 1), sha256: sha('c') }
   assert.throws(() => assertNativeArtworkImages(rows, palette), /SHA must match/i)
+})
+
+test('rejects filled, hollow, or absent glyphs in the wrong output', () => {
+  const { rows, palette } = validRows()
+  const circle = rowAt(rows, 21)
+  const solid = rowAt(rows, 22)
+  const square = rowAt(rows, 23)
+  assert.throws(() => assertNativeArtworkImages([...rows.slice(0, 21), { ...solid, id: circle.id }, solid, square], palette), /glyph-circle\.center/)
+  assert.throws(() => assertNativeArtworkImages([...rows.slice(0, 23), { ...solid, id: square.id }], palette), /glyph-square-fill white glyph area/)
+  assert.throws(() => assertNativeArtworkImages([...rows.slice(0, 23), { ...square, glyph: { ...square.glyph!, whitePixels: 0 } }], palette), /requires white glyph pixels/)
 })
 
 test('rejects missing, duplicate, and extra output rows', () => {

@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict'
 
+const glyphCases = [
+  { id: 'glyph-circle', centerFilled: false, minArea: 0.15, maxArea: 0.56 },
+  { id: 'glyph-circle-fill', centerFilled: true, minArea: 0.66, maxArea: 0.86 },
+  { id: 'glyph-square-fill', centerFilled: true, minArea: 0.89, maxArea: 1 },
+]
+
 export async function inspectNativeArtworkImages(nativeOutputRecords) {
   if (!Array.isArray(nativeOutputRecords) || nativeOutputRecords.length > 24) throw new Error('Expected at most 24 image records')
   const seen = new Set()
@@ -30,13 +36,25 @@ export async function inspectNativeArtworkImages(nativeOutputRecords) {
       if (imageData.colorSpace !== 'srgb') throw new Error(`Expected sRGB pixels for ${output.id}`)
       const pixels = imageData.data
       let left = 80, top = 80, right = -1, bottom = -1
+      const inspectGlyph = output.id.startsWith('glyph-')
+      const whiteBounds = { left: 80, top: 80, right: -1, bottom: -1 }
+      let whitePixels = 0
       for (let y = 0; y < 80; y++) {
         for (let x = 0; x < 80; x++) {
-          if (pixels[(y * 80 + x) * 4 + 3] > 0) {
+          const offset = (y * 80 + x) * 4
+          if (pixels[offset + 3] > 0) {
             if (x < left) left = x
             if (y < top) top = y
             if (x > right) right = x
             if (y > bottom) bottom = y
+          }
+          if (inspectGlyph && pixels[offset + 3] === 255
+            && pixels[offset] >= 250 && pixels[offset + 1] >= 250 && pixels[offset + 2] >= 250) {
+            whitePixels++
+            whiteBounds.left = Math.min(whiteBounds.left, x)
+            whiteBounds.right = Math.max(whiteBounds.right, x)
+            whiteBounds.top = Math.min(whiteBounds.top, y)
+            whiteBounds.bottom = Math.max(whiteBounds.bottom, y)
           }
         }
       }
@@ -52,6 +70,7 @@ export async function inspectNativeArtworkImages(nativeOutputRecords) {
         colorSpace: 'srgb',
         bounds: right < 0 ? null : { left, top, right, bottom },
         allTransparent: right < 0,
+        ...(inspectGlyph ? { glyph: { whitePixels, bounds: whitePixels ? whiteBounds : null } } : {}),
         samples: {
           topLeft: sampleAt(31, 22), topRight: sampleAt(49, 22),
           bottomLeft: sampleAt(31, 58), bottomRight: sampleAt(49, 58),
@@ -98,6 +117,22 @@ function centered(bounds, id) {
   assert.equal(bounds.top + bounds.bottom, 79, `${id} vertical center`)
 }
 
+function assertSymbolTile(row, tileRgb, artHeight, centerFilled) {
+  const bounds = validateBounds(row)
+  centered(bounds, row.id)
+  const extent = Math.max(bounds.width, bounds.height)
+  assert.ok(extent >= 66 && extent <= 68, `${row.id} symbol extent`)
+  assert.ok(extent >= artHeight + 4, `${row.id} must exceed artwork height by four pixels`)
+  near(row.samples.tile, tileRgb, `${row.id}.tile`)
+  assert.equal(row.samples.tile[3], 255, `${row.id}.tile alpha`)
+  near(row.samples.center, centerFilled ? [255, 255, 255] : tileRgb, `${row.id}.center`)
+  assert.equal(row.samples.center[3], 255, `${row.id}.center alpha`)
+  assert.equal(row.samples.corner[3], 0, `${row.id}.corner alpha`)
+  return extent
+}
+
+const tintRgb = color => [1, 3, 5].map(index => Number.parseInt(color.slice(index, index + 2), 16))
+
 export function assertNativeArtworkImages(rows, palette) {
   assert.ok(Array.isArray(palette) && palette.length === 18, 'palette must contain exactly 18 colors')
   const paletteIds = new Set()
@@ -108,8 +143,9 @@ export function assertNativeArtworkImages(rows, palette) {
     assert.ok(typeof item.color === 'string' && /^#[0-9a-f]{6}$/.test(item.color), `palette color for ${item.id}`)
     paletteIds.add(item.id)
   }
-  const expectedIds = ['asymmetric-tight', 'asymmetric-padded', 'transparent-blank', ...palette.map(item => `symbol-${item.id}`)]
-  assert.ok(Array.isArray(rows) && rows.length === expectedIds.length, 'expected exactly three artwork rows and 18 symbol rows')
+  const expectedIds = ['asymmetric-tight', 'asymmetric-padded', 'transparent-blank',
+    ...palette.map(item => `symbol-${item.id}`), ...glyphCases.map(item => item.id)]
+  assert.ok(Array.isArray(rows) && rows.length === expectedIds.length, 'expected exactly three artwork rows, 18 palette rows and three glyph rows')
   const byId = new Map()
   for (const row of rows) {
     assert.ok(row && typeof row === 'object' && !Array.isArray(row), 'inspection rows must be objects')
@@ -152,21 +188,21 @@ export function assertNativeArtworkImages(rows, palette) {
   assert.equal(blank.allTransparent, true)
   for (const [name, pixel] of Object.entries(blank.samples)) assert.equal(pixel[3], 0, `transparent-blank.${name} alpha`)
 
-  const extents = []
-  for (const item of palette) {
-    const row = byId.get(`symbol-${item.id}`)
-    const bounds = validateBounds(row)
-    centered(bounds, row.id)
-    const extent = Math.max(bounds.width, bounds.height)
-    assert.ok(extent >= 66 && extent <= 68, `${row.id} symbol extent`)
-    assert.ok(extent >= artHeight + 4, `${row.id} must exceed artwork height by four pixels`)
-    const tileRgb = [1, 3, 5].map(index => Number.parseInt(item.color.slice(index, index + 2), 16))
-    near(row.samples.tile, tileRgb, `${row.id}.tile`)
-    assert.equal(row.samples.tile[3], 255, `${row.id}.tile alpha`)
-    near(row.samples.center, [255, 255, 255], `${row.id}.center`)
-    assert.equal(row.samples.center[3], 255, `${row.id}.center alpha`)
-    assert.equal(row.samples.corner[3], 0, `${row.id}.corner alpha`)
-    extents.push(extent)
-  }
-  return { passed: true, paletteCount: 18, artworkBounds, symbolExtentRange: { min: Math.min(...extents), max: Math.max(...extents) }, tolerance: 2 }
+  const extents = palette.map(item => assertSymbolTile(byId.get(`symbol-${item.id}`), tintRgb(item.color), artHeight, true))
+  const glyphTint = tintRgb(palette[0].color)
+  const glyphs = glyphCases.map(({ id, centerFilled, minArea, maxArea }) => {
+    const row = byId.get(id)
+    assertSymbolTile(row, glyphTint, artHeight, centerFilled)
+    const whitePixels = row.glyph?.whitePixels
+    assert.ok(Number.isInteger(whitePixels) && whitePixels > 0, `${id} requires white glyph pixels`)
+    const bounds = validateBounds({ id, bounds: row.glyph.bounds, allTransparent: false })
+    assert.ok(bounds.width >= 24 && bounds.width <= 42 && bounds.height >= 24 && bounds.height <= 42, `${id} white glyph extent`)
+    assert.ok(Math.abs(bounds.width - bounds.height) <= 3, `${id} white glyph aspect ratio`)
+    assert.ok(Math.abs(bounds.left + bounds.right - 79) <= 4 && Math.abs(bounds.top + bounds.bottom - 79) <= 4, `${id} white glyph center`)
+    // Filling the bounding box distinguishes the square from the solid circle. The hollow circle also has a tinted center.
+    const whiteArea = whitePixels / (bounds.width * bounds.height)
+    assert.ok(whiteArea >= minArea && whiteArea <= maxArea, `${id} white glyph area ${whiteArea}`)
+    return { id, whitePixels, whiteArea, centerFilled }
+  })
+  return { passed: true, paletteCount: 18, artworkBounds, symbolExtentRange: { min: Math.min(...extents), max: Math.max(...extents) }, glyphs, tolerance: 2 }
 }

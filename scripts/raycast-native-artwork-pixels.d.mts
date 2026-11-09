@@ -23,6 +23,7 @@ export interface NativeArtworkImageRow {
   readonly bounds: NativeArtworkPixelBounds | null
   readonly allTransparent: boolean
   readonly samples: NativeArtworkSampleSet
+  readonly glyph?: Readonly<{ whitePixels: number; bounds: NativeArtworkPixelBounds | null }>
 }
 
 export interface NativeArtworkPaletteEntry {
@@ -35,6 +36,7 @@ export interface NativeArtworkImageSummary {
   readonly paletteCount: 18
   readonly artworkBounds: Readonly<Record<'asymmetric-tight' | 'asymmetric-padded', NativeArtworkPixelBounds>>
   readonly symbolExtentRange: Readonly<{ min: number; max: number }>
+  readonly glyphs: readonly Readonly<{ id: string; whitePixels: number; whiteArea: number; centerFilled: boolean }>[]
   readonly tolerance: 2
 }
 

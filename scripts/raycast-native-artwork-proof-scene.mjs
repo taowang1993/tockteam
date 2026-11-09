@@ -93,6 +93,9 @@ export async function verifyPackagedNativeArtwork(path, expectedSha256, packets,
     ].every(Boolean)
     const afterFailures = await mixedBatch('after-failures-')
     for (const color of palette) outputs.push(describe(await track(module.renderLauncherSymbol('star.fill', color.color)), 'symbol-' + color.id))
+    for (const name of ['circle', 'circle.fill', 'square.fill']) {
+      outputs.push(describe(await track(module.renderLauncherSymbol(name, palette[0].color)), 'glyph-' + name.replace('.', '-')))
+    }
     const recoveredArtwork = describe(await track(module.renderLauncherArtwork(inputs.get('asymmetric-tight'))), 'recovered-artwork', false)
     check(recoveredArtwork.sha256 === outputs[0].sha256, 'Artwork did not recover after rejected drawing jobs')
     check(identity(fs.lstatSync(path, { bigint: true })) === identity(stat), 'Native file identity changed during drawing')
@@ -134,12 +137,13 @@ export async function runNativeArtworkProof(page, { evaluateMain, nativePath, na
   const result = await evaluateMain(verifyPackagedNativeArtwork, [packets, palette], 'native-artwork-drawing-jobs')
   assert.equal(result.succeeded, true); assert.equal(result.sha256, nativeSha256)
   assert.equal(result.allQueuedJobsSettled, true)
-  assert.equal(result.queuedJobs, 40)
+  assert.equal(result.queuedJobs, 43)
   for (const batch of [result.mixed, result.afterFailures]) {
     assert.equal(batch.admitted, 8); assert.equal(batch.symbolBusy, true); assert.equal(batch.artworkBusy, true)
   }
   assert.deepEqual(result.inputs.map(({ id, sha256 }) => ({ id, sha256 })), packets.map(({ id, sha256 }) => ({ id, sha256 })))
-  const expectedIds = ['asymmetric-tight', 'asymmetric-padded', 'transparent-blank', ...palette.map(p => 'symbol-' + p.id)]
+  const expectedIds = ['asymmetric-tight', 'asymmetric-padded', 'transparent-blank', ...palette.map(p => 'symbol-' + p.id),
+    'glyph-circle', 'glyph-circle-fill', 'glyph-square-fill']
   assert.deepEqual(result.outputs.map(row => row.id).sort(), [...expectedIds].sort())
   phase('native-artwork-output-pixels')
   const nativeOutputs = result.outputs.map(row => {
@@ -156,5 +160,5 @@ export async function runNativeArtworkProof(page, { evaluateMain, nativePath, na
   const { outputs: _encodedOutputs, ...jobs } = result
   guard()
   return { ...jobs, nativePath, inputPngs, outputPngs: nativeOutputs.map(({ pngBase64: _bytes, ...row }) => row), imageAnalysis, pixels,
-    pixelCasesPassed: true, symbolGlyphIdentityVerified: false, cancellationVerified: false, pendingEnvironmentTeardownVerified: false, fullNativeArtworkMatrix: false }
+    pixelCasesPassed: true, symbolGlyphIdentityVerified: true, cancellationVerified: false, pendingEnvironmentTeardownVerified: false, fullNativeArtworkMatrix: false }
 }
