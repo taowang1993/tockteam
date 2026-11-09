@@ -224,6 +224,121 @@ test('readSavedMenuBatch opens the current catalog after the native read', async
   assert.deepEqual(view.natives, [], 'A changed catalog refuses the entire roster')
 })
 
+test('saved menu restore refuses a new catalog generation even when all member receipts agree', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const catalogRoot = join(first.root, 'catalog')
+  const receipts = [join(catalogRoot, 'catalog.v1.json'),
+    ...[first.id, second.id].map(id => join(catalogRoot, id, 'member.v1.json'))]
+  const token = randomUUID()
+  let replaced = false
+  const view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    assert.equal(jobs.length, 2)
+    const outputs = jobs.map(job => batchOutput(job, [first, second]))
+    for (const path of receipts) {
+      const receipt = JSON.parse(readFileSync(path, 'utf8'))
+      writeFileSync(path, JSON.stringify({ ...receipt, token }), { flag: 'r+' })
+    }
+    replaced = true
+    return outputs
+  } })
+  t.after(() => view.menus.close())
+
+  await assert.rejects(view.menus.restore(), /Installation catalog changed/)
+  assert.equal(replaced, true)
+  assert.deepEqual(view.natives, [], 'The roster from the former catalog generation must not publish')
+
+  const fresh = roster(first.catalog)
+  t.after(() => fresh.menus.close())
+  assert.equal(await fresh.menus.restore(), true)
+  assert.deepEqual(fresh.natives.map(record => record.snapshots.at(-1)?.title).sort(), ['Saved Batch One', 'Saved Batch Two'])
+})
+
+test('saved menu restore refuses a replaced installation even when its namespace and catalog agree', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+  const replacement = await installed(t, { buttonTitle: 'Saved Replacement' })
+  assert.equal(replacement.id, first.id)
+  const catalogRoot = join(first.root, 'catalog'), catalogReceipt = join(catalogRoot, 'catalog.v1.json')
+  const destination = join(catalogRoot, first.id), incoming = join(replacement.root, 'catalog', replacement.id)
+  const incomingReceipt = join(incoming, 'member.v1.json')
+  const { token } = JSON.parse(readFileSync(catalogReceipt, 'utf8'))
+  const receipt = JSON.parse(readFileSync(incomingReceipt, 'utf8'))
+  writeFileSync(incomingReceipt, JSON.stringify({ ...receipt, token }), { flag: 'r+' })
+
+  let batchRead = false, replaced = false
+  const openSync = fs.openSync
+  const open = t.mock.method(fs, 'openSync', ((file: fs.PathLike, ...args: unknown[]) => {
+    // Swap after bundle and saved-state validation, as the final catalog scan begins.
+    if (batchRead && file === catalogReceipt && !replaced) {
+      fs.renameSync(destination, join(first.root, 'retired-installation'))
+      fs.renameSync(incoming, destination)
+      replaced = true
+    }
+    return (openSync as (...args: unknown[]) => number)(file, ...args)
+  }) as typeof fs.openSync)
+  syncBuiltinESMExports()
+  const view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+    assert.equal(jobs.length, 2)
+    const outputs = jobs.map(job => batchOutput(job, [first, second]))
+    batchRead = true
+    return outputs
+  } })
+  t.after(() => view.menus.close())
+
+  try {
+    await assert.rejects(view.menus.restore(), /Installation folder changed/)
+    assert.equal(replaced, true)
+    assert.deepEqual(view.natives, [], 'No menu from the replaced installation may publish')
+  } finally {
+    open.mock.restore()
+    syncBuiltinESMExports()
+  }
+  const fresh = roster(first.catalog)
+  t.after(() => fresh.menus.close())
+  assert.equal(await fresh.menus.restore(), true)
+  assert.deepEqual(fresh.natives.map(record => record.snapshots.at(-1)?.title).sort(), ['Saved Batch Two', 'Saved Replacement'])
+})
+
+for (const phase of ['after bundle reads', 'during the last member read'] as const) {
+  test(`saved menu restore refuses a different catalog directory with the same token ${phase}`, async t => {
+    const first = await installed(t, { buttonTitle: 'Saved Batch One' })
+    const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')
+    const ids = [first.id, second.id].sort()
+    const catalogRoot = join(first.root, 'catalog'), incoming = join(first.root, 'incoming-catalog')
+    const retired = join(first.root, 'retired-catalog'), name = 'catalog.v1.json'
+    const receipt = JSON.parse(readFileSync(join(catalogRoot, name), 'utf8'))
+    mkdirSync(incoming, { mode: 0o700 })
+    const { dev, ino } = fs.lstatSync(incoming)
+    assert.notEqual(ino, receipt.ino)
+    writeFileSync(join(incoming, name), JSON.stringify({ ...receipt, dev, ino }), { mode: 0o600 })
+    let replaced = false
+    const replace = () => {
+      if (replaced) return
+      fs.renameSync(catalogRoot, retired)
+      fs.renameSync(incoming, catalogRoot)
+      for (const id of ids) fs.renameSync(join(retired, id), join(catalogRoot, id))
+      replaced = true
+    }
+    const watch = phase === 'during the last member read'
+      ? watchCurrentRun(t, join(catalogRoot, ids.at(-1)!, 'member.v1.json'), replace) : undefined
+    const view = roster(first.catalog, { readSavedMenuBatch(jobs) {
+      assert.equal(jobs.length, 2)
+      const outputs = jobs.map(job => batchOutput(job, [first, second]))
+      if (watch) watch.start()
+      else replace()
+      return outputs
+    } })
+    t.after(() => view.menus.close())
+
+    try {
+      await assert.rejects(view.menus.restore(), /Installation catalog changed/)
+      assert.equal(replaced, true)
+      assert.deepEqual(view.natives, [])
+    } finally { watch?.stop() }
+  })
+}
+
 test('readSavedMenuBatch rechecks the catalog after reading the last member receipt', async t => {
   const first = await installed(t, { buttonTitle: 'Saved Batch One' })
   const second = await addInstalled(first.catalog, first.root, 'menu-fixture-second', 'Batch Two')

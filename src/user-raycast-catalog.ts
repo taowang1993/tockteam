@@ -6,13 +6,14 @@ import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT, type UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
 import { isUserRaycastCreatorName } from './user-raycast-environment.ts'
 import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity, type UserRaycastInventoryOptions, type UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
-import { canonicalSupportRoot, directoryIdentity } from './user-raycast-owned-directory.ts'
+import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
 
 type Identity = ReturnType<typeof directoryIdentity>
 type Base = Readonly<Identity & { version: 1; token: string }>
 type Namespace = Readonly<{ extensionId: string; ownerOrAuthorName?: string }>
 type Store = Readonly<{ id: string; install: UserRaycastInstall }>
 type Member = Readonly<Base & { kind: 'extension' | 'review'; namespace?: Namespace }>
+type CatalogAdmission = Readonly<{ base: Base; member: Identity }>
 type Pending = Readonly<{ id: string; digest: string }>
 export type UserRaycastCatalogEntry = Readonly<{ id: string; inventory?: UserRaycastInstalledInventory; recoveryAvailable?: true }>
 export type UserRaycastCatalogIdentityEntry = Readonly<{ id: string; identity?: UserRaycastInstallIdentity }>
@@ -86,7 +87,9 @@ export class UserRaycastInstallCatalog {
     const current = this.base(); if (!current || current.token !== base.token) throw new Error('Installation catalog changed')
     return current
   }
-  private assertBase(base: Base): void { if (this.base()?.token !== base.token) throw new Error('Installation catalog changed') }
+  private assertBase(base: Base, current = this.base()): void {
+    if (!current || current.token !== base.token || !sameDirectory(current, base)) throw new Error('Installation catalog changed')
+  }
   private member(id: string, base: Base): Member {
     const directory = this.path(id); canonicalSupportRoot(directory)
     const value = record(json(join(directory, 'member.v1.json'))), review = id === 'review'
@@ -121,14 +124,14 @@ export class UserRaycastInstallCatalog {
     return Object.freeze({ id, install: new UserRaycastInstall(this.path(id)) })
   }
   installation(id: string): UserRaycastInstall {
-    return this.readInstallation(id)
+    return this.readInstallation(id).install
   }
-  private readInstallation(id: string, readBase = () => this.base()): UserRaycastInstall {
+  private readInstallation(id: string, readBase = () => this.base()): Readonly<{ install: UserRaycastInstall; admission?: CatalogAdmission }> {
     if (!validId(id)) throw new Error('Unknown installation')
-    if (id === 'legacy') return this.legacy
+    if (id === 'legacy') return { install: this.legacy }
     const base = readBase(); if (!base) throw new Error('Unknown installation')
-    this.member(id, base)
-    return new UserRaycastInstall(this.path(id))
+    const member = this.member(id, base)
+    return { install: new UserRaycastInstall(this.path(id)), admission: { base, member } }
   }
   /** Resolve an already owned Host installer without accepting a child or renderer path. */
   idOf(install: UserRaycastInstall): string {
@@ -141,10 +144,16 @@ export class UserRaycastInstallCatalog {
     if (!exact(value, ['version', 'id']) || value.version !== 1 || !validId(value.id)) throw new Error('Installation selection needs recovery')
     return value.id
   }
-  private assertNamespace(id: string, identity: UserRaycastInstallIdentity, readBase = () => this.base()): void {
+  private assertNamespace(id: string, identity: UserRaycastInstallIdentity, readBase = () => this.base(), admission?: CatalogAdmission): void {
     if (id === 'legacy') return
     const base = readBase()
-    if (!base || !sameNamespace(namespace(identity), parseNamespace(this.member(id, base).namespace))) throw new Error('Installed namespace changed')
+    if (!base) throw new Error('Installed namespace changed')
+    const member = this.member(id, base)
+    if (!sameNamespace(namespace(identity), parseNamespace(member.namespace))) throw new Error('Installed namespace changed')
+    if (admission) {
+      this.assertBase(admission.base, base)
+      if (!sameDirectory(member, admission.member)) throw new Error('Installation folder changed during restore')
+    }
   }
   selected(): Store {
     const id = this.selection(), install = this.installation(id), identity = install.installedIdentity()
@@ -188,19 +197,20 @@ export class UserRaycastInstallCatalog {
       for (const id of ids) if (!visit(id, this.savedMenuSnapshot(id))) return false
       return true
     }
-    // Share the opening receipt within each scan. Every member still rechecks it.
+    // Share the opening receipt within each scan. Every member still rechecks it,
+    // and the final scan must belong to the installation that supplied the snapshot.
     let base: Base | undefined
     const readBase = () => base ??= this.base()
     const members = ids.map(id => {
-      try { return { id, install: this.readInstallation(id, readBase) } }
+      try { return { id, ...this.readInstallation(id, readBase) } }
       catch (error) { return { id, error } }
     })
-    const snapshots = UserRaycastInstall.savedMenuSnapshots(members.map(member => member.install), readBatch)
+    const snapshots = UserRaycastInstall.savedMenuSnapshots(members.map(member => 'error' in member ? undefined : member.install), readBatch)
     base = undefined // The namespace scan must open a fresh receipt after the native reads.
     for (const [index, member] of members.entries()) {
       if ('error' in member) throw member.error
       const snapshot = snapshots[index]
-      if (snapshot) this.assertNamespace(member.id, snapshot, readBase)
+      if (snapshot) this.assertNamespace(member.id, snapshot, readBase, member.admission)
       if (!visit(member.id, snapshot)) return false
     }
     return true
