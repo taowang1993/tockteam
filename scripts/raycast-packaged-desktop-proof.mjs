@@ -296,7 +296,7 @@ async function main(){
       load:()=>import('./raycast-background-refresh-proof-scene.mjs').then(({prepareBackgroundRefreshProof:prepare,runBackgroundRefreshProof:run})=>({prepare,run}))},
     'command-nicknames': {label:'Command nicknames',reportKey:'commandNicknames',checkpoint:'afterCommandNicknames',
       load:()=>import('./raycast-command-nicknames-proof-scene.mjs').then(({prepareCommandNicknamesProof:prepare,runCommandNicknamesProof:run,prepareCommandNicknamesReopen:prepareReopen})=>({prepare,run,prepareReopen}))},
-    'command-visibility': {label:'Command visibility and order',reportKey:'commandVisibility',checkpoint:'afterCommandVisibility',
+    'command-visibility': {label:'Command visibility and order',reportKey:'commandVisibility',checkpoint:'afterCommandVisibility',singleDisposableInstall:true,
       load:()=>import('./raycast-command-visibility-proof-scene.mjs').then(({prepareCommandVisibilityProof:prepare,runCommandVisibilityProof:run,prepareCommandVisibilityReopen:prepareReopen})=>({prepare,run,prepareReopen}))},
     'search-fallbacks': {label:'Search fallbacks',reportKey:'searchFallbacks',checkpoint:'afterSearchFallbacks',
       load:()=>import('./raycast-search-fallbacks-proof-scene.mjs').then(({prepareSearchFallbacksProof:prepare,runSearchFallbacksProof:run})=>({prepare,run}))},
