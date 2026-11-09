@@ -101,6 +101,13 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
     return context.type === 'date' ? parts && valueFor(parts, true, context) : text
   }
   const at = /^(.*?)\s+at\s*(.+)$/.exec(text)
+  const local = at ? null : /^((?:[0-9]{4}|[1-9][0-9]{4,5})-[0-9]{2}-[0-9]{2})[t ](.+)$/.exec(text)
+  if (local) {
+    const time = parseTime(local[2]!)
+    if (!time || !isUserRaycastCalendarDay(local[1])) return
+    const [year, month, day] = local[1]!.split('-').map(Number)
+    return valueFor({ ...now, year: year!, month: month!, day: day!, ...time }, false, context)
+  }
   const clockSuffix = /^(.+?)\s+(\d{1,2}(?::[\d:.]+(?:\s*(?:am|pm))?|\s*(?:am|pm)))$/
   const clock = at ?? (allowTrailingClock ? clockSuffix.exec(text) : null)
   if (clock) {
@@ -110,13 +117,6 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
     if (!time || typeof day !== 'string' || !isUserRaycastCalendarDay(day)) return
     const [year, month, date] = day.split('-').map(Number)
     return valueFor({ ...now, year: year!, month: month!, day: date!, ...time }, false, context)
-  }
-  const local = /^((?:[0-9]{4}|[1-9][0-9]{4,5})-[0-9]{2}-[0-9]{2})[t ](.+)$/.exec(text)
-  if (local) {
-    const time = parseTime(local[2]!)
-    if (!time || !isUserRaycastCalendarDay(local[1])) return
-    const [year, month, day] = local[1]!.split('-').map(Number)
-    return valueFor({ ...now, year: year!, month: month!, day: day!, ...time }, false, context)
   }
   const relativeDay = /^(today|tomorrow|tmr|yesterday|day after tomorrow|day before yesterday)$/.exec(text)
   if (relativeDay) {

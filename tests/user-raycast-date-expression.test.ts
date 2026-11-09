@@ -50,6 +50,16 @@ test('a trailing clock retains the named calendar day and the exact time', () =>
   }
 })
 
+test('local ISO date-times work when only timed calendar conversion is available', () => {
+  const calendar: UserRaycastDateCalendar = {
+    ...utc,
+    instant(parts, fullDay) { return fullDay ? undefined : utc.instant(parts, false) },
+  }
+  for (const phrase of ['2026-10-20 08:30', '2026-10-20T08:30']) {
+    assert.equal(parseUserRaycastDateExpression(phrase, context({ calendar })), '2026-10-20T08:30:00.000Z', phrase)
+  }
+})
+
 test('quick choices share the parser clock, day intent and inclusive range limits', () => {
   const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' })
   const upcoming = ['2026-10-21', '2026-10-22', '2026-10-23', '2026-10-24'].map((value, index) => ({
