@@ -323,11 +323,14 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     const weekdays = await presetGroup.locator('[data-date-suggestion^="weekday-"]').evaluateAll(options => options.map(option => option.dataset.dateSuggestion))
     assert.deepEqual(weekdays, ['weekday-2', 'weekday-3', 'weekday-4', 'weekday-5'])
     const ambiguous = 'tomorrow 8am 9am'
+    const noMatchingDates = presetGroup.getByText('No Matching Dates', { exact: true })
     await presetInput.fill(ambiguous)
-    await presetGroup.getByText('No Matching Dates', { exact: true }).waitFor({ state: 'visible' })
+    await noMatchingDates.waitFor({ state: 'visible' })
     await presetInput.press('Enter')
     assert.equal(await presetGroup.isVisible(), true)
     assert.deepEqual(await readResult(), trailingRecord, 'Ambiguous clocks must leave the callback unchanged')
+    await presetInput.press('Escape')
+    await noMatchingDates.waitFor({ state: 'hidden' })
     await presetGroup.getByRole('button', { name: 'Cancel', exact: true }).click()
     await presetGroup.waitFor({ state: 'detached' })
 
