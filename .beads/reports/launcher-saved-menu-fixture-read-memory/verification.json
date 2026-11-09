@@ -1,0 +1,189 @@
+{
+  "scope": "Exact-shape synthetic fixture verification. No Electron or restore.",
+  "sourceHead": "f78846b8b17be9ba5b904a15d804541e26e30450",
+  "verifier": {
+    "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+    "bytes": 13545,
+    "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+  },
+  "probe": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/probe.mjs",
+    "bytes": 10665,
+    "sha256": "5906699f12a19e651a7667a4d42aebad9e2f1b450bc51434ed18dc4a2fb0b701"
+  },
+  "archivedShape": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-overlap-headroom.noindex-zf84F9/roster-inventory.json",
+    "bytes": 7026831,
+    "sha256": "987a756252012dcf4d728ca3d0afe7856410e553a89600497b7f7417dfd412f3"
+  },
+  "matchingContentSha256": "58a960e688fa41daccd7a203290184dff58215f319dc8c77afc5a23c69e77cba",
+  "order": [
+    "ordinary",
+    "no-cache",
+    "no-cache",
+    "ordinary"
+  ],
+  "trials": [
+    {
+      "role": "ordinary",
+      "index": 1,
+      "elapsedMs": 1845.0425000000005,
+      "seedMs": 4104.852625,
+      "before": {
+        "free": 6389284864,
+        "rss": 160497664,
+        "external": 3811850,
+        "arrayBuffers": 1259568,
+        "heapUsed": 47436184,
+        "fileBacked": 17709809664,
+        "anonymous": 39767998464,
+        "inactive": 26370850816,
+        "speculative": 2562048000
+      },
+      "after": {
+        "free": 4954341376,
+        "rss": 273776640,
+        "external": 87639857,
+        "arrayBuffers": 1323264,
+        "heapUsed": 47299992,
+        "fileBacked": 20964900864,
+        "anonymous": 38086492160,
+        "inactive": 29270327296,
+        "speculative": 2171486208
+      },
+      "readPolicies": 0,
+      "fileBackedDelta": 3255091200,
+      "rssDelta": 113278976,
+      "freeMemoryDelta": -1434943488,
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/tockteam-user-raycast-roster-03c8979c-9ade-47f4-b278-47beae235a4f.noindex",
+      "retired": true,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/trial-1.json",
+        "bytes": 6230,
+        "sha256": "5f7c896b942a0719b6c3a1450715e2e7cbe2506df6d93d3417933a88eb9897c0"
+      }
+    },
+    {
+      "role": "no-cache",
+      "index": 2,
+      "elapsedMs": 1901.8336250000002,
+      "seedMs": 3666.839375,
+      "before": {
+        "free": 8373207040,
+        "rss": 160530432,
+        "external": 3811850,
+        "arrayBuffers": 1259568,
+        "heapUsed": 47643432,
+        "fileBacked": 17712185344,
+        "anonymous": 37982748672,
+        "inactive": 25623363584,
+        "speculative": 2565603328
+      },
+      "after": {
+        "free": 8062042112,
+        "rss": 274350080,
+        "external": 87639857,
+        "arrayBuffers": 1323264,
+        "heapUsed": 47300400,
+        "fileBacked": 17712201728,
+        "anonymous": 38053543936,
+        "inactive": 26064863232,
+        "speculative": 2123579392
+      },
+      "readPolicies": 196,
+      "fileBackedDelta": 16384,
+      "rssDelta": 113819648,
+      "freeMemoryDelta": -311164928,
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/tockteam-user-raycast-roster-5f7255eb-5606-4db0-90d5-6aaf70d0d220.noindex",
+      "retired": true,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/trial-2.json",
+        "bytes": 6232,
+        "sha256": "eb3004f570796a484fc5bc505a6cf486c64932855dda5257be31ef265b97a1fe"
+      }
+    },
+    {
+      "role": "no-cache",
+      "index": 3,
+      "elapsedMs": 2237.53125,
+      "seedMs": 3522.6604589999997,
+      "before": {
+        "free": 8405172224,
+        "rss": 160727040,
+        "external": 3811850,
+        "arrayBuffers": 1259568,
+        "heapUsed": 47709312,
+        "fileBacked": 17713627136,
+        "anonymous": 37947244544,
+        "inactive": 25618251776,
+        "speculative": 2566209536
+      },
+      "after": {
+        "free": 7881588736,
+        "rss": 274595840,
+        "external": 87639857,
+        "arrayBuffers": 1323264,
+        "heapUsed": 47300160,
+        "fileBacked": 17713348608,
+        "anonymous": 38024167424,
+        "inactive": 26059980800,
+        "speculative": 2124201984
+      },
+      "readPolicies": 196,
+      "fileBackedDelta": -278528,
+      "rssDelta": 113868800,
+      "freeMemoryDelta": -523583488,
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/tockteam-user-raycast-roster-fdbca313-7eb3-4279-8f60-9511c96b78c2.noindex",
+      "retired": true,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/trial-3.json",
+        "bytes": 6231,
+        "sha256": "fad2e0bc05689663f73a804a766c6cbc358b345f0b22aa21fc888b28d3f0400b"
+      }
+    },
+    {
+      "role": "ordinary",
+      "index": 4,
+      "elapsedMs": 1877.5540420000007,
+      "seedMs": 3603.855583,
+      "before": {
+        "free": 8254078976,
+        "rss": 160481280,
+        "external": 3811850,
+        "arrayBuffers": 1259568,
+        "heapUsed": 47589584,
+        "fileBacked": 17714233344,
+        "anonymous": 37902073856,
+        "inactive": 25617088512,
+        "speculative": 2566946816
+      },
+      "after": {
+        "free": 5627707392,
+        "rss": 273776640,
+        "external": 87639857,
+        "arrayBuffers": 1323264,
+        "heapUsed": 47299920,
+        "fileBacked": 20970455040,
+        "anonymous": 38017990656,
+        "inactive": 29264003072,
+        "speculative": 2176253952
+      },
+      "readPolicies": 0,
+      "fileBackedDelta": 3256221696,
+      "rssDelta": 113295360,
+      "freeMemoryDelta": -2626371584,
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/tockteam-user-raycast-roster-6bef78d1-04af-4043-a728-9f031c2aaa47.noindex",
+      "retired": true,
+      "receipt": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-roster-memory.noindex-FUD1Wq/trial-4.json",
+        "bytes": 6230,
+        "sha256": "78e0546924ac8b7494254b5a60e31df3b607414ead9e93430a0a16256b116aaa"
+      }
+    }
+  ],
+  "session": {
+    "id": 7046,
+    "exit": 0
+  },
+  "timingGatePassed": false
+}
