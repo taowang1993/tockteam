@@ -1,0 +1,142 @@
+{
+  "schema": "launcher-saved-menu-redraw-policy-v1",
+  "app": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-redraw-policy.noindex-Q2f0Rh/archived-scoped/app.json",
+    "bytes": 51528,
+    "sha256": "113af7e31e5ad41588514ec77fabea575cd60c4852cdf78d3e8332593187d63f"
+  },
+  "gate": {
+    "itemsPerPass": 16,
+    "pairs": 8,
+    "windowMs": 500,
+    "stepMs": 8,
+    "hostMinBytes": 9126805504,
+    "inAppInitialBytes": 6710886400,
+    "inAppFloorBytes": 4294967296,
+    "gate": {
+      "minimumMedianLargestGapSavingMs": 2.5,
+      "minimumPairsWithImprovement": 6,
+      "minimumMedianCpuSavingMs": 0,
+      "requirePolicyChange": true,
+      "requireUnchangedLayerContentsCounts": true
+    }
+  },
+  "pairs": [
+    {
+      "control": 1,
+      "candidate": 2,
+      "gapSavedMs": 8.293958000000202,
+      "cpuSavedMs": 8.247,
+      "publicationSavedMs": 7.0410830000000715,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    },
+    {
+      "control": 4,
+      "candidate": 3,
+      "gapSavedMs": 5.782125000000633,
+      "cpuSavedMs": 11.777000000000001,
+      "publicationSavedMs": 5.181958000000122,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    },
+    {
+      "control": 5,
+      "candidate": 6,
+      "gapSavedMs": 3.553166000001511,
+      "cpuSavedMs": 18.715999999999994,
+      "publicationSavedMs": 3.9015830000007554,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    },
+    {
+      "control": 8,
+      "candidate": 7,
+      "gapSavedMs": -22.374125000000276,
+      "cpuSavedMs": 4.152000000000015,
+      "publicationSavedMs": -6.503876000000673,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    },
+    {
+      "control": 9,
+      "candidate": 10,
+      "gapSavedMs": -26.324083000001337,
+      "cpuSavedMs": -20.819000000000003,
+      "publicationSavedMs": -5.073248999999123,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    },
+    {
+      "control": 12,
+      "candidate": 11,
+      "gapSavedMs": 1.0399170000000595,
+      "cpuSavedMs": -14.700000000000003,
+      "publicationSavedMs": 7.801542999999583,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    },
+    {
+      "control": 13,
+      "candidate": 14,
+      "gapSavedMs": 10.737206999998307,
+      "cpuSavedMs": -1.7249999999999943,
+      "publicationSavedMs": 3.3799159999998665,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    },
+    {
+      "control": 16,
+      "candidate": 15,
+      "gapSavedMs": -3.142334000000119,
+      "cpuSavedMs": -14.845000000000013,
+      "publicationSavedMs": -6.649958999998489,
+      "candidateRetainedPolicyChanges": 0,
+      "layerContentsMatched": true
+    }
+  ],
+  "counts": {
+    "control": {
+      "changes": 0,
+      "changesRetained": 0,
+      "layersAtCreation": 0,
+      "layersAfterWindow": 128,
+      "layerContents": 128,
+      "wantsUpdateLayer": 0,
+      "policyTransitions": {
+        "2/2/2": 128
+      }
+    },
+    "on-needs-display": {
+      "changes": 128,
+      "changesRetained": 0,
+      "layersAtCreation": 0,
+      "layersAfterWindow": 128,
+      "layerContents": 128,
+      "wantsUpdateLayer": 0,
+      "policyTransitions": {
+        "2/1/2": 128
+      }
+    }
+  },
+  "medianGapSavedMs": 2.296541500000785,
+  "medianCpuSavedMs": 1.2135000000000105,
+  "medianPublicationSavedMs": 3.640749500000311,
+  "improved": 5,
+  "applied": false,
+  "layerContentsMatched": true,
+  "passed": false,
+  "readbacks": {
+    "count": 256,
+    "matchStructure": true,
+    "allFieldsMatchControl": true,
+    "controlMatchPrior": true,
+    "sha256": "d6f6251031377b33d49a3c8ccad9003b9d7cedbfeff3e517255acdbbcbb84c39"
+  },
+  "initialAvailableBytes": 8316108800,
+  "minimumPassMemoryBytes": 8316108800,
+  "protectedFiles": 16265,
+  "processIdentitiesAbsent": 70,
+  "fullRosterTiming": false,
+  "productChanged": false
+}
