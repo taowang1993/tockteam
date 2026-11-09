@@ -1,0 +1,190 @@
+{
+  "head": "2caf814200c499fe559dfa05e2aafb1b762b47c4",
+  "packageProofSha256": "fef037ac6dedf0c14ddeaf01006f5065993cf0ae8d7d9d858da97afc1db2378d",
+  "flow": {
+    "orderBeforeRestart": [
+      "user-raycast:a2c3500638a1952c6ea284e1979a2b4221cb4ab9c7afebdf307d73561e085101:roster",
+      "user-raycast:a2c3500638a1952c6ea284e1979a2b4221cb4ab9c7afebdf307d73561e085101:bulletin"
+    ],
+    "individualCommandHidden": true,
+    "disabledExtensionHidden": true,
+    "children": []
+  },
+  "reopened": {
+    "restoredVisibilityWhileDisabled": true,
+    "orderAfterRestart": [
+      "user-raycast:a2c3500638a1952c6ea284e1979a2b4221cb4ab9c7afebdf307d73561e085101:roster",
+      "user-raycast:a2c3500638a1952c6ea284e1979a2b4221cb4ab9c7afebdf307d73561e085101:bulletin"
+    ],
+    "accessibleControls": [
+      {
+        "name": "Show Extension in Launcher",
+        "checked": false,
+        "enabled": true
+      },
+      {
+        "name": "Show Read the Bulletin in Launcher",
+        "checked": false,
+        "enabled": true
+      },
+      {
+        "name": "Show Review the Roster in Launcher",
+        "checked": false,
+        "enabled": true
+      }
+    ],
+    "children": []
+  },
+  "fixture": {
+    "id": "a2c3500638a1952c6ea284e1979a2b4221cb4ab9c7afebdf307d73561e085101",
+    "digest": "867ec630e330eae9601df951899d07fc7422210abeab2f8d4d7bfd63cbdb647f",
+    "sourceSeal": {
+      "schemaVersion": 1,
+      "sha256": "c50c17ccc300595b967f2b2ab3018521b2cc197c426be73c5e98e28ab774b507",
+      "files": 3,
+      "directories": 1,
+      "symlinks": 0,
+      "bytes": 344
+    },
+    "commands": [
+      "bulletin",
+      "roster"
+    ]
+  },
+  "sourceFixtureMatched": true,
+  "retirement": {
+    "app": "/private/tmp/raycast-packaged-desktop.noindex-HvlQ8C",
+    "supervisor": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/supervisor.noindex-3cypGN",
+    "allObservedAbsent": 114,
+    "removed": true
+  },
+  "appObserved": 85,
+  "supervisorObserved": 47,
+  "extensionChildren": 0,
+  "protectedFiles": {
+    "count": 16175,
+    "bytes": 3768054,
+    "sha256": "a6fa49bc60c9b000c0983681812c4d19e303ded36441ecf2c6cd779ed26ab6b3"
+  },
+  "copied": [
+    {
+      "file": "app.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/evidence/app.json",
+      "sha256": "b8c4aee6b9d4b0684d39c54048ae8313523046d7f8ab20b2dbbbb55f4ba135a2",
+      "bytes": 48838
+    },
+    {
+      "file": "supervisor.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/evidence/supervisor.json",
+      "sha256": "73d42324a3de99d4fe4c95cf56056f2f2efdce3733867ef545fc265f2f52712f",
+      "bytes": 23884
+    },
+    {
+      "file": "scope.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/evidence/scope.json",
+      "sha256": "827058e8b8db3d5c6cac7bbc18604917a1e00a89c67ec65fab414c96e2a8de6b",
+      "bytes": 19976
+    },
+    {
+      "file": "packaged-command-visibility-after-restart.png",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/evidence/packaged-command-visibility-after-restart.png",
+      "sha256": "396a7fc3a538da6484fb3592fcf07ab9cc5b9adbabea56def9d36118e890775e",
+      "bytes": 650100
+    },
+    {
+      "file": "packaged-favorite-order-after-restart.png",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/evidence/packaged-favorite-order-after-restart.png",
+      "sha256": "3abd7c7da89d0f16917bb920ea274ec5955dad233619c3527da79deaca2f0e35",
+      "bytes": 676069
+    }
+  ],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "sessions": 2,
+  "signedAppWasDisposableSystemInstall": false,
+  "productSource": "5f4d5be5e29d7d400c4ba99a5f4b6417e87b2143",
+  "firstAttempt": {
+    "stage": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-XXdB0x",
+    "head": "15dfb94c8afdc59e9b6754ed51da24a84bf4145b",
+    "checksPassed": false,
+    "appLaunches": 0,
+    "cleanupPassed": true,
+    "protectedFiles": [],
+    "observedActorsAbsent": 4,
+    "removed": [
+      "/private/tmp/raycast-packaged-desktop.noindex-pRPB77",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-XXdB0x/supervisor.noindex-cUNlJ3"
+    ],
+    "digests": {
+      "scope": "ee8b5970b1073f517eac0d947d270c70664cd58d2a88344b6507ba5f6779d9a4",
+      "supervisor": "92f07fdeab51de0f2a1b92a16496ac21807e8209ea61e5ae7ccb2951e6f5cb5d",
+      "app": "16817a5a0d692ecc806fbde2ff39388dc80c65b44b5ede383b355da0a9fcae6d"
+    },
+    "reason": "Catalog prepared before private Launcher directory existed",
+    "scopeSetupReproducedBeforeFix": true
+  },
+  "sourceChecks": {
+    "focus": {
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=4",
+        "tests/raycast-packaged-desktop-proof.test.ts",
+        "tests/launcher-favorite-order.test.ts",
+        "tests/launcher-favorite-order-renderer.test.ts",
+        "tests/user-raycast-command-visibility-roundtrip.test.ts",
+        "tests/user-raycast-extension-visibility-selection.test.ts",
+        "tests/launcher-user-raycast-command-visibility-renderer.test.ts",
+        "tests/launcher-user-raycast-extension-visibility-renderer.test.ts",
+        "tests/launcher-installed-command-visibility.test.ts"
+      ],
+      "environment": {
+        "HOME": "/Users/taowang",
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-XXdB0x/test-tmp"
+      },
+      "umask": "022",
+      "passed": 119,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "log": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/focused.tap",
+      "sha256": "a9ede470ac4f319ccedd4135d8c429cd671442d0333641a71c03b4be687b80b8"
+    },
+    "typeScript": {
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "environment": {
+        "HOME": "/Users/taowang",
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "NODE_DISABLE_COMPILE_CACHE": "1"
+      },
+      "exitCode": 0,
+      "log": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-signed-visibility.noindex-hhplcr/types.log"
+    },
+    "fixtureRedAndGreen": {
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=4",
+        "--test-name-pattern=initially empty Launcher profile",
+        "tests/raycast-packaged-desktop-proof.test.ts"
+      ],
+      "before": 1,
+      "after": 0
+    },
+    "review": {
+      "scope": "Proof route and flow, read-only",
+      "confirmedFindings": 0
+    }
+  },
+  "capturesInspected": true
+}
