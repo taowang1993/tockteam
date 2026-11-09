@@ -1,0 +1,201 @@
+{
+  "head": "cfa81b87d34df0c4afb52620c2545212805fafad",
+  "signedProduct": "c99eb1f7",
+  "oldAdapterRefusal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/package-refusal.json",
+    "bytes": 1751,
+    "sha256": "3d0235ce944a11e0ad8c5da55ca09ea161b146768a64c632a42a52d92ce1fcce"
+  },
+  "largeFileMetadata": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/large-file-metadata.txt",
+    "bytes": 5379,
+    "sha256": "6937a25de2350f1bf16e54fa49c19619b7a6e5c0ec74c02aad5481065bdb88b9"
+  },
+  "bundleFileModes": [
+    {
+      "mode": "0644",
+      "files": 367,
+      "bytes": 1353725840
+    },
+    {
+      "mode": "0755",
+      "files": 16,
+      "bytes": 352863264
+    }
+  ],
+  "build": {
+    "adapterSource": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/bundle-cache-scoped.cc",
+      "bytes": 8744,
+      "sha256": "0a34ab6e7ff5a2d809784a09f1bb0fe564145c58a9efb659715e972cde60f869"
+    },
+    "adapter": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/bundle-cache-scoped.node",
+      "bytes": 52040,
+      "sha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368"
+    },
+    "verifier": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/verify-bundle-scoped.mjs",
+      "bytes": 11802,
+      "sha256": "1ff515c7ece7f5e157512d51f08bae0a91bad433e4157b52b9a28a5be4a40398"
+    },
+    "worker": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/worker-scoped-seals.mjs",
+      "bytes": 2529,
+      "sha256": "8b9fb73821281ca6035695e15a7c9e382a876bb3f5ea47efab925f0bd3969de7"
+    },
+    "proxy": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/bundle-seal-proxy.mjs",
+      "bytes": 4732,
+      "sha256": "608114b80a7790c2a1b30e307f990001b9cecfa11b772e56e6c2c6e83578551f"
+    },
+    "launcher": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/launch-scoped-seals.mjs",
+      "bytes": 13045,
+      "sha256": "d4b3d3a671f5faeb34bae5316aaa4a70effedb19f7727cf1139c4b151383dbcd"
+    }
+  },
+  "fixture": {
+    "pin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/scoped-fixture.json",
+      "bytes": 1100,
+      "sha256": "43b7fe78e6df1121afb441dc1f9ce1f00fcf49663c7d8f81957984fe06837b6c"
+    },
+    "receipt": {
+      "schemaVersion": 1,
+      "mode": "fixture",
+      "helperPid": 7343,
+      "matched": {
+        "seal": {
+          "schemaVersion": 1,
+          "sha256": "d77409b3ebd2ef15aacbc438e59bfdf02238852771427f3079c9ab484395a113",
+          "files": 5,
+          "directories": 1,
+          "symlinks": 1,
+          "bytes": 3145736
+        },
+        "openedFiles": 5,
+        "closedFiles": 5,
+        "firstReads": 5,
+        "hintedFiles": 2,
+        "hintedBytes": 2097154,
+        "hintFreeMinBytes": 8172388352,
+        "before": {
+          "freeBytes": 8172126208,
+          "availableBytes": 33584693248,
+          "rssBytes": 57458688,
+          "fileBackedBytes": 17484152832
+        },
+        "after": {
+          "freeBytes": 8172257280,
+          "availableBytes": 33584824320,
+          "rssBytes": 57720832,
+          "fileBackedBytes": 17484152832
+        },
+        "elapsedMs": 1.9756250000000364,
+        "hooksRestored": true
+      },
+      "refusals": [
+        "ERR_DESCRIPTOR_CACHE_PATH",
+        "ERR_DESCRIPTOR_CACHE_FLAGS",
+        "ERR_DESCRIPTOR_CACHE_FLAGS",
+        "ERR_DESCRIPTOR_CACHE_IDENTITY",
+        "ERR_DESCRIPTOR_CACHE_IDENTITY",
+        "ERR_DESCRIPTOR_CACHE_IDENTITY",
+        "ERR_DESCRIPTOR_CACHE_IDENTITY"
+      ],
+      "refusedMismatchedSeal": true,
+      "refusedInPlaceMutation": true,
+      "fixtureRetired": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    }
+  },
+  "standalone": {
+    "pin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/scoped-package.json",
+      "bytes": 1031,
+      "sha256": "9885e959b6db84174817b95b176c238e7c9297126c4971013f9f3f2d33ae22a1"
+    },
+    "receipt": {
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 7404,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 6736707584,
+      "before": {
+        "freeBytes": 7375896576,
+        "availableBytes": 32916684800,
+        "rssBytes": 56016896,
+        "fileBackedBytes": 17484595200
+      },
+      "after": {
+        "freeBytes": 10041917440,
+        "availableBytes": 34141683712,
+        "rssBytes": 102449152,
+        "fileBackedBytes": 15148220416
+      },
+      "elapsedMs": 38242.892625,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    }
+  },
+  "hostAdmission": {
+    "pin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/host-admission-scoped.json",
+      "bytes": 348,
+      "sha256": "f3ff3e469897e908ec2fc51086fcc70ff4786303592f741c8a187fa7c3523ff3"
+    },
+    "receipt": {
+      "hostSamples": [
+        {
+          "time": "2026-11-09T06:04:32.715Z",
+          "freeBytes": 10944413696
+        },
+        {
+          "time": "2026-11-09T06:04:33.762Z",
+          "freeBytes": 10950492160
+        },
+        {
+          "time": "2026-11-09T06:04:34.809Z",
+          "freeBytes": 10970251264
+        }
+      ],
+      "required": 9126805504,
+      "consecutive": 3,
+      "passed": true
+    }
+  },
+  "completedProof": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/verification.json",
+    "bytes": 5516,
+    "sha256": "b07efc1b4ae778ac5737105c5c550e15db8a502c3dd49b73859f372977cb8445"
+  }
+}

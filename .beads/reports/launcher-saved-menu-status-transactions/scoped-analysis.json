@@ -1,0 +1,322 @@
+{
+  "fullRosterTiming": false,
+  "app": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/app.json",
+    "bytes": 56889,
+    "sha256": "930f93788e0b5cd1623aa11f76227051c1a35a55176baf553d7210712d850bef"
+  },
+  "seals": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/outer-bundle-seal-1.json",
+      "bytes": 1062,
+      "sha256": "44aaba51c1f7134984990160a9c1842be1194c139cc086a46194a79598db9570",
+      "index": 1,
+      "phase": "admission",
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 7656,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 9989160960,
+      "before": {
+        "freeBytes": 10629070848,
+        "availableBytes": 34311290880,
+        "rssBytes": 56016896,
+        "fileBackedBytes": 15956262912
+      },
+      "after": {
+        "freeBytes": 10052894720,
+        "availableBytes": 34043969536,
+        "rssBytes": 102465536,
+        "fileBackedBytes": 15293038592
+      },
+      "elapsedMs": 38613.307542,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/outer-bundle-seal-2.json",
+      "bytes": 1076,
+      "sha256": "9e7e6d9c92793dc9def4d4fa9e3079459b5cb7ee996ed8eed9adbd6113ef9d96",
+      "index": 2,
+      "phase": "immediately-before-launch",
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 7841,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 4544987136,
+      "before": {
+        "freeBytes": 5580275712,
+        "availableBytes": 32786317312,
+        "rssBytes": 56098816,
+        "fileBackedBytes": 17943937024
+      },
+      "after": {
+        "freeBytes": 9086304256,
+        "availableBytes": 34438774784,
+        "rssBytes": 102793216,
+        "fileBackedBytes": 17269489664
+      },
+      "elapsedMs": 28390.264875,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/outer-bundle-seal-3.json",
+      "bytes": 1065,
+      "sha256": "3005465853a63f3856a8b47a3f11bfaa313528b7444945fc515fc752ab995c74",
+      "index": 3,
+      "phase": "source-cleanup",
+      "schemaVersion": 1,
+      "mode": "package",
+      "helperPid": 8900,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-xF6Rj1/output/mac-arm64/TockTeam Desktop.app",
+      "packageReceiptSha256": "d890a4c2921161cdfc8b12a4be54ca279016681c39f4e56bc80ba61d6253c3ec",
+      "seal": {
+        "schemaVersion": 1,
+        "sha256": "93dd883b70dda10f65259e9f546f50b1e15b3b9d0409f0d2747bb377263c6d55",
+        "files": 233157,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102084691
+      },
+      "openedFiles": 233157,
+      "closedFiles": 233157,
+      "firstReads": 233157,
+      "hintedFiles": 383,
+      "hintedBytes": 1706589104,
+      "hintFreeMinBytes": 5848203264,
+      "before": {
+        "freeBytes": 8517877760,
+        "availableBytes": 33715503104,
+        "rssBytes": 56131584,
+        "fileBackedBytes": 17806573568
+      },
+      "after": {
+        "freeBytes": 9613901824,
+        "availableBytes": 34132230144,
+        "rssBytes": 102596608,
+        "fileBackedBytes": 15316959232
+      },
+      "elapsedMs": 38725.763167,
+      "hooksRestored": true,
+      "adapterSha256": "e447ee829190a55c12706c5671a222b570afb283374b544521200665fce91368",
+      "addonGate": {
+        "cacheLoads": 1,
+        "cacheOpened": true,
+        "hashLoads": 0,
+        "hashOpened": false,
+        "refused": 0
+      }
+    }
+  ],
+  "gate": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-status-transaction.noindex-PNNjQ3/gate-retry.json",
+    "bytes": 472,
+    "sha256": "936e790d85b869761dcb841c64120653455d2ab9cf61b253d4d3761d4086e0cd"
+  },
+  "retirement": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/retirement.json",
+    "bytes": 3216,
+    "sha256": "aba65ead70515bb18887ffdc923a7de79d4ece66df86f49d73de14d75ff14752"
+  },
+  "timingPasses": 18,
+  "initialAvailableBytes": 7550779392,
+  "minimumPassMemoryBytes": 7462699008,
+  "readbacks": {
+    "count": 288,
+    "matchStructure": true,
+    "allFieldsMatchControl": true,
+    "controlMatchPrior": true,
+    "sha256": "d6f6251031377b33d49a3c8ccad9003b9d7cedbfeff3e517255acdbbcbb84c39"
+  },
+  "perArm": [
+    {
+      "arm": "control",
+      "publicationMs": 28.760291500002495,
+      "firstTickMs": 13.001958499999091,
+      "largestGapMs": 53.51952100000108,
+      "mainCpuMs": 140.36849999999998
+    },
+    {
+      "arm": "grouped",
+      "publicationMs": 31.007479000000785,
+      "firstTickMs": 17.81164600000011,
+      "largestGapMs": 52.170437499999935,
+      "mainCpuMs": 139.11599999999999
+    },
+    {
+      "arm": "suppressed",
+      "publicationMs": 27.50312500000109,
+      "firstTickMs": 12.473687499999869,
+      "largestGapMs": 43.195292000000336,
+      "mainCpuMs": 142.60199999999998
+    }
+  ],
+  "comparisons": [
+    {
+      "base": "control",
+      "candidate": "grouped",
+      "paired": [
+        {
+          "publicationSavingMs": -2.1251249999995707,
+          "largestGapSavingMs": 7.060042000000067,
+          "cpuSavingMs": -9.86699999999999
+        },
+        {
+          "publicationSavingMs": -4.012874000000011,
+          "largestGapSavingMs": -15.882666000001336,
+          "cpuSavingMs": 0.33199999999999363
+        },
+        {
+          "publicationSavingMs": -1.3986669999994774,
+          "largestGapSavingMs": 12.585876000002827,
+          "cpuSavingMs": -4.025000000000006
+        },
+        {
+          "publicationSavingMs": 3.060416999998779,
+          "largestGapSavingMs": 9.61816699999872,
+          "cpuSavingMs": 14.712000000000018
+        },
+        {
+          "publicationSavingMs": -9.760541999999987,
+          "largestGapSavingMs": -15.37366700000348,
+          "cpuSavingMs": -10
+        },
+        {
+          "publicationSavingMs": -1.9607499999983702,
+          "largestGapSavingMs": -4.722624999998516,
+          "cpuSavingMs": -13.108000000000004
+        }
+      ],
+      "medianPublicationSavingMs": -2.0429374999989705,
+      "medianLargestGapSavingMs": 1.1687085000007755,
+      "medianCpuSavingMs": -6.945999999999998,
+      "improvingPairs": 3,
+      "accepted": false
+    },
+    {
+      "base": "control",
+      "candidate": "suppressed",
+      "paired": [
+        {
+          "publicationSavingMs": 2.6092499999986103,
+          "largestGapSavingMs": 24.678249999998116,
+          "cpuSavingMs": -0.8289999999999935
+        },
+        {
+          "publicationSavingMs": -4.502623999998832,
+          "largestGapSavingMs": -4.186083000000508,
+          "cpuSavingMs": -5.5330000000000155
+        },
+        {
+          "publicationSavingMs": 2.854957999999897,
+          "largestGapSavingMs": 21.41675100000066,
+          "cpuSavingMs": -2.032999999999987
+        },
+        {
+          "publicationSavingMs": -3.2384579999998095,
+          "largestGapSavingMs": -3.001749999999447,
+          "cpuSavingMs": 5.748000000000019
+        },
+        {
+          "publicationSavingMs": -8.048541999996814,
+          "largestGapSavingMs": -18.33808400000271,
+          "cpuSavingMs": -10.757000000000005
+        },
+        {
+          "publicationSavingMs": 1.1078750000015134,
+          "largestGapSavingMs": 3.6761660000011034,
+          "cpuSavingMs": -9.978000000000009
+        }
+      ],
+      "medianPublicationSavingMs": -1.065291499999148,
+      "medianLargestGapSavingMs": 0.3372080000008282,
+      "medianCpuSavingMs": -3.7830000000000013,
+      "improvingPairs": 3,
+      "accepted": false
+    },
+    {
+      "base": "grouped",
+      "candidate": "suppressed",
+      "paired": [
+        {
+          "publicationSavingMs": 4.734374999998181,
+          "largestGapSavingMs": 17.61820799999805,
+          "cpuSavingMs": 9.037999999999997
+        },
+        {
+          "publicationSavingMs": -0.4897499999988213,
+          "largestGapSavingMs": 11.696583000000828,
+          "cpuSavingMs": -5.865000000000009
+        },
+        {
+          "publicationSavingMs": 4.253624999999374,
+          "largestGapSavingMs": 8.830874999997832,
+          "cpuSavingMs": 1.9920000000000186
+        },
+        {
+          "publicationSavingMs": -6.2988749999985885,
+          "largestGapSavingMs": -12.619916999998168,
+          "cpuSavingMs": -8.963999999999999
+        },
+        {
+          "publicationSavingMs": 1.7120000000031723,
+          "largestGapSavingMs": -2.96441699999923,
+          "cpuSavingMs": -0.757000000000005
+        },
+        {
+          "publicationSavingMs": 3.0686249999998836,
+          "largestGapSavingMs": 8.398790999999619,
+          "cpuSavingMs": 3.1299999999999955
+        }
+      ],
+      "medianPublicationSavingMs": 2.390312500001528,
+      "medianLargestGapSavingMs": 8.614832999998725,
+      "medianCpuSavingMs": 0.6175000000000068,
+      "improvingPairs": 4,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "label": "scoped",
+  "archived": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/app.json",
+      "bytes": 56889,
+      "sha256": "930f93788e0b5cd1623aa11f76227051c1a35a55176baf553d7210712d850bef"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/supervisor.json",
+      "bytes": 19446,
+      "sha256": "ce7fd72868fa87f4c0c9cce6348d08bd9e35529f3379a0dd2ca0177a98823f86"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/scope.json",
+      "bytes": 23709,
+      "sha256": "626ff786fe5db72275e9ba968e91c70ba0f40874a263447617c43d028ed66f1c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/host-admission.json",
+      "bytes": 348,
+      "sha256": "f3ff3e469897e908ec2fc51086fcc70ff4786303592f741c8a187fa7c3523ff3"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/module-plan.json",
+      "bytes": 50085,
+      "sha256": "24c806feffff37fc5d2b0479a7511452edd16c3998d3fb2ed360e2608b661923"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/entry.mjs",
+      "bytes": 12577,
+      "sha256": "cec95619eda629f211512a7662521a0b91fa4fc451f2898f71c057faa19bdc54"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/outer-bundle-seal-1.json",
+      "bytes": 1062,
+      "sha256": "44aaba51c1f7134984990160a9c1842be1194c139cc086a46194a79598db9570"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/outer-bundle-seal-2.json",
+      "bytes": 1076,
+      "sha256": "9e7e6d9c92793dc9def4d4fa9e3079459b5cb7ee996ed8eed9adbd6113ef9d96"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-outer-bundle-cache.noindex-eQzOLW/archived-scoped/outer-bundle-seal-3.json",
+      "bytes": 1065,
+      "sha256": "3005465853a63f3856a8b47a3f11bfaa313528b7444945fc515fc752ab995c74"
+    }
+  ],
+  "rootsRemoved": [
+    "/private/tmp/raycast-packaged-desktop.noindex-xeZ3WQ",
+    "/Users/taowang/projects/tockteam/.cache/raycast-status-transactions-supervision.noindex-qCZKuJ"
+  ],
+  "moduleRemoval": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "2e499d6ad163fda4491b4e7e4d74ef3673dbb7916dd650d3cd35cb4d5f4bcee3",
+    "files": 3,
+    "directories": 1,
+    "bytes": 395311,
+    "symlinks": 0
+  },
+  "protectedFiles": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-xeZ3WQ/protected-files.json",
+    "bytes": 3777143,
+    "sha256": "c5f26da1b9e3f614456883e903b515b48e8be919e95fc462cb377b93948954f4",
+    "count": 16218
+  },
+  "processIdentitiesAbsent": 80,
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "timingSamples": 18
+}
