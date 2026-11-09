@@ -16,10 +16,11 @@ const pins = result => Object.keys(result.metafile.inputs).filter(name => name !
 /** Extract unchanged production bindings, not a second implementation of state/dispatch/mutations. */
 export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false, alerts = false, windowCloser = false, selectionReads = false } = {}) {
   const source = ts.createSourceFile('main.ts', readFileSync(join(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), found = { state: [], open: [], mutate: [], files: [], ...(commandOwner ? { owner: [], close: [] } : {}), ...(installationSelection ? { catalog: [], selection: [], select: [], preferencesGet: [], preferencesUpdate: [], preferencesPick: [], flush: [] } : {}), ...(nativeMenu ? { menuSetup: [], destroyMenu: [], restoreMenus: [] } : {}), ...(menuRefresh ? { refreshSetup: [] } : {}), ...(alerts ? { alertSetup: [], alertPresenter: [] } : {}), ...(windowCloser ? { windowCloserSetup: [], windowCloser: [] } : {}) }
+  const shortcutPresenters = []
   const visit = node => {
     if (selectionReads && ts.isBinaryExpression(node) && node.left.getText(source) === 'launcherCoreFlush') (found.selectionFlush ??= []).push(node.right.getText(source))
     if (selectionReads && ts.isVariableDeclaration(node)) {
-      const names = { userRaycastApplicationHelper: 'selectionHelper', userRaycastApplications: 'applicationSetup', userRaycastSelections: 'selectionSetup', onWindowCleared: 'selectionWindowClear' }
+      const names = { userRaycastApplicationHelper: 'selectionHelper', userRaycastApplications: 'applicationSetup', userRaycastSelections: 'selectionSetup', captureCommandOrigin: 'selectionCaptureOrigin', onWindowCleared: 'selectionWindowClear' }
       const key = names[node.name.getText(source)]
       if (key) (found[key] ??= []).push(node.initializer.getText(source))
     }
@@ -35,6 +36,7 @@ export function argumentMainBindings({ commandOwner = false, installationSelecti
     if (nativeMenu && ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'destroyUserRaycastMenu') found.destroyMenu.push(node.getText(source))
     if (nativeMenu && ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'restoreUserRaycastMenus') found.restoreMenus.push(node.getText(source))
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastState') found.state.push(node.initializer.getText(source))
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'presentCommandShortcuts') shortcutPresenters.push(node.initializer.getText(source))
     if (alerts && ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastAlerts') found.alertSetup.push(node.initializer.getText(source))
     if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') for (const property of node.arguments[0].properties) {
       if (ts.isPropertyAssignment(property) && ['open', 'mutate', ...(commandOwner ? ['close'] : []), ...(installationSelection ? ['select', 'preferencesGet', 'preferencesUpdate', 'preferencesPick'] : [])].includes(property.name.getText(source))) found[property.name.getText(source)].push(property.initializer.getText(source))
@@ -53,9 +55,15 @@ export function argumentMainBindings({ commandOwner = false, installationSelecti
     ts.forEachChild(node, visit)
   }
   visit(source)
-  if (selectionReads) for (const name of ['selectionHelper', 'applicationSetup', 'selectionSetup', 'selectionWindowClear', 'selectionBeforeShow', 'selectionFlush']) assert.equal(found[name]?.length, 1, name)
+  if (selectionReads) for (const name of ['selectionHelper', 'applicationSetup', 'selectionSetup', 'selectionCaptureOrigin', 'selectionWindowClear', 'selectionBeforeShow', 'selectionFlush']) assert.equal(found[name]?.length, 1, name)
   for (const values of Object.values(found)) assert.equal(values.length, 1)
-  return Object.fromEntries(Object.entries(found).map(([name, values]) => [name, values[0]]))
+  assert.equal(shortcutPresenters.length, 1, 'presentCommandShortcuts')
+  const bindings = Object.fromEntries(Object.entries(found).map(([name, values]) => [name, values[0]]))
+  bindings.state = `(() => {
+    const presentCommandShortcuts = ${shortcutPresenters[0]}
+    return ${bindings.state}
+  })()`
+  return bindings
 }
 export function argumentCommand() {
   return String.raw`Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,1500);

@@ -26,6 +26,8 @@ let panel: Api['ActionPanel'] & { Item?: Api['Action'] }
 const repository = fileURLToPath(new URL('../', import.meta.url))
 const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
 const inputNames = [
+  'src/launcher-command-aliases.ts', 'src/launcher-command-fallbacks.ts', 'src/launcher-command-shortcuts.ts',
+  'src/launcher-extension-appearances.ts',
   'src/trusted-raycast-compat-api.ts', 'src/trusted-raycast-effect-callback.ts',
   'src/user-raycast-alert-contract.ts',
   'src/user-raycast-clipboard-api.ts', 'src/user-raycast-clipboard-write.ts',
@@ -40,7 +42,8 @@ const inputNames = [
   'src/user-raycast-menu-symbol.ts', 'src/user-raycast-oauth-client.ts', 'src/user-raycast-oauth-credential-contract.ts', 'src/user-raycast-oauth-tokens.ts',
   'src/user-raycast-source-limits.ts', 'src/user-raycast-source-url.ts',
   'src/user-raycast-system-icon-contract.ts',
-  'src/user-raycast-toast-contract.ts', 'src/user-raycast-toast.ts', 'src/user-raycast-unavailable-services.ts',
+  'src/user-raycast-saved-text-actions-contract.ts', 'src/user-raycast-toast-contract.ts', 'src/user-raycast-toast.ts', 'src/user-raycast-unavailable-services.ts',
+  'src/user-raycast-command-alias-contract.ts', 'src/user-raycast-command-shortcut-contract.ts', 'src/user-raycast-command-visibility-contract.ts',
   'src/user-raycast-window-contract.ts',
 ].sort()
 const inputSnapshot = (name: string) => {

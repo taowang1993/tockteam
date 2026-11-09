@@ -131,7 +131,8 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
         discard: prepared => refreshOptions.clipboardDiscard?.(prepared as string),
       })
     },
-    clipboard: { writeText: deny, readText: deny, availableFormats: deny }, shell: { openExternal: refreshOptions.openOAuthURL ?? deny, openPath: deny, trashItem: deny, showItemInFolder: deny },
+    openDesktopExternal: refreshOptions.openOAuthURL ?? deny,
+    clipboard: { writeText: deny, readText: deny, availableFormats: deny }, shell: { openExternal: deny, openPath: deny, trashItem: deny, showItemInFolder: deny },
   }
   const bindings = argumentMainBindings({ commandOwner: true, nativeMenu: true, menuRefresh: true })
   const evaluate = (source: string): any => runInNewContext(ts.transpileModule(`(${source})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))

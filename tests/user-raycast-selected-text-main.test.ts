@@ -22,8 +22,9 @@ test('Main gives both readers one fixed helper owner and waits for capture befor
     userRaycastApplicationHelper: helper, userRaycastApplications: applications, userRaycastSelections: selections,
     process: { platform: 'darwin' }, trustedRaycastDenyEffectsProofEnabled: false,
     trustedRaycastOrigin: { capture: (_callback: () => unknown) => { calls.push('legacy'); return captures[2]!.promise } },
-    selectionFixture: false, pasteFixture: false,
+    selectionFixture: false, pasteFixture: false, captureCommandOrigin: undefined,
   }
+  context.captureCommandOrigin = evaluate(bindings.selectionCaptureOrigin, context)
   assert.equal(evaluate(bindings.selectionHelper, context), helper)
   assert.equal(evaluate(bindings.applicationSetup, context), applications)
   assert.equal(evaluate(bindings.selectionSetup, context), selections)
@@ -39,7 +40,7 @@ test('Main clears every opening target before closing the cleared window owner',
   const context = {
     userRaycastLinkWindow: undefined, userRaycastLinks: { cancel: () => calls.push('links') },
     trustedRaycastOrigin: { clear: () => calls.push('legacy') }, userRaycastApplications: { clear: () => calls.push('applications') }, userRaycastSelections: { clear: () => calls.push('selection') },
-    trustedRaycastFirstUse: undefined,
+    trustedRaycastFirstUse: undefined, commandShortcutRecording: undefined, commandShortcutIntents: undefined, launcherResultImages: undefined,
     trustedRaycast: { closeOwner: async () => { calls.push('bundled-close') } }, userRaycast: { closeOwner: async (owner: object) => { assert.deepEqual({ ...owner }, { role: 'launcher', webContentsId: 61 }); calls.push('selected-close') } },
     userRaycastSelection: { dismissPreferences: () => {}, closePreferences: async () => {} },
     appendLog: () => { throw Error('Unexpected cleanup error') }, invalidateAllLauncherProviders: () => {}, launcherOwnerGeneration: 0,
@@ -57,7 +58,8 @@ test('Main clears selection targets instead of capturing when native reads are d
     const cleared: string[] = []
     const target = (name: string) => ({ clear: () => cleared.push(name), capture: () => { throw Error('Capture is prohibited') } })
     const context = { process: { platform }, trustedRaycastDenyEffectsProofEnabled: denied,
-      trustedRaycastOrigin: target('legacy'), userRaycastApplications: target('applications'), userRaycastSelections: target('selection') }
+      trustedRaycastOrigin: target('legacy'), userRaycastApplications: target('applications'), userRaycastSelections: target('selection'), captureCommandOrigin: undefined as (() => Promise<void>) | undefined }
+    context.captureCommandOrigin = evaluate(bindings.selectionCaptureOrigin, context)
     await evaluate(bindings.selectionBeforeShow, context)()
     assert.deepEqual(cleared, ['legacy', 'applications', 'selection'])
   }
@@ -69,6 +71,9 @@ test('Main reports helper cleanup failure after attempting independent reader an
   const close = (name: string) => async () => { calls.push(name) }
   const provider = (name: string) => ({ close: close(name) })
   const context = {
+    launcherResultImages: undefined, userRaycastIconAssets: undefined, userRaycastBuildStorage: undefined, userRaycastBuildOwners: new Set(),
+    commandShortcutIntents: undefined, commandShortcutRecording: undefined, commandShortcutRegistrations: undefined,
+    retryUserRaycastGitSourceCleanup: async () => {},
     userRaycastLinks: { cancel: () => {} }, userRaycastSelection: { dismissPreferences: () => {}, closePreferences: close('preferences') },
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastApplications: provider('applications'), userRaycastSelections: provider('selection'),

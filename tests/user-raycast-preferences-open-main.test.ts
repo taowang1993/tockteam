@@ -27,6 +27,7 @@ test('Main binds the selection wait and renderer presentation to the live launch
   const selection = { busy: false, preferencesOpen: false, openPreferences: (...args: unknown[]) => { selectionArgs.push(args); return pending.promise } }
   const context = {
     UserRaycastCommandOwner: FakeCommandOwner,
+    syncCommandShortcuts: () => {},
     launcherController: { retainForDialog: (owner: number) => { assert.equal(owner, 71); holds++; let released = false; return () => { if (!released) { released = true; holds-- } } } },
     userRaycastSelection: selection,
     userRaycastSourceBusy: false, trustedRaycastDenyEffectsProofEnabled: false, quitting: false,

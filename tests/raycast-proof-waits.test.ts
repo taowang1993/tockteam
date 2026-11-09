@@ -11,7 +11,19 @@ const files = readdirSync(scripts).filter(name => /raycast.*proof.*\.(?:mjs|mts|
 test('Raycast proof predicates poll synchronous DOM state, never a Promise from the Host bridge', () => {
   const failures: string[] = []
   const inspect = (name: string, text: string): void => {
-    const source = ts.createSourceFile(name, text, ts.ScriptTarget.ES2024, true)
+    const source = ts.createSourceFile('proof.ts', text, ts.ScriptTarget.ES2024, true)
+    let checker: ts.TypeChecker | undefined
+    const findNamedCallback = (name: ts.Identifier): ts.FunctionDeclaration | undefined => {
+      if (!checker) {
+        const options = { noLib: true, noResolve: true }
+        const host = ts.createCompilerHost(options)
+        host.getSourceFile = file => file === source.fileName ? source : undefined
+        checker = ts.createProgram([source.fileName], options, host).getTypeChecker()
+      }
+      const declarations = checker.getSymbolAtLocation(name)?.declarations
+      const declaration = declarations?.length === 1 ? declarations[0] : undefined
+      if (declaration && declaration.getSourceFile() === source && ts.isFunctionDeclaration(declaration)) return declaration
+    }
     const visit = (node: ts.Node): void => {
       if (ts.isNoSubstitutionTemplateLiteral(node) && node.text.includes('waitForFunction')) inspect(name + ':embedded', node.text)
       if (ts.isTemplateExpression(node)) {
@@ -19,9 +31,11 @@ test('Raycast proof predicates poll synchronous DOM state, never a Promise from 
         if (embedded.includes('waitForFunction')) inspect(name + ':embedded', embedded)
       }
       if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'waitForFunction') {
-        const callback = node.arguments[0]
+        const supplied = node.arguments[0]
+        const callback = supplied && (ts.isArrowFunction(supplied) || ts.isFunctionExpression(supplied)) ? supplied
+          : supplied && ts.isIdentifier(supplied) ? findNamedCallback(supplied) : undefined
         const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1
-        if (!callback || !ts.isArrowFunction(callback) && !ts.isFunctionExpression(callback)
+        if (!callback
           || callback.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.AsyncKeyword)
           || /window\.(?:fixtureProof|argumentProof|dshDesktop)\b|\bPromise\b|\.then\s*\(/u.test(callback.getText(source))) failures.push(`${name}:${line}`)
       }

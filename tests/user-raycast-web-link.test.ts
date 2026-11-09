@@ -27,7 +27,8 @@ test('the actual Desktop Web adapter denies proof effects, retired windows and u
   }
   visit(source); assert.ok(handler)
   const owner = { webContentsId: 17 }, calls: string[] = []
-  const context = { trustedRaycastDenyEffectsProofEnabled: true, userRaycast: { menuActive: true }, BrowserWindow: { getAllWindows: () => windows }, isUserRaycastWebUrl: (contract as unknown as { isUserRaycastWebUrl: (value: unknown) => boolean }).isUserRaycastWebUrl, shell: { openExternal: (url: string) => { calls.push(url); return pending } } }
+  const context = { trustedRaycastDenyEffectsProofEnabled: true, userRaycast: { menuActive: true }, BrowserWindow: { getAllWindows: () => windows }, isUserRaycastWebUrl: (contract as unknown as { isUserRaycastWebUrl: (value: unknown) => boolean }).isUserRaycastWebUrl,
+    openDesktopExternal: (url: string) => { calls.push(url); return pending } }
   let destroyed = false, windows = [{ isDestroyed: () => destroyed, webContents: { id: owner.webContentsId } }], release!: () => void
   const pending = new Promise<void>(resolve => { release = resolve })
   const factory = runInNewContext('(command => (' + handler.getText(source) + '))', context)

@@ -20,6 +20,9 @@ test('Main stops extension work while shutdown waits for a native preference dia
   const picker = Promise.withResolvers<void>(), calls: string[] = []
   const service = (name: string) => ({ close: async () => { calls.push(name) } })
   const context = {
+    launcherResultImages: undefined, userRaycastIconAssets: undefined, userRaycastBuildStorage: undefined, userRaycastBuildOwners: new Set(),
+    commandShortcutIntents: undefined, commandShortcutRecording: undefined, commandShortcutRegistrations: undefined,
+    retryUserRaycastGitSourceCleanup: async () => {},
     userRaycastLinks: { cancel: () => { calls.push('links') } },
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastSelection: { dismissPreferences: () => { calls.push('editor') }, closePreferences: async () => { calls.push('picker'); await picker.promise } },
@@ -44,6 +47,9 @@ test('Main stops extension work while shutdown waits for a native preference dia
 test('Main waits for both picker and runtime cleanup even when one reports failure', async () => {
   const picker = Promise.withResolvers<void>(), runtime = Promise.withResolvers<void>(), entered: string[] = []
   const context = {
+    launcherResultImages: undefined, userRaycastIconAssets: undefined, userRaycastBuildStorage: undefined, userRaycastBuildOwners: new Set(),
+    commandShortcutIntents: undefined, commandShortcutRecording: undefined, commandShortcutRegistrations: undefined,
+    retryUserRaycastGitSourceCleanup: async () => {},
     userRaycastLinks: { cancel: () => { entered.push('links') } },
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastSelection: { dismissPreferences: () => { entered.push('editor') }, closePreferences: () => { entered.push('picker'); return picker.promise } },
@@ -88,8 +94,9 @@ test('actual Main appPicker and close bindings keep the dialog with the exact li
     applicationCalls++; assert.equal(path, application.path); assert.ok(isCurrent()); assert.equal(signal.aborted, false); return application
   } }
   const manager = { closeOwner: async (actual: unknown) => { closeCalls.push(['command', actual]) } }
-  const context = { quitting: false, trustedRaycastDenyEffectsProofEnabled: false, userRaycastSelection: selection, userRaycast: manager,
-    BrowserWindow, requestUserRaycastPreferenceSelection, dialog, userRaycastApplications }
+  const context = { quitting: false, trustedRaycastDenyEffectsProofEnabled: false, launcherResultImages: undefined,
+    userRaycastSelection: selection, userRaycast: manager, BrowserWindow, requestUserRaycastPreferenceSelection,
+    dialog, showDesktopOpenDialog: (window: unknown, options: unknown) => dialog.showOpenDialog(window, options), userRaycastApplications }
   const callbacks = mainPreferenceBindings(context)
   const request = { id: 'fixture', digest: 'a'.repeat(64), command: 'run', revision: null, name: 'editor' }
   assert.equal(typeof callbacks.preferencesPick, 'function')
