@@ -1,0 +1,395 @@
+{
+  "head": "0752bade2adcac8ff1e6a4806fe53a3128b62d23",
+  "issue": "tockteam-qwzg.8.13.8.1.9.11",
+  "tests": [
+    {
+      "name": "raster-template",
+      "effectiveAppearances": [
+        "NSAppearanceNameAqua",
+        "NSAppearanceNameDarkAqua"
+      ],
+      "observations": 240,
+      "unique": 120,
+      "matchingPixels": 0,
+      "matchingState": 0,
+      "positiveIconControls": 240,
+      "highlightChanges": 0,
+      "referenceGroups": 40,
+      "performance": {
+        "medianDrawingSavingsMs": 1.2344980000000048,
+        "medianDrawingSavingsFraction": 0.08801343476248982,
+        "medianPreparationSavingsMs": -0.21829199999999999,
+        "medianInclusiveSavingsMs": 1.0945419999999988,
+        "positivePairs": 8,
+        "pairs": [
+          {
+            "pair": 1,
+            "draw": 1.5029990000000026,
+            "ratio": 0.10137933318525527,
+            "prepare": -0.250708,
+            "inclusive": 1.320959000000002
+          },
+          {
+            "pair": 2,
+            "draw": 0.9446709999999925,
+            "ratio": 0.06766819917481895,
+            "prepare": -0.27125,
+            "inclusive": 0.9403330000000025
+          },
+          {
+            "pair": 3,
+            "draw": 1.2509119999999996,
+            "ratio": 0.09006009972679846,
+            "prepare": -0.209542,
+            "inclusive": 1.1982919999999986
+          },
+          {
+            "pair": 4,
+            "draw": 0.9654970000000045,
+            "ratio": 0.06973994827887371,
+            "prepare": -0.198834,
+            "inclusive": 0.9419569999999986
+          },
+          {
+            "pair": 5,
+            "draw": 1.21808400000001,
+            "ratio": 0.08789832495963555,
+            "prepare": -0.183543,
+            "inclusive": 1.4401659999999978
+          },
+          {
+            "pair": 6,
+            "draw": 1.2679200000000037,
+            "ratio": 0.08812854456534411,
+            "prepare": -0.162917,
+            "inclusive": 1.780667000000001
+          },
+          {
+            "pair": 7,
+            "draw": 1.2647109999999948,
+            "ratio": 0.09021537940918714,
+            "prepare": -0.227042,
+            "inclusive": 0.990791999999999
+          },
+          {
+            "pair": 8,
+            "draw": 0.8122889999999927,
+            "ratio": 0.058908490588546275,
+            "prepare": -0.228417,
+            "inclusive": 0.685416
+          }
+        ]
+      },
+      "threshold": {
+        "medianDrawingSavingsMs": 4,
+        "medianDrawingSavingsFraction": 0.15,
+        "positivePairs": 6,
+        "minimumInclusiveSavingsMs": 0
+      },
+      "qualifiedForLiveParity": false
+    },
+    {
+      "name": "cache-policy",
+      "effectiveAppearances": [
+        "NSAppearanceNameAqua",
+        "NSAppearanceNameDarkAqua"
+      ],
+      "observations": 240,
+      "unique": 120,
+      "matchingPixels": 240,
+      "matchingState": 240,
+      "positiveIconControls": 240,
+      "highlightChanges": 0,
+      "referenceGroups": 40,
+      "performance": {
+        "medianDrawingSavingsMs": -0.1893800000000052,
+        "medianDrawingSavingsFraction": -0.013121246053097137,
+        "medianPreparationSavingsMs": -0.0045205,
+        "medianInclusiveSavingsMs": -0.0030409999999996273,
+        "positivePairs": 3,
+        "pairs": [
+          {
+            "pair": 1,
+            "draw": -0.07554500000000175,
+            "ratio": -0.005135811956608168,
+            "prepare": -0.0067500000000000025,
+            "inclusive": 0.2937089999999998
+          },
+          {
+            "pair": 2,
+            "draw": 0.182454000000007,
+            "ratio": 0.011229266624643663,
+            "prepare": 0.0029990000000000017,
+            "inclusive": 0.8547909999999987
+          },
+          {
+            "pair": 3,
+            "draw": -0.443759,
+            "ratio": -0.027658808358668293,
+            "prepare": -0.005249999999999998,
+            "inclusive": -0.4366669999999999
+          },
+          {
+            "pair": 4,
+            "draw": 1.0120439999999995,
+            "ratio": 0.06316259723543337,
+            "prepare": -0.004582999999999997,
+            "inclusive": 1.2362089999999988
+          },
+          {
+            "pair": 5,
+            "draw": -0.30321500000000867,
+            "ratio": -0.021106680149586107,
+            "prepare": 0.0012920000000000015,
+            "inclusive": -0.29979099999999903
+          },
+          {
+            "pair": 6,
+            "draw": 0.46138300000000143,
+            "ratio": 0.0300001801117487,
+            "prepare": -0.006540999999999998,
+            "inclusive": 0.3362930000000013
+          },
+          {
+            "pair": 7,
+            "draw": -0.8190880000000007,
+            "ratio": -0.05855490719972839,
+            "prepare": -0.004458000000000004,
+            "inclusive": -0.9436250000000008
+          },
+          {
+            "pair": 8,
+            "draw": -0.591626999999999,
+            "ratio": -0.04207137599476726,
+            "prepare": 0.004331999999999996,
+            "inclusive": -0.6962919999999997
+          }
+        ]
+      },
+      "threshold": {
+        "medianDrawingSavingsMs": 4,
+        "medianDrawingSavingsFraction": 0.15,
+        "positivePairs": 6,
+        "minimumInclusiveSavingsMs": 0
+      },
+      "geometry": [
+        {
+          "title": false,
+          "changed": [
+            {
+              "field": "intrinsicSize",
+              "baseline": "{15.5, 9}",
+              "raster": "{16, 10}"
+            },
+            {
+              "field": "imageRect",
+              "baseline": "{{8.25, 10}, {15.5, 9}}",
+              "raster": "{{8, 9.1999999999999993}, {16, 9.6000000000000014}}"
+            }
+          ],
+          "rasterPixelDiff": [
+            357,
+            357,
+            127,
+            [
+              18,
+              14,
+              45,
+              42
+            ]
+          ]
+        },
+        {
+          "title": true,
+          "changed": [
+            {
+              "field": "intrinsicSize",
+              "baseline": "{138.5, 16}",
+              "raster": "{139, 16}"
+            },
+            {
+              "field": "imageRect",
+              "baseline": "{{7.25, 10}, {15.5, 9}}",
+              "raster": "{{7, 9.1999999999999993}, {16, 9.6000000000000014}}"
+            },
+            {
+              "field": "titleRect",
+              "baseline": "{{24.75, 5}, {117, 16}}",
+              "raster": "{{25, 5}, {117, 16}}"
+            }
+          ],
+          "rasterPixelDiff": [
+            2225,
+            2225,
+            128,
+            [
+              16,
+              14,
+              280,
+              42
+            ]
+          ]
+        }
+      ],
+      "qualifiedForLiveParity": false
+    },
+    {
+      "name": "shared-native-symbol",
+      "effectiveAppearances": [
+        "NSAppearanceNameAqua",
+        "NSAppearanceNameDarkAqua"
+      ],
+      "observations": 240,
+      "unique": 240,
+      "matchingPixels": 240,
+      "matchingState": 240,
+      "positiveIconControls": 240,
+      "highlightChanges": 0,
+      "referenceGroups": 80,
+      "performance": {
+        "medianDrawingSavingsMs": 4.740228499999994,
+        "medianDrawingSavingsFraction": 0.245386754513529,
+        "medianPreparationSavingsMs": 2.2855415,
+        "medianInclusiveSavingsMs": 7.258457999999997,
+        "positivePairs": 8,
+        "pairs": [
+          {
+            "pair": 1,
+            "draw": 5.346625000000001,
+            "ratio": 0.2677127540601735,
+            "prepare": 2.6421659999999996,
+            "inclusive": 8.276915999999996
+          },
+          {
+            "pair": 2,
+            "draw": 4.7968369999999965,
+            "ratio": 0.246375936948627,
+            "prepare": 2.360416,
+            "inclusive": 7.295957999999999
+          },
+          {
+            "pair": 3,
+            "draw": 4.862239000000006,
+            "ratio": 0.2503626398212021,
+            "prepare": 2.1686669999999992,
+            "inclusive": 7.220957999999996
+          },
+          {
+            "pair": 4,
+            "draw": 3.8733030000000017,
+            "ratio": 0.20060825174495597,
+            "prepare": 2.444167,
+            "inclusive": 6.388083000000002
+          },
+          {
+            "pair": 5,
+            "draw": 5.236710000000002,
+            "ratio": 0.26608903973579257,
+            "prepare": 2.210667,
+            "inclusive": 7.553124999999998
+          },
+          {
+            "pair": 6,
+            "draw": 4.672703999999998,
+            "ratio": 0.2433832339633466,
+            "prepare": 2.171583000000001,
+            "inclusive": 7.055584
+          },
+          {
+            "pair": 7,
+            "draw": 4.669755000000002,
+            "ratio": 0.24439757207843102,
+            "prepare": 2.4284999999999997,
+            "inclusive": 7.302833000000003
+          },
+          {
+            "pair": 8,
+            "draw": 4.683619999999992,
+            "ratio": 0.24415052026942108,
+            "prepare": 2.1523329999999996,
+            "inclusive": 7.020208999999998
+          }
+        ]
+      },
+      "threshold": {
+        "medianDrawingSavingsMs": 4,
+        "medianDrawingSavingsFraction": 0.15,
+        "positivePairs": 6,
+        "minimumInclusiveSavingsMs": 0
+      },
+      "qualifiedForLiveParity": true
+    }
+  ],
+  "ownedChildrenRetired": 7,
+  "nativeHighlightProved": false,
+  "signedTiming": false,
+  "productChanged": false,
+  "wholeGoalComplete": false,
+  "pins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/objc-setter/gate.json",
+      "sha256": "944d44b45a4a5da617daa7edd0b55af694a2a87d423e61bb06c8659cfa4b9fb6",
+      "bytes": 1940
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/objc-setter/result.json",
+      "sha256": "7fc255a728f9e4517144202a793e91dfb195367e0cc209f7f870b5686d435f55",
+      "bytes": 162448
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/objc-setter/compiler-process.json",
+      "sha256": "a7235f99638f0fe285d8d50e4da58228f59c37052703c9ed146a5159c0271ff0",
+      "bytes": 968
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/objc-setter/probe-process.json",
+      "sha256": "46dbaa17063994aad66fa2e1f050ba7fb52e4ccce918b8f66626d52ce26d17de",
+      "bytes": 561
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/cached-symbol/gate.json",
+      "sha256": "bbd672150e7ed6e3b3bf3ceccb891a0aae6a94027169975b0c8e579fdd1c13a5",
+      "bytes": 2108
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/cached-symbol/result.json",
+      "sha256": "0f2167acd8046aa627bb37b6d1179fbc0b2d61f47fab65939b92cc8073a1a559",
+      "bytes": 157331
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/cached-symbol/compiler-process.json",
+      "sha256": "dc254a68586c91d51ead25ba782de2198bb4c21119bfa11e113a0df2bf623097",
+      "bytes": 972
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/cached-symbol/probe-process.json",
+      "sha256": "ead3f00047b09c6b04d0ad05ddd9d1f7cdc02c6dcb8e38fbdf660d883216a993",
+      "bytes": 563
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/shared-symbol/gate.json",
+      "sha256": "13afe3ebe1cd850c6f4880e1aab85a8b234f6eb0f473d1e12e9dee94fb69bc48",
+      "bytes": 2126
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/shared-symbol/result.json",
+      "sha256": "a810703282e831e64f4795f6ace5387b2ea76157186611221a0f4733060ac6db",
+      "bytes": 159206
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/shared-symbol/compiler-process.json",
+      "sha256": "5842cd0209a845756860a99a44502d303c3743eb33361969d89a8105ed652f26",
+      "bytes": 972
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/shared-symbol/probe-process.json",
+      "sha256": "31a118482ee87e59074b10ada48c17ff0f0da9cff45f369dff228b76752547bd",
+      "bytes": 563
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-saved-menu-raster-template.noindex-86XP9Q/compiler-process.json",
+      "sha256": "8522ee38dc32b965cc6405d179b29e16e03965f56e721b44c52a1bb943c0a101",
+      "bytes": 1210
+    }
+  ]
+}
