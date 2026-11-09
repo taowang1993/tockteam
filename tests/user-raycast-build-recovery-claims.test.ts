@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
+import type { ChildProcess } from 'node:child_process'
+import { once } from 'node:events'
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { setTimeout as pause } from 'node:timers/promises'
+import { hasOwnedChildRetired, spawnOwnedChild, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { createUserRaycastBuildWorkspaceStore } from '../src/user-raycast-build-workspaces.ts'
 
 const source = { digest: '8'.repeat(64), command: 'build', title: 'Private Recovery Claim Fixture' }
@@ -39,6 +43,116 @@ test('one claim is frozen, exclusive, creator-owned and cancellable without touc
   assert.throws(() => claim.assertCurrent(), ownershipError)
   const next = f.store.claimRecovery(f.store.inspectRecovery(f.lease.id))
   next.assertCurrent(); next.cancel()
+})
+
+test('cross-process recovery claim contention preserves the original lock and workspace', { timeout: 15_000 }, async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-build-recovery-contention-'))
+  const children: ChildProcess[] = []
+  t.after(async () => {
+    const stopped = await Promise.allSettled(children.map(child => stopOwnedChild(child, 250, false)))
+    const errors = stopped.flatMap(result => result.status === 'rejected' ? [result.reason] : [])
+    if (errors.length) throw new AggregateError(errors, 'Owned claim contenders did not stop')
+    assert.ok(children.every(child => hasOwnedChildRetired(child)))
+    rmSync(root, { recursive: true, force: true })
+  })
+  const registryRoot = join(root, 'registry'), temporaryRoot = join(root, 'temporary')
+  mkdirSync(temporaryRoot, { mode: 0o700 })
+  const store = createUserRaycastBuildWorkspaceStore({ registryRoot, temporaryRoot, ownerPid: process.pid })
+  const lease = store.create(source)
+  lease.release()
+  const claimPath = join(registryRoot, 'recovery-claim-' + lease.id + '.json')
+  const lockPath = join(registryRoot, 'recovery-lock-' + lease.id)
+  const marker = join(lease.workspace, '.tockteam-build-workspace.json'), originalMarker = readFileSync(marker)
+  const original = store.inspectRecovery(lease.id)
+
+  const worker = `
+    import assert from 'node:assert/strict'
+    import { existsSync, writeFileSync } from 'node:fs'
+    import { join } from 'node:path'
+    import { setTimeout as pause } from 'node:timers/promises'
+    import { createUserRaycastBuildWorkspaceStore } from ${JSON.stringify(new URL('../src/user-raycast-build-workspaces.ts', import.meta.url).href)}
+    const [role, root, registryRoot, temporaryRoot, id] = process.argv.slice(1)
+    const mark = name => writeFileSync(join(root, name), '', { flag: 'wx', mode: 0o600 })
+    const present = name => existsSync(join(root, name))
+    const store = createUserRaycastBuildWorkspaceStore({ registryRoot, temporaryRoot, ownerPid: process.pid, randomId: () => {
+      mark(role + '-entered-lock')
+      assert.equal(role, 'owner', 'The contender entered the owner’s lock')
+      const cell = new Int32Array(new SharedArrayBuffer(4))
+      const deadline = Date.now() + 8_000
+      while (!present('release-lock') && Date.now() < deadline) Atomics.wait(cell, 0, 0, 10)
+      assert.ok(present('release-lock'), 'The parent did not release the claim lock')
+      return 'a'.repeat(32)
+    } })
+    const snapshot = store.inspectRecovery(id)
+    assert.equal(snapshot.activity.state, 'released')
+    mark(role + '-inspected')
+    async function waitFor(name) {
+      const deadline = Date.now() + 8_000
+      while (!present(name) && Date.now() < deadline) await pause(5)
+      assert.ok(present(name), 'Missing fixture signal ' + name)
+    }
+    await waitFor(role + '-proceed')
+    if (role === 'contender') {
+      assert.throws(() => store.claimRecovery(snapshot), /Build workspace ownership changed or is unavailable/u)
+    } else {
+      const claim = store.claimRecovery(snapshot)
+      mark('owner-claimed')
+      await waitFor('cancel-claim')
+      claim.assertCurrent()
+      claim.cancel()
+    }
+  `
+  function launch(role: 'owner' | 'contender') {
+    const child = spawnOwnedChild(process.execPath, ['--input-type=module', '-e', worker, role, root, registryRoot, temporaryRoot, lease.id], {
+      cwd: root, env: { ...process.env, NODE_DISABLE_COMPILE_CACHE: '1' }, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true,
+    })
+    children.push(child)
+    let stderr = ''
+    child.stderr?.setEncoding('utf8').on('data', chunk => { stderr = (stderr + chunk).slice(0, 8192) })
+    const closed = once(child, 'close', { signal: t.signal }).then(([code, signal]) => {
+      assert.deepEqual([code, signal], [0, null], stderr)
+    })
+    void closed.catch(() => {})
+    return { child, closed }
+  }
+  const mark = (name: string) => writeFileSync(join(root, name), '', { flag: 'wx', mode: 0o600 })
+  async function waitFor(name: string) {
+    const path = join(root, name), deadline = Date.now() + 8_000
+    while (!existsSync(path) && Date.now() < deadline) await pause(5, undefined, { signal: t.signal })
+    assert.ok(existsSync(path), 'Missing fixture signal ' + name)
+  }
+  const lockIdentity = () => {
+    const { dev, ino, mode, uid } = lstatSync(lockPath, { bigint: true })
+    return { dev, ino, mode, uid }
+  }
+
+  const owner = launch('owner'), contender = launch('contender')
+  await Promise.all([waitFor('owner-inspected'), waitFor('contender-inspected')])
+  mark('owner-proceed')
+  await waitFor('owner-entered-lock')
+  const originalLock = lockIdentity()
+  assert.equal(existsSync(claimPath), false)
+  mark('contender-proceed')
+  await contender.closed
+  assert.equal(existsSync(join(root, 'contender-entered-lock')), false)
+  assert.deepEqual(lockIdentity(), originalLock)
+  assert.equal(existsSync(claimPath), false)
+  assert.deepEqual(readFileSync(marker), originalMarker)
+  original.assertCurrent()
+
+  mark('release-lock')
+  await waitFor('owner-claimed')
+  const claim = JSON.parse(readFileSync(claimPath, 'utf8'))
+  assert.deepEqual([claim.workspace, claim.nonce, claim.claimantPid], [lease.id, 'a'.repeat(32), owner.child.pid])
+  assert.equal(existsSync(lockPath), false)
+  mark('cancel-claim')
+  await owner.closed
+  assert.equal(existsSync(claimPath), false)
+  assert.equal(existsSync(lockPath), false)
+  assert.deepEqual(readFileSync(marker), originalMarker)
+  const next = store.claimRecovery(store.inspectRecovery(lease.id))
+  next.assertCurrent()
+  next.cancel()
 })
 
 test('claims reject cloned, foreign, stale and pending recovery snapshots', t => {
