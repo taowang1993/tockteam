@@ -32,6 +32,21 @@ export function hasOwnedChildRetired(child, { group = false } = {}) {
   return !!state && state.closed && state.stopped && (!group || state.groupStopped)
 }
 
+/** Remember current descendants while the owner is still observable. */
+export async function observeOwnedChild(child) {
+  const state = children.get(child)
+  if (!state?.detached) throw Error('Detached child ownership was not registered at spawn')
+  if (state.closed || state.stopping || state.groupStopped) return
+  const rows = await census()
+  if (!state.stopping && !state.groupStopped) capture(child, state, rows)
+}
+
+/** Proof runners require the original detached handle even when the root already closed. */
+export async function stopTrackedChild(child, graceMs = 500) {
+  if (!children.get(child)?.detached) throw Error('Detached child ownership was not registered at spawn')
+  await stopOwnedChild(child, graceMs, true)
+}
+
 const live = (child, state) => !state.closed && child.exitCode === null && child.signalCode === null
 const same = (a, b) => !!a.birth && a.pid === b.pid && a.uid === b.uid && a.birth === b.birth && a.pgid === b.pgid
   && (!a.session || !b.session || a.session === b.session)

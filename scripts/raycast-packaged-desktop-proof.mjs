@@ -1,6 +1,6 @@
 // Actual composed private Mac app, first-party commands, no global input or real accounts.
 import assert from 'node:assert/strict'
-import { execFileSync, spawn } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
@@ -8,9 +8,9 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { SKIN_ID } from '../plugins/skins/src/skin-ids.ts'
 import { CdpPage, launchPackaged, freePort, waitFor, resolvePackagedLaunchEnvironment, smokeEnvironment } from './launcher-packaged-smoke.mjs'
-import { armInstalledBeforeEntry, installInstalledPrimaryPlacement, collectInstalledProcesses, stopInstalledChild } from './tocktutor-installed-proof.mjs'
+import { armInstalledBeforeEntry, installInstalledPrimaryPlacement, collectInstalledProcesses } from './tocktutor-installed-proof.mjs'
 import { superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
-import { stopChildProcess } from './process-cleanup.mjs'
+import { observeOwnedChild, spawnOwnedChild, stopTrackedChild } from './trusted-raycast-process.mjs'
 import { commandOwnerCommands } from './user-raycast-command-owner-proof.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_COLD_COMMAND_LINK_PROOF_FLAG, LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OPEN_URL_COMMAND_LINK_PROOF_FLAG, LAUNCHER_OWNED_WINDOW_CLOSE_PROOF_FLAG, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
@@ -59,7 +59,7 @@ const installApprovalReloadConsoleDiagnostic = Object.freeze({
   "text": "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
 })
 
-const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'})
 const fileHash = path => fingerprintMacBundleFile(path).sha256
 function privateProofDirectory(root) {
   const stat=lstatSync(root)
@@ -365,9 +365,14 @@ async function main(){
   const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();if(signedCommandScene||reviewedInstalled)observeCommandSceneChildren(rows);else collectInstalledProcesses(rows,observed);try{progress.inspectSecurityAgent(rows)}catch(error){securityAgentAppeared=true;report.interruption=error.proofInterruption;throw error}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
   const stop=async()=>{
     cleanupPhase('cleanup-stop-processes')
-    await browser?.close().catch(()=>{});launched?.workbench.close()
-    try {await stopInstalledChild(sender,observed,census(),stopChildProcess)}
-    finally {await stopInstalledChild(child,observed,census(),stopChildProcess)}
+    try {
+      await browser?.close().catch(()=>{})
+      launched?.workbench.close()
+    } finally {
+      const results=await Promise.allSettled([sender,child].filter(Boolean).map(actual=>stopTrackedChild(actual)))
+      const errors=results.filter(result=>result.status==='rejected').map(result=>result.reason)
+      if(errors.length)throw new AggregateError(errors,'Packaged proof process cleanup failed')
+    }
     await imageServer?.close();cleanupPhase('cleanup-settle-installation');await privateInstall?.settle()
   }
   const observeAppSpawn=actual=>{
@@ -399,6 +404,7 @@ async function main(){
     const appArgs=['--inspect-brk=127.0.0.1:0','--lang=en-US',...startupArgs]
     if(bundledInstalledOnly||reviewedInstalled||installedIconEditor||coldCommandLinkOnly||warmCommandLinkOnly||openUrlCommandLinkOnly||ownedWindowCloseOnly||scene==='date-controls'||scene==='collection-viewport'||scene==='collection-grid'||scene==='detail'||scene==='detail-media'||scene==='install-approval'||scene==='command-nicknames'||scene==='command-visibility')appArgs.push('--no-proxy-server')
     launched=await launchPackaged(executable,userData,port,appArgs,{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;observeAppSpawn(child);await armInstalledBeforeEntry(child,0,`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');const placement=(${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement});${beforeEntryNative}${beforeEntryReviewed}${beforeEntrySigned}return placement})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
+    await observeOwnedChild(child)
     const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};if(!skipNativeLoad){session.nativeLoad=read(nativeProofPath);assert.equal(session.nativeLoad.succeeded,true);assert.equal(session.nativeLoad.constructorClosed,true);assert.equal(session.nativeLoad.sha256,nativeSha256)}else session.nativeLoad={performed:false,reason:signedProof?signedProof.label+' scene':reviewedInstalled?'Reviewed installed command scene':bundledInstalledOnly?'Bundled command scene':savedMenuRestoreOnly?'Saved-menu restore scene':imageOnly?'Image-only scene':'Storage-only scene'};report.sessions.push(session)
     assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)
     if(savedMenuRestoreOnly){phase(`launch-${index}-ready`);return session}
@@ -517,7 +523,7 @@ async function main(){
     const env=resolvePackagedLaunchEnvironment({authorization:'user-approved-main-display',inactiveVisualProof:true,workbenchOnly:true,preserveHome:true},
       smokeEnvironment({TOCKTEAM_PACKAGED_SMOKE:'1',TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF:'1',
         TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF:'1',TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE:randomBytes(32).toString('hex')},userData))
-    sender=spawn(executable,args,{cwd:repo,env,detached:true,stdio:['ignore','pipe','pipe','ipc']})
+    sender=spawnOwnedChild(executable,args,{cwd:repo,env,detached:true,stdio:['ignore','pipe','pipe','ipc']})
     const senderReport=commandReport.sender={args,placementPath}
     let stdout='',stderr=''
     sender.stdout.on('data',chunk=>{stdout=(stdout+chunk).slice(-16000)})
@@ -525,6 +531,7 @@ async function main(){
     try {
       const row=observeAppSpawn(sender)
       senderReport.identity=identity(row)
+      await observeOwnedChild(sender)
       const writeFault=`proof=>process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(join(root,'main-fault-2.json'))},JSON.stringify(proof),{mode:0o600,flag:'wx'})`
       const armSender=`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});
         const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');
@@ -535,6 +542,7 @@ async function main(){
         return proof})()`
       await armInstalledBeforeEntry(sender,0,armSender,{signal,onFailure:stop})
       senderReport.normalExit=await waitForAppExit(sender,signal)
+      await stopTrackedChild(sender)
       senderReport.placement=read(placementPath)
       assert.deepEqual(senderReport.placement,{armedBeforeWindows:true,windows:[]})
       const rows=census()
@@ -547,11 +555,14 @@ async function main(){
   }
   const shutdown=async(session,normalExit)=>{
     phase(`launch-${session.index}-quitting`)
+    const actual=launched.child
+    await observeOwnedChild(actual)
     await cdp?.detach().catch(()=>{});cdp=undefined;await browser?.close().catch(()=>{});browser=undefined
     launched.workbench.close()
     if(normalExit){assert.deepEqual(normalExit,{code:0,signal:null});session.normalExit=normalExit}
     else await launched.focus.shutdownAndWait()
     await waitFor(()=>collectInstalledProcesses(census(),observed).length,count=>count===0,10000)
+    await stopTrackedChild(actual)
     session.cleanQuit=true;session.output=launched.output();session.placement=read(session.placementPath)
     assert.equal(session.placement.armedBeforeWindows,true);assert.ok(session.placement.windows.every(window=>window.focusable===false&&window.primaryDisplayId===window.displayId))
     launched=undefined;phase(`launch-${session.index}-stopped`)
@@ -718,7 +729,17 @@ async function main(){
   }catch(error){if(page&&!page.isClosed())report.failureVisibleText=await page.locator('body').innerText({timeout:1000}).catch(()=>null);report.failureOutput=launched?.output();throw error}}})}catch(error){report.failure=error.stack??String(error)}finally{
     try{progress.checkpoint(report)}catch(error){report.progressFailure??=String(error)}
     await progress.finalize(report,async()=>{
-    try{await stop();for(let phase=0;phase<3;phase++){const rows=collectInstalledProcesses(census(),observed);if(!rows.length)break;for(const row of rows)try{process.kill(row.pid,phase<2?'SIGTERM':'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error}await pause(phase<2?800:300)}const rows=census();report.processTree=[...observed.values()];report.remainingOwned=collectInstalledProcesses(rows,observed);report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(root));report.cleanupPassed=report.remainingOwned.length===0&&report.unownedMarkerMatches.length===0}catch(error){report.cleanupFailure=String(error)}
+    try {await stop()}
+    catch(error){report.cleanupFailure=String(error)}
+    try {
+      const rows=census()
+      report.remainingOwned=collectInstalledProcesses(rows,observed)
+      report.processTree=[...observed.values()]
+      const groups=new Set(report.processTree.map(row=>row.group))
+      report.unownedGroupMatches=rows.filter(row=>!observed.has(identity(row))&&groups.has(row.group))
+      report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(root))
+      report.cleanupPassed=report.cleanupFailure===undefined&&report.remainingOwned.length===0&&report.unownedGroupMatches.length===0&&report.unownedMarkerMatches.length===0
+    } catch(error){report.cleanupFailure??=String(error)}
     // Copy removal is allowed only after the complete observed app tree has stopped.
     report.asarUnchanged=existsSync(asar)&&fileHash(asar)===asarSha256
     report.nativeUnchanged=existsSync(nativePath)&&fileHash(nativePath)===nativeSha256

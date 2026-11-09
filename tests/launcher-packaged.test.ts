@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
-import childProcess from 'node:child_process'
+import childProcess, { type ChildProcess } from 'node:child_process'
 import { EventEmitter } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { test } from 'node:test'
+import { test, type TestContext } from 'node:test'
 import { LAUNCHER_COMPOSITION } from '../src/launcher-contract.ts'
 import { LAUNCHER_LOCAL_EXTENSION_IMAGE_KEYS } from '../src/launcher-local-extension-assets.ts'
 import { LAUNCHER_DISCOVERY_ASSETS } from '../src/launcher-discovery-assets.ts'
@@ -16,7 +16,8 @@ import { LAUNCHER_OS_ASSETS } from '../src/launcher-os-assets.ts'
 import { LAUNCHER_TERMINAL_ASSETS } from '../src/launcher-terminal-assets.ts'
 import { LAUNCHER_WORKFLOW_ASSETS } from '../src/launcher-workflow-assets.ts'
 import { LAUNCHER_CSP } from '../src/launcher-security.ts'
-import { currentTarget, launchPackaged, packagedBuilderConfig, resolvePackagedLaunchEnvironment, smokeEnvironment } from '../scripts/launcher-packaged-smoke.mjs'
+import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
+import { currentTarget, launchPackaged, packagedBuilderConfig, resolvePackagedLaunchEnvironment, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
 
 const { CdpPage } = await import(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url).href)
 
@@ -87,6 +88,20 @@ test('a longer first-use focus wait is bounded and requires the approved workben
 
 // Inert IPC boundary only: spawn, CDP and OS inspection are replaced in the tests
 // below. No executable, browser, network listener or native process is started.
+function mockPackagedProcessCensus(t: TestContext): void {
+  t.mock.method(childProcess, 'execFile', ((command: string, args: string[], _options: unknown,
+    callback: (error: Error | null, stdout: string, stderr: string) => void) => {
+    assert.equal(command, '/bin/ps')
+    assert.deepEqual(args, ['-A', '-o', 'pid=,ppid=,pgid=,uid=,lstart=,sess='])
+    const query = new EventEmitter()
+    queueMicrotask(() => {
+      callback(null, '', '')
+      query.emit('close', 0, null)
+    })
+    return query
+  }) as unknown as typeof childProcess.execFile)
+}
+
 function inertPackagedChild(closeBeforeReady = false, readyDelayMs = 0) {
   const child = Object.assign(new EventEmitter(), { connected: true, exitCode: null as number | null, signalCode: null,
     stdout: new EventEmitter(), stderr: new EventEmitter(), disconnect: () => {},
@@ -126,8 +141,14 @@ function inertPackagedChild(closeBeforeReady = false, readyDelayMs = 0) {
 for (const failure of ['sync', 'async', 'closed-before-ready']) test(`startup observer failure (${failure}) retains first-use shutdown`, async t => {
   const privateRoot = await mkdtemp(join(tmpdir(), 'tockteam-packaged-observer-'))
   const { child, state } = inertPackagedChild(failure === 'closed-before-ready')
+  const mac = process.platform === 'darwin'
+  if (mac) {
+    Object.defineProperty(child, 'pid', { value: 424242 })
+    mockPackagedProcessCensus(t)
+  }
+  const signalMock = t.mock.method(process, 'kill', () => { throw new Error('Inert launch test must not signal or probe a process') })
   let observed = false
-  const spawnMock = t.mock.method(childProcess, 'spawn', ((_executable: string, args: string[], options: { env: NodeJS.ProcessEnv; stdio: string[] }) => {
+  t.mock.method(childProcess, 'spawn', ((_executable: string, args: string[], options: { env: NodeJS.ProcessEnv; stdio: string[] }) => {
     if (process.platform === 'darwin') assert.equal(args[0], '--use-mock-keychain')
     assert.equal(args.includes('--toggle'), false)
     assert.ok(args.includes('--tockteam-launcher-installed-first-use-smoke'))
@@ -157,8 +178,10 @@ for (const failure of ['sync', 'async', 'closed-before-ready']) test(`startup ob
     }), /startup observer stopped the launch/u)
     assert.equal(observed, true)
     assert.equal(state.shutdowns, failure === 'closed-before-ready' ? 0 : 1)
+    assert.equal(signalMock.mock.callCount(), 0)
+    if (mac) assert.equal(hasOwnedChildRetired(child as unknown as ChildProcess, { group: true }), true)
   } finally {
-    spawnMock.mock.restore()
+    t.mock.restoreAll()
     syncBuiltinESMExports()
     await rm(privateRoot, { recursive: true, force: true })
   }
@@ -167,8 +190,10 @@ for (const failure of ['sync', 'async', 'closed-before-ready']) test(`startup ob
 for(const slow of [false,true]) test(`workbench-only launch returns the current ready Desktop page without onboarding or Launcher work${slow?' after a slow native startup':''}`, async t => {
   const privateRoot = await mkdtemp(join(tmpdir(), 'tockteam-packaged-workbench-'))
   const { child, state } = inertPackagedChild(false,slow?11000:0)
+  const mac = process.platform === 'darwin'
   // A synthetic PID is consumed only by the mocked OS-inspection boundary.
-  Object.defineProperty(child, 'pid', { get: () => state.closed ? undefined : 424242 })
+  Object.defineProperty(child, 'pid', { get: () => mac || !state.closed ? 424242 : undefined })
+  if (mac) mockPackagedProcessCensus(t)
   const endpoint = 'ws://127.0.0.1:43210/devtools/page/workbench'
   const evaluations: string[] = []
   const workbench = { evaluate: async (expression: string) => {
@@ -209,8 +234,16 @@ for(const slow of [false,true]) test(`workbench-only launch returns the current 
     assert.equal(signalMock.mock.callCount(), 0)
     await launched.focus.assertClean()
   } finally {
-    // Only the inert IPC channel is closed; no PID or group is ever signaled.
-    try { if (launched) await launched.focus.shutdownAndWait() }
+    try {
+      if (launched) {
+        await launched.focus.shutdownAndWait()
+        if (mac) {
+          await stopPackagedChild(launched.child)
+          assert.equal(hasOwnedChildRetired(launched.child, { group: true }), true)
+        }
+        assert.equal(signalMock.mock.callCount(), 0)
+      }
+    }
     finally {
       t.mock.restoreAll()
       syncBuiltinESMExports()

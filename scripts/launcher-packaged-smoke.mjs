@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { Arch, DIR_TARGET, Platform, build } from 'electron-builder'
 import { stopChildProcess } from './process-cleanup.mjs'
+import { observeOwnedChild, spawnOwnedChild, stopTrackedChild } from './trusted-raycast-process.mjs'
 import { runCanIUseInstalledSmoke } from './trusted-raycast-can-i-use-installed-proof.mjs'
 import { LAUNCHER_CSP, LAUNCHER_SESSION_PARTITION } from '../src/launcher-security.ts'
 import { canonicalPath, pathContained } from './path-identity.mjs'
@@ -26,6 +27,7 @@ const packageJson = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'
 const contract = JSON.parse(await readFile(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8'))
 const mainSource = await readFile(join(root, 'src/main.ts'), 'utf8')
 const packagedChildTempRoots = new WeakMap()
+const guardedPackagedChildren = new WeakSet()
 // The actual product gates every development fixture with app.isPackaged; this runner never enables one.
 assert.match(mainSource, /\bapp\.isPackaged\b/u)
 assert.match(mainSource, /launcherPackagedSmokeEnabled/u)
@@ -398,6 +400,7 @@ async function readDiagnosticFile(path, normalizeNul = false) {
 
 function processIsAlive(child, pid) {
   if (!Number.isSafeInteger(pid) || pid <= 0 || child?.exitCode !== null || child?.signalCode !== null) return false
+  if (guardedPackagedChildren.has(child)) return true
   try {
     process.kill(pid, 0)
     return true
@@ -1036,6 +1039,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
   const childFlag = launchOptions.flag ?? smokeFlag
   const childEnvironment = launchOptions.env ?? { TOCKTEAM_PACKAGED_SMOKE: '1' }
   const inactiveVisualProof = launchOptions.inactiveVisualProof === true
+  const guardedMac = inactiveVisualProof && process.platform === 'darwin'
   const workbenchOnly = launchOptions.workbenchOnly === true
   const focusProofNonce = inactiveVisualProof ? randomBytes(32).toString('hex') : undefined
   const temporaryRoot = process.platform === 'linux' ? await mkdtemp(join(tmpdir(), 'tt-')) : undefined
@@ -1053,7 +1057,8 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
   let child
   const spawnedAt = Date.now()
   try {
-    child = spawnProcess(executable, childArgs, {
+    const spawn = guardedMac ? spawnOwnedChild : spawnProcess
+    child = spawn(executable, childArgs, {
       cwd: root,
       detached: true,
       env: resolvePackagedLaunchEnvironment(launchOptions, smokeEnvironment({
@@ -1066,6 +1071,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
       }, userData, temporaryRoot)),
       stdio: inactiveVisualProof ? ['ignore', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe'],
     })
+    if (guardedMac) guardedPackagedChildren.add(child)
   } catch (error) {
     if (temporaryRoot !== undefined) await rm(temporaryRoot, { recursive: true, force: true })
     throw error
@@ -1073,8 +1079,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
   if (temporaryRoot !== undefined) packagedChildTempRoots.set(child, temporaryRoot)
   let stdout = ''
   let stderr = ''
-  const focus = inactiveVisualProof ? createFocusProofClient(child, focusProofNonce, { readyTimeoutMs: launchOptions.focusProofTimeoutMs ?? 10000 }) : undefined
-  let focusReadyAt
+  let focus, focusReadyAt
   const ready = async () => { await focus.ready(); focusReadyAt = Date.now() }
   const debug = process.env.TOCKTEAM_VERBOSE_PACKAGED_SMOKE === '1'
   child.stdout?.on('data', chunk => {
@@ -1088,6 +1093,9 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
     if (debug) process.stderr.write(`[packaged-app stderr] ${value}`)
   })
   try {
+    focus = inactiveVisualProof ? createFocusProofClient(child, focusProofNonce, { readyTimeoutMs: launchOptions.focusProofTimeoutMs ?? 10000 }) : undefined
+    const ownership = guardedMac ? observeOwnedChild(child) : undefined
+    void ownership?.catch(() => {})
     if (launchOptions.onSpawn !== undefined) {
       // Invoke the supervisor before waiting; observe READY even if its callback
       // rejects while the child is closing, so no readiness rejection is orphaned.
@@ -1097,6 +1105,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
       await observing
       await readiness
     } else if (focus !== undefined) await ready()
+    await ownership
     const debug = process.env.TOCKTEAM_VERBOSE_PACKAGED_SMOKE === '1'
     const step = async (name, operation) => {
       if (debug) console.error(`[packaged-smoke] ${name}`)
@@ -1207,6 +1216,10 @@ function assertCdpProcess(child, port) {
 }
 
 export async function stopPackagedChild(child) {
+  if (guardedPackagedChildren.has(child)) {
+    await stopTrackedChild(child, 2000)
+    return
+  }
   const temporaryRoot = packagedChildTempRoots.get(child)
   try { await stopChildProcess(child) }
   finally {
